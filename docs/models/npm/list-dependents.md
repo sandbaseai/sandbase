@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/npm/list-dependents` with the body ab
 
 ## Details
 
-Packages that depend on a package, most recently published first, from npmjs.com's dependents listing (`/browse/depended/{name}?offset=`): 36 per page with latest version, description, publisher, maintainers, dist-tags and post time. `cursor` is the offset of the next page. An unknown package is `not_found` (checked against the registry, because the listing answers an empty page for both unknown packages and packages without dependents). Served from a public cache of up to 4 hours.
+Returns a paginated list of npm packages that declare a dependency on a given package, ordered with the most recently published packages first. It requires an npm package name, including unscoped or scoped identifiers, and accepts an optional numeric offset cursor for subsequent pages.
 
-### When to use
+### Use cases
 
-Find who uses a package (recent adopters, plugins, wrappers); the total dependents count is in `search_packages` results.
+- Discover new libraries, wrappers, or plugins built on top of a specific framework.
+- Identify recent adopters and downstream consumers of your package after a major release.
+- Track downstream usage patterns across the open-source npm ecosystem.
+- Audit ecosystem dependencies to evaluate community footprint before making breaking changes.
 
 ### Request
 
@@ -122,8 +125,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `dependents[].name` | The full npm package name of the dependent, including any scope prefix. |
+| `dependents[].version` | The latest released version string of the dependent package. |
+| `dependents[].description` | A brief text summary of the dependent package as defined in its manifest. |
+| `dependents[].published_at` | The timestamp indicating when this version was published, formatted as an ISO 8601 UTC string. |
+| `dependents[].publisher` | The npm username of the account that published the release. |
+| `dependents[].maintainers[]` | A list of npm usernames authorized as maintainers of the dependent package. |
+| `dependents[].package_url` | The direct web URL to the package page on npmjs.com. |
+| `offset` | The current item offset index returned for this page. |
+| `page_size` | The maximum number of dependent package records returned per page, fixed at 36. |
+| `observed_at_ms` | The Unix epoch timestamp in milliseconds when the dependent data was retrieved. |
+
 ### Notes
 
+- The `package` parameter supports scoped names like `@types/node` directly without URL-encoding.
+- Pagination is handled via the numeric `cursor` parameter representing item offsets in increments of 36.
+- Packages that do not exist return a `not_found` error, distinguishing them from valid packages that have zero dependents.
+- To find the aggregate dependent count rather than the itemized list, use [npm/search-packages](/apis/npm/search-packages).
 - Data comes from npm and is returned as the source publishes it.
 
 ### Pricing

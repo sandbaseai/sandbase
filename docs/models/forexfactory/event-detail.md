@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "forexfactory/event-detail", "event_id": 10}'
+  -d '{"model": "forexfactory/event-detail", "event_id": 149362}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('forexfactory/event-detail', {'event_id': 10})
+result = SandBase().run('forexfactory/event-detail', {'event_id': 149362})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("forexfactory/event-detail", {
-  "event_id": 10
+  "event_id": 149362
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "forexfactory/event-detail", sandbase.Params{
-	"event_id": 10,
+	"event_id": 149362,
 })
 ```
 
@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/forexfactory/event-detail` with the b
 
 ## Details
 
-Details of one calendar release: the site's spec rows (Source, Measures, Usual Effect, Frequency, Next Release, FF Notes, Why Traders Care, Acro Expand) and the first page of the indicator's release history with actual, forecast, previous and revision values.
+The Forex Factory Event Detail API provides detailed metadata and recent historical readings for a specific economic calendar release. It requires a numerical event ID, which can be retrieved from calendar listing endpoints. Returned data includes economic indicator specifications, details about the next scheduled release, and the initial page of past release values.
 
-### When to use
+### Use cases
 
-After list_events gave an event_id; for the full history use event_history (paged) or event_graph (numeric series).
+- Displaying the definition, measuring agency, and usual market effect for a selected calendar event.
+- Checking the next scheduled occurrence and release date for an economic indicator.
+- Showing the most recent actual, forecast, previous, and revised values directly alongside an event profile.
+- Verifying whether earlier historical readings exist before triggering full indicator history queries.
 
 ### Request
 
@@ -75,7 +78,7 @@ After list_events gave an event_id; for the full history use event_history (page
 curl -X POST "https://api.sandbase.ai/v1/api/forexfactory/event-detail" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"event_id": 10}'
+  -d '{"event_id": 149362}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,24 +91,24 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "event_id": 148235,
+  "event_id": 149362,
   "history": {
     "events": [
       {
-        "actual": "0.2%",
+        "actual": "51.7",
         "actual_better_worse": null,
-        "date": "Aug 26, 2026",
-        "event_id": 148234,
-        "forecast": "0.2%",
-        "impact": "high",
-        "previous": "0.1%",
+        "date": "Nov 15, 2026",
+        "event_id": 149361,
+        "forecast": null,
+        "impact": "low",
+        "previous": "50.9",
         "revision": null,
         "revision_better_worse": null,
-        "url": "https://www.forexfactory.com/calendar?day=aug26.2026#detail=148234"
+        "url": "https://www.forexfactory.com/calendar?day=nov15.2026#detail=149361"
       }
     ],
     "has_data_values": true,
@@ -113,23 +116,41 @@ Example response published by the data provider, trimmed: lists keep their first
   },
   "linked_thread_count": 0,
   "next_release": {
-    "date": "Oct 29, 2026",
-    "event_id": 148236
+    "date": "Jan 17, 2027",
+    "event_id": 158079
   },
-  "observed_at_ms": 1791018179422,
-  "source_url": "https://www.forexfactory.com/calendar/details/1-148235",
+  "observed_at_ms": 1797262544449,
+  "source_url": "https://www.forexfactory.com/calendar/details/1-149362",
   "specs": [
     {
-      "html": "<a rel=\"nofollow noopener\" target=\"_blank\" href=\"https://www.bea.gov/\">Bureau of Economic Analysis</a> (<a rel=\"nofollow noopener\" target=\"_blank\" href=\"http...",
-      "text": "Bureau of Economic Analysis (latest release)",
+      "html": "<a rel=\"nofollow noopener\" target=\"_blank\" href=\"https://www.businessnz.org.nz/\">BusinessNZ</a> (<a rel=\"nofollow noopener\" target=\"_blank\" href=\"https://bus...",
+      "text": "BusinessNZ (latest release)",
       "title": "Source"
     }
   ]
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `event_id` | The unique numerical identifier for the requested calendar release. |
+| `history.events[].actual` | The reported value for that release date, formatted as a string or null if not yet reported. |
+| `history.events[].forecast` | The market consensus estimate for the release, formatted as a string or null if unavailable. |
+| `history.events[].previous` | The indicator's value from the period immediately preceding that release. |
+| `history.events[].revision` | The revised figure for the previous period's reading, or null if no revision occurred. |
+| `history.has_more` | A boolean indicating whether older historical records exist beyond this initial page. |
+| `next_release.date` | The calendar date formatted as Month Day, Year for the next scheduled occurrence of the event. |
+| `specs[].title` | The specification field name, such as Source, Measures, or Usual Effect. |
+| `specs[].text` | The plain text content corresponding to the specification title. |
+| `observed_at_ms` | The Unix timestamp in milliseconds indicating when the event data was observed. |
+
 ### Notes
 
+- Accepts a single `event_id` integer obtainable from [forexfactory/list-events](/apis/forexfactory/list-events).
+- The embedded `history.events` array contains only the first page of historical releases; use [forexfactory/event-history](/apis/forexfactory/event-history) to paginate the complete record when `has_more` is true.
+- Numerical indicators like `actual`, `forecast`, and `previous` are returned as strings to retain exact formatting and precision, or as null when missing.
 - Data comes from Forex Factory and is returned as the source publishes it.
 
 ### Pricing

@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "espn/team", "league": "mens-college-basketball", "sport": "hockey", "team_id": "30"}'
+  -d '{"model": "espn/team", "league": "nfl", "sport": "football", "team_id": "2"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('espn/team', {'league': 'mens-college-basketball', 'sport': 'hockey', 'team_id': '30'})
+result = SandBase().run('espn/team', {'league': 'nfl', 'sport': 'football', 'team_id': '2'})
 print(result["outputs"])
 ```
 
@@ -39,9 +39,9 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("espn/team", {
-  "league": "mens-college-basketball",
-  "sport": "hockey",
-  "team_id": "30"
+  "league": "nfl",
+  "sport": "football",
+  "team_id": "2"
 });
 console.log(result.outputs);
 ```
@@ -51,9 +51,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "espn/team", sandbase.Params{
-	"league": "mens-college-basketball",
-	"sport": "hockey",
-	"team_id": "30",
+	"league": "nfl",
+	"sport": "football",
+	"team_id": "2",
 })
 ```
 
@@ -69,11 +69,14 @@ Same call via the path form: `POST /v1/api/espn/team` with the body above minus 
 
 ## Details
 
-One team from `site.api.espn.com/apis/site/v2/sports/{sport}/{league}/teams/{team_id}`: identity, current record items with ESPN's stat names, standing summary (e.g. "1st in AFC East"), group/division ids, home venue and the next scheduled event(s). An unknown team_id is `not_found`.
+The ESPN Team API returns profile data, standings summaries, segmented win-loss records, home venue details, and upcoming fixtures for a specific sports team. It requires the sport slug, league slug, and numerical ESPN team ID. Valid identifiers can be sourced using related discovery endpoints.
 
-### When to use
+### Use cases
 
-Read a team's record, standing and next fixture by team_id.
+- Displaying a team's current division or conference standing summary alongside their overall win-loss record.
+- Showing upcoming game details, including opponent, kickoff or tipoff time, and broadcast network.
+- Rendering team identity assets such as primary hex colors, full names, and official logo URLs.
+- Inspecting home and away split records alongside aggregated performance statistics.
 
 ### Request
 
@@ -81,7 +84,7 @@ Read a team's record, standing and next fixture by team_id.
 curl -X POST "https://api.sandbase.ai/v1/api/espn/team" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"league": "mens-college-basketball", "sport": "hockey", "team_id": "30"}'
+  -d '{"league": "nfl", "sport": "football", "team_id": "2"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -96,7 +99,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -108,46 +111,49 @@ Example response published by the data provider, trimmed: lists keep their first
   "league": "nfl",
   "next_events": [
     {
-      "attendance": 60644,
+      "attendance": 77957,
       "broadcasts": [
-        "Prime Video"
+        "NBC"
       ],
       "competitors": [
         {
-          "abbreviation": "BUF",
-          "display_name": "Buffalo Bills",
+          "abbreviation": "GB",
+          "athlete_id": null,
+          "display_name": "Green Bay Packers",
           "form": null,
           "home_away": "home",
-          "location": "Buffalo",
-          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png",
+          "location": "Green Bay",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png",
           "order": 0,
           "rank": null,
           "records": [
             {
               "name": null,
-              "summary": "2-0",
+              "summary": "7-6",
               "type": "total"
             }
           ],
-          "score": "41",
-          "score_value": 41,
-          "short_display_name": "Bills",
-          "team_id": "2",
+          "score": "37",
+          "score_value": 37,
+          "short_display_name": "Packers",
+          "team_id": "9",
+          "type": "team",
           "uid": null,
-          "url": "https://www.espn.com/nfl/team/_/name/buf/buffalo-bills",
-          "winner": true
+          "url": "https://www.espn.com/nfl/team/_/name/gb/green-bay-packers",
+          "winner": false
         }
       ],
-      "event_id": "401872932",
-      "name": "Detroit Lions at Buffalo Bills",
+      "end_time": null,
+      "event_id": "401873122",
+      "name": "Buffalo Bills at Green Bay Packers",
       "neutral_site": false,
       "season": {
         "name": "2026",
         "type": 2,
         "year": 2026
       },
-      "short_name": "DET @ BUF",
-      "start_time": "2026-09-18T00:15Z",
+      "short_name": "BUF @ GB",
+      "start_time": "2026-12-14T01:20Z",
       "status": {
         "category": "final",
         "clock": 0,
@@ -163,19 +169,19 @@ Example response published by the data provider, trimmed: lists keep their first
       },
       "time_valid": true,
       "uid": null,
-      "url": "https://www.espn.com/nfl/game/_/gameId/401872932/lions-bills",
+      "url": "https://www.espn.com/nfl/game/_/gameId/401873122/bills-packers",
       "venue": {
-        "city": "Orchard Park",
+        "city": "Green Bay",
         "country": "USA",
         "id": null,
         "indoor": null,
-        "name": "Highmark Stadium",
-        "state": "NY"
+        "name": "Lambeau Field",
+        "state": "WI"
       },
-      "week": 2
+      "week": 14
     }
   ],
-  "observed_at_ms": 1790018169804,
+  "observed_at_ms": 1797262460085,
   "record": [
     {
       "description": null,
@@ -185,7 +191,7 @@ Example response published by the data provider, trimmed: lists keep their first
           "value": 0
         }
       ],
-      "summary": "2-0",
+      "summary": "11-2",
       "type": "total"
     }
   ],
@@ -209,16 +215,34 @@ Example response published by the data provider, trimmed: lists keep their first
   "venue": {
     "city": "Orchard Park",
     "country": "USA",
-    "id": "11938",
+    "id": "3883",
     "indoor": false,
-    "name": "Highmark Stadium",
+    "name": "Highmark Stadium (Old)",
     "state": "NY"
   }
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `standing_summary` | Text summary of the team's current standing within their division or league, such as '1st in AFC East'. |
+| `team.display_name` | Full display name of the team, combining location and mascot name. |
+| `team.color` | The team's primary brand color represented as a six-character hex color code without the leading hash. |
+| `record[].type` | The category of the record segment, such as 'total', 'home', or 'road'. |
+| `record[].summary` | The win-loss record formatted as a string, typically in 'W-L' or 'W-L-T' format. |
+| `record[].stats[].name` | The specific statistical metric name, such as 'wins', 'losses', 'ties', or 'avgPointsAgainst'. |
+| `record[].stats[].value` | Numeric value for the corresponding record statistic. |
+| `venue.name` | The designated home stadium or arena name for the team. |
+| `next_events[].start_time` | ISO 8601 UTC timestamp indicating the scheduled start time of the upcoming event. |
+| `next_events[].competitors[].score_value` | The numeric point total scored by the competitor in the scheduled or completed event. |
+
 ### Notes
 
+- Valid `sport` and `league` slugs can be discovered using [espn/leagues](/apis/espn/leagues).
+- Providing a nonexistent or invalid `team_id` returns a `not_found` error response.
+- For the complete season fixture list beyond the next scheduled games, use [espn/team-schedule](/apis/espn/team-schedule).
 - Data comes from ESPN and is returned as the source publishes it.
 
 ### Pricing

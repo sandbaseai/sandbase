@@ -83,11 +83,14 @@ Same call via the path form: `POST /v1/api/upspring/ads-browse` with the body ab
 
 ## Details
 
-{data: ads, meta: {order, note, next_cursor}}. Pass meta.next_cursor back as cursor for the next page; null on the last. With exactly one advertiser_id, meta also carries status (ready, pending: retry after meta.retry_after_seconds, or unavailable).
+The Upspring Ads Browse API returns paginated lists of advertising creatives annotated with strategic marketing dimensions, performance signals, and status metadata. It accepts optional targeting filters including advertiser IDs, vertical categories, active status, country codes, and creative dimensions. Requests can be sorted by recency, performance rank, or randomized sampling.
 
-### When to use
+### Use cases
 
-Use to list a brand's or a vertical's ads by filter: what an advertiser is running now (advertiser_id + is_active=true), the winners in a category (order_by=best, min_impressions=4), or the ads running in a country or language (countries=DE, language=de).
+- List all currently active ads run by a specific advertiser using advertiser_id and is_active=true.
+- Find top-performing creative winners in a vertical by setting order_by=best and min_impressions=4.
+- Filter creatives targeted to specific regions and languages using country codes and language tags.
+- Inspect creative strategy patterns across an industry by filtering on taxonomy dimensions like funnel stage, archetype, or mechanism.
 
 ### Request
 
@@ -188,8 +191,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data[].id` | Unique alphanumeric identifier for the ad. |
+| `data[].advertiser.id` | Identifier string of the advertiser account running the ad. |
+| `data[].ad_library_url` | Direct URL to the ad's entry in the Meta Ad Library. |
+| `data[].is_active` | Boolean indicating whether the ad is currently running (true) or stopped (false). |
+| `data[].started_at` | ISO 8601 timestamp representing when the ad was first observed running. |
+| `data[].strength.impressions` | Delivery strength score on a scale from 1 to 5, or null if unrated. |
+| `data[].dimensions.archetype.id` | Categorical identifier representing the structural creative format of the ad. |
+| `data[].one_line` | A brief summary describing the ad creative, positioning, and strategy. |
+| `meta.next_cursor` | Pagination token to provide in the cursor parameter for the next page, or null on the last page. |
+
 ### Notes
 
+- Pagination is cursor-based: pass `meta.next_cursor` back as the `cursor` query parameter on subsequent calls until it returns null.
+- When filtering by exactly one `advertiser_id`, `meta` includes a `status` field (`ready`, `pending`, or `unavailable`); if `pending`, wait for the duration specified in `meta.retry_after_seconds` before retrying.
+- Valid values for dimension filters such as `vertical`, `funnel`, and `archetype` can be fetched from [upspring/taxonomy-verticals](/apis/upspring/taxonomy-verticals) and [upspring/taxonomy-vertical](/apis/upspring/taxonomy-vertical).
 - Data comes from Upspring and is returned as the source publishes it.
 
 ### Pricing

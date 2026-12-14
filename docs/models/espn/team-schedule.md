@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "espn/team-schedule", "league": "mens-college-basketball", "sport": "hockey", "team_id": "30"}'
+  -d '{"model": "espn/team-schedule", "league": "eng.1", "sport": "soccer", "team_id": "359"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('espn/team-schedule', {'league': 'mens-college-basketball', 'sport': 'hockey', 'team_id': '30'})
+result = SandBase().run('espn/team-schedule', {'league': 'eng.1', 'sport': 'soccer', 'team_id': '359'})
 print(result["outputs"])
 ```
 
@@ -39,9 +39,9 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("espn/team-schedule", {
-  "league": "mens-college-basketball",
-  "sport": "hockey",
-  "team_id": "30"
+  "league": "eng.1",
+  "sport": "soccer",
+  "team_id": "359"
 });
 console.log(result.outputs);
 ```
@@ -51,9 +51,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "espn/team-schedule", sandbase.Params{
-	"league": "mens-college-basketball",
-	"sport": "hockey",
-	"team_id": "30",
+	"league": "eng.1",
+	"sport": "soccer",
+	"team_id": "359",
 })
 ```
 
@@ -73,11 +73,14 @@ Same call via the path form: `POST /v1/api/espn/team-schedule` with the body abo
 
 ## Details
 
-A team's season schedule from `site.api.espn.com/apis/site/v2/sports/{sport}/{league}/teams/{team_id}/schedule[?season=&seasontype=]`, as a bounded window (`offset`/`limit`, default 50) over the full list with `next_offset` continuation: every event with UTC start, status (including STATUS_POSTPONED), venue, competitors and final scores. Without `season` ESPN returns the current season. `season` is checked against ESPN's `requestedSeason` echo (the season the events belong to), not the top-level current season, so past seasons work (e.g. Manchester United 2024 = 2024-25); a season ESPN answers with a different season is `not_found`, and a non-current season carries a `not_current_season` warning naming ESPN's label (NHL/NBA seasons are labelled by their end year, so the 2026-27 NHL season is 2027). For soccer ESPN splits the season into completed results and upcoming fixtures (`fixture=true`); the program fetches both (fixtures only for the current or a future season, since ESPN's fixture list ignores `season`) and returns one chronological list, so a competition whose season has not started yet lists its fixtures instead of nothing. A soccer `league` is one competition; `league: "all"` (ESPN's All Competitions view) spans every competition the club or national team plays, with each event's competition in its `season.name`. An unknown team_id is `not_found`.
+Returns a team's full season schedule, including upcoming fixtures and completed match results with final scores, event statuses, and venues. It requires a valid sport slug, league slug, and numeric team ID. Optional parameters allow querying historical seasons, specific season phases, and paginating through events.
 
-### When to use
+### Use cases
 
-List a team's fixtures and results with event_ids for `event`.
+- Display a team's complete season fixture list and past match outcomes on a team dashboard.
+- Retrieve event IDs to fetch detailed game data from downstream match endpoints.
+- Track home and away schedules, attendance figures, and venue locations across a season.
+- Review past season results for clubs or national teams across single or multiple competitions.
 
 ### Request
 
@@ -85,7 +88,7 @@ List a team's fixtures and results with event_ids for `event`.
 curl -X POST "https://api.sandbase.ai/v1/api/espn/team-schedule" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"league": "mens-college-basketball", "sport": "hockey", "team_id": "30"}'
+  -d '{"league": "eng.1", "sport": "soccer", "team_id": "359"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -104,12 +107,12 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "bye_week": null,
-  "count": 3,
+  "count": 38,
   "events": [
     {
       "attendance": 60098,
@@ -119,6 +122,7 @@ Example response published by the data provider, trimmed: lists keep their first
       "competitors": [
         {
           "abbreviation": "ARS",
+          "athlete_id": null,
           "display_name": "Arsenal",
           "form": null,
           "home_away": "home",
@@ -137,11 +141,13 @@ Example response published by the data provider, trimmed: lists keep their first
           "score_value": 3,
           "short_display_name": "Arsenal",
           "team_id": "359",
+          "type": "team",
           "uid": null,
           "url": "https://www.espn.com/soccer/club/_/id/359/arsenal",
           "winner": true
         }
       ],
+      "end_time": null,
       "event_id": "401879301",
       "name": "Coventry City at Arsenal",
       "neutral_site": false,
@@ -180,9 +186,9 @@ Example response published by the data provider, trimmed: lists keep their first
     }
   ],
   "league": "eng.1",
-  "limit": 3,
-  "next_offset": 3,
-  "observed_at_ms": 1790237125264,
+  "limit": 50,
+  "next_offset": null,
+  "observed_at_ms": 1797262462747,
   "offset": 0,
   "requested_season": {
     "name": "2026-27 English Premier League",
@@ -201,9 +207,9 @@ Example response published by the data provider, trimmed: lists keep their first
     "location": "Arsenal",
     "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
     "name": "Arsenal",
-    "record_summary": "4-0-1",
+    "record_summary": "10-4-1",
     "season_summary": "2026-27",
-    "standing_summary": "2nd in English Premier League",
+    "standing_summary": "1st in English Premier League",
     "team_id": "359",
     "url": "https://www.espn.com/soccer/club/_/id/359/arsenal"
   },
@@ -211,8 +217,27 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of events returned in the current response window. |
+| `total` | Total count of scheduled events available for the requested team and season. |
+| `events[].event_id` | Unique identifier for the scheduled event, used to query game details. |
+| `events[].start_time` | Event kickoff or start time formatted as an ISO 8601 UTC timestamp. |
+| `events[].status.name` | Machine-readable match status code, such as STATUS_FULL_TIME or STATUS_POSTPONED. |
+| `events[].competitors[].score` | Final score recorded for the competitor as a string, or null if the match is unplayed. |
+| `events[].competitors[].winner` | Boolean flag indicating whether the competitor won the event. |
+| `events[].venue.name` | Name of the stadium or arena hosting the event. |
+| `team.record_summary` | Overall win-draw-loss or win-loss record summary for the team in the requested season. |
+| `next_offset` | Offset value for retrieving the next page of results, or null if no further events remain. |
+
 ### Notes
 
+- Use the returned `events[].event_id` values to query single-match details via [ESPN Event](/apis/espn/event) or team rosters via [ESPN Roster](/apis/espn/roster).
+- Results support pagination using zero-based `offset` and `limit` (default 50, maximum 200), continuing with `next_offset`.
+- Season labeling depends on the sport: soccer and the NFL use the start year (e.g., 2025 for 2025-26), while multi-year US leagues like the NBA and NHL use the concluding year (e.g., 2027 for 2026-27).
+- Setting `league` to 'all' for soccer combines all domestic and international competitions the team participates in into a single chronological list.
 - Data comes from ESPN and is returned as the source publishes it.
 
 ### Pricing

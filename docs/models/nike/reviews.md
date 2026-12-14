@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/nike/reviews` with the body above min
 
 ## Details
 
-One page of recent public reviews, including related styles, fit/comfort feedback and media.
+The Nike Reviews API retrieves a paginated list of public customer reviews, ratings, fit/comfort feedback, and attached media for a given Nike product. It requires a product identifier such as a style code or style-color code, along with optional parameters to control pagination, locale, and sorting.
 
-### When to use
+### Use cases
 
-One page of recent public reviews; use review_summary for the histogram, review_photos for images.
+- Auditing customer sentiment and sizing accuracy across specific footwear or apparel models.
+- Displaying recent user reviews and user-submitted photos on external product catalog pages.
+- Tracking whether review submissions were incentivized or include verified customer media.
+- Monitoring customer feedback trends over time across different regional storefronts.
 
 ### Request
 
@@ -77,7 +80,7 @@ One page of recent public reviews; use review_summary for the histogram, review_
 curl -X POST "https://api.sandbase.ai/v1/api/nike/reviews" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"style_code": "IV6045"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -96,20 +99,20 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 2,
+  "count": 10,
   "country": "US",
   "includes_related": true,
   "language": "en",
-  "next_offset": 2,
-  "observed_at_ms": 1757300000000,
+  "next_offset": 10,
+  "observed_at_ms": 1797262604982,
   "offset": 0,
   "reviews": [
     {
-      "created_at_ms": 1788462292000,
+      "created_at_ms": 1796837485000,
       "dimensions": [
         {
           "label": "How did this product fit?",
@@ -120,26 +123,44 @@ Example response published by the data provider, trimmed: lists keep their first
         }
       ],
       "down_votes": 0,
-      "id": "1732285",
+      "id": "1763372",
       "incentivized": false,
       "locale": "en_US",
       "media": [],
       "product_style_code": "553558",
       "product_url": "https://www.nike.com/t/air-jordan-1-low-mens-shoes-w9HO9jOz/553558-039?nikemt=true",
       "rating": 5,
-      "text": "Review text omitted in fixture.",
-      "title": "Example review",
+      "text": "Jordan 1 low tops are always great. The fit nicely, are comfortable and stylish! I got this pair to be Christmas shoes since they have a nice dark pine tree ...",
+      "title": "Air Jordan 1 low tops are always great.",
       "up_votes": 0
     }
   ],
   "sort": "RECENT",
   "style_code": "IV6045",
-  "total": 2454
+  "total": 2567
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `total` | Total count of reviews available for the product across the requested parameters. |
+| `next_offset` | The offset value to pass in the next request to fetch the subsequent page of reviews. |
+| `reviews[].id` | Unique identifier string for the individual product review. |
+| `reviews[].created_at_ms` | Creation timestamp of the review expressed in milliseconds since the Unix epoch. |
+| `reviews[].rating` | Numeric star rating assigned by the reviewer, typically on a 1 to 5 scale. |
+| `reviews[].text` | Full text body of the customer's written review. |
+| `reviews[].dimensions[].label` | Prompt question for qualitative metrics such as product fit or comfort level. |
+| `reviews[].dimensions[].value` | Numeric index indicating the reviewer's selected response among the dimension options. |
+| `reviews[].incentivized` | Boolean flag indicating whether the review was submitted as part of a promotion or incentive program. |
+| `reviews[].media[].image_url` | Direct URL string pointing to an image attached to the review. |
+
 ### Notes
 
+- To target a product, provide `style_code` (e.g., 'IV6045') or the combined `style_color` format with a 3-digit colorway suffix (e.g., '553558-039').
+- Pagination is handled via `offset` and `count`, with the response returning the next cursor index in `next_offset`.
+- For aggregate metrics and rating breakdowns rather than individual review comments, query [nike/review-summary](/apis/nike/review-summary).
 - Data comes from Nike and is returned as the source publishes it.
 
 ### Pricing

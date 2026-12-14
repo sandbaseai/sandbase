@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "stockx/get-sales", "id": "featured"}'
+  -d '{"model": "stockx/get-sales", "id": "air-jordan-1-retro-high-og-royal-2026"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('stockx/get-sales', {'id': 'featured'})
+result = SandBase().run('stockx/get-sales', {'id': 'air-jordan-1-retro-high-og-royal-2026'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("stockx/get-sales", {
-  "id": "featured"
+  "id": "air-jordan-1-retro-high-og-royal-2026"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "stockx/get-sales", sandbase.Params{
-	"id": "featured",
+	"id": "air-jordan-1-retro-high-og-royal-2026",
 })
 ```
 
@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/stockx/get-sales` with the body above
 
 ## Details
 
-Most recent verified sales of a StockX product (amount, size, time, order type), optionally for one size variant.
+This API retrieves a list of the most recent verified completed transactions for a StockX item, including sale amounts, dates, and shoe or clothing sizes. It requires a product identifier—either a URL slug or a product UUID—and can optionally be filtered by a specific size variant UUID and regional market.
 
-### When to use
+### Use cases
 
-Recent sale prices for a product or one size. The site exposes only the most recent `first` sales; there is no older-page cursor through the public operations.
+- Track real-time market value fluctuations for a specific sneaker or apparel item.
+- Evaluate recent transaction prices across different size variants to determine size premiums.
+- Display historical transaction feeds on secondary market analysis dashboards.
+- Verify recent liquidity and sale volume for a product before making an inventory purchase.
 
 ### Request
 
@@ -78,7 +81,7 @@ Recent sale prices for a product or one size. The site exposes only the most rec
 curl -X POST "https://api.sandbase.ai/v1/api/stockx/get-sales" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"id": "featured"}'
+  -d '{"id": "air-jordan-1-retro-high-og-royal-2026"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -94,34 +97,51 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 5,
+  "count": 20,
   "country": "US",
   "currency": "USD",
-  "first": 5,
-  "observed_at_ms": 1791621805470,
+  "first": 20,
+  "observed_at_ms": 1797262259702,
   "product_id": "air-jordan-1-retro-high-og-royal-2026",
   "resolved_id": "019c8c79-5b21-75a2-adb2-591768ff9b7c",
   "sales": [
     {
-      "amount": 167,
-      "created_at": "2026-10-10T08:36:27.2Z",
-      "cursor": "MjAyNi0xMC0xMCAwODozNjoyNw==",
+      "amount": 110,
+      "created_at": "2026-12-14T14:12:17.493Z",
+      "cursor": "MjAyNi0xMi0xNCAxNDoxMjoxNw==",
       "order_type": "STANDARD",
-      "same_fees": true,
-      "size": "10.5",
-      "variant_id": "019c8c7c-35a7-793b-92b5-ea0f78326bc8"
+      "same_fees": false,
+      "size": "12",
+      "variant_id": "019c8c7c-35a7-7835-8df2-193207c2c1a2"
     }
   ],
   "variant_id": null
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The total number of sales records included in this response. |
+| `currency` | The three-letter currency code corresponding to the requested market, such as USD or GBP. |
+| `observed_at_ms` | The Unix timestamp in milliseconds indicating when the sales snapshot was retrieved. |
+| `resolved_id` | The canonical internal UUID of the product. |
+| `sales[].amount` | The final sale price of the item in the specified currency unit. |
+| `sales[].created_at` | The ISO 8601 timestamp representing the date and time when the transaction took place. |
+| `sales[].order_type` | The fulfillment or execution type of the order, such as STANDARD. |
+| `sales[].size` | The specific product size that was sold. |
+| `sales[].variant_id` | The unique UUID associated with the specific size variant of the item. |
+
 ### Notes
 
+- You can retrieve product identifiers or size-specific `variant_id` values using [stockx/get-product](/apis/stockx/get-product).
+- The endpoint only exposes the most recent batch of sales up to the `first` parameter limit; there is no cursor support to paginate through older historical transactions.
+- Market country options determine the returned currency, currently supporting US (USD) and GB (GBP).
 - Data comes from StockX and is returned as the source publishes it.
 
 ### Pricing

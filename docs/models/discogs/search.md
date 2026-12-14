@@ -2,13 +2,15 @@
 
 `discogs/search` · data API · Discogs · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.01 per call · **Modes:** sync
+**Price:** about $0.01 per call · **Modes:** sync
 
 Search the Discogs database for releases, masters, artists or labels by free text, artist, release title, track, label, catalog number or barcode, optionally narrowed by year, format, country, genre and style.
 
 ## Pricing
 
-- **$0.01 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.01)`
 
 ## Call it
 
@@ -71,14 +73,14 @@ Same call via the path form: `POST /v1/api/discogs/search` with the body above m
 
 ## Details
 
-This API searches the Discogs database for releases, masters, artists, or labels and returns matching catalog entries with their entity types, titles, and IDs. Requests require at least one primary search parameter such as query, artist, release_title, track, label, catno, or barcode. You can optionally narrow matches by year, format, country, genre, or style.
+This API searches the Discogs music database for releases, masters, artists, and labels. It accepts broad text searches or specific filters such as artist, release title, track name, catalog number, barcode, year, country, and format. Responses contain a paginated list of matching entries with core metadata, images, and resource IDs.
 
 ### Use cases
 
-- Look up release IDs by barcode scanned from physical vinyl or CD packaging.
-- Locate a specific vinyl pressing by searching catalog number and country of release.
-- Find an artist or record label identifier to retrieve their complete catalog.
-- Search for master recordings by song title filtered by genre and musical style.
+- Look up a release by its printed catalog number or barcode.
+- Search for master releases by artist name to retrieve Discogs master IDs.
+- Find physical formats and labels associated with specific album titles.
+- Filter a musical artist's catalog by year, genre, or country of issue.
 
 ### Request
 
@@ -86,7 +88,7 @@ This API searches the Discogs database for releases, masters, artists, or labels
 curl -X POST "https://api.sandbase.ai/v1/api/discogs/search" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"artist": "Radiohead"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -117,23 +119,70 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 ```json
 {
-  "alexandria": [
+  "count": 25,
+  "observed_at_ms": 1797262651091,
+  "pagination": {
+    "next_page": 2,
+    "page": 1,
+    "pages": 128,
+    "per_page": 25,
+    "total": 3186
+  },
+  "query": {
+    "artist": "Radiohead",
+    "barcode": null,
+    "catno": null,
+    "country": null,
+    "format": null,
+    "genre": null,
+    "label": null,
+    "query": null,
+    "release_title": null,
+    "style": null,
+    "track": null,
+    "type": null,
+    "year": null
+  },
+  "results": [
     {
-      "alexandriaId": "4967261017b3c31d3af8e9acdb66e64a88a45fac07dee08e2bee933543f5decb",
-      "capability": "releases/search",
-      "error": {
-        "code": "invalid_option",
-        "message": "The workflow rejected these input options: invalid input: provide at least one of `query`, `artist`, `release_title`, `track`, `label`, `catno` or `barcode`",
-        "status": 400
+      "barcodes": null,
+      "catno": "7243 8 55229 1 8",
+      "community": {
+        "have": null,
+        "want": null
       },
-      "feedbackRef": "azslEeYkRBH",
-      "feedbackToken": "v1.WyI0OTY3MjYxMDE3YjNjMzFkM2FmOGU5YWNkYjY2ZTY0YTg4YTQ1ZmFjMDdkZWUwOGUyYmVlOTMzNTQzZjVkZWNiIiwiZGlzY29ncy1jb20iLCJyZWxlYXNlcy9zZWFyY2giLDE3OTcxNjc3OTNd.MbdD5...",
-      "provider": "discogs-com",
-      "providerRequestId": "4e933bd3-7d2a-46ba-8d7a-1f3bd21d31a2",
-      "workflowRunId": "4e933bd3-7d2a-46ba-8d7a-1f3bd21d31a2"
+      "country": null,
+      "cover_image_url": null,
+      "format_details": [
+        {
+          "descriptions": [
+            "LP"
+          ],
+          "name": "Vinyl",
+          "qty": null,
+          "text": "Gatefold, First Pressing"
+        }
+      ],
+      "formats": [
+        "Vinyl"
+      ],
+      "genres": null,
+      "id": 21491,
+      "labels": [
+        "Parlophone"
+      ],
+      "master_id": null,
+      "master_url": null,
+      "resource_url": null,
+      "styles": null,
+      "thumbnail_url": "https://i.discogs.com/2ZtrNVDAL-Zh1IZ6MtN95rPSJaGuckVqh9XiffNOSes/rs:fit/g:sm/q:40/h:300/w:300/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTQ5NTA3/OTgtMTM4ODY...",
+      "title": "Radiohead - OK Computer",
+      "type": "master",
+      "url": "https://www.discogs.com/master/21491-Radiohead-OK-Computer",
+      "year": 1997
     }
   ],
-  "creditsCost": 0
+  "source_url": "https://www.discogs.com/search?artist=Radiohead&type=all&page=1&limit=25"
 }
 ```
 
@@ -141,18 +190,22 @@ Real response for the request above, trimmed: lists keep their first item and lo
 
 | Field | Meaning |
 |---|---|
-| `alexandria[].alexandriaId` | Unique alphanumeric identifier for the execution record. |
-| `alexandria[].capability` | Name of the invoked operation, such as releases/search. |
-| `alexandria[].error.code` | Machine-readable error identifier indicating the cause of failure. |
-| `alexandria[].error.message` | Text description explaining why the input was rejected and which fields are required. |
-| `alexandria[].error.status` | HTTP status code integer representing the error state. |
-| `alexandria[].provider` | Identifier string for the upstream data provider. |
-| `alexandria[].workflowRunId` | UUID tracking the specific workflow execution instance. |
+| `count` | Number of results returned in the current page. |
+| `pagination.page` | Current page number in the paginated result set. |
+| `pagination.total` | Total number of records matching the query parameters. |
+| `results[].id` | Unique Discogs identifier for the entry, passed to detail endpoints. |
+| `results[].type` | The entity type of the result, such as master, release, artist, or label. |
+| `results[].title` | Title of the entry, typically formatted as artist - title for releases and masters. |
+| `results[].year` | Four-digit release year as an integer. |
+| `results[].formats[]` | Media formats associated with the entry, such as Vinyl, CD, or LP. |
+| `results[].labels[]` | Record labels credited on the release. |
+| `results[].thumbnail_url` | Direct URL to a 300x300 pixel thumbnail image of the release cover. |
 
 ### Notes
 
-- Requests must supply at least one of query, artist, release_title, track, label, catno, or barcode; passing an empty request results in a 400 error.
-- Results are paginated using 1-based page numbers via page and page sizes between 1 and 100 via per_page.
+- Pagination is configured via `page` (1-based) and `per_page` (accepts values between 1 and 100).
+- Filter by specific entity kinds using the `type` parameter, or leave it omitted to search across all entity categories.
+- Retrieve full metadata for specific results by passing `results[].id` to [discogs/release](/apis/discogs/release) or [discogs/master](/apis/discogs/master).
 - Data comes from Discogs and is returned as the source publishes it.
 
 ### Pricing

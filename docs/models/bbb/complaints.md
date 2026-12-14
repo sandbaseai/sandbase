@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/bbb/complaints` with the body above m
 
 ## Details
 
-One page (10) of the public complaint history for a BBB business identified by profile URL or bbb_id + business_id: complaint type, status, date, redacted text and business/consumer responses, with per-type and per-status counts, optional type/status filters, and the profile's complaint totals (all, closed in 3 years, closed in 12 months).
+The BBB Complaints API returns paginated public complaint records and aggregate dispute metrics for a business listed on the Better Business Bureau. It requires either a full BBB business profile URL or a combination of bbb_id and business_id. The response provides complaint text, resolution statuses, business responses, and summary counts for the past 12 months and 3 years.
 
-### When to use
+### Use cases
 
-One page (10) of the public complaint history for a BBB business identified by profile URL or bbb_id + business_id: complaint type, status, date, redacted text and business/consumer responses, with per-type and per-status counts, optional type/status filters, and the profile's complaint totals (all, closed in 3 years, closed in 12 months).
+- Evaluating vendor reliability and dispute resolution history before signing supplier contracts.
+- Auditing recurring customer service or product defect complaints filed against specific competitors.
+- Tracking longitudinal dispute trends by monitoring complaint counts over 12-month and 3-year windows.
+- Filtering consumer complaints by specific issue categories or resolution statuses for brand risk assessments.
 
 ### Request
 
@@ -77,7 +80,7 @@ One page (10) of the public complaint history for a BBB business identified by p
 curl -X POST "https://api.sandbase.ai/v1/api/bbb/complaints" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"bbb_id": "0825", "business_id": "90019908"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -96,25 +99,59 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "complaints": [
-    {
-      "id": "<id>",
-      "type": "<type>",
-      "status": "<status>",
-      "date": "<date>",
-      "text": "<text>",
-      "responses": []
-    }
-  ]
+  "applied_filters": {
+    "status": null,
+    "type": null
+  },
+  "bbb_id": "0825",
+  "business_id": "90019908",
+  "complaints": [],
+  "complaints_summary": {
+    "closed_past_12_months": 0,
+    "closed_past_3_years": 0,
+    "total": 0
+  },
+  "count": 0,
+  "filters": {
+    "status": [],
+    "type": []
+  },
+  "has_more": false,
+  "name": "Fiducia Roofing & Restoration",
+  "observed_at_ms": 1797262232274,
+  "page": 1,
+  "page_size": 10,
+  "rating": null,
+  "source_url": "https://www.bbb.org/us/tx/austin/profile/roofing-contractors/fiducia-roofing-restoration-0825-90019908/complaints?page=1",
+  "total_found": 0,
+  "total_hidden": 0,
+  "total_pages": 0
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `complaints_summary.total` | Total count of complaints recorded on the profile across all time. |
+| `complaints_summary.closed_past_12_months` | Number of complaints closed within the last 12 months. |
+| `complaints_summary.closed_past_3_years` | Number of complaints closed within the last 3 years. |
+| `page` | Current page number of the returned results. |
+| `page_size` | Maximum number of complaint records returned per page (fixed at 10). |
+| `total_pages` | Total number of complaint pages available for the business. |
+| `source_url` | Direct URL to the business's public complaints page on bbb.org. |
+| `observed_at_ms` | Unix timestamp in milliseconds when the complaint data was recorded. |
+
 ### Notes
 
+- Businesses can be identified by passing either a profile url or both bbb_id and business_id, which can be discovered using [bbb/search](/apis/bbb/search).
+- Results return up to 10 complaints per page sorted newest first, with pagination supported up to page 100.
+- Queries can be filtered by complaint_type and status using slugs provided in the filters object.
+- When a business has no complaint history, complaints is empty and summary values evaluate to 0.
 - Data comes from BBB and is returned as the source publishes it.
 
 ### Pricing

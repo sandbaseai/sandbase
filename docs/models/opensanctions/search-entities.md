@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/opensanctions/search-entities` with t
 
 ## Details
 
-Search OpenSanctions entities (people, companies, vessels, ...) by name with optional topic, country, dataset, schema and sanctions-program filters. Returns one page of 25 results with the total count, the facet counts the site shows (topics, datasets, countries) and an offset continuation.
+The OpenSanctions Search Entities API searches across global sanctions lists, politically exposed persons (PEPs), and watchlists. It accepts an optional free-text name query alongside structural filters such as countries, datasets, topics, entity schema, and program codes. Responses contain a paginated list of matching entities, aggregate facet counts, and pagination continuation tokens.
 
-### When to use
+### Use cases
 
-Start here to find an entity_id for get_entity, or to browse a dataset or program with filters only (no q).
+- Look up a target entity's unique identifier to fetch full profile details with the get_entity API.
+- Screen counterparty names against specific sanction topics and export control lists.
+- Filter entities by country codes and schema types to inspect exposure in specific jurisdictions.
+- Browse all listed entities within a specific sanctions program without providing a name query.
 
 ### Request
 
@@ -78,7 +81,7 @@ Start here to find an entity_id for get_entity, or to browse a dataset or progra
 curl -X POST "https://api.sandbase.ai/v1/api/opensanctions/search-entities" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"q": "Vladimir Putin", "topics": ["sanction"]}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -98,37 +101,37 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "api_equivalent_url": "https://api.opensanctions.org/search/default?q=Vladimir%20Putin&topics=sanction",
-  "data_current_as_of": "2026-10-04T17:41:04",
+  "data_current_as_of": "2026-12-14T12:44:48",
   "facets": {
     "countries": [
       {
-        "count": 496,
+        "count": 344,
         "id": "ru",
         "label": "Russia"
       }
     ],
     "datasets": [
       {
-        "count": 482,
-        "id": "ua_nsdc_sanctions",
-        "label": "Ukraine NSDC State Register of Sanctions"
+        "count": 333,
+        "id": "ru_acf_bribetakers",
+        "label": "ACF List of War Enablers"
       }
     ],
     "topics": [
       {
-        "count": 472,
+        "count": 343,
         "id": "poi",
         "label": "Person of interest"
       }
     ]
   },
   "next_continuation": "25",
-  "observed_at_ms": 1791150978072,
+  "observed_at_ms": 1797263116981,
   "offset": 0,
   "page_size": 25,
   "results": [
@@ -146,12 +149,31 @@ Example response published by the data provider, trimmed: lists keep their first
     }
   ],
   "source_url": "https://www.opensanctions.org/search/?q=Vladimir+Putin&topics=sanction",
-  "total": 503
+  "total": 349
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `total` | The total number of entities matching the search and filter criteria. |
+| `offset` | The current item offset index for the returned page of results. |
+| `page_size` | The number of entity records returned in the current page, which defaults to 25. |
+| `next_continuation` | The continuation token to supply in the subsequent request to retrieve the next page. |
+| `facets.countries[].id` | The lowercase country code identifying a matched jurisdiction facet. |
+| `facets.countries[].count` | The aggregate number of matching records associated with the specified country code. |
+| `results[].entity_id` | The unique identifier for the entity, usable with [opensanctions/get-entity](/apis/opensanctions/get-entity). |
+| `results[].name` | The primary recorded display name of the entity. |
+| `results[].schema_label` | The FollowTheMoney schema classification of the entity, such as Person or Company. |
+| `results[].topic_labels` | Array of human-readable topic labels assigned to the entity, such as Sanctioned or PEP. |
+
 ### Notes
 
+- The query parameter `q` is optional if at least one filter (such as `topics`, `countries`, or `program_id`) is specified.
+- Array filter parameters (`countries`, `datasets`, and `topics`) are joined using AND logic; entities must match every specified element rather than any single one.
+- Paginate through results by passing the string value from `next_continuation` into the `continuation` parameter of the next request.
+- Use the returned `results[].entity_id` values to retrieve full profiles and property graphs via [opensanctions/get-entity](/apis/opensanctions/get-entity).
 - Data comes from OpenSanctions and is returned as the source publishes it.
 
 ### Pricing

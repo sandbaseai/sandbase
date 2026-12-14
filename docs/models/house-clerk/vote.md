@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/house-clerk/vote` with the body above
 
 ## Details
 
-One House roll call vote by congress, session and roll call number: question, legislation, type, result, date and time, totals by party and overall, and each member's recorded position keyed by Bioguide ID (optionally filtered by state, party or position). Read from the Clerk's roll call XML at /evs/{year}/roll{nnn}.xml; the year is derived from congress and session and cross-checked against the document.
+This API returns complete roll call vote details for a single U.S. House of Representatives vote, including overall outcomes, party breakdowns, and individual member positions. It requires either a combination of congress, session, and roll call number or a direct Clerk of the House vote URL. You can also filter the returned member list by party, state, or recorded position.
 
-### When to use
+### Use cases
 
-You know the congress, session and roll call number (for example from `votes` or from a clerk.house.gov/Votes/{year}{roll} URL) and want the full result with member positions. Use `member_vote` for a single member.
+- Auditing party loyalty and cross-party voting patterns on specific House legislation.
+- Retrieving full roll call records by parsing Clerk of the House vote or XML URLs.
+- Filtering vote results to view how a specific state's congressional delegation voted.
+- Displaying detailed vote breakdowns and official bill descriptions in legislative dashboards.
 
 ### Request
 
@@ -77,7 +80,7 @@ You know the congress, session and roll call number (for example from `votes` or
 curl -X POST "https://api.sandbase.ai/v1/api/house-clerk/vote" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"congress": 118, "roll": 10, "session_param": 2}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -96,71 +99,88 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "amendment_author": null,
   "amendment_num": null,
-  "bill_number": "HR1",
+  "bill_number": "HJRES98",
   "chamber": "U.S. House of Representatives",
-  "congress": 119,
-  "date": "2025-05-22",
-  "date_text": "22-May-2025",
-  "description": "One Big Beautiful Act",
+  "congress": 118,
+  "date": "2024-01-12",
+  "date_text": "12-Jan-2024",
+  "description": "Providing for congressional disapproval under chapter 8 of title 5, United States Code, of the rule submitted by the National Labor Relations Board relating ...",
   "filters": {
     "party": null,
     "position": null,
-    "state": "NY"
+    "state": null
   },
-  "legis_num": "H R 1",
+  "legis_num": "H J RES 98",
   "majority": "R",
-  "member_count": 432,
+  "member_count": 433,
   "members": [
     {
-      "bioguide_id": "C001067",
-      "member_url": "https://clerk.house.gov/Members/C001067",
-      "name": "Clarke (NY)",
+      "bioguide_id": "A000370",
+      "member_url": "https://clerk.house.gov/Members/A000370",
+      "name": "Adams",
       "party": "D",
       "role": "legislator",
-      "sort_name": "Clarke (NY)",
-      "state": "NY",
+      "sort_name": "Adams",
+      "state": "NC",
       "vote": "Nay"
     }
   ],
-  "observed_at_ms": 1791767761158,
-  "page_url": "https://clerk.house.gov/Votes/2025145",
+  "observed_at_ms": 1797262545897,
+  "page_url": "https://clerk.house.gov/Votes/2024010",
   "question": "On Passage",
   "result": "Passed",
-  "returned_count": 26,
-  "roll": 145,
-  "session": 1,
-  "source_url": "https://clerk.house.gov/evs/2025/roll145.xml",
-  "time": "6:54 AM",
-  "time_etz": "06:54",
+  "returned_count": 433,
+  "roll": 10,
+  "session": 2,
+  "source_url": "https://clerk.house.gov/evs/2024/roll010.xml",
+  "time": "10:46 AM",
+  "time_etz": "10:46",
   "totals": {
-    "nay": 214,
-    "not_voting": 2,
-    "present": 1,
-    "yea": 215
+    "nay": 177,
+    "not_voting": 50,
+    "present": 0,
+    "yea": 206
   },
   "totals_by_party": [
     {
-      "nay": 2,
-      "not_voting": 2,
+      "nay": 0,
+      "not_voting": 22,
       "party": "Republican",
-      "present": 1,
-      "yea": 215
+      "present": 0,
+      "yea": 198
     }
   ],
-  "vote_id": "2025145",
+  "vote_id": "2024010",
   "vote_type": "YEA-AND-NAY",
-  "year": 2025
+  "year": 2024
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `bill_number` | Standardized identifier of the legislation voted on, such as HJRES98. |
+| `result` | Official outcome of the roll call vote, such as Passed or Failed. |
+| `question` | Procedural question being decided by the vote, such as On Passage or On the Motion. |
+| `vote_type` | Clerk's classification of the vote mechanism, such as YEA-AND-NAY or RECORDED VOTE. |
+| `totals.yea` | Total count of affirmative votes cast across all voting members. |
+| `totals_by_party[].party` | Political party name corresponding to the aggregated vote counts in the group. |
+| `members[].bioguide_id` | Unique Biographical Directory of the United States Congress alphanumeric ID for the representative. |
+| `members[].vote` | Exact vote recorded by the member, such as Yea, Nay, Present, or Not Voting. |
+| `returned_count` | Number of member vote records returned in the members array after applying filters. |
+
 ### Notes
 
+- You must provide either the 'url' parameter (accepting URLs in clerk.house.gov/Votes/{year}{roll} or clerk.house.gov/evs/{year}/roll{roll}.xml format) or all three of 'congress', 'session_param', and 'roll'.
+- Filtering by 'position' requires exact string matches matching the vote type: use 'Yea'/'Nay' for yea-and-nay votes and 'Aye'/'No' for recorded votes.
+- To look up the voting record of an individual representative rather than the entire chamber, use [house-clerk/member-vote](/apis/house-clerk/member-vote).
 - Data comes from House Clerk and is returned as the source publishes it.
 
 ### Pricing

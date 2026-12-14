@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/ofac/records-changes` with the body a
 
 ## Details
 
-The publisher's delta for one publication (GET /changes/{publicationID}, a 302 to the DeltaFile 1.0 XML on S3; publication ids come from `publications` or `source_status`), parsed into records: entity@action `add` (a full record), `drop` (the record as it was, `delisted: true`) and, for an entity without an action attribute, `change` with the changed children listed in `changes` (element, id, action add / change / drop, value) and a partial record built from those children; fetch `records_get` for the full current record of an change. `counts` gives entity-level and element-level action totals (the element-level counts are the ones OFAC's delta statistics quote). Fails with not_found when the service has no delta for the id (it answers 400 'Could not retrieve delta').
+This endpoint returns the parsed record-level changes and summary statistics for a specific OFAC sanctions publication delta. It requires a `publication_id`, which can be supplied as a numeric ID or a publication delta path. It structures all additions, updates, and removals published in that release.
 
-### When to use
+### Use cases
 
-Apply OFAC's own change history publication by publication instead of diffing snapshots.
+- Incrementally sync a local sanctions database after a new publication without downloading full data snapshots.
+- Audit specific delisting and addition events associated with a known OFAC publication notice.
+- Identify modified child attributes, such as added IDs or updated aliases, across existing sanctioned entities.
+- Monitor official element-level change statistics to confirm processing accuracy against OFAC's release notes.
 
 ### Request
 
@@ -226,8 +229,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `publication_id` | The unique numeric identifier of the OFAC publication release. |
+| `published_at` | The ISO 8601 timestamp with timezone indicating when the delta was officially published. |
+| `delta_name` | The filename of the underlying XML delta file processed for this publication. |
+| `counts.elements` | Object containing the counts of individual modified attributes across add, remove, and update operations. |
+| `counts.entities` | Object containing the counts of whole entities added, removed, or updated in the publication. |
+| `records[].action` | The action applied to the record, such as add, drop, or change. |
+| `records[].changes` | A list of specific child elements modified when the entity action is change. |
+| `records[].source_id` | The internal OFAC identifier for the specific sanctioned entity. |
+| `records[].record.delisted` | Boolean flag indicating if the entity has been delisted, set to true on drop actions and null otherwise. |
+| `records[].record.identifiers[].value` | The string value for a document or identifier, such as a passport number or national ID. |
+
 ### Notes
 
+- Publication identifiers can be discovered via [ofac/publications](/apis/ofac/publications) or [ofac/source-status](/apis/ofac/source-status).
+- The `publication_id` parameter accepts either a bare numeric ID (such as `"1045"`) or a direct URL path (such as `"/changes/1045"`).
+- For records with an action of `change`, the payload includes only modified attributes; retrieve the complete profile using [ofac/record](/apis/ofac/record).
+- The endpoint returns a 404 error if the service has no delta available for the provided publication ID.
 - Data comes from OFAC Sanctions and is returned as the source publishes it.
 
 ### Pricing

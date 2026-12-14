@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "particle/people-external-links", "id": "<id>"}'
+  -d '{"model": "particle/people-external-links", "id": "ryan-day"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('particle/people-external-links', {'id': '<id>'})
+result = SandBase().run('particle/people-external-links', {'id': 'ryan-day'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("particle/people-external-links", {
-  "id": "<id>"
+  "id": "ryan-day"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "particle/people-external-links", sandbase.Params{
-	"id": "<id>",
+	"id": "ryan-day",
 })
 ```
 
@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/particle/people-external-links` with 
 
 ## Details
 
-Every known third-party profile of the person: LinkedIn, Wikipedia, social accounts, each with its identifier and URL. All of them when limit is omitted.
+The Particle People External Links API returns third-party profile links and account identifiers for a specified person, covering platforms like LinkedIn, Wikipedia, and social media. Requests require the person's slug, knowledge-graph entity slug, or encoded person ID, with optional pagination parameters. If no limit is set, the endpoint returns all known external links.
 
-### When to use
+### Use cases
 
-Use to get a person's LinkedIn or social handles. The reverse, handle to person, is entities/lookup.
+- Find a podcast guest's official LinkedIn profile or X handle for pre-interview research.
+- Enrich an internal CRM or executive contact database with verified social media profile URLs.
+- Display active social media links on a public profile page for a podcast host or speaker.
+- Verify the digital footprint and platform handles associated with a knowledge-graph entity.
 
 ### Request
 
@@ -77,7 +80,7 @@ Use to get a person's LinkedIn or social handles. The reverse, handle to person,
 curl -X POST "https://api.sandbase.ai/v1/api/particle/people-external-links" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"id": "<id>"}'
+  -d '{"id": "ryan-day"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -92,23 +95,43 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": [
     {
-      "platform": {},
-      "identifier": "<identifier>",
-      "url": "<url>",
-      "attributes": []
+      "identifier": "day.ryan",
+      "platform": {
+        "display_name": "Instagram",
+        "name": "instagram",
+        "type": "social_profile"
+      },
+      "url": "https://www.instagram.com/day.ryan/"
     }
-  ]
+  ],
+  "has_more": false
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data[]` | An array of external profile records associated with the specified person. |
+| `data[].identifier` | The platform-specific account handle or path fragment identifying the person. |
+| `data[].platform` | An object describing the external service or platform hosting the profile. |
+| `data[].platform.display_name` | The human-readable label for the platform, such as 'LinkedIn' or 'X (Twitter)'. |
+| `data[].platform.name` | The machine-readable identifier for the platform, formatted as lowercase text. |
+| `data[].platform.type` | The category classification of the external profile, such as 'social_profile'. |
+| `data[].url` | The complete, direct HTTPS URL leading to the person's third-party profile. |
+| `has_more` | A boolean indicating whether additional external link records exist beyond the current page. |
+
 ### Notes
 
+- Identify target people using their recommended person slug, knowledge-graph entity slug, or encoded ID.
+- Pagination is managed via `limit` and an opaque `cursor` string; omit `limit` to retrieve all external links in one call.
+- To resolve a specific social handle back to a person entity, query [particle/entities-lookup](/apis/particle/entities-lookup).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

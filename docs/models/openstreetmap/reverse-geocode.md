@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/openstreetmap/reverse-geocode` with t
 
 ## Details
 
-Reverse-geocode a coordinate with Nominatim (`GET nominatim.openstreetmap.org/reverse`, jsonv2): the nearest place at the requested `zoom` (18 building, 16 street, 14 suburb, 10 city, 3 country) with its OSM type/id, address and bounding box. Give `lat` and `lon`, or a pasted Nominatim reverse URL in `url`. One Nominatim request per call; the output carries the ODbL `attribution`.
+This API performs reverse geocoding to resolve a geographic coordinate into an OpenStreetMap place and address. It accepts latitude and longitude coordinates, an optional zoom level from 0 to 18 to control granularity, or a raw Nominatim reverse URL. Responses include structured address components, bounding box coordinates, and OpenStreetMap identifiers.
 
-### When to use
+### Use cases
 
-You have a lat/lon and need the OSM object and address there.
+- Identify the city, region, and country associated with a device's GPS fix.
+- Resolve delivery pickup coordinates to a street address or building.
+- Retrieve OpenStreetMap relation or way IDs from coordinates to query detailed element tags.
+- Display localized place names and administrative boundaries on a mapping dashboard.
 
 ### Request
 
@@ -75,7 +78,7 @@ You have a lat/lon and need the OSM object and address there.
 curl -X POST "https://api.sandbase.ai/v1/api/openstreetmap/reverse-geocode" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"lat": -30.0325, "lon": -51.2304, "zoom": 10}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -92,14 +95,14 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "attribution": "Data © OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
   "lat": -30.0325,
   "lon": -51.2304,
-  "observed_at_ms": 1790759164651,
+  "observed_at_ms": 1797262638478,
   "place": {
     "address": {
       "ISO3166-2-lvl4": "BR-RS",
@@ -146,8 +149,25 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `attribution` | The OpenStreetMap copyright and Open Database License (ODbL) notice applicable to the returned data. |
+| `observed_at_ms` | Unix timestamp in milliseconds recording when the reverse geocode was processed. |
+| `place.display_name` | The full, comma-separated formatted address label for the resolved location. |
+| `place.address.country_code` | Two-letter ISO 3166-1 country code in lowercase. |
+| `place.boundingbox` | An object containing the north, south, east, and west geographic coordinate limits of the place. |
+| `place.osm_id` | The integer OpenStreetMap identifier for the matching spatial feature. |
+| `place.osm_type` | The OpenStreetMap element type, such as 'node', 'way', or 'relation'. |
+| `place.extratags` | A key-value map of supplementary metadata from OpenStreetMap, such as administrative levels, Wikidata IDs, or population statistics. |
+| `source_url` | The upstream Nominatim query URL used to retrieve the location details. |
+
 ### Notes
 
+- The `zoom` parameter accepts values from 0 (country level) to 18 (building level), controlling the scale of the matched place.
+- You can supply a full Nominatim URL in the `url` parameter instead of specifying `lat`, `lon`, and `zoom` individually.
+- To look up coordinates from a text address instead, use the [openstreetmap/geocode](/apis/openstreetmap/geocode) endpoint, or fetch raw feature details using [openstreetmap/get-element](/apis/openstreetmap/get-element).
 - Data comes from OpenStreetMap and is returned as the source publishes it.
 
 ### Pricing

@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "successfactors/search-jobs", "career_site": "https://jobs"}'
+  -d '{"model": "successfactors/search-jobs", "career_site": "https://jobs.fraunhofer.de/"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('successfactors/search-jobs', {'career_site': 'https://jobs'})
+result = SandBase().run('successfactors/search-jobs', {'career_site': 'https://jobs.fraunhofer.de/'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("successfactors/search-jobs", {
-  "career_site": "https://jobs"
+  "career_site": "https://jobs.fraunhofer.de/"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "successfactors/search-jobs", sandbase.Params{
-	"career_site": "https://jobs",
+	"career_site": "https://jobs.fraunhofer.de/",
 })
 ```
 
@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/successfactors/search-jobs` with the 
 
 ## Details
 
-Search one SuccessFactors career site's open postings through its own /search/ page: keyword, location text and the site's facet filters (country, city, custom fields as each site exposes them), the site's page of results (25 on most sites) with offset paging and the total. Rows carry title, job id, URL, location, posted date, department and facility when the site lists them, plus every listed field with its label. Sites whose search results render only in the browser (newer Career Site Builder widget) are searched through their sitemap instead (title null, URL words matched).
+This API searches open job postings hosted on an employer's SAP SuccessFactors career site. It accepts a career site URL alongside optional keyword, location, facet filter, locale, and pagination offset parameters. It returns matching job listings with metadata, available facet filters, and pagination offsets.
 
-### When to use
+### Use cases
 
-Start here with any career-site URL running on SAP SuccessFactors / jobs2web (rmkcdn.successfactors.com assets, /job/{slug}/{id}/ posting URLs). Read `facets` for filterable fields, page with next_offset, then call get_job with a row's url (or career_site + job_id) for the full description.
+- Indexing all active job listings from an employer's SuccessFactors career site.
+- Searching open roles by location and keyword to monitor hiring demand in specific regions.
+- Discovering employer-specific facet filters such as entry levels or business departments.
+- Collecting job IDs and listing URLs to feed into detailed job description extraction pipelines.
 
 ### Request
 
@@ -80,7 +83,7 @@ Start here with any career-site URL running on SAP SuccessFactors / jobs2web (rm
 curl -X POST "https://api.sandbase.ai/v1/api/successfactors/search-jobs" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"career_site": "https://jobs"}'
+  -d '{"career_site": "https://jobs.fraunhofer.de/"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -98,7 +101,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -119,37 +122,55 @@ Example response published by the data provider, trimmed: lists keep their first
   "jobs": [
     {
       "department": null,
-      "facility": "IBP - Bauphysik",
+      "facility": "IOSB - Optronik, Systemtechnik und Bildauswertung",
       "fields": [
         {
           "key": "shifttype",
           "label": "Arbeitsort",
-          "value": "Stuttgart"
+          "value": "Ettlingen"
         }
       ],
-      "job_id": "1435740733",
+      "job_id": "1439002733",
       "last_modified": null,
-      "location": "Stuttgart",
+      "location": "Ettlingen",
       "posted_text": null,
-      "slug_text": "Stuttgart Studentische Hilfskräfte für den Bereich Hygrothermik 70569",
-      "title": "Studentische Hilfskräfte für den Bereich Hygrothermik",
-      "url": "https://jobs.fraunhofer.de/job/Stuttgart-Studentische-Hilfskr%C3%A4fte-f%C3%BCr-den-Bereich-Hygrothermik-70569/1435740733/"
+      "slug_text": "Ettlingen Wissenschaftler im Bereich Festkörperlaser (all genders) 76275",
+      "title": "Wissenschaftler im Bereich Festkörperlaser (all genders)",
+      "url": "https://jobs.fraunhofer.de/job/Ettlingen-Wissenschaftler-im-Bereich-Festk%C3%B6rperlaser-%28all-genders%29-76275/1439002733/"
     }
   ],
   "layout": "table",
   "locale": null,
   "location": "",
   "next_offset": 25,
-  "observed_at_ms": 1791538986703,
+  "observed_at_ms": 1797262567336,
   "offset": 0,
   "query": "",
   "source": "search_page",
-  "total": 758
+  "total": 724
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `total` | The total number of open job postings matching the query criteria across the career site. |
+| `next_offset` | The integer offset to pass in the next request to fetch the subsequent page of results. |
+| `facets[].field` | The filter key name (such as customfield1) accepted by the filters request parameter. |
+| `facets[].label` | The human-readable display label for the facet filter as shown on the career site. |
+| `jobs[].job_id` | The unique numeric or alphanumeric identifier for the job posting on the platform. |
+| `jobs[].title` | The job listing title displayed on the career portal, or null on sitemap-fallback sites. |
+| `jobs[].url` | The full web URL pointing directly to the job posting. |
+| `jobs[].location` | The primary workplace city or location specified for the role. |
+| `jobs[].fields[].value` | The text value assigned to a custom attribute listed on the job card. |
+
 ### Notes
 
+- Pagination is offset-based; provide `offset: 0` for the first request and use the returned `next_offset` value for subsequent pages.
+- The `career_site` parameter accepts base domain URLs, search page URLs with existing query strings, or direct job posting links.
+- Pass a listing's `url` or `job_id` to [successfactors/get-job](/apis/successfactors/get-job) to retrieve the complete job description text and unparsed posting data.
+- Career sites backed by client-side widgets fall back to sitemap search, which leaves `title` null and does not support the `filters` parameter.
 - Data comes from SuccessFactors Jobs and is returned as the source publishes it.
 
 ### Pricing

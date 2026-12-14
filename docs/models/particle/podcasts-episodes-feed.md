@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/particle/podcasts-episodes-feed` with
 
 ## Details
 
-Episodes that reached the milestone since the cursor, in ingestion order, with a cursor to poll again.
+The Particle Podcasts Episodes Feed delivers an ordered, resumable stream of podcast episodes as they reach specific ingestion milestones. Callers must supply at least one filter criterion—such as show IDs, topic paths, or a popularity threshold—to restrict the feed scope. Subsequent requests use an opaque cursor to fetch only new or newly processed episodes since the previous check.
 
-### When to use
+### Use cases
 
-Use to poll for new episodes of a set of shows or topics as they are transcribed: a resumable, strictly ordered pull. A filter is required. For a one-off list by date use podcasts/episodes/list.
+- Polling for new episodes from a selected set of up to 100 podcast shows as soon as transcripts are available.
+- Streaming newly transcribed audio across specific topic taxonomies to trigger downstream NLP workflows.
+- Ingesting fresh episodes from top-percentile podcasts in real time for content monitoring systems.
+- Embedding transcripts and segment metadata incrementally as episodes reach full processing completion.
 
 ### Request
 
@@ -78,7 +81,7 @@ Use to poll for new episodes of a set of shows or topics as they are transcribed
 curl -X POST "https://api.sandbase.ai/v1/api/particle/podcasts-episodes-feed" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"podcast_ids": "1T88vwYCcGD71j6IkLI3SQ"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -98,42 +101,30 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "data": [
-    {
-      "id": "<id>",
-      "slug": "<slug>",
-      "title": "<title>",
-      "description": "<description>",
-      "published_at": "<published_at>",
-      "duration_seconds": 0,
-      "explicit": false,
-      "has_transcript": false,
-      "language": "<language>",
-      "episode_number": 0,
-      "image_url": "<image_url>",
-      "url": "<url>",
-      "audio_url": "<audio_url>",
-      "podcast": {},
-      "speakers": [],
-      "topics": [],
-      "segments": [],
-      "clips": [],
-      "transcript": {},
-      "videos": [],
-      "clip_count": 0,
-      "entity_count": 0,
-      "segment_count": 0
-    }
-  ]
+  "cursor": "MTc5NzI2MjY4NjY4NzQ0Nzo",
+  "data": [],
+  "has_more": false
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `cursor` | An opaque string used to retrieve the next batch of episodes in chronological ingestion order. |
+| `data` | An array of episode objects that reached the specified milestone since the provided cursor or timestamp. |
+| `has_more` | A boolean indicating whether additional records are available to fetch immediately. |
+
 ### Notes
 
+- At least one filter (`podcast_ids`, `topic_ids`, or `popularity_threshold`) must be included in the request, covering at most 100 shows total.
+- When polling with a returned `cursor`, all original filter parameters must be retained across requests.
+- If no episodes match during the polling window, `data` returns an empty array with `has_more` set to `false` and a fresh `cursor` for subsequent checks.
+- For one-off static lookups by date rather than an ingestion-ordered stream, use [particle/podcasts-episodes-list](/apis/particle/podcasts-episodes-list).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

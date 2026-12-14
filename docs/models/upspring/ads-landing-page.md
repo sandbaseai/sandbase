@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "upspring/ads-landing-page", "id": "<id>"}'
+  -d '{"model": "upspring/ads-landing-page", "id": "d2aa11f0e3baccbb"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('upspring/ads-landing-page', {'id': '<id>'})
+result = SandBase().run('upspring/ads-landing-page', {'id': 'd2aa11f0e3baccbb'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("upspring/ads-landing-page", {
-  "id": "<id>"
+  "id": "d2aa11f0e3baccbb"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "upspring/ads-landing-page", sandbase.Params{
-	"id": "<id>",
+	"id": "d2aa11f0e3baccbb",
 })
 ```
 
@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/upspring/ads-landing-page` with the b
 
 ## Details
 
-{data: page}: the page, the ads that point at it, same-type pages from other brands and similar pages from other advertisers.
+The Upspring Ads Landing Page API retrieves detailed metadata, screenshots, and associated ad IDs for a specific advertising landing page. It requires a landing page ID and accepts an optional list of country codes to filter comparative pages. The response includes the page details along with comparable landing pages of the same type or from competing advertisers.
 
-### When to use
+### Use cases
 
-Use for one landing page in full, with comparable pages from other brands.
+- Audit the complete visual design and ad copy destination for an individual competitor's landing page.
+- Identify which active ads are driving traffic to a specific destination URL.
+- Compare desktop and mobile landing page layouts across multiple advertisers within the same industry vertical.
+- Benchmark an advertiser's traffic share and landing page classification against comparable pages in target countries.
 
 ### Request
 
@@ -76,7 +79,7 @@ Use for one landing page in full, with comparable pages from other brands.
 curl -X POST "https://api.sandbase.ai/v1/api/upspring/ads-landing-page" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"id": "<id>"}'
+  -d '{"id": "d2aa11f0e3baccbb"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -90,28 +93,139 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": {
-    "page_id": "<page_id>",
-    "advertiser": {},
-    "url": "<url>",
-    "title": "<title>",
-    "page_type": {},
-    "traffic_share": 0,
-    "active_ad_count": 0,
-    "screenshots": {},
-    "ad_ids": [],
-    "same_type_other_brands": [],
-    "similar_from_other_advertisers": []
+    "active_ad_count": 427,
+    "ad_ids": [
+      "049ad8e19e79"
+    ],
+    "advertiser": {
+      "advertiser_id": "335963307560",
+      "logo_url": "https://storage.googleapis.com/the-core-assets/the-core/brand/335963307560/profile.jpg",
+      "name": "AliExpress",
+      "vertical": "marketplace",
+      "vertical_label": "Marketplace"
+    },
+    "captured_at": "2026-11-05T14:59:40.960Z",
+    "destination_type": null,
+    "display_url": "aliexpress.com",
+    "fetched_at": "2026-11-05T14:58:54.120Z",
+    "is_active": true,
+    "page_id": "d2aa11f0e3baccbb",
+    "page_type": {
+      "id": "the_homepage",
+      "label": "Homepage"
+    },
+    "same_type_other_brands": [
+      {
+        "active_ad_count": 1,
+        "advertiser": {
+          "advertiser_id": "102252608085918",
+          "logo_url": null,
+          "name": "Loja Uiclap",
+          "vertical": "marketplace",
+          "vertical_label": "Marketplace"
+        },
+        "captured_at": "2026-11-23T09:44:56.341Z",
+        "destination_type": null,
+        "display_url": "loja.uiclap.com",
+        "fetched_at": "2026-11-23T09:44:39.553Z",
+        "is_active": true,
+        "page_id": "2c95778256c555fd",
+        "page_type": {
+          "id": "the_homepage",
+          "label": "Homepage"
+        },
+        "screenshots": {
+          "desktop": {
+            "full_url": "https://storage.googleapis.com/the-core-assets/the-core/lps/393aedf1f4a2/clean-desktop-full.jpg",
+            "preview_url": "https://storage.googleapis.com/the-core-assets/the-core/lps/393aedf1f4a2/clean-desktop-preview.jpg"
+          },
+          "mobile": {
+            "full_url": "https://storage.googleapis.com/the-core-assets/the-core/lps/393aedf1f4a2/mobile-full.jpg",
+            "preview_url": "https://storage.googleapis.com/the-core-assets/the-core/lps/393aedf1f4a2/mobile-preview.jpg"
+          }
+        },
+        "title": "Home 🕮 Loja UICLAP",
+        "traffic_share": 1,
+        "url": "http://loja.uiclap.com/"
+      }
+    ],
+    "screenshots": {
+      "desktop": {
+        "full_url": "https://storage.googleapis.com/the-core-assets/the-core/lps/335933c18bd5/clean-desktop-full.jpg",
+        "preview_url": "https://storage.googleapis.com/the-core-assets/the-core/lps/335933c18bd5/clean-desktop-preview.jpg"
+      },
+      "mobile": {
+        "full_url": "https://storage.googleapis.com/the-core-assets/the-core/lps/335933c18bd5/mobile-full.jpg",
+        "preview_url": "https://storage.googleapis.com/the-core-assets/the-core/lps/335933c18bd5/mobile-preview.jpg"
+      }
+    },
+    "similar_from_other_advertisers": [
+      {
+        "active_ad_count": 1,
+        "advertiser": {
+          "advertiser_id": "102252608085918",
+          "logo_url": null,
+          "name": "Loja Uiclap",
+          "vertical": "marketplace",
+          "vertical_label": "Marketplace"
+        },
+        "captured_at": "2026-11-23T09:44:56.341Z",
+        "destination_type": null,
+        "display_url": "loja.uiclap.com",
+        "fetched_at": "2026-11-23T09:44:39.553Z",
+        "is_active": true,
+        "match": "same_industry_same_type",
+        "page_id": "2c95778256c555fd",
+        "page_type": {
+          "id": "the_homepage",
+          "label": "Homepage"
+        },
+        "screenshots": {
+          "desktop": {
+            "full_url": "https://storage.googleapis.com/the-core-assets/the-core/lps/393aedf1f4a2/clean-desktop-full.jpg",
+            "preview_url": "https://storage.googleapis.com/the-core-assets/the-core/lps/393aedf1f4a2/clean-desktop-preview.jpg"
+          },
+          "mobile": {
+            "full_url": "https://storage.googleapis.com/the-core-assets/the-core/lps/393aedf1f4a2/mobile-full.jpg",
+            "preview_url": "https://storage.googleapis.com/the-core-assets/the-core/lps/393aedf1f4a2/mobile-preview.jpg"
+          }
+        },
+        "title": "Home 🕮 Loja UICLAP",
+        "traffic_share": 1,
+        "url": "http://loja.uiclap.com/"
+      }
+    ],
+    "title": "AliExpress - Affordable Chinese Stores & Free Shipping - Online Shopping",
+    "traffic_share": 0.5030457,
+    "url": "http://www.aliexpress.com/"
   }
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data.page_id` | Unique identifier of the analyzed landing page. |
+| `data.active_ad_count` | Total count of active advertisements currently directing traffic to this landing page. |
+| `data.ad_ids[]` | Identifier string for an ad that directs traffic to this page. |
+| `data.advertiser.name` | Brand or entity name associated with the landing page. |
+| `data.page_type.id` | Classification key denoting the layout or function of the page, such as homepage. |
+| `data.traffic_share` | Proportion of the advertiser's total ad-driven traffic received by this landing page, expressed as a decimal. |
+| `data.screenshots.desktop.full_url` | URL pointing to the full-length desktop capture image of the landing page. |
+| `data.same_type_other_brands[].page_id` | Landing page ID for a page of the same category operated by a different brand. |
+| `data.similar_from_other_advertisers[].match` | Criterion defining the similarity between this competitor's page and the queried page. |
+
 ### Notes
 
+- The required `id` parameter corresponds to a `page_id` obtained from [upspring/ads-landing-pages](/apis/upspring/ads-landing-pages) or an ad's `landing_page.id` from [upspring/ads-detail](/apis/upspring/ads-detail).
+- The `countries` parameter accepts a comma-separated list of ISO country codes (such as `US` or `US,GB`) to restrict comparison pages to specific regions without affecting the main page output.
+- Timestamp fields such as `captured_at` and `fetched_at` are provided in ISO 8601 UTC format.
 - Data comes from Upspring and is returned as the source publishes it.
 
 ### Pricing

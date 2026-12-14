@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/yahoo-auctions-jp/item` with the body
 
 ## Details
 
-One Yahoo! Auctions listing by auction id or listing URL: title, status (open|closed), current/final price, buy-now price, bids, times, condition, description, images, category and brand paths, seller profile and rating, shipping methods and payment options. Optionally adds the shipping fee table for a destination prefecture and related listings.
+The Yahoo Auctions Japan Item API returns detailed metadata for a single Yahoo! Auctions listing using either an auction ID or a listing URL. It provides auction status, bid metrics, initial and buy-now prices, item condition, descriptions in HTML and plain text, images, seller details, and shipping configurations. You can optionally request related listings and destination-specific shipping fee calculations.
 
-### When to use
+### Use cases
 
-Full detail for an auction id from search or a pasted auctions.yahoo.co.jp / page.auctions.yahoo.co.jp listing URL.
+- Retrieve complete listing descriptions, condition ratings, and high-resolution images for items found via search.
+- Monitor final prices, bidder counts, and auction close status for market price research.
+- Verify seller credibility by inspecting feedback ratings, store status, and account verification levels.
+- Calculate exact buyer delivery costs by supplying a destination prefecture code.
 
 ### Request
 
@@ -74,7 +77,7 @@ Full detail for an auction id from search or a pasted auctions.yahoo.co.jp / pag
 curl -X POST "https://api.sandbase.ai/v1/api/yahoo-auctions-jp/item" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"auction_id": "b1247722169"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -90,7 +93,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -132,8 +135,8 @@ Example response published by the data provider, trimmed: lists keep their first
   "is_fleamarket": false,
   "is_offer": false,
   "is_worldwide_delivery": false,
-  "left_time_seconds": -3534071.796,
-  "observed_at_ms": 1795092150894,
+  "left_time_seconds": -5704481.587,
+  "observed_at_ms": 1797262560687,
   "payment": {
     "credit_card": true,
     "net_bank": true,
@@ -154,7 +157,7 @@ Example response published by the data provider, trimmed: lists keep their first
     "listings_url": "https://auctions.yahoo.co.jp/seller/9jcQUKebFGczJZLsPU7wMH4WLBWWZ?user_type=c",
     "prefecture": "群馬県",
     "prefecture_code": "10",
-    "rating_count": 1970,
+    "rating_count": 1975,
     "user_id": "9jcQUKebFGczJZLsPU7wMH4WLBWWZ"
   },
   "ship_schedule": "支払い手続きから1～2日で発送",
@@ -180,8 +183,27 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `auction_id` | The unique identifier string of the Yahoo! Auctions listing. |
+| `status` | The current state of the listing, such as 'open' or 'closed'. |
+| `price` | The current bid price or final winning price of the auction in JPY. |
+| `buy_now_price` | The fixed instant purchase price in JPY, or null if buy-it-now is not enabled. |
+| `bid_count` | The total number of bids placed on the listing. |
+| `images[].url` | Direct URL to a full-size photo uploaded for the auction item. |
+| `seller.user_id` | Unique account identifier of the seller listing the item. |
+| `seller.good_rating` | Percentage of positive feedback received by the seller, formatted as a percentage string. |
+| `shipping.methods[].id` | Carrier and service type code for the supported delivery option. |
+| `end_time` | Scheduled or actual closing timestamp of the auction formatted as an ISO 8601 string with time zone offset. |
+
 ### Notes
 
+- Requests require either `auction_id` matching pattern `^[a-z]?[0-9]{6,12}$` or a full `url` on auctions.yahoo.co.jp or page.auctions.yahoo.co.jp.
+- Yahoo! Flea Market items (search items with `is_fleamarket_item: true` or z-prefixed IDs) return an `invalid_input` error rather than auction details.
+- Passing a JIS prefecture code in `shipping_prefecture_code` populates the `shipping_fees` object with localized delivery costs.
+- To find auction IDs by keyword or filter, query [yahoo-auctions-jp/search](/apis/yahoo-auctions-jp/search), or use [yahoo-auctions-jp/seller](/apis/yahoo-auctions-jp/seller) to browse other items by the same seller.
 - Data comes from Yahoo Auctions Japan and is returned as the source publishes it.
 
 ### Pricing

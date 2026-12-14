@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "usda-fooddata/search-foods-by-nutrient", "nutrient_id": 10}'
+  -d '{"model": "usda-fooddata/search-foods-by-nutrient", "nutrient_id": 1051}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('usda-fooddata/search-foods-by-nutrient', {'nutrient_id': 10})
+result = SandBase().run('usda-fooddata/search-foods-by-nutrient', {'nutrient_id': 1051})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("usda-fooddata/search-foods-by-nutrient", {
-  "nutrient_id": 10
+  "nutrient_id": 1051
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "usda-fooddata/search-foods-by-nutrient", sandbase.Params{
-	"nutrient_id": 10,
+	"nutrient_id": 1051,
 })
 ```
 
@@ -67,11 +67,14 @@ Same call via the path form: `POST /v1/api/usda-fooddata/search-foods-by-nutrien
 
 ## Details
 
-Nutrient-centric search (POST /portal-data/external/nutrientList/search, the web portal's 'Nutrient search'): the foods that carry a value for one nutrient, ranked by amount per 100 g, optionally restricted to data types. Takes the nutrient id from `list_nutrients` (e.g. 1176 Biotin, 1096 Chromium, 1102 Molybdenum, 1100 Iodine, 1210 Tryptophan, 1051 Water), not the nutrient number. Returns the nutrient's reference identity and unit, the matching foods with their FDC id, data type, native identifier (NDB number, UPC/GTIN or food code), value and the portal's household measure, plus `counts_by_data_type` (matching foods per data type across all types). This is the tool for coverage questions: which Foundation or SR Legacy foods have biotin at all. An unknown nutrient id is `not_found`; a nutrient no food carries is a valid empty result. 25 results per page by default (1-100).
+This endpoint performs a nutrient-centric search to return foods that contain a specific nutrient, ranked by amount per 100 grams. It requires a FoodData Central nutrient ID, with optional filters for dataset types, sort direction, and pagination. Use this to identify which food items contain a given nutrient and locate top dietary sources.
 
-### When to use
+### Use cases
 
-To find which foods have data for a specific nutrient, or the richest sources of it; `get_food` then gives the full record.
+- Rank foods by concentration to find the richest dietary sources of a specific nutrient.
+- Check coverage to see how many Foundation or SR Legacy foods include data for a micronutrient like biotin or iodine.
+- Retrieve FoodData Central IDs (fdc_id) to look up comprehensive nutritional profiles in downstream requests.
+- Find branded or survey food products containing specific fortification or macro levels.
 
 ### Request
 
@@ -79,7 +82,7 @@ To find which foods have data for a specific nutrient, or the richest sources of
 curl -X POST "https://api.sandbase.ai/v1/api/usda-fooddata/search-foods-by-nutrient" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"nutrient_id": 10}'
+  -d '{"nutrient_id": 1051}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -96,48 +99,67 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "counts_by_data_type": {
-    "Branded": 1289,
-    "Foundation": 122
+    "Branded": 926,
+    "Foundation": 519,
+    "SR Legacy": 14709,
+    "Survey (FNDDS)": 22080
   },
-  "data_types": [
-    "Foundation"
-  ],
+  "data_types": null,
   "nutrient": {
-    "id": 1176,
-    "name": "Biotin",
-    "number": "416",
-    "unit": "µg"
+    "id": 1051,
+    "name": "Water",
+    "number": "255",
+    "unit": "g"
   },
-  "observed_at_ms": 1791014882278,
+  "observed_at_ms": 1797262640393,
   "page": 1,
   "page_size": 25,
   "results": [
     {
-      "data_type": "Foundation",
-      "description": "Sorghum bran, white, unenriched, dry, raw",
-      "fdc_id": 2710839,
-      "food_weight": 45,
-      "identifier": "100365",
-      "identifier_type": "NDB #",
-      "measure": "1 RACC",
-      "measure_value": 49,
-      "url": "https://fdc.nal.usda.gov/food-details/2710839/nutrients",
-      "value": 109
+      "data_type": "Branded",
+      "description": "VANILLA VERY-HIGH-PROTEIN NUTRITION, VANILLA",
+      "fdc_id": 1838050,
+      "food_weight": 240,
+      "identifier": "070074507750",
+      "identifier_type": "UPC/GTIN",
+      "measure": "100 g",
+      "measure_value": 5940,
+      "url": "https://fdc.nal.usda.gov/food-details/1838050/nutrients",
+      "value": 2480
     }
   ],
   "source_url": "https://fdc.nal.usda.gov/portal-data/external/nutrientList/search",
-  "total_hits": 122,
-  "total_pages": 5
+  "total_hits": 38234,
+  "total_pages": 1530
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `nutrient.id` | The unique FoodData Central numeric identifier for the queried nutrient. |
+| `nutrient.name` | The common display name of the queried nutrient, such as Water or Protein. |
+| `nutrient.unit` | The standard unit of measurement for the nutrient values, such as g or mg. |
+| `counts_by_data_type` | An object breaking down the count of matching foods across dataset categories such as Branded, Foundation, and SR Legacy. |
+| `total_hits` | The total number of food items in the database that contain the queried nutrient. |
+| `results[].fdc_id` | The unique FoodData Central identifier for the food item. |
+| `results[].description` | The name or text description of the food item. |
+| `results[].data_type` | The source dataset category the food belongs to, such as Branded or SR Legacy. |
+| `results[].value` | The amount of the queried nutrient present per 100 grams of the food item, expressed in nutrient.unit. |
+| `results[].identifier` | The native product identifier, such as a UPC/GTIN barcode number, NDB number, or food code. |
+
 ### Notes
 
+- Use the internal nutrient ID rather than the nutrient number; valid IDs can be found via [usda-fooddata/list-nutrients](/apis/usda-fooddata/list-nutrients).
+- Once you identify relevant foods, fetch their complete profile using [usda-fooddata/get-food](/apis/usda-fooddata/get-food).
+- Pagination defaults to 25 items per page (up to 100), sorted descending by nutrient value unless configured otherwise.
+- Invalid nutrient IDs return a not_found status, whereas valid nutrients that appear in no food items return an empty results array with zero total hits.
 - Data comes from USDA FoodData and is returned as the source publishes it.
 
 ### Pricing

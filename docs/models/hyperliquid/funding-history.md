@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "hyperliquid/funding-history", "coin": "ETH"}'
+  -d '{"model": "hyperliquid/funding-history", "coin": "BTC"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('hyperliquid/funding-history', {'coin': 'ETH'})
+result = SandBase().run('hyperliquid/funding-history', {'coin': 'BTC'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("hyperliquid/funding-history", {
-  "coin": "ETH"
+  "coin": "BTC"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "hyperliquid/funding-history", sandbase.Params{
-	"coin": "ETH",
+	"coin": "BTC",
 })
 ```
 
@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/hyperliquid/funding-history` with the
 
 ## Details
 
-Historical hourly funding rates for one perpetual over a time window, oldest first, up to 500 rows per page with a cursor for the next page.
+The Hyperliquid Funding History API returns historical hourly funding rates and index premiums for a specified perpetual market, sorted oldest first. It requires the market symbol and either a starting unix millisecond timestamp or a continuation cursor, with an optional end timestamp.
 
-### When to use
+### Use cases
 
-Historical funding for a coin from markets. Give start_time (unix ms) and optionally end_time; follow next_cursor as cursor until page.continuation is exhausted.
+- Backtesting funding rate arbitrage and delta-neutral cash-and-carry trading strategies.
+- Evaluating historical holding costs for long-term perpetual swap positions.
+- Analyzing historical deviations between perpetual mark prices and spot index values via the premium field.
+- Plotting historical hourly funding rate trends alongside price chart data.
 
 ### Request
 
@@ -78,7 +81,7 @@ Historical funding for a coin from markets. Give start_time (unix ms) and option
 curl -X POST "https://api.sandbase.ai/v1/api/hyperliquid/funding-history" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"coin": "ETH"}'
+  -d '{"coin": "BTC", "start_time": 1789509600000}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -94,15 +97,15 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "coin": "BTC",
-  "count": 6,
-  "end_time": 1789531200000,
-  "next_cursor": null,
-  "observed_at_ms": 1790118454276,
+  "count": 500,
+  "end_time": null,
+  "next_cursor": "1791306000021",
+  "observed_at_ms": 1797263051720,
   "rows": [
     {
       "coin": "BTC",
@@ -115,8 +118,25 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `coin` | The market symbol queried, such as BTC or a DEX-prefixed asset. |
+| `count` | The number of funding rate entries returned in the current page. |
+| `next_cursor` | Pagination cursor representing the millisecond start time for the next page, or null if no further pages exist. |
+| `observed_at_ms` | Unix timestamp in milliseconds recording when the response was generated. |
+| `rows[].coin` | The market identifier for the specific funding rate record. |
+| `rows[].funding_rate` | The hourly funding rate applied for the period, expressed as a decimal string. |
+| `rows[].premium` | The average premium between the perpetual mark price and spot index price over the hour, expressed as a decimal string. |
+| `rows[].time` | Unix timestamp in milliseconds when the funding rate was applied. |
+| `start_time` | Unix millisecond timestamp defining the start of the queried time range. |
+
 ### Notes
 
+- Results are paginated up to 500 rows per request, ordered from oldest to newest; pass `next_cursor` as the `cursor` parameter to fetch subsequent pages.
+- Time filters `start_time` and `end_time` expect inclusive unix timestamps in milliseconds.
+- To view real-time estimates for the upcoming funding period rather than history, use [hyperliquid/predicted-fundings](/apis/hyperliquid/predicted-fundings), or use [hyperliquid/account-funding](/apis/hyperliquid/account-funding) for realized account-level payments.
 - Data comes from Hyperliquid and is returned as the source publishes it.
 
 ### Pricing

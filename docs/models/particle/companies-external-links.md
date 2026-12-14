@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "particle/companies-external-links", "id": "<id>"}'
+  -d '{"model": "particle/companies-external-links", "id": "nvidia.com"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('particle/companies-external-links', {'id': '<id>'})
+result = SandBase().run('particle/companies-external-links', {'id': 'nvidia.com'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("particle/companies-external-links", {
-  "id": "<id>"
+  "id": "nvidia.com"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "particle/companies-external-links", sandbase.Params{
-	"id": "<id>",
+	"id": "nvidia.com",
 })
 ```
 
@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/particle/companies-external-links` wi
 
 ## Details
 
-Every known profile and identifier of the company: LinkedIn, social accounts, domain, Wikidata QID, SEC CIK, tickers. All of them when limit is omitted.
+The Particle Companies External Links API returns known external profiles, platform accounts, and registry identifiers for a target company. It requires a company domain, slug, or ID, with optional pagination controls.
 
-### When to use
+### Use cases
 
-Use to get a company's handles, domain, CIK or ticker. The reverse, identifier to company, is entities/lookup.
+- Retrieve SEC CIK numbers and regulatory filing links for a public company.
+- Resolve official corporate social media profiles and LinkedIn handles from a website domain.
+- Map corporate entities to external knowledge bases like Wikidata.
+- Enrich internal company directory records with canonical website URLs and platform handles.
 
 ### Request
 
@@ -77,7 +80,7 @@ Use to get a company's handles, domain, CIK or ticker. The reverse, identifier t
 curl -X POST "https://api.sandbase.ai/v1/api/particle/companies-external-links" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"id": "<id>"}'
+  -d '{"id": "nvidia.com"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -92,23 +95,43 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": [
     {
-      "platform": {},
-      "identifier": "<identifier>",
-      "url": "<url>",
-      "attributes": []
+      "identifier": "nvidia.com",
+      "platform": {
+        "display_name": "Website Domain",
+        "name": "domain",
+        "type": "website"
+      },
+      "url": "https://nvidia.com"
     }
-  ]
+  ],
+  "has_more": false
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data[]` | List of external links, profile handles, and system identifiers associated with the company. |
+| `data[].identifier` | The platform-specific account handle, domain string, or registry code. |
+| `data[].platform` | Metadata detailing the external platform, service, or registry. |
+| `data[].platform.display_name` | Human-readable label for the platform or identifier type. |
+| `data[].platform.name` | Machine-readable string identifier for the platform. |
+| `data[].platform.type` | Category of the link or platform, such as website, social_profile, or other. |
+| `data[].url` | Direct URL pointing to the external company profile, domain, or registry record. |
+| `has_more` | Boolean flag indicating whether additional records exist beyond the current response. |
+
 ### Notes
 
+- The id field accepts a company domain (like nvidia.com), slug (like nvidia), or internal identifier.
+- Omitting the limit parameter returns all known links; when paginating, pass the cursor string from the previous response along with the original filters.
+- To perform the reverse lookup from an external identifier or handle to a company record, use [particle/entities-lookup](/apis/particle/entities-lookup).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

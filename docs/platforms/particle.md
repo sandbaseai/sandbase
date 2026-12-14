@@ -1,6 +1,6 @@
-# Particle API: 105 endpoints with pricing and code examples
+# Particle API: 101 endpoints with pricing and code examples
 
-Call 105 Particle endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 101 Particle endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -56,8 +56,6 @@ Call 105 Particle endpoints through SandBase with one API key: no separate accou
 | [`particle/people-profile`](../models/particle/people-profile.md) | Use to go from a name on an episode to the person: who they are, where they work and worked, and their profile links. | about $0.01 per call |
 | [`particle/people-show-guests`](../models/particle/people-show-guests.md) | Use for who has been on a show and how often. | about $0.03 per call |
 | [`particle/people-show-recommended-guests`](../models/particle/people-show-recommended-guests.md) | Use as a booking pipeline for a show: guests its peers chose that it has not had yet. | about $0.05 per call |
-| [`particle/podcasts-clip`](../models/particle/podcasts-clip.md) | Use when a segment needs to be cited as a playable range rather than as text. | about $0.03 per call |
-| [`particle/podcasts-clip-transcript`](../models/particle/podcasts-clip-transcript.md) | Use to quote a clip verbatim with speaker labels, or export it as subtitles with format srt. | about $0.03 per call |
 | [`particle/podcasts-clips`](../models/particle/podcasts-clips.md) | Use to browse quotable moments by show, speaker or kind. | about $0.03 per call |
 | [`particle/podcasts-episode`](../models/particle/podcasts-episode.md) | Use episode.id from a search match to get the full record and, when available, its web URL or direct audio stream. | about $0.01 per call |
 | [`particle/podcasts-episode-clips`](../models/particle/podcasts-episode-clips.md) | Use for the quotable moments of an episode as bounded, playable ranges with a kind and a speaker. | about $0.01 per call |
@@ -79,8 +77,6 @@ Call 105 Particle endpoints through SandBase with one API key: no separate accou
 | [`particle/podcasts-publisher-shows`](../models/particle/podcasts-publisher-shows.md) | Use to walk a network's catalogue by audience. | about $0.03 per call |
 | [`particle/podcasts-publishers`](../models/particle/podcasts-publishers.md) | Use to find a network's slug by name before asking about its shows, advertising, bias or suitability. | about $0.03 per call |
 | [`particle/podcasts-search`](../models/particle/podcasts-search.md) | Use to turn a show name into its slug and record. | about $0.01 per call |
-| [`particle/podcasts-segment`](../models/particle/podcasts-segment.md) | Use to see what a matched segment is (an interview, a topic discussion, an ad) and its time range. | about $0.01 per call |
-| [`particle/podcasts-segment-transcript`](../models/particle/podcasts-segment-transcript.md) | Use to read the words of one segment in full and in order, at the price of a segment rather than an episode. | about $0.03 per call |
 | [`particle/podcasts-segments`](../models/particle/podcasts-segments.md) | Use to pull one kind of section across a show: every interview, every ad read, every topic discussion in a date range. | about $0.01 per call |
 | [`particle/podcasts-show`](../models/particle/podcasts-show.md) | Use when a search or an episode record gave you a podcast id and the full show record is needed, including the publisher to go up to and… | about $0.01 per call |
 | [`particle/podcasts-show-episodes`](../models/particle/podcasts-show-episodes.md) | Use to get from a show to its episodes and their ids: the latest episode, an episode by title, or the run of episodes in a date range. | about $0.03 per call |

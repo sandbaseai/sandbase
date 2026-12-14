@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/scrapecreators/threads-user-posts` wi
 
 ## Details
 
-A list under posts, one row per item. The response also carries success. Fields are the vendor's own; vendor account fields are omitted.
+This API retrieves a list of recent posts published by a specific Threads profile. It requires the target account's Threads handle and accepts an optional trim flag to minimize the response payload. The returned data includes post captions, engagement metrics, media assets, and author metadata.
 
-### When to use
+### Use cases
 
-Fetches the most recent posts from a Threads user, returning id, caption text, code, like_count, reshare_count, direct_reply_count, repost_count, image_versions2, video_versions, and taken_at. 1 Firecrawl credits when ScrapeCreators charges its 1 credit; a cache hit or an uncharged empty page costs nothing.
+- Track engagement metrics like likes, direct replies, and reshares on a user's recent Threads posts.
+- Archive published captions, text fragments, and outbound links shared by specific public accounts.
+- Extract media asset URLs and dimensions from visual posts published to a profile.
+- Monitor whether a creator's posts are pinned to their profile or have replies restricted.
 
 ### Request
 
@@ -201,8 +204,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `posts[].id` | Unique identifier string assigned to the Threads post. |
+| `posts[].code` | Alphanumeric shortcode used in the post's public Threads URL path. |
+| `posts[].taken_at` | Publication timestamp expressed in Unix epoch seconds. |
+| `posts[].caption.text` | Full plain text caption of the post. |
+| `posts[].like_count` | Total count of likes received by the post. |
+| `posts[].text_post_app_info.direct_reply_count` | Total number of direct replies made to the post. |
+| `posts[].text_post_app_info.repost_count` | Total number of times the post was reposted. |
+| `posts[].image_versions2.candidates[].url` | Direct CDN URL for an available image resolution candidate. |
+| `posts[].user.username` | Threads username handle of the author. |
+
 ### Notes
 
+- The handle parameter expects a plain Threads username without an leading @ symbol.
+- Setting trim to true returns a reduced set of fields to reduce payload overhead.
+- To look up a single post by its identifier rather than a user feed, use [Threads Post](/apis/scrapecreators/threads-post).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

@@ -67,11 +67,14 @@ Same call via the path form: `POST /v1/api/benzinga/calendar-mergers-acquisition
 
 ## Details
 
-Merger and acquisition deals with both sides of the transaction, the deal size and terms, and its announced, expected and completed dates.
+This API returns corporate merger and acquisition records, detailing both the acquirer and target entities, deal status, transaction structure, and timeline dates. All request parameters are optional, allowing callers to filter by ticker symbols, date ranges, importance rating, or update timestamps.
 
-### When to use
+### Use cases
 
-Use for who is buying whom, at what price, and whether the deal is pending or closed. For the coverage and commentary around a deal use news/search.
+- Track pending and completed corporate acquisitions for specific stock tickers.
+- Filter for high-importance M&A announcements across all monitored companies.
+- Identify transactions expected to close within a target calendar quarter or date range.
+- Poll for deal status and term changes using incremental Unix update timestamps.
 
 ### Request
 
@@ -130,8 +133,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `ma[].acquirer_ticker` | Stock ticker symbol of the acquiring company, or empty if private or unlisted. |
+| `ma[].acquirer_name` | Name of the acquiring company or institution. |
+| `ma[].target_name` | Name of the target company being acquired. |
+| `ma[].deal_status` | Current state of the transaction, such as Announced or Completed. |
+| `ma[].date` | Date the deal was announced in YYYY-MM-DD format. |
+| `ma[].date_expected` | Target closing date or fiscal quarter, such as 2027-Q4, or empty if unstated. |
+| `ma[].date_completed` | Date the transaction closed in YYYY-MM-DD format, or empty if still pending. |
+| `ma[].deal_terms_extra` | Descriptive text outlining deal financing, undisclosed terms, or closing conditions. |
+| `ma[].importance` | Numeric significance score assigned to the deal, where higher numbers indicate higher prominence. |
+| `ma[].updated` | UTC Unix timestamp indicating when the record was last modified. |
+
 ### Notes
 
+- Filter dates using YYYY-MM-DD format; the date range evaluates against whichever milestone is set in parameters[date_sort] (announced, expected, or completed).
+- Pagination uses zero-based page offsets capped at 100,000 via page and limits batch size to 1,000 via pagesize.
+- The parameters[tickers] parameter accepts a comma-separated list of up to 50 stock symbols.
+- For related media articles and analysis surrounding a deal, use [benzinga/news-search](/apis/benzinga/news-search).
 - Data comes from Benzinga and is returned as the source publishes it.
 
 ### Pricing

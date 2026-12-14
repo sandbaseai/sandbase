@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "hyperliquid/candles", "coin": "ETH", "interval": "1m"}'
+  -d '{"model": "hyperliquid/candles", "coin": "BTC", "interval": "1h"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('hyperliquid/candles', {'coin': 'ETH', 'interval': '1m'})
+result = SandBase().run('hyperliquid/candles', {'coin': 'BTC', 'interval': '1h'})
 print(result["outputs"])
 ```
 
@@ -39,8 +39,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("hyperliquid/candles", {
-  "coin": "ETH",
-  "interval": "1m"
+  "coin": "BTC",
+  "interval": "1h"
 });
 console.log(result.outputs);
 ```
@@ -50,8 +50,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "hyperliquid/candles", sandbase.Params{
-	"coin": "ETH",
-	"interval": "1m",
+	"coin": "BTC",
+	"interval": "1h",
 })
 ```
 
@@ -69,11 +69,14 @@ Same call via the path form: `POST /v1/api/hyperliquid/candles` with the body ab
 
 ## Details
 
-OHLCV candles for one market over a time window (perp or spot), oldest first, up to 5000 candles per page.
+This API returns historical OHLCV (open, high, low, close, volume) candlestick data and trade counts for a single spot or perpetual market, ordered oldest first. It requires a market symbol via the coin parameter, a time interval, and an initial window start using either start_time or cursor.
 
-### When to use
+### Use cases
 
-Price history for a coin from markets. Intervals: 1m 3m 5m 15m 30m 1h 2h 4h 8h 12h 1d 3d 1w 1M. Follow next_cursor as cursor for more.
+- Backtesting automated trading strategies against historical price bars.
+- Rendering interactive candlestick charts for spot and perpetual markets in a trading interface.
+- Calculating technical analysis indicators like moving averages, RSI, and volatility bands.
+- Aggregating trading volume and trade execution frequency over discrete timeframes.
 
 ### Request
 
@@ -81,7 +84,7 @@ Price history for a coin from markets. Intervals: 1m 3m 5m 15m 30m 1h 2h 4h 8h 1
 curl -X POST "https://api.sandbase.ai/v1/api/hyperliquid/candles" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"coin": "ETH", "interval": "1m"}'
+  -d '{"coin": "BTC", "interval": "1h", "start_time": 1797100000000}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -98,34 +101,52 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "candles": [
     {
-      "close": "81119.0",
-      "close_time": 1789855199999,
-      "high": "81253.0",
-      "low": "80933.0",
-      "open": "81180.0",
-      "open_time": 1789851600000,
-      "trades": 9421,
-      "volume": "647.0671"
+      "close": "47649.0",
+      "close_time": 1797101999999,
+      "high": "47907.0",
+      "low": "47625.0",
+      "open": "47877.0",
+      "open_time": 1797098400000,
+      "trades": 16672,
+      "volume": "1593.2702"
     }
   ],
   "coin": "BTC",
-  "count": 6,
-  "end_time": 1789872000000,
+  "count": 46,
+  "end_time": 1797263059868,
   "interval": "1h",
   "next_cursor": null,
-  "observed_at_ms": 1790118535560,
-  "start_time": 1789854000000
+  "observed_at_ms": 1797263060081,
+  "start_time": 1797100000000
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `candles[].open` | The opening price of the candle interval as a numeric string. |
+| `candles[].high` | The highest price reached during the candle interval as a numeric string. |
+| `candles[].low` | The lowest price reached during the candle interval as a numeric string. |
+| `candles[].close` | The final execution price of the candle interval as a numeric string. |
+| `candles[].volume` | Total base asset volume transacted during the interval as a numeric string. |
+| `candles[].trades` | Total count of trades executed during the candle window. |
+| `candles[].open_time` | Unix timestamp in milliseconds marking the start of the candle window. |
+| `candles[].close_time` | Unix timestamp in milliseconds marking the end of the candle window. |
+| `count` | The number of candle objects returned in the response array. |
+| `next_cursor` | Millisecond timestamp string to pass as the cursor in the next request to fetch the next page, or null if no further candles remain. |
+
 ### Notes
 
+- Timestamps for start_time, end_time, open_time, and close_time are expressed in unix milliseconds.
+- Each page returns up to 5,000 candles; paginate forward by setting cursor to the previous response's next_cursor value.
+- To look up valid market identifiers for the coin parameter, use [hyperliquid/markets](/apis/hyperliquid/markets).
 - Data comes from Hyperliquid and is returned as the source publishes it.
 
 ### Pricing

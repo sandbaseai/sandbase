@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/hyperliquid/markets` with the body ab
 
 ## Details
 
-Live perpetual markets on Hyperliquid (native dex or one HIP-3 builder dex): metadata plus current mark, oracle and mid prices, hourly funding, open interest and 24h volume for every perp, or for one coin.
+This endpoint returns live perpetual market metadata, pricing, and volume statistics across Hyperliquid's native exchange or specified HIP-3 builder exchanges. It delivers current mark, oracle, and mid prices along with hourly funding rates, open interest, and contract constraints. Requests can be sent with an empty body to fetch all markets, or filtered using specific coin and dex identifiers.
 
-### When to use
+### Use cases
 
-Start here to discover coin identifiers and read live funding and open interest. Pass dex for a HIP-3 builder dex (from a dex-prefixed coin such as xyz:TSLA). Pass coin to get one market. History is in funding_history and candles.
+- Discover active market symbols, decimal precision rules, and maximum leverage limits before placing orders.
+- Screen for funding rate arbitrage opportunities by evaluating current hourly funding rates and premiums.
+- Monitor market depth and liquidity by tracking 24-hour notional trading volume and aggregate open interest.
+- Retrieve current mark and oracle prices to calculate margin requirements and unrealized portfolio PnL.
 
 ### Request
 
@@ -122,8 +125,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | Total number of market entries returned in the snapshot. |
+| `observed_at_ms` | Unix timestamp in milliseconds recording when the market snapshot was captured. |
+| `markets[].coin` | Market identifier string, such as a native perpetual ticker or a builder-prefixed contract name. |
+| `markets[].mark_px` | Current mark price of the contract formatted as a string in quote currency units. |
+| `markets[].oracle_px` | Current external oracle price formatted as a string in quote currency units. |
+| `markets[].funding` | Current hourly funding rate represented as a signed decimal fraction. |
+| `markets[].open_interest` | Total open interest outstanding expressed in base token units as a string. |
+| `markets[].day_ntl_vlm` | Rolling 24-hour notional volume traded in USD/quote currency units as a string. |
+| `markets[].max_leverage` | Maximum allowable leverage multiplier integer for the contract. |
+| `markets[].sz_decimals` | Number of decimal places allowed for order position sizing. |
+
 ### Notes
 
+- Omit parameters to return all native DEX contracts, pass `coin` to filter for a single pair, or specify `dex` to inspect a specific HIP-3 builder DEX.
+- Quantitative figures such as prices, volumes, and funding rates are returned as numeric strings to preserve floating-point precision.
+- This endpoint provides only the latest market snapshot; use [hyperliquid/funding-history](/apis/hyperliquid/funding-history) for past funding payments and [hyperliquid/candles](/apis/hyperliquid/candles) for historical OHLCV data.
 - Data comes from Hyperliquid and is returned as the source publishes it.
 
 ### Pricing

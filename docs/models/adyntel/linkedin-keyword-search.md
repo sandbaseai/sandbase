@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/adyntel/linkedin-keyword-search` with
 
 ## Details
 
-Ads in ads. The page also has total_ads, has_more, and continuation_token.
+This API searches the LinkedIn ad library for active and past advertisements matching a specific search query. It returns a paginated list of ad creatives, advertiser metadata, and campaign text. Requests require a search keyword and support optional filters for target country and predefined date windows.
 
-### When to use
+### Use cases
 
-Search the LinkedIn ad library by keyword and read one page. 5 credits when ads is not empty. An empty page and HTTP 204 cost nothing.
+- Monitor competitor advertising messages and creative assets across LinkedIn.
+- Track industry keyword trends to identify which brands are running sponsored campaigns.
+- Analyze visual creative formats and copy strategies used in specific geographic markets.
+- Audit historical sponsored posts and articles matching specific product or service terms.
 
 ### Request
 
@@ -141,8 +144,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `ads[].ad_id` | Unique string identifier assigned to the advertisement in the LinkedIn ad library. |
+| `ads[].advertiser.name` | Display name of the individual or organization running the advertisement. |
+| `ads[].advertiser.logo_url` | URL pointing to the advertiser's profile or company logo image. |
+| `ads[].commentary.text` | Main text copy or caption displayed with the sponsored update. |
+| `ads[].creative_type` | Format categorization of the ad, such as SPONSORED_UPDATE_LINKEDIN_ARTICLE or SPONSORED_STATUS_UPDATE. |
+| `ads[].image.url` | Direct URL hosting the primary image creative used in the ad. |
+| `ads[].view_details_link` | Public URL pointing to the detailed listing in the LinkedIn ad library. |
+| `continuation_token` | Opaque pagination string required to fetch the subsequent page of search results. |
+| `has_more` | Boolean flag indicating whether additional pages of results are available. |
+| `total_ads` | Total count of matching advertisements found across all pages for the query. |
+
 ### Notes
 
+- Pagination is cursor-based; pass the returned continuation_token into subsequent requests until has_more evaluates to false.
+- The dateOption parameter only accepts predefined strings: current-month, current-year, last-30-days, or last-year.
+- The country parameter requires a single ISO country code.
+- To search ads belonging to a specific organization rather than keywords, use [adyntel/linkedin-company-ads](/apis/adyntel/linkedin-company-ads).
 - Data comes from Adyntel and is returned as the source publishes it.
 
 ### Pricing

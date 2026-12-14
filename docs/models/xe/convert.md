@@ -67,11 +67,14 @@ Same call via the path form: `POST /v1/api/xe/convert` with the body above minus
 
 ## Details
 
-Convert an amount between two currencies at XE's live mid-market rate. Returns the rate (units of `to` per 1 `from`), its inverse, the converted amount, the rate's timestamp, and XE's 7/30/90-day statistics for the pair (high, low, average, standard deviation, volatility, data points); `stats` is null when the page carries none for the pair. Codes are ISO 4217 or XE's crypto/metal tickers (BTC, XAU).
+This API converts an amount from a base currency to a target currency using XE's live mid-market exchange rate. It requires source (`from`) and target (`to`) currency codes, alongside an optional `amount` to convert. The response returns the calculated conversion total, the forward and inverse rates, timestamps, and historical pair statistics when available.
 
-### When to use
+### Use cases
 
-A single pair's current rate or a converted amount. For many quotes against one base use live_rates; for a past date use historical_table.
+- Calculating localized checkout prices for international e-commerce shoppers.
+- Displaying real-time conversion rates and inverses on a two-currency exchange widget.
+- Revaluing foreign currency invoices into a reporting currency at current market rates.
+- Evaluating short-term exchange trends for a currency pair using returned multi-day statistics.
 
 ### Request
 
@@ -112,8 +115,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `amount` | The input amount of the source currency to be converted. |
+| `converted_amount` | The total value in the target currency after applying the exchange rate. |
+| `from` | The source currency code supplied in the request. |
+| `to` | The target currency code supplied in the request. |
+| `rate` | The live mid-market exchange rate, defined as units of target currency per one unit of source currency. |
+| `inverse_rate` | The reciprocal exchange rate, representing units of source currency per one unit of target currency. |
+| `rate_timestamp` | The ISO 8601 UTC timestamp indicating when the mid-market rate was recorded. |
+| `rate_timestamp_ms` | The timestamp of the mid-market rate represented in Unix epoch milliseconds. |
+| `stats` | Rolling 7-, 30-, and 90-day statistics such as high, low, average, and volatility for the pair, or null if unavailable. |
+
 ### Notes
 
+- Currency parameters accept standard ISO 4217 three-letter codes as well as XE cryptocurrency and precious metal tickers (such as BTC or XAU).
+- The `amount` parameter defaults to 1 if omitted in the request.
+- The `stats` property is null whenever XE does not publish rolling 7/30/90-day metrics for the requested currency pair.
+- To retrieve multiple currency quotes against a single base currency simultaneously, use [xe/live-rates](/apis/xe/live-rates); for rates on a specific past date, use [xe/historical-table](/apis/xe/historical-table).
 - Data comes from XE Currency and is returned as the source publishes it.
 
 ### Pricing

@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/cme-group/fedwatch-probability-histor
 
 ## Details
 
-Daily history of CME FedWatch target-rate probabilities for one FOMC meeting, from the QuikStrike MeetingExport CSV: one row per trading day since the contract was modelled, each with the probability of every target range FedWatch modelled that day; latest is the most recent row in the returned window. Optionally restricted to a from/to date window. A date that is not an FOMC meeting FedWatch tracks is not_found.
+This API returns the daily historical target-rate probabilities calculated by the CME FedWatch tool for a specific FOMC meeting. It requires an FOMC meeting date and optionally accepts start and end dates to filter the historical window. Each trading day entry includes the calculated probability for every monitored interest rate target range.
 
-### When to use
+### Use cases
 
-Use for the probabilities of a specific meeting (take latest) or for how they evolved over time. Meeting dates come from fedwatch_meetings.
+- Retrieve the latest market-implied interest rate probabilities for an upcoming FOMC meeting.
+- Analyze how market expectations for rate cuts or hikes shifted over time leading up to an FOMC decision.
+- Backtest macroeconomic trading models against historical changes in FedWatch probability distributions.
+- Plot historical trendlines for specific target rate brackets across the lifetime of an FOMC contract.
 
 ### Request
 
@@ -127,8 +130,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `meeting_date` | The FOMC meeting date being evaluated, formatted as YYYY-MM-DD. |
+| `observed_at_ms` | Timestamp indicating when the data was recorded, in Unix epoch milliseconds. |
+| `row_count` | The total number of daily historical records returned. |
+| `target_ranges_bps[]` | All target rate intervals tracked for the meeting, expressed as basis point ranges. |
+| `latest.date` | Observation date of the most recent data point in the query window, formatted as YYYY-MM-DD. |
+| `latest.probabilities[].range_bps` | Target rate bracket for the latest observation, formatted in basis points (for example, '250-275'). |
+| `latest.probabilities[].probability` | Calculated percentage probability for the given rate bracket on the latest observation date. |
+| `rows[].date` | Trading day for the historical observation row, formatted as YYYY-MM-DD. |
+| `rows[].probabilities[].probability` | Calculated percentage probability for a target rate bracket on that specific historical date. |
+
 ### Notes
 
+- Valid `meeting_date` values can be discovered using [cme-group/fedwatch-meetings](/apis/cme-group/fedwatch-meetings).
+- The optional `from` and `to` parameters filter the historical observation dates inclusively using the `YYYY-MM-DD` format.
+- Queries for dates that are not tracked as FOMC meetings by CME FedWatch result in a `not_found` status.
 - Data comes from CME Group and is returned as the source publishes it.
 
 ### Pricing

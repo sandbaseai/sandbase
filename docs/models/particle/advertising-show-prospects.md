@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "particle/advertising-show-prospects", "id": "<id>"}'
+  -d '{"model": "particle/advertising-show-prospects", "id": "the-daily"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('particle/advertising-show-prospects', {'id': '<id>'})
+result = SandBase().run('particle/advertising-show-prospects', {'id': 'the-daily'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("particle/advertising-show-prospects", {
-  "id": "<id>"
+  "id": "the-daily"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "particle/advertising-show-prospects", sandbase.Params{
-	"id": "<id>",
+	"id": "the-daily",
 })
 ```
 
@@ -69,11 +69,14 @@ Same call via the path form: `POST /v1/api/particle/advertising-show-prospects` 
 
 ## Details
 
-Advertisers that run on the show's related shows but not on it, ranked by venue relatedness, spend there and recency. Empty when the show's related set is not computed yet.
+The Particle Advertising Show Prospects API returns a ranked list of prospective advertisers that buy ad inventory on shows related to a target podcast, but have not yet advertised on the target show itself. The endpoint requires a target podcast identifier, such as a slug, Particle ID, or Apple collection ID, and ranks candidates by show relatedness, spending, and recency. Results will be empty if the related shows set for the target podcast has not been computed yet.
 
-### When to use
+### Use cases
 
-Use as a prospecting list for a show selling its own inventory: who buys shows like mine and has not bought me.
+- Generate targeted outbound ad sales prospect lists for podcast ad sales teams.
+- Identify brand advertisers that actively sponsor competing or adjacent podcasts in the same category.
+- Filter prospective show sponsors based on recent ad spend activity across related shows.
+- Retrieve key company profiles and optional contact details for potential podcast sponsors.
 
 ### Request
 
@@ -81,7 +84,7 @@ Use as a prospecting list for a show selling its own inventory: who buys shows l
 curl -X POST "https://api.sandbase.ai/v1/api/particle/advertising-show-prospects" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"id": "<id>"}'
+  -d '{"id": "the-daily"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -100,28 +103,56 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
+  "cursor": "r.4gfFCT",
   "data": [
     {
-      "sponsor": {},
-      "score": 0,
-      "band": "<band>",
-      "shared_show_count": 0,
-      "total_ads": 0,
-      "last_ad_at": "<last_ad_at>",
-      "company_contested": false,
-      "via": [],
-      "contacts": []
+      "band": "strong",
+      "last_ad_at": "2026-12-14T10:00:00Z",
+      "score": 0.9999999940111552,
+      "shared_show_count": 29,
+      "sponsor": {
+        "company": {
+          "description": "Odoo develops and sells an open-source suite of integrated business management applications, including enterprise resource planning (ERP) and customer relati...",
+          "domain": "odoo.com",
+          "id": "odoo.com",
+          "name": "Odoo",
+          "slug": "odoo-g-1ywpnndvp"
+        },
+        "id": "1IRvVHk0Ksn784tPYk7Q1w",
+        "name": "Odoo"
+      },
+      "total_ads": 2451
     }
-  ]
+  ],
+  "has_more": true
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `cursor` | An opaque string used to retrieve the next page of results. |
+| `has_more` | A boolean indicating whether additional prospect records are available. |
+| `data[].band` | A categorical qualification label for the recommendation strength, such as 'strong'. |
+| `data[].last_ad_at` | An ISO 8601 UTC timestamp indicating when the sponsor last ran an ad on one of the related shows. |
+| `data[].score` | A floating-point numerical score representing the advertiser's match strength based on relatedness, spend, and recency. |
+| `data[].shared_show_count` | The total number of related shows where this sponsor has purchased ad placements. |
+| `data[].total_ads` | The total count of ad placements detected for this sponsor across the related show network. |
+| `data[].sponsor.id` | The unique Particle identifier for the sponsor entity. |
+| `data[].sponsor.name` | The display name of the sponsor. |
+| `data[].sponsor.company.domain` | The primary web domain of the sponsor's company. |
+
 ### Notes
 
+- The `id` parameter accepts a Particle ID, an Apple collection ID, or a podcast slug taken directly from previous API responses; hand-crafted slugs will return a 404 error.
+- Pagination is handled using the opaque `cursor` string and `has_more` flag; subsequent requests must supply the cursor alongside identical filter parameters.
+- Use the `include` parameter to fetch decision-maker contacts or to list the specific related shows running each sponsor, which can also be inspected via [particle/podcasts-show-related](/apis/particle/podcasts-show-related).
+- To review existing sponsors already running on the show, query [particle/advertising-show-sponsors](/apis/particle/advertising-show-sponsors).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/eur-lex/law-act` with the body above 
 
 ## Details
 
-Metadata record for one EU legal act identified by CELEX number or by type/year/number (e.g. directive 2019/1937): official title, ELI, in-force flag, dates (document, signature, entry into force, end of validity, transposition deadline), Official Journal reference, authors, subject matters, EuroVoc descriptors, legal bases, repeal/amendment relations, consolidated versions, available languages, count of notified national measures, and EUR-Lex links.
+This API retrieves metadata for an individual European Union legal act, including its European Legislation Identifier (ELI), validity status, relevant dates, classifications, and relationship to other acts. Acts can be targeted by CELEX identifier, by combining type, year, and number, or by passing a direct EUR-Lex URL. It also supports selecting the language used for the returned title.
 
-### When to use
+### Use cases
 
-Metadata record for one EU legal act identified by CELEX number or by type/year/number (e.g. directive 2019/1937): official title, ELI, in-force flag, dates (document, signature, entry into force, end of validity, transposition deadline), Official Journal reference, authors, subject matters, EuroVoc descriptors, legal bases, repeal/amendment relations, consolidated versions, available languages, count of notified national measures, and EUR-Lex links.
+- Verify whether a specific EU directive or regulation is currently in force.
+- Retrieve key legislative dates, such as entry into force and transposition deadlines.
+- Trace legislative history through cross-references to amending, amended, or repealed acts.
+- Obtain links to official publications and consolidated versions for a known CELEX document.
 
 ### Request
 
@@ -76,7 +79,7 @@ Metadata record for one EU legal act identified by CELEX number or by type/year/
 curl -X POST "https://api.sandbase.ai/v1/api/eur-lex/law-act" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"celex": "32016R0679"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -94,7 +97,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -187,13 +190,32 @@ Example response published by the data provider, trimmed: lists keep their first
     "year": 2016
   },
   "celex": "32016R0679",
-  "observed_at_ms": 1789440329901,
+  "observed_at_ms": 1797262365536,
   "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `act.celex` | The unique CELEX identifier assigned to the legal act, such as '32016R0679'. |
+| `act.eli` | The European Legislation Identifier URI pointing to the act's official journal publication. |
+| `act.in_force` | Boolean flag indicating whether the legal act is currently valid and in force. |
+| `act.date_document` | The formal adoption or document date in YYYY-MM-DD format. |
+| `act.dates_entry_into_force[]` | Array of effective entry into force dates for the act in YYYY-MM-DD format. |
+| `act.transposition_deadline` | The deadline by which member states must transpose the act into national law, in YYYY-MM-DD format, or null. |
+| `act.eurovoc[].label` | Descriptive concept name categorized under the EuroVoc multilingual thesaurus. |
+| `act.latest_consolidated_version.eur_lex_url` | Web link to the most recent consolidated version of the act on EUR-Lex. |
+| `act.official_journal.collection` | The Official Journal series code where the act was published, such as 'OJ-L'. |
+| `act.national_measures_count` | Total count of national implementation measures notified by EU member states. |
+
 ### Notes
 
+- You must identify the act using either `celex`, a EUR-Lex `url`, or the combination of `type`, `year`, and `number`.
+- Titles are returned in the language specified by the ISO 639-1 `language` parameter, defaulting to English or the URL's embedded language.
+- To retrieve the raw or structured full-text content of the act, use [eur-lex/law-act-text](/apis/eur-lex/law-act-text).
+- To look up the specific national measures referenced by `national_measures_count`, query [eur-lex/law-transposition](/apis/eur-lex/law-transposition).
 - Data comes from EUR-Lex and is returned as the source publishes it.
 
 ### Pricing

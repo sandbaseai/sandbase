@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/fda/records-complete-response-letters
 
 ## Details
 
-Search FDA complete response letters (CRLs), the letters FDA sends when it will not approve an NDA or BLA as submitted, as published in openFDA. Filter by letter date range, words in the letter, company, application number and whether the application was later approved; newest first. Each letter has its date, type, company, application numbers, review office and signatory, the letter's own section headings, a short excerpt and the PDF link. FDA posts CRLs in batches, so last_updated is the dataset date and a letter a sponsor has announced may not be published yet.
+This API searches FDA complete response letters (CRLs) issued when a New Drug Application (NDA) or Biologics License Application (BLA) cannot be approved as submitted. Responses provide metadata including letter dates, sponsor company names, application numbers, section headings, text excerpts, and direct links to the official PDFs. Queries can be filtered by application number, company name, date ranges, subsequent approval status, or full-text keywords.
 
-### When to use
+### Use cases
 
-Find CRLs issued in a time window, to a company, for an application or citing a deficiency such as "Form 483" or immunogenicity. Read a letter in full with complete_response_letter; join to drug_applications and drug_application_documents through application_numbers.
+- Identify complete response letters issued to a specific drug sponsor or application number.
+- Monitor regulatory rejection trends and recurring issues across specific calendar date ranges.
+- Search for specific deficiencies cited by the FDA, such as manufacturing observations or immunogenicity concerns.
+- Verify whether an application that previously received a complete response letter was eventually approved.
 
 ### Request
 
@@ -136,8 +139,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `last_updated` | Date the underlying dataset was last updated by the FDA, formatted as YYYY-MM-DD. |
+| `total_matching` | Total count of complete response letters matching the query parameters. |
+| `letters[].application_numbers[]` | NDA or BLA application identifiers associated with the letter. |
+| `letters[].application_status` | Current application status indicating whether the FDA has since approved the application ('approved' or 'unapproved'). |
+| `letters[].company_name` | Name of the drug sponsor or company that received the letter. |
+| `letters[].fda_center` | FDA center issuing the response, such as CDER or CBER. |
+| `letters[].letter_date` | Date the letter was issued, formatted as YYYY-MM-DD. |
+| `letters[].section_headings[]` | Section headings extracted directly from the body of the letter. |
+| `letters[].excerpt` | Short text snippet extracted from the letter content. |
+| `letters[].pdf_url` | Direct URL to download the full complete response letter as a PDF document. |
+
 ### Notes
 
+- Application numbers can be submitted with or without prefixes, such as 'NDA218705', 'BLA 761303', or '761303'.
+- Date filters ('letter_date_from' and 'letter_date_to') require 'YYYY-MM-DD' format.
+- Results support offset pagination via 'skip' and 'limit' parameters, with the next page offset provided in 'next_skip'.
+- Application numbers can be cross-referenced with [fda/records-drug-applications](/apis/fda/records-drug-applications) and [fda/records-drug-application-documents](/apis/fda/records-drug-application-documents) for broader submission histories.
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

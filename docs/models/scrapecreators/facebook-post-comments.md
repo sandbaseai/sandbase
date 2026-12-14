@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/scrapecreators/facebook-post-comments
 
 ## Details
 
-A list under comments, one row per item. The response also carries success, cursor, has_next_page. Pass back as cursor for the next page. Fields are the vendor's own; vendor account fields are omitted.
+This API retrieves comments and reaction breakdowns for a Facebook post or reel. It requires either a Facebook post URL via the url parameter or a feedback_id obtained from the post endpoint. It supports cursor-based pagination and comment sorting options.
 
-### When to use
+### Use cases
 
-Fetches comments from a Facebook post or reel with cursor-based pagination. 1 Firecrawl credits when ScrapeCreators charges its 1 credit; a cache hit or an uncharged empty page costs nothing.
+- Analyze user sentiment and feedback on public brand updates or product announcements.
+- Monitor reaction breakdowns and engagement volume across high-traffic Facebook reels.
+- Audit public comments for community moderation, brand safety, or spam detection.
+- Collect top-level comment threads and author metadata for audience research.
 
 ### Request
 
@@ -74,7 +77,7 @@ Fetches comments from a Facebook post or reel with cursor-based pagination. 1 Fi
 curl -X POST "https://api.sandbase.ai/v1/api/scrapecreators/facebook-post-comments" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"url": "https://www.facebook.com/zuck/posts/10102577175875681"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -90,28 +93,68 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "comments": [
     {
-      "id": "<id>",
-      "text": "<text>",
-      "created_at": "<created_at>",
-      "reply_count": 0,
-      "reaction_count": 0,
-      "reactions": {},
-      "author": {},
-      "feedback_id": "<feedback_id>",
-      "expansion_token": "<expansion_token>"
+      "attachments": [],
+      "author": {
+        "gender": "MALE",
+        "id": "100000776349578",
+        "name": "Rockman Gibbs",
+        "profile_picture": "https://scontent-sea5-1.xx.fbcdn.net/v/t39.30808-1/314736958_5594862160549607_6813966805720100594_n.jpg?stp=c828.0.1088.1088a_cp0_dst-jpg_s64x64_tt6&_nc_cat=...",
+        "short_name": "Rockman"
+      },
+      "created_at": "2016-01-03T22:48:26.000Z",
+      "expansion_token": "MjoxNzk3MjY2MDk0OgGABVY_wvDZDytf-1X078uSbiC90hsCtw37nREMWCiBwiGPpWz5xh4FiGR2-OScGsKeM0iuFK0hQfzsZ414Mdo5J05f7P4RDVA0tmzk_WIkWskHclALsAQ2oPTx_lxr0V-4b8HU1X5ns...",
+      "feedback_id": "ZmVlZGJhY2s6cGZiaWQwQjhYOGFVS0JiQnM4dlBjWGp4dnQ3bXlzWUxRdFBBWFNxalpNQ0FVNnhvVlJTdWNITTFOMWU4dENkcDhvTFNaS0NMRXRDeHdoZ3RjZkFzNlNDWWFCRUhYcXBlRkw4RHBpY1Y1am9s",
+      "id": "Y29tbWVudDoxMDEwMjU3NzE3NTg3NTY4MV8xMDEwMjU3NzE4MTkwMzYwMQ==",
+      "reaction_count": 24,
+      "reactions": {
+        "anger": 0,
+        "care": 0,
+        "confused": 0,
+        "haha": 0,
+        "like": 24,
+        "love": 0,
+        "pride": 0,
+        "sad": 0,
+        "thankful": 0,
+        "wow": 0
+      },
+      "reply_count": 14,
+      "text": "Make your own videogame Mark"
     }
-  ]
+  ],
+  "cursor": "MToxNzk3MjY2MDk0OgGALx40wSEFZ-uJNoLP0AQ5JEiq8fFndqs3Nu9aCjsvawzd4-QFKqGMyQMyeDX5SXnEaDorfVI8GWsqsp3zkvCmDCiOD15L9nK4yfm2xcMjH-IzOXh2ziPkE35ilo5ogJm2LdzHDCaMb...",
+  "has_next_page": true,
+  "success": true
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `comments[].id` | The unique base64-encoded identifier for the comment. |
+| `comments[].text` | The text content of the comment. |
+| `comments[].created_at` | The timestamp when the comment was published, formatted in ISO 8601 UTC. |
+| `comments[].author.name` | The display name of the user who published the comment. |
+| `comments[].author.id` | The Facebook user identifier for the comment author. |
+| `comments[].reaction_count` | The total count of all reactions received by the comment. |
+| `comments[].reactions.like` | The specific number of 'Like' reactions received by the comment. |
+| `comments[].reply_count` | The total count of direct replies posted to the comment. |
+| `cursor` | An opaque string token used to fetch the next page of comments. |
+| `has_next_page` | A boolean indicating whether additional comment pages exist. |
+
 ### Notes
 
+- Supplying feedback_id instead of url significantly speeds up request execution; you can retrieve this value from [scrapecreators/facebook-post](/apis/scrapecreators/facebook-post).
+- Pagination is handled using the cursor string returned in the response, and you must maintain the same sort value across paginated requests.
+- The sort parameter defaults to most_relevant, which may omit certain items; pass sort=all to request Facebook's broader, unfiltered view.
+- To retrieve nested discussion threads under a specific comment, query [scrapecreators/facebook-comment-replies](/apis/scrapecreators/facebook-comment-replies) using the comment's feedback_id.
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

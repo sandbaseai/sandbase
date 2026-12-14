@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/ofac/publications` with the body abov
 
 ## Details
 
-Sanctions List Service publication history for one year (GET /changes/history/{year}): every list publication's id and timestamp, newest first as the service orders them, plus the URL of the service's delta file for that publication (/changes/{publicationID}, a 302 to a presigned S3 object that expires after one hour, so it is a URL to follow at call time, not to store). `date_published` is the service's naive timestamp (US Eastern, no zone). A year with no publications is a successful empty result.
+The OFAC Sanctions Publications API retrieves the publication history of OFAC sanctions list updates for a designated calendar year. It returns a chronological list of publication IDs, publication timestamps, and delta file URLs. The only required input parameter is a numeric year.
 
-### When to use
+### Use cases
 
-Track when OFAC published list changes, or find the publication id of a change to fetch its delta.
+- Audit the frequency and historical timing of OFAC sanctions list updates over a given calendar year.
+- Obtain specific publication IDs needed to fetch change delta files from the source service.
+- Verify whether any sanctions list updates were issued during a specific year.
+- Monitor upstream publishing cadence to synchronize internal compliance pipelines.
 
 ### Request
 
@@ -99,8 +102,21 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `observed_at_ms` | Unix epoch timestamp in milliseconds indicating when the service fetched this publication data. |
+| `publications` | Array of publication records published during the requested year, ordered newest first. |
+| `source_url` | Direct URL of the upstream Sanctions List Service endpoint queried for this year's history. |
+| `year` | The four-digit calendar year requested in the query. |
+
 ### Notes
 
+- Years with no sanctions list releases return a successful 200 response with an empty `publications` array.
+- Publication delta URLs point to temporary presigned S3 objects that expire after one hour and must be fetched immediately rather than stored.
+- Timestamps reported within publications are naive US Eastern time strings without explicit timezone offsets.
+- To look up the current operational status of the upstream registry, refer to [ofac/source-status](/apis/ofac/source-status).
 - Data comes from OFAC Sanctions and is returned as the source publishes it.
 
 ### Pricing

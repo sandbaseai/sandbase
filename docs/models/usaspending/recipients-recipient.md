@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/usaspending/recipients-recipient` wit
 
 ## Details
 
-Recipient profile by USAspending recipient_id (hash with -C/-P/-R level) or 12-character UEI: names, identifiers, parent, business types, location and transaction obligations for the latest 12 months or a fiscal year, plus per-fiscal-year obligations for the years requested.
+This endpoint returns recipient profile information for federal contractors and grant recipients, including registered names, corporate parentage, business classifications, location details, and total federal transaction obligations. Requests require either a USAspending recipient ID ending in an entity level suffix (-C, -P, or -R) or a 12-character SAM.gov Unique Entity Identifier (UEI). Callers can optionally filter metrics to a specific fiscal year or request a multi-year breakdown using the fiscal years array.
 
-### When to use
+### Use cases
 
-Recipient profile by USAspending recipient_id (hash with -C/-P/-R level) or 12-character UEI: names, identifiers, parent, business types, location and transaction obligations for the latest 12 months or a fiscal year, plus per-fiscal-year obligations for the years requested.
+- Verifying corporate parent relationships and alternate trading names for federal vendors.
+- Analyzing recent federal award obligations and total transaction counts across the trailing twelve months.
+- Auditing recipient business classifications and physical location data including congressional districts.
+- Comparing historical annual award obligations across multiple requested fiscal years for an entity.
 
 ### Request
 
@@ -74,7 +77,7 @@ Recipient profile by USAspending recipient_id (hash with -C/-P/-R level) or 12-c
 curl -X POST "https://api.sandbase.ai/v1/api/usaspending/recipients-recipient" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"recipient_id": "6cf5fb1b-4988-d087-5dc1-70939d8fc6c4-C"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -90,7 +93,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -126,7 +129,7 @@ Example response published by the data provider, trimmed: lists keep their first
       },
       "name": "LOCKHEED MARTIN CORPORATION",
       "obligations_by_fiscal_year": [],
-      "observed_at_ms": 1789444592871,
+      "observed_at_ms": 1797262496730,
       "parent_duns": "834951691",
       "parent_name": "LOCKHEED MARTIN CORPORATION",
       "parent_recipient_id": "8e2862a3-62bd-4514-180d-47f089a24644-P",
@@ -143,17 +146,17 @@ Example response published by the data provider, trimmed: lists keep their first
       "recipient_id": "6cf5fb1b-4988-d087-5dc1-70939d8fc6c4-C",
       "recipient_level": "C",
       "source_url": "https://www.usaspending.gov/recipient/6cf5fb1b-4988-d087-5dc1-70939d8fc6c4-C/latest",
-      "source_vintage": "2026-09-14",
+      "source_vintage": "2026-12-14",
       "total_face_value_loan_amount": "0.0",
       "total_face_value_loan_transactions": 0,
-      "total_transaction_amount": "28688875586.97",
-      "total_transactions": 1559,
+      "total_transaction_amount": "13625908876.16",
+      "total_transactions": 1471,
       "uei": "G4KDGE4JFFK7"
     }
   ],
-  "retrieved_at": "2026-09-15T03:56:32Z",
+  "retrieved_at": "2026-12-14T15:34:56Z",
   "schema_version": "1.0.0",
-  "source_updated_at": "2026-09-14",
+  "source_updated_at": "2026-12-14",
   "source_url": "https://api.usaspending.gov/api/v2/recipient/6cf5fb1b-4988-d087-5dc1-70939d8fc6c4-C/?year=latest",
   "units": {
     "basis": "nominal dollars as published by USAspending",
@@ -165,8 +168,25 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `records[].recipient_id` | USAspending recipient identifier formatted as a 36-character UUID followed by a level indicator suffix (-C for child, -P for parent, or -R for recipient). |
+| `records[].name` | Primary legal business name of the recipient entity. |
+| `records[].uei` | 12-character alphanumeric Unique Entity Identifier assigned by SAM.gov. |
+| `records[].business_types[]` | Classification strings indicating the recipient's entity category, tax status, or operational nature. |
+| `records[].location.city_name` | City name where the recipient facility or legal address is situated. |
+| `records[].parent_name` | Legal business name of the immediate corporate parent organization. |
+| `records[].parents[].recipient_id` | USAspending recipient identifier of an associated parent organization. |
+| `records[].total_transaction_amount` | Total dollar value of transaction obligations received during the evaluated period, expressed in nominal USD. |
+| `records[].total_transactions` | Total count of award transactions executed for the entity during the specified time period. |
+
 ### Notes
 
+- Lookups by `recipient_id` require the exact format `^[0-9a-fA-F-]{36}-[CPRcpr]$`, while lookups by `uei` require a 12-character alphanumeric string and take longer to resolve upstream.
+- When `fiscal_year` is omitted, `period` defaults to 'latest' representing the trailing 12 months; passing entries in `fiscal_years` populates `obligations_by_fiscal_year`.
+- To find specific contracts or transactions awarded to a recipient, query [usaspending/awards-award-search](/apis/usaspending/awards-award-search) or inspect transaction records with [usaspending/awards-transactions](/apis/usaspending/awards-transactions).
 - Data comes from USAspending and is returned as the source publishes it.
 
 ### Pricing

@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/fund-letters-company` with 
 
 ## Details
 
-Everything investors' letters say about one company.
+Returns investor sentiment and qualitative investment theses extracted from professional fund letters for a specific company. Requests require a single company identifier, such as the proprietary `fscl` ID, a combined `companyKey` (like `NASDAQ_AAPL`), or standard market codes like `ticker` with `exchange`, `cusip`, `isin`, `figi`, or `cik`. The payload includes coverage statistics, company metadata, and an array of individual fund theses detailing conviction levels, risks, and catalysts.
 
-### When to use
+### Use cases
 
-Call for the qualitative case on a company as professional investors put it, with the stance and conviction attached. The one capability here that answers what people think rather than what was reported.
+- Compile bull and bear cases articulated by institutional fund managers during deep-dive equity research.
+- Track shifts in hedge fund and asset manager sentiment over time by analyzing historical letter commentary.
+- Identify key monitoring points and operational risks highlighted by active fund investors.
+- Supplement quantitative valuation models with qualitative peer commentary regarding management and capital allocation.
 
 ### Request
 
@@ -78,7 +81,7 @@ Call for the qualitative case on a company as professional investors put it, wit
 curl -X POST "https://api.sandbase.ai/v1/api/fiscal-ai/fund-letters-company" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"companyKey": "NASDAQ_AAPL"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -98,18 +101,104 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "company": {},
-  "stats": {},
-  "theses": []
+  "company": {
+    "companyFiscalIdentifier": "FSCLC4VNY8NEQ478",
+    "companyKey": "NASDAQ_AAPL",
+    "displayNameEnglish": "Apple Inc.",
+    "headquartersCountryCode": "US",
+    "headquartersCountryName": "United States",
+    "industry": "Technology Hardware, Storage & Peripherals",
+    "industryGroup": "Technology Hardware & Equipment",
+    "marketCapUsd": 4921323434300,
+    "primaryListing": {
+      "exchangeCode": "NASDAQ",
+      "exchangeName": "Nasdaq Stock Market",
+      "operatingMic": "XNAS",
+      "ticker": "AAPL"
+    },
+    "sector": "Information Technology",
+    "subIndustry": "Technology Hardware, Storage & Peripherals"
+  },
+  "stats": {
+    "firstPeriod": "2020Q1",
+    "fundCount": 410,
+    "investorCount": 265,
+    "latestPeriod": "2026Q4",
+    "letterCount": 939
+  },
+  "theses": [
+    {
+      "businessQualitySummary": "Seamless ecosystem integration of hardware and software retains customers, supporting strong pricing power and disproportionate industry revenue capture.",
+      "capitalAllocationSummary": null,
+      "catalystSummary": null,
+      "conviction": "medium",
+      "decisionRelevantTakeaways": [
+        "Services have made Apple a more recurring, higher-margin business, aided by its lucrative Google search licensing agreement."
+      ],
+      "financialExpectations": null,
+      "fund": {
+        "fundId": "fscl_fund_3MFE2HBU990",
+        "fundName": "Global Equity"
+      },
+      "investor": {
+        "investorId": "fscl_investor_3WVB3MCR343",
+        "investorName": "Royal London Asset Management"
+      },
+      "letter": {
+        "letterId": "fscl_document_4AVP9FHF318",
+        "reportPeriod": "2026Q4",
+        "reportPeriodQuarter": 4,
+        "reportPeriodYear": 2026,
+        "title": "STOCKS IN MOTION: The fast and the fruitful – Ferrari, Apple and the art of compounding"
+      },
+      "managementAssessment": null,
+      "materialityBasis": [
+        "substantive_thesis"
+      ],
+      "monitoringPoints": [
+        "Impact of evolving AI search habits on the Google licensing agreement and App Store economics."
+      ],
+      "performanceOrActionSummary": null,
+      "positionSizeBasis": null,
+      "positionSizeDescription": null,
+      "positionSizePercent": null,
+      "relationship": "long",
+      "riskSummary": "Evolving AI search habits could reduce the value of its Google licensing agreement, agentic AI could challenge App Store economics, and rising memory costs p...",
+      "sourceQuote": "Apple is a company that has moved through the Corporate Life Cycle several times, but in our view sits in the Compounding stage today. The company has master...",
+      "stance": "bullish",
+      "thesisSummary": "Apple is a Compounder that has mastered the integration of hardware, custom silicon, and software to create a sticky ecosystem with strong pricing power and ...",
+      "timeHorizon": "long_term",
+      "valuationSummary": null,
+      "variantPerception": null
+    }
+  ]
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `company.companyFiscalIdentifier` | Persistent unique identifier assigned to the company that remains unchanged across renames, ticker updates, or relistings. |
+| `stats.letterCount` | Total number of investor letters mentioning this company across the covered period. |
+| `stats.firstPeriod` | Earliest reporting quarter available in the letter archive for this company, formatted as four-digit year and quarter (e.g., `2020Q1`). |
+| `theses[].fund.fundName` | Name of the specific investment fund or strategy that published the thesis. |
+| `theses[].letter.letterId` | Unique identifier for the source letter document containing the commentary. |
+| `theses[].stance` | Directional bias of the author toward the company, such as `bullish` or `bearish`. |
+| `theses[].conviction` | Assessed level of investor conviction in the position or thesis, such as `medium`. |
+| `theses[].thesisSummary` | Condensed overview of the investor's core investment argument regarding the company. |
+| `theses[].decisionRelevantTakeaways[]` | List of key actionable insights and strategic takeaways derived from the fund letter's commentary. |
+| `theses[].monitoringPoints[]` | List of specific metrics, events, or headwinds the investor tracks to validate or exit the thesis. |
+
 ### Notes
 
+- To look up an investor's full archive across all holdings rather than a single company, use [fiscal-ai/fund-letters-investor](/apis/fiscal-ai/fund-letters-investor).
+- Identify companies using either `fscl` for stable lookups across corporate actions, `companyKey` formatted as `{EXCHANGE}_{TICKER}`, or standalone identifiers like `ticker` paired with `exchange`.
+- Thesis fields like `valuationSummary`, `catalystSummary`, and `timeHorizon` return `null` when the source letter does not explicitly address those topics.
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

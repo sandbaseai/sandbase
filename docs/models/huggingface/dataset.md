@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/huggingface/dataset` with the body ab
 
 ## Details
 
-One dataset repository: canonical id, author, license(s), task categories, languages, size categories, 30-day and all-time downloads, likes, gating, tags, description, citation, file list, configs, dataset_info (features and splits) and the parsed dataset-card front matter.
+This API retrieves metadata, schema details, and activity metrics for a single Hugging Face dataset repository. It accepts a repository identifier such as an owner/name pair or a full Hugging Face URL. The response includes dataset card data, configurations, feature schemas, split metrics, licensing, and download statistics.
 
-### When to use
+### Use cases
 
-One dataset repository: canonical id, author, license(s), task categories, languages, size categories, 30-day and all-time downloads, likes, gating, tags, description, citation, file list, configs, dataset_info (features and splits) and the parsed dataset-card front matter.
+- Inspect dataset schemas, feature data types, and split counts before writing data ingestion pipelines.
+- Check repository license types and access restrictions to ensure compliance before model training.
+- Monitor community engagement and adoption metrics such as 30-day downloads and like counts.
+- Extract file manifests and storage requirements to prepare storage capacity before downloading Parquet splits.
 
 ### Request
 
@@ -77,7 +80,7 @@ One dataset repository: canonical id, author, license(s), task categories, langu
 curl -X POST "https://api.sandbase.ai/v1/api/huggingface/dataset" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"repo_id": "rajpurkar/squad"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -96,7 +99,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -218,8 +221,8 @@ Example response published by the data provider, trimmed: lists keep their first
   },
   "description": "\n\t\n\t\t\n\t\n\t\n\t\tDataset Card for SQuAD\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\tDataset Summary\n\t\n\nStanford Question Answering Dataset (SQuAD) is a reading comprehension dataset, consisti...",
   "disabled": false,
-  "downloads_30d": 254152,
-  "downloads_all_time": 7965198,
+  "downloads_30d": 173562,
+  "downloads_all_time": 8531136,
   "file_count": 4,
   "files": [
     ".gitattributes"
@@ -240,11 +243,11 @@ Example response published by the data provider, trimmed: lists keep their first
   "licenses": [
     "cc-by-sa-4.0"
   ],
-  "likes": 984,
+  "likes": 471,
   "modalities": [
     "text"
   ],
-  "observed_at_ms": 1789431350865,
+  "observed_at_ms": 1797262644526,
   "paperswithcode_id": "squad",
   "pretty_name": "SQuAD",
   "private": false,
@@ -263,14 +266,32 @@ Example response published by the data provider, trimmed: lists keep their first
   "task_ids": [
     "extractive-qa"
   ],
-  "trending_score": 152,
+  "trending_score": 0,
   "url": "https://huggingface.co/datasets/rajpurkar/squad",
   "used_storage_bytes": 16279705
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `id` | The canonical repository identifier in owner/name format. |
+| `license` | The SPDX identifier or name of the dataset license. |
+| `downloads_30d` | The number of repository downloads recorded over the preceding 30 days. |
+| `downloads_all_time` | The total cumulative number of downloads across the dataset lifetime. |
+| `dataset_info.dataset_size` | Total uncompressed size of the dataset content in bytes. |
+| `dataset_info.splits[].name` | The name of a dataset partition, such as 'train' or 'validation'. |
+| `dataset_info.splits[].num_examples` | The total number of data records or rows in the specified split. |
+| `dataset_info.features[].dtype` | The data type string for a specific feature column in the dataset schema. |
+| `configs[].data_files[].path` | File paths relative to the repository root that comprise the dataset splits. |
+| `gated` | Whether access to the dataset repository requires approval or accepted terms. |
+
 ### Notes
 
+- The dataset repository can be specified using `repo_id`, `name`, `id`, `repo`, `model`, `model_id`, or a full Hugging Face `url`.
+- When providing a repository URL, subpaths such as `/tree`, `/blob`, or `/resolve` are ignored except when interpreted as card revisions.
+- To search or discover multiple repositories matching task tags or keywords, use [huggingface/datasets](/apis/huggingface/datasets).
 - Data comes from Hugging Face and is returned as the source publishes it.
 
 ### Pricing

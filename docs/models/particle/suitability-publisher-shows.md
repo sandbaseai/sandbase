@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "particle/suitability-publisher-shows", "id": "<id>"}'
+  -d '{"model": "particle/suitability-publisher-shows", "id": "iheartpodcasts"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('particle/suitability-publisher-shows', {'id': '<id>'})
+result = SandBase().run('particle/suitability-publisher-shows', {'id': 'iheartpodcasts'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("particle/suitability-publisher-shows", {
-  "id": "<id>"
+  "id": "iheartpodcasts"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "particle/suitability-publisher-shows", sandbase.Params{
-	"id": "<id>",
+	"id": "iheartpodcasts",
 })
 ```
 
@@ -70,11 +70,14 @@ Same call via the path form: `POST /v1/api/particle/suitability-publisher-shows`
 
 ## Details
 
-The publisher's assessed shows with their latest tier, confidence and flagged categories. Per-category reasoning is left to suitability/show.
+Returns brand safety and content suitability assessments for shows associated with a specific podcast publisher. It requires a publisher slug or ID, with optional filters for risk tier, flagged categories, minimum prevalence, and treatment. Each record includes the show's overall suitability tier, assessment confidence, and categorized risk flags.
 
-### When to use
+### Use cases
 
-Use to build an inclusion or exclusion list inside one network: its shows by tier, or the ones exposed in a category.
+- Compile inclusion and exclusion show lists for advertising campaigns on a specific podcast network.
+- Filter a publisher's catalog to identify shows flagged for specific topics like adult content or violence.
+- Audit a publisher's inventory by sorting shows from highest to lowest suitability risk.
+- Identify podcast shows that meet safety criteria at or below a specified prevalence threshold.
 
 ### Request
 
@@ -82,7 +85,7 @@ Use to build an inclusion or exclusion list inside one network: its shows by tie
 curl -X POST "https://api.sandbase.ai/v1/api/particle/suitability-publisher-shows" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"id": "<id>"}'
+  -d '{"id": "iheartpodcasts"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -102,24 +105,57 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
+  "cursor": "r.4gfFCT",
   "data": [
     {
-      "podcast": {},
-      "overall_tier": "<overall_tier>",
-      "confidence": "<confidence>",
-      "flagged_categories": [],
-      "evaluated_at": "<evaluated_at>"
+      "confidence": "MEDIUM",
+      "evaluated_at": "2026-08-12T18:11:01.531934Z",
+      "flagged_categories": [
+        {
+          "code": "adult_sexual",
+          "prevalence": "OCCASIONAL",
+          "risk_level": "LOW",
+          "treatment": "DOCUMENTARY"
+        }
+      ],
+      "overall_tier": "UNSAFE",
+      "podcast": {
+        "id": "CIoXDjzen7pBmp9HXIZnC",
+        "image_url": "https://play.cdnstream1.com/zjb/image/download/c8/8e/73/c88e739f-4fac-41c9-bf54-64f164bb340b_1400.jpg",
+        "slug": "hot-mics",
+        "title": "Hot Mics with Billy Bush"
+      }
     }
-  ]
+  ],
+  "has_more": true
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `cursor` | Opaque string token used to retrieve the next page of results. |
+| `has_more` | Boolean indicating whether additional records are available after the current page. |
+| `data[].confidence` | Confidence level of the suitability assessment, such as MEDIUM or HIGH. |
+| `data[].evaluated_at` | ISO 8601 timestamp indicating when the show was evaluated. |
+| `data[].overall_tier` | Assigned overall brand suitability tier for the show, such as UNSAFE. |
+| `data[].flagged_categories[].code` | Identifier for the specific flagged content category, such as adult_sexual or crime_harmful_acts. |
+| `data[].flagged_categories[].prevalence` | Frequency or extent of the flagged content, such as INCIDENTAL, OCCASIONAL, FREQUENT, or PERVASIVE. |
+| `data[].flagged_categories[].risk_level` | Evaluated risk severity for the category, such as LOW, MEDIUM, or FLOOR. |
+| `data[].flagged_categories[].treatment` | Contextual framing of the flagged content, such as DOCUMENTARY, EDITORIAL, or PROMOTIONAL. |
+| `data[].podcast.id` | Unique alphanumeric identifier for the podcast show. |
+
 ### Notes
 
+- Paginate through results by passing the opaque string from `cursor` into subsequent requests alongside the original filter parameters.
+- The `tier` parameter accepts a comma-separated list to filter by multiple tiers (for example, `UNSAFE,SENSITIVE`).
+- Results can be ordered using `sort` with `risk_desc`, `risk_asc`, or `recently_evaluated`.
+- For granular episode-level context or per-category explanations for a specific show, use [particle/suitability-show](/apis/particle/suitability-show).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "discogs/artist-releases", "artist_id": "3840"}'
+  -d '{"model": "discogs/artist-releases", "artist_id": 3840}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('discogs/artist-releases', {'artist_id': '3840'})
+result = SandBase().run('discogs/artist-releases', {'artist_id': 3840})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("discogs/artist-releases", {
-  "artist_id": "3840"
+  "artist_id": 3840
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "discogs/artist-releases", sandbase.Params{
-	"artist_id": "3840",
+	"artist_id": 3840,
 })
 ```
 
@@ -62,7 +62,7 @@ Same call via the path form: `POST /v1/api/discogs/artist-releases` with the bod
 | `page` | number |  | Result page, 1-based.  |
 | `sort` | string |  | Sort field. discogs.com orders an artist's releases by year only, so title and format are rejected.  |
 | `per_page` | number |  | Results per page, 1 to 100.  |
-| `artist_id` | string | yes | Discogs artist ID.  |
+| `artist_id` | number | yes | Discogs artist ID.  |
 | `sort_order` | string |  | Sort order.  |
 
 ## Details
@@ -82,7 +82,7 @@ Returns a paginated discography for a given Discogs artist ID, grouping works in
 curl -X POST "https://api.sandbase.ai/v1/api/discogs/artist-releases" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"artist_id": "3840"}'
+  -d '{"artist_id": 3840}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -91,7 +91,7 @@ The result is returned in `outputs[0].data`.
 
 | Name | Type | Required | Description |
 |---|---|---|---|
-| `artist_id` | string | Yes | Discogs artist ID. |
+| `artist_id` | number | Yes | Discogs artist ID. |
 | `page` | number | No | Result page, 1-based. |
 | `per_page` | number | No | Results per page, 1 to 100. |
 | `sort` | string | No | Sort field. discogs.com orders an artist's releases by year only, so title and format are rejected. |

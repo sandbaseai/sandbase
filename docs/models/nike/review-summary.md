@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/nike/review-summary` with the body ab
 
 ## Details
 
-Rating histogram and fit/comfort summaries, with direct and related review counts kept separate.
+The Nike Review Summary API returns aggregated review statistics, including rating distributions and fit, comfort, and recommendation breakdowns. It requires either a product `style_code` or `style_color`, with optional `country` and `language` parameters.
 
-### When to use
+### Use cases
 
-Rating histogram and fit/comfort summary for a style; cheaper than paging reviews.
+- Displaying overall product ratings and review totals on an e-commerce catalog page without fetching individual review texts.
+- Showing fit accuracy indicators (such as 'Runs Small' or 'True to Size') on shoe product detail pages.
+- Evaluating aggregate customer sentiment and comfort scores for specific Nike footwear models.
+- Comparing review volumes between direct product variants and related styles across a product line.
 
 ### Request
 
@@ -74,7 +77,7 @@ Rating histogram and fit/comfort summary for a style; cheaper than paging review
 curl -X POST "https://api.sandbase.ai/v1/api/nike/review-summary" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"style_code": "IV6045"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -90,7 +93,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -102,30 +105,47 @@ Example response published by the data provider, trimmed: lists keep their first
       "label": "How did this product fit?",
       "values": [
         {
-          "count": 22,
+          "count": 24,
           "label": "Runs Small"
         }
       ]
     }
   ],
-  "direct_reviews": 3,
+  "direct_reviews": 64,
   "language": "en",
-  "observed_at_ms": 1757300000000,
+  "observed_at_ms": 1797262604677,
   "ratings": [
     {
-      "count": 21,
+      "count": 25,
       "rating": 1
     }
   ],
-  "related_reviews": 2451,
+  "related_reviews": 2503,
   "style_code": "IV6045",
   "title": "Air Jordan 1 Low Men's Shoes",
-  "total_reviews": 2454
+  "total_reviews": 2567
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `average_rating` | The overall mean review score for the product, represented as a float out of 5. |
+| `dimensions[].label` | The specific survey question asked to reviewers regarding attributes like fit, comfort, or recommendation. |
+| `dimensions[].average` | The numerical average score for the dimensional attribute, or null if the metric is categorical. |
+| `dimensions[].values[].count` | The number of respondents who selected a particular answer choice for that dimension. |
+| `direct_reviews` | The total count of reviews submitted specifically for the requested style or colorway. |
+| `related_reviews` | The count of reviews shared across related styles or variants within the product family. |
+| `ratings[].count` | The number of submitted reviews corresponding to a specific star rating level. |
+| `observed_at_ms` | The Unix timestamp in milliseconds indicating when the review data was recorded. |
+| `total_reviews` | The combined count of direct and related customer reviews. |
+
 ### Notes
 
+- The `style_code` must match the pattern `^[A-Z0-9]{6,12}$`, while `style_color` requires a hyphenated suffix matching `^[A-Z0-9]{6,12}-[0-9]{3}$`.
+- This endpoint provides aggregated metrics in a single payload without pagination; to read individual reviewer comments, query [nike/reviews](/apis/nike/reviews).
+- Product metadata such as titles can be cross-referenced with catalog details via [nike/product](/apis/nike/product).
 - Data comes from Nike and is returned as the source publishes it.
 
 ### Pricing

@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "stockx/get-price-levels", "id": "featured"}'
+  -d '{"model": "stockx/get-price-levels", "id": "019f14f1-e446-70d3-b6e6-ab3eda37e02e"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('stockx/get-price-levels', {'id': 'featured'})
+result = SandBase().run('stockx/get-price-levels', {'id': '019f14f1-e446-70d3-b6e6-ab3eda37e02e'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("stockx/get-price-levels", {
-  "id": "featured"
+  "id": "019f14f1-e446-70d3-b6e6-ab3eda37e02e"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "stockx/get-price-levels", sandbase.Params{
-	"id": "featured",
+	"id": "019f14f1-e446-70d3-b6e6-ab3eda37e02e",
 })
 ```
 
@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/stockx/get-price-levels` with the bod
 
 ## Details
 
-Order book of a StockX product: open ask (or bid) price levels with the number of orders at each level and the size they belong to.
+The StockX Get Price Levels API retrieves the active order book for a product or specific size variant, detailing open asks (sell offers) or bids (buy offers) along with order counts at each tier. It requires a product identifier (UUID or URL slug) and supports optional filters for transaction type, country market, and size variant UUID.
 
-### When to use
+### Use cases
 
-Market depth for a product or one size variant. transaction_type ASK lists sell offers, BID lists buy offers. Paginate with page while next_page is set.
+- Analyzing market depth and order concentration across different price points for a product.
+- Evaluating supply liquidity for a specific shoe or apparel size prior to setting listing prices.
+- Tracking open buy bids to identify immediate liquidity and calculate potential margins.
+- Identifying how many units at each price level qualify for expedited StockX Flex fulfillment.
 
 ### Request
 
@@ -80,7 +83,7 @@ Market depth for a product or one size variant. transaction_type ASK lists sell 
 curl -X POST "https://api.sandbase.ai/v1/api/stockx/get-price-levels" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"id": "featured"}'
+  -d '{"id": "019f14f1-e446-70d3-b6e6-ab3eda37e02e"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -98,35 +101,54 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 10,
+  "count": 20,
   "country": "US",
   "currency": "USD",
   "levels": [
     {
-      "amount": 160,
-      "available_for_flex": false,
+      "amount": 249,
+      "available_for_flex": true,
       "count": 4,
-      "size": "10",
-      "variant_id": "019c8c7c-35a4-7d52-80ee-9c35603d6300"
+      "size": "8",
+      "variant_id": "019f14f2-199c-70dc-af3f-15b4ba10571e"
     }
   ],
-  "limit": 10,
+  "limit": 20,
   "next_page": 2,
-  "observed_at_ms": 1791621816352,
+  "observed_at_ms": 1797262258740,
   "page": 1,
-  "product_id": "air-jordan-1-retro-high-og-royal-2026",
-  "resolved_id": "019c8c79-5b21-75a2-adb2-591768ff9b7c",
+  "product_id": "019f14f1-e446-70d3-b6e6-ab3eda37e02e",
+  "resolved_id": "019f14f1-e446-70d3-b6e6-ab3eda37e02e",
   "transaction_type": "ASK",
   "variant_id": null
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `country` | Two-letter market country code determining the regional catalog and currency (e.g., US). |
+| `currency` | Three-letter ISO currency code corresponding to the price amounts (e.g., USD). |
+| `observed_at_ms` | Unix timestamp in milliseconds recording when the price level snapshot was taken. |
+| `transaction_type` | Order book side displayed, either ASK for sell orders or BID for buy orders. |
+| `levels[].amount` | The listing or bidding price at this specific order book level in the returned currency. |
+| `levels[].count` | Number of open orders available at this exact price level and size. |
+| `levels[].size` | The product size label associated with this price level. |
+| `levels[].variant_id` | UUID identifying the specific product size variant. |
+| `levels[].available_for_flex` | Boolean indicating whether items at this price level qualify for StockX Flex fulfillment. |
+| `next_page` | 1-based index for the subsequent page of price levels, or null if on the final page. |
+
 ### Notes
 
+- Pass a product UUID or URL slug in id; to limit results to one size, supply variant_id retrieved from [stockx/get-product](/apis/stockx/get-product).
+- Set transaction_type to ASK for listing/sell depth or BID for offer/buy depth.
+- Paginate using the page parameter and continue requesting while next_page is non-null.
+- The country parameter defaults to US (pricing in USD), with GB supported for GBP pricing.
 - Data comes from StockX and is returned as the source publishes it.
 
 ### Pricing

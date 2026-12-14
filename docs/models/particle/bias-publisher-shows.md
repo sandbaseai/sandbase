@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "particle/bias-publisher-shows", "id": "<id>"}'
+  -d '{"model": "particle/bias-publisher-shows", "id": "iheartpodcasts"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('particle/bias-publisher-shows', {'id': '<id>'})
+result = SandBase().run('particle/bias-publisher-shows', {'id': 'iheartpodcasts'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("particle/bias-publisher-shows", {
-  "id": "<id>"
+  "id": "iheartpodcasts"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "particle/bias-publisher-shows", sandbase.Params{
-	"id": "<id>",
+	"id": "iheartpodcasts",
 })
 ```
 
@@ -70,11 +70,14 @@ Same call via the path form: `POST /v1/api/particle/bias-publisher-shows` with t
 
 ## Details
 
-The publisher's analysed shows with their latest bias analysis attached.
+This endpoint returns a list of podcast shows owned by a specific publisher along with their latest political bias evaluations. It requires a publisher identifier or slug and accepts optional filters for political bias classifications, geographical political context, and non-political show inclusion. Results include evaluation summaries, confidence scores, and cited evidence alongside basic show metadata.
 
-### When to use
+### Use cases
 
-Use to list a network's shows by political lean, or only the ones in a bucket.
+- List all shows produced by a podcast network filtered by a specific political lean such as LEFT or RIGHT.
+- Audit a publisher's political portfolio to identify shows classified as EXTREME_RIGHT or EXTREME_LEFT.
+- Retrieve transcript and web research evidence supporting the bias ratings of a network's top shows.
+- Filter out non-political programming from a publisher's catalog to analyze only political commentary podcasts.
 
 ### Request
 
@@ -82,7 +85,7 @@ Use to list a network's shows by political lean, or only the ones in a bucket.
 curl -X POST "https://api.sandbase.ai/v1/api/particle/bias-publisher-shows" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"id": "<id>"}'
+  -d '{"id": "iheartpodcasts"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -102,21 +105,60 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
+  "cursor": "r.4gfFCT",
   "data": [
     {
-      "podcast": {},
-      "bias": {}
+      "bias": {
+        "confidence": "HIGH",
+        "episodes_analyzed": 15,
+        "evaluated_at": "2026-10-08T02:11:55.71954Z",
+        "political_context": "US",
+        "reasoning": "The Jesse Kelly Show is a nationally syndicated, strongly right-wing US political commentary program (~77% political episodes). Episode content consistently ...",
+        "result": "EXTREME_RIGHT",
+        "sample_episode_ids": [
+          "87UAcO5SQLF9Gdjx3AIN5"
+        ],
+        "transcript_evidence": "Episode titles and descriptions repeatedly frame Democrats as communists and criminals: \"The Democrat Party exists on foreigners, fraud and cheating\"; \"Forei...",
+        "web_research_evidence": "Wikipedia describes Jesse Kelly as a right-wing conservative radio host and avowed anti-communist; Ad Fontes Media's podcast bias chart includes The Jesse Ke..."
+      },
+      "podcast": {
+        "id": "42iRVK1Sl6l8H49nKzriPl",
+        "image_url": "https://cdn.particle.pro/url/media/84de0139-919c-5a5d-ad0d-9d3b5d271355/8fc4484260e402c2bd38148a827d04b1d1cf85fb7e0c4d07a3f717fb068d98a9",
+        "popularity": 0.9114855951317077,
+        "slug": "the-jesse-kelly-show",
+        "title": "The Jesse Kelly Show"
+      }
     }
-  ]
+  ],
+  "has_more": true
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `cursor` | An opaque pagination string used to retrieve the next page of results. |
+| `has_more` | A boolean indicating whether additional records are available beyond the current response page. |
+| `data[].podcast.id` | The unique alphanumeric identifier for the podcast show. |
+| `data[].podcast.title` | The display title of the podcast show. |
+| `data[].podcast.popularity` | A normalized popularity rating score for the show represented as a floating-point number. |
+| `data[].bias.result` | The assigned political bias category, such as RIGHT or EXTREME_RIGHT. |
+| `data[].bias.confidence` | The confidence level of the political bias determination, such as HIGH. |
+| `data[].bias.episodes_analyzed` | The integer count of distinct podcast episodes evaluated to determine the show's bias rating. |
+| `data[].bias.evaluated_at` | The ISO 8601 timestamp indicating when the bias evaluation was performed. |
+| `data[].bias.sample_episode_ids` | An array of episode identifier strings sampled during the analysis. |
+
 ### Notes
 
+- Pagination is handled using the opaque `cursor` string and `has_more` flag; subsequent requests must supply the cursor along with identical query parameters.
+- Multiple bias classifications can be filtered simultaneously by passing comma-separated values (for example, `LEFT,LEANS_LEFT`) to the `bias` parameter.
+- Sorting can be configured via `sort` using `lean_score` (-3 to +3 scale), `evaluated_at`, or `name`, combined with the `order` parameter set to `asc` or `desc`.
+- For publisher-level aggregated lean scores instead of show breakdowns, see [particle/bias-publisher](/apis/particle/bias-publisher).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

@@ -69,11 +69,14 @@ Same call via the path form: `POST /v1/api/github/search-users` with the body ab
 
 ## Details
 
-Search public GitHub users and organizations by free text (matched against login and name only) and qualifiers: location, primary language, follower count, repository count, account creation date and account type, sorted by best match, followers, repositories or join date. Returns one page of logins with profile URLs; call user for a profile. total_count is GitHub's overall match count, capped at 1000 reachable results (page * per_page <= 1000). Searching by email address (an @ in the query or in:email) is refused, following GitHub's Acceptable Use Policy. Keyless search is limited to 10 requests per minute per IP; a qualifier value GitHub rejects fails with invalid_input and GitHub's message.
+The GitHub Search Users API searches public GitHub users and organizations using text keywords and attribute qualifiers such as location, primary language, account creation date, or repository counts. Requests accept a combination of filtering parameters, pagination settings, and sort options. The response returns a paginated list of matching accounts containing basic identity metadata, profile links, and total match counts.
 
-### When to use
+### Use cases
 
-Search public GitHub users and organizations by free text (matched against login and name only) and qualifiers: location, primary language, follower count, repository count, account creation date and account type, sorted by best match, followers, repositories or join date. Returns one page of logins with profile URLs; call user for a profile. total_count is GitHub's overall match count, capped at 1000 reachable results (page * per_page <= 1000). Searching by email address (an @ in the query or in:email) is refused, following GitHub's Acceptable Use Policy. Keyless search is limited to 10 requests per minute per IP; a qualifier value GitHub rejects fails with invalid_input and GitHub's message.
+- Find software developers located in a specific metropolitan area for local technical recruitment.
+- Identify organizations and developers who primarily publish repositories written in a specific language.
+- Discover high-influence contributors by filtering for accounts with a minimum follower threshold.
+- Track recently created GitHub accounts matching specific keyword identifiers.
 
 ### Request
 
@@ -81,7 +84,7 @@ Search public GitHub users and organizations by free text (matched against login
 curl -X POST "https://api.sandbase.ai/v1/api/github/search-users" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"location": "Portland, OR"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -104,22 +107,22 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 5,
+  "count": 10,
   "has_next": true,
   "incomplete_results": false,
   "next_page": 2,
-  "observed_at_ms": 1792872121000,
+  "observed_at_ms": 1797239294759,
   "order": "desc",
   "page": 1,
-  "per_page": 5,
-  "query": "torvalds in:login,name type:user",
+  "per_page": 10,
+  "query": "location:\"Portland, OR\"",
   "sort": "best_match",
-  "source_url": "https://github.com/search?type=users&q=torvalds%20in%3Alogin%2Cname%20type%3Auser",
-  "total_count": 93,
+  "source_url": "https://github.com/search?type=users&q=location%3A%22Portland%2C%20OR%22",
+  "total_count": 14780,
   "upstream_requests": 1,
   "users": [
     {
@@ -134,8 +137,27 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of user records returned in the current response page. |
+| `has_next` | Boolean flag indicating whether additional pages of search results are available. |
+| `next_page` | The page number to pass in subsequent requests to retrieve the next set of results, or null if on the last page. |
+| `total_count` | The total number of accounts matching the query across all of GitHub. |
+| `users[].id` | The unique integer identifier assigned to the account by GitHub. |
+| `users[].login` | The GitHub username or organization handle. |
+| `users[].html_url` | The web URL to the account's public GitHub profile page. |
+| `users[].avatar_url` | The image URL for the account's profile avatar. |
+| `users[].type` | The account type classification, such as 'User' or 'Organization'. |
+| `users[].score` | The internal relevance score assigned to the match by GitHub's search engine. |
+
 ### Notes
 
+- Pagination is limited to the first 1,000 reachable results (page * per_page <= 1000).
+- Queries containing '@' or 'in:email' are rejected to comply with GitHub's Acceptable Use Policy.
+- Numeric and date fields like 'followers', 'repos', and 'created' support range qualifiers such as '>=N', '<N', or 'N..M'.
+- To search for repositories associated with discovered users, use [github/search-repos](/apis/github/search-repos).
 - Data comes from GitHub and is returned as the source publishes it.
 
 ### Pricing

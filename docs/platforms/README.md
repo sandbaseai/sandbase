@@ -9,27 +9,27 @@
 | [DataForSEO](dataforseo.md) | 148 | data API |
 | [Instagram](instagram.md) | 107 | data API |
 | [Alibaba](alibaba.md) | 105 | LLM, audio model, data API, embedding model, image generation model, video generation model |
-| [Particle](particle.md) | 105 | data API |
+| [Particle](particle.md) | 101 | data API |
 | [Google](google.md) | 95 | LLM, audio model, data API, image generation model, video generation model |
 | [Xiaohongshu](xiaohongshu.md) | 68 | data API |
 | [Weibo](weibo.md) | 63 | data API |
 | [Polymarket](polymarket.md) | 59 | data API |
+| [KwaiVGI](kwaivgi.md) | 56 | audio model, image generation model, video generation model |
 | [OpenAI](openai.md) | 56 | LLM, audio model, embedding model, image generation model |
-| [KwaiVGI](kwaivgi.md) | 54 | audio model, image generation model, video generation model |
 | [YouTube](youtube.md) | 54 | data API |
 | [Zhihu](zhihu.md) | 51 | data API |
 | [Bilibili](bilibili.md) | 46 | data API |
 | [Meshy](meshy.md) | 43 | image generation model |
-| [ScrapeCreators](scrapecreators.md) | 41 | data API |
 | [Kuaishou](kuaishou.md) | 40 | data API |
 | [Bytedance](bytedance.md) | 39 | LLM, audio model, image generation model, video generation model |
 | [Ahrefs](ahrefs.md) | 38 | data API |
-| [Influencers.club](influencers-club.md) | 38 | data API |
 | [LinkedIn](linkedin.md) | 38 | data API |
+| [Influencers.club](influencers-club.md) | 37 | data API |
+| [ScrapeCreators](scrapecreators.md) | 36 | data API |
 | [FRED](fred.md) | 35 | data API |
 | [MiniMax](minimax.md) | 35 | audio model, image generation model, video generation model |
 | [Reddit](reddit.md) | 35 | data API |
-| [Fiscal.ai](fiscal-ai.md) | 34 | data API |
+| [Fiscal.ai](fiscal-ai.md) | 30 | data API |
 | [Tripo3D](tripo3d.md) | 29 | image generation model |
 | [X (Twitter)](x-twitter.md) | 29 | data API |
 | [Facebook](facebook.md) | 28 | data API |
@@ -77,12 +77,12 @@
 | [Baidu](baidu.md) | 11 | data API |
 | [Benzinga](benzinga.md) | 11 | data API |
 | [Channel3](channel3.md) | 11 | data API |
-| [CME Group](cme-group.md) | 11 | data API |
 | [DeepSeek](deepseek.md) | 11 | LLM |
 | [Eastmoney](eastmoney.md) | 11 | data API |
 | [World Bank](world-bank.md) | 11 | data API |
 | [Brave](brave.md) | 10 | data API |
 | [CISA](cisa.md) | 10 | data API |
+| [CME Group](cme-group.md) | 10 | data API |
 | [Coinbase Exchange](coinbase-exchange.md) | 10 | data API |
 | [GetApp](getapp.md) | 10 | data API |
 | [Lightricks](lightricks.md) | 10 | video generation model |
@@ -157,7 +157,6 @@
 | [StockAnalysis](stockanalysis.md) | 6 | data API |
 | [StockX](stockx.md) | 6 | data API |
 | [Trustpilot](trustpilot.md) | 6 | data API |
-| [U.S. House Clerk](u-s-house-clerk.md) | 6 | data API |
 | [Workable](workable.md) | 6 | data API |
 | [Xigua](xigua.md) | 6 | data API |
 | [Y Combinator](y-combinator.md) | 6 | data API |
@@ -179,6 +178,7 @@
 | [Naver](naver.md) | 5 | data API |
 | [Opoint](opoint.md) | 5 | data API |
 | [Resemble AI](resemble-ai.md) | 5 | audio model |
+| [U.S. House Clerk](u-s-house-clerk.md) | 5 | data API |
 | [UN Global Marketplace](un-global-marketplace.md) | 5 | data API |
 | [USDA FoodData Central](usda-fooddata-central.md) | 5 | data API |
 | [USPTO](uspto.md) | 5 | data API |

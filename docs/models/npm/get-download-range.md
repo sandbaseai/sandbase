@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/npm/get-download-range` with the body
 
 ## Details
 
-Daily download counts for one package over a period (`api.npmjs.org/downloads/range/{period}/{name}`): one row per day plus the period total.
+The npm Get Download Range API returns daily download metrics and the aggregate total for a specific npm package over a designated timeframe. It requires the package name and can optionally take predefined intervals like `last-month` or custom date spans up to 18 months.
 
-### When to use
+### Use cases
 
-Chart or trend a package's downloads day by day; periods up to 18 months per request.
+- Plotting daily download trends over time to visualize package adoption.
+- Measuring the impact of a new release on day-to-day installation rates.
+- Analyzing weekday versus weekend usage patterns for a package.
+- Aggregating custom date range totals for multi-month reporting.
 
 ### Request
 
@@ -110,8 +113,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `package` | The name of the npm package queried, including scope if applicable. |
+| `period` | The requested period identifier or date interval string. |
+| `start` | The inclusive start date of the reported download range in YYYY-MM-DD format. |
+| `end` | The inclusive end date of the reported download range in YYYY-MM-DD format. |
+| `total` | The total number of downloads recorded across the entire queried date range. |
+| `days[].day` | The specific calendar date for the daily count in YYYY-MM-DD format. |
+| `days[].downloads` | The number of package downloads recorded on that individual day. |
+| `observed_at_ms` | The Unix timestamp in milliseconds when the data was retrieved. |
+| `source_url` | The canonical npm registry URL providing the underlying download statistics. |
+
 ### Notes
 
+- Custom date ranges use the format `YYYY-MM-DD:YYYY-MM-DD` and cannot exceed 18 months per query.
+- Download statistics typically lag the current date by 1 to 3 days.
+- For summary totals without individual daily breakdowns, consider using [npm/get-downloads](/apis/npm/get-downloads).
 - Data comes from npm and is returned as the source publishes it.
 
 ### Pricing

@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/opensanctions/get-dataset` with the b
 
 ## Details
 
-Metadata of one OpenSanctions dataset or collection from the public data mirror: title, summary, publisher, coverage and change frequency, entity/target counts, version, timestamps and the downloadable bulk resources (FtM JSON, CSV, Senzing, names) with sizes and URLs.
+Returns comprehensive metadata, update schedules, publisher details, and bulk download file links for a specific OpenSanctions dataset or collection. It requires a single dataset identifier, such as a source key or collection name. Use this endpoint to inspect dataset coverage or retrieve direct download URLs for offline entity processing.
 
-### When to use
+### Use cases
 
-With a dataset name from list_datasets, search facets or an entity's data sources.
+- Verify when a specific sanctions or PEP list was last updated before running automated compliance checks.
+- Retrieve direct bulk download URLs and checksums for FollowTheMoney JSON or Senzing data files.
+- Inspect the total entity and target counts for a given regulatory source.
+- Look up publisher details and official source URLs for auditing data provenance.
 
 ### Request
 
@@ -147,8 +150,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `dataset` | The unique identifier name of the dataset. |
+| `title` | The formal name of the dataset or sanctions list. |
+| `version` | The specific build or release version identifier for the dataset snapshot. |
+| `last_export` | The ISO 8601 timestamp indicating when the dataset export was generated. |
+| `entity_count` | The total number of entity records contained within the dataset. |
+| `target_count` | The number of entities in the dataset identified specifically as sanctions or watch list targets. |
+| `coverage.frequency` | The cadence at which the source data is scheduled for refresh, such as daily. |
+| `publisher.name` | The full name of the organization or government body publishing the source data. |
+| `resources[].url` | The absolute URL pointing to a downloadable bulk export file. |
+| `resources[].size` | The size of the downloadable resource file expressed in bytes. |
+
 ### Notes
 
+- The dataset parameter must match the pattern ^[a-z0-9_]{2,80}$, using dataset identifiers discoverable via [opensanctions/list-datasets](/apis/opensanctions/list-datasets).
+- Downloadable artifacts in resources[] vary by dataset and include FollowTheMoney JSON, plain text target names, and Senzing format files.
+- Entity references retrieved from search results in [opensanctions/search-entities](/apis/opensanctions/search-entities) can be traced back to their originating dataset using this endpoint.
 - Data comes from OpenSanctions and is returned as the source publishes it.
 
 ### Pricing

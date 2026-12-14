@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "eur-lex/tenders-tender", "publication_number": "635909-2026"}'
+  -d '{"model": "eur-lex/tenders-tender", "publication_number": "533475-2026"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('eur-lex/tenders-tender', {'publication_number': '635909-2026'})
+result = SandBase().run('eur-lex/tenders-tender', {'publication_number': '533475-2026'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("eur-lex/tenders-tender", {
-  "publication_number": "635909-2026"
+  "publication_number": "533475-2026"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "eur-lex/tenders-tender", sandbase.Params{
-	"publication_number": "635909-2026",
+	"publication_number": "533475-2026",
 })
 ```
 
@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/eur-lex/tenders-tender` with the body
 
 ## Details
 
-One TED procurement notice by publication number (e.g. 533475-2026): title and description, buyer, dates, tender deadline, procedure, CPV codes, estimated/total value, lots, winners (for awards), document and submission URLs, and TED HTML/PDF/XML links.
+This API retrieves detailed metadata for a single Tenders Electronic Daily (TED) public procurement notice using its publication number. It returns the contract description, buyer organization details, submission deadlines, procedure types, CPV codes, lot breakdowns, financial values, and direct links to official documents. To search across multiple notices before fetching single records, use [eur-lex/tenders-tenders](/apis/eur-lex/tenders-tenders).
 
-### When to use
+### Use cases
 
-One TED procurement notice by publication number (e.g. 533475-2026): title and description, buyer, dates, tender deadline, procedure, CPV codes, estimated/total value, lots, winners (for awards), document and submission URLs, and TED HTML/PDF/XML links.
+- Retrieve contract requirements and tender submission deadlines for a specific European procurement notice.
+- Extract buyer profile and contact information to map public sector purchasing entities.
+- Monitor estimated procurement contract values, lot structures, and associated CPV classification codes.
+- Access direct URLs for procurement documents, official TED portal pages, and raw XML or PDF sources.
 
 ### Request
 
@@ -75,7 +78,7 @@ One TED procurement notice by publication number (e.g. 533475-2026): title and d
 curl -X POST "https://api.sandbase.ai/v1/api/eur-lex/tenders-tender" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"publication_number": "635909-2026"}'
+  -d '{"publication_number": "533475-2026"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,7 +91,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -185,14 +188,32 @@ Example response published by the data provider, trimmed: lists keep their first
     "total_value_currency": "CZK",
     "winners": []
   },
-  "observed_at_ms": 1789440453027,
+  "observed_at_ms": 1797262399846,
   "publication_number": "533475-2026",
   "source_url": "https://ted.europa.eu/en/notice/-/detail/533475-2026"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `publication_number` | The standard identifier for the tender notice formatted as number-year. |
+| `notice.buyer` | Information about the contracting authority, including name, city, country code, and official website. |
+| `notice.cpv_main` | Main Common Procurement Vocabulary (CPV) code categorizing the primary scope of the tender. |
+| `notice.deadline_receipt_tenders` | The deadline date for tender submissions in YYYY-MM-DD format. |
+| `notice.deadline_receipt_tenders_time` | The deadline time for tender submissions including UTC offset. |
+| `notice.estimated_value` | The estimated total value of the contract expressed as a numeric amount. |
+| `notice.estimated_value_currency` | The ISO currency code for the estimated contract value, such as CZK. |
+| `notice.lots` | Details on the procurement subdivision, including lot count, identifiers, and lot titles. |
+| `notice.links` | Direct URLs to view or download the tender notice in HTML, PDF, or XML formats on the TED portal. |
+| `observed_at_ms` | Unix epoch timestamp in milliseconds indicating when the data was retrieved. |
+
 ### Notes
 
+- The 'publication_number' parameter requires the format '^[0-9]{1,8}-[0-9]{4}$' (e.g., '533475-2026').
+- Fields such as 'winners' and 'contract_conclusion_date' are null or empty arrays for active competition notices and populate only on contract award notices.
+- To discover publication numbers or filter procurement notices by category and date, use [eur-lex/tenders-tenders](/apis/eur-lex/tenders-tenders).
 - Data comes from EUR-Lex and is returned as the source publishes it.
 
 ### Pricing

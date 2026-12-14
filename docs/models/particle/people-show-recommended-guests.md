@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "particle/people-show-recommended-guests", "id": "<id>"}'
+  -d '{"model": "particle/people-show-recommended-guests", "id": "the-daily"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('particle/people-show-recommended-guests', {'id': '<id>'})
+result = SandBase().run('particle/people-show-recommended-guests', {'id': 'the-daily'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("particle/people-show-recommended-guests", {
-  "id": "<id>"
+  "id": "the-daily"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "particle/people-show-recommended-guests", sandbase.Params{
-	"id": "<id>",
+	"id": "the-daily",
 })
 ```
 
@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/particle/people-show-recommended-gues
 
 ## Details
 
-People who guested on the show's related shows but never on this one, ranked by venue relatedness and how many independent publishers chose them. Circuit regulars are excluded.
+This endpoint returns recommended podcast guests who have appeared on related peer shows but have never appeared on the specified show. It requires a podcast identifier, such as a Particle show slug, Particle show ID, or Apple collection ID, and ranks candidates by show similarity and publisher diversity while excluding circuit regulars.
 
-### When to use
+### Use cases
 
-Use as a booking pipeline for a show: guests its peers chose that it has not had yet.
+- Build prospective guest booking pipelines for a podcast based on who peer shows are featuring.
+- Identify domain experts and authors who frequently appear within a podcast's niche but remain unbooked by that specific show.
+- Filter out overexposed circuit regulars to find fresher, topic-relevant interview subjects.
+- Trace which peer networks and shows have validated a candidate before pitching them to podcast producers.
 
 ### Request
 
@@ -78,7 +81,7 @@ Use as a booking pipeline for a show: guests its peers chose that it has not had
 curl -X POST "https://api.sandbase.ai/v1/api/particle/people-show-recommended-guests" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"id": "<id>"}'
+  -d '{"id": "the-daily"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -94,24 +97,49 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
+  "cursor": "r.4gfFCT",
   "data": [
     {
-      "person": {},
-      "score": 0,
-      "band": "<band>",
-      "shared_show_count": 0,
-      "via": []
+      "band": "strong",
+      "person": {
+        "description": "American foreign affairs journalist and author, contributing writer at The New Yorker and joint fellow at the U.S. Institute of Peace and the Wilson Center.",
+        "id": "pDwJAl1M8kEPkUMoCtYVA",
+        "name": "Robin Wright",
+        "slug": "robin-wright"
+      },
+      "score": 0.9609897634468676,
+      "shared_show_count": 10
     }
-  ]
+  ],
+  "has_more": true
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `cursor` | An opaque string used to retrieve the next page of results. |
+| `has_more` | A boolean indicating whether additional recommendation pages are available. |
+| `data[]` | An array of recommended guest candidates and their associated recommendation metrics. |
+| `data[].band` | A categorical strength indicator for the recommendation, such as 'strong'. |
+| `data[].score` | A numeric relatedness score indicating the guest's fit, represented as a float between 0 and 1. |
+| `data[].shared_show_count` | The total number of related peer shows that have hosted this person. |
+| `data[].person.id` | The unique Particle identifier for the recommended individual. |
+| `data[].person.name` | The full name of the recommended person. |
+| `data[].person.slug` | The URL-friendly slug representing the person in the Particle system. |
+| `data[].person.description` | A professional biography or descriptive background summary of the person. |
+
 ### Notes
 
+- Slugs passed to `id` must be exact values retrieved from other API responses; manually constructed slugs will return a 404 error.
+- Pagination is managed via `cursor` and `limit`, and the original filter parameters must be preserved across paginated requests.
+- Pass `include=via` to append details about which specific related shows booked each recommended guest.
+- To look up people who have already appeared on a show, use [particle/people-show-guests](/apis/particle/people-show-guests).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

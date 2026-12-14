@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "openstreetmap/notes", "bbox": "min_lon,min_lat,max_lon,max_lat"}'
+  -d '{"model": "openstreetmap/notes", "bbox": "-51.232,-30.034,-51.229,-30.0315"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('openstreetmap/notes', {'bbox': 'min_lon,min_lat,max_lon,max_lat'})
+result = SandBase().run('openstreetmap/notes', {'bbox': '-51.232,-30.034,-51.229,-30.0315'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("openstreetmap/notes", {
-  "bbox": "min_lon,min_lat,max_lon,max_lat"
+  "bbox": "-51.232,-30.034,-51.229,-30.0315"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "openstreetmap/notes", sandbase.Params{
-	"bbox": "min_lon,min_lat,max_lon,max_lat",
+	"bbox": "-51.232,-30.034,-51.229,-30.0315",
 })
 ```
 
@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/openstreetmap/notes` with the body ab
 
 ## Details
 
-Map notes (user-reported problems) in a bounding box from the OSM API v0.6 (`GET /api/0.6/notes.json?bbox=`): position, status, creation date and the comment thread. `closed_days` controls how long ago a closed note may have been closed to still appear (0 = open notes only, -1 = all). Source limit: bbox area at most 25 square degrees.
+This API returns user-submitted map notes and issue reports located within a specified geographic area. Each record contains the note's geographic coordinates, resolution status, creation date, and related comment thread. Queries require a bounding box in WGS84 decimal degrees, with optional parameters to filter by closed status or limit the result count.
 
-### When to use
+### Use cases
 
-Find open data-quality reports in an area before or after importing it.
+- Checking for reported map defects or missing roads before importing map features into a local dataset.
+- Prioritizing ground survey and field verification routes based on clusters of open community notes.
+- Auditing unresolved user complaints across a specific city or regional bounding box.
+- Tracking resolution history and mapper discussions for reported navigational errors.
 
 ### Request
 
@@ -77,7 +80,7 @@ Find open data-quality reports in an area before or after importing it.
 curl -X POST "https://api.sandbase.ai/v1/api/openstreetmap/notes" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"bbox": "min_lon,min_lat,max_lon,max_lat"}'
+  -d '{"bbox": "-51.232,-30.034,-51.229,-30.0315"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -92,40 +95,57 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 5,
+  "count": 1,
   "notes": [
     {
-      "api_url": "https://www.openstreetmap.org/api/0.6/notes/5005694.json",
+      "api_url": "https://www.openstreetmap.org/api/0.6/notes/3377321.json",
       "comments": [
         {
           "action": "opened",
-          "date": "2025-10-14 12:51:41 UTC",
-          "text": "THEATRO SÃO PEDRO\n",
+          "date": "2022-09-28 14:14:50 UTC",
+          "text": "Antiga Provedoria Real",
           "uid": null,
           "user": null,
           "user_url": null
         }
       ],
-      "date_closed": "2026-05-01 13:34:27 UTC",
-      "date_created": "2025-10-14 12:51:41 UTC",
-      "id": 5005694,
-      "lat": -30.0319076,
-      "lon": -51.2303826,
-      "status": "closed",
-      "url": "https://www.openstreetmap.org/note/5005694"
+      "date_closed": null,
+      "date_created": "2022-09-28 14:14:50 UTC",
+      "id": 3377321,
+      "lat": -30.0338419,
+      "lon": -51.2300742,
+      "status": "open",
+      "url": "https://www.openstreetmap.org/note/3377321"
     }
   ],
-  "observed_at_ms": 1790759373666,
-  "source_url": "https://www.openstreetmap.org/api/0.6/notes.json?bbox=-51.232%2C-30.034%2C-51.229%2C-30.0315&limit=5&closed=-1"
+  "observed_at_ms": 1797262632489,
+  "source_url": "https://www.openstreetmap.org/api/0.6/notes.json?bbox=-51.232%2C-30.034%2C-51.229%2C-30.0315&limit=100&closed=7"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The total number of map notes returned in the query response. |
+| `notes[].id` | Unique numerical identifier for the note. |
+| `notes[].status` | Current state of the note, such as "open" or "closed". |
+| `notes[].lat` | Latitude coordinate of the note marker in WGS84 decimal degrees. |
+| `notes[].lon` | Longitude coordinate of the note marker in WGS84 decimal degrees. |
+| `notes[].date_created` | Date and time the note was initially submitted, formatted as a UTC string. |
+| `notes[].date_closed` | Date and time the note was marked resolved, or null if the note is still open. |
+| `notes[].comments[].action` | Activity associated with the comment entry, such as "opened", "commented", or "closed". |
+| `notes[].comments[].text` | The text content posted by the user explaining the issue or update. |
+
 ### Notes
 
+- The `bbox` parameter requires four comma-separated coordinates in `min_lon,min_lat,max_lon,max_lat` order and cannot exceed an area of 25 square degrees.
+- Use `closed_days` to control closed note visibility: set to `0` to return only open notes, or `-1` to include all closed notes regardless of when they were resolved.
+- To extract raw map features like roads and buildings within the same area instead of user notes, use [openstreetmap/map-bbox](/apis/openstreetmap/map-bbox).
 - Data comes from OpenStreetMap and is returned as the source publishes it.
 
 ### Pricing

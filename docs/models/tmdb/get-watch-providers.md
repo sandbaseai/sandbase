@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/tmdb/get-watch-providers` with the bo
 
 ## Details
 
-Where a movie or TV show can be watched in one country, as TMDB's JustWatch-powered watch panel lists it: stream, free, ads, rent and buy offers with provider name and JustWatch provider id, presentation quality (SD/HD/4K), price and currency where the panel shows one, the JustWatch click-out link and the JustWatch title page. A title with no offers in that country returns an empty list with the panel's own sentence.
+This API returns streaming, rental, purchase, and ad-supported viewing options for a movie or TV show in a specified country. It accepts either a TMDB ID combined with a media type, or a direct TMDB watch URL. The response includes provider metadata, presentation quality, prices, and direct outbound links.
 
-### When to use
+### Use cases
 
-Streaming availability: where to stream, rent or buy a title in a given country (ISO 3166-1 alpha-2, default US).
+- Displaying available streaming platforms and rental options on a movie detail page.
+- Comparing purchase and rental pricing across multiple digital storefronts.
+- Directing users to specific viewing platforms using deep links and provider URLs.
+- Checking whether a TV show or movie is available to watch for free with ads in a specific region.
 
 ### Request
 
@@ -74,7 +77,7 @@ Streaming availability: where to stream, rent or buy a title in a given country 
 curl -X POST "https://api.sandbase.ai/v1/api/tmdb/get-watch-providers" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"media_type": "movie", "tmdb_id": 27205}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -90,36 +93,55 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "country": "US",
-  "justwatch_url": "https://www.justwatch.com/us/movie/verity",
+  "justwatch_url": "https://www.justwatch.com/us/movie/inception",
   "media_type": "movie",
-  "observed_at_ms": 1791923478001,
+  "observed_at_ms": 1797263140146,
   "offers": [
     {
       "currency": "USD",
-      "deep_link": "https://athome.fandango.com/content/browse/details/Verity/5209189",
+      "deep_link": "https://vix.com/es-es/detail/video-4943327",
       "justwatch_click_url": "https://click.justwatch.com/a?cx=eyJzY2hlbWEiOiJpZ2x1OmNvbS5zbm93cGxvd2FuYWx5dGljcy5zbm93cGxvdy9jb250ZXh0cy9qc29uc2NoZW1hLzEtMC0wIiwiZGF0YSI6W3sic2NoZW1hIjoi...",
-      "justwatch_title_id": "tm1562625",
-      "presentation_type": "4k",
-      "price": 24.99,
-      "provider_id": 7,
-      "provider_logo_url": "https://media.themoviedb.org/t/p/original/wpOt6x0dRxTrIzuBosto4LGd7E9.png",
-      "provider_name": "Fandango At Home",
-      "type": "buy"
+      "justwatch_title_id": "tm92641",
+      "presentation_type": "hd",
+      "price": null,
+      "provider_id": 457,
+      "provider_logo_url": "https://media.themoviedb.org/t/p/original/ieJ55scAVrvboTpeJcZa3JlLIrS.png",
+      "provider_name": "VIX ",
+      "type": "ads"
     }
   ],
-  "summary": "Verity is currently available to buy in the United States. JustWatch makes it easy to find out where you can legally watch your favorite movies & TV shows on...",
-  "tmdb_id": 1283515,
-  "url": "https://www.themoviedb.org/movie/1283515/watch?locale=US"
+  "summary": "Inception is currently available to watch with ads, rent, and buy in the United States. JustWatch makes it easy to find out where you can legally watch your ...",
+  "tmdb_id": 27205,
+  "url": "https://www.themoviedb.org/movie/27205/watch?locale=US"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `country` | The two-letter ISO 3166-1 alpha-2 country code for which the availability offers apply. |
+| `justwatch_url` | The direct URL to the title's landing page on JustWatch. |
+| `observed_at_ms` | The Unix timestamp in milliseconds when the availability data was recorded. |
+| `offers[].type` | The monetization model for the offer, such as ads, rent, buy, or stream. |
+| `offers[].provider_name` | The display name of the streaming or retail platform offering the title. |
+| `offers[].presentation_type` | The video resolution quality of the offer, such as sd or hd. |
+| `offers[].price` | The cost of the offer as a numeric value, or null if it is free or ad-supported. |
+| `offers[].currency` | The three-letter currency code associated with the offer price. |
+| `offers[].deep_link` | The direct URL to the content on the provider's platform. |
+| `summary` | A text summary describing the title's overall availability in the requested country. |
+
 ### Notes
 
+- You can identify the target content by passing a combination of `media_type` and `tmdb_id`, or by providing a full `url` string pointing to the TMDB title page.
+- The `country` parameter defaults to 'US' if omitted and must follow the two-letter ISO 3166-1 alpha-2 format.
+- When no offers exist for a specified country, `offers` returns an empty array alongside a localized summary string explaining availability.
+- To retrieve core metadata such as runtime and overview before checking availability, query [tmdb/get-title](/apis/tmdb/get-title).
 - Data comes from TMDB and is returned as the source publishes it.
 
 ### Pricing

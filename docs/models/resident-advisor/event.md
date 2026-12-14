@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/resident-advisor/event` with the body
 
 ## Details
 
-One Resident Advisor event: title, local date and times with IANA time zone, status, venue with address and coordinates, lineup, artists, genres, promoters, description, images, promotional links, and the public primary ticket tiers RA lists anonymously: title, retail price, booking fee, currency, sale status (`VALID` on sale, `NOTYETONSALE`, `NOLONGERONSALE`, `SOLDOUT`, ...), on-sale window, add-on flag, plus RA's `any_tier_available` snapshot. Prices are per ticket as RA states them; whether the service fee is included in the retail price is not exposed by the API and is reported as `fees: unknown`. Resale offers, allocation and remaining quantities need an RA login and are not covered. Availability is a snapshot, not a reservation.
+This API retrieves detailed metadata for a single Resident Advisor event, including venue location, local start and end times, lineup, genres, and promoters. It also returns public primary ticketing tiers, retail prices, on-sale windows, and real-time availability status. Requests require either an RA event ID or a direct event URL.
 
-### When to use
+### Use cases
 
-You have an RA event id (from `events`, `search`, `venue`, `artist`) or a pasted `https://ra.co/events/{id}` URL and need details or ticket prices and sale status.
+- Display detailed event information including venue coordinates and lineup on an event listing page.
+- Monitor public ticket tier availability and price ranges without requiring an authenticated account.
+- Enrich local concert calendars with regional genre tags, age restrictions, and promotional links.
+- Check whether an event is currently on sale or marked sold out before redirecting users to purchase points.
 
 ### Request
 
@@ -72,7 +75,7 @@ You have an RA event id (from `events`, `search`, `venue`, `artist`) or a pasted
 curl -X POST "https://api.sandbase.ai/v1/api/resident-advisor/event" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"event_id": "2502189"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -86,7 +89,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -106,7 +109,7 @@ Example response published by the data provider, trimmed: lists keep their first
       "source_url": "https://ra.co/dj/theillustriousblacks"
     }
   ],
-  "attending": 3,
+  "attending": 5,
   "child_events": [],
   "cost_display": "29.50-39.75",
   "date": "2026-09-23",
@@ -129,14 +132,14 @@ Example response published by the data provider, trimmed: lists keep their first
       "url": "https://images.ra.co/6a74cab62b0fe70e44f60d0a64846dad42c2b01f.jpg"
     }
   ],
-  "interested_count": 3,
+  "interested_count": 5,
   "is_festival": false,
   "is_multi_day": false,
   "is_ticketed": true,
   "lineup": "<artist id=\"76619\">The Illustrious Blacks</artist>\nNiegel Smith\nAmazonian Rockstar\nCourtney J. Cook\nQueen Ravenden\nDeShawn Marshall\nBlaine Petrovia",
   "live": true,
   "minimum_age": 18,
-  "observed_at_ms": 1790018798330,
+  "observed_at_ms": 1797262579802,
   "pick": null,
   "promoters": [
     {
@@ -163,7 +166,7 @@ Example response published by the data provider, trimmed: lists keep their first
     "market": "primary",
     "max_price": 39.75,
     "min_price": 29.5,
-    "on_sale_count": 2,
+    "on_sale_count": 0,
     "tier_count": 2
   },
   "ticketing": {
@@ -181,12 +184,12 @@ Example response published by the data provider, trimmed: lists keep their first
       "currency_symbol": "$",
       "id": "1392435",
       "is_add_on": false,
-      "on_sale": true,
+      "on_sale": false,
       "on_sale_from": "2026-07-30T21:00:00.000Z",
       "on_sale_until": "2026-09-23T19:00:00.000Z",
       "price": 29.5,
       "title": "Early bird",
-      "valid_type": "VALID",
+      "valid_type": "NOLONGERONSALE",
       "visible": true
     }
   ],
@@ -204,8 +207,24 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `id` | Unique numeric identifier for the Resident Advisor event as a string. |
+| `timezone` | IANA time zone string applicable to the event venue, such as America/New_York. |
+| `venue.latitude` | Geographic latitude coordinate of the venue represented as a floating-point number. |
+| `genres[].name` | Name of the music genre classification associated with the event. |
+| `ticketing.any_tier_available` | Boolean flag indicating whether at least one public ticket tier is currently available for purchase. |
+| `tickets[].valid_type` | Current sale status code for the tier, such as VALID, NOTYETONSALE, NOLONGERONSALE, or SOLDOUT. |
+| `tickets[].price` | Face value price of the ticket tier excluding or including unknown service fees as a number. |
+| `promoters[].name` | Name of the promotion company or organizer hosting the event. |
+
 ### Notes
 
+- Requests require exactly one identifier parameter: either a numeric `event_id` matching `^[0-9]{1,12}$` or a full event `url`.
+- Ticket availability represents an anonymous point-in-time snapshot and does not reflect ticket holds, member allocations, or secondary resale inventory.
+- Event identifiers can be discovered across regions using [resident-advisor/events](/apis/resident-advisor/events) or [resident-advisor/search](/apis/resident-advisor/search).
 - Data comes from Resident Advisor and is returned as the source publishes it.
 
 ### Pricing

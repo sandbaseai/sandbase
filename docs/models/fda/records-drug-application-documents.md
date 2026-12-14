@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/fda/records-drug-application-document
 
 ## Details
 
-Drugs@FDA documents for one NDA, ANDA or BLA: approval and action letters, labels, reviews, summary reviews, medication guides and other documents with type, date and URL, newest first, each with its submission (type, number, status, status date, class). Read from openFDA's Drugs@FDA dataset, whose documents match the Drugs@FDA application page. A document's presence is not proof that the product is currently approved or marketed.
+This API retrieves historical regulatory documents associated with a specific FDA drug application (NDA, ANDA, or BLA). It requires a formatted application number and returns a reverse-chronological list of documents including approval letters, labels, and medical reviews. Each entry provides metadata about the document and its associated submission.
 
-### When to use
+### Use cases
 
-Find an application's approval letters, labels or FDA reviews and their dates, e.g. the original approval letter or the latest label PDF. Use the application_number from orange_book or drug_applications.
+- Locate the direct PDF link for a drug's most recently approved product labeling.
+- Retrieve historical FDA approval and action letters for a specific new drug application.
+- Access clinical review documents and summary reviews for regulatory due diligence.
+- Track regulatory submission classes and document release dates across an application's lifecycle.
 
 ### Request
 
@@ -120,8 +123,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `application_number` | The regulatory application identifier, including the application type prefix (NDA, ANDA, or BLA) and a six-digit number. |
+| `sponsor_name` | The name of the company or sponsor holding the application. |
+| `documents_total` | The total count of regulatory documents returned for the specified application. |
+| `documents[].document_id` | The internal Drugs@FDA numeric identifier for the specific document. |
+| `documents[].date` | The document date in YYYY-MM-DD format. |
+| `documents[].type` | The classification of the regulatory document, such as Letter or Label. |
+| `documents[].url` | The direct web URL to view or download the document PDF. |
+| `documents[].submission_type` | The type of regulatory submission associated with the document, such as SUPPL for a supplement. |
+| `documents[].submission_status` | The status code of the submission, such as AP for approved. |
+| `drugs_at_fda_url` | The direct URL to the official Drugs@FDA web page for this application. |
+
 ### Notes
 
+- The application_number must match the regex pattern ^(NDA|ANDA|BLA)[0-9]{6}$; invalid formats or missing records result in a not_found error.
+- The presence of documents does not verify that the drug is currently active, approved, or marketed in the United States.
+- Application numbers can be sourced using [fda/records-orange-book](/apis/fda/records-orange-book) or [fda/records-drug-applications](/apis/fda/records-drug-applications).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

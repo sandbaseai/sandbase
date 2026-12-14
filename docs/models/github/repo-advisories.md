@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/github/repo-advisories` with the body
 
 ## Details
 
-Published security advisories of one GitHub repository (its Security > Advisories tab) by owner/name or URL, or one of them by GHSA id or github.com/{owner}/{name}/security/advisories/GHSA-... URL: summary, markdown description, severity, CVSS v3/v4, CWEs, affected packages with vulnerable ranges and patched versions (including ecosystems the global database does not cover), credits, publisher and dates. Cursor-paged, newest published first by default. Covers maintainer-published advisories that never reach OSV.dev or the global database. An unknown repository or advisory is not_found.
+Returns security advisories published directly in a GitHub repository's Security tab, including maintainer disclosures that may not appear in global databases. It accepts a repository name via `owner` and `repo`, a combined `owner/name` string, or a direct GitHub URL, with optional filtering by a specific `ghsa_id`. The response includes advisory summaries, markdown descriptions, severity ratings, CVSS scores, and affected package versions.
 
-### When to use
+### Use cases
 
-Published security advisories of one GitHub repository (its Security > Advisories tab) by owner/name or URL, or one of them by GHSA id or github.com/{owner}/{name}/security/advisories/GHSA-... URL: summary, markdown description, severity, CVSS v3/v4, CWEs, affected packages with vulnerable ranges and patched versions (including ecosystems the global database does not cover), credits, publisher and dates. Cursor-paged, newest published first by default. Covers maintainer-published advisories that never reach OSV.dev or the global database. An unknown repository or advisory is not_found.
+- Audit a repository for repository-specific security advisories and CVE identifiers.
+- Inspect vulnerable version ranges and first patched releases across supported ecosystems.
+- Retrieve CVSS v3 and v4 metrics for specific security disclosures using a GHSA identifier.
+- Track newly published maintainer advisories over time using cursor pagination.
 
 ### Request
 
@@ -78,7 +81,7 @@ Published security advisories of one GitHub repository (its Security > Advisorie
 curl -X POST "https://api.sandbase.ai/v1/api/github/repo-advisories" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"repo": "openai/codex"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -98,7 +101,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -144,15 +147,34 @@ Example response published by the data provider, trimmed: lists keep their first
   "ghsa_id": null,
   "license": "CC-BY-4.0",
   "next_cursor": null,
-  "observed_at_ms": 1792789824000,
+  "observed_at_ms": 1797262180982,
   "repo": "openai/codex",
   "source_url": "https://github.com/openai/codex/security/advisories?state=published",
   "upstream_requests": 1
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `advisories[].ghsa_id` | GitHub Security Advisory identifier, such as GHSA-w5fx-fh39-j5rw. |
+| `advisories[].cve_id` | Common Vulnerabilities and Exposures identifier associated with the advisory, or null if none is assigned. |
+| `advisories[].cvss_v4.score` | Numeric CVSS v4 base score on a scale from 0.0 to 10.0. |
+| `advisories[].cvss_v4.vector_string` | Full CVSS v4 vector string representing the metrics used to calculate the score. |
+| `advisories[].severity` | Qualitative severity level of the advisory, such as high or medium. |
+| `advisories[].packages[].name` | Name of the affected package or component within the ecosystem. |
+| `advisories[].packages[].vulnerable_version_range` | Version constraint string defining the vulnerable releases. |
+| `advisories[].packages[].first_patched_version` | Earliest version release containing the fix, or null if unpatched. |
+| `advisories[].published_at` | ISO 8601 timestamp indicating when the advisory was first published. |
+| `next_cursor` | Opaque pagination token to fetch the next page of results, or null when at the final page. |
+
 ### Notes
 
+- Identify the repository by passing `repo` as `owner/name`, using separate `owner` and `repo` fields, or providing a full GitHub URL in `url`.
+- Pagination is controlled using `cursor` and `per_page`, returning results ordered by publication date descending by default.
+- Specifying a `ghsa_id` or passing an individual advisory URL filters the result down to that single disclosure.
+- To search global database vulnerabilities instead of a single repository, use [github/search-advisories](/apis/github/search-advisories) or query an individual record via [github/advisory](/apis/github/advisory).
 - Data comes from GitHub and is returned as the source publishes it.
 
 ### Pricing

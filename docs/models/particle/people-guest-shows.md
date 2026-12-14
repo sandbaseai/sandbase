@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "particle/people-guest-shows", "id": "<id>"}'
+  -d '{"model": "particle/people-guest-shows", "id": "ryan-day"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('particle/people-guest-shows', {'id': '<id>'})
+result = SandBase().run('particle/people-guest-shows', {'id': 'ryan-day'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("particle/people-guest-shows", {
-  "id": "<id>"
+  "id": "ryan-day"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "particle/people-guest-shows", sandbase.Params{
-	"id": "<id>",
+	"id": "ryan-day",
 })
 ```
 
@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/particle/people-guest-shows` with the
 
 ## Details
 
-The distinct shows the guest has appeared on, with per-show appearance counts, first and last dates, and the show's bias and suitability when evaluated.
+This API returns the list of distinct podcast shows that a specified guest has appeared on, aggregated with total appearance counts, first and last appearance dates, and suitability ratings. It requires a person identifier, which can be a person slug, knowledge-graph entity slug, or encoded person ID. Optional parameters allow controlling page size and paginating through results using a cursor.
 
-### When to use
+### Use cases
 
-Use for the set of shows behind a guest rather than the episodes: which shows book them and how often.
+- Identify which podcast shows most frequently invite a specific guest.
+- Evaluate the brand safety and suitability tiers of the shows where a guest regularly appears.
+- Determine the date range and recency of a guest's appearances across different podcast series.
+- Research a prospective guest's podcast footprint to assess audience reach and show alignment.
 
 ### Request
 
@@ -77,7 +80,7 @@ Use for the set of shows behind a guest rather than the episodes: which shows bo
 curl -X POST "https://api.sandbase.ai/v1/api/particle/people-guest-shows" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"id": "<id>"}'
+  -d '{"id": "ryan-day"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -92,25 +95,48 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": [
     {
-      "podcast": {},
-      "appearance_count": 0,
-      "first_appearance_at": "<first_appearance_at>",
-      "last_appearance_at": "<last_appearance_at>",
-      "bias": "<bias>",
-      "suitability_tier": "<suitability_tier>"
+      "appearance_count": 3199,
+      "first_appearance_at": "2026-07-24T22:00:46Z",
+      "last_appearance_at": "2026-08-06T14:29:07Z",
+      "podcast": {
+        "id": "6t77aEnITVV8HhsMrImwZE",
+        "image_url": "https://cdn.particle.pro/url/media/e25966b0-97e9-5c25-b884-b3b325b0b7f0/ed21346a787697cf12c6d3acf94680ed380d7ab9534cf6d58aff0f215cd3b673",
+        "slug": "the-buckeye-scoop",
+        "title": "The Buckeye Scoop"
+      },
+      "suitability_tier": "SAFE"
     }
-  ]
+  ],
+  "has_more": false
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data[]` | An array of podcast show appearance summaries for the requested person. |
+| `data[].appearance_count` | The total number of episodes of the show that feature this guest. |
+| `data[].first_appearance_at` | The ISO 8601 timestamp of the guest's earliest recorded appearance on the show. |
+| `data[].last_appearance_at` | The ISO 8601 timestamp of the guest's most recent appearance on the show. |
+| `data[].podcast.id` | The unique identifier string for the podcast show. |
+| `data[].podcast.image_url` | The public HTTPS URL for the podcast show's artwork image. |
+| `data[].podcast.slug` | The URL-safe slug identifier for the podcast show. |
+| `data[].podcast.title` | The display title of the podcast show. |
+| `data[].suitability_tier` | The content safety classification assigned to the show, such as SAFE or LIMITED. |
+| `has_more` | A boolean indicating whether additional pages of results are available. |
+
 ### Notes
 
+- Pass a person slug, knowledge-graph slug, or encoded ID via the `id` field.
+- Paginate through results by passing the opaque `cursor` string from previous responses along with the identical request filters.
+- To view individual episode records rather than show-level aggregations, use [particle/people-guest-appearances](/apis/particle/people-guest-appearances).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

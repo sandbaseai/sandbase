@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/workable/employer-job` with the body 
 
 ## Details
 
-One posting on an employer's Workable careers page by account and shortcode, or a pasted apply.workable.com/<account>/j/<SHORTCODE>/ URL (application page included), apply.workable.com/j/<SHORTCODE> short link, or legacy <account>.workable.com/jobs/<id> link: full HTML description, requirements and benefits, locations, department, work type, post date, posting and application URLs, and the application form's questions.
+The Workable Employer Job API returns detailed information for a single job posting hosted on an employer's Workable careers site. It provides full job descriptions, benefits, requirements, location details, direct application URLs, and the structured application form questions. Requests require either an account identifier with a 10-character shortcode or a direct Workable job URL.
 
-### When to use
+### Use cases
 
-Full text, application link and application questions for a job listed by employer_jobs. Read only: it never submits an application.
+- Render the complete HTML job description, requirements, and benefits on a niche job board.
+- Inspect custom application form fields and required questions prior to redirecting an applicant.
+- Verify whether a job is still active by checking its publication status and remote work policies.
+- Synchronize internal recruitment databases with an employer's latest job details.
 
 ### Request
 
@@ -73,7 +76,7 @@ Full text, application link and application questions for a job listed by employ
 curl -X POST "https://api.sandbase.ai/v1/api/workable/employer-job" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"account": "blueground", "shortcode": "F31313C213"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,7 +91,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -134,7 +137,7 @@ Example response published by the data provider, trimmed: lists keep their first
       "region": "Attica"
     }
   ],
-  "observed_at_ms": 1789390000000,
+  "observed_at_ms": 1797262438845,
   "published_at": "2025-04-23T00:00:00.000Z",
   "remote": false,
   "requirements_html": "<ul><li>2–3 years of experience in a supervisory or team lead role—ideally in field ops, facilities, hospitality, or housekeeping</li></ul><ul> <li>Comfortab...",
@@ -149,8 +152,26 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `title` | The official job title for the posting as a text string. |
+| `shortcode` | The 10-character alphanumeric unique identifier for the job posting. |
+| `description_html` | The main job description formatted as raw HTML. |
+| `requirements_html` | The candidate qualifications and role requirements formatted as raw HTML. |
+| `location.city` | The primary city where the job is based. |
+| `application_url` | The direct web address where candidates can submit their job application. |
+| `application_form[].fields[].label` | The text prompt or label displayed for a specific question on the application form. |
+| `application_form[].fields[].required` | A boolean indicating whether the candidate must answer the application field. |
+| `published_at` | The initial publication timestamp for the job posting in ISO 8601 UTC format. |
+| `workplace` | The workplace arrangement category, such as 'on_site' or remote. |
+
 ### Notes
 
+- Look up jobs by providing either the `account` and 10-character `shortcode`, or a full Workable `url` string.
+- This endpoint is strictly read-only and does not process or submit candidate job applications.
+- You can discover valid shortcodes across an organization using the [workable/employer-jobs](/apis/workable/employer-jobs) endpoint.
 - Data comes from Workable and is returned as the source publishes it.
 
 ### Pricing

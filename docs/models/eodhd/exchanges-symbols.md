@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/eodhd/exchanges-symbols` with the bod
 
 ## Details
 
-One row per ticker. Code has no exchange suffix. On the composite US code, Exchange is the venue. Isin is often null. An empty list is still billed. A 404 means an unknown exchange and costs nothing.
+This API returns all traded instruments listed on a specified exchange. It requires an exchange code and supports optional filtering by delisted status, asset type, or a comma-separated list of symbols.
 
-### When to use
+### Use cases
 
-List every active or delisted ticker on one exchange, or check whether specific codes are covered there with symbols. The full list is not paginated: US is about 51,600 rows and 7.7 MB, so narrow with type or symbols when you can. A successful call costs 10 Firecrawl credits. Use symbols/search to find one instrument by name.
+- Download the full universe of active tickers for a specific stock exchange.
+- Retrieve delisted symbols from an exchange to account for survivorship bias in historical analyses.
+- Verify data coverage for up to 10 specific ticker codes on a target exchange.
+- Filter an exchange's listings to extract only a specific asset class, such as indices or common stocks.
 
 ### Request
 
@@ -110,8 +113,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ]
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `[].Code` | The ticker symbol of the instrument without any exchange suffix. |
+| `[].Country` | The country where the listing or exchange operates. |
+| `[].Currency` | The three-letter currency code used for trading the instrument. |
+| `[].Exchange` | The specific market venue or composite exchange code for the listing. |
+| `[].Isin` | The International Securities Identification Number, or null if not assigned. |
+| `[].Name` | The full name or description of the instrument or index. |
+| `[].Type` | The instrument category, such as INDEX or common_stock. |
+
 ### Notes
 
+- Full exchange responses are not paginated and can exceed 50,000 rows for large markets like the US.
+- The symbols parameter accepts a maximum of 10 comma-separated codes without suffixes; unknown codes are omitted from the output.
+- Use [eodhd/exchanges-list](/apis/eodhd/exchanges-list) to find valid exchange identifiers, or [eodhd/symbols-search](/apis/eodhd/symbols-search) to locate an instrument by company name.
+- An unknown exchange code returns a 404 response, while valid exchanges with no matching filter criteria return an empty array.
 - Data comes from EODHD and is returned as the source publishes it.
 
 ### Pricing

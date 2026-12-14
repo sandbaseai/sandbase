@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/ofac/records-list` with the body abov
 
 ## Details
 
-The full current list, one page of records at a time, read from the official Enhanced XML export (GET /api/PublicationPreview/exports/SDN_ENHANCED.XML or CONS_ENHANCED.XML, 302 to the presigned S3 object) with HTTP Range windows so every fetch stays under the 32 MiB cap: a page fetches one byte window (page_size x 16 KiB, 256 KiB to 8 MiB, grown up to 24 MiB when a single entity is larger), shapes the complete <entity> elements in it (at most page_size; a page may be shorter than page_size, never empty before the end) and returns a cursor holding the byte offset after the last record. The cursor is pinned to the S3 object (x-amz-meta-publication-id, ETag, byte size): when OFAC posts a new file between pages the next call fails with invalid_input, issue code `publication_changed` at /cursor, instead of mixing publications; start again without a cursor. The Consolidated list (481 records, 3.8 MB) takes five pages of 100; the SDN list (about 19,500 records, 110 MB) about 200. Records are in file order and carry source_record_id, source_url, publication_id and retrieved_at.
+This API returns a paginated list of current OFAC sanctions records for either the Specially Designated Nationals or Consolidated list. Requests require specifying the target list name and accept an optional cursor and page size. Each record includes entity classifications, aliases, addresses, sanctions programs, and legal measures.
 
-### When to use
+### Use cases
 
-Collect the whole SDN or Consolidated list record by record. Use `source_status` first to learn the publication and skip unchanged lists; use `records_changes` for deltas.
+- Ingesting the full active SDN or Consolidated sanctions dataset into an internal database for batch compliance screening.
+- Extracting all structured aliases, addresses, and identifiers associated with designated entities.
+- Seeding an initial local sanctions catalog before tracking ongoing updates.
+- Auditing internal customer and vendor databases against current sanctions designations.
 
 ### Request
 
@@ -172,8 +175,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `list` | The sanctions list code returned, such as sdn or consolidated. |
+| `publication_id` | Integer identifying the specific OFAC publication release represented by the data. |
+| `next_cursor` | Pagination string to supply in the cursor parameter for the next page, or null when reading is complete. |
+| `records[].source_record_id` | Canonical record identifier consisting of the source prefix and source ID (for example, ofac:36). |
+| `records[].entity_type` | Normalized classification of the target, such as organization or individual. |
+| `records[].primary_name` | Primary name of the sanctioned entity. |
+| `records[].names[]` | List of primary names and alternate aliases, including script, alias type, and low-quality flags. |
+| `records[].addresses[]` | List of physical addresses associated with the record, including street lines, city, postal code, and country. |
+| `records[].programs[]` | Array of OFAC sanctions programs associated with the designation (for example, CUBA). |
+| `records[].measures[]` | Array of applied sanctions measures, such as asset_freeze. |
+
 ### Notes
 
+- Pagination requires passing next_cursor into the cursor parameter of the next request; pages may return fewer items than page_size but will not be empty before the end.
+- Cursors are tied to a single publication version; if OFAC publishes a new file during pagination, the API returns an invalid_input error with issue code publication_changed and pagination must restart from the beginning.
+- Check [ofac/source-status](/apis/ofac/source-status) first to confirm whether the publication has changed before running a full sync, or use [ofac/records-changes](/apis/ofac/records-changes) to retrieve incremental updates.
 - Data comes from OFAC Sanctions and is returned as the source publishes it.
 
 ### Pricing

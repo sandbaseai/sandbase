@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "particle/podcasts-episode-related", "id": "<id>"}'
+  -d '{"model": "particle/podcasts-episode-related", "id": "3YghED6frj1YbGrSP9GfGl"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('particle/podcasts-episode-related', {'id': '<id>'})
+result = SandBase().run('particle/podcasts-episode-related', {'id': '3YghED6frj1YbGrSP9GfGl'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("particle/podcasts-episode-related", {
-  "id": "<id>"
+  "id": "3YghED6frj1YbGrSP9GfGl"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "particle/podcasts-episode-related", sandbase.Params{
-	"id": "<id>",
+	"id": "3YghED6frj1YbGrSP9GfGl",
 })
 ```
 
@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/particle/podcasts-episode-related` wi
 
 ## Details
 
-Episodes from other shows covering the same story or subject, best first, each with a calibrated score and band. Empty when the episode has no embedded content yet.
+This API returns episodes from other podcast shows that cover the same story or topic as a specified episode, ranked by calibrated similarity. It requires an episode ID or slug and supports optional filtering by publication time window and show origin. If the source episode has not been processed for content similarity yet, the response returns an empty list.
 
-### When to use
+### Use cases
 
-Use for who else covered this: the same story or subject on other shows, optionally within a week of the episode.
+- Find other podcast episodes reporting on the same news event within a specific multi-day window.
+- Recommend cross-show episode listening paths based on content overlap rather than shared channel subscriptions.
+- Cluster media coverage across different podcast publishers for narrative and sentiment analysis.
+- Identify competing sports or political commentary shows discussing the same match or press briefing.
 
 ### Request
 
@@ -80,7 +83,7 @@ Use for who else covered this: the same story or subject on other shows, optiona
 curl -X POST "https://api.sandbase.ai/v1/api/particle/podcasts-episode-related" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"id": "<id>"}'
+  -d '{"id": "3YghED6frj1YbGrSP9GfGl"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -98,23 +101,56 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
+  "cursor": "r.4gfFCT",
   "data": [
     {
-      "episode": {},
-      "score": 0,
-      "band": "<band>",
-      "basis": {}
+      "band": "strong",
+      "episode": {
+        "id": "7jsjbJwvhGD1TLA6Lu0iDU",
+        "podcast": {
+          "id": "d0t1JxBTR29vRLeNK2a5T",
+          "image_url": "https://cdn.particle.pro/url/media/14acf49e-039a-530d-9f3e-9add19a78ab3/ab03a2c7477430edeba340cc2406ba37aaecd5be5a78b540843a8f1613cf8bd3",
+          "popularity": 0.5002127750117026,
+          "slug": "the-gooner-factory",
+          "title": "The Gooner Factory"
+        },
+        "published_at": "2026-12-13T17:30:00Z",
+        "slug": "things-just-took-a-turn-at-arsenal-4-1",
+        "title": "Things Just Took a Turn at Arsenal... 4-1",
+        "web_url": "https://radar.particle.pro/podcasts/the-gooner-factory/episodes/things-just-took-a-turn-at-arsenal-4-1"
+      },
+      "score": 0.9948319537102774
     }
-  ]
+  ],
+  "has_more": true
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `cursor` | An opaque pagination token to pass in subsequent requests to retrieve the next set of results. |
+| `has_more` | A boolean indicating whether additional matching episodes are available beyond the current page. |
+| `data[].score` | The calibrated similarity score between the matched episode and the query episode, where higher values represent closer relevance. |
+| `data[].band` | A categorical classification of the match strength, such as 'strong'. |
+| `data[].episode.id` | The unique identifier string of the matched episode. |
+| `data[].episode.title` | The headline title of the matched episode. |
+| `data[].episode.published_at` | The ISO 8601 UTC timestamp indicating when the matched episode was released. |
+| `data[].episode.podcast.title` | The name of the podcast show that published the matched episode. |
+| `data[].episode.podcast.popularity` | A decimal score representing the relative popularity metric of the show. |
+| `data[].episode.web_url` | The canonical web URL linking to the episode's detail page. |
+
 ### Notes
 
+- The `id` parameter accepts an episode ID or episode slug, which can be retrieved using [particle/podcasts-episodes-search](/apis/particle/podcasts-episodes-search) or [particle/podcasts-episode](/apis/particle/podcasts-episode).
+- Episodes from the same show are excluded by default; set `same_podcast` to true to include them alongside external matches.
+- Use `published_within_days` with values between 7 and 30 to restrict results to immediate topical coverage around the release date.
+- Paginate using the opaque `cursor` string while keeping all other query filters identical between page requests.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

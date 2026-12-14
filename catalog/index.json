@@ -1,12 +1,12 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-14T16:27:27Z",
+ "generated_at": "2026-12-14T20:25:45Z",
  "base_url": "https://api.sandbase.ai",
- "count": 3889,
+ "count": 3875,
  "counts_by_type": {
-  "api": 3095,
+  "api": 3079,
   "image": 253,
-  "video": 236,
+  "video": 238,
   "audio": 165,
   "llm": 138,
   "embedding": 2
@@ -7508,27 +7508,6 @@
    "record": "catalog/models/cme-group/sofr-rates.json"
   },
   {
-   "name": "cme-group/trading-hours-by-product",
-   "display_name": "CME Group Trading Hours by Product",
-   "type": "api",
-   "vendor": "CME Group",
-   "description": "When you need the open, close or reopen times of specific CME products on specific dates, including holiday schedules and historical dates.",
-   "tags": [
-    "api",
-    "cme-group",
-    "market-data"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_reference": 0.01
-   },
-   "record": "catalog/models/cme-group/trading-hours-by-product.json"
-  },
-  {
    "name": "cme-group/trading-hours-holidays",
    "display_name": "CME Group Trading Hours Holidays",
    "type": "api",
@@ -12132,8 +12111,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/discogs/search.json"
   },
@@ -19569,8 +19548,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.2
+    "model": "formula",
+    "usd_reference": 0.2
    },
    "record": "catalog/models/eodhd/fundamentals-company.json"
   },
@@ -19590,8 +19569,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.2
+    "model": "formula",
+    "usd_reference": 0.2
    },
    "record": "catalog/models/eodhd/prices-eod.json"
   },
@@ -19611,8 +19590,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.2
+    "model": "formula",
+    "usd_reference": 0.2
    },
    "record": "catalog/models/eodhd/symbols-search.json"
   },
@@ -23293,8 +23272,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.01
+    "model": "formula",
+    "usd_reference": 0.01
    },
    "record": "catalog/models/firecrawl/maps-rating-trend.json"
   },
@@ -23314,8 +23293,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.02
+    "model": "formula",
+    "usd_reference": 0.02
    },
    "record": "catalog/models/firecrawl/maps-reviews.json"
   },
@@ -23335,8 +23314,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.02
+    "model": "formula",
+    "usd_reference": 0.02
    },
    "record": "catalog/models/firecrawl/maps-search.json"
   },
@@ -24033,48 +24012,6 @@
    "record": "catalog/models/fiscal-ai/fund-letters-company.json"
   },
   {
-   "name": "fiscal-ai/fund-letters-detail",
-   "display_name": "Fiscal.ai Fund Letters Detail",
-   "type": "api",
-   "vendor": "Fiscal.ai",
-   "description": "Call for what one letter actually argued.",
-   "tags": [
-    "api",
-    "fiscal-ai",
-    "stocks"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_reference": 0.03
-   },
-   "record": "catalog/models/fiscal-ai/fund-letters-detail.json"
-  },
-  {
-   "name": "fiscal-ai/fund-letters-investor",
-   "display_name": "Fiscal.ai Fund Letters Investor",
-   "type": "api",
-   "vendor": "Fiscal.ai",
-   "description": "Call to understand how a firm invests before weighting what it says about a company.",
-   "tags": [
-    "api",
-    "fiscal-ai",
-    "stocks"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_reference": 0.03
-   },
-   "record": "catalog/models/fiscal-ai/fund-letters-investor.json"
-  },
-  {
    "name": "fiscal-ai/fund-letters-investors",
    "display_name": "Fiscal.ai Fund Letters Investors",
    "type": "api",
@@ -24178,27 +24115,6 @@
     "usd_reference": 0.001
    },
    "record": "catalog/models/fiscal-ai/metrics-standardized-by-template.json"
-  },
-  {
-   "name": "fiscal-ai/ownership-holder-holdings",
-   "display_name": "Fiscal.ai Ownership Holder Holdings",
-   "type": "api",
-   "vendor": "Fiscal.ai",
-   "description": "Call to read ownership from the investor's end rather than the company's - what a fund holds and how it is weighted.",
-   "tags": [
-    "api",
-    "fiscal-ai",
-    "stocks"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_reference": 0.03
-   },
-   "record": "catalog/models/fiscal-ai/ownership-holder-holdings.json"
   },
   {
    "name": "fiscal-ai/ownership-holders-list",
@@ -24346,27 +24262,6 @@
     "usd_reference": 0.03
    },
    "record": "catalog/models/fiscal-ai/prices-splits.json"
-  },
-  {
-   "name": "fiscal-ai/ratios-daily",
-   "display_name": "Fiscal.ai Ratios Daily",
-   "type": "api",
-   "vendor": "Fiscal.ai",
-   "description": "Call when the question is how a ratio moved between reporting dates rather than what it was at them.",
-   "tags": [
-    "api",
-    "fiscal-ai",
-    "stocks"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_reference": 0.03
-   },
-   "record": "catalog/models/fiscal-ai/ratios-daily.json"
   },
   {
    "name": "fiscal-ai/ratios-series",
@@ -28376,27 +28271,6 @@
    "record": "catalog/models/house-clerk/member-vote.json"
   },
   {
-   "name": "house-clerk/member-votes",
-   "display_name": "House Clerk Member Votes",
-   "type": "api",
-   "vendor": "U.S. House Clerk",
-   "description": "Listing how a current member has been voting recently.",
-   "tags": [
-    "api",
-    "house-clerk",
-    "public-records"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_reference": 0.01
-   },
-   "record": "catalog/models/house-clerk/member-votes.json"
-  },
-  {
    "name": "house-clerk/members",
    "display_name": "House Clerk Members",
    "type": "api",
@@ -29719,27 +29593,6 @@
     "usd_reference": 0.001
    },
    "record": "catalog/models/influencers-club/dictionary-brands.json"
-  },
-  {
-   "name": "influencers-club/dictionary-games",
-   "display_name": "Influencers.club Dictionary Games",
-   "type": "api",
-   "vendor": "Influencers.club",
-   "description": "Twitch Games.",
-   "tags": [
-    "api",
-    "influencers-club",
-    "influencers"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_reference": 0.001
-   },
-   "record": "catalog/models/influencers-club/dictionary-games.json"
   },
   {
    "name": "influencers-club/dictionary-languages",
@@ -39079,48 +38932,6 @@
    "record": "catalog/models/particle/people-show-recommended-guests.json"
   },
   {
-   "name": "particle/podcasts-clip",
-   "display_name": "Particle Podcasts Clip",
-   "type": "api",
-   "vendor": "Particle",
-   "description": "Use when a segment needs to be cited as a playable range rather than as text.",
-   "tags": [
-    "api",
-    "particle",
-    "sports"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_reference": 0.03
-   },
-   "record": "catalog/models/particle/podcasts-clip.json"
-  },
-  {
-   "name": "particle/podcasts-clip-transcript",
-   "display_name": "Particle Podcasts Clip Transcript",
-   "type": "api",
-   "vendor": "Particle",
-   "description": "Use to quote a clip verbatim with speaker labels, or export it as subtitles with format srt.",
-   "tags": [
-    "api",
-    "particle",
-    "sports"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_reference": 0.03
-   },
-   "record": "catalog/models/particle/podcasts-clip-transcript.json"
-  },
-  {
    "name": "particle/podcasts-clips",
    "display_name": "Particle Podcasts Clips",
    "type": "api",
@@ -39560,48 +39371,6 @@
     "usd_reference": 0.01
    },
    "record": "catalog/models/particle/podcasts-search.json"
-  },
-  {
-   "name": "particle/podcasts-segment",
-   "display_name": "Particle Podcasts Segment",
-   "type": "api",
-   "vendor": "Particle",
-   "description": "Use to see what a matched segment is (an interview, a topic discussion, an ad) and its time range.",
-   "tags": [
-    "api",
-    "particle",
-    "sports"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_reference": 0.01
-   },
-   "record": "catalog/models/particle/podcasts-segment.json"
-  },
-  {
-   "name": "particle/podcasts-segment-transcript",
-   "display_name": "Particle Podcasts Segment Transcript",
-   "type": "api",
-   "vendor": "Particle",
-   "description": "Use to read the words of one segment in full and in order, at the price of a segment rather than an episode.",
-   "tags": [
-    "api",
-    "particle",
-    "sports"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_reference": 0.03
-   },
-   "record": "catalog/models/particle/podcasts-segment-transcript.json"
   },
   {
    "name": "particle/podcasts-segments",
@@ -43742,27 +43511,6 @@
    "record": "catalog/models/scrapecreators/bluesky-user-posts.json"
   },
   {
-   "name": "scrapecreators/facebook-comment-replies",
-   "display_name": "ScrapeCreators Facebook Comment Replies",
-   "type": "api",
-   "vendor": "ScrapeCreators",
-   "description": "Get the replies to a comment with cursor-based pagination.",
-   "tags": [
-    "api",
-    "scrapecreators",
-    "social-media"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_reference": 0.002
-   },
-   "record": "catalog/models/scrapecreators/facebook-comment-replies.json"
-  },
-  {
    "name": "scrapecreators/facebook-group-posts",
    "display_name": "ScrapeCreators Facebook Group Posts",
    "type": "api",
@@ -44013,27 +43761,6 @@
     "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/linkedin-company-posts.json"
-  },
-  {
-   "name": "scrapecreators/linkedin-post",
-   "display_name": "ScrapeCreators Linkedin Post",
-   "type": "api",
-   "vendor": "ScrapeCreators",
-   "description": "Fetches a single LinkedIn post or article, returning the title, headline, full description text, author info with follower count, publication date, like count (reactions), comment count, and individual comments.",
-   "tags": [
-    "api",
-    "scrapecreators",
-    "social-media"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_reference": 0.002
-   },
-   "record": "catalog/models/scrapecreators/linkedin-post.json"
   },
   {
    "name": "scrapecreators/linkedin-search-posts",
@@ -44330,27 +44057,6 @@
    "record": "catalog/models/scrapecreators/tiktok-video-comments.json"
   },
   {
-   "name": "scrapecreators/truthsocial-post",
-   "display_name": "ScrapeCreators Truthsocial Post",
-   "type": "api",
-   "vendor": "ScrapeCreators",
-   "description": "Fetches a single Truth Social post by URL, returning text, id, created_at, url, content, account details, media_attachments, card link previews, replies_count, reblogs_count, and favourites_count.",
-   "tags": [
-    "api",
-    "scrapecreators",
-    "social-media"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_reference": 0.002
-   },
-   "record": "catalog/models/scrapecreators/truthsocial-post.json"
-  },
-  {
    "name": "scrapecreators/truthsocial-user-posts",
    "display_name": "ScrapeCreators Truthsocial User Posts",
    "type": "api",
@@ -44370,27 +44076,6 @@
     "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/truthsocial-user-posts.json"
-  },
-  {
-   "name": "scrapecreators/x-community-posts",
-   "display_name": "ScrapeCreators X Community Posts",
-   "type": "api",
-   "vendor": "ScrapeCreators",
-   "description": "Fetches tweets posted within a Twitter/X Community by URL.",
-   "tags": [
-    "api",
-    "scrapecreators",
-    "social-media"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_reference": 0.002
-   },
-   "record": "catalog/models/scrapecreators/x-community-posts.json"
   },
   {
    "name": "scrapecreators/x-post",
@@ -44454,27 +44139,6 @@
     "usd_reference": 0.002
    },
    "record": "catalog/models/scrapecreators/youtube-channel-videos.json"
-  },
-  {
-   "name": "scrapecreators/youtube-community-post",
-   "display_name": "ScrapeCreators Youtube Community Post",
-   "type": "api",
-   "vendor": "ScrapeCreators",
-   "description": "Retrieves the full details of a YouTube community post, including its text content, attached images, like count, post date, and associated channel info.",
-   "tags": [
-    "api",
-    "scrapecreators",
-    "social-media"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_reference": 0.002
-   },
-   "record": "catalog/models/scrapecreators/youtube-community-post.json"
   },
   {
    "name": "scrapecreators/youtube-community-posts",
@@ -58539,8 +58203,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/wikipedia/wikidata-item.json"
   },
@@ -58560,8 +58224,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/wikipedia/wikidata-labels.json"
   },
@@ -58581,8 +58245,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "per_call",
-    "usd_per_call": 0.002
+    "model": "formula",
+    "usd_reference": 0.002
    },
    "record": "catalog/models/wikipedia/wikidata-property.json"
   },
@@ -79928,6 +79592,46 @@
     "usd_reference": 1.175
    },
    "record": "catalog/models/kwaivgi/kling-video/v4.json"
+  },
+  {
+   "name": "kwaivgi/kling-video/v4.5-preview/image-to-video",
+   "display_name": "Kling 4.5 Preview Image to Video",
+   "type": "video",
+   "vendor": "KwaiVGI",
+   "description": "Kling 4.5 Preview Image to Video by Kuaishou animates a start image, optionally toward an end image, into a 3-45 second video at 480p or 1080p. It is an early-access preview of Kling 4.5 with stronger motion, camera control and prompt adherence than Kling 4.0.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.471,
+    "usd_to": 12.69
+   },
+   "record": "catalog/models/kwaivgi/kling-video/v4.5-preview/image-to-video.json"
+  },
+  {
+   "name": "kwaivgi/kling-video/v4.5-preview/text-to-video",
+   "display_name": "Kling 4.5 Preview Text to Video",
+   "type": "video",
+   "vendor": "KwaiVGI",
+   "description": "Kling 4.5 Preview Text to Video by Kuaishou turns a text prompt into a 3-45 second video at 480p or 1080p. It is an early-access preview of Kling 4.5 with stronger motion, camera control and prompt adherence than Kling 4.0.",
+   "tags": [
+    "text-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.471,
+    "usd_to": 12.69
+   },
+   "record": "catalog/models/kwaivgi/kling-video/v4.5-preview/text-to-video.json"
   },
   {
    "name": "kwaivgi/kling-video/v4/flash/image-to-video",

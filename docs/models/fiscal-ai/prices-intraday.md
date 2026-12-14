@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/prices-intraday` with the b
 
 ## Details
 
-Intraday prices, one entry per trade.
+This API returns intraday trade price observations for a security, providing execution prices and timestamps for each recorded trade. Requests require a company or security identifier—such as `companyKey` (for example, `NASDAQ_AAPL`), `fscl`, or `ticker` paired with `exchange`—and can optionally be filtered with ISO 8601 `startDate` and `endDate` parameters.
 
-### When to use
+### Use cases
 
-Call when the question is about movement within a session - a reaction to an announcement, say. Rounded to two decimals, so it is not a tick feed for execution purposes. Fiscal.ai documents no exchange or date-range coverage for this series: a listing or window it holds no trades for answers an empty array, not an error, and that can be a coverage gap as much as a day without a session. Call prices/daily for the same listing and dates to tell the two apart, and fall back to it for a non-US listing.
+- Analyze stock price reactions immediately following an intraday earnings announcement or corporate press release.
+- Track the trajectory and intra-session volatility of a stock across an individual trading day.
+- Correlate intraday price fluctuations with the timestamps of breaking market news.
+- Review price behavior near the market open and close to identify session-level trends.
 
 ### Request
 
@@ -80,7 +83,7 @@ Call when the question is about movement within a session - a reaction to an ann
 curl -X POST "https://api.sandbase.ai/v1/api/fiscal-ai/prices-intraday" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"companyKey": "NASDAQ_AAPL"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -102,19 +105,30 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 [
   {
-    "datetime": "<datetime>",
-    "price": 0
+    "datetime": "2026-12-14T10:16:45",
+    "price": 338.4
   }
 ]
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `[]` | Array of individual trade records for the requested security and timeframe. |
+| `[].datetime` | Timestamp of the trade execution, formatted as an ISO 8601 string (YYYY-MM-DDTHH:MM:SS) without a timezone offset. |
+| `[].price` | Execution price per share of the trade, rounded to two decimal places. |
+
 ### Notes
 
+- Prices are rounded to two decimal places, making the feed suitable for analyzing session movement rather than high-frequency execution ticks.
+- Queries with no available trade data return an empty array rather than an error; call [fiscal-ai/prices-daily](/apis/fiscal-ai/prices-daily) for the same dates to distinguish unscheduled non-trading days from coverage gaps, and use it as a fallback for non-US securities.
+- The `fscl` identifier remains constant across corporate relistings and ticker changes, whereas `ticker` inputs must be accompanied by an `exchange`.
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

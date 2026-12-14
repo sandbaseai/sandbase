@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/ecb/fx-rates` with the body above min
 
 ## Details
 
-Euro foreign exchange reference rates from the ECB (EXR dataflow, series D.{CUR}.EUR.SP00.A): units of each currency per 1 EUR for the latest business day (default), one date or a date range, each row with its actual observation date. Optionally derives a cross rate between two non-euro currencies (base/quote) from the EUR legs on the same date, flagged derived:true with its formula. ECB rates are published around 16:00 CET on TARGET business days, so 'latest' is often the previous business day.
+This API returns official European Central Bank (ECB) foreign exchange reference rates, expressed as units of currency per 1 EUR. It accepts target currency codes to retrieve figures for the latest available business day, a specific calendar date, or a date range. It can also calculate cross rates between two non-euro currencies using the EUR legs from the same date.
 
-### When to use
+### Use cases
 
-Official ECB EUR exchange rates (e.g. EUR/USD reference rate on a date, latest EUR/JPY, a month of EUR/GBP), or a cross rate such as USD/JPY computed from ECB reference rates.
+- Retrieve the latest EUR/USD and EUR/JPY reference rates for end-of-day balance sheet valuation.
+- Look up official EUR exchange rates on a specific historical date for customs or tax reporting.
+- Pull a multi-week historical series of EUR/GBP rates for financial modeling.
+- Compute derived non-euro currency pairs, such as USD/JPY, from common-date ECB reference data.
 
 ### Request
 
@@ -76,7 +79,7 @@ Official ECB EUR exchange rates (e.g. EUR/USD reference rate on a date, latest E
 curl -X POST "https://api.sandbase.ai/v1/api/ecb/fx-rates" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"currencies": ["USD", "JPY"]}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -94,7 +97,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -104,15 +107,15 @@ Example response published by the data provider, trimmed: lists keep their first
   "missing_currencies": [],
   "mode": "latest",
   "modifications": null,
-  "observed_at_ms": 1791674450661,
+  "observed_at_ms": 1797263087623,
   "publication_note": "ECB euro foreign exchange reference rates are units of currency per 1 EUR, set at the 14:15 CET concertation and published around 16:00 CET on TARGET busines...",
   "rates": [
     {
       "currency": "USD",
       "currency_name": "US dollar",
-      "date": "2026-10-09",
+      "date": "2026-12-14",
       "obs_status": "A",
-      "rate": 1.1206,
+      "rate": 1.0754,
       "series_key": "D.USD.EUR.SP00.A"
     }
   ],
@@ -122,8 +125,25 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `rates[].currency` | Three-letter ISO 4217 code of the currency quoted against the euro. |
+| `rates[].currency_name` | Full name of the quoted currency. |
+| `rates[].date` | Observation date for the exchange rate in YYYY-MM-DD format. |
+| `rates[].rate` | Exchange rate value expressed as units of the currency per 1 EUR. |
+| `rates[].obs_status` | ECB observation status code, such as 'A' for standard observations. |
+| `rates[].series_key` | ECB time series identifier matching the EXR dataflow convention. |
+| `mode` | Mode applied to the request, such as 'latest' or a date-bound query. |
+| `cross_rates` | Array containing computed exchange rates between non-EUR base and quote parameters. |
+| `observed_at_ms` | Epoch timestamp in milliseconds recorded when the request was evaluated. |
+
 ### Notes
 
+- Date parameters require `YYYY-MM-DD` formatting, and the `date` parameter cannot be combined with `start_date` or `end_date`.
+- Rates are only published around 16:00 CET on TARGET business days; weekends and TARGET bank holidays return no observation data.
+- For direct access to arbitrary ECB datasets outside foreign exchange, see [ecb/series](/apis/ecb/series) and [ecb/search-dataflows](/apis/ecb/search-dataflows).
 - Data comes from ECB and is returned as the source publishes it.
 
 ### Pricing

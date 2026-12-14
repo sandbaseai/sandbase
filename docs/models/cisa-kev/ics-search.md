@@ -67,11 +67,14 @@ Same call via the path form: `POST /v1/api/cisa-kev/ics-search` with the body ab
 
 ## Details
 
-Search CISA ICS and ICS medical advisories (every ICSA/ICSMA since 2010, about 4,000) by words in the title, vendor, CVE id, critical infrastructure sector, advisory kind and initial release date range, newest first, from CISA's CSAF feed. Each result carries the id, title (vendor and product), initial and latest release dates, cisa.gov page and CSAF URL; call ics_advisory for products, versions, CVSS and mitigations. CVE and sector filters read candidate documents, up to 190 per call, and return next_cursor to continue. CISA coordinates disclosure for OT and medical vendors (Siemens, Rockwell, Schneider Electric, Hitachi Energy, Baxter and others) whose products NVD CPEs and OSV package ecosystems match poorly; these advisories add the vendor's own product and firmware version ranges, critical infrastructure sectors, deployment countries and CISA's mitigations.
+This API searches CISA Industrial Control Systems (ICS) and medical device security advisories released since 2010, ordered newest first. It filters records using parameters such as CVE identifiers, vendor names, title keywords, critical infrastructure sectors, advisory kinds, and publication date ranges. Each match includes core advisory identifiers, release timestamps, and source links to cisa.gov and CSAF JSON files.
 
-### When to use
+### Use cases
 
-Find CISA's advisories for an OT or medical vendor or product (Rockwell ControlLogix, Siemens SIMATIC, Baxter), for a CVE, for a sector, or for a date range.
+- Monitor newly published security advisories for specific operational technology vendors like Siemens or Rockwell Automation.
+- Track vulnerabilities and mitigation guidance affecting specific critical infrastructure sectors such as Energy or Healthcare.
+- Locate official CISA ICS advisories associated with a known CVE identifier.
+- Identify vulnerability notices for medical devices by filtering on the ics_medical advisory kind.
 
 ### Request
 
@@ -125,8 +128,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of advisory records returned in the current response page. |
+| `next_cursor` | The pagination cursor string to provide in subsequent requests to retrieve the next set of results, or null if no more pages exist. |
+| `total_candidates` | The total number of advisories evaluated in the underlying index. |
+| `results[].id` | The official CISA advisory identifier, such as ICSA-26-344-06 or ICSMA-26-344-01. |
+| `results[].title` | The advisory title, typically detailing the affected vendor and product line. |
+| `results[].kind` | The classification of the advisory, either 'ics' for standard ICS alerts or 'ics_medical' for medical device advisories. |
+| `results[].initial_release_date` | The ISO 8601 UTC timestamp indicating when the advisory was first published. |
+| `results[].current_release_date` | The ISO 8601 UTC timestamp indicating the most recent update to the advisory. |
+| `results[].advisory_url` | The URL to the human-readable advisory page hosted on cisa.gov. |
+| `results[].csaf_url` | The direct URL to the machine-readable CSAF-formatted JSON file for the advisory. |
+
 ### Notes
 
+- Use the 'cursor' parameter with the value returned in 'next_cursor' to paginate through results while maintaining identical filter parameters.
+- Date filters ('published_from' and 'published_to') require strings formatted as 'YYYY-MM-DD'.
+- Sector and CVE filters inspect up to 190 candidate records per request; clients must repeatedly follow 'next_cursor' until all matches are retrieved.
+- To retrieve full vulnerability details, affected firmware versions, CVSS scores, and mitigation steps for a specific advisory ID, use [cisa-kev/ics-advisory](/apis/cisa-kev/ics-advisory).
 - Data comes from CISA KEV and is returned as the source publishes it.
 
 ### Pricing

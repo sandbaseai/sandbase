@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/fda/records-drug-labels` with the bod
 
 ## Details
 
-Search structured drug labeling and resolve a source label id. Includes source warnings and indications where available. Label presence does not itself establish FDA approval.
+The FDA Records Drug Labels API returns structured drug labeling data, including active ingredients, indications, dosages, warnings, and associated packaging metadata. It accepts search queries formatted as openFDA expressions, source record IDs, and standard pagination parameters. Note that the presence of a label in this dataset does not establish FDA approval.
 
-### When to use
+### Use cases
 
-Search structured drug labeling and resolve a source label id. Includes source warnings and indications where available. Label presence does not itself establish FDA approval.
+- Look up active ingredients, inactive ingredients, and dosages for over-the-counter and prescription medications.
+- Retrieve safety warnings, contraindications, and adverse reaction sections associated with a specific drug label.
+- Map National Drug Code (NDC) numbers and SPL identifiers to specific manufacturer label submissions.
+- Monitor updates to drug labeling text by tracking effective dates and version numbers across submissions.
 
 ### Request
 
@@ -201,8 +204,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `total_matching` | The total number of drug label records matching the specified search criteria. |
+| `records[].record_id` | The unique source identifier for the specific drug label entry. |
+| `records[].data.id` | The unique Structured Product Labeling (SPL) document identifier. |
+| `records[].data.effective_time` | The effective date of the label version formatted as YYYYMMDD. |
+| `records[].data.active_ingredient[]` | The text describing active ingredients and their concentrations from the drug facts panel. |
+| `records[].data.indications_and_usage[]` | The approved indications, medical conditions, or symptoms the drug is intended to treat. |
+| `records[].data.warnings[]` | The primary safety warnings and usage cautions listed on the drug label. |
+| `records[].data.openfda.brand_name[]` | Commercial brand names under which the drug product is marketed. |
+| `records[].data.openfda.product_ndc[]` | The National Drug Code product segment identifying the labeler and product formulation. |
+| `records[].data.openfda.route[]` | The administration routes for the drug, such as ORAL or TOPICAL. |
+
 ### Notes
 
+- The 'query' and 'record_id' parameters are mutually exclusive; omit both to browse the dataset in default source order.
+- Query filters use openFDA syntax (such as 'openfda.brand_name:aspirin') with unencoded spaces around operators like AND, OR, and TO.
+- Results support offset pagination using the 'skip' and 'limit' parameters, with 'next_skip' indicating the next offset.
+- For packaged product details and directory listings by NDC, query [fda/records-drug-ndc](/apis/fda/records-drug-ndc) or check regulatory approval status with [fda/records-drug-applications](/apis/fda/records-drug-applications).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

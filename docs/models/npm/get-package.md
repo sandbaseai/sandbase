@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/npm/get-package` with the body above 
 
 ## Details
 
-One package's registry document (`registry.npmjs.org/{name}`): identity, description, license, homepage, repository and bug tracker, keywords, author and maintainers, every dist-tag, the latest version and its post time, creation and last-modified times, the version count and how many versions are deprecated. Optionally every version with post time, license and deprecation notice, and the README.
+This API retrieves metadata for an npm package, including its description, license, maintainers, release timestamps, and distribution tags. You can query packages using either their package name (such as `express` or scoped `@types/node`) or a direct npm package URL. Optional parameters allow including the complete version history or full README text.
 
-### When to use
+### Use cases
 
-Look up an npm package by name or pasted npmjs.com URL: what it is, who maintains it, which versions exist and which tag points where. Use `get_package_version` for one version's dependencies and tarball.
+- Inspect current distribution tags and latest published releases for a package.
+- Check package metadata such as maintainers, licenses, and repository URLs for security auditing.
+- Determine the total release count and proportion of deprecated versions before adding a dependency.
+- Track package update timestamps to check if a project is actively maintained.
 
 ### Request
 
@@ -74,7 +77,7 @@ Look up an npm package by name or pasted npmjs.com URL: what it is, who maintain
 curl -X POST "https://api.sandbase.ai/v1/api/npm/get-package" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"name": "express"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -90,7 +93,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -102,32 +105,49 @@ Example response published by the data provider, trimmed: lists keep their first
   "dist_tags": [
     {
       "tag": "latest",
-      "version": "5.2.1"
+      "version": "5.3.0"
     }
   ],
   "homepage": "https://expressjs.com/",
   "keywords": [
     "express"
   ],
-  "latest_published_at": "2025-12-01T20:49:43.268Z",
-  "latest_version": "5.2.1",
+  "latest_published_at": "2026-10-09T12:56:54.505Z",
+  "latest_version": "5.3.0",
   "license": "MIT",
   "maintainers": [
     "wesleytodd"
   ],
-  "modified": "2026-09-18T05:35:08.686Z",
+  "modified": "2026-11-07T17:35:30.254Z",
   "name": "express",
-  "observed_at_ms": 1790282715838,
+  "observed_at_ms": 1797263143739,
   "package_url": "https://www.npmjs.com/package/express",
   "repository_url": "git+https://github.com/expressjs/express.git",
   "scope": null,
   "source_url": "https://registry.npmjs.org/express",
-  "version_count": 289
+  "version_count": 290
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `name` | The npm package name, including scope if applicable. |
+| `description` | A brief text summary of the package from its package manifest. |
+| `dist_tags[].tag` | The distribution tag label, such as 'latest' or 'beta'. |
+| `dist_tags[].version` | The semver release version mapped to this distribution tag. |
+| `version_count` | The total number of versions published to the registry for this package. |
+| `deprecated_version_count` | The number of published versions that have been flagged as deprecated. |
+| `latest_published_at` | The ISO 8601 timestamp indicating when the latest version was published. |
+| `maintainers[]` | The npm usernames of current maintainers who have publishing access. |
+| `license` | The SPDX license identifier declared for the package. |
+
 ### Notes
 
+- You must supply either `name` or `url`; scoped packages should be unencoded in the `name` field (e.g., `@types/node`).
+- Setting `include_versions` or `include_readme` to `true` increases response payload sizes significantly for large packages.
+- To retrieve dependency trees, metadata, or tarball URLs for a single specific release, use [npm/get-package-version](/apis/npm/get-package-version).
 - Data comes from npm and is returned as the source publishes it.
 
 ### Pricing

@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/scrapecreators/threads-search-posts` 
 
 ## Details
 
-A list under posts, one row per item. The response also carries success. Fields are the vendor's own; vendor account fields are omitted.
+Searches Threads for posts matching a specified text query and returns up to 10 matching results. Each result includes post text, engagement counts, author profile details, and media assets like images or videos. It requires a search query string and optionally accepts a flag to trim the response payload.
 
-### When to use
+### Use cases
 
-Searches Threads for posts matching a keyword, returning up to 10 results with caption text, like_count, reshare_count, direct_reply_count, user info, and image_versions2. 1 Firecrawl credits when ScrapeCreators charges its 1 credit; a cache hit or an uncharged empty page costs nothing.
+- Monitoring brand or product mentions across Threads in real time.
+- Tracking trending discussions and hashtag usage around specific topics.
+- Analyzing user engagement metrics such as likes and replies for niche keywords.
+- Discovering creators and influencers actively posting about a given industry.
 
 ### Request
 
@@ -154,144 +157,32 @@ Real response for the request above, trimmed: lists keep their first item and lo
       "sharing_friction_info": {
         "sharing_friction_payload": null,
         "should_have_sharing_friction": false
-      },
-      "source_type": null,
-      "taken_at": 1796068018,
-      "text_app_glimmer_post_info": null,
-      "text_app_music_info": null,
-      "text_post_app_info": {
-        "algo_tweaks_info": null,
-        "ama_info": null,
-        "attachment_tombstone_info": null,
-        "author_context_pill": null,
-        "best_of_threads_attachment_info": null,
-        "buddy_application_form_info": null,
-        "buddy_application_form_reply_info": null,
-        "can_reply": false,
-        "chat_quote_attachment_info": null,
-        "community_badge": null,
-        "community_champion_card_attachment_info": null,
-        "community_emoji_update_attachment_info": null,
-        "community_entity_card_info": null,
-        "community_founding_member_card_attachment_info": null,
-        "community_voting_progress_attachment_info": null,
-        "custom_feed_preview_info": null,
-        "direct_reply_count": 0,
-        "game_score_share_info": null,
-        "gen_ai_reply_bot_on_media_deny_reason": "UNAVAILABLE",
-        "ghost_post_approximate_like_count_str": null,
-        "ghost_post_approximate_reply_count_str": null,
-        "ghost_post_exp_time_ms": null,
-        "ghost_post_reply_type": null,
-        "hush_info": null,
-        "id": "XDTTextPostAppMediaInfo:18120438376821765",
-        "is_ghost_post": null,
-        "is_liked_by_root_author": null,
-        "is_markup": null,
-        "is_pinched": null,
-        "is_post_unavailable": false,
-        "is_reply": false,
-        "is_spoiler_media": null,
-        "link_preview_attachment": null,
-        "link_preview_response": null,
-        "linked_inline_media": null,
-        "pinned_post_info": null,
-        "platform_podcast_episode_info": null,
-        "platform_podcast_info": null,
-        "post_tombstone_info": null,
-        "post_unavailable_reason": null,
-        "private_reply_partner": null,
-        "profile_update_attachment_info": null,
-        "prompt_card_attachment_info": null,
-        "public_view_count_card_attachment_info": null,
-        "quote_count": 0,
-        "related_trends_info": null,
-        "reply_approval_info": null,
-        "reply_control": "everyone",
-        "reply_to_author": null,
-        "reply_to_post_id": null,
-        "repost_count": 0,
-        "reshare_count": null,
-        "root_post_author": null,
-        "scorecard_attachment_info": null,
-        "search_trend_info_from_link_preview": null,
-        "self_thread_count": null,
-        "self_thread_info": null,
-        "share_info": {
-          "can_quote_attachment": "author_limited_quote",
-          "quoted_attachment_author_attribution_allowed": true,
-          "quoted_attachment_post": null,
-          "quoted_attachment_post_unavailable": false,
-          "quoted_post": null,
-          "reposted_post": null
-        },
-        "shareable_metric_card_attachment_info": null,
-        "show_header_follow": null,
-        "snippet_attachment_info": null,
-        "special_effects_enabled_str": "",
-        "sport_team_allegiance_card_attachment_info": null,
-        "stitched_attachment_info": null,
-        "system_status_message": null,
-        "tag_header": null,
-        "tappable_elements": null,
-        "text_fragments": {
-          "fragments": [
-            {
-              "cashtag_fragment": null,
-              "fragment_type": "plaintext",
-              "inline_sticker_fragment": null,
-              "link_fragment": null,
-              "linkified_in_app_url": null,
-              "linkified_web_url": null,
-              "looking_for_recs_fragment": null,
-              "math_fragment": null,
-              "mention_fragment": null,
-              "plaintext": "#coffee",
-              "styling_info": null
-            }
-          ]
-        },
-        "ultra_carousel_card_type": null
-      },
-      "transcription_data": null,
-      "triage_comments": null,
-      "url": "https://www.threads.com/@parekhrb1622/post/DgYMHWNlJIj",
-      "user": {
-        "friendship_status": null,
-        "full_name": "Rupaa Parekh",
-        "has_onboarded_to_text_post_app": true,
-        "hd_profile_pic_versions": null,
-        "id": "66796198428",
-        "interop_messaging_user_fbid": "17889974781230429",
-        "is_meta_ai_bot": false,
-        "is_verified": false,
-        "pk": "66796198428",
-        "profile_pic_url": "https://scontent-phl2-1.cdninstagram.com/v/t51.2885-19/573323465_1219825463302212_7278921664109726296_n.png?stp=dst-jpg_s150x150_tt6&efg=eyJ2ZW5jb2RlX3RhZyI6...",
-        "text_post_app_is_private": false,
-        "transparency_label": null,
-        "transparency_product": null,
-        "transparency_product_enabled": false,
-        "username": "parekhrb1622"
-      },
-      "usertags": null,
-      "video_dash_manifest": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<MPD xmlns=\"urn:mpeg:dash:schema:mpd:2011\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"u...",
-      "video_versions": [
-        {
-          "__typename": "XDTVideoVersion",
-          "height": 1280,
-          "type": 101,
-          "url": "https://scontent-phl2-1.cdninstagram.com/o1/v/t2/f2/m86/AQPJjWSEOiCOZRngV_47tUEVH2N0NdQGD32C4hC2f_It3uiPwbYc1kKyoantzbdUhJhHN73KdmUTz0pFZBaVHxkznCUoYIifhIJQE...",
-          "width": 720
-        }
-      ]
+      }
     }
   ],
   "success": true
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `posts` | List of post objects matching the search query. |
+| `posts[].id` | Unique identifier for the post. |
+| `posts[].caption.text` | The plain text content of the post caption, including hashtags and mentions. |
+| `posts[].like_count` | Total number of likes received by the post. |
+| `posts[].taken_at` | Publication timestamp of the post in Unix epoch seconds. |
+| `posts[].permalink` | Direct canonical web URL to view the post on Threads. |
+| `posts[].text_post_app_info.direct_reply_count` | Total count of direct replies made to this post. |
+| `posts[].user.username` | Threads handle of the account that authored the post. |
+| `posts[].image_versions2.candidates` | Array of available image versions with their dimensions and CDN URLs. |
+
 ### Notes
 
+- Returns up to 10 post results per request matching the provided query parameter.
+- Set the optional trim parameter to true to strip lower-level metadata and receive a smaller response body.
+- To retrieve all posts by a specific author discovered in search, use [scrapecreators/threads-user-posts](/apis/scrapecreators/threads-user-posts), or retrieve a full single thread with [scrapecreators/threads-post](/apis/scrapecreators/threads-post).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

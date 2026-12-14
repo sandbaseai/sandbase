@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "discogs/label-releases", "label_id": "1"}'
+  -d '{"model": "discogs/label-releases", "label_id": 1}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('discogs/label-releases', {'label_id': '1'})
+result = SandBase().run('discogs/label-releases', {'label_id': 1})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("discogs/label-releases", {
-  "label_id": "1"
+  "label_id": 1
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "discogs/label-releases", sandbase.Params{
-	"label_id": "1",
+	"label_id": 1,
 })
 ```
 
@@ -60,7 +60,7 @@ Same call via the path form: `POST /v1/api/discogs/label-releases` with the body
 | name | type | required | description |
 |---|---|---|---|
 | `page` | number |  | Result page, 1-based.  |
-| `label_id` | string | yes | Discogs label ID.  |
+| `label_id` | number | yes | Discogs label ID.  |
 | `per_page` | number |  | Results per page, 1 to 100.  |
 
 ## Details
@@ -80,7 +80,7 @@ This API retrieves a paginated catalog of releases associated with a specific re
 curl -X POST "https://api.sandbase.ai/v1/api/discogs/label-releases" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"label_id": "1"}'
+  -d '{"label_id": 1}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -89,7 +89,7 @@ The result is returned in `outputs[0].data`.
 
 | Name | Type | Required | Description |
 |---|---|---|---|
-| `label_id` | string | Yes | Discogs label ID. |
+| `label_id` | number | Yes | Discogs label ID. |
 | `page` | number | No | Result page, 1-based. |
 | `per_page` | number | No | Results per page, 1 to 100. |
 

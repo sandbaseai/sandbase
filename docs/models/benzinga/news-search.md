@@ -80,11 +80,14 @@ Same call via the path form: `POST /v1/api/benzinga/news-search` with the body a
 
 ## Details
 
-Matching stories, most recent first, with the channels and tickers each was filed under.
+This API returns Benzinga news articles sorted in reverse chronological order, including metadata such as tagged stock tickers, topic channels, authors, and article URLs. Queries can be run against the full newswire or filtered by company identifiers, topic keywords, channels, importance level, and publication dates. Callers can also choose whether to return headlines only, abstracts, or complete article bodies.
 
-### When to use
+### Use cases
 
-Use for what was reported about a company or subject, and when. Scope it to tickers or a date range: unscoped it returns the whole newswire. For the analyst reaction to a story use calendar/ratings.
+- Retrieve news articles tagged to specific stock tickers over a defined date range.
+- Poll for news stories published or updated since a given Unix timestamp for feed synchronization.
+- Filter the news stream to specific editorial categories such as Earnings or Analyst Ratings.
+- Search for news coverage on macro topics using keyword matching across titles, tags, and article bodies.
 
 ### Request
 
@@ -168,8 +171,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ]
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `[].id` | Unique integer identifier for the news story. |
+| `[].title` | Headline of the article. |
+| `[].author` | Byline name of the reporter or editorial desk. |
+| `[].created` | RFC 2822 publication date and time string including timezone offset. |
+| `[].importance_rank` | Integer importance rating from 1 to 5, where lower numbers indicate higher market importance. |
+| `[].channels[].name` | Category channel under which the story is filed, such as Markets, Movers, or Earnings. |
+| `[].stocks[].name` | Ticker symbol of a company tagged in the article. |
+| `[].stocks[].exchange` | Stock exchange where the tagged company trades, such as NYSE or NASDAQ. |
+| `[].url` | Web URL pointing to the full story on Benzinga. |
+
 ### Notes
 
+- Single-day queries accept 'yyyy-mm-dd' format in the date parameter, while time-based synchronization requires UTC Unix timestamps in updatedSince or publishedSince.
+- Pagination uses page (offset from 0 to 100,000) and pageSize (maximum 100 stories per call).
+- Filter parameters such as tickers, isin, and cusips accept comma-separated strings of up to 50 identifiers per request.
+- For structured analyst recommendations and upgrades instead of news text, query [benzinga/calendar-ratings](/apis/benzinga/calendar-ratings).
 - Data comes from Benzinga and is returned as the source publishes it.
 
 ### Pricing

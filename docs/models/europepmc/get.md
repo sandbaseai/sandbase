@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/europepmc/get` with the body above mi
 
 ## Details
 
-One Europe PMC record by PMID, PMCID, Europe PMC preprint ID, DOI or article URL (europepmc.org, PubMed, PMC, doi.org, bioRxiv, medRxiv): title, authors with ORCID iDs and affiliations, journal or preprint server with volume, issue and pages, publication date and types, the abstract, keywords, MeSH terms, chemicals, funding grants, the licence and whether `full_text` can return the text, full-text links (Europe PMC, publisher, DOI), citation count, retraction status, and linked records: a preprint's published version, an article's preprint, retraction notices, errata and comments. A DOI resolves to the Europe PMC record that carries it. Unknown identifiers are `not_found`.
+This endpoint returns comprehensive metadata for a single scientific article or preprint indexed in Europe PMC, including its title, abstract, authors, affiliations, citations, and funding grants. It requires either an identifier such as a PMID, PMCID, Europe PMC preprint ID, or DOI, or a direct article URL from a supported academic platform.
 
-### When to use
+### Use cases
 
-Read one paper's abstract and metadata, check whether it was retracted or has a published version, or find which grants funded it. Use the `id` from `search` or any PMID, PMCID, PPR ID or DOI the user gives.
+- Retrieve the full abstract, keywords, and author affiliations for a paper using its DOI or PubMed ID.
+- Verify whether a publication has been formally retracted or linked to subsequent corrections.
+- Identify the funding agencies and grant numbers associated with a research study.
+- Check open access availability and locate direct links to HTML and PDF full-text copies.
 
 ### Request
 
@@ -72,7 +75,7 @@ Read one paper's abstract and metadata, check whether it was retracted or has a 
 curl -X POST "https://api.sandbase.ai/v1/api/europepmc/get" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"id": "PMC3257301"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -86,7 +89,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -156,7 +159,7 @@ Example response published by the data provider, trimmed: lists keep their first
       ]
     }
   ],
-  "observed_at_ms": 1792530588071,
+  "observed_at_ms": 1797262622175,
   "open_access": true,
   "pmcid": "PMC3257301",
   "pmid": "22253597",
@@ -175,8 +178,25 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `title` | The title of the article or preprint. |
+| `abstract` | The complete abstract text of the publication. |
+| `authors[].orcid` | The 16-character ORCID identifier associated with the author, or null if unavailable. |
+| `cited_by_count` | The total number of citations received by the paper within Europe PMC. |
+| `retracted` | Boolean indicating whether the publication has been retracted. |
+| `full_text` | Availability state of the complete text in Europe PMC, such as "available". |
+| `full_text_links[].url` | Direct URL to access or download the paper via DOI, publisher site, or Europe PMC. |
+| `grants[].grant_id` | The reference code or identifier assigned by the funding agency to the grant. |
+| `journal.title` | The formal title of the journal in which the article was published. |
+
 ### Notes
 
+- Requests must include either an `id` (PMID, PMCID, preprint ID, DOI, or `SOURCE:ID` from [europepmc/search](/apis/europepmc/search)) or a supported repository `url`.
+- If the provided identifier or URL cannot be resolved to an indexed record, the endpoint returns a `not_found` error.
+- When `full_text` is "available", the complete document body can be retrieved via [europepmc/full-text](/apis/europepmc/full-text).
 - Data comes from Europe PMC and is returned as the source publishes it.
 
 ### Pricing

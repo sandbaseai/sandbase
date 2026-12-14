@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/eodhd/corporate-actions-dividends` wi
 
 ## Details
 
-One row per dividend, oldest first. value is split-adjusted to today's shares; unadjustedValue is the amount paid at the time. declarationDate, recordDate, paymentDate, and period are often null outside North America. currency can differ from the quote currency. An empty list is still billed. A 404 costs nothing.
+This API returns historical dividend distributions for a single stock or fund, sorted chronologically from oldest to newest. It requires a ticker symbol formatted as SYMBOL.EXCHANGE, with optional date filters to constrain the ex-dividend date range. The payload includes both split-adjusted and unadjusted cash dividend amounts alongside key declaration, record, and payment dates.
 
-### When to use
+### Use cases
 
-List dividends paid by one stock or fund: ex-date, declaration, record and payment dates, adjusted and unadjusted amount, and currency. A successful call costs 10 Firecrawl credits, including an empty list. Use corporate-actions/splits for splits and calendar/earnings for upcoming reports.
+- Reconstruct total return index series by compounding historical dividend cash flows.
+- Verify the historical nominal dividend cash amounts paid per share on specific distribution dates.
+- Evaluate long-term dividend growth trends and payout reliability across multi-year intervals.
+- Audit historical ex-dividend, record, and payment dates for portfolio accounting and tax reconciliations.
 
 ### Request
 
@@ -109,8 +112,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ]
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `[].date` | The ex-dividend date formatted as YYYY-MM-DD. |
+| `[].declarationDate` | The date the company declared the dividend in YYYY-MM-DD format, or null if unavailable. |
+| `[].recordDate` | The cutoff date to determine registered shareholders eligible for payout, formatted as YYYY-MM-DD, or null. |
+| `[].paymentDate` | The date the dividend was paid out to shareholders formatted as YYYY-MM-DD, or null. |
+| `[].period` | The distribution frequency or reporting period, which is often null for international securities. |
+| `[].currency` | The ISO currency code of the dividend payout, which can differ from the quote currency. |
+| `[].value` | The dividend amount per share adjusted for all historical stock splits up to the present day. |
+| `[].unadjustedValue` | The nominal dividend amount per share as distributed on the original payment date. |
+
 ### Notes
 
+- The ticker parameter accepts only a single symbol (e.g., AAPL.US); comma-separated queries are not supported.
+- Fields such as declarationDate, recordDate, paymentDate, and period are frequently null for instruments listed outside North America.
+- To adjust historic share counts alongside dividend payouts, pair this endpoint with [eodhd/corporate-actions-splits](/apis/eodhd/corporate-actions-splits).
 - Data comes from EODHD and is returned as the source publishes it.
 
 ### Pricing

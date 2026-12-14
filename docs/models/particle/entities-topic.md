@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "particle/entities-topic", "id": "<id>"}'
+  -d '{"model": "particle/entities-topic", "id": "FMABRApV"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('particle/entities-topic', {'id': '<id>'})
+result = SandBase().run('particle/entities-topic', {'id': 'FMABRApV'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("particle/entities-topic", {
-  "id": "<id>"
+  "id": "FMABRApV"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "particle/entities-topic", sandbase.Params{
-	"id": "<id>",
+	"id": "FMABRApV",
 })
 ```
 
@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/particle/entities-topic` with the bod
 
 ## Details
 
-One topic, returned directly, with its breadcrumb ancestors and its top direct children by prominence. Children are capped; entities/topics with parent_id pages beyond the cap.
+The Particle Entities Topic API retrieves classification details for a single topic within the taxonomy, including its breadcrumb paths and its most prominent direct child topics. Requests require a single `id` parameter, which can be an internal topic ID, an ancestry slug, or a path hash. The endpoint returns structural taxonomy metadata rather than podcasts or transcript text.
 
-### When to use
+### Use cases
 
-Use to place a topic in the taxonomy and see its neighbours. For the shows in it use podcasts/list with topic_id; for episodes, podcasts/episodes/list. This returns classification, not passages.
+- Locate a specific topic within the larger classification hierarchy.
+- Display top subcategories for category-based browsing interfaces.
+- Resolve human-readable topic slugs into permanent topic IDs.
+- Determine the total number of subtopics nested beneath a high-level category.
 
 ### Request
 
@@ -75,7 +78,7 @@ Use to place a topic in the taxonomy and see its neighbours. For the shows in it
 curl -X POST "https://api.sandbase.ai/v1/api/particle/entities-topic" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"id": "<id>"}'
+  -d '{"id": "FMABRApV"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,24 +91,47 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "id": "<id>",
-  "slug": "<slug>",
-  "name": "<name>",
-  "ancestry": "<ancestry>",
-  "ancestry_path": "<ancestry_path>",
-  "episode_count": 0,
-  "ancestors": [],
-  "children": [],
-  "total_children": 0
+  "ancestry_path": "E-sJ7",
+  "children": [
+    {
+      "ancestry": "Society",
+      "ancestry_path": "E-sJ7hBD5q",
+      "id": "11PVp7xpj6",
+      "name": "Social Issues",
+      "slug": "society/social-issues"
+    }
+  ],
+  "id": "FMABRApV",
+  "name": "Society",
+  "slug": "society",
+  "total_children": 30632
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `id` | The unique alphanumeric identifier for the topic. |
+| `name` | The plain-text display name of the topic. |
+| `slug` | The URL-safe path slug representing the topic. |
+| `ancestry_path` | The internal path hash representing the topic's location in the taxonomy tree. |
+| `total_children` | The total integer count of descendant topics nested under this topic. |
+| `children[]` | A capped list of the most prominent direct subtopics. |
+| `children[].id` | The unique alphanumeric identifier for the child topic. |
+| `children[].name` | The plain-text display name of the child topic. |
+| `children[].slug` | The full hierarchical URL slug for the child topic, such as 'society/social-issues'. |
+| `children[].ancestry` | The display name of the parent topic in the taxonomy. |
+
 ### Notes
 
+- The `id` input accepts an internal identifier (such as `FMABRApV`), a path hash, or an ancestry slug (such as `technology/artificial-intelligence`).
+- The `children` array is capped at top items; to paginate through all child topics under a given parent ID, use [particle/entities-topics](/apis/particle/entities-topics).
+- This endpoint only returns taxonomy structure; use [particle/podcasts-list](/apis/particle/podcasts-list) or [particle/podcasts-episodes-list](/apis/particle/podcasts-episodes-list) to find media items assigned to a topic.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

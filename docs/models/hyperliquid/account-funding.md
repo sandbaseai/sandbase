@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/hyperliquid/account-funding` with the
 
 ## Details
 
-Funding payments an address paid or received in a time window, oldest first, with the position size and rate behind each payment.
+The Hyperliquid Account Funding API returns the historical funding payments an address paid or received across perpetual positions, ordered chronologically from oldest to newest. Requests require a 0x-prefixed account address and either a start timestamp in Unix milliseconds or a cursor from a previous page. You can optionally supply an end timestamp to restrict the query window.
 
-### When to use
+### Use cases
 
-Realized funding for a trader or vault. Give start_time and optionally end_time; follow next_cursor as cursor.
+- Calculating net realized funding costs or income for an account over a specific accounting period.
+- Auditing vault cash flows to isolate funding fee impact from trade execution profits and losses.
+- Verifying historical funding disbursements against account balance movements alongside [Hyperliquid Account Ledger](/apis/hyperliquid/account-ledger).
+- Analyzing historical position carrying costs across specific perpetual market regimes.
 
 ### Request
 
@@ -78,7 +81,7 @@ Realized funding for a trader or vault. Give start_time and optionally end_time;
 curl -X POST "https://api.sandbase.ai/v1/api/hyperliquid/account-funding" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"address_param": "0xdfc24b077bc1425ad1dea75bcb6f8158e10df303"}'
+  -d '{"address_param": "0xdfc24b077bc1425ad1dea75bcb6f8158e10df303", "start_time": 1787529600000}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -94,32 +97,38 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "address": "0xab112398e16f586bd2be0bbe490b9c08ca08f86e",
-  "count": 6,
-  "end_time": 1787961600000,
+  "address": "0xdfc24b077bc1425ad1dea75bcb6f8158e10df303",
+  "count": 0,
+  "end_time": null,
   "next_cursor": null,
-  "observed_at_ms": 1790118567283,
-  "rows": [
-    {
-      "coin": "ETH",
-      "funding_rate": "0.0000120664",
-      "hash": "0x0000000000000000000000000000000000000000000000000000000000000000",
-      "n_samples": 24,
-      "szi": "2.0203208333",
-      "time": 1787529600000,
-      "usdc": "-1.4227"
-    }
-  ],
+  "observed_at_ms": 1797263041065,
+  "rows": [],
   "start_time": 1787529600000
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `address` | The queried account, sub-account, or vault address normalized to lowercase 40-character hex with a 0x prefix. |
+| `count` | The number of funding payment records returned in the current response page. |
+| `end_time` | The inclusive end timestamp of the query window in Unix milliseconds, or null if defaulted to the current time. |
+| `next_cursor` | The millisecond start time cursor to supply in the cursor parameter for the next page, or null if no further records exist. |
+| `observed_at_ms` | The Unix timestamp in milliseconds when the API processed the request. |
+| `rows` | A list of individual funding payment events occurring within the requested time range. |
+| `start_time` | The inclusive start timestamp of the query window in Unix milliseconds. |
+
 ### Notes
 
+- Addresses must be 40-character hex strings prefixed with 0x; inputs are case-insensitive and normalized to lowercase in the response.
+- Pagination is handled by passing the string value from next_cursor as the cursor query parameter with the same address and end_time inputs.
+- If no funding events occurred in the requested window, rows returns an empty array, count returns 0, and next_cursor is null.
+- To track market-wide historical funding rates rather than realized account-level payments, query [Hyperliquid Funding History](/apis/hyperliquid/funding-history).
 - Data comes from Hyperliquid and is returned as the source publishes it.
 
 ### Pricing

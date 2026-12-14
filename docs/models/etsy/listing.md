@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/etsy/listing` with the body above min
 
 ## Details
 
-One Etsy listing by id or listing URL: title, description, state and availability, price in the requested currency (USD, GBP, EUR or CAD) plus the USD price, quantity, tags, materials, images, category (taxonomy node), shop identity and ships-from country.
+The Etsy Listing API retrieves detailed product data for a single item using its listing ID or Etsy URL. Returned data includes core metadata such as title, description, category taxonomy, tags, materials, imagery, and shop profile details. It also provides stock availability and localized pricing alongside standard USD amounts.
 
-### When to use
+### Use cases
 
-You have a listing id or an etsy.com/listing/{id}/ URL. Use similar_listings for discovery, listing_variations for option prices, shop_sections for the seller's sections.
+- Verify product stock availability and active listing status before initiating an order.
+- Import item metadata, tags, and image URLs into an external inventory catalog or product database.
+- Track competitor price adjustments and discount events across target Etsy storefronts.
+- Extract category taxonomy and material attributes to enrich search indexing or product tags.
 
 ### Request
 
@@ -73,7 +76,7 @@ You have a listing id or an etsy.com/listing/{id}/ URL. Use similar_listings for
 curl -X POST "https://api.sandbase.ai/v1/api/etsy/listing" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"url": "https://www.etsy.com/listing/1442569696/bride-to-be-iced-coffee-glass-beer-can"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,7 +91,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -101,7 +104,7 @@ Example response published by the data provider, trimmed: lists keep their first
     "path": "home_and_living.kitchen_and_dining.drink_and_barware.drinkware",
     "taxonomy_id": 1862
   },
-  "created_at": 1782096093,
+  "created_at": 1792724329,
   "currency": "USD",
   "description": "Perfect glass for iced coffees, iced teas, sodas or any beverage.  \n20 oz Beer Can Glass",
   "discount_percent": null,
@@ -128,7 +131,7 @@ Example response published by the data provider, trimmed: lists keep their first
   "materials": [
     "Glass"
   ],
-  "observed_at_ms": 1789767406278,
+  "observed_at_ms": 1797239607432,
   "price": {
     "amount": "15.00",
     "amount_minor": 1500,
@@ -154,15 +157,34 @@ Example response published by the data provider, trimmed: lists keep their first
     "Bride To Be"
   ],
   "title": "Bride To Be, Iced Coffee Glass, Beer Can Glass, Coffee Glass,",
-  "updated_at": 1782096093,
+  "updated_at": 1792724329,
   "url": "https://www.etsy.com/listing/1442569696/bride-to-be-iced-coffee-glass-beer-can",
   "views": null,
   "when_made": "2020,2023"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `listing_id` | The unique numeric identifier for the Etsy listing. |
+| `state` | The current status of the listing, such as active or inactive. |
+| `is_available` | A boolean indicating whether the item is currently available for purchase. |
+| `price.amount` | The listing price formatted as a decimal string in the requested currency. |
+| `price_usd_minor` | The standard listing price in US cents (minor currency units). |
+| `quantity` | The number of units currently available in stock. |
+| `category.taxonomy_id` | The unique numeric identifier of the Etsy category taxonomy node. |
+| `images[].url` | Direct URL pointing to the full-size hosted image asset. |
+| `tags[]` | Keywords and search tags assigned to the listing by the seller. |
+| `shop.shop_id` | The unique numeric identifier for the seller's Etsy shop. |
+
 ### Notes
 
+- Requests can accept either a numeric `listing_id` or a full Etsy `url` (including standard URLs, regional paths like `/uk/`, or shop subdomains).
+- Supported `currency` values for localized price outputs are USD, GBP, EUR, and CAD; `price_usd_minor` is always returned regardless of the requested currency.
+- To retrieve SKU-level pricing or option combinations for multi-attribute items, call [etsy/listing-variations](/apis/etsy/listing-variations).
+- To identify alternative recommendations or competitive items based on an item, query [etsy/similar-listings](/apis/etsy/similar-listings).
 - Data comes from Etsy and is returned as the source publishes it.
 
 ### Pricing

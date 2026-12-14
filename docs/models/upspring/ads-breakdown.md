@@ -84,11 +84,14 @@ Same call via the path form: `POST /v1/api/upspring/ads-breakdown` with the body
 
 ## Details
 
-{data: rows, meta: {note}}: each value's share of the matching ads, unpaginated. Tag dimensions are multi-label, so their shares need not sum to 1.
+The Upspring Ads Breakdown API returns the distribution and proportional share of matching ads grouped by a specified dimension, such as format, hook archetype, or persona. It requires a target dimension in the group_by parameter and accepts various optional filters like vertical, advertiser, active status, and impression strength. The response provides an unpaginated list of categories with their calculated share of the filtered ad dataset.
 
-### When to use
+### Use cases
 
-Use for how a market advertises: the share of hooks, personas, offers or formats across a vertical, brand or filter. Run it twice, once with min_impressions=4, to see what the winning ads over-index on.
+- Compare the proportion of video ads versus static image ads running across an entire industry vertical.
+- Identify which hook archetypes or positioning angles are most common within a specific advertiser's active campaigns.
+- Analyze differences in creative formats between low-scale ads and high-performing ads by filtering with min_impressions.
+- Examine the geographic distribution of promotional offer types across different target country markets.
 
 ### Request
 
@@ -148,8 +151,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data[]` | An array of breakdown records representing the distribution of ads across the requested dimension. |
+| `data[].id` | The unique identifier or slug for the specific breakdown category, such as 'video' or 'image'. |
+| `data[].label` | The human-readable display name for the breakdown category. |
+| `data[].description` | An optional textual description explaining the category, which can be null. |
+| `data[].share` | A floating-point number between 0 and 1 representing the proportion of matching ads that possess this dimension value. |
+| `meta` | An object containing contextual metadata regarding the breakdown calculation. |
+| `meta.note` | A string explaining how the performance signal and sample scope were applied to derive the shares. |
+
 ### Notes
 
+- Results are unpaginated; for multi-label dimensions like persuasion techniques, shares reflect occurrence rates and may not sum to 1.0.
+- Valid values for dimension filters and taxonomy categories can be retrieved using [upspring/taxonomy-vertical](/apis/upspring/taxonomy-vertical) or [upspring/taxonomy-verticals](/apis/upspring/taxonomy-verticals).
+- Country codes must be supplied as comma-separated ISO strings (e.g., 'US,GB'), and language codes must match supported tags ('de', 'en', 'es', 'fr', 'it', 'nl', 'pt').
+- The min_impressions filter accepts values from 1 to 5 to isolate delivery-strength tiers, automatically excluding ads that lack an impression indicator.
 - Data comes from Upspring and is returned as the source publishes it.
 
 ### Pricing

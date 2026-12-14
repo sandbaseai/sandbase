@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/pubmed/full-text` with the body above
 
 ## Details
 
-Full text of a PubMed Central article from the NCBI BioC RESTful service (ep-31, `pmcoa.cgi`), which serves the PMC Open Access subset: title, license, article ids, authors, year and every passage (abstract, section headings, paragraphs, table and figure captions) with its section type, in reading order. `availability` is `full_text` when body passages are present, `abstract_only` when the OA record has only front matter (typical for preprints), and `not_in_open_access_subset` when PMC knows the article but does not license its text for the service (then `sections` is empty and ids come from the PMC ID Converter, ep-25). Accepts a PMCID or a `pmc.ncbi.nlm.nih.gov/articles/PMC.../` URL; an unknown PMCID is `not_found`. `max_chars` truncates the concatenated text.
+This API retrieves the full text and metadata of open-access PubMed Central (PMC) articles parsed in reading order, including abstracts, headings, paragraphs, and captions. It requires either a numeric PMCID identifier (with or without the 'PMC' prefix) or a direct PMC article URL. Callers can optionally supply a character cap to truncate the returned text content.
 
-### When to use
+### Use cases
 
-Read the body of an open-access paper once you have its PMCID (from `search` with `db=pmc`, `summaries`, `article` identifiers or `resolve_ids`). Publisher-restricted articles only expose the abstract through `article`.
+- Extracting full experimental procedures and results sections from open-access biomedical literature for data mining.
+- Parsing paper content section-by-section to generate automated summaries or ingest into retrieval-augmented generation (RAG) pipelines.
+- Verifying article license terms and distribution rights prior to reusing full-text scientific content.
+- Retrieving complete paragraph-level text for targeted keyword and entity extraction across specific sections like introductions or abstracts.
 
 ### Request
 
@@ -73,7 +76,7 @@ Read the body of an open-access paper once you have its PMCID (from `search` wit
 curl -X POST "https://api.sandbase.ai/v1/api/pubmed/full-text" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"pmcid": "PMC7144067"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,43 +91,60 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "authors": [
-    "Dennis A. Benson"
+    "Vanessa M. Macias"
   ],
   "availability": "full_text",
-  "doi": "10.1093/nar/gks1195",
-  "first_page": "D36",
-  "issue": "Database issue",
-  "last_page": "D42",
-  "license": "CC BY-NC",
-  "license_statement": "This is an Open Access article distributed under the terms of the Creative Commons Attribution License (http://creativecommons.org/licenses/by-nc/3.0/), whic...",
-  "observed_at_ms": 1790282901575,
-  "pmcid": "PMC3531190",
-  "pmid": "23193287",
-  "section_count": 7,
+  "doi": "10.1534/g3.120.401133",
+  "first_page": "1353",
+  "issue": "4",
+  "last_page": "1360",
+  "license": "CC BY",
+  "license_statement": "This is an open-access article distributed under the terms of the Creative Commons Attribution 4.0 International License (http://creativecommons.org/licenses...",
+  "observed_at_ms": 1797239582905,
+  "pmcid": "PMC7144067",
+  "pmid": "32122959",
+  "section_count": 66,
   "sections": [
     {
       "offset": 0,
       "section_type": "TITLE",
-      "text": "GenBank",
+      "text": "Cas9-Mediated Gene-Editing in the Malaria Mosquito Anopheles stephensi by ReMOT Control",
       "type": "front"
     }
   ],
-  "title": "GenBank",
-  "total_chars": 2547,
-  "truncated": true,
-  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3531190/",
-  "volume": "41",
-  "year": "2012"
+  "title": "Cas9-Mediated Gene-Editing in the Malaria Mosquito Anopheles stephensi by ReMOT Control",
+  "total_chars": 31855,
+  "truncated": false,
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7144067/",
+  "volume": "10",
+  "year": "2020"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `availability` | Indicates text availability, returning 'full_text', 'abstract_only', or 'not_in_open_access_subset'. |
+| `authors[]` | List of full author names associated with the publication. |
+| `license` | Open access distribution license governing the article, such as 'CC BY'. |
+| `section_count` | Total count of individual text passages and headings parsed in the response. |
+| `sections[].section_type` | Categorical label of the passage, such as 'TITLE', 'ABSTRACT', or 'INTRO'. |
+| `sections[].offset` | The character offset position of the passage within the accumulated text stream. |
+| `sections[].text` | The plain text body of the parsed section or paragraph. |
+| `total_chars` | Total character count across all returned sections. |
+| `truncated` | Boolean flag indicating whether the content was cut short by the max_chars parameter. |
+
 ### Notes
 
+- Requests require exactly one identifier: either `pmcid` (e.g., 'PMC7144067' or '7144067') or a full PMC `url`.
+- If an article is not part of the Open Access subset, `availability` will be 'not_in_open_access_subset' and `sections` will be empty; use [pubmed/article](/apis/pubmed/article) to retrieve abstracts for restricted records.
+- PMC identifiers can be discovered or mapped from standard PMIDs using [pubmed/resolve-ids](/apis/pubmed/resolve-ids) or [pubmed/search](/apis/pubmed/search).
 - Data comes from PubMed and is returned as the source publishes it.
 
 ### Pricing

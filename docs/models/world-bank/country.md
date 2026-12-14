@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/world-bank/country` with the body abo
 
 ## Details
 
-One economy or aggregate by ISO3, ISO2 or aggregate code (BRA, BR, WLD, HIC).
+This API returns geographic and classification metadata for a single economy or aggregate region. It requires a `country_code` parameter containing a 2-character ISO code, 3-character ISO code, or World Bank aggregate code.
 
-### When to use
+### Use cases
 
-Confirm a code and read its region, income level and lending type before querying data.
+- Resolving a 2-letter ISO country code to its 3-letter equivalent and official name.
+- Checking whether a specific entity identifier represents an individual economy or a multi-country aggregate.
+- Looking up the World Bank income level and lending classification for an economy before querying indicators.
+- Retrieving the capital city name and geographic coordinates for country-level mapping.
 
 ### Request
 
@@ -122,8 +125,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `country.country_id` | The 3-letter ISO code or World Bank identifier for the economy (for example, USA). |
+| `country.iso2_code` | The 2-letter ISO country code. |
+| `country.name` | The full display name of the economy or aggregate region. |
+| `country.is_aggregate` | Boolean flag indicating whether the entry represents an aggregate group (true) or an individual economy (false). |
+| `country.capital_city` | The name of the country's capital city, or null if the entity is an aggregate. |
+| `country.region.name` | The name of the geographical region to which the economy belongs. |
+| `country.income_level.name` | The World Bank income category classification (for example, 'High income'). |
+| `country.lending_type.name` | The lending classification assigned by the World Bank (for example, 'Not classified'). |
+| `country.latitude` | The geographic latitude in decimal degrees. |
+| `country.longitude` | The geographic longitude in decimal degrees. |
+
 ### Notes
 
+- The `country_code` parameter accepts 2-character ISO codes (such as `BR`), 3-character ISO codes (such as `BRA`), or aggregate codes (such as `WLD`).
+- Regional aggregate entities return `null` for fields specific to individual economies, such as `capital_city` and `admin_region`.
+- To browse and search the full list of economies instead of requesting a single entry, use [world-bank/countries](/apis/world-bank/countries).
 - Data comes from World Bank and is returned as the source publishes it.
 
 ### Pricing

@@ -1,6 +1,6 @@
-# Influencers.club API: 38 endpoints with pricing and code examples
+# Influencers.club API: 37 endpoints with pricing and code examples
 
-Call 38 Influencers.club endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 37 Influencers.club endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -17,7 +17,6 @@ Call 38 Influencers.club endpoints through SandBase with one API key: no separat
 | [`influencers-club/dictionary-audience-interests`](../models/influencers-club/dictionary-audience-interests.md) | Audience Interests. | about $0.001 per call |
 | [`influencers-club/dictionary-audience-locations`](../models/influencers-club/dictionary-audience-locations.md) | Audience Locations. | about $0.001 per call |
 | [`influencers-club/dictionary-brands`](../models/influencers-club/dictionary-brands.md) | Brands. | about $0.001 per call |
-| [`influencers-club/dictionary-games`](../models/influencers-club/dictionary-games.md) | Twitch Games. | about $0.001 per call |
 | [`influencers-club/dictionary-languages`](../models/influencers-club/dictionary-languages.md) | Languages. | about $0.001 per call |
 | [`influencers-club/dictionary-locations`](../models/influencers-club/dictionary-locations.md) | Platform Locations. | about $0.001 per call |
 | [`influencers-club/dictionary-niche`](../models/influencers-club/dictionary-niche.md) | Niche. | about $0.001 per call |

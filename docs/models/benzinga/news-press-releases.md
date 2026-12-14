@@ -77,11 +77,14 @@ Same call via the path form: `POST /v1/api/benzinga/news-press-releases` with th
 
 ## Details
 
-Wire press releases matching the filters, newest first, each with the wire that distributed it and the tickers it is filed against.
+This API returns company press releases distributed through major commercial newswires, including PRNewswire, Business Wire, and Globe Newswire. It accepts optional filters such as stock tickers, ISINs, publication date ranges, specific newswires, and search topics. Results are sorted newest first by default.
 
-### When to use
+### Use cases
 
-Use this for company-issued announcements as distributed over the wires (PRNewswire, Globe Newswire, Business Wire, ACCESS Newswire, Newsfile), the primary-source wording behind a story, including licensing, collaboration and acquisition deals with the upfront, milestone and total values the companies disclosed. For a subject rather than a company, pass topics with topic_group_by and (for example license agreement,upfront payment) plus dateFrom and dateTo, and displayOutput full to quote the terms. For Benzinga editorial coverage and the wider newswire use news/search, and for the one-line explanation of a price move use news/wiims.
+- Extracting official transaction terms and milestone payments directly from company acquisition or licensing announcements.
+- Streaming wire press releases for a specific list of stock tickers or ISINs.
+- Tracking class-action lawsuit deadlines and legal notices filed across distribution wires.
+- Auditing all corporate communications released on a single day or defined date window.
 
 ### Request
 
@@ -150,8 +153,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ]
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `[].id` | Unique integer identifier for the press release. |
+| `[].author` | Commercial wire service that distributed the announcement, such as PRNewswire or Newsfile. |
+| `[].title` | Headline of the press release. |
+| `[].body` | Full text of the release, which is empty by default unless displayOutput is set to full. |
+| `[].created` | Publication timestamp formatted as an RFC 2822 string with timezone offset. |
+| `[].updated` | Last edit timestamp formatted as an RFC 2822 string with timezone offset. |
+| `[].stocks[].name` | Ticker symbol of an equity tagged in the release. |
+| `[].stocks[].exchange` | Stock exchange where the tagged company's shares are traded. |
+| `[].stocks[].gics_code` | Eight-digit Global Industry Classification Standard code for the company. |
+| `[].tags[].name` | Descriptive topic or industry label assigned to the release. |
+
 ### Notes
 
+- Set displayOutput to 'full' or 'abstract' to populate the body or teaser fields; default requests return headlines and metadata with empty text fields.
+- Supports pagination with page (up to 100000) and pageSize (up to 100 items per request).
+- Filter dates using single days (date in yyyy-mm-dd), ranges (dateFrom and dateTo), or UTC Unix timestamps (publishedSince and updatedSince).
+- For editorial journalism and wider news coverage, use [benzinga/news-search](/apis/benzinga/news-search); for concise explanations of price movements, use [benzinga/news-wiims](/apis/benzinga/news-wiims).
 - Data comes from Benzinga and is returned as the source publishes it.
 
 ### Pricing

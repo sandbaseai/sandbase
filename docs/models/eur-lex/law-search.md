@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/eur-lex/law-search` with the body abo
 
 ## Details
 
-Find EU documents whose English title contains every word of `query` (Cellar full-text index over titles, not body text), optionally restricted to regulations/directives/decisions, a CELEX sector (legislation by default) and a document-date year range. Returns CELEX, title, type, dates, in-force flag, ELI and EUR-Lex URL per hit, newest first, with offset pagination.
+This API searches EUR-Lex documents whose English titles contain all specified query terms. It accepts keywords or an existing EUR-Lex search URL, with optional filters for document type, CELEX sector, and publication year range. It returns a paginated list of matching acts with their CELEX numbers, titles, publication dates, and official URLs sorted newest first.
 
-### When to use
+### Use cases
 
-Find EU documents whose English title contains every word of `query` (Cellar full-text index over titles, not body text), optionally restricted to regulations/directives/decisions, a CELEX sector (legislation by default) and a document-date year range. Returns CELEX, title, type, dates, in-force flag, ELI and EUR-Lex URL per hit, newest first, with offset pagination.
+- Locate recent EU regulations or directives addressing specific technologies like artificial intelligence.
+- Track legislative proposals and council decisions within a specific date range by title keywords.
+- Extract CELEX identifiers to fetch full legislative texts using downstream endpoints.
+- Replay existing EUR-Lex portal search URLs programmatically to retrieve structured metadata.
 
 ### Request
 
@@ -78,7 +81,7 @@ Find EU documents whose English title contains every word of `query` (Cellar ful
 curl -X POST "https://api.sandbase.ai/v1/api/eur-lex/law-search" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"query": "artificial intelligence"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -98,21 +101,21 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 3,
+  "count": 13,
   "limit": 20,
   "next_offset": null,
-  "observed_at_ms": 1789440332310,
+  "observed_at_ms": 1797262392858,
   "offset": 0,
   "query": {
     "sector": "legislation",
     "terms": [
       "artificial"
     ],
-    "type": "regulation",
+    "type": "any",
     "year_from": null,
     "year_to": null
   },
@@ -134,8 +137,27 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The total number of documents matching the search criteria. |
+| `limit` | The maximum number of records requested per page. |
+| `offset` | The zero-based index of the first record returned in the current page. |
+| `next_offset` | The offset value to retrieve the next page of results, or null if no further records remain. |
+| `records[].celex` | The unique CELEX identifier of the document, such as '32026R1744'. |
+| `records[].title` | The full official title of the legal act in English. |
+| `records[].date_document` | The formal adoption or signing date of the document in YYYY-MM-DD format. |
+| `records[].in_force` | Boolean flag indicating whether the act is currently in force, or null if not applicable. |
+| `records[].type` | The normalized act type classification, such as 'regulation' or 'decision', or null if unclassified. |
+| `records[].source_url` | The direct web URL to view the act on the official EUR-Lex portal. |
+
 ### Notes
 
+- The query searches strictly across English document titles in the Cellar full-text index rather than the document body.
+- Pagination is handled via `offset` and `limit`, with `next_offset` returning `null` when the final page is reached.
+- You can pass a raw EUR-Lex search URL via the `url` parameter instead of `query`, provided it uses text terms rather than saved `qid` queries.
+- To retrieve the complete text of any discovered document using its CELEX identifier, query [eur-lex/law-act-text](/apis/eur-lex/law-act-text).
 - Data comes from EUR-Lex and is returned as the source publishes it.
 
 ### Pricing

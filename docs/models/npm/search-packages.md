@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/npm/search-packages` with the body ab
 
 ## Details
 
-Full-text package search on the npm registry (`registry.npmjs.org/-/v1/search`): every hit with its latest version, description, keywords, license, publisher and maintainers, post date, links, weekly and monthly downloads, dependents count and npm's quality/popularity/maintenance score. Supports the registry's query qualifiers (`keywords:cli`, `author:sindresorhus`, `scope:types`, `not:deprecated`, `is:unstable`). Pages of `size` hits; `cursor` is the offset of the next page.
+This API performs full-text search across the npm package registry and returns package metadata, download metrics, and quality scores. It accepts a search query string with optional registry search qualifiers, along with page size and pagination offset parameters.
 
-### When to use
+### Use cases
 
-Find npm packages by words, keyword, author or scope before looking one up by name; the registry returns up to 250 hits per page and reports the total.
+- Search for packages associated with a specific author, scope, or keyword tag.
+- Filter out deprecated or unstable packages when evaluating new dependencies.
+- Evaluate candidate libraries using dependent counts and weekly download volumes.
+- Screen packages using npm's composite quality, popularity, and maintenance scores.
 
 ### Request
 
@@ -137,8 +140,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `total` | Total number of packages in the npm registry matching the search query. |
+| `results[].name` | Name of the npm package. |
+| `results[].version` | Latest published semantic version string for the package. |
+| `results[].published_at` | ISO 8601 timestamp of when the latest version was published. |
+| `results[].dependents` | Number of other npm packages that depend on this package. |
+| `results[].downloads.weekly` | Number of package downloads recorded over the last seven days. |
+| `results[].score.final` | Calculated npm overall score combining quality, popularity, and maintenance values. |
+| `results[].links.repository` | Source code repository URL provided in the package metadata. |
+
 ### Notes
 
+- The `query` parameter accepts npm qualifiers such as `keywords:cli`, `author:username`, `scope:org`, `not:deprecated`, and `is:unstable`.
+- Pagination is controlled using `size` (up to 250 hits per page) and `cursor`, which takes a numeric string offset representing the starting index for the next page.
+- To fetch complete metadata or full release histories for a specific package found in the results, use [npm/get-package](/apis/npm/get-package).
 - Data comes from npm and is returned as the source publishes it.
 
 ### Pricing

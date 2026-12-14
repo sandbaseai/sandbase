@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/georgia-sos/search-trademarks` with t
 
 ## Details
 
-Search Georgia state trademark and service mark registrations (POST /TrademarksSearch) by mark name (Contains / StartsWith / ExactMatch), registrant name, registration number and class of goods (1-52) or services (1-8). Returns the results grid: mark name, registration number (e.g. S-9878, T-10224), mark type (Trademark / Service Mark), class, registrant name, status and the site's internal mark_id. 25 rows per page; the pager is reliable on every page. The mark detail page is session-gated upstream and not retrieved. No match is a valid empty result.
+This API queries the Georgia Secretary of State trademark and service mark registry. It returns trademark records including registration numbers, mark types, classification codes, registrant names, and active statuses. Searches can be filtered by mark text, matching mode, registrant name, registration number, or classification codes.
 
-### When to use
+### Use cases
 
-To find Georgia state (not federal USPTO) trademark registrations by mark text or registrant.
+- Verify if a specific trademark or service mark is registered at the state level in Georgia.
+- Check existing brand names against registered marks to avoid regional trademark infringement.
+- Audit all state trademarks and service marks held under a particular entity or registrant name.
+- Screen state-registered marks within specific goods classes (1-52) or service classes (1-8).
 
 ### Request
 
@@ -77,7 +80,7 @@ To find Georgia state (not federal USPTO) trademark registrations by mark text o
 curl -X POST "https://api.sandbase.ai/v1/api/georgia-sos/search-trademarks" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"mark_name": "PEACH BOWL", "match": "contains"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -96,11 +99,11 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "observed_at_ms": 1790989104710,
+  "observed_at_ms": 1797262516713,
   "page": 1,
   "results": [
     {
@@ -119,8 +122,26 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `observed_at_ms` | Unix timestamp in milliseconds indicating when the search was executed. |
+| `page` | Current page number of the paginated results. |
+| `total_pages` | Total number of available pages for the current search query. |
+| `total_records` | Total count of mark records matching the search criteria. |
+| `results[].mark_id` | Internal database identifier assigned to the mark record. |
+| `results[].mark_name` | Name or text description of the registered mark, including design designations if applicable. |
+| `results[].mark_type` | Classification of the mark type, such as 'Trademark' or 'Service Mark'. |
+| `results[].registration_number` | State registration number, prefixed with 'S-' for service marks or 'T-' for trademarks. |
+| `results[].class` | Class code assigned to the mark, covering goods (1-52) or services (1-8). |
+| `results[].registrant_name` | Legal name of the entity or individual holding the registration. |
+
 ### Notes
 
+- This endpoint searches Georgia state registrations only; it does not query federal USPTO marks.
+- Results return up to 25 records per page, and queries yielding no matches return an empty `results` array with 0 `total_records`.
+- To look up entity details for business registrants, refer to [georgia-sos/search-businesses](/apis/georgia-sos/search-businesses).
 - Data comes from Georgia Corporations and is returned as the source publishes it.
 
 ### Pricing

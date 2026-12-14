@@ -10,7 +10,7 @@ Search Oriane's indexed Instagram profiles, bios and follower counts.
 
 - Depends on parameters (`params.limit`).
 
-Formula: `output.data?.alexandria != nil ? 0.0 : (0.042 * Math.max(1.0, Math.min(200.0, (params.limit ?? 10) * 1.0)))`
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.042 * Math.max(1.0, Math.min(200.0, (output.data?.data?.results != nil ? len(output.data.data.results) : (params.limit ?? 10)) * 1.0)))`
 
 ## Call it
 
@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/oriane/instagram-profiles-search` wit
 
 ## Details
 
-Indexed Instagram profiles. Fields depend on projection: basic identity, default adds bio, account counts and location, full adds language, public email and timestamps. Includes profileUrl.
+The Oriane Instagram Profiles Search API queries an index of Instagram accounts and returns profile details, bios, and follower statistics. Requests require at least one search filter: handle, displayName, or bio. Responses provide individual profile records along with aggregated account metrics across the result set.
 
-### When to use
+### Use cases
 
-Search Oriane's indexed Instagram profiles, bios and follower counts. Platform is fixed to Instagram. Coverage and freshness depend on the existing index; this is not a complete live feed. Results include profileUrl; an empty result does not trigger ingestion. Priced per returned row: 2 credits per returned row at basic projection, 21 at default, 42 at full. Limit is at most 100 and defaults to 10; a default search (10 rows, default projection) costs up to 210 credits. Empty results cost zero.
+- Locate Instagram accounts that mention specific industry keywords or topics within their bio text.
+- Resolve an exact Instagram username to its account ID, verification status, and direct profile URL.
+- Search creators by display name and rank the matching results by follower count.
+- Compute aggregate follower and post averages across a subset of indexed Instagram profiles.
 
 ### Request
 
@@ -77,7 +80,7 @@ Search Oriane's indexed Instagram profiles, bios and follower counts. Platform i
 curl -X POST "https://api.sandbase.ai/v1/api/oriane/instagram-profiles-search" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"handle": "nasa"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -96,59 +99,76 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": {
     "aggregations": {
-      "totalFollowersCount": 89341084,
-      "averageFollowersCount": 89341084,
-      "totalFollowingCount": 1005,
-      "averageFollowingCount": 1005,
-      "totalPostsCount": 510,
-      "averagePostsCount": 510,
+      "averageFollowersCount": 104321978,
+      "averageFollowingCount": 92,
+      "averageLikesCount": null,
+      "averagePostsCount": 4927,
+      "totalFollowersCount": 104321978,
+      "totalFollowingCount": 92,
       "totalLikesCount": null,
-      "averageLikesCount": null
+      "totalPostsCount": 4927
     },
     "results": [
       {
-        "id": "prf_b2caba553ecf8e7df48fd4ef010d",
-        "platform": "instagram",
-        "handle": "mrbeast",
-        "displayName": "MrBeast",
-        "followersCount": 89341084,
-        "platformId": "2278169415",
-        "profilePictureUrl": "https://social-catalog-static.oriane.xyz/oriane-handles/instagram/mrbeast/pfp.webp",
-        "bio": "Watch my latest video!! 👇",
-        "bioLink": "https://youtu.be/gTKS8SAwUzE?is=ajfROi9qnNjV0jMh",
+        "bio": "Making the seemingly impossible, possible. ✨",
+        "bioLink": "https://www.nasa.gov",
+        "displayName": "NASA",
+        "followersCount": 104321978,
+        "followingCount": 92,
+        "handle": "nasa",
+        "id": "prf_da1e2ecfcff9e7db83435e4c470b",
         "isPrivate": false,
         "isVerified": true,
-        "postsCount": 510,
         "likesCount": null,
-        "followingCount": 1005,
-        "locationPlatformId": "1521410468170410",
         "locationCompleteAddress": null,
-        "locationLatitude": null,
-        "locationLongitude": null,
-        "profileUrl": "https://www.instagram.com/mrbeast/"
+        "locationLatitude": 0,
+        "locationLongitude": 0,
+        "locationPlatformId": "54971236771",
+        "platform": "instagram",
+        "platformId": "528817151",
+        "postsCount": 4927,
+        "profilePictureUrl": "https://social-catalog-static.oriane.xyz/oriane-handles/instagram/nasa/pfp.webp",
+        "profileUrl": "https://www.instagram.com/nasa/"
       }
     ]
   },
   "metadata": {
+    "executionTime": 101,
     "pagination": {
+      "limit": 10,
       "offset": 0,
-      "limit": 1,
       "totalCount": 1
     },
-    "executionTime": 47,
-    "timestamp": 1794212659909
+    "timestamp": 1797263164336
   }
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data.aggregations.averageFollowersCount` | The mean follower count calculated across the matching profiles in the search results. |
+| `data.results[].handle` | The Instagram account username, excluding any leading '@' symbol. |
+| `data.results[].displayName` | The public display name configured on the Instagram user's account. |
+| `data.results[].bio` | The biography text displayed on the user's Instagram profile. |
+| `data.results[].followersCount` | The total number of accounts following this profile. |
+| `data.results[].isVerified` | Boolean flag indicating whether the account has a verified badge on Instagram. |
+| `data.results[].profileUrl` | The direct web URL to the account's profile on Instagram. |
+| `metadata.pagination.totalCount` | The total number of profile records matching the query filters. |
+
 ### Notes
 
+- At least one search field (handle, displayName, or bio) must be provided; specifying multiple search fields requires all of them to match.
+- Searches using an exact handle return at most one result and require an offset of 0, while displayName and bio queries can be paginated using limit (up to 100) and offset.
+- Sort ordering supports followersCount, createdAt, and updatedAt with optional :asc or :desc qualifiers.
+- To search for media content created by accounts instead of user profiles, use [oriane/instagram-posts-search](/apis/oriane/instagram-posts-search).
 - Data comes from Oriane and is returned as the source publishes it.
 
 ### Pricing

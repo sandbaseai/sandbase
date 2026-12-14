@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/financials-balance-sheet-as
 
 ## Details
 
-Balance sheet line items exactly as the company disclosed them - assets, liabilities and equity - under its own labels. The dictionary and the periods arrive together as one body; a period's values are keyed by the metric ids in `metrics`, so neither half is readable alone.
+Returns raw balance sheet items exactly as reported by a company in its financial filings, keyed to internal metric IDs alongside filing source links. It requires an identifier such as `companyKey`, `ticker` with `exchange`, `fscl`, or `cik`, with optional filters for `periodType` and `currency`.
 
-### When to use
+### Use cases
 
-Call when fidelity to the filing matters more than comparability: the labels and groupings are the company's own, so two companies cannot be lined up against each other. Use the standardized view for that. Each value carries a link back to the filing page it came from. Values are the latest on file, not point-in-time: there is no as-of or vintage option, so when a later filing restates a period, the response returns the restated figure. `isRestated` flags such a period and `lastSourceFilingDate` names the filing it was last sourced from.
+- Auditing balance sheet disclosures against the specific page and document image from an SEC filing.
+- Extracting company-specific balance sheet line items that standardized templates omit or aggregate.
+- Detecting restatements across historical balance sheets using reporting flags and source filing dates.
+- Automating financial modeling pipelines where exact as-reported line item taxonomy is required.
 
 ### Request
 
@@ -80,7 +83,7 @@ Call when fidelity to the filing matters more than comparability: the labels and
 curl -X POST "https://api.sandbase.ai/v1/api/fiscal-ai/financials-balance-sheet-as-reported" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"companyKey": "NASDAQ_AAPL"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -102,17 +105,240 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "metrics": [],
-  "data": []
+  "data": [
+    {
+      "calendarQuarter": 3,
+      "calendarYear": 2026,
+      "earningsDate": "2026-11-02",
+      "earningsTimeOfDay": "21:30:23Z",
+      "fiscalQuarter": 4,
+      "fiscalYear": 2026,
+      "isRestated": true,
+      "lastSourceFilingDate": "2026-11-03",
+      "lastSourceFilingTimeOfDay": "13:05:15Z",
+      "metricsValues": {
+        "1_BS_10353": {
+          "currency": "USD",
+          "isCalculated": false,
+          "sources": [
+            "..."
+          ],
+          "unit": "M",
+          "value": 169915000000
+        },
+        "1_BS_11047": {
+          "currency": "USD",
+          "isCalculated": false,
+          "sources": [
+            "..."
+          ],
+          "unit": "M",
+          "value": 14541000000
+        },
+        "1_BS_11695": {
+          "currency": "USD",
+          "isCalculated": false,
+          "sources": [
+            "..."
+          ],
+          "unit": "M",
+          "value": 52084000000
+        },
+        "1_BS_13502": {
+          "currency": "USD",
+          "isCalculated": false,
+          "sources": [
+            "..."
+          ],
+          "unit": "M",
+          "value": 13700000000
+        },
+        "1_BS_14281": {
+          "currency": "USD",
+          "isCalculated": false,
+          "sources": [
+            "..."
+          ],
+          "unit": "M",
+          "value": 78116000000
+        },
+        "1_BS_19766": {
+          "currency": "USD",
+          "isCalculated": false,
+          "sources": [
+            "..."
+          ],
+          "unit": "M",
+          "value": 292455000000
+        },
+        "1_BS_20247": {
+          "currency": "USD",
+          "isCalculated": false,
+          "sources": [
+            "..."
+          ],
+          "unit": "M",
+          "value": 9636000000
+        },
+        "1_BS_20442": {
+          "currency": "USD",
+          "isCalculated": false,
+          "sources": [
+            "..."
+          ],
+          "unit": "M",
+          "value": 230691000000
+        },
+        "1_BS_21720": {
+          "currency": "USD",
+          "isCalculated": false,
+          "sources": [
+            "..."
+          ],
+          "unit": "M",
+          "value": 66124000000
+        },
+        "1_BS_26159": {
+          "currency": "USD",
+          "isCalculated": false,
+          "sources": [
+            "..."
+          ],
+          "unit": "M",
+          "value": 39896000000
+        },
+        "1_BS_27241": {
+          "currency": "USD",
+          "isCalculated": false,
+          "sources": [
+            "..."
+          ],
+          "unit": "M",
+          "value": 20417000000
+        },
+        "1_BS_31501": {
+          "currency": "USD",
+          "isCalculated": false,
+          "sources": [
+            "..."
+          ],
+          "unit": "M",
+          "value": 36305000000
+        },
+        "1_BS_33525": {
+          "currency": "USD",
+          "isCalculated": false,
+          "sources": [
+            "..."
+          ],
+          "unit": "M",
+          "value": 112093000000
+        },
+        "1_BS_33907": {
+          "currency": "USD",
+          "isCalculated": false,
+          "sources": [
+            "..."
+          ],
+          "unit": "M",
+          "value": 404548000000
+        },
+        "1_BS_38895": {
+          "currency": "USD",
+          "isCalculated": false,
+          "sources": [
+            "..."
+          ],
+          "unit": "M",
+          "value": 173857000000
+        },
+        "1_BS_49242": {
+          "currency": "USD",
+          "isCalculated": false,
+          "sources": [
+            "..."
+          ],
+          "unit": "M",
+          "value": 54332000000
+        },
+        "1_BS_50514": {
+          "currency": "USD",
+          "isCalculated": false,
+          "sources": [
+            "..."
+          ],
+          "unit": "M",
+          "value": 122540000000
+        },
+        "1_BS_52899": {
+          "currency": "USD",
+          "isCalculated": false,
+          "sources": [
+            "..."
+          ],
+          "unit": "M",
+          "value": 43817000000
+        },
+        "1_BS_53728": {
+          "currency": "USD",
+          "isCalculated": false,
+          "sources": [
+            "..."
+          ],
+          "unit": "M",
+          "value": -6422000000
+        },
+        "1_BS_63412": {
+          "currency": "USD",
+          "isCalculated": false,
+          "sources": [
+            "..."
+          ],
+          "unit": "M",
+          "value": 82252000000
+        }
+      },
+      "periodDuration": "12 Months",
+      "periodId": "1_Annual_2026-09-26",
+      "periodType": "Annual",
+      "reportDate": "2026-09-26"
+    }
+  ],
+  "metrics": [
+    {
+      "asReportedMetricId": "1_BS_31501",
+      "headers": [
+        "Assets"
+      ],
+      "isCurrency": true,
+      "isKeyMetric": false,
+      "isPerShare": false,
+      "isPointInTime": true,
+      "metricFormat": "number",
+      "metricName": "Cash and cash equivalents"
+    }
+  ]
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data[].calendarYear` | The four-digit calendar year corresponding to the reporting period. |
+| `data[].fiscalQuarter` | The fiscal quarter number (1 through 4) for the reported balance sheet. |
+| `data[].isRestated` | A boolean indicating whether the reported figures reflect a restatement in a subsequent filing. |
+| `data[].lastSourceFilingDate` | The date (YYYY-MM-DD) of the most recent filing from which these figures were extracted. |
+
 ### Notes
 
+- Values represent the latest on file rather than point-in-time snapshots, so restated values overwrite original values.
+- Line items use company-specific disclosures rather than standardized taxonomies; use [fiscal-ai/financials-balance-sheet](/apis/fiscal-ai/financials-balance-sheet) when cross-company comparability is required.
+- Identify companies using `fscl` across ticker or exchange changes, or use `companyKey` formatted as `EXCHANGE_TICKER`.
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

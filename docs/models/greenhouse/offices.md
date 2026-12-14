@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/greenhouse/offices` with the body abo
 
 ## Details
 
-The offices of an employer's Greenhouse board from the public Job Board API (GET /v1/boards/<token>/offices): id, name, location, hierarchy and the number of open posts per office and per department within it.
+The Greenhouse Offices API returns an employer's office directory, including location details, parent-child office hierarchies, and open job counts per office and department. Requests require exactly one identifier: either the company's Greenhouse board token or a valid job board URL.
 
-### When to use
+### Use cases
 
-To discover office ids for search or to see where an employer is hiring.
+- Discover office IDs needed to filter vacancy searches by physical location.
+- Map the geographic hierarchy and branch structure of an employer's organization.
+- Identify which office locations actively have open roles and quantify regional hiring distribution.
+- Evaluate department-level hiring counts within specific regional offices.
 
 ### Request
 
@@ -72,7 +75,7 @@ To discover office ids for search or to see where an employer is hiring.
 curl -X POST "https://api.sandbase.ai/v1/api/greenhouse/offices" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"board_token": "discord"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -86,23 +89,23 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "board_token": "discord",
   "board_url": "https://job-boards.greenhouse.io/discord",
-  "count": 11,
-  "observed_at_ms": 1789866032954,
+  "count": 18,
+  "observed_at_ms": 1797262241630,
   "offices": [
     {
       "child_ids": [],
       "departments": [],
-      "id": 4120568002,
+      "id": 4120567002,
       "job_count": 0,
-      "location": null,
-      "name": "Canada",
-      "parent_id": null
+      "location": "Amsterdam, North Holland, Netherlands",
+      "name": "Amsterdam, Netherlands",
+      "parent_id": 4145856002
     }
   ],
   "source": "greenhouse.io",
@@ -110,8 +113,25 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | Total number of office records returned for the job board. |
+| `observed_at_ms` | Unix timestamp in milliseconds recording when the office data was observed. |
+| `offices[].id` | Unique numerical identifier for the office. |
+| `offices[].name` | Display name of the office. |
+| `offices[].location` | Geographic location string (e.g., city, state, country), or null if not set. |
+| `offices[].parent_id` | Numerical identifier of the parent office in the hierarchy, or null for root offices. |
+| `offices[].job_count` | Total number of active job listings associated with this office. |
+| `offices[].departments[].name` | Name of an active hiring department situated at this office. |
+| `offices[].departments[].job_count` | Number of open jobs listed under this specific department at this office. |
+
 ### Notes
 
+- You must provide exactly one of `board_token` or `url`, supporting both standard and EU-hosted (`.eu.greenhouse.io`) Greenhouse URLs.
+- Office relationships form a nested tree represented by `parent_id` and `child_ids` arrays.
+- To view organizational divisions rather than physical locations, query [greenhouse/departments](/apis/greenhouse/departments), or fetch individual listings using [greenhouse/jobs](/apis/greenhouse/jobs).
 - Data comes from Greenhouse and is returned as the source publishes it.
 
 ### Pricing

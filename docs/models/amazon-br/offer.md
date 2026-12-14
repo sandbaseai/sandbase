@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/amazon-br/offer` with the body above 
 
 ## Details
 
-Get the featured buy-box offer for one Amazon.com.br ASIN or product URL: BRL price, list price and discount, stock state and text, seller and shipper, delivery promise and the other-offers summary. Set include_other_offers to also read the first page of other sellers' offers from the public all-offers drawer.
+The Amazon Brazil Offer API returns real-time featured buy-box pricing, stock availability, seller details, and shipping promises for a given product on Amazon.com.br. It accepts either an ASIN or a direct Amazon Brazil product URL as input. It can also optionally retrieve the first page of additional merchant offers.
 
-### When to use
+### Use cases
 
-Get the featured buy-box offer for one Amazon.com.br ASIN or product URL: BRL price, list price and discount, stock state and text, seller and shipper, delivery promise and the other-offers summary. Set include_other_offers to also read the first page of other sellers' offers from the public all-offers drawer.
+- Monitor featured offer prices and list discounts on Amazon.com.br.
+- Track buy-box ownership between first-party Amazon and third-party marketplace sellers.
+- Check real-time Brazilian stock status and fulfillment availability for catalog inventory.
+- Compare delivery estimates and shipping costs across selected product listings.
 
 ### Request
 
@@ -73,7 +76,7 @@ Get the featured buy-box offer for one Amazon.com.br ASIN or product URL: BRL pr
 curl -X POST "https://api.sandbase.ai/v1/api/amazon-br/offer" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"asin": "B09B8VGCR8"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,64 +91,63 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "asin": "8550801488",
+  "asin": "B09B8VGCR8",
   "availability_text": "Em estoque",
   "country": "BR",
-  "delivery_date_text": "Sexta-feira, 23 de Outubro",
+  "delivery_date_text": "Hoje",
   "delivery_price_text": "GRÁTIS",
-  "delivery_text": "Entrega GRÁTIS Sexta-feira, 23 de Outubro no seu primeiro pedido",
+  "delivery_text": "Entrega GRÁTIS Hoje no seu primeiro pedido. Se pedir dentro de 4 hrs 8 mins",
   "fulfilled_by_amazon": true,
   "in_stock": true,
   "list_price": {
-    "amount": 79.9,
+    "amount": 649,
     "currency": "BRL",
-    "display": "R$ 79,90"
+    "display": "R$ 649,00"
   },
-  "observed_at_ms": 1792380346525,
+  "observed_at_ms": 1797262591196,
   "offer_state": "featured_offer",
-  "other_offers": {
-    "count": 10,
-    "offers": [
-      {
-        "condition": "Usado - Bom",
-        "delivery_text": "Entrega GRÁTIS Sexta-feira, 23 de Outubro. Se pedir dentro de 6 hrs 34 mins.",
-        "fulfilled_by_amazon": true,
-        "price": {
-          "amount": 39.5,
-          "currency": "BRL",
-          "display": "R$ 39,50"
-        },
-        "seller": "Estação Cultural Americana",
-        "seller_id": "A2PWREFGX3TU7P",
-        "ships_from": "Amazon",
-        "sold_by_amazon": false
-      }
-    ],
-    "total_count": 130
-  },
-  "other_offers_text": "Comparar outras 131 ofertas a partir de R$39,50 Entrega GRÁTIS.",
+  "other_offers": null,
+  "other_offers_text": null,
   "price": {
-    "amount": 44.18,
+    "amount": 389,
     "currency": "BRL",
-    "display": "R$ 44,18"
+    "display": "R$ 389,00"
   },
-  "savings_percent": null,
+  "savings_percent": 40,
   "secondary_delivery_text": null,
   "seller": "Amazon.com.br",
   "seller_id": null,
   "ships_from": "Amazon.com.br",
   "sold_by_amazon": true,
-  "title": "Pai rico, pai pobre: Edição de 20 anos atualizada e ampliada",
-  "url": "https://www.amazon.com.br/dp/8550801488"
+  "title": "Echo Dot Smart speaker com Alexa, som vibrante e potente, Wi-Fi e Bluetooth | Cor Preta, com Acesso Antecipado à Alexa+",
+  "url": "https://www.amazon.com.br/dp/B09B8VGCR8"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `asin` | The 10-character Amazon Standard Identification Number identifying the product. |
+| `in_stock` | Boolean indicator showing whether the featured offer is currently in stock. |
+| `availability_text` | Raw localized inventory status string as displayed on the product page, such as 'Em estoque'. |
+| `price.amount` | Current selling price as a numeric value in BRL. |
+| `price.currency` | Three-letter ISO currency code for the price, which is BRL. |
+| `list_price.amount` | Original reference or list price as a numeric value before any discount. |
+| `savings_percent` | Calculated discount percentage relative to the list price. |
+| `seller` | Display name of the merchant selling the featured offer, or 'Amazon.com.br' for direct sales. |
+| `fulfilled_by_amazon` | Boolean indicating whether the order is packed and dispatched directly by Amazon. |
+| `delivery_text` | Full localized delivery promise string, including cutoff times and shipping cost indicators. |
+
 ### Notes
 
+- Requests require either a 10-character string in `asin` or a valid Amazon.com.br product URL in `url`.
+- Setting `include_other_offers` to true retrieves up to 10 alternative seller listings from the first page of the public offers drawer.
+- For broader product catalog metadata and full specifications, use [amazon-br/product](/apis/amazon-br/product), or search for items using [amazon-br/search](/apis/amazon-br/search).
 - Data comes from Amazon Brazil and is returned as the source publishes it.
 
 ### Pricing

@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/oriane/youtube-video-lookup` with the
 
 ## Details
 
-Indexed YouTube posts/videos. Fields depend on projection: basic identity, default adds engagement rates and audience fields, full adds transcript and richer content fields. Includes profileUrl and postUrl when available.
+This API retrieves indexed data for a single YouTube video, Short, live stream, or community post using its canonical URL. Callers provide the post URL and an optional projection level to control the depth of returned metadata. Depending on the projection, results range from core identity fields to engagement rates, audience metrics, and transcripts.
 
-### When to use
+### Use cases
 
-Resolve a canonical YouTube post/video URL against Oriane's index. YouTube uses the video, Short or community post ID. Empty results do not trigger ingestion. Priced per returned row: 2 credits per returned row at basic projection, 21 at default, 42 at full. A lookup returns at most one row, so a default lookup costs up to 21 credits. Empty results cost zero.
+- Look up engagement and audience metrics for a specific YouTube video URL.
+- Retrieve transcripts and rich content metadata for an indexed YouTube Short.
+- Check whether a YouTube video exists within the Oriane dataset before running deeper analysis.
+- Extract the associated channel profile URL and post metrics for a community post.
 
 ### Request
 
@@ -121,8 +124,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data.aggregations.averageEngagementRatePerFollowers` | The average engagement rate calculated relative to channel subscriber count, or null if unindexed. |
+| `data.aggregations.averageEngagementRatePerViews` | The average engagement rate calculated relative to total video views, or null if unindexed. |
+| `data.aggregations.averageInteractionsCount` | The mean number of total interactions recorded for the resolved content. |
+| `data.aggregations.totalLikesCount` | The total count of likes across the matched post. |
+| `data.aggregations.totalViewsCount` | The total number of views accumulated by the video. |
+| `data.results` | An array containing at most one matched post record, which is empty if the URL is not in the index. |
+| `message` | A status string describing the resolution outcome, such as notifying when a URL is absent from the index. |
+| `metadata.executionTime` | The processing duration for the request in milliseconds. |
+| `metadata.pagination.totalCount` | The total number of matched records found in the index, which is either 0 or 1. |
+| `metadata.timestamp` | The Unix timestamp in milliseconds indicating when the query was processed. |
+
 ### Notes
 
+- Accepted URL formats include standard watch links (watch?v=), /shorts/, /live/, /post/, and youtu.be/ links; non-standard short links are not supported.
+- Queries only search pre-indexed records; unindexed URLs return an empty results list and do not initiate automatic background ingestion.
+- Each request returns at most one record in the results array with limit capped at 1.
+- To discover posts using broader criteria rather than a direct URL, refer to [oriane/youtube-posts-search](/apis/oriane/youtube-posts-search) or look up channel metadata via [oriane/youtube-profile-lookup](/apis/oriane/youtube-profile-lookup).
 - Data comes from Oriane and is returned as the source publishes it.
 
 ### Pricing

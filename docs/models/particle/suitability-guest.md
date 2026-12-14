@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "particle/suitability-guest", "id": "<id>"}'
+  -d '{"model": "particle/suitability-guest", "id": "ryan-day"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('particle/suitability-guest', {'id': '<id>'})
+result = SandBase().run('particle/suitability-guest', {'id': 'ryan-day'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("particle/suitability-guest", {
-  "id": "<id>"
+  "id": "ryan-day"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "particle/suitability-guest", sandbase.Params{
-	"id": "<id>",
+	"id": "ryan-day",
 })
 ```
 
@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/particle/suitability-guest` with the 
 
 ## Details
 
-The distribution of suitability tiers across the shows a guest has appeared on, lifetime and in the last 90 days, plus the categories most often flagged there. A measure of exposure, not a verdict on the person.
+The Particle Suitability Guest API returns brand-safety tier distributions and flagged content categories for the podcast shows a person has appeared on. It aggregates exposure across lifetime appearances and the trailing 90 days. The endpoint requires an identifier such as a person slug, knowledge-graph entity slug, or encoded person ID.
 
-### When to use
+### Use cases
 
-Use for what kind of shows a guest tends to appear on, in brand-safety terms.
+- Evaluate whether a prospective guest frequently appears on brand-safe or sensitive podcasts before booking them.
+- Screen podcast influencers for alignment with corporate brand-safety and content guidelines.
+- Detect recent shifts in a guest's media circuit by comparing 90-day tier exposure against lifetime trends.
+- Identify common sensitive topics like profanity or military conflict associated with the shows a guest visits.
 
 ### Request
 
@@ -75,7 +78,7 @@ Use for what kind of shows a guest tends to appear on, in brand-safety terms.
 curl -X POST "https://api.sandbase.ai/v1/api/particle/suitability-guest" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"id": "<id>"}'
+  -d '{"id": "ryan-day"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,19 +91,61 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "lifetime": {},
-  "recent_90d": {},
-  "top_categories": [],
-  "notes": "<notes>"
+  "lifetime": {
+    "tier_distribution": [
+      {
+        "distinct_podcasts": 4,
+        "episodes": 7,
+        "tier": "LIMITED"
+      }
+    ]
+  },
+  "notes": "This response measures the guest's exposure across the shows they have appeared on. The brand-safety tier of a show reflects the show's overall content profi...",
+  "recent_90d": {
+    "tier_distribution": [
+      {
+        "distinct_podcasts": 3,
+        "episodes": 4,
+        "tier": "SAFE"
+      }
+    ],
+    "window_start": "2026-09-15T15:43:04.209288921Z"
+  },
+  "top_categories": [
+    {
+      "code": "crime_harmful_acts",
+      "podcasts": 10,
+      "prevalence": "INCIDENTAL",
+      "treatment": "DOCUMENTARY"
+    }
+  ]
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `lifetime.tier_distribution[].tier` | The brand-safety classification tier assigned to the shows, such as SAFE, LIMITED, or SENSITIVE. |
+| `lifetime.tier_distribution[].distinct_podcasts` | The total count of unique podcast shows matching this suitability tier that the guest has appeared on. |
+| `lifetime.tier_distribution[].episodes` | The cumulative number of total episodes across the matching podcasts in this suitability tier. |
+| `notes` | Contextual explanation detailing how show-level brand-safety exposure is calculated for the guest. |
+| `recent_90d.window_start` | An ISO 8601 UTC timestamp indicating the start of the 90-day rolling evaluation window. |
+| `recent_90d.tier_distribution[].distinct_podcasts` | The count of unique podcast shows in this suitability tier where the guest appeared over the last 90 days. |
+| `top_categories[].code` | The identifier code for the flagged content category, such as crime_harmful_acts or obscenity_profanity. |
+| `top_categories[].podcasts` | The number of podcasts featuring the guest that triggered this content category flag. |
+| `top_categories[].prevalence` | The frequency rating of the flagged category across those shows, such as INCIDENTAL or OCCASIONAL. |
+| `top_categories[].treatment` | The editorial style or framing of the flagged content, such as DOCUMENTARY or EDITORIAL. |
+
 ### Notes
 
+- The required `id` parameter accepts a human-readable person slug (for example, `ryan-day`), a knowledge-graph slug, or an encoded person identifier.
+- Data reflects the aggregate content profiles of the host shows rather than direct safety ratings of the individual guest.
+- To retrieve specific episodes or appearances by the guest, use [particle/people-guest-appearances](/apis/particle/people-guest-appearances) or inspect host shows via [particle/suitability-show](/apis/particle/suitability-show).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

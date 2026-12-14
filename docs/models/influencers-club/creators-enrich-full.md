@@ -69,11 +69,14 @@ Same call via the path form: `POST /v1/api/influencers-club/creators-enrich-full
 
 ## Details
 
-Complete upstream JSON response; pagination is explicit and optional fields may be absent or null.
+This API retrieves comprehensive profile and community metadata for a creator or server account across supported social networks. It requires a creator handle and platform name, with optional parameters to filter by email presence or request lookalikes and audience data.
 
-### When to use
+### Use cases
 
-Enrich by handle full. One upstream call, 250 Firecrawl credits per call. Pagination is explicit; no automatic enrichment or follow-up calls. Reference: https://docs.influencers.club/openapi/enrich-by-handle-full/public_v1_creators_enrich_handle_full_create
+- Retrieving active membership numbers and server tier metrics for a Discord community handle.
+- Checking for verified creator email contact availability prior to outreach.
+- Fetching high-resolution profile imagery and branding assets for internal creator dashboards.
+- Auditing enabled community features and verification levels for social accounts.
 
 ### Request
 
@@ -156,8 +159,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `result.discord.code` | The vanity code or handle string associated with the Discord server. |
+| `result.discord.guild.id` | The unique numerical identifier for the Discord guild. |
+| `result.discord.guild.premium_subscription_count` | The total number of active server boosts applied to the guild. |
+| `result.discord.profile.member_count` | The total number of members in the community. |
+| `result.discord.profile.online_count` | The number of members currently online at the time of data collection. |
+| `result.discord.profile.features[]` | String flags indicating enabled server capabilities, such as "COMMUNITY". |
+| `result.discord.profile_picture_hd` | URL to the high-definition profile picture or server avatar image. |
+| `result.email` | The retrieved contact email address for the creator, or null if unavailable. |
+| `result.email_status` | A string describing the presence or status of the creator's email, such as "no_email". |
+
 ### Notes
 
+- Requests require both handle and platform in the JSON body, with optional booleans for lookalikes and audience data.
+- Fields such as email, description, and splash return null when no data is present for the requested account.
+- This endpoint returns a single full upstream profile without automatic follow-up fetches; for lightweight lookups, use [influencers-club/creators-enrich-profile](/apis/influencers-club/creators-enrich-profile).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/claude-help/list-articles` with the b
 
 ## Details
 
-Every article in one Claude Help Center collection (GET /{locale}/collections/{id}.json, the collection page's JSON twin), subcollections flattened in page order with each article's section path, plus the collection's breadcrumb and subcollections. Paginated with `limit`/`offset`.
+Returns a flat list of articles belonging to a specified Claude Help Center collection, including its subcollections and section paths. The request requires identifying the collection via an ID, path slug, or direct URL, and supports optional pagination and locale parameters.
 
-### When to use
+### Use cases
 
-To browse one area of the Claude Help Center, for example all Team and Enterprise plan articles or all Claude Code articles, before reading them with get_article.
+- Discover all article URLs and IDs under a specific category before fetching full content with get-article.
+- Map the organizational structure and subcollection hierarchies within a primary Help Center section.
+- Audit article titles, sections, and last-updated timestamps for documentation maintenance.
+- Export category-specific documentation indexes for offline reference or internal knowledge bases.
 
 ### Request
 
@@ -75,7 +78,7 @@ To browse one area of the Claude Help Center, for example all Team and Enterpris
 curl -X POST "https://api.sandbase.ai/v1/api/claude-help/list-articles" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"collection": "4078531"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -92,24 +95,26 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "articles": [
     {
-      "article_id": "12138966",
-      "collection_id": "4078531",
-      "section": null,
-      "section_path": [],
+      "article_id": "8114491",
+      "collection_id": "9811058",
+      "section": "Get started with Claude",
+      "section_path": [
+        "Get started with Claude"
+      ],
       "summary": null,
-      "title": "Release notes",
-      "updated_at": "2026-10-21T19:10:59Z",
-      "url": "https://support.claude.com/en/articles/12138966-release-notes"
+      "title": "Get started with Claude",
+      "updated_at": "2026-12-01T19:44:36Z",
+      "url": "https://support.claude.com/en/articles/8114491-get-started-with-claude"
     }
   ],
   "collection": {
-    "article_count": 85,
+    "article_count": 97,
     "breadcrumbs": [],
     "collection_id": "4078531",
     "description": "Get started with Claude across everyday conversations, projects, and files.",
@@ -117,12 +122,12 @@ Example response published by the data provider, trimmed: lists keep their first
     "slug": "claude",
     "url": "https://support.claude.com/en/collections/4078531-claude"
   },
-  "count": 20,
+  "count": 97,
   "locale": "en",
-  "next_offset": 20,
-  "observed_at_ms": 1792694082328,
+  "next_offset": null,
+  "observed_at_ms": 1797262537174,
   "query": {
-    "limit": 20,
+    "limit": 100,
     "offset": 0
   },
   "source_url": "https://support.claude.com/en/collections/4078531-claude.json",
@@ -137,12 +142,28 @@ Example response published by the data provider, trimmed: lists keep their first
       "url": "https://support.claude.com/en/collections/9811058-get-started-with-claude"
     }
   ],
-  "total_count": 85
+  "total_count": 97
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `articles[].article_id` | Unique numeric string identifier for the help article. |
+| `articles[].title` | Title of the article. |
+| `articles[].section_path[]` | Ordered list of hierarchical section and subcollection names leading to the article. |
+| `articles[].updated_at` | Timestamp indicating when the article was last updated, in ISO 8601 format. |
+| `collection.article_count` | Total number of articles contained within this collection and its subcollections. |
+| `subcollections[].collection_id` | Unique numeric string identifier for a nested subcollection. |
+| `next_offset` | Offset integer to supply for the next page of results, or null if no further pages exist. |
+| `total_count` | Total count of articles matching the collection query across all pages. |
+
 ### Notes
 
+- Collections can be specified using a numeric ID like `4078531`, a path slug like `9387370-team-and-enterprise-plans`, or a full URL.
+- Pagination is controlled using `limit` (defaults to 100) and `offset` (defaults to 0); use `next_offset` to step through multi-page results.
+- Retrieve the full body and metadata of any discovered article using [claude-help/get-article](/apis/claude-help/get-article).
 - Data comes from Claude Help Center and is returned as the source publishes it.
 
 ### Pricing

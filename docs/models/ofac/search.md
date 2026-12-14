@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/ofac/search` with the body above minu
 
 ## Details
 
-Sanctions List Search: one WebForms postback (GET the form for its __VIEWSTATE, POST the criteria) returning every matching row of the SDN and Non-SDN lists at once (the site has no pager). Only `name` is fuzzy; `min_score` (default 100) is the minimum match score for name matches; `id_number` matches ID numbers and digital currency addresses exactly and rows then carry no score. A digital currency address given as `name` or `address` is screened as `id_number` too (the Name and Address boxes never match wallets), and `query` echoes the criteria as sent. `programs`, `country`, `type` and `list` must be values the form offers (the function validates them against the live option lists and fails with invalid_input otherwise). Each row carries the OFAC entity id shared with `record` and `entity`. A search that matches nothing is a successful empty result (total 0).
+This API searches the official OFAC SDN and Non-SDN sanctions lists in a single request and returns all matching records. It accepts screening criteria such as entity or individual names, identification numbers, digital currency wallet addresses, locations, and specific sanctions programs. Matches include standardized OFAC entity identifiers, match scores, program affiliations, and source update timestamps.
 
-### When to use
+### Use cases
 
-Screen a name, ID number, digital currency address or address against OFAC's lists, or list the records of a program / country / type, and get entity ids for `record` or `entity`.
+- Screen customer or vendor names against OFAC sanctions during automated onboarding workflows.
+- Check crypto wallet addresses or government-issued ID numbers against SDN listings with exact matching.
+- Filter and export all active sanctions targets associated with a specific sanctions program or jurisdiction.
+- Retrieve OFAC entity IDs to fetch expanded profile details from related entity lookup endpoints.
 
 ### Request
 
@@ -80,7 +83,7 @@ Screen a name, ID number, digital currency address or address against OFAC's lis
 curl -X POST "https://api.sandbase.ai/v1/api/ofac/search" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"name": "GAZPROM"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -102,38 +105,57 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "non_sdn_list_updated": "9/14/2026 2:35:42 PM",
-  "observed_at_ms": 1791163786484,
+  "non_sdn_list_updated": "11/4/2026 12:33:06 PM",
+  "observed_at_ms": 1797263115742,
   "query": {
-    "id_number": "7736050003",
-    "min_score": 100
+    "min_score": 100,
+    "name": "GAZPROM"
   },
   "results": [
     {
-      "address": "2/3 Lakhtinsky Avenue; Bldg. 1",
-      "detail_url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=17250",
-      "entity_id": 17250,
+      "address": "d. 6 ul. Nametkina",
+      "detail_url": "https://sanctionssearch.ofac.treas.gov/Details.aspx?id=19686",
+      "entity_id": 19686,
       "list": "Non-SDN",
-      "name": "PUBLIC JOINT STOCK COMPANY GAZPROM",
+      "name": "AKTSIONERNOE OBSHCHESTVO 'GAZPROM PROMGAZ'",
       "programs": [
-        "RUSSIA-EO14024"
+        "UKRAINE-EO13662"
       ],
-      "score": null,
+      "score": 100,
       "type": "Entity"
     }
   ],
-  "sdn_list_updated": "10/2/2026 11:55:41 AM",
+  "sdn_list_updated": "12/10/2026 10:01:51 AM",
   "source_url": "https://sanctionssearch.ofac.treas.gov/",
-  "total": 1
+  "total": 170
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `non_sdn_list_updated` | The date and time the source Non-SDN list was last modified, formatted as M/D/YYYY H:MM:SS AM/PM. |
+| `observed_at_ms` | The Unix epoch timestamp in milliseconds when the query was executed against the source. |
+| `query.min_score` | The minimum fuzzy match threshold score applied to the name search. |
+| `query.name` | The raw name string submitted for fuzzy screening. |
+| `results[].entity_id` | The unique numeric identifier assigned to the sanctions record by OFAC. |
+| `results[].list` | The specific OFAC list the entry belongs to, such as SDN or Non-SDN. |
+| `results[].name` | The full legal name or primary designation of the sanctioned entity or individual. |
+| `results[].programs[]` | Sanctions program codes associated with the entity, such as UKRAINE-EO13662 or RUSSIA-EO14024. |
+| `results[].score` | The fuzzy match confidence score for the name match, ranging up to 100. |
+| `total` | The total number of sanction records matching the query parameters. |
+
 ### Notes
 
+- The endpoint returns all matching rows at once without pagination, and searches yielding no matches return a successful response with total set to 0.
+- Only name uses fuzzy matching evaluated against min_score; id_number matches are exact, case-insensitive, and do not return a score.
+- Digital currency addresses passed in name or address are automatically rerouted and screened as id_number values to prevent false negatives.
+- Entity identifiers from results[].entity_id can be passed directly to [ofac/entity](/apis/ofac/entity) or [ofac/record](/apis/ofac/record) to inspect full entry details.
 - Data comes from OFAC Sanctions and is returned as the source publishes it.
 
 ### Pricing

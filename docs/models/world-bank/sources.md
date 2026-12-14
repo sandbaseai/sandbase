@@ -59,11 +59,14 @@ Same call via the path form: `POST /v1/api/world-bank/sources` with the body abo
 
 ## Details
 
-List the databases (sources) the World Bank Indicators API posts, with code, vintage (`last_updated`) and whether data and metadata are available, or look one up by `source_id`. Source ids scope `indicators`, `data`, `source_data`, `source_concepts`, `concept_values` and `metadata`.
+This API lists statistical databases available in the World Bank Indicators API, including their codes, update vintages, and availability flags. It can return the full catalog of databases or look up a single database by its identifier. The only input is an optional `source_id` parameter; omitting it returns all sources.
 
-### When to use
+### Use cases
 
-Start here to find the source id of a database (2 WDI, 6 IDS, 15 GEM) or to read its vintage.
+- Find the source ID for a database like World Development Indicators or International Debt Statistics before querying indicators.
+- Inspect the last-updated date of a dataset to determine data freshness.
+- Check whether a database supports data and metadata extraction via availability boolean flags.
+- Determine the number of structural concepts associated with a specific World Bank database.
 
 ### Request
 
@@ -112,8 +115,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `records[].source_id` | The unique numeric identifier of the database as a string. |
+| `records[].name` | The full display name of the World Bank database. |
+| `records[].code` | The short code or abbreviation representing the database. |
+| `records[].last_updated` | The date when the database was last updated, formatted as YYYY-MM-DD. |
+| `records[].data_availability` | Boolean indicating whether data records are available for the database. |
+| `records[].metadata_availability` | Boolean indicating whether metadata records are available for the database. |
+| `records[].concepts` | The total integer count of dimensions or concepts defined for the database. |
+| `total` | The total number of database records matching the query. |
+
 ### Notes
 
+- The optional `source_id` parameter must be a numeric string matching `^[0-9]{1,5}$` (for example, `"2"` for World Development Indicators).
+- Source IDs retrieved from this endpoint are required to filter queries in [world-bank/indicators](/apis/world-bank/indicators) and [world-bank/source-data](/apis/world-bank/source-data).
+- Catalog listings include pagination metadata with `page`, `pages`, `per_page`, and `total`.
 - Data comes from World Bank and is returned as the source publishes it.
 
 ### Pricing

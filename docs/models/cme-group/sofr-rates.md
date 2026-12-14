@@ -53,11 +53,14 @@ Same call via the path form: `POST /v1/api/cme-group/sofr-rates` with the body a
 
 ## Details
 
-CME Term SOFR reference rates (1M, 3M, 6M, 1Y fixings), 30/90/180-day SOFR averages and the SOFR index for recent business days, plus the latest SOFR swap and SOFR-Fed Funds basis curves, from cmegroup.com's sofr-strip-rates service.
+This API provides Secured Overnight Financing Rate (SOFR) benchmark data, including CME Term SOFR fixings, compounded averages (30, 90, and 180 days), the daily SOFR index, and SOFR swap and SOFR-Fed Funds basis curves. It requires no request parameters and returns a set of recent business day observations and latest curve snapshots.
 
-### When to use
+### Use cases
 
-Use for the SOFR benchmark levels alongside FedWatch probabilities.
+- Calculating floating interest payments for commercial loans tied to 1-month, 3-month, or 6-month Term SOFR fixings.
+- Pricing interest rate swaps and evaluating SOFR versus Federal Funds basis spreads across tenors up to 3 years.
+- Tracking compounded 30-, 90-, and 180-day SOFR averages to support legacy LIBOR replacement contracts.
+- Comparing money market overnight fixings with monetary policy trajectory data from cme-group/fedwatch-meetings.
 
 ### Request
 
@@ -117,8 +120,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `curve_sent_at` | The publication timestamp for the swap and basis curves, formatted as YYYY-MM-DD HH:MM:SS. |
+| `curves[].date` | The trade date for the curve data, formatted as YYYY-MM-DD. |
+| `curves[].sofr_fed_funds_basis[].rate` | The basis spread between SOFR and the Effective Federal Funds Rate for the specified tenor, expressed in basis points. |
+| `curves[].sofr_swap_rates[].rate` | The fixed par rate for a standard SOFR interest rate swap for the specified tenor, expressed as an annual percentage. |
+| `days[].date` | The business date for the SOFR fixings and averages, formatted as YYYY-MM-DD. |
+| `days[].index` | The daily cumulative SOFR index level used to calculate compounded rates over custom date ranges. |
+| `days[].average_30_day` | The 30-day compounded average SOFR rate, expressed as an annualized percentage. |
+| `days[].overnight` | The published overnight SOFR rate as a percentage, which can be null if not yet settled or published for the current day. |
+| `days[].term_sofr_fixings[].rate` | The forward-looking CME Term SOFR fixing rate for the tenor (such as 1M, 3M, or 6M), expressed as an annualized percentage. |
+
 ### Notes
 
+- This endpoint requires no query parameters or request body; sending an empty JSON payload returns the latest available multi-day data series.
+- The field days[].overnight can be null for the latest business day until the final daily rate is established and published.
+- To compare these benchmark rates with market-implied rate path shifts, refer to [cme-group/fedwatch-probability-history](/apis/cme-group/fedwatch-probability-history).
 - Data comes from CME Group and is returned as the source publishes it.
 
 ### Pricing

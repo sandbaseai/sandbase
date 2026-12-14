@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/world-bank/indicators` with the body 
 
 ## Details
 
-List or search indicators (series) in one database or one topic. Without `query` the upstream page is returned as is (server-side `page`/`per_page`). With `query` the whole scope is fetched once (up to 20,000 rows) and filtered client-side, because the API has no keyword search: every whitespace-separated word must appear in the indicator id or name, case-insensitively; paging then applies to the filtered list. Defaults to World Development Indicators (source 2) when neither `source_id` nor `topic_id` is given.
+Returns a paginated list of World Bank statistical indicator series filtered by database or topic. All parameters are optional; leaving them blank defaults to the World Development Indicators database (source 2). You can provide keywords to filter indicators by name or identifier, or specify source and topic identifiers to narrow the catalog.
 
-### When to use
+### Use cases
 
-Discover indicator ids for `indicator` and `data`; browse a topic (see `reference` kind topic) or a database.
+- Find indicator identifiers required to fetch time-series statistics in the data API.
+- List all indicators classified under a specific developmental topic such as health or agriculture.
+- Browse the full catalog of statistical series available within a specific database source like International Debt Statistics.
+- Search for specific economic metrics by keyword across series names and identifiers.
 
 ### Request
 
@@ -129,8 +132,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `records[].indicator_id` | The unique string identifier for the series, used when querying indicator metadata or observations. |
+| `records[].name` | The full descriptive title of the indicator, often including measurement units in parentheses. |
+| `records[].source_id` | The numerical database source identifier as a string, matching the queried source. |
+| `records[].source_note` | A detailed explanation of the indicator definition, methodology, and measurement boundaries. |
+| `records[].topics[].topic_id` | The numerical identifier for a broad subject category assigned to the indicator. |
+| `records[].topics[].name` | The name of the assigned thematic category, such as Climate Change or Agriculture & Rural Development. |
+| `total` | The total number of indicators matching the given query, database, or topic parameters. |
+| `next_page` | The next 1-based page number to request, or null if there are no subsequent records. |
+
 ### Notes
 
+- When neither `source_id` nor `topic_id` is supplied, the API defaults to source 2 (World Development Indicators).
+- Pagination is 1-based; pass the returned `next_page` value into `page` to retrieve subsequent records alongside the configured `per_page` size.
+- Keyword matching with `query` requires every whitespace-separated word to be present in the indicator ID or name (case-insensitive).
+- Topic identifiers can be discovered using [world-bank/reference](/apis/world-bank/reference), while full details for a chosen metric can be retrieved via [world-bank/indicator](/apis/world-bank/indicator).
 - Data comes from World Bank and is returned as the source publishes it.
 
 ### Pricing

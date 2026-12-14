@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/scrapecreators/pinterest-search-pins`
 
 ## Details
 
-A list under pins, one row per item. The response also carries success, cursor. Pass back as cursor for the next page. Fields are the vendor's own; vendor account fields are omitted.
+The ScrapeCreators Pinterest Search Pins API searches Pinterest for pins matching a text query. It returns a paginated list of pins including titles, descriptions, image renditions, parent board details, and pinner profile metadata. The endpoint accepts a required search query, an optional pagination cursor, and an optional trim flag.
 
-### When to use
+### Use cases
 
-Searches Pinterest for pins matching a query, returning results with id, url, title, description, images, link, domain, board info, and pinner details. 1 Firecrawl credits when ScrapeCreators charges its 1 credit; a cache hit or an uncharged empty page costs nothing.
+- Discover trending visual styles and creative assets for a specific topic or keyword.
+- Monitor how specific brand keywords or product names are shared across Pinterest boards.
+- Collect high-resolution image URLs and alt text descriptions for training computer vision datasets.
+- Find influential pinners and active community boards within a targeted niche.
 
 ### Request
 
@@ -217,14 +220,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
           {
             "blocks": [
               {
-                "block_style": {
-                  "corner_radius": 0,
-                  "height": 100,
-                  "rotation": 0,
-                  "width": 100,
-                  "x_coord": 0,
-                  "y_coord": 0
-                },
+                "block_style": "...",
                 "block_type": 2,
                 "image_signature": "8653f7e4bbb60c82795425180f6979e1",
                 "text": "",
@@ -256,8 +252,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `cursor` | An opaque string used to retrieve the next page of search results. |
+| `pins[].id` | The unique numerical identifier of the pin as a string. |
+| `pins[].title` | The user-provided title or headline for the pin. |
+| `pins[].description` | The text description associated with the pin. |
+| `pins[].created_at` | The publication timestamp of the pin in RFC 2822 format. |
+| `pins[].images.orig.url` | The direct URL to the original full-resolution image. |
+| `pins[].board.id` | The unique numerical identifier of the board where the pin is saved. |
+| `pins[].board.name` | The title of the Pinterest board containing the pin. |
+| `pins[].pinner.username` | The Pinterest username of the user who posted the pin. |
+| `pins[].pinner.follower_count` | The total number of Pinterest users following the authoring pinner. |
+
 ### Notes
 
+- Pagination is handled by passing the returned `cursor` string value into the `cursor` parameter on subsequent requests.
+- Setting the `trim` request parameter to `true` returns a simplified response object with fewer nested metadata fields.
+- To retrieve individual pin or board records directly by identifier, use [scrapecreators/pinterest-pin](/apis/scrapecreators/pinterest-pin) or [scrapecreators/pinterest-board](/apis/scrapecreators/pinterest-board).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

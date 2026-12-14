@@ -196,14 +196,14 @@ Open [`examples/http/sandbase.http`](examples/http/sandbase.http) and click *Sen
 <!-- inside:en -->
 | | Count | Includes |
 |---|---|---|
-| **AI models** | 750+ | 100+ LLMs, 200+ video, 250+ image, 150+ audio: Alibaba, Google, OpenAI, Kling, Meshy, ByteDance, MiniMax, Tripo3D, … |
+| **AI models** | 750+ | 100+ LLMs, 200+ video, 250+ image, 150+ audio: Alibaba, Google, Kling, OpenAI, Meshy, ByteDance, MiniMax, Tripo3D, … |
 | Social & content | 1,200+ | Douyin, TikTok, Instagram, Xiaohongshu, Weibo, YouTube, Zhihu, Bilibili, Kuaishou, LinkedIn, … |
 | Search, SEO & web data | 350+ | DataForSEO, Ahrefs, Google, Similarweb, Semrush, Firecrawl, Baidu, Brave, Bing, DuckDuckGo, … |
 | E-commerce, apps & reviews | 250+ | 1688, Amazon, Best Buy, Epic Games Store, H&M, Channel3, GetApp, Temu, Etsy, Taobao, … |
 | Finance, crypto & markets | 200+ | Polymarket, FRED, Financial Datasets, CoinGecko, Nasdaq, MarketBeat, XE, Eastmoney, SECForm4, X-Rates, … |
 | Companies, people & jobs | 100+ | SEC EDGAR, Tendata, Web3.career, Akta, Apollo, Levels.fyi, Glassdoor, Y Combinator, Wellfound, Crunchbase, … |
 | Travel, local & weather | 70+ | AAA, Open-Meteo, Google Maps, Yellow Pages, Google Hotels, Google Flights, IQAir, AccuWeather, Tripadvisor, Yelp, … |
-| More | 750+ | Particle, ScrapeCreators, Influencers.club, Fiscal.ai, FDA, ESPN, Companies House, Upspring, US Census Bureau, Hyperliquid, … |
+| More | 750+ | Particle, Influencers.club, ScrapeCreators, Fiscal.ai, FDA, ESPN, Companies House, Upspring, US Census Bureau, Hyperliquid, … |
 <!-- /inside:en -->
 
 Every entry has a page with its schema, price and code in four languages. See [all models &amp; APIs](docs/INDEX.md) or [browse by platform](docs/platforms/README.md): [TikTok](docs/platforms/tiktok.md) · [Instagram](docs/platforms/instagram.md) · [YouTube](docs/platforms/youtube.md) · [LinkedIn](docs/platforms/linkedin.md) · [Reddit](docs/platforms/reddit.md) · [Douyin](docs/platforms/douyin.md) · [Xiaohongshu](docs/platforms/xiaohongshu.md) · [DataForSEO](docs/platforms/dataforseo.md) · [Polymarket](docs/platforms/polymarket.md) · [OpenAI](docs/platforms/openai.md) · [Google](docs/platforms/google.md) · [Kling](docs/platforms/kwaivgi.md)

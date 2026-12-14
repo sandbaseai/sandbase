@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/particle/advertising-timeseries` with
 
 ## Details
 
-Zero-filled UTC buckets under buckets, with range totals beside them at the top level. Totals: total_ads, host_read_count, pre_recorded_count, distinct_podcasts, distinct_episodes. Network promos are excluded.
+The Particle Advertising Timeseries API returns time-bucketed ad placement counts and aggregated totals for a given advertiser across podcast episodes, excluding internal network promos. Requests require either a sponsor ID or a company identifier, with optional filters for specific shows, publishers, date ranges, and bucket intervals. Aggregates include counts of total ads, host-read placements, pre-recorded ads, distinct podcasts, and distinct episodes.
 
-### When to use
+### Use cases
 
-Use for how an advertiser's podcast spend trends by week or month, optionally on one show or network, and its host-read mix.
+- Track an advertiser's podcast ad volume week-over-week or month-over-month.
+- Analyze the ratio of host-read versus pre-recorded ads run by a specific company over time.
+- Measure an advertiser's placement cadence when restricted to a specific show or publisher.
+- Evaluate historical reach by monitoring the count of distinct shows and episodes an advertiser bought across a date window.
 
 ### Request
 
@@ -77,7 +80,7 @@ Use for how an advertiser's podcast spend trends by week or month, optionally on
 curl -X POST "https://api.sandbase.ai/v1/api/particle/advertising-timeseries" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"company_id": "betterhelp", "published_after": "2024-01-01", "interval": "week"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -96,23 +99,50 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "buckets": [
     {
-      "start": "<start>",
-      "count": 0,
-      "host_read_count": 0,
-      "pre_recorded_count": 0
+      "count": 20,
+      "host_read_count": 16,
+      "pre_recorded_count": 4,
+      "start": "2024-01-01"
     }
-  ]
+  ],
+  "distinct_episodes": 22951,
+  "distinct_podcasts": 2666,
+  "end": "2026-12-14",
+  "host_read_count": 18400,
+  "interval": "week",
+  "pre_recorded_count": 8377,
+  "start": "2024-01-01",
+  "total_ads": 26777
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `buckets[]` | List of zero-filled, UTC-aligned time buckets covering the requested time range. |
+| `buckets[].start` | Start date of the individual time interval formatted as YYYY-MM-DD. |
+| `buckets[].count` | Total count of ad placements detected within this specific bucket. |
+| `buckets[].host_read_count` | Count of host-read ad placements detected within this specific bucket. |
+| `buckets[].pre_recorded_count` | Count of pre-recorded ad placements detected within this specific bucket. |
+| `total_ads` | Total number of ad placements across the entire queried range. |
+| `host_read_count` | Total number of host-read ad placements across the entire queried range. |
+| `pre_recorded_count` | Total number of pre-recorded ad placements across the entire queried range. |
+| `distinct_podcasts` | Count of unique podcasts containing placements for the target advertiser in the queried range. |
+| `distinct_episodes` | Count of unique podcast episodes containing placements for the target advertiser in the queried range. |
+
 ### Notes
 
+- Requests require exactly one of sponsor_id or company_id; company_id automatically aggregates all associated sponsors.
+- Bucket intervals are UTC-aligned, with weekly intervals starting on Monday.
+- If published_after is omitted, the range covers all available history; published_before defaults to the current time.
+- To inspect specific placement records rather than aggregate time buckets, query [particle/advertising-company-placements](/apis/particle/advertising-company-placements).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

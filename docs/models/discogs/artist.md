@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "discogs/artist", "artist_id": "3840"}'
+  -d '{"model": "discogs/artist", "artist_id": 3840}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('discogs/artist', {'artist_id': '3840'})
+result = SandBase().run('discogs/artist', {'artist_id': 3840})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("discogs/artist", {
-  "artist_id": "3840"
+  "artist_id": 3840
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "discogs/artist", sandbase.Params{
-	"artist_id": "3840",
+	"artist_id": 3840,
 })
 ```
 
@@ -59,15 +59,18 @@ Same call via the path form: `POST /v1/api/discogs/artist` with the body above m
 
 | name | type | required | description |
 |---|---|---|---|
-| `artist_id` | string | yes | Discogs artist ID from search or a release's artists list, or from a discogs.com/artist/<id> URL.  |
+| `artist_id` | number | yes | Discogs artist ID from search or a release's artists list, or from a discogs.com/artist/<id> URL.  |
 
 ## Details
 
-One Discogs artist or group by artist ID: name, real name, profile text, name variations, aliases, members (for groups) or groups (for people), external URLs and images.
+This API retrieves metadata for a specific musician or band from Discogs using a unique artist identifier. It returns information such as profile biographies, real names, aliases, group affiliations, and external web links. Input requires a numeric artist ID obtained from search queries or Discogs URLs.
 
-### When to use
+### Use cases
 
-One Discogs artist or group by artist ID: name, real name, profile text, name variations, aliases, members (for groups) or groups (for people), external URLs and images.
+- Displaying musician biographies, real names, and alternate aliases in a music database.
+- Mapping band rosters by extracting member lists for groups and affiliated acts for solo artists.
+- Gathering external social and streaming links to populate artist profile pages.
+- Verifying artist identity data before querying specific catalog releases.
 
 ### Request
 
@@ -75,7 +78,7 @@ One Discogs artist or group by artist ID: name, real name, profile text, name va
 curl -X POST "https://api.sandbase.ai/v1/api/discogs/artist" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"artist_id": "3840"}'
+  -d '{"artist_id": 3840}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -84,7 +87,7 @@ The result is returned in `outputs[0].data`.
 
 | Name | Type | Required | Description |
 |---|---|---|---|
-| `artist_id` | string | Yes | Discogs artist ID from search or a release's artists list, or from a discogs.com/artist/<id> URL. |
+| `artist_id` | number | Yes | Discogs artist ID from search or a release's artists list, or from a discogs.com/artist/<id> URL. |
 
 ### Example response
 
@@ -136,8 +139,24 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `creditsCost` | The number of credits deducted for processing the request. |
+| `alexandria[].alexandriaId` | A unique internal transaction identifier for the operation. |
+| `alexandria[].capability` | The capability invoked to handle the request. |
+| `alexandria[].error.code` | A text error code indicating why a request failed, such as upstream blocking. |
+| `alexandria[].error.message` | A human-readable explanation describing the error condition. |
+| `alexandria[].error.status` | The HTTP status code associated with the error encountered. |
+| `alexandria[].provider` | The name of the upstream service provider targeted by the request. |
+| `alexandria[].providerRequestId` | The tracking identifier assigned to the downstream query. |
+
 ### Notes
 
+- The request body requires a single numeric parameter, `artist_id`, which can be located using [discogs/search](/apis/discogs/search).
+- To retrieve the discography or catalog tracks for an artist, use [discogs/artist-releases](/apis/discogs/artist-releases).
+- If the upstream data provider blocks or restricts access, the API returns an error block with a corresponding status code and charges zero credits.
 - Data comes from Discogs and is returned as the source publishes it.
 
 ### Pricing

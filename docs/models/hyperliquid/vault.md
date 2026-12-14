@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/hyperliquid/vault` with the body abov
 
 ## Details
 
-Details of one vault: name, leader, description, APR, leader fraction and commission, deposit state, parent/child relationship, portfolio summary per window and optionally its followers.
+This endpoint returns comprehensive details for a specific Hyperliquid vault, including its metadata, leader share, commission, deposit parameters, and historical performance windows. It requires a vault contract address and accepts an optional flag to fetch the full depositor follower list.
 
-### When to use
+### Use cases
 
-Look up a vault such as HLP by its address. Set include_followers for the depositor list.
+- Monitor annual percentage rate (APR) and cumulative profit and loss across multiple time windows for the Hyperliquidity Provider (HLP) vault.
+- Check whether a vault currently allows new deposits or requires closing positions upon withdrawal.
+- Audit the hierarchy of multi-account strategies by inspecting parent and child vault relationships.
+- Retrieve the full roster of vault depositors and their stake sizes by enabling the follower list.
 
 ### Request
 
@@ -131,8 +134,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `vault_address` | The normalized lowercase 0x-prefixed 40-hexadecimal address of the queried vault. |
+| `apr` | The current estimated annual percentage rate earned by vault participants, expressed as a decimal ratio. |
+| `leader_fraction` | The proportion of the vault's total equity supplied by the vault leader, represented as a decimal fraction. |
+| `allow_deposits` | A boolean indicating whether external users are currently permitted to deposit funds into the vault. |
+| `portfolio[].window` | The time aggregation period for the performance entry, such as 'day', 'week', or 'month'. |
+| `portfolio[].pnl` | The net profit and loss realized over the window period, denominated as a stringified decimal in USD. |
+| `relationship.child_addresses[]` | A list of sub-account or child vault addresses managed under this parent vault. |
+| `follower_count` | The total number of external accounts currently deposited into the vault. |
+
 ### Notes
 
+- The vault_address parameter must be a 0x-prefixed 40-character hexadecimal string; casing is ignored and normalized to lowercase in the response.
+- The followers field defaults to null to keep responses lightweight; set include_followers to true to retrieve the complete array of depositor balances.
+- To review trading activity executed by the vault or its leader address, query [hyperliquid/account-fills](/apis/hyperliquid/account-fills) or inspect general account equity via [hyperliquid/account](/apis/hyperliquid/account).
 - Data comes from Hyperliquid and is returned as the source publishes it.
 
 ### Pricing

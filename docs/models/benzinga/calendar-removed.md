@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/benzinga/calendar-removed` with the b
 
 ## Details
 
-Calendar events Benzinga has removed or cancelled, identified by id and the calendar they came from, so you can drop matching rows from a copy you hold.
+This API returns a list of calendar events that Benzinga has removed or cancelled, including their unique identifiers and the source calendar type. It accepts optional parameters for calendar type, a UTC Unix timestamp to filter for recent removals, and pagination controls. Use this endpoint to identify which records should be pruned from local event caches.
 
-### When to use
+### Use cases
 
-Use when you keep a copy of the ratings or M&A calendar and need to know which previously returned events have since been withdrawn, which Schedule C.10 requires you to act on. It answers only what disappeared; for the events themselves use calendar/ratings or calendar/mergers-acquisitions.
+- Purging withdrawn analyst recommendations from a local database synced with benzinga/calendar-ratings.
+- Removing cancelled or retracted merger and acquisition deals from internal tracking systems.
+- Running scheduled incremental syncs using a timestamp watermark to detect newly deleted events.
+- Maintaining data compliance by dropping invalidated calendar entries from downstream analytics pipelines.
 
 ### Request
 
@@ -104,8 +107,22 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `removed` | Array of calendar event removal and cancellation records. |
+| `removed[]` | An individual record detailing a deleted calendar event. |
+| `removed[].id` | Unique string identifier of the removed calendar event. |
+| `removed[].type` | Source calendar category where the event was originally published, such as dividends, ratings, or ma. |
+| `removed[].updated` | UTC Unix timestamp recording when the cancellation or removal occurred. |
+
 ### Notes
 
+- Filter by the `type` parameter (e.g., `ratings` or `ma`) to target removals relevant to [benzinga/calendar-ratings](/apis/benzinga/calendar-ratings) or [benzinga/calendar-mergers-acquisitions](/apis/benzinga/calendar-mergers-acquisitions), otherwise records across all Benzinga calendars are returned.
+- Pass a UTC Unix timestamp in `updated` to fetch only records cancelled at or after that point in time.
+- Pagination is configured via `page` (between 0 and 100000) and `pageSize` (maximum 1000 items per call).
+- This endpoint returns only removal metadata and IDs; it does not provide original event payloads.
 - Data comes from Benzinga and is returned as the source publishes it.
 
 ### Pricing

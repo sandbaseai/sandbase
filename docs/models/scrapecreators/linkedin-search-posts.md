@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/scrapecreators/linkedin-search-posts`
 
 ## Details
 
-A list under posts, one row per item. The response also carries success, query, cursor. Pass back as cursor for the next page. Fields are the vendor's own; vendor account fields are omitted.
+This API searches public LinkedIn posts, updates, and Pulse articles matching a specified keyword query. It returns an array of post objects containing engagement metrics, author metadata, text content, media links, and preview comments. Requests require a search query string and accept optional filters for indexing timeframe and pagination cursor.
 
-### When to use
+### Use cases
 
-Finds public LinkedIn posts, feed updates, and Pulse articles by keyword using Google Search, then returns post details such as description, author, media, images, like count, comment count, and published date when LinkedIn exposes them. 1 Firecrawl credits when ScrapeCreators charges its 1 credit; a cache hit or an uncharged empty page costs nothing.
+- Monitor public LinkedIn mentions and discussions around specific brand names or industry terms.
+- Track content reach and engagement metrics for trending topics across LinkedIn.
+- Aggregate public industry commentary and top comments for sentiment analysis.
+- Discover recent posts by filtering search results within specific timeframe windows.
 
 ### Request
 
@@ -136,8 +139,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `cursor` | The pagination token string to pass into subsequent requests to retrieve the next page of results. |
+| `posts[].activityUrn` | The LinkedIn URN identifier for the activity or post. |
+| `posts[].author.name` | The display name of the LinkedIn member or entity who published the post. |
+| `posts[].author.followers` | The total follower count of the post author at the time of scraping. |
+| `posts[].likeCount` | The total number of reactions or likes received by the post. |
+| `posts[].commentCount` | The total count of comments submitted on the post. |
+| `posts[].datePublished` | The timestamp when the post was published, formatted as an ISO 8601 string. |
+| `posts[].description` | The primary text body content of the LinkedIn post. |
+| `posts[].media` | The direct URL to the primary attached media file, such as a video stream or image. |
+| `posts[].comments[].text` | The textual body of a comment left on the post. |
+
 ### Notes
 
+- Pagination uses the returned `cursor` string value; passing a cursor value of 12 or higher triggers a 400 Bad Request error.
+- The `date_posted` parameter only accepts specific window values (`last-hour`, `last-day`, `last-week`, `last-month`, `last-year`), and provider rejects alternatives like `past-week` or `past-day`.
+- To retrieve individual post details by URL or ID instead of searching, use [scrapecreators/linkedin-post](/apis/scrapecreators/linkedin-post).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

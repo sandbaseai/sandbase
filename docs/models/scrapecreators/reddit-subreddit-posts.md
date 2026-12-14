@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "scrapecreators/reddit-subreddit-posts", "subreddit": "<subreddit>"}'
+  -d '{"model": "scrapecreators/reddit-subreddit-posts", "subreddit": "coffee"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('scrapecreators/reddit-subreddit-posts', {'subreddit': '<subreddit>'})
+result = SandBase().run('scrapecreators/reddit-subreddit-posts', {'subreddit': 'coffee'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("scrapecreators/reddit-subreddit-posts", {
-  "subreddit": "<subreddit>"
+  "subreddit": "coffee"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "scrapecreators/reddit-subreddit-posts", sandbase.Params{
-	"subreddit": "<subreddit>",
+	"subreddit": "coffee",
 })
 ```
 
@@ -67,11 +67,14 @@ Same call via the path form: `POST /v1/api/scrapecreators/reddit-subreddit-posts
 
 ## Details
 
-A list under posts, one row per item. The response also carries success, after. Pass back as after for the next page. Fields are the vendor's own; vendor account fields are omitted.
+This API retrieves a list of posts from a specified subreddit along with engagement metrics and metadata. It requires a subreddit identifier and supports optional sorting, timeframe filtering, response trimming, and pagination tokens.
 
-### When to use
+### Use cases
 
-Fetches posts from a subreddit with sorting and filtering options. 1 Firecrawl credits when ScrapeCreators charges its 1 credit; a cache hit or an uncharged empty page costs nothing.
+- Monitor newly published discussions and questions within a targeted community.
+- Track engagement metrics like upvote ratios, score, and comment counts for trending topics.
+- Archive historical text posts and URLs shared across a subreddit over a specific timeframe.
+- Collect post identifiers to subsequently extract discussions using the post comments endpoint.
 
 ### Request
 
@@ -79,7 +82,7 @@ Fetches posts from a subreddit with sorting and filtering options. 1 Firecrawl c
 curl -X POST "https://api.sandbase.ai/v1/api/scrapecreators/reddit-subreddit-posts" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"subreddit": "<subreddit>"}'
+  -d '{"subreddit": "coffee"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -96,39 +99,67 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
+  "after": "t3_1y8xv8t",
   "posts": [
     {
-      "id": "<id>",
-      "author": "<author>",
-      "author_fullname": "<author_fullname>",
-      "subreddit": "<subreddit>",
-      "title": "<title>",
-      "link_flair_text": "<link_flair_text>",
-      "selftext": "<selftext>",
-      "selftext_html": "<selftext_html>",
+      "author": "menschmaschine5",
+      "author_fullname": "t2_a04m4",
+      "created": 1797246081,
+      "created_at_iso": "2026-12-14T11:01:21.000Z",
+      "created_utc": 1797246081,
+      "domain": "self.Coffee",
       "downs": 0,
-      "name": "<name>",
-      "upvote_ratio": 0,
-      "ups": 0,
-      "total_awards_received": 0,
-      "score": 0,
-      "created": 0,
-      "num_comments": 0,
-      "url": "<url>",
-      "subreddit_subscribers": 0,
+      "id": "1ykka97",
       "is_video": false,
-      "created_utc": 0
+      "link_flair_text": null,
+      "name": "t3_1ykka97",
+      "num_comments": 8,
+      "over_18": false,
+      "permalink": "/r/Coffee/comments/1ykka97/mod_the_daily_question_thread/",
+      "post_hint": "text",
+      "score": 4,
+      "selftext": "Welcome to the daily /r/Coffee question thread!\n\nThere are no stupid questions here, ask a question and get an answer! We all have to start somewhere and som...",
+      "selftext_html": "<p>\n      Welcome to the daily&nbsp;<object role=\"none\"><a rpl=\"\" class=\"relative pointer-events-auto a\n  \n  \n  \n  \n  underline\n  \n  cursor-pointer\" href=\"ht...",
+      "spoiler": false,
+      "subreddit": "Coffee",
+      "subreddit_id": "t5_2qhze",
+      "subreddit_subscribers": 2486463,
+      "title": "[MOD] The Daily Question Thread",
+      "total_awards_received": 0,
+      "ups": 4,
+      "upvote_ratio": 0.8333333333333334,
+      "url": "https://www.reddit.com/r/Coffee/comments/1ykka97/mod_the_daily_question_thread/"
     }
-  ]
+  ],
+  "success": true
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `success` | Indicates whether the request was successful. |
+| `after` | Pagination token representing the ID of the last item in the current batch, used to fetch the next page. |
+| `posts[].id` | Unique Reddit identifier for the submission. |
+| `posts[].author` | Username of the Reddit account that authored the post. |
+| `posts[].title` | Headline title of the subreddit submission. |
+| `posts[].selftext` | Plain text content of the post body. |
+| `posts[].created_at_iso` | Timestamp indicating when the post was created, formatted in ISO 8601 UTC. |
+| `posts[].score` | Net vote score of the post, calculated as upvotes minus downvotes. |
+| `posts[].num_comments` | Total count of comments submitted on the post. |
+| `posts[].upvote_ratio` | Proportion of positive votes relative to total votes, represented as a decimal between 0 and 1. |
+
 ### Notes
 
+- The `subreddit` parameter accepts plain community names (such as `coffee`), names with the `r/` prefix, or full Reddit URLs.
+- To retrieve the next batch of posts, pass the `after` token from the response into the `after` request parameter.
+- Set `trim` to `true` to receive a reduced payload with fewer metadata fields per post.
+- To fetch replies for a specific submission, use the post ID with [scrapecreators/reddit-post-comments](/apis/scrapecreators/reddit-post-comments).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

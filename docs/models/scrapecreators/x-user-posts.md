@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/scrapecreators/x-user-posts` with the
 
 ## Details
 
-A list under tweets, one row per item. The response also carries success. Fields are the vendor's own; vendor account fields are omitted.
+The ScrapeCreators X User Posts API retrieves a timeline of tweets from a specified X (Twitter) profile. It requires an account handle and accepts an optional parameter to return a trimmed payload. The response provides post text, attached media, author profile details, and engagement metrics.
 
-### When to use
+### Use cases
 
-Fetches tweets from a Twitter user's profile by handle. 1 Firecrawl credits when ScrapeCreators charges its 1 credit; a cache hit or an uncharged empty page costs nothing.
+- Track recent announcements and public posts published by specific brand accounts.
+- Extract media image URLs and corresponding alt text descriptions from a user's timeline.
+- Monitor user follower counts and bookmark metrics across an account's recent activity.
+- Collect tweet IDs and conversation threads for historical archiving.
 
 ### Request
 
@@ -116,19 +119,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
               "default_profile_image": false,
               "description": "Making the seemingly impossible, possible. ✨",
               "entities": {
-                "description": {},
-                "url": {
-                  "urls": [
-                    {
-                      "display_url": "nasa.gov",
-                      "expanded_url": "http://www.nasa.gov/",
-                      "indices": [
-                        0
-                      ],
-                      "url": "https://t.co/9NkQJKAnuU"
-                    }
-                  ]
-                }
+                "description": "...",
+                "url": "..."
               },
               "fast_followers_count": 0,
               "favourites_count": 17146,
@@ -162,9 +154,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
               "url": "https://t.co/9NkQJKAnuU",
               "utc_offset": 0,
               "verified": false,
-              "verified_type": "Government",
-              "withheld_description": "",
-              "withheld_scope": ""
+              "verified_type": "Government"
             },
             "profile_image_shape": "Square",
             "rest_id": "11348282",
@@ -215,28 +205,11 @@ Real response for the request above, trimmed: lists keep their first item and lo
                 "status": "Available"
               },
               "features": {
-                "all": {
-                  "tags": [
-                    {
-                      "name": "NASA JPL",
-                      "screen_name": "NASAJPL",
-                      "type": "user",
-                      "user_id": "19802879"
-                    }
-                  ]
-                },
-                "large": {
-                  "faces": []
-                },
-                "medium": {
-                  "faces": []
-                },
-                "orig": {
-                  "faces": []
-                },
-                "small": {
-                  "faces": []
-                }
+                "all": "...",
+                "large": "...",
+                "medium": "...",
+                "orig": "...",
+                "small": "..."
               },
               "id_str": "2130035762536050688",
               "indices": [
@@ -244,44 +217,19 @@ Real response for the request above, trimmed: lists keep their first item and lo
               ],
               "media_key": "3_2130035762536050688",
               "media_results": {
-                "result": {
-                  "media_key": "3_2130035762536050688"
-                }
+                "result": "..."
               },
               "media_url_https": "https://pbs.twimg.com/media/HY9oPZjW8AA6ZJJ.jpg",
               "original_info": {
-                "focus_rects": [
-                  {
-                    "h": 605,
-                    "w": 1080,
-                    "x": 0,
-                    "y": 745
-                  }
-                ],
+                "focus_rects": "...",
                 "height": 1350,
                 "width": 1080
               },
               "sizes": {
-                "large": {
-                  "h": 1350,
-                  "resize": "fit",
-                  "w": 1080
-                },
-                "medium": {
-                  "h": 1200,
-                  "resize": "fit",
-                  "w": 960
-                },
-                "small": {
-                  "h": 680,
-                  "resize": "fit",
-                  "w": 544
-                },
-                "thumb": {
-                  "h": 150,
-                  "resize": "crop",
-                  "w": 150
-                }
+                "large": "...",
+                "medium": "...",
+                "small": "...",
+                "thumb": "..."
               },
               "type": "photo",
               "url": "https://t.co/eQh0qneSlW"
@@ -321,28 +269,11 @@ Real response for the request above, trimmed: lists keep their first item and lo
                 "status": "Available"
               },
               "features": {
-                "all": {
-                  "tags": [
-                    {
-                      "name": "NASA JPL",
-                      "screen_name": "NASAJPL",
-                      "type": "user",
-                      "user_id": "19802879"
-                    }
-                  ]
-                },
-                "large": {
-                  "faces": []
-                },
-                "medium": {
-                  "faces": []
-                },
-                "orig": {
-                  "faces": []
-                },
-                "small": {
-                  "faces": []
-                }
+                "all": "...",
+                "large": "...",
+                "medium": "...",
+                "orig": "...",
+                "small": "..."
               },
               "id_str": "2130035762536050688",
               "indices": [
@@ -350,44 +281,19 @@ Real response for the request above, trimmed: lists keep their first item and lo
               ],
               "media_key": "3_2130035762536050688",
               "media_results": {
-                "result": {
-                  "media_key": "3_2130035762536050688"
-                }
+                "result": "..."
               },
               "media_url_https": "https://pbs.twimg.com/media/HY9oPZjW8AA6ZJJ.jpg",
               "original_info": {
-                "focus_rects": [
-                  {
-                    "h": 605,
-                    "w": 1080,
-                    "x": 0,
-                    "y": 745
-                  }
-                ],
+                "focus_rects": "...",
                 "height": 1350,
                 "width": 1080
               },
               "sizes": {
-                "large": {
-                  "h": 1350,
-                  "resize": "fit",
-                  "w": 1080
-                },
-                "medium": {
-                  "h": 1200,
-                  "resize": "fit",
-                  "w": 960
-                },
-                "small": {
-                  "h": 680,
-                  "resize": "fit",
-                  "w": 544
-                },
-                "thumb": {
-                  "h": 150,
-                  "resize": "crop",
-                  "w": 150
-                }
+                "large": "...",
+                "medium": "...",
+                "small": "...",
+                "thumb": "..."
               },
               "type": "photo",
               "url": "https://t.co/eQh0qneSlW"
@@ -423,8 +329,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `success` | Whether the request completed successfully. |
+| `tweets[]` | A list of tweet objects returned for the queried account. |
+| `tweets[].legacy.created_at` | The creation timestamp of the tweet in UTC, formatted as Day Month Date Time Offset Year. |
+| `tweets[].legacy.conversation_id_str` | The unique numeric ID string identifying the root conversation thread. |
+| `tweets[].legacy.bookmark_count` | The total number of times the tweet has been bookmarked. |
+| `tweets[].legacy.entities.media[].media_url_https` | The direct HTTPS URL of an image or media asset attached to the tweet. |
+| `tweets[].legacy.entities.media[].type` | The media format type of the attachment, such as photo. |
+| `tweets[].core.user_results.result.legacy.screen_name` | The author's account handle without the leading @ symbol. |
+| `tweets[].core.user_results.result.legacy.followers_count` | The current follower count of the posting user account. |
+
 ### Notes
 
+- Pass the account name in the handle parameter without a leading @ character.
+- Set the optional trim parameter to true to receive an abbreviated response structure.
+- To look up individual post details rather than a profile timeline, use [scrapecreators/x-post](/apis/scrapecreators/x-post).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

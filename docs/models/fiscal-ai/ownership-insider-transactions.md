@@ -69,11 +69,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/ownership-insider-transacti
 
 ## Details
 
-One insider transaction per row. Paginated: the body also carries a `pagination` block with page, pageSize, totalCount, totalPages, hasNextPage and hasPreviousPage.
+Returns insider transaction records for a given company, reporting individual trades, grants, and dispositions alongside filing references. Queries accept identifiers such as companyKey, ticker with exchange, CIK, or the stable fscl ID. Responses are paginated and include total counts and page navigation markers.
 
-### When to use
+### Use cases
 
-Call to see insider activity over time. Read `transactionType` before drawing conclusions: an option exercise or a tax withholding is not a market sale, and they sit in the same series.
+- Track open-market share sales and purchases by corporate officers and directors over time.
+- Distinguish between discretionary market transactions and non-market events like option exercises or tax withholdings.
+- Audit individual insider filings by following direct links to primary regulatory filing PDFs.
+- Monitor changes in insider share balances after significant corporate events or earnings announcements.
 
 ### Request
 
@@ -81,7 +84,7 @@ Call to see insider activity over time. Read `transactionType` before drawing co
 curl -X POST "https://api.sandbase.ai/v1/api/fiscal-ai/ownership-insider-transactions" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"companyKey": "NASDAQ_AAPL"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -104,35 +107,72 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": [
     {
-      "holderId": "<holderId>",
-      "holderName": "<holderName>",
-      "filingDate": "<filingDate>",
-      "relationship": [],
-      "title": "<title>",
-      "transactionDate": "<transactionDate>",
-      "transactionType": "<transactionType>",
-      "acquiredDisposed": "<acquiredDisposed>",
-      "shares": 0,
-      "priceLow": 0,
-      "priceHigh": 0,
-      "transactionValue": 0,
-      "currency": "<currency>",
-      "sharesAfter": 0,
-      "securityName": "<securityName>",
-      "sources": []
+      "acquiredDisposed": "disposed",
+      "amendmentMarker": null,
+      "countedUnder": null,
+      "currency": "USD",
+      "disclaimed": false,
+      "filingDate": "2026-12-10",
+      "holderId": "1ad83b4f-8e2e-4cc2-9850-3b383ec28ca2",
+      "holderName": "Jennifer G. Newstead",
+      "priceHigh": 350.37,
+      "priceLow": 350.37,
+      "relationship": [
+        "officer"
+      ],
+      "securityName": "Common Stock",
+      "shares": 2398,
+      "sharesAfter": 18006,
+      "sources": [
+        {
+          "document": "https://api.fiscal.ai/v1/company/ownership/filing/0001140361-26-047716/pdf?companyKey=NASDAQ_AAPL",
+          "filedPrice": null
+        }
+      ],
+      "title": "SVP, GC and Government Affairs",
+      "transactionDate": "2026-12-08",
+      "transactionType": "Open Market Sale",
+      "transactionValue": 840187.26
     }
-  ]
+  ],
+  "pagination": {
+    "hasNextPage": false,
+    "hasPreviousPage": false,
+    "page": 1,
+    "pageSize": 250,
+    "totalCount": 151,
+    "totalPages": 1
+  }
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data[].holderName` | Full name of the reporting insider executing the transaction. |
+| `data[].relationship` | Array of corporate roles held by the insider, such as officer or director. |
+| `data[].title` | Specific corporate job title of the insider at the time of filing. |
+| `data[].transactionType` | Classification of the trade event, such as Open Market Sale or option exercise. |
+| `data[].transactionDate` | Date the transaction took place, formatted as YYYY-MM-DD. |
+| `data[].shares` | Number of shares acquired or disposed of in the transaction. |
+| `data[].sharesAfter` | Total number of shares held by the insider immediately following the transaction. |
+| `data[].transactionValue` | Total monetary value of the transaction in the specified currency. |
+| `data[].sources[].document` | URL link to the source regulatory filing PDF associated with the trade report. |
+| `pagination.totalCount` | Total number of transaction records available across all pages for the query. |
+
 ### Notes
 
+- When querying with ticker, you must also provide the exchange code to ensure the company is uniquely resolved.
+- Transactions are paginated with pageNumber (1-indexed) and pageSize (up to 250 rows per request).
+- Inactive insiders are omitted by default; set includeInactive to true to retrieve their historical records.
+- For aggregate position summaries rather than individual trade logs, see [fiscal-ai/ownership-insider-holders](/apis/fiscal-ai/ownership-insider-holders).
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "world-bank/data", "indicator_ids": ["[]"]}'
+  -d '{"model": "world-bank/data", "indicator_ids": ["NY.GDP.MKTP.CD"]}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('world-bank/data', {'indicator_ids': ['[]']})
+result = SandBase().run('world-bank/data', {'indicator_ids': ['NY.GDP.MKTP.CD']})
 print(result["outputs"])
 ```
 
@@ -40,7 +40,7 @@ import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("world-bank/data", {
   "indicator_ids": [
-    "[]"
+    "NY.GDP.MKTP.CD"
   ]
 });
 console.log(result.outputs);
@@ -51,7 +51,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "world-bank/data", sandbase.Params{
-	"indicator_ids": []any{"[]"},
+	"indicator_ids": []any{"NY.GDP.MKTP.CD"},
 })
 ```
 
@@ -73,11 +73,14 @@ Same call via the path form: `POST /v1/api/world-bank/data` with the body above 
 
 ## Details
 
-Observations for one or more indicators and economies through the classic `country/{codes}/indicator/{ids}` path. `date` is a period or range in upstream syntax (2015:2024, 2023, 2023Q1:2024Q4, 2024M01:2024M06; quarterly and monthly periods exist only on sources such as 15 GEM). `mrv` returns the N most recent periods with a value instead (optional `gapfill`). Several indicators need `source_id`. Numbers are upstream's; `value` null means the period is listed without a value. A selection with no rows at all is a successful empty page with a warning. International Debt Statistics (source 6) series need `source_data`; upstream refuses them here. `indicator_ids` and `country_codes` may be one code or a comma-separated string; `date` and `source_id` may be numbers (a two-year list becomes 2015:2024). Unknown options are rejected by name.
+Returns historical observation records for specified World Bank indicators and economies. It requires at least one indicator ID and one country code to query standard World Bank databases. You can filter observations across specific date ranges or fetch the most recent values.
 
-### When to use
+### Use cases
 
-Fetch the actual numbers once you know the indicator id(s) and country code(s).
+- Retrieve historical annual GDP figures for economic comparison across multiple countries.
+- Fetch the most recent available observation for specific development metrics using the `mrv` parameter.
+- Extract time-series trend lines for environmental and energy indicators over custom date ranges.
+- Track demographic indicators like population growth across regional aggregates over multiple decades.
 
 ### Request
 
@@ -85,7 +88,7 @@ Fetch the actual numbers once you know the indicator id(s) and country code(s).
 curl -X POST "https://api.sandbase.ai/v1/api/world-bank/data" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"indicator_ids": ["[]"]}'
+  -d '{"country_codes": ["US"], "indicator_ids": ["NY.GDP.MKTP.CD"]}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -106,40 +109,58 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "last_updated": "2026-07-13",
-  "next_page": null,
-  "observed_at_ms": 1789999364434,
+  "last_updated": "2026-11-11",
+  "next_page": 2,
+  "observed_at_ms": 1797263085386,
   "page": 1,
-  "pages": 1,
+  "pages": 2,
   "per_page": 50,
   "records": [
     {
-      "country_id": "BR",
-      "country_iso3": "BRA",
-      "country_name": "Brazil",
-      "date": "2024",
+      "country_id": "US",
+      "country_iso3": "USA",
+      "country_name": "United States",
+      "date": "2025",
       "decimal": 0,
       "footnote": null,
       "indicator_id": "NY.GDP.MKTP.CD",
       "indicator_name": "GDP (current US$)",
       "obs_status": null,
       "unit": null,
-      "value": 2185821610689.31
+      "value": 30769700000000
     }
   ],
   "source_id": "2",
-  "source_url": "https://api.worldbank.org/v2/country/BRA/indicator/NY.GDP.MKTP.CD?format=json&per_page=50&page=1&date=2015:2024",
-  "total": 10,
+  "source_url": "https://api.worldbank.org/v2/country/US/indicator/NY.GDP.MKTP.CD?format=json&per_page=50&page=1",
+  "total": 66,
   "warnings": []
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `page` | The current 1-based page number of the paginated result set. |
+| `next_page` | The page number to pass in subsequent requests to retrieve the next set of records, or null if on the final page. |
+| `total` | The total count of observation records matching the requested query across all pages. |
+| `records[].country_iso3` | The three-letter ISO 3166-1 alpha-3 code representing the country or economy. |
+| `records[].indicator_id` | The unique code identifying the specific World Bank statistical indicator. |
+| `records[].date` | The time period of the observation, represented as a year (such as '2025'), quarter, or month. |
+| `records[].value` | The numerical observation value recorded for the period, or null if the period exists with no recorded value. |
+| `records[].decimal` | The number of decimal places specified for the observation value. |
+| `source_id` | The identifier of the World Bank source database, where '2' designates the World Development Indicators. |
+
 ### Notes
 
+- The `date` and `mrv` parameters are mutually exclusive; `date` accepts single periods or ranges like `2015:2024`, while `mrv` fetches the N most recent periods with values.
+- Queries returning no matching rows succeed with an empty `records` array and an informational message in `warnings`.
+- To find valid codes before querying observations, search available series using [world-bank/indicators](/apis/world-bank/indicators) and [world-bank/countries](/apis/world-bank/countries).
+- International Debt Statistics (source 6) series cannot be queried with this endpoint; use [world-bank/source-data](/apis/world-bank/source-data) instead.
 - Data comes from World Bank and is returned as the source publishes it.
 
 ### Pricing

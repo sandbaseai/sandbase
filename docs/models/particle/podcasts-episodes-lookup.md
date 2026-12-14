@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "particle/podcasts-episodes-lookup", "identifier": "<identifier>"}'
+  -d '{"model": "particle/podcasts-episodes-lookup", "identifier": "4rOoJ6Egrf8K2IrywzwOMk"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('particle/podcasts-episodes-lookup', {'identifier': '<identifier>'})
+result = SandBase().run('particle/podcasts-episodes-lookup', {'identifier': '4rOoJ6Egrf8K2IrywzwOMk'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("particle/podcasts-episodes-lookup", {
-  "identifier": "<identifier>"
+  "identifier": "4rOoJ6Egrf8K2IrywzwOMk"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "particle/podcasts-episodes-lookup", sandbase.Params{
-	"identifier": "<identifier>",
+	"identifier": "4rOoJ6Egrf8K2IrywzwOMk",
 })
 ```
 
@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/particle/podcasts-episodes-lookup` wi
 
 ## Details
 
-One result per identifier passed, echoing it beside the matched episode, whose transcript_status says whether its transcript can be read yet. An unresolved identifier has no episode field.
+This API matches external podcast episode identifiers or web links to Particle episode records. It requires one or more comma-separated links or IDs from services like Spotify, Apple Podcasts, YouTube, or RSS feeds, alongside an optional platform parameter for bare IDs. The response returns one result per submitted identifier, indicating whether a match was found and if its transcript is available.
 
-### When to use
+### Use cases
 
-Use when you hold a Spotify or Apple Podcasts episode link, a platform episode id, or an RSS guid and need the Particle episode id to read its transcript. A transcript_status of transcribed means the transcript can be read now; requestable means it has not been transcribed yet. Guids match exactly as supplied.
+- Convert Spotify or Apple Podcasts episode links into Particle episode IDs.
+- Check whether an episode transcript is already transcribed or needs to be requested.
+- Match RSS feed GUIDs directly to Particle episode records.
+- Resolve bare platform IDs from hosting providers such as Megaphone, Omny, Acast, or Art19.
 
 ### Request
 
@@ -76,7 +79,7 @@ Use when you hold a Spotify or Apple Podcasts episode link, a platform episode i
 curl -X POST "https://api.sandbase.ai/v1/api/particle/podcasts-episodes-lookup" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"identifier": "<identifier>"}'
+  -d '{"platform": "spotify", "identifier": "4rOoJ6Egrf8K2IrywzwOMk"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -90,23 +93,31 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "results": [
     {
-      "identifier": "<identifier>",
-      "episode": {},
-      "episode.id": "<episode.id>",
-      "episode.transcript_status": "<episode.transcript_status>"
+      "identifier": "4rOoJ6Egrf8K2IrywzwOMk"
     }
   ]
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `results` | List containing resolution results for each supplied identifier. |
+| `results[].identifier` | The exact identifier, link, or URI provided in the request. |
+
 ### Notes
 
+- You can submit up to 100 comma-separated identifiers or links in a single request.
+- The platform parameter is required for bare IDs, but optional when every item in the request is a full Spotify or Apple Podcasts URL.
+- Unresolved identifiers still return inside results, but contain only the identifier property without an episode object.
+- Use the resolved episode ID with [particle/podcasts-transcript](/apis/particle/podcasts-transcript) to retrieve the transcript text or [particle/podcasts-episode](/apis/particle/podcasts-episode) to fetch full episode metadata.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

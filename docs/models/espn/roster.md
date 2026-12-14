@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "espn/roster", "league": "mens-college-basketball", "sport": "hockey", "team_id": "30"}'
+  -d '{"model": "espn/roster", "league": "eng.1", "sport": "soccer", "team_id": "359"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('espn/roster', {'league': 'mens-college-basketball', 'sport': 'hockey', 'team_id': '30'})
+result = SandBase().run('espn/roster', {'league': 'eng.1', 'sport': 'soccer', 'team_id': '359'})
 print(result["outputs"])
 ```
 
@@ -39,9 +39,9 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("espn/roster", {
-  "league": "mens-college-basketball",
-  "sport": "hockey",
-  "team_id": "30"
+  "league": "eng.1",
+  "sport": "soccer",
+  "team_id": "359"
 });
 console.log(result.outputs);
 ```
@@ -51,9 +51,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "espn/roster", sandbase.Params{
-	"league": "mens-college-basketball",
-	"sport": "hockey",
-	"team_id": "30",
+	"league": "eng.1",
+	"sport": "soccer",
+	"team_id": "359",
 })
 ```
 
@@ -71,11 +71,14 @@ Same call via the path form: `POST /v1/api/espn/roster` with the body above minu
 
 ## Details
 
-A team's current roster from `site.api.espn.com/apis/site/v2/sports/{sport}/{league}/teams/{team_id}/roster`, flattened to one player list (NFL unit groups such as offense/defense/practiceSquad become `group`) in a bounded window (`offset`/`limit`, default 100) with `next_offset`: athlete_id, names, jersey, position, age, date of birth, height/weight (raw inches/pounds and display), birthplace, citizenship (soccer), college and experience (NFL), status, injuries, headshot, player URL; plus coaches and season. An unknown team_id is `not_found`.
+This API returns the current roster, coaching staff, and season metadata for a specified sports team. It requires the sport slug, league slug, and numerical team ID. The response flattens the roster into a single paginated list of players with biological, positional, and status details.
 
-### When to use
+### Use cases
 
-Get athlete_id values and roster details for a team; feed athlete_id to `player`.
+- Look up athlete IDs for an entire team roster to pass into the player endpoint.
+- Display a team's active depth chart with player jersey numbers, positions, and physical stats.
+- Monitor roster-level injury statuses and active designations across a squad.
+- Retrieve coaching staff records alongside team standing and record summaries.
 
 ### Request
 
@@ -83,7 +86,7 @@ Get athlete_id values and roster details for a team; feed athlete_id to `player`
 curl -X POST "https://api.sandbase.ai/v1/api/espn/roster" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"league": "mens-college-basketball", "sport": "hockey", "team_id": "30"}'
+  -d '{"league": "eng.1", "sport": "soccer", "team_id": "359"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -100,7 +103,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -112,16 +115,16 @@ Example response published by the data provider, trimmed: lists keep their first
       "last_name": "Wenger"
     }
   ],
-  "count": 5,
+  "count": 33,
   "groups": [],
   "league": "eng.1",
-  "limit": 5,
-  "next_offset": 5,
-  "observed_at_ms": 1790018251888,
+  "limit": 100,
+  "next_offset": null,
+  "observed_at_ms": 1797262469324,
   "offset": 0,
   "players": [
     {
-      "age": 31,
+      "age": 32,
       "athlete_id": "169532",
       "birth_place": null,
       "citizenship": "Spain",
@@ -165,18 +168,35 @@ Example response published by the data provider, trimmed: lists keep their first
     "location": "Arsenal",
     "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
     "name": "Arsenal",
-    "record_summary": "4-0-1",
+    "record_summary": "10-4-1",
     "season_summary": "2026-27",
-    "standing_summary": "2nd in English Premier League",
+    "standing_summary": "1st in English Premier League",
     "team_id": "359",
     "url": "https://www.espn.com/soccer/club/_/id/359/arsenal"
   },
-  "total": 27
+  "total": 33
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `players[].athlete_id` | Unique ESPN identifier for the player as a string. |
+| `players[].jersey` | Uniform number assigned to the player. |
+| `players[].position.abbreviation` | Standard short code for the player's position, such as 'G' for goalkeeper. |
+| `players[].height_in` | Player height represented as an integer in inches. |
+| `players[].weight_lb` | Player weight represented as an integer in pounds. |
+| `players[].status` | Current roster availability status, such as 'Active'. |
+| `coaches[].id` | Unique identifier for the coach. |
+| `team.record_summary` | Current win-loss-draw record string for the team. |
+| `next_offset` | Zero-based index for requesting the next page of players, or null if no further pages exist. |
+
 ### Notes
 
+- Pagination is controlled using `limit` (default 100, maximum 200) and zero-based `offset` parameters.
+- If the provided `team_id` is invalid or unrecognized, the endpoint returns a `not_found` error.
+- Valid `sport` and `league` values can be discovered using [espn/leagues](/apis/espn/leagues), and individual player IDs from `players[].athlete_id` can be queried in [espn/player](/apis/espn/player).
 - Data comes from ESPN and is returned as the source publishes it.
 
 ### Pricing

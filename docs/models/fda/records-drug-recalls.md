@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/fda/records-drug-recalls` with the bo
 
 ## Details
 
-Search drug enforcement recall records, including classification, reason and recall status. Search product_description, recalling_firm or report_date, or resolve a recall_number using record_id.
+This API retrieves FDA drug enforcement recall records, providing data on product descriptions, recalling firms, recall classifications, and enforcement statuses. Requests accept openFDA search syntax via query, exact recall identifier lookups via record_id, and standard limit and skip pagination parameters. Leaving query and record_id empty returns records sorted by the source dataset's default order.
 
-### When to use
+### Use cases
 
-Search drug enforcement recall records, including classification, reason and recall status. Search product_description, recalling_firm or report_date, or resolve a recall_number using record_id.
+- Monitor drug recalls initiated by specific pharmaceutical manufacturers or distributors.
+- Check whether a specific medication lot or product description is subject to active Class I, II, or III recalls.
+- Track historical recall reasons, such as sterility failures or label deviations, across specific date ranges.
+- Automate inventory verification alerts in pharmacy dispensing systems based on reported recall numbers.
 
 ### Request
 
@@ -138,8 +141,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `records[].record_id` | The unique record identifier assigned to the recall event, matching the recall_number. |
+| `records[].data.recall_number` | The official FDA enforcement recall identifier (such as D-321-2016). |
+| `records[].data.recalling_firm` | The name of the company or facility responsible for distributing the recalled drug. |
+| `records[].data.product_description` | Text describing the recalled product, including brand name, dosage, packaging, and strength. |
+| `records[].data.reason_for_recall` | The explanation of the product defect, contamination, or regulatory non-compliance that prompted the recall. |
+| `records[].data.classification` | The FDA health hazard numerical class assigned to the recall (such as Class II). |
+| `records[].data.status` | The current disposition of the recall action, such as Ongoing or Terminated. |
+| `records[].data.report_date` | The date the recall was entered into the public enforcement report, formatted as YYYYMMDD. |
+| `total_matching` | The total count of recall records matching the search criteria across the entire dataset. |
+
 ### Notes
 
+- The query and record_id parameters are mutually exclusive; using both in a single request is not supported.
+- Query expressions must use spaces around boolean operators like AND, OR, and TO without URL-encoding the expression.
+- Pagination is managed via limit and skip, with the next offset value indicated by the next_skip field.
+- To look up related medical product regulatory actions, see [fda/records-device-recalls](/apis/fda/records-device-recalls) or [fda/records-food-recalls](/apis/fda/records-food-recalls).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/eur-lex/law-act-text` with the body a
 
 ## Details
 
-Full text of one EU legal act (by CELEX or type/year/number) in a chosen official language, taken from the Publications Office (Cellar) xhtml manifestation, or the legacy html one for acts published before ~2004: plain text with line breaks, character count, and an article-by-article split (number, heading, text). `format` tells which manifestation was used. Text longer than `max_chars` is truncated with `truncated: true`; acts that exist only as PDF/Formex return an error. max_chars bounds both text and article excerpts; char_count and article_count describe the full source. Oversized serialized responses fail with a request to lower max_chars.
+This API retrieves the full text and article-by-article breakdown of an EU legal act in an official language. It accepts a CELEX identifier, a document type with year and number, or a direct EUR-Lex URL. It extracts text from official XHTML or legacy HTML manifestations and flags if content was truncated.
 
-### When to use
+### Use cases
 
-Full text of one EU legal act (by CELEX or type/year/number) in a chosen official language, taken from the Publications Office (Cellar) xhtml manifestation, or the legacy html one for acts published before ~2004: plain text with line breaks, character count, and an article-by-article split (number, heading, text). `format` tells which manifestation was used. Text longer than `max_chars` is truncated with `truncated: true`; acts that exist only as PDF/Formex return an error. max_chars bounds both text and article excerpts; char_count and article_count describe the full source. Oversized serialized responses fail with a request to lower max_chars.
+- Extracting individual articles from an EU directive or regulation for compliance mapping.
+- Comparing statutory provisions across different official EU language editions.
+- Ingesting the plain text of legal acts into search indexes or natural language processing pipelines.
+- Retrieving article headings and numbers to build structured legal navigation trees.
 
 ### Request
 
@@ -77,7 +80,7 @@ Full text of one EU legal act (by CELEX or type/year/number) in a chosen officia
 curl -X POST "https://api.sandbase.ai/v1/api/eur-lex/law-act-text" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"celex": "32016R0679"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -96,27 +99,51 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "article_count": 42,
-  "articles": [],
-  "celex": "32004L0038",
-  "char_count": 58592,
-  "first_line": "Official Journal of the European Communities",
+  "article_count": 99,
+  "articles": [
+    {
+      "heading": "Subject-matter and objectives",
+      "number": "1",
+      "text": "1. This Regulation lays down rules relating to the protection of natural persons with regard to the processing of personal data and rules relating to the fre..."
+    }
+  ],
+  "celex": "32016R0679",
+  "char_count": 352335,
+  "first_line": "Official Journal of the European Union",
   "format": "xhtml",
   "language": "en",
-  "manifestation_url": "http://publications.europa.eu/resource/cellar/a1435737-300a-4760-8462-03db75b27caa.0004.04/DOC_1",
-  "observed_at_ms": 1789440330657,
-  "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004L0038",
-  "text": "30.4.2004\n\nEN\n\nOfficial Journal of the European Communities\n\nL 158/77\n\nDIRECTIVE 2004/38/EC OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL\n\nof 29 April 2004\n\n...",
-  "truncated": true
+  "manifestation_url": "http://publications.europa.eu/resource/cellar/3e485e15-11bd-11e6-ba9a-01aa75ed71a1.0006.03/DOC_1",
+  "observed_at_ms": 1797262373344,
+  "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679",
+  "text": "4.5.2016\n\nEN\n\nOfficial Journal of the European Union\n\nL 119/1\n\nREGULATION (EU) 2016/679 OF THE EUROPEAN PARLIAMENT AND OF THE COUNCIL\n\nof 27 April 2016\n\non t...",
+  "truncated": false
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `article_count` | Total count of articles identified within the full document. |
+| `articles[]` | List of individual parsed articles contained in the legal act. |
+| `articles[].number` | Article identifier as a string, such as '1'. |
+| `articles[].heading` | Title or subject heading of the specific article. |
+| `articles[].text` | Extracted text content for the individual article. |
+| `celex` | The unique CELEX identifier of the legal act. |
+| `char_count` | Total character length of the full source text prior to any truncation. |
+| `format` | The source document format used to parse the content, such as 'xhtml'. |
+| `text` | Plain text of the legal act including line breaks. |
+| `truncated` | Boolean flag indicating whether the returned text was truncated by max_chars. |
+
 ### Notes
 
+- Legal acts available only in PDF or Formex formats cannot be parsed and will return an error.
+- Setting `max_chars` caps the length of both `text` and article extracts, though `char_count` and `article_count` always reflect the complete document.
+- Acts can be located via [eur-lex/law-search](/apis/eur-lex/law-search) or inspected for metadata using [eur-lex/law-act](/apis/eur-lex/law-act).
 - Data comes from EUR-Lex and is returned as the source publishes it.
 
 ### Pricing

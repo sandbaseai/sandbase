@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/ofac/entity` with the body above minu
 
 ## Details
 
-Sanctions List Service Enhanced XML record of one entity (GET /entities/{id}, anonymous): identity id, entity type, remarks, sanctions lists with their publication dates, programs, sanctions types, legal authorities, every name with its alias type and script translations and name parts, addresses (country and typed parts), features (typed values, with date ranges where the feature is a date) and identity documents (type, number, validity, issuing country, dates). Dates are ISO as the service returns them. The service's data may include historically removed records and is for research, not transaction screening (its own warning). Fails with not_found when the service returns no entity for the id.
+This API retrieves the complete structured record for an individual or organization listed on the OFAC Sanctions List Service using its entity ID. It returns detailed identity profiles including primary names, aliases, addresses, features, identity documents, legal authorities, and associated sanctions programs. It requires an OFAC entity identifier passed as numeric digits or an OFAC entity URL.
 
-### When to use
+### Use cases
 
-You have an OFAC entity id (from `search`, `record` or elsewhere) and want the structured, machine-readable record instead of the HTML details page.
+- Look up machine-readable details for a target discovered through [ofac/search](/apis/ofac/search).
+- Extract official registration numbers, tax IDs, and gazette identifiers for entity resolution pipelines.
+- Identify specific sanctions programs, directives, and legal authorities applicable to a sanctioned company.
+- Parse structured address parts and alternate name scripts for risk assessments and compliance reviews.
 
 ### Request
 
@@ -173,8 +176,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `entity_id` | The unique numerical identifier assigned to the entity by OFAC. |
+| `entity_type` | The classification of the sanctioned record, such as 'Entity' or 'Individual'. |
+| `names[].translations[].formatted_full_name` | The formatted full string representation of the name or alias in the specified script. |
+| `addresses[].parts[].type` | The classification of the address segment, such as 'ADDRESS1', 'CITY', or 'POSTAL CODE'. |
+| `features[].value` | The textual determination, instruction, or condition associated with the specific feature type. |
+| `identity_documents[].document_number` | The identifier string for the document, such as a tax ID, gazette number, or registration code. |
+| `sanctions_lists[].date_published` | The ISO 8601 publication date (YYYY-MM-DD) when the entity was placed on the named list. |
+| `legal_authorities[]` | The legal instruments or executive orders establishing the sanctions coverage. |
+| `observed_at_ms` | Unix epoch timestamp in milliseconds indicating when the record snapshot was captured. |
+
 ### Notes
 
+- Accepts `entity_id` as raw numeric digits (e.g., '17250') or full web URLs matching `/entities/{id}` or `Details.aspx?id=`.
+- Returns a `not_found` error when the underlying service does not have a record corresponding to the provided ID.
+- The dataset is intended for research rather than real-time transaction screening and may contain historically delisted records.
+- Entity IDs can be retrieved programmatically using [ofac/search](/apis/ofac/search) or tracked alongside [ofac/record](/apis/ofac/record).
 - Data comes from OFAC Sanctions and is returned as the source publishes it.
 
 ### Pricing

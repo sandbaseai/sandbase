@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "discogs/release", "release_id": "249504"}'
+  -d '{"model": "discogs/release", "release_id": 249504}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('discogs/release', {'release_id': '249504'})
+result = SandBase().run('discogs/release', {'release_id': 249504})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("discogs/release", {
-  "release_id": "249504"
+  "release_id": 249504
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "discogs/release", sandbase.Params{
-	"release_id": "249504",
+	"release_id": 249504,
 })
 ```
 
@@ -59,7 +59,7 @@ Same call via the path form: `POST /v1/api/discogs/release` with the body above 
 
 | name | type | required | description |
 |---|---|---|---|
-| `release_id` | string | yes | Discogs release ID from search, master_versions, artist_releases or label_releases, or from a discogs.com/release/<id> URL.  |
+| `release_id` | number | yes | Discogs release ID from search, master_versions, artist_releases or label_releases, or from a discogs.com/release/<id> URL.  |
 
 ## Details
 
@@ -78,7 +78,7 @@ The Discogs Release API retrieves detailed metadata for a specific physical or d
 curl -X POST "https://api.sandbase.ai/v1/api/discogs/release" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"release_id": "249504"}'
+  -d '{"release_id": 249504}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -87,7 +87,7 @@ The result is returned in `outputs[0].data`.
 
 | Name | Type | Required | Description |
 |---|---|---|---|
-| `release_id` | string | Yes | Discogs release ID from search, master_versions, artist_releases or label_releases, or from a discogs.com/release/<id> URL. |
+| `release_id` | number | Yes | Discogs release ID from search, master_versions, artist_releases or label_releases, or from a discogs.com/release/<id> URL. |
 
 ### Example response
 

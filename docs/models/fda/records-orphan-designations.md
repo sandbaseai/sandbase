@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/fda/records-orphan-designations` with
 
 ## Details
 
-Search FDA orphan drug designations and orphan approvals in the Office of Orphan Products Development database by product (generic or trade name), sponsor, designated disease or condition, designation dates, approval dates and status. Each designation has its text and date, sponsor and country, status, withdrawal date and every orphan approval with approved indication, exclusivity end date and exclusivity-protected indication. Newest designation first, or newest approval first when filtered by approval dates; with approval dates, approvals lists only those in the window.
+This API returns FDA orphan drug designations and approval records from the Office of Orphan Products Development database. Users can query designations by product name, sponsor, disease or condition, status, and designation or approval date windows. Each record details the designated condition, sponsor information, current status, and any associated FDA orphan approvals.
 
-### When to use
+### Use cases
 
-Find orphan designations for a disease or drug, a sponsor's orphan programs, orphan approvals in a time window, or when a drug's orphan exclusivity ends. Words match at word starts, so ALS does not match metals.
+- Find all orphan designations and candidate therapies for a specific rare disease.
+- Track active and historical orphan drug development programs for a given sponsor.
+- Monitor orphan approvals granted within a specific date range.
+- Check when orphan exclusivity periods end for approved indications.
 
 ### Request
 
@@ -80,7 +83,7 @@ Find orphan designations for a disease or drug, a sponsor's orphan programs, orp
 curl -X POST "https://api.sandbase.ai/v1/api/fda/records-orphan-designations" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"designation": "amyotrophic lateral sclerosis"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -102,7 +105,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -110,27 +113,45 @@ Example response published by the data provider, trimmed: lists keep their first
     {
       "approvals": [],
       "designation": "treatment of amyotrophic lateral sclerosis",
-      "designation_date": "2025-10-17",
-      "designation_id": "1100225",
-      "generic_name": "allogeneic, cord blood-derived T regulatory cells that express neurotrophic homing markers",
-      "source_url": "https://www.accessdata.fda.gov/scripts/opdlisting/oopd/detailedIndex.cfm?cfgridkey=1100225",
-      "sponsor": "Cellenkos Inc",
-      "sponsor_country": "United States",
+      "designation_date": "2026-09-08",
+      "designation_id": "1141026",
+      "generic_name": "stem cell-derived protein complex derived from the secretome of human mesenchymal stem cells",
+      "source_url": "https://www.accessdata.fda.gov/scripts/opdlisting/oopd/detailedIndex.cfm?cfgridkey=1141026",
+      "sponsor": "Darwin Origin (Hubei) Biopharmaceutical Co., Ltd.",
+      "sponsor_country": "China",
       "status": "designated",
       "trade_name": null,
       "withdrawn_or_revoked_date": null
     }
   ],
-  "next_skip": 5,
-  "observed_at_ms": 1793379826034,
+  "next_skip": 25,
+  "observed_at_ms": 1797263109366,
   "skip": 0,
   "source_url": "https://www.accessdata.fda.gov/scripts/opdlisting/oopd/",
-  "total_matching": 13
+  "total_matching": 155
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `designations[]` | List of orphan designation records matching the query parameters. |
+| `designations[].designation` | The specific rare disease or condition covered by the orphan designation. |
+| `designations[].designation_date` | Date the orphan designation was officially granted, in YYYY-MM-DD format. |
+| `designations[].designation_id` | Unique numeric identifier assigned by the FDA to the designation record. |
+| `designations[].generic_name` | Generic or chemical description of the drug or biological product. |
+| `designations[].sponsor` | Name of the sponsor organization holding the designation. |
+| `designations[].status` | Current status of the designation, such as designated, approved, or withdrawn_or_revoked. |
+| `total_matching` | Total number of designations in the database that match the search criteria. |
+| `next_skip` | The skip offset value to supply in the next request to fetch the subsequent page of results. |
+
 ### Notes
 
+- Date filter parameters (designated_from, designated_to, approved_from, and approved_to) must follow the YYYY-MM-DD format.
+- Text search filters match at the beginning of words, so searching for "ALS" will not match terms like "metals".
+- Results are ordered with the newest designation first, or newest approval first when filtering by approval dates.
+- For general prescription drug approvals and regulatory history, see [fda/records-drug-applications](/apis/fda/records-drug-applications) or [fda/records-orange-book](/apis/fda/records-orange-book).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

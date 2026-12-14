@@ -69,11 +69,14 @@ Same call via the path form: `POST /v1/api/pubmed/search` with the body above mi
 
 ## Details
 
-Search PubMed or PMC with the full PubMed query syntax (`crispr[Title] AND 2024[dp]`, MeSH terms, field tags) through NCBI E-utilities esearch (ep-17), then fetch document summaries for the page through esummary (ep-18): title, authors, journal, dates, volume/issue/pages, publication types and PMID/PMCID/DOI. Offset-paginated (`offset`, `next_offset`); `total_count` is the full hit count and `query_translation` shows how PubMed expanded the query. Empty results are a valid empty page. `term` and `q` are aliases of `query`; `retmax` is an alias of `limit`. A `limit` above 50 is clamped to 50 and noted in `messages`. Unknown options are rejected by name.
+This API executes standard search queries against PubMed or PubMed Central and returns matching publication IDs alongside metadata summaries. It requires a query string, supporting standard PubMed field tags, MeSH terms, and date ranges. By default, it returns article titles, authors, journals, publication dates, and persistent identifiers.
 
-### When to use
+### Use cases
 
-Start here to find PMIDs (or PMCIDs with `db=pmc`) for a topic, author or journal; then call `article` for the abstract and MeSH terms, `related` for similar/citing articles or `full_text` for open-access PMC text.
+- Find PubMed IDs (PMIDs) or PMCIDs for literature matching a specific set of keywords or MeSH terms.
+- Retrieve publication metadata for recent studies published within a specific date window.
+- Gather a list of candidate articles written by a specific author or published in a target journal.
+- Obtain an initial set of article IDs before calling [pubmed/article](/apis/pubmed/article) for full abstracts or [pubmed/full-text](/apis/pubmed/full-text) for open-access content.
 
 ### Request
 
@@ -81,7 +84,7 @@ Start here to find PMIDs (or PMCIDs with `db=pmc`) for a topic, author or journa
 curl -X POST "https://api.sandbase.ai/v1/api/pubmed/search" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"query": ["crispr gene editing"]}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -104,58 +107,77 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "db": "pubmed",
   "ids": [
-    "42779897"
+    "43180964"
   ],
   "limit": 20,
   "messages": [],
   "next_offset": 20,
-  "observed_at_ms": 1790282876532,
+  "observed_at_ms": 1797239591714,
   "offset": 0,
   "query": "crispr gene editing",
   "query_translation": "(\"clustered regularly interspaced short palindromic repeats\"[MeSH Terms] OR (\"clustered\"[All Fields] AND \"regularly\"[All Fields] AND \"interspaced\"[All Fields...",
   "results": [
     {
       "authors": [
-        "Nejat N"
+        "Choudhary N"
       ],
       "cited_by_count_pmc": null,
       "db": "pubmed",
-      "doi": "10.64898/2026.09.14.751565",
-      "epub_date": "2026 Sep 17",
-      "id": "42779897",
+      "doi": "10.1080/1750743X.2026.2774620",
+      "epub_date": "2026 Dec 13",
+      "id": "43180964",
       "issue": null,
-      "journal": "bioRxiv",
-      "journal_full": "bioRxiv : the preprint server for biology",
+      "journal": "Immunotherapy",
+      "journal_full": "Immunotherapy",
       "languages": [
         "eng"
       ],
-      "last_author": "Rasgon JL",
-      "pages": null,
-      "pmcid": "PMC13596310",
-      "pmid": "42779897",
-      "pub_date": "2026 Sep 17",
+      "last_author": "Kumar M",
+      "pages": "1-22",
+      "pmcid": null,
+      "pmid": "43180964",
+      "pub_date": "2026 Dec 13",
       "publication_types": [
         "Journal Article"
       ],
-      "record_status": "PubMed",
-      "title": "Infectious transgenesis in arthropods.",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42779897/",
+      "record_status": "PubMed - as supplied by publisher",
+      "title": "CCR5-edited hematopoietic stem cells for functional HIV cure: advances, challenges, and future perspectives.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43180964/",
       "volume": null
     }
   ],
   "source_url": "https://pubmed.ncbi.nlm.nih.gov/?term=crispr+gene+editing",
-  "total_count": 25455
+  "total_count": 26085
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `total_count` | Total number of articles matching the search criteria across the selected database. |
+| `query_translation` | The expanded query string after PubMed applies automatic term mapping and MeSH term expansions. |
+| `ids[]` | List of database record IDs (PMIDs or PMCIDs) matching the query on the current page. |
+| `results[].id` | The unique identifier of the publication, matching its PMID or PMCID as a string. |
+| `results[].title` | The full title of the publication. |
+| `results[].authors[]` | List of author names formatted as last name and initials. |
+| `results[].doi` | Digital Object Identifier for the article, or null if unassigned. |
+| `results[].pub_date` | Print or formal publication date formatted as year and month or day string. |
+| `results[].cited_by_count_pmc` | Number of times the article is cited in PubMed Central, or null if unavailable. |
+| `next_offset` | Zero-based index of the next page of results, used for pagination. |
+
 ### Notes
 
+- Pagination is offset-based via `offset` and `limit`, with `limit` capped at 50 results per request and `offset` + `limit` capped at 10,000.
+- Setting `include_summaries` to false omits the `results` array and returns only matching IDs in `ids`.
+- Both `min_date` and `max_date` must be provided together when filtering by publication date (`YYYY`, `YYYY/MM`, or `YYYY/MM/DD`).
+- Pass returned PMIDs to [pubmed/article](/apis/pubmed/article) to retrieve abstracts or [pubmed/related](/apis/pubmed/related) to find citing and similar publications.
 - Data comes from PubMed and is returned as the source publishes it.
 
 ### Pricing

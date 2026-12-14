@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "particle/podcasts-episode", "id": "<id>"}'
+  -d '{"model": "particle/podcasts-episode", "id": "3YghED6frj1YbGrSP9GfGl"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('particle/podcasts-episode', {'id': '<id>'})
+result = SandBase().run('particle/podcasts-episode', {'id': '3YghED6frj1YbGrSP9GfGl'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("particle/podcasts-episode", {
-  "id": "<id>"
+  "id": "3YghED6frj1YbGrSP9GfGl"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "particle/podcasts-episode", sandbase.Params{
-	"id": "<id>",
+	"id": "3YghED6frj1YbGrSP9GfGl",
 })
 ```
 
@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/particle/podcasts-episode` with the b
 
 ## Details
 
-One episode, returned directly: its show, publication date, duration, speakers, topics, and optional web and audio links.
+This endpoint returns complete metadata for a single podcast episode, including duration, topic tags, speaker metrics, and parent show details. It requires a single episode identifier or slug.
 
-### When to use
+### Use cases
 
-Use episode.id from a search match to get the full record and, when available, its web URL or direct audio stream. Neither link is guaranteed. For what was said, fetch podcasts/transcript.
+- Populate an episode detail page with full show context, runtime, and speaker statistics.
+- Retrieve direct CDN audio URLs to power media playback in an audio player.
+- Check transcript readiness before fetching dialogue text.
+- Index episode topic tags and taxonomy paths for content discovery systems.
 
 ### Request
 
@@ -75,7 +78,7 @@ Use episode.id from a search match to get the full record and, when available, i
 curl -X POST "https://api.sandbase.ai/v1/api/particle/podcasts-episode" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"id": "<id>"}'
+  -d '{"id": "3YghED6frj1YbGrSP9GfGl"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,38 +91,94 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "id": "<id>",
-  "slug": "<slug>",
-  "title": "<title>",
-  "description": "<description>",
-  "published_at": "<published_at>",
-  "duration_seconds": 0,
+  "audio_url": "https://cdn.particle.pro/url/media/74f42c41-6c72-45dd-927e-600534239723/ea12c42ef54a9e6af828d9b3d9a974f68955cee7527c938681f0cf1cfb7e8e04",
+  "description": "James gives full credit to Havertz, Tzolis, Bruno Guimaraes & Martin Odegaard after they all played a big part in Arsenal's win having had weeks of criticism...",
+  "duration_seconds": 1211.924897958,
+  "entity_count": 39,
   "explicit": false,
-  "has_transcript": false,
-  "language": "<language>",
-  "episode_number": 0,
-  "image_url": "<image_url>",
-  "url": "<url>",
-  "audio_url": "<audio_url>",
-  "podcast": {},
-  "speakers": [],
-  "topics": [],
-  "segments": [],
-  "clips": [],
-  "transcript": {},
-  "videos": [],
-  "clip_count": 0,
-  "entity_count": 0,
-  "segment_count": 0
+  "external_links": [
+    {
+      "identifier": "d91e3db2-f714-11f1-aba2-378b5ed7aa7f",
+      "platform": {
+        "display_name": "RSS guid",
+        "name": "guid",
+        "type": "other"
+      }
+    }
+  ],
+  "has_transcript": true,
+  "id": "3YghED6frj1YbGrSP9GfGl",
+  "language": "en",
+  "podcast": {
+    "best_rank": {
+      "captured_at": "2026-12-13T23:10:00.572885Z",
+      "category_slug": "sports-news",
+      "chart_type": "top_podcasts",
+      "country": "bw",
+      "rank": 1,
+      "source": "apple"
+    },
+    "id": "1y1TfWipIGOfQlcxhBihDl",
+    "image_url": "https://cdn.particle.pro/url/media/40aa9c83-535b-4241-88c3-5c4036ab75b1/fde0fb4021715dd4f5a64d4e7b7efdeaa339dd8feccc9014b31bc28c09878918",
+    "popularity": 0.8838886761138772,
+    "publisher": {
+      "id": "1VVrkxpCzGRXvna7ODmN8S",
+      "name": "JAB Media",
+      "slug": "jab-media"
+    },
+    "slug": "the-goonerverse",
+    "suitability_tier": "SAFE",
+    "title": "The Goonerverse Podcast"
+  },
+  "published_at": "2026-12-13T16:47:00Z",
+  "segment_count": 11,
+  "slug": "give-them-credit-arsenal-4-1-bournemouth",
+  "speakers": [
+    {
+      "name": "James",
+      "role": "HOST",
+      "speaking_duration_seconds": 848.566999856
+    }
+  ],
+  "title": "Give Them Credit! | Arsenal 4-1 Bournemouth",
+  "topics": [
+    {
+      "ancestry": "Media > Sports media",
+      "ancestry_path": "cbYxV4FmcYzPX5s",
+      "id": "1A0EgxKI8gZ2PM",
+      "name": "Football commentary",
+      "slug": "media/sports-media/football-commentary"
+    }
+  ],
+  "transcript_status": "transcribed",
+  "url": "https://traffic.megaphone.fm/COMG3672967674.mp3"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `id` | Unique alphanumeric identifier for the episode. |
+| `title` | Title of the episode. |
+| `duration_seconds` | Total duration of the audio in seconds as a floating-point number. |
+| `published_at` | Publication date and time formatted as an ISO 8601 UTC timestamp. |
+| `audio_url` | Direct URL to the hosted audio file, or null if unavailable. |
+| `podcast.id` | Identifier for the podcast show that published this episode. |
+| `speakers[].speaking_duration_seconds` | Total time in seconds that the individual speaker spoke during the episode. |
+| `topics[].ancestry` | Hierarchical category chain for the assigned topic, separated by '>'. |
+| `transcript_status` | Current processing state of the transcript, such as 'transcribed'. |
+
 ### Notes
 
+- The id parameter requires an episode identifier or slug; podcast show slugs are not accepted.
+- Neither audio_url nor external media URLs are guaranteed to be present for every episode.
+- To retrieve the actual spoken text and timestamps for an episode, call [particle/podcasts-transcript](/apis/particle/podcasts-transcript).
+- Episode IDs can be obtained from search results using [particle/podcasts-episodes-search](/apis/particle/podcasts-episodes-search).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

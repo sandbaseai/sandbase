@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/greenhouse/job` with the body above m
 
 ## Details
 
-One job post from the public Job Board API (GET /v1/boards/<token>/jobs/<id>?questions=true&pay_transparency=true): title, location, departments, offices, custom fields, the full description as HTML and plain text, published salary ranges, and the application form's questions.
+This API retrieves full details for a single Greenhouse job posting, including the job description in both HTML and plain text, department and office assignments, pay transparency ranges, and application form questions. It requires either a job page URL or a combination of the employer's board token and the specific job ID.
 
-### When to use
+### Use cases
 
-When you have a job post id from jobs or search, or a pasted job page URL, and need the description, departments or application questions.
+- Display the complete formatted job description and location details on an internal career portal.
+- Extract compensation bands and currency details to analyze industry salary benchmarks.
+- Inspect application form questions and required candidate input fields before redirecting applicants.
+- Sync departmental hierarchies and internal requisition IDs into an applicant tracking system.
 
 ### Request
 
@@ -73,7 +76,7 @@ When you have a job post id from jobs or search, or a pasted job page URL, and n
 curl -X POST "https://api.sandbase.ai/v1/api/greenhouse/job" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"board_token": "discord", "job_id": "8945798002"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,13 +91,13 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "absolute_url": "https://job-boards.greenhouse.io/discord/jobs/8815116002",
+  "absolute_url": "https://job-boards.greenhouse.io/discord/jobs/8945798002",
   "application_deadline": null,
-  "apply_url": "https://job-boards.greenhouse.io/discord/jobs/8815116002",
+  "apply_url": "https://job-boards.greenhouse.io/discord/jobs/8945798002",
   "board_token": "discord",
   "board_url": "https://job-boards.greenhouse.io/discord",
   "company_name": "Discord",
@@ -103,16 +106,16 @@ Example response published by the data provider, trimmed: lists keep their first
   "departments": [
     {
       "child_ids": [],
-      "id": 4074067002,
-      "name": "Business Marketing",
-      "parent_id": 4094266002
+      "id": 4099568002,
+      "name": "Advertising Solutions",
+      "parent_id": 4109059002
     }
   ],
-  "first_published": "2026-09-19T16:07:00-04:00",
-  "id": 8815116002,
-  "internal_job_id": 6527918002,
+  "first_published": "2026-11-19T21:12:00-05:00",
+  "id": 8945798002,
+  "internal_job_id": 6585097002,
   "language": "en",
-  "location": "San Francisco Bay Area",
+  "location": "Los Angeles Metropolitan Area or New York City Metropolitan Area",
   "metadata": [
     {
       "id": 4105571002,
@@ -121,17 +124,25 @@ Example response published by the data provider, trimmed: lists keep their first
       "value_type": "multi_select"
     }
   ],
-  "observed_at_ms": 1789866024526,
+  "observed_at_ms": 1797265720388,
   "offices": [
     {
       "child_ids": [],
-      "id": 4000383002,
-      "location": "San Francisco, California, United States",
-      "name": "San Francisco, CA",
-      "parent_id": null
+      "id": 4105189002,
+      "location": "Los Angeles, California, United States",
+      "name": "Los Angeles, CA",
+      "parent_id": 4145855002
     }
   ],
-  "pay_ranges": [],
+  "pay_ranges": [
+    {
+      "blurb": "<p><em>This position is commission-based and is eligible for variable incentive. The On Target Earnings (OTE) range for this full-time position is listed bel...",
+      "currency": "USD",
+      "max_cents": 30600000,
+      "min_cents": 27200000,
+      "title": "On Target Earnings"
+    }
+  ],
   "questions": [
     {
       "description": null,
@@ -146,15 +157,33 @@ Example response published by the data provider, trimmed: lists keep their first
       "required": true
     }
   ],
-  "requisition_id": "R-107415",
+  "requisition_id": "R-107498",
   "source": "greenhouse.io",
-  "title": "Senior Staff Program Manager, Creator Partnerships",
-  "updated_at": "2026-09-19T18:04:56-04:00"
+  "title": "Account Executive, Media & Entertainment",
+  "updated_at": "2026-12-08T14:53:31-05:00"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `id` | The unique numerical identifier for the public job post. |
+| `title` | The public title of the job opening. |
+| `content_html` | The complete job posting description formatted as HTML. |
+| `content_text` | The unformatted, plain text version of the job posting description. |
+| `departments[].name` | The name of the department or team associated with the job listing. |
+| `offices[].location` | The physical location string assigned to the associated office, including city, state, and country. |
+| `pay_ranges[].min_cents` | The minimum advertised salary or target earnings expressed in cents of the specified currency. |
+| `pay_ranges[].max_cents` | The maximum advertised salary or target earnings expressed in cents of the specified currency. |
+| `questions[].label` | The display label for an application form prompt or field. |
+| `updated_at` | The ISO 8601 timestamp with timezone offset indicating when the posting was last modified. |
+
 ### Notes
 
+- Requests require either a direct job posting `url` or both `board_token` and `job_id`; providing both sets of parameters is not necessary.
+- Salary limits in `pay_ranges` are represented as integer cents rather than base currency units (for example, 27200000 equals 272,000 USD).
+- To find valid job IDs across an entire company board, use [greenhouse/jobs](/apis/greenhouse/jobs) or [greenhouse/search](/apis/greenhouse/search).
 - Data comes from Greenhouse and is returned as the source publishes it.
 
 ### Pricing

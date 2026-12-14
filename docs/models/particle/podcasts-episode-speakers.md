@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "particle/podcasts-episode-speakers", "id": "<id>"}'
+  -d '{"model": "particle/podcasts-episode-speakers", "id": "3YghED6frj1YbGrSP9GfGl"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('particle/podcasts-episode-speakers', {'id': '<id>'})
+result = SandBase().run('particle/podcasts-episode-speakers', {'id': '3YghED6frj1YbGrSP9GfGl'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("particle/podcasts-episode-speakers", {
-  "id": "<id>"
+  "id": "3YghED6frj1YbGrSP9GfGl"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "particle/podcasts-episode-speakers", sandbase.Params{
-	"id": "<id>",
+	"id": "3YghED6frj1YbGrSP9GfGl",
 })
 ```
 
@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/particle/podcasts-episode-speakers` w
 
 ## Details
 
-Identified speakers with their roles and speaking time. Everyone when limit is omitted.
+This API returns the identified speakers for a specific podcast episode, including their assigned role and cumulative speaking time. It requires an episode identifier or slug, with optional parameters to filter by role or paginate through large casts. When the limit parameter is omitted, it returns all identified speakers.
 
-### When to use
+### Use cases
 
-Use to find who was on an episode and in what role, with the person slug to follow into people/profile or people/guest. Ask for the advertiser role to see who voiced the sponsor reads.
+- Identify all hosts, guests, and panelists present on a specific podcast episode.
+- Track talk time and speaking duration distribution among participants in an interview.
+- Filter for advertiser roles to verify who read promotional segments or host-read ads.
+- Extract speaker names to query detailed background info using [particle/people-profile](/apis/particle/people-profile).
 
 ### Request
 
@@ -78,7 +81,7 @@ Use to find who was on an episode and in what role, with the person slug to foll
 curl -X POST "https://api.sandbase.ai/v1/api/particle/podcasts-episode-speakers" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"id": "<id>"}'
+  -d '{"id": "3YghED6frj1YbGrSP9GfGl"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -94,27 +97,36 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": [
     {
-      "association_id": "<association_id>",
-      "name": "<name>",
-      "role": "<role>",
-      "descriptor": "<descriptor>",
-      "description": "<description>",
-      "speaking_duration_seconds": 0,
-      "person": {},
-      "entity": {}
+      "name": "James",
+      "role": "HOST",
+      "speaking_duration_seconds": 848.566999856
     }
-  ]
+  ],
+  "has_more": false
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data` | List of speakers identified within the specified episode. |
+| `data[].name` | The identified display name of the speaker. |
+| `data[].role` | The role of the participant in the episode, such as HOST, GUEST, or ADVERTISER. |
+| `data[].speaking_duration_seconds` | Total active talk time for the speaker in seconds, represented as a decimal floating-point number. |
+| `has_more` | Boolean indicator that is true if additional pages of speakers are available. |
+
 ### Notes
 
+- The id field requires an episode ID or slug, such as an ID from [particle/podcasts-episodes-search](/apis/particle/podcasts-episodes-search); show slugs cannot be used.
+- The role parameter defaults to host,guest,panelist,correspondent; roles like advertiser, soundbite_speaker, narrator, and announcer must be explicitly requested.
+- Pagination uses an opaque cursor parameter, and you must pass the exact same filter arguments across paginated requests.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

@@ -2,13 +2,15 @@
 
 `eodhd/symbols-search` · data API · EODHD · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.2 per call · **Modes:** sync
+**Price:** about $0.2 per call · **Modes:** sync
 
 Resolve a company name, ticker, or ISIN to EODHD tickers, with exchange, type, country, currency, ISIN, primary-listing flag, and previous close.
 
 ## Pricing
 
-- **$0.2 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.2)`
 
 ## Call it
 
@@ -64,11 +66,14 @@ Same call via the path form: `POST /v1/api/eodhd/symbols-search` with the body a
 
 ## Details
 
-Matches ranked by popularity. Code plus Exchange is the ticker other routes take. An empty list is still billed.
+This API searches active financial instruments and returns matching symbols ranked by popularity, alongside their exchange, asset type, ISIN, currency, and previous close price. It requires a search query containing a ticker symbol, company name, or ISIN, and supports optional filtering by exchange, asset type, and result limit.
 
-### When to use
+### Use cases
 
-Resolve a company name, ticker, or ISIN to EODHD tickers, with exchange, type, country, currency, ISIN, primary-listing flag, and previous close. Searches active tickers only. A successful call costs 10 Firecrawl credits even when nothing matches. Join Code and Exchange as CODE.EXCHANGE for fundamentals/company, prices/eod, and corporate-actions.
+- Resolve a company name or ISIN to its canonical exchange ticker symbol for downstream data fetching.
+- Identify the primary exchange listing for companies traded across multiple international venues.
+- Power symbol autocompletion and search inputs within portfolio or market analysis interfaces.
+- Verify the trading currency and asset classification of an unfamiliar ticker symbol.
 
 ### Request
 
@@ -92,27 +97,46 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 [
   {
-    "Code": "<Code>",
-    "Exchange": "<Exchange>",
-    "Name": "<Name>",
-    "Type": "<Type>",
-    "Country": "<Country>",
-    "Currency": "<Currency>",
-    "ISIN": "<ISIN>",
-    "isPrimary": false,
-    "previousClose": 0,
-    "previousCloseDate": "<previousCloseDate>"
+    "Code": "AAPL",
+    "Country": "USA",
+    "Currency": "USD",
+    "Exchange": "US",
+    "ISIN": "US0378331005",
+    "Name": "Apple Inc.",
+    "Type": "Common Stock",
+    "isPrimary": true,
+    "previousClose": 338.65,
+    "previousCloseDate": "2026-12-11"
   }
 ]
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `[].Code` | The trading symbol or ticker code for the security. |
+| `[].Exchange` | The exchange code where the security is traded, such as US or TO. |
+| `[].Name` | The full name or title of the security or company. |
+| `[].Type` | The asset class or security type, such as Common Stock. |
+| `[].Country` | The country where the listing exchange is located. |
+| `[].Currency` | The three-letter currency code used for pricing the asset. |
+| `[].ISIN` | The International Securities Identification Number assigned to the security. |
+| `[].isPrimary` | Boolean flag indicating whether this is the primary listing for the underlying company. |
+| `[].previousClose` | The closing price recorded on the previous trading session. |
+| `[].previousCloseDate` | The date of the previous trading session close in YYYY-MM-DD format. |
+
 ### Notes
 
+- Combine Code and Exchange into the format CODE.EXCHANGE (for example, AAPL.US) to query endpoints like [eodhd/prices-eod](/apis/eodhd/prices-eod) and [eodhd/fundamentals-company](/apis/eodhd/fundamentals-company).
+- Results only include active instruments; delisted securities are excluded.
+- The limit parameter accepts values from 1 to 50 and defaults to 15 when omitted.
+- If no symbols match the query criteria, the API returns an empty array.
 - Data comes from EODHD and is returned as the source publishes it.
 
 ### Pricing

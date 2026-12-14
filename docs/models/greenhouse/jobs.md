@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/greenhouse/jobs` with the body above 
 
 ## Details
 
-All open job posts on an employer's Greenhouse board from the public Job Board API (GET /v1/boards/<token>/jobs, unpaginated upstream), served in pages of per_page with an optional case-insensitive keyword filter over title and location applied by this program.
+Returns all active job listings from an employer's Greenhouse board, including job IDs, titles, locations, requisition numbers, and public URLs. Requests require either a board token slug or a direct Greenhouse job board URL, with optional pagination and client-side keyword filtering.
 
-### When to use
+### Use cases
 
-Start here with a board token to enumerate every opening with id, title, location, requisition id, dates and the public job URL. Pass next_page back as page. Use search for the board's own server-side keyword, department and office filters, and job for descriptions and application questions.
+- Enumerate all current openings for a specific company into an external job aggregator or internal tracking database.
+- Monitor an employer's board for newly published positions by sorting and checking publication dates.
+- Locate specific openings by filtering job titles and locations with keyword substrings.
+- Collect job IDs and public URLs to retrieve complete job descriptions and application questions using downstream endpoints.
 
 ### Request
 
@@ -75,7 +78,7 @@ Start here with a board token to enumerate every opening with id, title, locatio
 curl -X POST "https://api.sandbase.ai/v1/api/greenhouse/jobs" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"board_token": "discord"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -92,23 +95,23 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "board_token": "discord",
   "board_url": "https://job-boards.greenhouse.io/discord",
-  "count": 5,
+  "count": 28,
   "items": [
     {
-      "absolute_url": "https://job-boards.greenhouse.io/discord/jobs/8806482002",
+      "absolute_url": "https://job-boards.greenhouse.io/discord/jobs/8945798002",
       "application_deadline": null,
       "company_name": "Discord",
-      "first_published": "2026-09-15T12:52:11-04:00",
-      "id": 8806482002,
-      "internal_job_id": 6524134002,
+      "first_published": "2026-11-19T21:12:00-05:00",
+      "id": 8945798002,
+      "internal_job_id": 6585097002,
       "language": "en",
-      "location": "San Francisco Bay Area",
+      "location": "Los Angeles Metropolitan Area or New York City Metropolitan Area",
       "metadata": [
         {
           "id": 4105571002,
@@ -117,26 +120,45 @@ Example response published by the data provider, trimmed: lists keep their first
           "value_type": "multi_select"
         }
       ],
-      "requisition_id": "R-107406",
-      "title": "Commercial Policy Lead",
-      "updated_at": "2026-09-15T12:52:11-04:00"
+      "requisition_id": "R-107498",
+      "title": "Account Executive, Media & Entertainment",
+      "updated_at": "2026-12-08T14:53:31-05:00"
     }
   ],
   "keyword": null,
-  "matched": 47,
-  "next_page": 2,
-  "observed_at_ms": 1789866015936,
+  "matched": 28,
+  "next_page": null,
+  "observed_at_ms": 1797262238441,
   "page": 1,
-  "per_page": 5,
+  "per_page": 50,
   "source": "greenhouse.io",
   "source_url": "https://boards-api.greenhouse.io/v1/boards/discord/jobs",
-  "total": 47,
-  "total_pages": 10
+  "total": 28,
+  "total_pages": 1
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `board_token` | The unique slug identifying the employer's Greenhouse board. |
+| `items[].id` | The unique numeric identifier for the job post. |
+| `items[].title` | The published job post title. |
+| `items[].location` | The plain-text description of the job's office or geographical location. |
+| `items[].absolute_url` | The direct public web URL for the job posting on Greenhouse. |
+| `items[].requisition_id` | The internal reference code or requisition number assigned by the employer. |
+| `items[].first_published` | The ISO 8601 timestamp with timezone offset indicating when the job was first published. |
+| `items[].metadata[].name` | The label or field name for an employer-configured custom job metadata attribute. |
+| `total` | The total number of job listings available before filtering. |
+| `next_page` | The 1-based index of the next page of results, or null if on the final page. |
+
 ### Notes
 
+- You must provide exactly one of `board_token` or `url` to identify the target employer board.
+- Pagination is 1-based; pass the value of `next_page` into subsequent requests using the `page` parameter.
+- Keyword filtering is applied case-insensitively across the `title` and `location` fields.
+- To retrieve full job descriptions and application forms, query [greenhouse/job](/apis/greenhouse/job) with the specific job `id`, or use [greenhouse/search](/apis/greenhouse/search) for board-native department and office filtering.
 - Data comes from Greenhouse and is returned as the source publishes it.
 
 ### Pricing

@@ -70,11 +70,14 @@ Same call via the path form: `POST /v1/api/courtlistener/opinions-search-opinion
 
 ## Details
 
-Search published case law (opinions) from federal and state courts on CourtListener by full text, citation, case name, judge, docket number, court and filing date. Keyless: returns the newest 20 matching opinion clusters by filing date with cluster id, case name, court, date filed, a text snippet and the opinion page link; citations, cite counts and further pages need a CourtListener API token.
+This API searches published and unpublished court opinions across federal and state courts on CourtListener. Queries accept parameters including full-text keywords, party names, reporter citations, court identifiers, and filing date ranges. It returns the 20 most recent matching opinion clusters with metadata, excerpt snippets, and canonical opinion links.
 
-### When to use
+### Use cases
 
-Search published case law (opinions) from federal and state courts on CourtListener by full text, citation, case name, judge, docket number, court and filing date. Keyless: returns the newest 20 matching opinion clusters by filing date with cluster id, case name, court, date filed, a text snippet and the opinion page link; citations, cite counts and further pages need a CourtListener API token.
+- Find recent federal or state appellate decisions referencing a specific statute or case citation.
+- Monitor newly filed opinions from a specific court such as the U.S. Supreme Court.
+- Retrieve opinion cluster IDs and summary excerpts matching a named party or legal dispute.
+- Filter court opinions authored by or argued before a specific judge within a set date window.
 
 ### Request
 
@@ -82,7 +85,7 @@ Search published case law (opinions) from federal and state courts on CourtListe
 curl -X POST "https://api.sandbase.ai/v1/api/courtlistener/opinions-search-opinions" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"court": ["scotus"]}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -106,28 +109,28 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "count": 20,
   "count_approximate": true,
   "next_cursor": null,
-  "observed_at_ms": 1793628589000,
+  "observed_at_ms": 1797262492413,
   "previous_cursor": null,
   "results": [
     {
       "attorney": null,
-      "case_name": "1 Community Compact v. City of Fresno",
+      "case_name": "Salazar v. Paramount Global",
       "case_name_full": null,
       "citations": [],
       "cite_count": null,
-      "cluster_id": 10954924,
-      "court": "California Court of Appeal",
+      "cluster_id": 11423500,
+      "court": "Supreme Court of the United States",
       "court_citation_string": null,
       "court_id": null,
       "date_argued": null,
-      "date_filed": "2026-08-21",
+      "date_filed": "2026-12-09",
       "docket_id": null,
       "docket_number": null,
       "judge": null,
@@ -138,19 +141,36 @@ Example response published by the data provider, trimmed: lists keep their first
       "panel_names": [],
       "posture": null,
       "scdb_id": null,
-      "snippet": "Constitutions and City’s liability therefor (42 U.S.C. § 1983); (4) waste of public funds (Code Civ. Proc",
-      "source_url": "https://www.courtlistener.com/opinion/10954924/1-community-compact-v-city-of-fresno/",
+      "snippet": "(Slip Opinion) OCTOBER TERM, 2026 1 Syllabus NOTE: Where it is feasible, a syllabus (headnote) will be released, as is being done in connection with this cas...",
+      "source_url": "https://www.courtlistener.com/opinion/11423500/salazar-v-paramount-global/",
       "status": null,
       "syllabus": null
     }
   ],
   "returned": 20,
-  "source_url": "https://www.courtlistener.com/feed/search/?type=o&q=%2242+U.S.C.+%C2%A7+1983%22&court=cal+calctapp"
+  "source_url": "https://www.courtlistener.com/feed/search/?type=o&court=scotus"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | Estimated total number of matching opinion clusters found across the search. |
+| `count_approximate` | Boolean flag indicating whether the reported match count is an approximation. |
+| `results[].cluster_id` | Unique integer identifier for the opinion cluster on CourtListener. |
+| `results[].case_name` | Short title or caption of the legal case as a string. |
+| `results[].court` | Full display name of the court that issued the opinion. |
+| `results[].date_filed` | Filing date of the opinion formatted as YYYY-MM-DD. |
+| `results[].snippet` | Plain text excerpt from the opinion matching the search query or headnote. |
+| `results[].source_url` | Direct URL to view the full opinion cluster on CourtListener. |
+| `returned` | Integer count of opinion cluster records included in this response array. |
+
 ### Notes
 
+- Court filters must use exact CourtListener IDs (such as scotus or ca9) rather than state abbreviations or full names; use [courtlistener/courts-courts](/apis/courtlistener/courts-courts) to look up valid identifiers.
+- Filing date filters (filed_after and filed_before) require the YYYY-MM-DD format.
+- Keyless searches return up to 20 results sorted by newest matches first; cursor pagination and alternative sort orders are not supported without an authenticated token.
 - Data comes from CourtListener and is returned as the source publishes it.
 
 ### Pricing

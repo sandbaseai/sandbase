@@ -10,7 +10,7 @@ Search Oriane's indexed TikTok profiles, bios and follower counts.
 
 - Depends on parameters (`params.limit`).
 
-Formula: `output.data?.alexandria != nil ? 0.0 : (0.042 * Math.max(1.0, Math.min(200.0, (params.limit ?? 10) * 1.0)))`
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.042 * Math.max(1.0, Math.min(200.0, (output.data?.data?.results != nil ? len(output.data.data.results) : (params.limit ?? 10)) * 1.0)))`
 
 ## Call it
 
@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/oriane/tiktok-profiles-search` with t
 
 ## Details
 
-Indexed TikTok profiles. Fields depend on projection: basic identity, default adds bio, account counts and location, full adds language, public email and timestamps. Includes profileUrl.
+Oriane Tiktok Profiles Search queries an indexed database of TikTok accounts by handle, display name, or bio text. It returns account metadata, engagement counts, and aggregate metrics for the matching profiles. Requests require at least one search field such as handle, displayName, or bio.
 
-### When to use
+### Use cases
 
-Search Oriane's indexed TikTok profiles, bios and follower counts. Platform is fixed to TikTok. Coverage and freshness depend on the existing index; this is not a complete live feed. Results include profileUrl; an empty result does not trigger ingestion. Priced per returned row: 2 credits per returned row at basic projection, 21 at default, 42 at full. Limit is at most 100 and defaults to 10; a default search (10 rows, default projection) costs up to 210 credits. Empty results cost zero.
+- Locate a specific TikTok account by username to retrieve follower counts and profile links.
+- Find creator profiles matching specific niche keywords in their bio or display name.
+- Aggregate audience reach metrics across multiple TikTok accounts matching a search pattern.
+- Identify verified TikTok profiles within a specific industry or topic area.
 
 ### Request
 
@@ -77,7 +80,7 @@ Search Oriane's indexed TikTok profiles, bios and follower counts. Platform is f
 curl -X POST "https://api.sandbase.ai/v1/api/oriane/tiktok-profiles-search" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"handle": "nasa"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -96,59 +99,77 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": {
     "aggregations": {
-      "totalFollowersCount": 141200000,
-      "averageFollowersCount": 141200000,
-      "totalFollowingCount": 355,
-      "averageFollowingCount": 355,
-      "totalPostsCount": 474,
-      "averagePostsCount": 474,
-      "totalLikesCount": 1500000000,
-      "averageLikesCount": 1500000000
+      "averageFollowersCount": 2655539,
+      "averageFollowingCount": 23,
+      "averageLikesCount": 13231079,
+      "averagePostsCount": 73,
+      "totalFollowersCount": 2655539,
+      "totalFollowingCount": 23,
+      "totalLikesCount": 13231079,
+      "totalPostsCount": 73
     },
     "results": [
       {
-        "id": "prf_6ecc76267ab86ae0b3b76390ff6e",
-        "platform": "tiktok",
-        "handle": "mrbeast",
-        "displayName": "MrBeast",
-        "followersCount": 141200000,
-        "platformId": "6614519312189947909",
-        "profilePictureUrl": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/mrbeast/pfp.webp",
-        "bio": "Checkout My New Book!👇",
-        "bioLink": "http://themostdangerousgames.com",
+        "bio": "Making the seemingly impossible, possible.✨",
+        "bioLink": "https://go.nasa.gov/RomanPixels",
+        "displayName": "NASA",
+        "followersCount": 2655539,
+        "followingCount": 23,
+        "handle": "nasa",
+        "id": "prf_12f66ba2325eed3c9b60dcda4a5a",
         "isPrivate": false,
         "isVerified": true,
-        "postsCount": 474,
-        "likesCount": 1500000000,
-        "followingCount": 355,
-        "locationPlatformId": null,
+        "likesCount": 13231079,
         "locationCompleteAddress": null,
         "locationLatitude": null,
         "locationLongitude": null,
-        "profileUrl": "https://www.tiktok.com/@mrbeast"
+        "locationPlatformId": null,
+        "platform": "tiktok",
+        "platformId": "7664638705177150477",
+        "postsCount": 73,
+        "profilePictureUrl": "https://social-catalog-static.oriane.xyz/oriane-handles/tiktok/nasa/pfp.webp",
+        "profileUrl": "https://www.tiktok.com/@nasa"
       }
     ]
   },
   "metadata": {
+    "executionTime": 81,
     "pagination": {
+      "limit": 10,
       "offset": 0,
-      "limit": 1,
       "totalCount": 1
     },
-    "executionTime": 46,
-    "timestamp": 1794212660445
+    "timestamp": 1797263167555
   }
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data.aggregations.totalFollowersCount` | Combined total number of followers across all profiles matched by the query. |
+| `data.aggregations.averageLikesCount` | Average number of total likes across the profiles matched by the query. |
+| `data.results[].handle` | TikTok username without the leading @ symbol. |
+| `data.results[].displayName` | Public display name of the TikTok profile. |
+| `data.results[].followersCount` | Total count of accounts following this profile. |
+| `data.results[].isVerified` | Boolean indicating whether the TikTok account has a verified badge. |
+| `data.results[].profileUrl` | Direct canonical URL pointing to the user's TikTok profile page. |
+| `data.results[].postsCount` | Total number of videos published by the account. |
+| `metadata.pagination.totalCount` | Total number of matching profiles found in the index for the search criteria. |
+
 ### Notes
 
+- The handle search performs an exact, case-insensitive match returning at most one profile, and requires offset to be set to 0.
+- Results reflect pre-indexed data; searches that yield zero matches do not trigger background ingestion or index updates.
+- Pagination is controlled using limit (maximum of 100, default 10) and offset for displayName or bio queries.
+- For direct account fetches without keyword matching, use [oriane/tiktok-profile-lookup](/apis/oriane/tiktok-profile-lookup), or find content using [oriane/tiktok-posts-search](/apis/oriane/tiktok-posts-search).
 - Data comes from Oriane and is returned as the source publishes it.
 
 ### Pricing

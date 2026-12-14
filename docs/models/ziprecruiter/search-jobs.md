@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "ziprecruiter/search-jobs", "title": "Video Recorder - Remote"}'
+  -d '{"model": "ziprecruiter/search-jobs", "title": "Software Engineer"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('ziprecruiter/search-jobs', {'title': 'Video Recorder - Remote'})
+result = SandBase().run('ziprecruiter/search-jobs', {'title': 'Software Engineer'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("ziprecruiter/search-jobs", {
-  "title": "Video Recorder - Remote"
+  "title": "Software Engineer"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "ziprecruiter/search-jobs", sandbase.Params{
-	"title": "Video Recorder - Remote",
+	"title": "Software Engineer",
 })
 ```
 
@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/ziprecruiter/search-jobs` with the bo
 
 ## Details
 
-Search ZipRecruiter US jobs by title, optionally in a city ("Austin, TX"), one page of 20 job cards: listing key, jid, title, company, location, salary range (min/max, interval, annualized), employment and location types, benefits, posting/change times, snippet and the job detail URL. Without filters the cards come from the public /Jobs/<Title>/-in-<City>,<ST>[/<page>] directory page; with posted_within_days and/or min_annual_pay they come from the site's interactive search (/jobs-search?days=&refine_by_salary=) with those filters applied server-side. Sponsored placements are mixed in and page composition can vary between fetches.
+The ZipRecruiter Search Jobs API searches US job postings by title and optional city or state, returning batches of 20 job cards per page. Each result includes identifiers, company information, workplace and employment types, salary estimates, posting timestamps, and URLs. Queries require a job title and can be refined using location, posting recency, and minimum salary criteria.
 
-### When to use
+### Use cases
 
-Start here to find job detail URLs and company slugs; pass page=next_page to continue. Filter by posting date (posted_within_days) and annual salary floor (min_annual_pay); title and city/state select the page. Distance, employment-type and location-type filters are not exposed.
+- Discover job listings and extract job identifiers or URLs to fetch full descriptions via the job detail endpoint.
+- Track newly posted roles in specific metropolitan areas by filtering for vacancies posted within the last few days.
+- Find company URLs and hiring identifiers to cross-reference with organizational hiring pages.
+- Aggregate annualized compensation ranges for specific titles across target geographic markets.
 
 ### Request
 
@@ -78,7 +81,7 @@ Start here to find job detail URLs and company slugs; pass page=next_page to con
 curl -X POST "https://api.sandbase.ai/v1/api/ziprecruiter/search-jobs" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"title": "Video Recorder - Remote"}'
+  -d '{"location": "Austin, TX", "title": "Software Engineer"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -94,7 +97,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -102,45 +105,45 @@ Example response published by the data provider, trimmed: lists keep their first
     {
       "benefits": [],
       "company": {
-        "hiring_company_id": "5d34adfe",
-        "name": "YO AI Labs",
-        "uuid": "uYYdRDSTxdPeVltN904h8nYLw/o="
+        "hiring_company_id": "08cf4445",
+        "name": "Proto-Town",
+        "uuid": null
       },
-      "company_url": "https://www.ziprecruiter.com/co/YO-AI-Labs/Jobs",
+      "company_url": "https://www.ziprecruiter.com/co/Proto-Town/Jobs",
       "employment_types": [
         "full_time"
       ],
-      "is_new": true,
-      "jid": "0c13727504b8adf8",
-      "listing_key": "OuyXsZPwT-kwogSAbq7rVA",
+      "is_new": false,
+      "jid": "6154592f19d8b6e6",
+      "listing_key": "0K-iUg00uOZAd9B5FdtGJw",
       "location": {
-        "city": "Austin",
+        "city": "Lockhart",
         "country_code": "US",
-        "display_name": "Austin, TX US",
+        "display_name": "Lockhart, TX US 78644",
         "state_code": "TX"
       },
       "location_types": [
-        "remote"
+        "in_person"
       ],
       "pay": {
         "currency": "USD",
-        "interval": "hour",
-        "max": 100,
-        "max_annual": 200000,
-        "min": 50,
-        "min_annual": 100000,
-        "source": "provided",
-        "text": "$50 - $100/hr"
+        "interval": "year",
+        "max": 119500,
+        "max_annual": 119500,
+        "min": 82700,
+        "min_annual": 82700,
+        "source": "missing",
+        "text": null
       },
-      "posted_at_utc": "2026-09-19T21:27:19Z",
-      "short_description": "Full-Stack Software Engineer Location: Global, Fully Remote Job Type: Contractor | ~15 hours/week Schedule: Flexible We're looking for experienced Full-Stack...",
-      "title": "Sr. Full-Stack Software Engineer - Remote",
-      "updated_at": "2026-09-19T21:29:34.105947855Z",
-      "url": "https://www.ziprecruiter.com/c/YO-AI-Labs/Job/Sr.-Full-Stack-Software-Engineer-Remote/-in-Austin,TX?jid=0c13727504b8adf8"
+      "posted_at_utc": "2026-05-21T19:17:53Z",
+      "short_description": "Help us buildout the OS of Proto-Town",
+      "title": "Software",
+      "updated_at": "2026-12-12T20:14:18.463515093Z",
+      "url": "https://www.ziprecruiter.com/c/Proto-Town/Job/Software/-in-Lockhart,TX?jid=6154592f19d8b6e6"
     }
   ],
   "next_page": 2,
-  "observed_at_ms": 1789907482389,
+  "observed_at_ms": 1797262577477,
   "page": 1,
   "query": {
     "country": "US",
@@ -148,12 +151,31 @@ Example response published by the data provider, trimmed: lists keep their first
     "title": "Software Engineer"
   },
   "source_url": "https://www.ziprecruiter.com/Jobs/Software-Engineer/-in-Austin,TX",
-  "total_listings": 472
+  "total_listings": 609
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `jobs[].jid` | Unique alphanumeric identifier for the specific job posting. |
+| `jobs[].listing_key` | Unique listing key used internally by ZipRecruiter to track the card. |
+| `jobs[].company.name` | Name of the organization advertising the position. |
+| `jobs[].location.display_name` | Formatted geographic location string, usually including city, state, country code, and sometimes postal code. |
+| `jobs[].pay.min_annual` | Estimated or stated minimum annual pay normalized to USD per year. |
+| `jobs[].pay.max_annual` | Estimated or stated maximum annual pay normalized to USD per year. |
+| `jobs[].posted_at_utc` | Timestamp indicating when the job was posted, in ISO 8601 UTC format. |
+| `jobs[].url` | Direct URL to view the job posting details on ZipRecruiter. |
+| `next_page` | Page number to provide in the subsequent request to retrieve the next set of 20 results, or null if no further pages exist. |
+| `total_listings` | Total number of job listings found that match the search query. |
+
 ### Notes
 
+- Results return 20 listings per page; pass the returned `next_page` integer into `page` to advance through the result set.
+- Specifying `posted_within_days` or `min_annual_pay` switches the query from standard directory listings to the interactive search engine.
+- Sponsored postings are interspersed within the `jobs` array, meaning listing order and composition may change between repeated requests.
+- Use identifiers or listing URLs returned here to retrieve complete posting descriptions using [ziprecruiter/job](/apis/ziprecruiter/job), or explore other vacancies by employer using [ziprecruiter/company-jobs](/apis/ziprecruiter/company-jobs).
 - Data comes from ZipRecruiter and is returned as the source publishes it.
 
 ### Pricing

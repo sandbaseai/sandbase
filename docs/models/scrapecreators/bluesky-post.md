@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/scrapecreators/bluesky-post` with the
 
 ## Details
 
-One object. Fields are the vendor's own; vendor account fields are omitted.
+This API retrieves data for an individual Bluesky post using its URL. It returns post information including the record text, author metadata, media embeds, and engagement metrics such as reply, repost, like, and quote counts. Requests require a JSON payload specifying the post URL.
 
-### When to use
+### Use cases
 
-Fetches a single Bluesky post by URL, returning the post's record text, author info, embed content, replyCount, repostCount, likeCount, and quoteCount. 1 Firecrawl credits when ScrapeCreators charges its 1 credit; a cache hit or an uncharged empty page costs nothing.
+- Track engagement metrics like repost and like counts on specific Bluesky announcements over time.
+- Archive post text and media embed metadata from Bluesky for compliance or record-keeping.
+- Extract author profile details and post text to monitor brand mentions and sentiment.
+- Enrich social listening pipelines with engagement stats from individual Bluesky publications.
 
 ### Request
 
@@ -96,8 +99,17 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `success` | Boolean indicating whether the post retrieval was successful. |
+
 ### Notes
 
+- The request body requires a valid Bluesky post URL passed in the url parameter.
+- The endpoint returns data for a single post and does not use pagination.
+- To retrieve an account's recent post feed instead of a single post, use [scrapecreators/bluesky-user-posts](/apis/scrapecreators/bluesky-user-posts).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

@@ -16,7 +16,7 @@ Call 6 ZipRecruiter endpoints through SandBase with one API key: no separate acc
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "ziprecruiter/company-jobs", "company_slug": "YO-AI-Labs", "location": "Austin, TX"}'
+  -d '{"model": "ziprecruiter/company-jobs", "company_slug": "Walmart", "location": "Austin, TX"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

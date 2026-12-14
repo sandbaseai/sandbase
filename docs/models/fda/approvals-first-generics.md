@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/fda/approvals-first-generics` with th
 
 ## Details
 
-List CDER's first generic drug approvals for one calendar year (2016 on), from FDA's First Generic Drug Approvals page for that year: ANDA number, generic name, ANDA applicant, brand (reference) product with its application number where FDA links it, approval date and indication. Newest approval first.
+This API returns the FDA Center for Drug Evaluation and Research (CDER) list of first generic drug approvals for a given calendar year from 2016 onward. It provides details including the Abbreviated New Drug Application (ANDA) number, applicant name, generic and brand product names, approval date, and therapeutic indication. Requests query a single year at a time and support filtering by applicant or keyword matching.
 
-### When to use
+### Use cases
 
-Loss of exclusivity in practice: when the first generic of a brand was approved and by whom. One year per call, default the current year. Use paragraph_iv_certifications for patent challenges still pending, drug_applications for every ANDA, and novel_drug_approvals for new drugs.
+- Identify when a brand-name drug first lost market exclusivity to a generic competitor.
+- Track which pharmaceutical manufacturers are securing the earliest generic market entrants.
+- Monitor annual CDER generic approval milestones for competitive intelligence and pipeline analysis.
+- Correlate reference brand NDA numbers with newly approved generic ANDA filings.
 
 ### Request
 
@@ -123,8 +126,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `approvals[].anda_number` | The Abbreviated New Drug Application identifier assigned by the FDA as a numeric string. |
+| `approvals[].applicant` | The pharmaceutical company or sponsor holding the generic drug approval. |
+| `approvals[].approval_date` | The date the FDA granted approval for the generic drug, formatted as YYYY-MM-DD. |
+| `approvals[].brand_application_number` | The reference listed drug's FDA application number, when available. |
+| `approvals[].brand_name` | The commercial brand name and dosage form of the reference listed product. |
+| `approvals[].generic_name` | The active ingredient generic name and dosage form of the approved product. |
+| `approvals[].indication` | The approved medical condition or therapeutic use for the generic drug. |
+| `total_matching` | The total number of first generic drug approvals matching the query for the specified year. |
+| `year` | The calendar year of approvals returned, from 2016 to the current year. |
+
 ### Notes
 
+- Queries accept one calendar year at a time between 2016 and the current year, defaulting to the current year when omitted.
+- Pagination uses `skip` and `limit`, with the response returning `next_skip` when additional records exist.
+- To track patent litigation preceding generic entry, check [fda/patent-challenges-paragraph-iv-certifications](/apis/fda/patent-challenges-paragraph-iv-certifications), or see [fda/records-drug-applications](/apis/fda/records-drug-applications) for comprehensive ANDA filings.
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

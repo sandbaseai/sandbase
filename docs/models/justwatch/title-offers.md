@@ -67,11 +67,14 @@ Same call via the path form: `POST /v1/api/justwatch/title-offers` with the body
 
 ## Details
 
-Streaming, rental and buy offers for one title in one or several countries in a single call, with the title's IMDb/TMDB ids. Address the title by JustWatch id, justwatch.com URL, or by an IMDb/TMDB id confirmed against a title search.
+The JustWatch Title Offers API returns streaming, rental, purchase, and theatrical availability for a single movie, show, season, or episode across one or multiple countries in a single request. It identifies titles using a native JustWatch ID, a justwatch.com URL, or an IMDb/TMDB ID combined with a search query. The response includes direct streaming URLs, pricing, video quality, provider details, and external platform IDs.
 
-### When to use
+### Use cases
 
-The issue's core question: where can this movie or show be watched, per country. Pass `countries` for a multi-market comparison; one request serves every market.
+- Displaying real-time streaming, rental, and purchase links on a movie or TV show detail page.
+- Comparing regional streaming platform availability and subscription requirements across multiple countries.
+- Monitoring digital rental and purchase price changes for a specific title across different video stores.
+- Linking external media catalogs by mapping IMDb or TMDB identifiers to active provider playback links.
 
 ### Request
 
@@ -79,7 +82,7 @@ The issue's core question: where can this movie or show be watched, per country.
 curl -X POST "https://api.sandbase.ai/v1/api/justwatch/title-offers" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"title_id": "tm92641"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -100,37 +103,37 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "countries": [
     {
       "country": "US",
-      "max_offer_updated_at": "2026-10-02T22:21:35.278213Z",
-      "offer_count": 25,
+      "max_offer_updated_at": "2026-12-14T14:33:09.430931Z",
+      "offer_count": 30,
       "offers": [
         {
-          "available_from": "2022-01-01T05:00:00Z",
+          "available_from": null,
           "available_to": null,
           "country": "US",
           "currency": "USD",
-          "date_created": "2022-09-16",
+          "date_created": "2026-12-01",
           "element_count": 0,
-          "id": "b2Z8dG05MjY0MTpVUzpzb2Q6cmVudDpoZA==",
-          "monetization_type": "RENT",
+          "id": "b2Z8dG05MjY0MTpVUzp2aXg6YWRzOmhk",
+          "monetization_type": "ADS",
           "presentation_type": "HD",
           "provider": {
-            "clear_name": "Spectrum On Demand",
-            "icon_url": "https://images.justwatch.com/icon/305635208/s100/spectrumondemand.jpeg",
-            "package_id": 486,
-            "short_name": "sod",
-            "slug": "spectrum-on-demand",
-            "technical_name": "spectrumondemand"
+            "clear_name": "VIX ",
+            "icon_url": "https://images.justwatch.com/icon/306191612/s100/vixtv.jpeg",
+            "package_id": 457,
+            "short_name": "vix",
+            "slug": "vix",
+            "technical_name": "vixtv"
           },
-          "retail_price": "$3.99",
-          "retail_price_value": 3.99,
-          "url": "https://ondemand.spectrum.net/movies/7825626/inception/"
+          "retail_price": null,
+          "retail_price_value": null,
+          "url": "https://vix.com/es-es/detail/video-4943327"
         }
       ]
     }
@@ -146,7 +149,7 @@ Example response published by the data provider, trimmed: lists keep their first
   "language": "en",
   "object_id": 92641,
   "object_type": "MOVIE",
-  "observed_at_ms": 1790980399052,
+  "observed_at_ms": 1797263010787,
   "original_release_year": 2010,
   "poster_url": "https://images.justwatch.com/poster/302449148/s332/inception.jpg",
   "season_number": null,
@@ -156,8 +159,25 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `id` | The JustWatch node identifier for the media item, prefixed with node types such as 'tm' for movies or 'ts' for TV shows. |
+| `title` | The localized title of the movie, series, season, or episode. |
+| `external_ids.imdb_id` | The title's IMDb identifier, formatted with the 'tt' prefix. |
+| `countries[].country` | The two-letter ISO country code for which the nested offers apply. |
+| `countries[].offers[].monetization_type` | The access model required to view the title, such as 'FLATRATE', 'RENT', 'BUY', 'ADS', or 'CINEMA'. |
+| `countries[].offers[].presentation_type` | The video resolution or presentation format of the offer, such as 'HD', 'SD', or '4K'. |
+| `countries[].offers[].retail_price_value` | The numerical retail price for renting or purchasing the title, expressed in the local currency. |
+| `countries[].offers[].url` | The direct deep link to the title on the streaming service or digital store. |
+| `countries[].offers[].provider.clear_name` | The human-readable brand name of the streaming or retail platform. |
+
 ### Notes
 
+- Direct lookup by `imdb_id` or `tmdb_id` requires providing the `query` parameter containing the title text to verify the match against search results.
+- Setting `all_variants` to `false` returns only the highest quality stream per provider and monetization type, while `true` lists every available resolution tier.
+- To resolve unknown title IDs before requesting offers, find titles using [justwatch/search-titles](/apis/justwatch/search-titles) or retrieve full catalog metadata using [justwatch/title-detail](/apis/justwatch/title-detail).
 - Data comes from JustWatch and is returned as the source publishes it.
 
 ### Pricing

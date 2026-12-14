@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/github/releases` with the body above 
 
 ## Details
 
-One page of a repository's releases, newest first, including pre-releases and drafts visible to the public, each with tag, name, notes body, post date and assets. Paginate with page/per_page; has_next says whether another page exists.
+Returns a paginated list of public releases for a GitHub repository in reverse chronological order, including drafts and pre-releases. Each entry contains metadata such as tag names, release notes, timestamps, author details, and binary download URLs. Requests require either a repository identifier via `repo` (optionally split with `owner`) or a complete GitHub repository `url`.
 
-### When to use
+### Use cases
 
-One page of a repository's releases, newest first, including pre-releases and drafts visible to the public, each with tag, name, notes body, post date and assets. Paginate with page/per_page; has_next says whether another page exists.
+- Tracking software update logs and release notes across third-party dependencies.
+- Auditing changelogs for breaking changes or newly introduced features over time.
+- Retrieving source code archive links and downloadable assets for specific release tags.
+- Checking whether recent releases are flagged as pre-release versions or stable builds.
 
 ### Request
 
@@ -75,7 +78,7 @@ One page of a repository's releases, newest first, including pre-releases and dr
 curl -X POST "https://api.sandbase.ai/v1/api/github/releases" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"repo": "firecrawl/firecrawl"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -92,16 +95,16 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 3,
+  "count": 30,
   "has_next": true,
   "next_page": 2,
-  "observed_at_ms": 1789441357759,
+  "observed_at_ms": 1797262173633,
   "page": 1,
-  "per_page": 3,
+  "per_page": 30,
   "releases": [
     {
       "assets": [],
@@ -133,8 +136,26 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of release records returned in the current response page. |
+| `has_next` | Boolean indicator showing whether another page of releases is available. |
+| `next_page` | The page number to pass in the next request to fetch the subsequent set of releases. |
+| `releases[].id` | The unique numerical identifier for the release. |
+| `releases[].tag_name` | The Git tag name associated with the release. |
+| `releases[].body` | The markdown or text contents of the release notes. |
+| `releases[].published_at` | The ISO 8601 UTC timestamp when the release was published. |
+| `releases[].prerelease` | Boolean indicating whether the release is marked as a pre-release version. |
+| `releases[].author.login` | The GitHub username of the account that created the release. |
+| `releases[].tarball_url` | The URL to download the repository source code tar archive for this release. |
+
 ### Notes
 
+- Specify the target repository using either a combined `repo` path like `owner/name`, individual `owner` and `repo` fields, or a full GitHub `url`.
+- Pagination is 1-based and controlled using `page` and `per_page`; check `has_next` or `next_page` to continue fetching subsequent records.
+- If you only need the single most recent stable release rather than historical pages, use [github/latest-release](/apis/github/latest-release).
 - Data comes from GitHub and is returned as the source publishes it.
 
 ### Pricing

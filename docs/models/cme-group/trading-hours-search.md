@@ -73,11 +73,14 @@ Same call via the path form: `POST /v1/api/cme-group/trading-hours-search` with 
 
 ## Details
 
-List CME products (futures and options, all exchanges) with their Globex trading-hours events over a calendar-date window, filtered by name/code substring, Futures/Options, exchange, asset class and sub-group, and sorted by CME's most-active rank or by name; paged with page / page_size. Each product carries the same per-day event schedule as trading_hours_by_product. Use the three-day holiday window (start_period..end_period from trading_hours_holidays) to see holiday hours across a market segment.
+This API returns CME Group futures and options contracts along with their Globex trading-hour event schedules for a specified calendar-date window. It requires a starting date in YYYY-MM-DD format and supports filtering by query text, exchange, asset class, sub-group, and product type. The response includes paginated product details, Globex ticker symbols, and per-day schedules for session events like preopen and open times.
 
-### When to use
+### Use cases
 
-To find CME products (including options, which product_search omits) and their trading hours for a date window in one call, or to discover product ids for trading_hours_by_product.
+- Checking session open and preopen hours across active contracts for a specific trading day.
+- Discovering CME product IDs for options contracts that are omitted from general product search endpoints.
+- Auditing modified holiday trading schedules across an entire exchange or asset class.
+- Retrieving official contract specification URLs and Globex symbols for market data setup.
 
 ### Request
 
@@ -159,8 +162,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `products[].product_id` | Internal CME numeric identifier for the product. |
+| `products[].name` | Full descriptive name of the futures or options contract. |
+| `products[].globex` | Product ticker symbol traded on the CME Globex platform. |
+| `products[].cleared_as` | Clearing classification of the instrument, such as Futures or Options. |
+| `products[].schedules[].event_date` | Calendar date of the trading session schedule in YYYY-MM-DD format. |
+| `products[].schedules[].events[].type` | Type of trading session event, such as preopen or open. |
+| `products[].schedules[].events[].at` | ISO 8601 timestamp with timezone offset indicating when the event occurs. |
+| `products[].schedules[].events[].trading_date` | Trade date to which transactions during this session are credited (YYYY-MM-DD). |
+| `timezone` | Market reference timezone for the event schedules, typically America/Chicago. |
+| `total` | Total number of products matching the request filters across all pages. |
+
 ### Notes
 
+- Dates must be provided as YYYY-MM-DD strings; `to` defaults to `from` and can span up to 366 days past `from`.
+- Results are paginated using `page` and `page_size`, with `next_page` showing the next page number or null when at the end.
+- To obtain valid values for `asset_class_id`, `sub_group_id`, and holiday date windows, query [cme-group/trading-hours-holidays](/apis/cme-group/trading-hours-holidays).
+- Once a `product_id` is discovered, you can pull detailed product-specific schedules via [cme-group/trading-hours-by-product](/apis/cme-group/trading-hours-by-product).
 - Data comes from CME Group and is returned as the source publishes it.
 
 ### Pricing

@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/ikea/availability` with the body abov
 
 ## Details
 
-Per-store stock and home-delivery or click-and-collect availability of an IKEA article in any IKEA market on www.ikea.com, with store names, quantities and restock dates. Pass a product URL (www.ikea.com or a regional domain), or country and article_number; an optional postcode adds the delivery price and delivery dates IKEA quotes for it.
+The IKEA Availability API returns store-level stock quantities, restock schedules, and home delivery or click-and-collect options for IKEA products worldwide. It accepts either a direct IKEA product URL or a combination of a two-letter country code and an article number. Supplying an optional postal code also retrieves location-specific delivery pricing and scheduled delivery windows.
 
-### When to use
+### Use cases
 
-Per-store stock and home-delivery or click-and-collect availability of an IKEA article in any IKEA market on www.ikea.com, with store names, quantities and restock dates. Pass a product URL (www.ikea.com or a regional domain), or country and article_number; an optional postcode adds the delivery price and delivery dates IKEA quotes for it.
+- Check real-time in-store stock levels and physical inventory counts across regional retail locations.
+- Verify click-and-collect or home delivery eligibility and estimated delivery dates for a specific postal code.
+- Monitor out-of-stock items and upcoming restock dates across multiple stores.
+- Display localized stock statuses alongside product listings sourced via [ikea/variants](/apis/ikea/variants).
 
 ### Request
 
@@ -75,7 +78,7 @@ Per-store stock and home-delivery or click-and-collect availability of an IKEA a
 curl -X POST "https://api.sandbase.ai/v1/api/ikea/availability" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"url": "https://www.ikea.com/us/en/p/billy-bookcase-white-20522046/"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -92,11 +95,11 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "article_number": "00263850",
+  "article_number": "20522046",
   "complete": true,
   "continuation": null,
   "delivery_availability": {
@@ -112,32 +115,50 @@ Example response published by the data provider, trimmed: lists keep their first
     "postcode": null,
     "stock_status": "HIGH_IN_STOCK"
   },
-  "language": "nl",
-  "market": "NL",
-  "observed_at_ms": 1793276529997,
+  "language": "en",
+  "market": "US",
+  "observed_at_ms": 1797262585744,
   "postcode": null,
   "records": [
     {
       "available_for_cash_carry": true,
       "available_for_click_collect": true,
-      "city": "Son",
+      "city": "Canton",
       "in_range": true,
-      "quantity": 92,
+      "quantity": 354,
       "restock_earliest_date": null,
       "restock_latest_date": null,
       "restock_quantity": null,
       "stock_status": "HIGH_IN_STOCK",
-      "store_id": "087",
-      "store_name": "IKEA Eindhoven",
-      "updated_at": "2026-10-29T11:51:36.000Z"
+      "store_id": "026",
+      "store_name": "IKEA Detroit - Canton",
+      "updated_at": "2026-12-14T15:32:44.000Z"
     }
   ],
-  "source_url": "https://api.salesitem.ingka.com/availabilities/ru/nl?itemNos=00263850&expand=StoresList,Restocks,SalesLocations"
+  "source_url": "https://api.salesitem.ingka.com/availabilities/ru/us?itemNos=20522046&expand=StoresList,Restocks,SalesLocations"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `article_number` | The standard 8-digit IKEA item identifier without punctuation. |
+| `delivery_availability.available_for_home_delivery` | A boolean indicating whether the item can be delivered directly to a home address. |
+| `delivery_availability.stock_status` | A categorical inventory indicator for fulfillment, such as HIGH_IN_STOCK. |
+| `records[].store_id` | The internal numeric or string identifier for the retail store location. |
+| `records[].store_name` | The official display name of the IKEA store location. |
+| `records[].quantity` | The exact number of physical units available in stock at the specified store. |
+| `records[].available_for_cash_carry` | A boolean indicating whether customers can purchase and take the item immediately in-store. |
+| `records[].restock_earliest_date` | The earliest estimated date when new inventory is expected to arrive at the store. |
+| `records[].updated_at` | The ISO 8601 timestamp representing the last time the store's inventory record was refreshed. |
+
 ### Notes
 
+- Queries require either a canonical product `url` or a combination of `country` and `article_number`.
+- Article numbers accept unformatted strings (e.g., 20522046), dot-separated numbers (e.g., 002.638.50), or combination identifiers prefixed with 's'.
+- Delivery pricing and delivery date ranges remain null unless an optional `postcode` parameter is provided in the request.
+- Use [ikea/discover](/apis/ikea/discover) to identify product URLs and article numbers before checking local availability.
 - Data comes from IKEA and is returned as the source publishes it.
 
 ### Pricing

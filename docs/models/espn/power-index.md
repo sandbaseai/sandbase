@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "espn/power-index", "league": "not_found", "sport": "hockey"}'
+  -d '{"model": "espn/power-index", "league": "mens-college-basketball", "sport": "basketball"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('espn/power-index', {'league': 'not_found', 'sport': 'hockey'})
+result = SandBase().run('espn/power-index', {'league': 'mens-college-basketball', 'sport': 'basketball'})
 print(result["outputs"])
 ```
 
@@ -39,8 +39,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("espn/power-index", {
-  "league": "not_found",
-  "sport": "hockey"
+  "league": "mens-college-basketball",
+  "sport": "basketball"
 });
 console.log(result.outputs);
 ```
@@ -50,8 +50,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "espn/power-index", sandbase.Params{
-	"league": "not_found",
-	"sport": "hockey",
+	"league": "mens-college-basketball",
+	"sport": "basketball",
 })
 ```
 
@@ -72,11 +72,14 @@ Same call via the path form: `POST /v1/api/espn/power-index` with the body above
 
 ## Details
 
-ESPN's power index (BPI for men's college basketball, FPI for college football and the NFL) from `site.web.api.espn.com/apis/fitt/v3/sports/{sport}/{league}/powerindex`: ratings, projected records, strength of schedule and ESPN's simulation probabilities, one row per team, columns driven by the response's own glossary (`categories[].columns`). Men's college basketball exposes `bpi` (rating, rank, projected W-L, chance to win the conference), `resume` (SOR rank, projected NCAA tournament seed and S-curve position once the season is under way) and `tournament` (seed, region, chance to reach each round and win the title; populated from Selection Sunday on, `null` before). Football exposes `probmakeplayoffs`, `probwinconf`, `probwintitle` etc. ESPN posts no direct 'chance to make the NCAA tournament' column for basketball: `resume.projectedtournamentseed` / `projectedtournamentorder` (null = outside ESPN's projected field) is the closest signal. Supports page/limit, a `conference` group filter, ESPN sort keys and a one-team lookup by `team_id`. Unsupported leagues (womens-college-basketball, nba, ...) are `not_found`.
+The ESPN Power Index API returns quantitative team performance metrics, including predictive power ratings, strength of record, projected seeds, and simulation probabilities. It requires the `sport` and `league` parameters, with support for men's college basketball, college football, and the NFL. Optional parameters allow filtering by conference, targeting a single team, sorting by specific metrics, or paginating through the league table.
 
-### When to use
+### Use cases
 
-Read ESPN's BPI/FPI rating, projected record, projected tournament seed/S-curve position, playoff and title probabilities for a league or one team; the quantitative 'how good / how likely' question `team` and `standings` cannot answer.
+- Retrieve Division I men's basketball BPI ratings and strength of record (SOR) rankings across the nation.
+- Evaluate projected NCAA tournament seeding and S-curve positions for an individual basketball program.
+- Inspect college football and NFL playoff or conference title probabilities using FPI projections.
+- Filter team power ratings and predictive rankings by specific conference identifiers.
 
 ### Request
 
@@ -84,7 +87,7 @@ Read ESPN's BPI/FPI rating, projected record, projected tournament seed/S-curve 
 curl -X POST "https://api.sandbase.ai/v1/api/espn/power-index" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"league": "not_found", "sport": "hockey"}'
+  -d '{"league": "mens-college-basketball", "sport": "basketball"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -104,7 +107,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -130,15 +133,15 @@ Example response published by the data provider, trimmed: lists keep their first
     "type_name": "Regular Season",
     "year": 2027
   },
-  "last_updated": "2026-11-17T09:08Z",
+  "last_updated": "2026-12-14T09:08Z",
   "league": "mens-college-basketball",
-  "next_page": null,
-  "observed_at_ms": 1794927212418,
+  "next_page": 2,
+  "observed_at_ms": 1797262454410,
   "pagination": {
     "count": 365,
-    "limit": 400,
+    "limit": 50,
     "page": 1,
-    "pages": 1
+    "pages": 8
   },
   "requested_season": {
     "display_name": "2026-27",
@@ -155,23 +158,23 @@ Example response published by the data provider, trimmed: lists keep their first
   "sport": "basketball",
   "teams": [
     {
-      "abbreviation": "USC",
+      "abbreviation": "ILL",
       "categories": [
         {
           "display_name": "BPI",
           "name": "bpi",
           "stats": [
             {
-              "display": "14.8",
+              "display": "28.4",
               "display_name": "BPI",
               "name": "bpi",
-              "rank": "23rd",
-              "value": 14.8158
+              "rank": "1st",
+              "value": 28.3701
             }
           ]
         }
       ],
-      "display_name": "USC Trojans",
+      "display_name": "Illinois Fighting Illini",
       "group": {
         "abbreviation": "big10",
         "id": "7",
@@ -180,32 +183,49 @@ Example response published by the data provider, trimmed: lists keep their first
         "parent_id": "50",
         "short_name": "Big Ten"
       },
-      "name": "Trojans",
-      "nickname": "USC",
+      "name": "Fighting Illini",
+      "nickname": "Illinois",
       "polls": [
         {
-          "current": 18,
+          "current": 2,
           "name": "AP Top 25",
-          "points": 341,
-          "previous": 21,
+          "points": 1420,
+          "previous": 4,
           "short_name": "AP Poll",
           "type": "ap"
         }
       ],
-      "rank": 23,
-      "rank_display": "23",
-      "short_display_name": "USC",
-      "slug": "usc-trojans",
-      "team_id": "30",
-      "uid": "s:40~l:41~t:30",
-      "url": "https://www.espn.com/mens-college-basketball/team/_/id/30/usc-trojans"
+      "rank": 1,
+      "rank_display": "1",
+      "short_display_name": "Illinois",
+      "slug": "illinois-fighting-illini",
+      "team_id": "356",
+      "uid": "s:40~l:41~t:356",
+      "url": "https://www.espn.com/mens-college-basketball/team/_/id/356/illinois-fighting-illini"
     }
   ]
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `categories[].columns[].name` | Identifier code for a metric column, such as bpi, sorrank, or projectedtournamentseed. |
+| `teams[].team_id` | Unique ESPN identifier string for the team. |
+| `teams[].display_name` | Full team name, including school or city name and mascot. |
+| `teams[].rank` | Overall ranking integer for the team under the applied sorting metric. |
+| `teams[].categories[].stats[].value` | Numeric value or null representation for the specific rating, rank, or probability metric. |
+| `teams[].group.name` | Full display name of the conference or division to which the team belongs. |
+| `teams[].polls[].current` | Current numeric rank of the team in human polls such as the AP Top 25 or Coaches Poll. |
+| `pagination.count` | Total count of teams matching the requested league and conference parameters. |
+
 ### Notes
 
+- Supported league slugs are restricted to `mens-college-basketball` (BPI), `college-football` (FPI), and `nfl` (FPI); unsupported leagues return a `not_found` status.
+- The `team_id` parameter returns a single team's data but cannot be combined with `page` or `limit` parameters.
+- Men's college basketball `tournament` category metrics (such as seed, region, and round probabilities) remain null until Selection Sunday.
+- For basic team rosters, records, and metadata, use [espn/team](/apis/espn/team).
 - Data comes from ESPN and is returned as the source publishes it.
 
 ### Pricing

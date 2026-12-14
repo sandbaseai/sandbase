@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "espn/player-season-stats", "athlete_id": "5080172", "league": "mens-college-basketball"}'
+  -d '{"model": "espn/player-season-stats", "athlete_id": "142200", "league": "ger.1"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('espn/player-season-stats', {'athlete_id': '5080172', 'league': 'mens-college-basketball'})
+result = SandBase().run('espn/player-season-stats', {'athlete_id': '142200', 'league': 'ger.1'})
 print(result["outputs"])
 ```
 
@@ -39,8 +39,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("espn/player-season-stats", {
-  "athlete_id": "5080172",
-  "league": "mens-college-basketball"
+  "athlete_id": "142200",
+  "league": "ger.1"
 });
 console.log(result.outputs);
 ```
@@ -50,8 +50,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "espn/player-season-stats", sandbase.Params{
-	"athlete_id": "5080172",
-	"league": "mens-college-basketball",
+	"athlete_id": "142200",
+	"league": "ger.1",
 })
 ```
 
@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/espn/player-season-stats` with the bo
 
 ## Details
 
-One football (soccer) player's statistics for one competition and season from ESPN's core API (`sports.core.api.espn.com/v2/sports/soccer/leagues/{league}[/seasons/{season}]/athletes/{athlete_id}` and the statistics it points to): ESPN's categories (general, offensive, defensive, goalKeeping) with each stat's name, display name, abbreviation, value and display value, 95 to 106 in all: appearances, starts, minutes, goals, assists, shots and shots on target, passes, tackles, fouls, yellow and red cards, saves, clean sheets, goals conceded and more. Also the athlete's name, position and club (team_id) that season. Without `season` ESPN's current season. ESPN sends wins, draws, losses, winPct and the four average ratings as 0 for every player observed; for a player with appearances those values are null with a `note` instead of a false 0. An athlete ESPN does not know, or a league or season without a statistics line for the player (Harry Kane in eng.1 or in the 2010 Bundesliga), is `not_found`; a sport other than soccer is `invalid_input`. The bio is `player`.
+Returns a football (soccer) player's detailed season statistics for a specific competition, organized into defensive, general, offensive, and goalkeeping categories. It requires an athlete ID and league slug, with an optional season year and sport parameter. You also get basic biographical context including player name, position, and club team ID.
 
-### When to use
+### Use cases
 
-Read a football (soccer) player's season line in one competition (appearances, minutes, goals, assists, shots, cards, saves), e.g. Harry Kane in the 2025-26 Bundesliga; find athlete_id with `leaders`, `roster`, `search` or event key plays.
+- Displaying comprehensive player performance profiles across an entire domestic or continental campaign.
+- Evaluating specific metrics such as blocked shots, tackles, and appearances for scouting and match analysis.
+- Comparing outfield or goalkeeper statistics between different seasons for a given player.
+- Enriching player profile cards alongside biographical data retrieved from other endpoints.
 
 ### Request
 
@@ -80,7 +83,7 @@ Read a football (soccer) player's season line in one competition (appearances, m
 curl -X POST "https://api.sandbase.ai/v1/api/espn/player-season-stats" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"athlete_id": "5080172", "league": "mens-college-basketball"}'
+  -d '{"athlete_id": "142200", "league": "ger.1"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -96,7 +99,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -114,26 +117,45 @@ Example response published by the data provider, trimmed: lists keep their first
         {
           "abbreviation": "SHBLK",
           "display_name": "Shots Blocked",
-          "display_value": "28",
+          "display_value": "15",
           "name": "blockedShots",
-          "value": 28
+          "value": 15
         }
       ]
     }
   ],
   "league": "ger.1",
-  "note": "ESPN sends wins, draws, losses, winPct, avgRatingFromCorrespondent, avgRatingFromDataFeed, avgRatingFromEditor, avgRatingFromUser as 0 for a player with 31 a...",
-  "observed_at_ms": 1795489733559,
+  "note": "ESPN sends wins, draws, losses, winPct, avgRatingFromCorrespondent, avgRatingFromDataFeed, avgRatingFromEditor, avgRatingFromUser as 0 for a player with 10 a...",
+  "observed_at_ms": 1797262455083,
   "season": {
-    "year": 2025
+    "year": 2026
   },
   "split": "Total",
   "sport": "soccer"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `athlete.athlete_id` | Unique numerical identifier for the player formatted as a string. |
+| `athlete.display_name` | Full name of the athlete. |
+| `athlete.position` | Field position abbreviation for the player, such as F for forward. |
+| `athlete.team_id` | Unique identifier of the club the athlete represented during the given season. |
+| `categories[].name` | Internal machine-readable name of the statistical group, such as defensive, general, or goalKeeping. |
+| `categories[].stats[].name` | Internal metric name, such as appearances, blockedShots, or cleanSheet. |
+| `categories[].stats[].value` | Numeric count or measurement for the metric, or null if the underlying feed lacks valid data. |
+| `categories[].stats[].display_value` | Formatted string representation of the statistical value, or null. |
+| `season.year` | Four-digit starting year representing the competition season. |
+| `note` | Informational note explaining adjusted values, such as converting unrecorded ratings or match outcomes to null. |
+
 ### Notes
 
+- Player IDs can be discovered using [espn/leaders](/apis/espn/leaders) or [espn/roster](/apis/espn/roster).
+- Omitting the `season` parameter defaults to the current active season for the chosen league.
+- Non-soccer sport values return an `invalid_input` error, while requesting a player, league, or season combination with no recorded stats returns `not_found`.
+- Ratings and win/draw/loss counts that are sent as zero for active players are converted to `null` with a descriptive message in the `note` field.
 - Data comes from ESPN and is returned as the source publishes it.
 
 ### Pricing

@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "coinbase-exchange/get-order-book", "product_id": "BASE-QUOTE"}'
+  -d '{"model": "coinbase-exchange/get-order-book", "product_id": "BTC-USD"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('coinbase-exchange/get-order-book', {'product_id': 'BASE-QUOTE'})
+result = SandBase().run('coinbase-exchange/get-order-book', {'product_id': 'BTC-USD'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("coinbase-exchange/get-order-book", {
-  "product_id": "BASE-QUOTE"
+  "product_id": "BTC-USD"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "coinbase-exchange/get-order-book", sandbase.Params{
-	"product_id": "BASE-QUOTE",
+	"product_id": "BTC-USD",
 })
 ```
 
@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/coinbase-exchange/get-order-book` wit
 
 ## Details
 
-Aggregated order book for one trading pair (`GET /products/{product_id}/book?level=1|2`). Level 1 is the best bid and ask only; level 2 is the full aggregated book (thousands of price levels), truncated client-side to `depth` levels per side, best first. Level 3 (every individual order, ~6 MB) is not exposed.
+This API returns the current aggregated order book for a specified trading pair, displaying open bids and asks grouped by price level. It requires a product_id identifier and optionally accepts level and depth parameters to control the depth of returned orders.
 
-### When to use
+### Use cases
 
-Liquidity and spread at a point in time; use `depth` to bound the payload.
+- Calculating the instantaneous bid-ask spread and top-of-book liquidity.
+- Evaluating price slippage and market impact for large market orders across multiple price tiers.
+- Analyzing order book imbalance between aggregate buy and sell interest.
+- Checking whether a trading pair is in continuous trading or active auction mode.
 
 ### Request
 
@@ -77,7 +80,7 @@ Liquidity and spread at a point in time; use `depth` to bound the payload.
 curl -X POST "https://api.sandbase.ai/v1/api/coinbase-exchange/get-order-book" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"product_id": "BASE-QUOTE"}'
+  -d '{"product_id": "BTC-USD"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -92,41 +95,59 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "ask_levels_total": 18058,
+  "ask_levels_total": 1,
   "asks": [
     {
       "num_orders": 1,
-      "price": "84509.59",
-      "size": "0.11833712"
+      "price": "47167.55",
+      "size": "0.00014898"
     }
   ],
   "auction": null,
   "auction_mode": false,
-  "bid_levels_total": 22830,
+  "bid_levels_total": 1,
   "bids": [
     {
-      "num_orders": 1,
-      "price": "84507.92",
-      "size": "0.0992"
+      "num_orders": 4,
+      "price": "47167.54",
+      "size": "0.01421102"
     }
   ],
-  "depth": 3,
-  "level": 2,
-  "observed_at_ms": 1790268816893,
+  "depth": 1,
+  "level": 1,
+  "observed_at_ms": 1797263026725,
   "product_id": "BTC-USD",
-  "sequence": 136712854999,
-  "source_url": "https://api.exchange.coinbase.com/products/BTC-USD/book?level=2",
-  "time": "2026-09-24T16:53:34.584522415Z",
-  "truncated": true
+  "sequence": 141884125598,
+  "source_url": "https://api.exchange.coinbase.com/products/BTC-USD/book?level=1",
+  "time": "2026-12-14T15:43:44.593045252Z",
+  "truncated": false
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `product_id` | The canonical uppercase trading pair identifier, such as BTC-USD. |
+| `sequence` | An integer sequence number representing the state update counter of the book. |
+| `time` | The UTC timestamp of the order book snapshot formatted in ISO 8601. |
+| `bids[].price` | The bid offer price expressed as a string in quote currency. |
+| `bids[].size` | The aggregate quantity available to buy at this price level in base currency units. |
+| `bids[].num_orders` | The total number of individual open orders aggregated at this bid price level. |
+| `asks[].price` | The ask offer price expressed as a string in quote currency. |
+| `asks[].size` | The aggregate quantity available to sell at this price level in base currency units. |
+| `auction_mode` | Boolean indicator showing true if the market is currently undergoing an auction process instead of standard continuous matching. |
+
 ### Notes
 
+- The product_id parameter is case-insensitive and requires standard BASE-QUOTE format; available pairs can be checked via [coinbase-exchange/list-products](/apis/coinbase-exchange/list-products).
+- Setting level to 1 returns only the best bid and ask, whereas level 2 returns aggregated tiers up to the specified depth value per side.
+- All price and size quantities are returned as decimal strings rather than floating-point numbers to preserve numerical precision.
+- To view executed transactions rather than open resting liquidity, query [coinbase-exchange/list-trades](/apis/coinbase-exchange/list-trades).
 - Data comes from Coinbase Exchange and is returned as the source publishes it.
 
 ### Pricing

@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "forexfactory/event-graph", "event_id": 10}'
+  -d '{"model": "forexfactory/event-graph", "event_id": 148235}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('forexfactory/event-graph', {'event_id': 10})
+result = SandBase().run('forexfactory/event-graph', {'event_id': 148235})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("forexfactory/event-graph", {
-  "event_id": 10
+  "event_id": 148235
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "forexfactory/event-graph", sandbase.Params{
-	"event_id": 10,
+	"event_id": 148235,
 })
 ```
 
@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/forexfactory/event-graph` with the bo
 
 ## Details
 
-Numeric history series of an indicator (the data behind the site's event chart): per release the actual, forecast and revision as numbers and as formatted strings, the period label and epoch time, oldest first.
+This API returns the chronological time series of an economic indicator, providing numeric and formatted values for actuals, forecasts, and revisions across releases. It requires an indicator's `event_id` and accepts an optional `limit` parameter to set the number of recent historical data points to return.
 
-### When to use
+### Use cases
 
-For charting or computing over an indicator's history; event_history gives the same releases as paged strings with links.
+- Rendering historical charts comparing actual indicator outcomes against consensus forecasts.
+- Computing macroeconomic surprise metrics and variance distributions over past releases.
+- Backtesting trading models against numerical historical economic data points.
+- Tracking historical revisions to preliminary economic reports over time.
 
 ### Request
 
@@ -76,7 +79,7 @@ For charting or computing over an indicator's history; event_history gives the s
 curl -X POST "https://api.sandbase.ai/v1/api/forexfactory/event-graph" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"event_id": 10}'
+  -d '{"event_id": 148235}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -90,7 +93,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -99,29 +102,47 @@ Example response published by the data provider, trimmed: lists keep their first
   "event_id": 148235,
   "interval": "MN1",
   "is_more": true,
-  "observed_at_ms": 1791018197549,
-  "point_count": 12,
+  "observed_at_ms": 1797262552231,
+  "point_count": 100,
   "points": [
     {
       "actual": 0.2,
       "actual_formatted": "0.2%",
-      "dateline": 1764946800,
-      "datetime_utc": "2025-12-05T15:00:00Z",
-      "event_id": 150985,
+      "dateline": 1535632200,
+      "datetime_utc": "2018-08-30T12:30:00Z",
+      "event_id": 89388,
       "forecast": 0.2,
       "forecast_formatted": "0.2%",
       "is_most_recent": false,
-      "period": "Dec 2025",
+      "period": "Aug 2018",
       "revision": null,
       "revision_formatted": null
     }
   ],
-  "source_url": "https://www.forexfactory.com/calendar/graph/148235?limit=12&site_id=1"
+  "source_url": "https://www.forexfactory.com/calendar/graph/148235?limit=100&site_id=1"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `point_count` | The total number of historical data points returned in the points array. |
+| `is_more` | A boolean indicating whether additional historical data points exist prior to the returned set. |
+| `points[].datetime_utc` | The release date and time represented as an ISO 8601 UTC timestamp. |
+| `points[].dateline` | The release date and time represented as a Unix epoch timestamp in seconds. |
+| `points[].period` | The reference reporting period for the release, such as the month and year. |
+| `points[].actual` | The numeric released value, or null if not yet reported. |
+| `points[].actual_formatted` | The actual value formatted as a string with display units, such as percentages. |
+| `points[].forecast` | The numeric consensus forecast value prior to the release. |
+| `points[].revision` | The revised numeric value if the release was updated after publication, otherwise null. |
+
 ### Notes
 
+- Event IDs can be retrieved by querying [forexfactory/list-events](/apis/forexfactory/list-events).
+- Results in `points` are ordered chronologically from oldest to newest up to the specified `limit`.
+- When `is_more` is true, older historical releases exist beyond the retrieved limit.
+- To retrieve historical releases formatted as paginated table rows with links rather than chart series points, use [forexfactory/event-history](/apis/forexfactory/event-history).
 - Data comes from Forex Factory and is returned as the source publishes it.
 
 ### Pricing

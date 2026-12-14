@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/events-ir-events` with the 
 
 ## Details
 
-The resources attached to a company's earnings events, one row per resource.
+This endpoint returns a catalog of investor relations resources published for a company's earnings events, with one row per asset. It requires a company identifier such as `companyKey`, `fscl`, a `ticker` and `exchange` pair, or standard security numbers like `cik` or `isin`.
 
-### When to use
+### Use cases
 
-Call to find what exists for a quarter before asking for any of it - the deck, the release, the report, the transcript. Rows sharing a fiscal year and quarter are one event, so group on that pair rather than on the date.
+- Checking which earnings call audio recordings, press releases, and report files are available before downloading them.
+- Grouping quarterly earnings collateral by fiscal year and quarter rather than release date.
+- Retrieving direct API download URLs for earnings call audio files.
+- Finding the exact SEC accession number or filing document ID tied to an earnings release.
 
 ### Request
 
@@ -78,7 +81,7 @@ Call to find what exists for a quarter before asking for any of it - the deck, t
 curl -X POST "https://api.sandbase.ai/v1/api/fiscal-ai/events-ir-events" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"companyKey": "NASDAQ_AAPL"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -98,25 +101,41 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 [
   {
-    "eventType": "<eventType>",
-    "eventDate": "<eventDate>",
-    "fiscalYear": 0,
-    "fiscalQuarter": 0,
-    "resourceType": "<resourceType>",
-    "role": "<role>",
-    "resourceId": "<resourceId>",
-    "url": "<url>"
+    "eventDate": "2026-11-02",
+    "eventType": "earnings",
+    "fiscalQuarter": 4,
+    "fiscalYear": 2026,
+    "resourceId": "q4-2026",
+    "resourceType": "audio",
+    "role": "audio",
+    "url": "https://api.fiscal.ai/v1/company/ir-events/audio/q4-2026?companyKey=NASDAQ_AAPL"
   }
 ]
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `[].eventDate` | The date when the earnings event occurred, formatted as YYYY-MM-DD. |
+| `[].eventType` | The classification of the event, such as earnings. |
+| `[].fiscalQuarter` | The fiscal quarter corresponding to the earnings event, expressed as an integer from 1 to 4. |
+| `[].fiscalYear` | The four-digit fiscal year of the reported earnings period. |
+| `[].resourceId` | The unique identifier for the specific resource, such as a filing accession number or audio segment tag. |
+| `[].resourceType` | The medium type of the asset, such as audio or document. |
+| `[].role` | The functional classification of the asset, such as audio, annual_report, or press_release. |
+| `[].url` | The direct endpoint URL used to retrieve the underlying document PDF or audio file. |
+
 ### Notes
 
+- Multiple rows belong to the same earnings event if they share the same `fiscalYear` and `fiscalQuarter`; do not group resources solely by `eventDate`.
+- Use `fscl` when tracking companies across ticker renames or listing changes, or supply `companyKey` formatted as `EXCHANGE_TICKER`.
+- To retrieve written call transcripts rather than raw files, see [fiscal-ai/events-transcript](/apis/fiscal-ai/events-transcript), or track forward-looking reporting dates with [fiscal-ai/events-calendar](/apis/fiscal-ai/events-calendar).
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

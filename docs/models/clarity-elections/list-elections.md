@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/clarity-elections/list-elections` wit
 
 ## Details
 
-Elections a Clarity ENR site lists, newest first: election id, name, date and results URL. A state site (state only, e.g. IA) or a county site (state plus county, e.g. NJ + Cumberland). One GET of elections.json.
+This API retrieves a list of all elections published on a specific Clarity Election Night Reporting (ENR) site, sorted newest first. It requires either a two-letter state code (with an optional county name for local jurisdictions) or a direct Clarity results URL.
 
-### When to use
+### Use cases
 
-Find the election id of a county's or state's election (e.g. the 2026 General Election) before get_results, or check whether a jurisdiction posts on Clarity at all (not_found when it has no Clarity site).
+- Look up the election ID for a specific jurisdiction before fetching vote totals with get-results.
+- Check whether a state or county reports its election data through a Clarity ENR portal.
+- Enumerate past election events and dates for a specific county to build an archive.
+- Resolve a pasted Clarity results webpage URL into its underlying structured IDs and metadata.
 
 ### Request
 
@@ -73,7 +76,7 @@ Find the election id of a county's or state's election (e.g. the 2026 General El
 curl -X POST "https://api.sandbase.ai/v1/api/clarity-elections/list-elections" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"county": "Cumberland", "state": "NJ"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,7 +91,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -104,15 +107,33 @@ Example response published by the data provider, trimmed: lists keep their first
       "state": "NJ"
     }
   ],
-  "observed_at_ms": 1793104503731,
+  "observed_at_ms": 1797262191828,
   "site_level": "county",
   "source_url": "https://results.enr.clarityelections.com/NJ/Cumberland/elections.json",
   "state": "NJ"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | Total number of elections listed for the specified jurisdiction. |
+| `county` | The county name matching the site segment, or null for state-level portals. |
+| `state` | Two-letter US state code of the election portal. |
+| `site_level` | Jurisdiction level of the Clarity portal, such as 'county' or 'state'. |
+| `source_url` | Direct URL to the remote elections.json file on Clarity's server. |
+| `observed_at_ms` | Unix timestamp in milliseconds when the election data was fetched. |
+| `elections[].election_id` | Unique numeric string identifying the specific election on Clarity ENR. |
+| `elections[].name` | Official title of the election as published on the portal. |
+| `elections[].date` | Date of the election formatted as YYYY-MM-DD. |
+| `elections[].results_url` | Base web URL hosting the public results for this election. |
+
 ### Notes
 
+- County names must match the URL path segment exactly, replacing spaces with underscores (e.g., Black_Hawk).
+- Providing a full Clarity URL via the `url` parameter overrides any values passed into `state` and `county`.
+- To retrieve race outcomes and vote counts using an ID found here, call [clarity-elections/get-results](/apis/clarity-elections/get-results).
 - Data comes from Clarity Elections and is returned as the source publishes it.
 
 ### Pricing

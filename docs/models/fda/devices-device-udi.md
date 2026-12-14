@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/fda/devices-device-udi` with the body
 
 ## Details
 
-Look up devices in FDA's Global Unique Device Identification Database (GUDID) through openFDA by device identifier (DI) or full GS1 UDI, brand, company, model or product code: primary DI and the other identifiers with packaging, brand, version or model, catalog number, company and DUNS, description, commercial distribution status, product codes with class and regulation, premarket submissions (510(k) or PMA numbers), and Rx/OTC, kit, combination product, single use, sterility, MRI safety and latex labelling. A GS1 UDI's lot, serial, expiry and manufacturing date come back as production_identifiers. Newest published first. GMDN terms are not returned: GMDN content is licensed by The GMDN Agency and is not public domain.
+This API retrieves medical device records from the FDA Global Unique Device Identification Database (GUDID). It returns device identifiers, manufacturer and brand information, model numbers, regulatory classifications, and packaging or safety labeling attributes. Queries accept parameters such as a primary device identifier (DI) or full GS1 UDI string, brand name, company name, model number, or FDA product code.
 
-### When to use
+### Use cases
 
-Identify a device from a UDI barcode or DI, list a brand's or company's GUDID versions and models, or link a marketed device to its 510(k) or PMA. Use device_classifications for product codes and device_events for reports that cite a UDI-DI.
+- Identify a medical device model and manufacturer from a scanned GS1 barcode string or device identifier.
+- Verify whether a marketed device is designated as single-use, prescription-only, or sterile.
+- Lookup FDA product codes and classification regulations tied to a specific commercial device.
+- Retrieve premarket submission identifiers like 510(k) or PMA numbers associated with a commercial model.
 
 ### Request
 
@@ -77,7 +80,7 @@ Identify a device from a UDI barcode or DI, list a brand's or company's GUDID ve
 curl -X POST "https://api.sandbase.ai/v1/api/fda/devices-device-udi" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"device_identifier": "00386270003935"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -96,7 +99,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -147,29 +150,43 @@ Example response published by the data provider, trimmed: lists keep their first
     }
   ],
   "disclaimer": "Do not rely on openFDA to make decisions regarding medical care. While we make every effort to ensure that data is accurate, you should assume all results ar...",
-  "last_updated": "2026-10-01",
+  "last_updated": "2026-12-01",
   "license": {
     "attribution": "Data provided by the U.S. Food and Drug Administration (https://open.fda.gov): Global Unique Device Identification Database, GUDID (device/udi), without GMDN...",
     "name": "Public domain (CC0 1.0 Universal)",
     "url": "https://open.fda.gov/license/"
   },
   "next_skip": null,
-  "observed_at_ms": 1793395070810,
+  "observed_at_ms": 1797263111666,
   "pagination_truncated": false,
-  "production_identifiers": {
-    "expiration_date": "2025-10-31",
-    "lot": "1824129005",
-    "manufacturing_date": null,
-    "serial": null
-  },
+  "production_identifiers": null,
   "skip": 0,
   "source_url": "https://api.fda.gov/device/udi.json?search=identifiers.id%3A%2200386270003935%22&sort=publish_date%3Adesc&skip=0&limit=10",
   "total_matching": 1
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `devices[].primary_di` | The primary Device Identifier string assigned to the base package level of the medical device. |
+| `devices[].brand_name` | The commercial trade or brand name of the device as listed by the labeler. |
+| `devices[].company_name` | The business name of the device labeler or manufacturing organization. |
+| `devices[].commercial_distribution_status` | The marketing status of the device, such as 'In Commercial Distribution'. |
+| `devices[].is_rx` | A boolean indicating whether the device is labeled for prescription use only. |
+| `devices[].mri_safety` | The MRI safety status labeling for the device, such as 'MR Unsafe' or 'MR Conditional'. |
+| `devices[].product_codes[].code` | The three-letter FDA product code classifying the medical device. |
+| `devices[].product_codes[].device_class` | The FDA regulatory risk classification for the device, returned as a string such as '1', '2', or '3'. |
+| `devices[].publish_date` | The date the record was first published to the GUDID, in YYYY-MM-DD format. |
+| `total_matching` | The total number of GUDID device records matching the query parameters. |
+
 ### Notes
 
+- Accepts either a 14-digit numeric DI or a full human-readable GS1 UDI string containing application identifiers such as (01), (17), or (10).
+- Pagination is handled using the `limit` and `skip` parameters, with `next_skip` providing the offset for the following page.
+- GMDN nomenclature terms are omitted due to licensing restrictions.
+- Use [fda/devices-device-classifications](/apis/fda/devices-device-classifications) to inspect product code regulations, or [fda/adverse-events-device-events](/apis/fda/adverse-events-device-events) to research MDR reports citing a specific UDI-DI.
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

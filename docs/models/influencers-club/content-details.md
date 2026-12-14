@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/influencers-club/content-details` wit
 
 ## Details
 
-Complete upstream JSON response; pagination is explicit and optional fields may be absent or null.
+The Influencers.club Content Details API returns detailed metadata for a specific social media post, including author details, metrics, media assets, and text content. Requests require the target platform and post ID, with optional parameters to select specific content types like comments, transcripts, or audio.
 
-### When to use
+### Use cases
 
-Post Details. One upstream call, 10 Firecrawl credits per call (20 for a TikTok transcript, 0 when it comes back empty). Pagination is explicit; no automatic enrichment or follow-up calls. Reference: https://docs.influencers.club/openapi/post-details/public_v1_creators_content_details_create
+- Retrieve engagement metrics such as like counts and comment counts for a specific social post.
+- Extract post captions, hashtags, and user mentions for content analysis.
+- Fetch hosted image and video URLs alongside their original resolution dimensions.
+- Verify post author account information, including verification status and profile image assets.
 
 ### Request
 
@@ -241,15 +244,32 @@ Real response for the request above, trimmed: lists keep their first item and lo
       "user_activation_info": {},
       "username": "nasa"
     },
-    "video_duration": null,
-    "video_url": null,
-    "video_versions": null
+    "video_duration": null
   }
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `result.id` | The unique identifier of the social media post as a string. |
+| `result.caption.text` | The full text caption associated with the post, including emojis and line breaks. |
+| `result.caption.hashtags[]` | A list of hashtag strings extracted directly from the post caption. |
+| `result.caption.mentions[]` | A list of user account handle strings mentioned in the post caption. |
+| `result.metrics.like_count` | The total number of likes recorded for the post. |
+| `result.metrics.comment_count` | The total number of comments received on the post. |
+| `result.image_versions.items[].url` | The direct web URL to a sized version of the post image asset. |
+| `result.taken_at_date` | The ISO 8601 timestamp representing when the post was originally published. |
+| `result.user.username` | The platform handle of the creator who published the post. |
+| `result.user.is_verified` | Boolean indicator showing whether the creator account has verified status. |
+
 ### Notes
 
+- Use the content_type parameter to toggle between standard post data, comments, audio, or video transcripts.
+- Pagination is explicit; use the pagination_token field to request subsequent pages when paginating comments or related collections.
+- Optional fields such as video_url, carousel_media, or location may return null depending on the media type and platform availability.
+- To retrieve a creator's historical post IDs before requesting individual details, use [influencers-club/content-posts](/apis/influencers-club/content-posts).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

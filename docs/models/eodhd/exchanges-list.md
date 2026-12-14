@@ -53,11 +53,14 @@ Same call via the path form: `POST /v1/api/eodhd/exchanges-list` with the body a
 
 ## Details
 
-One row per exchange, including the virtual CC, FOREX, MONEY, GBOND, and EUFUND codes, whose country fields read Unknown or are empty.
+Returns a comprehensive list of all supported global exchanges and asset categories along with their identifiers. Each entry includes the exchange ticker suffix, full name, country codes, operating MICs, and native trading currency. The endpoint requires no input parameters.
 
-### When to use
+### Use cases
 
-List the exchanges EODHD covers, about 70, with the exchange code used as the ticker suffix, operating MICs, country, and currency. A successful call costs 10 Firecrawl credits. Use exchanges/symbols for the tickers on one exchange.
+- Look up exchange suffix codes required for requesting ticker-specific market data.
+- Map international Market Identifier Codes (MIC) to platform-specific exchange codes.
+- Identify default trading currencies and country codes across international equity markets.
+- Populate market and exchange selection menus in financial dashboards.
 
 ### Request
 
@@ -88,8 +91,23 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ]
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `[].Code` | The exchange identifier string used as a suffix in ticker queries (e.g., 'US', 'LSE'). |
+| `[].Country` | The common name of the country where the exchange is located, or 'Unknown' for virtual categories. |
+| `[].CountryISO2` | The two-letter ISO 3166-1 alpha-2 country code. |
+| `[].CountryISO3` | The three-letter ISO 3166-1 alpha-3 country code. |
+| `[].Currency` | The primary ISO 4217 three-letter currency code used for trading on the exchange. |
+| `[].Name` | The full descriptive name of the exchange or market. |
+| `[].OperatingMIC` | One or more comma-separated ISO 10383 Market Identifier Codes corresponding to the exchange. |
+
 ### Notes
 
+- Virtual market categories like CC (crypto), FOREX, MONEY, GBOND, and EUFUND have empty or 'Unknown' country fields.
+- This endpoint does not paginate and returns all supported exchanges in a single array.
+- To retrieve all securities listed on an individual exchange, pass the exchange's Code to [eodhd/exchanges-symbols](/apis/eodhd/exchanges-symbols).
 - Data comes from EODHD and is returned as the source publishes it.
 
 ### Pricing

@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/uspto/trademark-status` with the body
 
 ## Details
 
-Trademark Status and Document Retrieval (tsdr.uspto.gov) record for one application serial number or registration number: mark text, status code and description, key dates, owners, goods and services by class, and prosecution history.
+This API retrieves official USPTO Trademark Status and Document Retrieval (TSDR) data for a single trademark record. It returns the current legal status, registered mark text, owner details, goods and services classifications, and prosecution timeline. Requests require exactly one identifier: either an 8-digit application serial number or a 6-to-8-digit registration number.
 
-### When to use
+### Use cases
 
-You have a serial or registration number and need the current status and parties of the mark.
+- Verify whether a trademark application is currently active or abandoned.
+- Inspect the owner entity name, legal structure, and jurisdiction for due diligence.
+- Track prosecution history events to check if examining office actions or receipts have been issued.
+- Retrieve the International Classes and goods and services descriptions registered under a mark.
 
 ### Request
 
@@ -72,7 +75,7 @@ You have a serial or registration number and need the current status and parties
 curl -X POST "https://api.sandbase.ai/v1/api/uspto/trademark-status" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"serial_number": "50181686"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -86,22 +89,22 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "abandon_date": null,
-  "attorney_name": "Emiah Youman",
+  "attorney_name": "CAMERON H CALL",
   "cancel_date": null,
   "disclaimer": null,
-  "filing_date": "2025-08-28",
+  "filing_date": "2026-10-26",
   "goods_and_services": [
     {
-      "description": "Application service provider featuring application programming interface (API) software; Application service provider featuring application programming inter...",
-      "first_use_date": "2024-04-01",
-      "first_use_in_commerce_date": "2024-04-01",
+      "description": "Arranging and conducting youth sports programs; Arranging and conducting youth sports programs in the field of soccer; Arranging and conducting youth sports ...",
+      "first_use_date": "2025-06-18",
+      "first_use_in_commerce_date": "2025-08-09",
       "international_classes": [
-        "042"
+        "041"
       ],
       "status": "ACTIVE",
       "us_classes": [
@@ -109,49 +112,66 @@ Example response published by the data provider, trimmed: lists keep their first
       ]
     }
   ],
-  "law_office": "LAW OFFICE 122",
+  "law_office": null,
   "live": true,
-  "mark": "FIRECRAWL",
+  "mark": "GALAXY SPORTS",
   "mark_description": null,
   "mark_drawing_code": "4",
   "mark_drawing_description": "STANDARD CHARACTER MARK",
-  "mark_image_url": "https://tmcms-docs.uspto.gov/cases/99363167/mark/large.png",
-  "observed_at_ms": 1789795527678,
+  "mark_image_url": "https://tmcms-docs.uspto.gov/cases/50181686/mark/large.png",
+  "observed_at_ms": 1797239437897,
   "owners": [
     {
-      "citizenship": "DELAWARE",
-      "city": "San Francisco",
+      "citizenship": "FLORIDA",
+      "city": "Delray Beach",
       "country": "US",
-      "entity_type": "CORPORATION",
-      "name": "Sideguide Technologies, Inc.",
+      "entity_type": "LIMITED LIABILITY COMPANY",
+      "name": "Galaxy Sports FLA, LLC",
       "party_type": "ORIGINAL APPLICANT",
-      "state": "CA"
+      "state": "FL"
     }
   ],
   "prosecution_history": [
     {
-      "code": "NRCC",
-      "date": "2026-04-07",
-      "description": "NOTICE OF REGISTRATION CONFIRMATION EMAILED"
+      "code": "NWOS",
+      "date": "2026-10-26",
+      "description": "NEW APPLICATION OFFICE SUPPLIED DATA ENTERED"
     }
   ],
-  "pseudo_mark": "FIRE CRAWL",
-  "publication_date": "2026-02-17",
-  "registration_date": "2026-04-07",
-  "registration_number": "8203243",
-  "serial_number": "99363167",
-  "source_url": "https://tsdr.uspto.gov/#caseNumber=99363167&caseType=SERIAL_NO&searchType=statusSearch",
+  "pseudo_mark": null,
+  "publication_date": null,
+  "registration_date": null,
+  "registration_number": null,
+  "serial_number": "50181686",
+  "source_url": "https://tsdr.uspto.gov/#caseNumber=50181686&caseType=SERIAL_NO&searchType=statusSearch",
   "standard_character": true,
-  "status_code": 700,
-  "status_date": "2026-04-07",
-  "status_description": "Registered.  The registration date is used to determine when post-registration maintenance documents are due.",
+  "status_code": 630,
+  "status_date": "2026-10-26",
+  "status_description": "New application awaiting assignment to an examining attorney. <a href=\"https://www.uspto.gov/dashboard/trademarks/application-timeline.html\">See current trad...",
   "supplemental_register": false,
-  "tm5_status": "LIVE/REGISTRATION/Issued and Active"
+  "tm5_status": "LIVE/APPLICATION/Awaiting Examination"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `mark` | The literal text string of the word mark or standard character mark. |
+| `live` | A boolean indicating whether the mark application or registration is currently active. |
+| `status_code` | The internal USPTO numeric status code representing the current state of the application. |
+| `status_description` | A descriptive text summary of the current application status, often containing HTML link references. |
+| `filing_date` | The initial application filing date formatted as an ISO 8601 string (YYYY-MM-DD). |
+| `goods_and_services[].international_classes[]` | Three-digit numeric strings representing the Nice International Classification codes for the goods or services. |
+| `owners[].name` | The full legal name of the entity or individual holding the trademark. |
+| `prosecution_history[].code` | The four-letter USPTO procedural action code designating the docketed event. |
+
 ### Notes
 
+- Requests must include exactly one parameter: either an 8-digit `serial_number` or a 6-to-8-digit `registration_number`.
+- Dates throughout the response use the `YYYY-MM-DD` format, while `observed_at_ms` provides the retrieval timestamp in Unix milliseconds.
+- If you need to discover serial or registration numbers by company name or mark text first, query [uspto/trademark-search](/apis/uspto/trademark-search).
+- To review recorded ownership transfers and security interests, use [uspto/assignments](/apis/uspto/assignments).
 - Data comes from USPTO and is returned as the source publishes it.
 
 ### Pricing

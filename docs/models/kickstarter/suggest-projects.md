@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/kickstarter/suggest-projects` with th
 
 ## Details
 
-Kickstarter search-box suggestions (GET /projects/search.json?term=): the project cards Kickstarter proposes for a typed term, in every state (live, successful, canceled, ...), in one response without pagination. Same card shape as search_projects. The suggestion endpoint takes only a term and has no page or cursor: has_more and total_hits only say the term matches more projects than the suggestion box shows. To see them, call search_projects with the same term and page through it (page, next_cursor).
+Returns Kickstarter search suggestion cards that match a typed query string across any campaign status. It requires a single search term and returns a fixed batch of suggestions in a single response.
 
-### When to use
+### Use cases
 
-Resolve a project name to its id, creator and slug quickly; prefer search_projects for filtered, paginated discovery.
+- Resolve a Kickstarter project title to its unique project ID and slug.
+- Implement real-time autocomplete suggestions for Kickstarter project searches in an application.
+- Identify the creator name and profile URL associated with a campaign title.
+- Quickly check funding status and pledge metrics for known project names without paginating.
 
 ### Request
 
@@ -167,8 +170,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of suggested project items returned in the current response. |
+| `has_more` | Indicates whether additional matching projects exist on Kickstarter beyond the returned suggestions. |
+| `total_hits` | The total number of projects matching the search term across the entire platform. |
+| `projects[].id` | The unique numerical identifier for the Kickstarter project. |
+| `projects[].name` | The full title of the project. |
+| `projects[].slug` | The URL-friendly identifier string for the campaign. |
+| `projects[].state` | The campaign status, such as successful, live, or canceled. |
+| `projects[].pledged` | The total amount pledged in the campaign's native currency. |
+| `projects[].percent_funded` | The percentage of the funding goal achieved by the campaign. |
+| `projects[].creator.name` | The display name of the project creator. |
+
 ### Notes
 
+- This endpoint does not support pagination parameters; `has_more` and `total_hits` simply indicate additional matches exist on Kickstarter.
+- To access full paginated discovery or apply filters, use [kickstarter/search-projects](/apis/kickstarter/search-projects) with the same search term.
+- To fetch complete details for an individual project found in the suggestions, pass the project ID or slug to [kickstarter/get-project](/apis/kickstarter/get-project).
 - Data comes from Kickstarter and is returned as the source publishes it.
 
 ### Pricing

@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/stockx/get-product` with the body abo
 
 ## Details
 
-One StockX product by url_key or UUID: identity, style code, colorway, retail price, release date, market state (lowest ask, highest bid, last sale, 90-day and annual statistics, volatility, price premium) and the same market state per size variant.
+Returns comprehensive catalog details and live market metrics for a single StockX product. The endpoint accepts a StockX product URL, product URL slug, or product UUID, alongside an optional country code. It provides product metadata, overall market pricing, and size-specific market breakdowns.
 
-### When to use
+### Use cases
 
-Price and market check for one known product. Use search_products or browse_products to find the url_key; use the variant ids here for size-level get_sales / get_price_levels.
+- Look up catalog details such as style code, colorway, and retail price for a specific product.
+- Monitor real-time lowest asks, highest bids, and recent sale prices across all available sizes.
+- Analyze annual and 90-day transaction volumes, historical price ranges, and market volatility.
+- Retrieve individual variant UUIDs required to query size-level order books and trade histories.
 
 ### Request
 
@@ -73,7 +76,7 @@ Price and market check for one known product. Use search_products or browse_prod
 curl -X POST "https://api.sandbase.ai/v1/api/stockx/get-product" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"url": "https://stockx.com/air-jordan-11-retro-space-jam-2026"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,103 +91,121 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "colorway": "Black/White/Game Royal",
+  "colorway": "Black/Varsity Royal-White",
   "condition": "New & Verified",
   "content_group": "sneakers",
   "country": "US",
   "currency": "USD",
-  "id": "019c8c79-5b21-75a2-adb2-591768ff9b7c",
-  "image_url": "https://images.stockx.com/images/Air-Jordan-1-Retro-High-OG-Royal-2026.jpg?fit=fill&bg=FFFFFF&w=700&h=500&fm=webp&auto=compress&q=90&dpr=2&trim=color&updated...",
+  "id": "019f14f1-e446-70d3-b6e6-ab3eda37e02e",
+  "image_url": "https://images.stockx.com/images/Air-Jordan-11-Retro-Space-Jam-2026.jpg?fit=fill&bg=FFFFFF&w=700&h=500&fm=webp&auto=compress&q=90&dpr=2&trim=color&updated_at...",
   "listing_type": "STANDARD",
   "lock_buying": false,
   "lock_selling": false,
   "market": {
     "annual": {
-      "average_price": 162,
-      "high": 331,
-      "low": 27,
-      "sales_count": 1427
+      "average_price": 290,
+      "high": 999,
+      "low": 150,
+      "sales_count": 11104
     },
     "ask_levels": [
       {
-        "count": 518,
+        "count": 2268,
         "expected_delivery": null,
         "inventory_type": null,
         "latest_delivery": null,
         "level": "standard",
-        "lowest_ask": 147,
-        "lowest_ask_with_fee": 155.82
+        "lowest_ask": 253,
+        "lowest_ask_with_fee": 268.18
       }
     ],
-    "highest_bid": 150,
+    "highest_bid": 306,
     "last_90_days": {
-      "average_price": 162,
+      "average_price": 291,
       "range_high": 0,
       "range_low": 0,
-      "sales_count": 1427
+      "sales_count": 11107
     },
-    "last_sale": 147,
-    "last_sale_change_percentage": -0.126653,
-    "last_sale_change_value": -21,
-    "lowest_ask": 147,
-    "number_of_asks": 518,
-    "number_of_bids": 669,
-    "price_premium": -0.205,
-    "sales_last_72_hours": 90,
-    "volatility": 0.048845
+    "last_sale": 288,
+    "last_sale_change_percentage": 0.13834,
+    "last_sale_change_value": 35,
+    "lowest_ask": 253,
+    "number_of_asks": 2268,
+    "number_of_bids": 506,
+    "price_premium": 0.226,
+    "sales_last_72_hours": 8752,
+    "volatility": 0.064213
   },
   "minimum_bid": 1,
-  "observed_at_ms": 1792649210582,
-  "primary_title": "Jordan 1 Retro High OG",
+  "observed_at_ms": 1797239575165,
+  "primary_title": "Jordan 11 Retro",
   "product_category": "sneakers",
-  "release_date": "2026-10-10",
-  "retail_price": 185,
+  "release_date": "2026-12-12",
+  "retail_price": 235,
   "size_descriptor": "Size",
-  "style_id": "IQ5495-005",
-  "title": "Jordan 1 Retro High OG Royal (2026)",
+  "style_id": "CT8012-900",
+  "title": "Jordan 11 Retro Space Jam (2026)",
   "traits": [
     {
       "format": null,
       "name": "Style",
-      "value": "IQ5495-005"
+      "value": "CT8012-900"
     }
   ],
-  "url": "https://stockx.com/air-jordan-1-retro-high-og-royal-2026",
-  "url_key": "air-jordan-1-retro-high-og-royal-2026",
+  "url": "https://stockx.com/air-jordan-11-retro-space-jam-2026",
+  "url_key": "air-jordan-11-retro-space-jam-2026",
   "variants": [
     {
       "ask_levels": [
         {
-          "count": 19,
+          "count": 0,
           "expected_delivery": null,
           "inventory_type": null,
           "latest_delivery": null,
           "level": "standard",
-          "lowest_ask": 166,
-          "lowest_ask_with_fee": 175.96
+          "lowest_ask": null,
+          "lowest_ask_with_fee": null
         }
       ],
-      "highest_bid": 131,
-      "id": "019c8c7c-359d-72de-95bb-069eea417659",
-      "last_90_days_average_price": 178,
-      "last_90_days_sales_count": 9,
-      "last_sale": 145,
-      "lowest_ask": 166,
-      "number_of_asks": 19,
-      "number_of_bids": 19,
-      "sales_last_72_hours": 0,
-      "size": "7"
+      "highest_bid": 260,
+      "id": "01a2033d-055d-75fa-8438-f60341148145",
+      "last_90_days_average_price": 330,
+      "last_90_days_sales_count": 1,
+      "last_sale": 280,
+      "lowest_ask": null,
+      "number_of_asks": 0,
+      "number_of_bids": 4,
+      "sales_last_72_hours": 1,
+      "size": "3.5"
     }
   ]
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `id` | Unique product UUID assigned by StockX. |
+| `style_id` | Manufacturer style code or SKU for the product. |
+| `retail_price` | Original manufacturer retail price in the currency indicated by the currency field. |
+| `market.lowest_ask` | Current lowest ask price across all sizes, excluding buyer processing fees. |
+| `market.highest_bid` | Current highest active bid price across all sizes. |
+| `market.ask_levels[].lowest_ask_with_fee` | Lowest asking price including platform buyer fees for a specific fulfillment tier, such as standard or express. |
+| `market.annual.sales_count` | Total number of completed sales recorded over the trailing 365 days. |
+| `variants[].id` | Unique UUID for a specific size variant, used as an input for variant-level endpoints. |
+| `variants[].size` | Shoe or apparel size label for the variant. |
+| `variants[].lowest_ask` | Lowest available ask price for this specific size variant, or null if no active asks exist. |
+
 ### Notes
 
+- You can identify the item using either id (URL slug or UUID) or url (the full product URL).
+- Supported country parameter values include US (prices in USD) and GB (prices in GBP).
+- Use [stockx/search-products](/apis/stockx/search-products) or [stockx/browse-products](/apis/stockx/browse-products) to discover product slugs, and use the returned variants[].id values with [stockx/get-sales](/apis/stockx/get-sales) or [stockx/get-price-levels](/apis/stockx/get-price-levels).
 - Data comes from StockX and is returned as the source publishes it.
 
 ### Pricing

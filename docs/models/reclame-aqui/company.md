@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/reclame-aqui/company` with the body a
 
 ## Details
 
-One company's reputation profile by shortname or profile URL (iosite company/shortname): identity (name, fantasy name, CNPJ, status), description, website, contact URL, phones, address, segments, the headline 6-month reputation index (score, status, totals, response/solution/deal-again rates) and every published reputation window. Unknown shortnames are not_found.
+This API retrieves a company's full profile and reputation metrics from Reclame Aqui using its shortname slug or profile URL. The response includes business identity details like CNPJ, address, and category segments, alongside both current headline reputation scores and historical performance windows. If an unknown shortname or URL is provided, the API returns a not found status.
 
-### When to use
+### Use cases
 
-Look up a company's reputation and identity when you know its shortname (from search_companies or a pasted profile URL).
+- Verify business registration numbers (CNPJ) and physical addresses for Brazilian merchants.
+- Monitor six-month and annual customer satisfaction scores, resolution rates, and deal-again percentages.
+- Populate vendor due diligence reports with official consumer complaint volumes and response performance.
+- Classify companies into their primary and secondary business segments within the Brazilian market.
 
 ### Request
 
@@ -72,7 +75,7 @@ Look up a company's reputation and identity when you know its shortname (from se
 curl -X POST "https://api.sandbase.ai/v1/api/reclame-aqui/company" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"shortname": "magazine-luiza-loja-online"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -86,7 +89,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -110,21 +113,21 @@ Example response published by the data provider, trimmed: lists keep their first
   "id": "29266",
   "indexes": [
     {
-      "answered_rate": 95,
-      "average_answer_time": 1078115.0833086767,
-      "consumer_score": 7.11,
-      "deal_again_rate": 74.9,
-      "end": "2026-08-31T23:59:59",
-      "has_stamp": true,
-      "score": 8.3,
-      "solved_rate": 90.8,
-      "start": "2026-03-01T00:00:00",
-      "status": "RA1000",
-      "total_answered": 54076,
-      "total_complaints": 56901,
-      "total_complaints_30d": 8276,
-      "total_evaluated": 30924,
-      "total_not_answered": 2187,
+      "answered_rate": 93.2,
+      "average_answer_time": 914371.1281793708,
+      "consumer_score": 7.13,
+      "deal_again_rate": 74.4,
+      "end": "2026-11-30T23:59:59",
+      "has_stamp": false,
+      "score": 8.2,
+      "solved_rate": 89.6,
+      "start": "2026-06-01T00:00:00",
+      "status": "GREAT",
+      "total_answered": 49774,
+      "total_complaints": 53422,
+      "total_complaints_30d": 13313,
+      "total_evaluated": 27883,
+      "total_not_answered": 3161,
       "window": "SIX_MONTHS"
     }
   ],
@@ -136,9 +139,9 @@ Example response published by the data provider, trimmed: lists keep their first
     "shortname": "varejo",
     "title": "Varejo"
   },
-  "modified": "2026-09-21T10:32:49",
+  "modified": "2026-12-13T15:15:19",
   "name": "Magazine Luiza - Loja Online",
-  "observed_at_ms": 1790047688558,
+  "observed_at_ms": 1797262639151,
   "phones": [
     "0800 310 0002"
   ],
@@ -146,21 +149,21 @@ Example response published by the data provider, trimmed: lists keep their first
     "Magalu"
   ],
   "reputation": {
-    "answered_rate": 95,
-    "average_answer_time": 1078115.0833086767,
-    "consumer_score": 7.11,
-    "deal_again_rate": 74.9,
-    "end": "2026-08-31T23:59:59",
-    "has_stamp": true,
-    "score": 8.3,
-    "solved_rate": 90.8,
-    "start": "2026-03-01T00:00:00",
-    "status": "RA1000",
-    "total_answered": 54076,
-    "total_complaints": 56901,
-    "total_complaints_30d": 8276,
-    "total_evaluated": 30924,
-    "total_not_answered": 2187,
+    "answered_rate": 93.2,
+    "average_answer_time": 914371.1281793708,
+    "consumer_score": 7.13,
+    "deal_again_rate": 74.4,
+    "end": "2026-11-30T23:59:59",
+    "has_stamp": false,
+    "score": 8.2,
+    "solved_rate": 89.6,
+    "start": "2026-06-01T00:00:00",
+    "status": "GREAT",
+    "total_answered": 49774,
+    "total_complaints": 53422,
+    "total_complaints_30d": 13313,
+    "total_evaluated": 27883,
+    "total_not_answered": 3161,
     "window": "SIX_MONTHS"
   },
   "secondary_segments": [
@@ -178,8 +181,26 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `cnpj` | The company's Brazilian tax identification number (CNPJ) formatted as a 14-digit numeric string. |
+| `status` | The account status of the business on the platform, such as ACTIVE. |
+| `complaint_count` | The lifetime count of complaints registered against this company. |
+| `reputation.score` | The headline reputation score on a 0 to 10 scale for the primary evaluation window. |
+| `reputation.status` | The platform's reputation rating tier, such as GREAT or RA1000. |
+| `reputation.solved_rate` | The percentage of complaints resolved by the business during the specified window. |
+| `reputation.average_answer_time` | The average time taken to reply to a complaint, expressed in seconds. |
+| `indexes[].window` | The reporting timeframe for the historical metrics, such as SIX_MONTHS, TWELVE_MONTHS, or LAST_YEAR. |
+| `main_segment.shortname` | The identifier slug for the company's primary business category. |
+
 ### Notes
 
+- Requests require either a valid `shortname` slug or a complete `url`; any sub-path of an official profile URL is accepted.
+- If the company slug does not correspond to an existing profile, the API returns a `not_found` error.
+- You can discover valid company slugs by querying the [reclame-aqui/search-companies](/apis/reclame-aqui/search-companies) endpoint.
+- To review the individual complaints that feed these reputation scores, use [reclame-aqui/company-complaints](/apis/reclame-aqui/company-complaints).
 - Data comes from Reclame Aqui and is returned as the source publishes it.
 
 ### Pricing

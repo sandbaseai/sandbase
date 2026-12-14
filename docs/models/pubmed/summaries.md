@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "pubmed/summaries", "ids": ["[]"]}'
+  -d '{"model": "pubmed/summaries", "ids": ["32715554"]}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('pubmed/summaries', {'ids': ['[]']})
+result = SandBase().run('pubmed/summaries', {'ids': ['32715554']})
 print(result["outputs"])
 ```
 
@@ -40,7 +40,7 @@ import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("pubmed/summaries", {
   "ids": [
-    "[]"
+    "32715554"
   ]
 });
 console.log(result.outputs);
@@ -51,7 +51,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "pubmed/summaries", sandbase.Params{
-	"ids": []any{"[]"},
+	"ids": []any{"32715554"},
 })
 ```
 
@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/pubmed/summaries` with the body above
 
 ## Details
 
-Document summaries for up to 50 PMIDs (or PMCIDs with `db=pmc`) in one NCBI E-utilities esummary call (ep-18): title, authors, journal, publication and e-publication dates, volume/issue/pages, publication types, languages, PMID/PMCID/DOI, PMC cited-by count and record status. Ids PubMed does not know are listed in `missing`; when none resolve the result is `not_found`.
+The PubMed Summaries API returns bibliographic metadata for up to 50 PMIDs or PMCIDs in a single request. It provides core citation fields such as title, author list, journal, publication dates, identifier mappings, and record indexing status. It requires an array of record identifiers and accepts an optional database parameter.
 
-### When to use
+### Use cases
 
-Batch lookup of bibliographic metadata for known ids (from `search`, `related`, a reference list or a DOI resolved with `resolve_ids`). Use `article` when you need the abstract or MeSH headings.
+- Populating citation details and journal metadata for article IDs returned by [pubmed/search](/apis/pubmed/search).
+- Fetching standardized bibliographic references for a list of PMIDs extracted from a bibliography.
+- Checking publication identifiers such as DOI and PMCID mappings for a known PubMed record.
+- Retrieving indexing status and publication types in bulk across multiple biomedical papers.
 
 ### Request
 
@@ -78,7 +81,7 @@ Batch lookup of bibliographic metadata for known ids (from `search`, `related`, 
 curl -X POST "https://api.sandbase.ai/v1/api/pubmed/summaries" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"ids": ["[]"]}'
+  -d '{"ids": ["32715554"]}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -92,48 +95,65 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "db": "pubmed",
   "missing": [],
-  "observed_at_ms": 1790282883199,
+  "observed_at_ms": 1797239593402,
   "records": [
     {
       "authors": [
-        "Nejat N"
+        "Chaverra-Rodriguez D"
       ],
       "cited_by_count_pmc": null,
       "db": "pubmed",
-      "doi": "10.64898/2026.09.14.751565",
-      "epub_date": "2026 Sep 17",
-      "id": "42779897",
-      "issue": null,
-      "journal": "bioRxiv",
-      "journal_full": "bioRxiv : the preprint server for biology",
+      "doi": "10.1111/imb.12663",
+      "epub_date": "2020 Aug 19",
+      "id": "32715554",
+      "issue": "6",
+      "journal": "Insect Mol Biol",
+      "journal_full": "Insect molecular biology",
       "languages": [
         "eng"
       ],
-      "last_author": "Rasgon JL",
-      "pages": null,
-      "pmcid": "PMC13596310",
-      "pmid": "42779897",
-      "pub_date": "2026 Sep 17",
+      "last_author": "Akbari OS",
+      "pages": "569-577",
+      "pmcid": null,
+      "pmid": "32715554",
+      "pub_date": "2020 Dec",
       "publication_types": [
         "Journal Article"
       ],
-      "record_status": "PubMed",
-      "title": "Infectious transgenesis in arthropods.",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42779897/",
-      "volume": null
+      "record_status": "PubMed - indexed for MEDLINE",
+      "title": "Germline mutagenesis of Nasonia vitripennis through ovarian delivery of CRISPR-Cas9 ribonucleoprotein.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32715554/",
+      "volume": "29"
     }
   ]
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `db` | The Entrez database queried, such as pubmed or pmc. |
+| `observed_at_ms` | Unix timestamp in milliseconds indicating when the response was generated. |
+| `records[].id` | The primary record identifier matching the queried ID. |
+| `records[].title` | The full title of the publication as a plain string. |
+| `records[].authors[]` | Author names formatted as surname followed by initials. |
+| `records[].journal` | The standard abbreviated name of the journal. |
+| `records[].pub_date` | The print publication date string, typically formatted as year and month. |
+| `records[].doi` | The Digital Object Identifier assigned to the article, or null if unavailable. |
+| `records[].record_status` | The current indexing status in PubMed, such as 'PubMed - indexed for MEDLINE'. |
+
 ### Notes
 
+- Accepts between 1 and 50 identifiers per request via the `ids` parameter.
+- Identifiers that do not exist appear in the `missing` array rather than generating an error.
+- Use [pubmed/article](/apis/pubmed/article) if you require abstract text or MeSH headings, which are not returned by this endpoint.
 - Data comes from PubMed and is returned as the source publishes it.
 
 ### Pricing

@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/reclame-aqui/complaint` with the body
 
 ## Details
 
-One public complaint by page URL or by company shortname plus complaint id (SSR complaint page, ComplaintReadingClient island props): title, full public text, status, solved/evaluated flags, consumer score and 'would deal again' answer, location, problem/product/category, every public interaction (company ANSWER, consumer FINAL_ANSWER and others) with its text and date, and a company summary with its current reputation. Unknown ids are not_found.
+This API retrieves the full details of a single public Reclame Aqui complaint, including original post text, resolution status, consumer satisfaction scores, and the complete public exchange history. Requests accept either the direct complaint page URL or a combination of the company shortname and 16-character complaint ID.
 
-### When to use
+### Use cases
 
-Read one complaint's text, the company reply and the consumer's evaluation. Ids and URLs come from company_complaints or search_complaints.
+- Reviewing the complete interaction thread between a company and an individual consumer.
+- Measuring customer satisfaction outcomes based on final consumer ratings and resolution flags.
+- Analyzing specific root causes and consumer narratives for reported product or service failures.
+- Fetching full complaint text and metadata using IDs discovered via search or company complaint lists.
 
 ### Request
 
@@ -73,7 +76,7 @@ Read one complaint's text, the company reply and the consumer's evaluation. Ids 
 curl -X POST "https://api.sandbase.ai/v1/api/reclame-aqui/complaint" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"company_shortname": "magazine-luiza-loja-online", "complaint_id": "vsmgTXfXsbIl9vqB"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,7 +91,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -96,8 +99,8 @@ Example response published by the data provider, trimmed: lists keep their first
   "company": {
     "id": "29266",
     "name": "Magazine Luiza - Loja Online",
-    "reputation": "RA1000",
-    "score": 8.3,
+    "reputation": "GREAT",
+    "score": 8.2,
     "shortname": "magazine-luiza-loja-online",
     "url": "https://www.reclameaqui.com.br/empresa/magazine-luiza-loja-online/"
   },
@@ -111,13 +114,13 @@ Example response published by the data provider, trimmed: lists keep their first
     {
       "created": "2026-09-21T11:31:27",
       "id": "FiY73QGfFEyjNHbl",
-      "message": "Olá, [nome], espero que esteja tudo bem!<br /><br />Meu nome é Maria Eduarda e faço parte da equipe Magalu, fiquei responsável por te ajudar a resolver a sua...",
+      "message": "Olá, Francielia, espero que esteja tudo bem!<br /><br />Meu nome é Maria Eduarda e faço parte da equipe Magalu, fiquei responsável por te ajudar a resolver a...",
       "type": "ANSWER"
     }
   ],
   "language": "pt-BR",
   "legacy_id": 259571877,
-  "observed_at_ms": 1790047704061,
+  "observed_at_ms": 1797262648131,
   "problem_type": {
     "id": "0000000000001227",
     "name": "Não consigo cancelar"
@@ -136,8 +139,25 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `title` | The title or subject line written by the consumer. |
+| `description` | The full text of the original complaint posted by the consumer. |
+| `status` | The complaint's current lifecycle status, such as SOLVED. |
+| `score` | The consumer's final rating for the company's resolution on a scale of 0 to 10. |
+| `deal_again` | Boolean flag indicating whether the consumer answered that they would do business with the company again. |
+| `interactions[]` | List of public reply messages exchanged between the company and the consumer. |
+| `interactions[].type` | The interaction role and stage, such as ANSWER for company responses or FINAL_ANSWER for consumer evaluations. |
+| `company.reputation` | The company's aggregate reputation level on the platform at the time of retrieval. |
+| `user_city` | The city where the consumer who filed the complaint resides. |
+
 ### Notes
 
+- Requests require either a complete complaint `url` or both `company_shortname` and a 16-character `complaint_id`.
+- Target identifiers can be gathered from [reclame-aqui/company-complaints](/apis/reclame-aqui/company-complaints) or [reclame-aqui/search-complaints](/apis/reclame-aqui/search-complaints).
+- Requests referencing non-existent, deleted, or invalid complaint IDs return a not found error.
 - Data comes from Reclame Aqui and is returned as the source publishes it.
 
 ### Pricing

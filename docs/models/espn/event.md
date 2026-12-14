@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "espn/event", "event_id": "401892533", "league": "mens-college-basketball", "sport": "hockey"}'
+  -d '{"model": "espn/event", "event_id": "401872932", "league": "nfl", "sport": "football"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('espn/event', {'event_id': '401892533', 'league': 'mens-college-basketball', 'sport': 'hockey'})
+result = SandBase().run('espn/event', {'event_id': '401872932', 'league': 'nfl', 'sport': 'football'})
 print(result["outputs"])
 ```
 
@@ -39,9 +39,9 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("espn/event", {
-  "event_id": "401892533",
-  "league": "mens-college-basketball",
-  "sport": "hockey"
+  "event_id": "401872932",
+  "league": "nfl",
+  "sport": "football"
 });
 console.log(result.outputs);
 ```
@@ -51,9 +51,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "espn/event", sandbase.Params{
-	"event_id": "401892533",
-	"league": "mens-college-basketball",
-	"sport": "hockey",
+	"event_id": "401872932",
+	"league": "nfl",
+	"sport": "football",
 })
 ```
 
@@ -69,11 +69,14 @@ Same call via the path form: `POST /v1/api/espn/event` with the body above minus
 
 ## Details
 
-One event's summary from `site.api.espn.com/apis/site/v2/sports/{sport}/{league}/summary?event=`: header (status, start time, competitors, scores, records), venue, attendance, officials, team box-score statistics as ESPN labels them, scoring/key plays (NFL `scoringPlays`; football (soccer) `keyEvents`: goals and penalties with `scorer` then `assist`, cards, substitutions with `on` then `off`, half-time and full-time, ESPN's text kept; the untyped match details when ESPN sends no key events) and the recap headline. Per-player box scores and per-period linescores are the `boxscore` function. When ESPN posts a final score but all-zero team statistics and no match details (some women's competitions, e.g. Liga MX Femenil), `team_statistics[].statistics` is null and `team_statistics_note`/`key_plays_note` say the data is unavailable rather than zero. ESPN does not validate the league path, so an event that belongs to another league is `not_found` rather than mislabeled. For football (soccer) `form` gives each club's last five matches (oldest first, any competition incl. cups, UEFA and friendlies, scored from that club's side) and `head_to_head` ESPN's previous meetings of the two clubs (newest first) with its series summary; both are omitted when ESPN sends none (seen for a DFB-Pokal tie). An unknown event_id is `not_found`.
+The ESPN Event API retrieves a detailed summary for a single game or match, including current status, final or live scores, team box-score statistics, key scoring events, venue information, and recap headlines. It requires the target `sport`, `league` slug, and numeric `event_id`. For soccer matches, it also provides historical context like recent form and head-to-head records when available.
 
-### When to use
+### Use cases
 
-Read a specific game/match (status, score, team statistics, goals with scorers and assists, cards, substitutions, recent form, head-to-head) after finding its event_id in scoreboard or team_schedule; use `boxscore` for player stat lines.
+- Displaying live match status, running scorelines, and key plays on a game detail page.
+- Presenting aggregate team statistics such as total first downs or passing first downs after a contest.
+- Reviewing historical scoring sequences, including play descriptions, periods, and timestamps.
+- Showing venue location, official assignments, and final attendance numbers for completed fixtures.
 
 ### Request
 
@@ -81,7 +84,7 @@ Read a specific game/match (status, score, team statistics, goals with scorers a
 curl -X POST "https://api.sandbase.ai/v1/api/espn/event" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"event_id": "401892533", "league": "mens-college-basketball", "sport": "hockey"}'
+  -d '{"event_id": "401872932", "league": "nfl", "sport": "football"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -96,7 +99,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -109,6 +112,7 @@ Example response published by the data provider, trimmed: lists keep their first
     "competitors": [
       {
         "abbreviation": "BUF",
+        "athlete_id": null,
         "display_name": "Buffalo Bills",
         "form": null,
         "home_away": "home",
@@ -127,11 +131,13 @@ Example response published by the data provider, trimmed: lists keep their first
         "score_value": 41,
         "short_display_name": null,
         "team_id": "2",
+        "type": null,
         "uid": "s:20~l:28~t:2",
         "url": "https://www.espn.com/nfl/team/_/name/buf/buffalo-bills",
         "winner": true
       }
     ],
+    "end_time": null,
     "event_id": "401872932",
     "name": null,
     "neutral_site": false,
@@ -188,7 +194,7 @@ Example response published by the data provider, trimmed: lists keep their first
     "slug": "nfl",
     "uid": "s:20~l:28"
   },
-  "observed_at_ms": 1790018154618,
+  "observed_at_ms": 1797262444940,
   "officials": [
     {
       "name": "Derick Bowers",
@@ -230,8 +236,26 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `event.status.description` | Current textual state of the event, such as 'Final' or period descriptions. |
+| `event.competitors[].score` | Total points or goals scored by the competitor as a string. |
+| `event.competitors[].winner` | Boolean flag indicating whether the competitor won the contest. |
+| `event.start_time` | Scheduled kickoff or start time of the event formatted as an ISO 8601 UTC timestamp. |
+| `key_plays[].text` | Descriptive text outlining a scoring play, substitution, card, or match event. |
+| `key_plays[].clock` | Game clock time remaining or elapsed when the play occurred (e.g., '9:09'). |
+| `team_statistics[].statistics[].display_value` | Formatted team statistical total corresponding to the given label and category name. |
+| `venue.name` | Full name of the stadium or arena hosting the event. |
+| `recap.headline` | Post-game editorial headline summarizing the result. |
+
 ### Notes
 
+- Mismatched league and sport parameters or invalid event IDs result in a not-found status rather than corrected mappings.
+- For competitions with missing statistical tracking, `team_statistics[].statistics` will be null, and `team_statistics_note` will explain data unavailability.
+- Player-level statistical lines and period-by-period linescores are excluded from this endpoint; use [espn/boxscore](/apis/espn/boxscore) to retrieve them.
+- Event IDs can be retrieved for a specific team by calling [espn/team-schedule](/apis/espn/team-schedule).
 - Data comes from ESPN and is returned as the source publishes it.
 
 ### Pricing

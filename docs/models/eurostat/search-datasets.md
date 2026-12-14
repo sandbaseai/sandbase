@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/eurostat/search-datasets` with the bo
 
 ## Details
 
-Search Eurostat's catalogue table of contents (~8,000 datasets and tables) by keywords in the title or dataset code. Client-side filtering of the catalogue listing; results carry the dataset code, type, last change, period range, folder path and Data Browser URL.
+This API searches Eurostat's catalogue of tables and datasets using keyword matching against dataset titles and codes. It requires a search query string and supports optional parameters for title language, result limits, and cursor-based pagination. The response returns dataset metadata including dataset codes, theme hierarchies, observation ranges, and web links.
 
-### When to use
+### Use cases
 
-Start here to find a dataset code (for example 'price level indices' -> prc_ppp_ind_1, tec00120) before calling get_dataset or query_data.
+- Locate specific Eurostat dataset codes by statistical topic before querying their values.
+- Find datasets that cover a specific historical observation range or have recent updates.
+- Retrieve direct Eurostat Data Browser URLs for manual data inspection.
+- Discover statistical tables classified under specific thematic taxonomy paths.
 
 ### Request
 
@@ -122,8 +125,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `datasets[].code` | The unique identifier for the Eurostat dataset or table, used in subsequent API calls. |
+| `datasets[].title` | The descriptive title of the dataset in the requested language. |
+| `datasets[].type` | The entry format classification, such as 'dataset' or 'table'. |
+| `datasets[].data_start` | The earliest year covered by the dataset as a four-digit year string. |
+| `datasets[].data_end` | The latest year covered by the dataset as a four-digit year string. |
+| `datasets[].last_update` | The date when the dataset contents were last updated, formatted as YYYY-MM-DD. |
+| `datasets[].theme_path[]` | The hierarchical navigation path of thematic folders categorizing the dataset. |
+| `datasets[].url` | The direct web address to open the table in Eurostat's online Data Browser. |
+| `total_matches` | The total number of datasets matching the search criteria across the full catalogue. |
+
 ### Notes
 
+- Keywords in the query parameter are split by whitespace and evaluated case-insensitively; all terms must appear in either the title or the code.
+- Pagination is handled by passing cursor strings from previous responses into the continuation parameter alongside limit.
+- Obtained dataset codes can be passed directly to [eurostat/get-dataset](/apis/eurostat/get-dataset) or [eurostat/query-data](/apis/eurostat/query-data) to access table data and structures.
 - Data comes from Eurostat and is returned as the source publishes it.
 
 ### Pricing

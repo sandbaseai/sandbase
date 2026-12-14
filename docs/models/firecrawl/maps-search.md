@@ -2,13 +2,15 @@
 
 `firecrawl/maps-search` · data API · Firecrawl · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.02 per call · **Modes:** sync
+**Price:** about $0.02 per call · **Modes:** sync
 
 Find businesses such as restaurants, cafes, hotels and shops on Maps by free-text query (name and/or 'category in city').
 
 ## Pricing
 
-- **$0.02 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.02)`
 
 ## Call it
 

@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/reclame-aqui/company-complaints` with
 
 ## Details
 
-One page of a company's public complaints (iosearch companyComplains), newest first, with the site's tabs: all, unanswered (nao respondidas), answered (respondidas), evaluated (avaliadas), solved (resolvidas) and unsolved (nao resolvidas), plus optional category, product type and problem type filters whose ids come from the facets in the response. Each complaint carries id, title, masked public text, status, solved/evaluated flags, consumer score, location, created date and its page URL. Takes the numeric company id or resolves a shortname first. When Cloudflare challenges the complaints API, the all, answered, evaluated, solved and unsolved tabs are served from the site's complaints list pages (same fields, a source_fallback warning). The answered tab is the page's respondidas list, `?status=ANSWERED` (answered and not yet evaluated). The unanswered tab has no list page; when companyComplains is challenged it is read from the site's search index for common words, merged newest first (index_fallback warning, partial coverage, total a lower bound). If the index is challenged too it fails upstream_blocked, retryable after 10 s. A remaining block on any other tab is upstream_blocked, retryable after 10 s. If the call deadline runs out between list pages, the rows read so far are returned with partial coverage and a deadline_partial warning. An unparseable complaint is skipped and named (skipped_complaint); the rest of the page is returned. A short list page is not the end of the list while more rows exist. companyComplains serves only the newest 255 complaints: offset >= 255 is an upstream_window warning, not no_results. created_from and created_to (YYYY-MM-DD or YYYY-MM-DDTHH:MM:SS, inclusive) are sent as createdFrom/createdTo and, if that 500s, applied to the rows returned. They do not move the 255-row window. A page reaching a complaint older than created_from has no next_page. Warnings are also returned in data.warnings.
+This endpoint returns paginated public complaints filed against a company on Reclame Aqui, ordered newest first with breakdown facets for categories, products, and problems. It requires either a numeric company identifier or a profile shortname, and accepts optional tab status and facet filters. Responses include complaint text previews, status flags, timestamps, and consumer ratings.
 
-### When to use
+### Use cases
 
-List or paginate a company's complaints. Pass company_id from search_companies or company (or shortname). Use page for the next page while next_page is set.
+- Monitor newly filed consumer complaints against a specific business in near real time.
+- Track resolution status by filtering complaints across answered, unanswered, solved, and unsolved tabs.
+- Identify recurring product defects and delivery issues using company problem and product facet counts.
+- Retrieve direct URLs and IDs to fetch complete complaint details through downstream lookups.
 
 ### Request
 
@@ -80,7 +83,7 @@ List or paginate a company's complaints. Pass company_id from search_companies o
 curl -X POST "https://api.sandbase.ai/v1/api/reclame-aqui/company-complaints" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"company_id": "29266"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -102,7 +105,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -115,45 +118,45 @@ Example response published by the data provider, trimmed: lists keep their first
       "company_id": "29266",
       "company_name": "Magazine Luiza - Loja Online",
       "company_shortname": "magazine-luiza-loja-online",
-      "created": "2026-09-22T00:06:49",
+      "created": "2026-12-14T12:36:04",
       "deal_again": null,
-      "description": "<br/>Fiz uma compra dia 05/09 ,e no dia 11/09 foi cancelado a compra mas até agora nada do meu reembolso",
+      "description": "Comprei um aparelho telefone celular no dia 08/12 para minha mãe, que está sem. Como trabalho e meu filho fez uma cirurgia nesse dia, pedi pra entregar no me...",
       "evaluated": false,
-      "id": "clOOck1KWrpbbqp4",
+      "id": "IUpEWJCOsOkb-Kmm",
       "interaction_count": 0,
-      "legacy_id": 259695969,
-      "modified": "2026-09-22T00:20:35",
+      "legacy_id": 267281575,
+      "modified": "2026-12-14T12:36:16",
       "problem_type_id": null,
       "product_type_id": null,
       "score": null,
       "solved": false,
       "status": "PENDING",
-      "title": "Reembolso",
-      "url": "https://www.reclameaqui.com.br/magazine-luiza-loja-online/reembolso_clOOck1KWrpbbqp4/",
-      "user_city": "Embu das Artes",
-      "user_state": "SP"
+      "title": "Celular comprado não entregue",
+      "url": "https://www.reclameaqui.com.br/magazine-luiza-loja-online/celular-comprado-nao-entregue_IUpEWJCOsOkb-Kmm/",
+      "user_city": "Juiz de Fora",
+      "user_state": "MG"
     }
   ],
-  "count": 3,
+  "count": 10,
   "country": "BR",
   "facets": {
     "categories": [
       {
-        "count": 135687,
+        "count": 140421,
         "id": "0000000000000060",
         "name": "Eletrodomésticos"
       }
     ],
     "problems": [
       {
-        "count": 223660,
+        "count": 225891,
         "id": "0000000000000001",
         "name": "Atraso na entrega"
       }
     ],
     "products": [
       {
-        "count": 102449,
+        "count": 102470,
         "id": "0000000000000000",
         "name": "Outro Tipo de produto/Serviço"
       }
@@ -161,16 +164,35 @@ Example response published by the data provider, trimmed: lists keep their first
   },
   "language": "pt-BR",
   "next_page": 2,
-  "observed_at_ms": 1790047693799,
+  "observed_at_ms": 1797262641869,
   "page": 1,
-  "page_size": 3,
+  "page_size": 10,
   "status": "all",
-  "total": 1078185
+  "total": 1106351,
+  "warnings": []
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `company_id` | The numeric identifier of the company whose complaints are listed. |
+| `complaints[].id` | The opaque string identifier for the complaint. |
+| `complaints[].legacy_id` | The integer complaint identifier used in older platform endpoints. |
+| `complaints[].created` | The ISO 8601 local timestamp when the complaint was submitted, without a timezone offset. |
+| `complaints[].status` | The current processing status of the complaint, such as PENDING or ANSWERED. |
+| `complaints[].url` | The full public web URL of the complaint on Reclame Aqui. |
+| `facets.problems[].name` | The label describing a specific problem type associated with the company's complaints. |
+| `next_page` | The 1-based index of the subsequent page, or null if there are no more pages. |
+| `warnings` | An array of system warnings detailing list truncation, upstream challenge fallbacks, or skipped items. |
+
 ### Notes
 
+- Pass either `company_id` (retrievable via [reclame-aqui/search-companies](/apis/reclame-aqui/search-companies) or [reclame-aqui/company](/apis/reclame-aqui/company)) or `shortname` to identify the merchant.
+- The underlying API serves a sliding window of the newest 255 complaints; pagination offsets equal to or beyond 255 yield an `upstream_window` warning rather than an empty result set.
+- Date filters (`created_from` and `created_to`) take `YYYY-MM-DD` or `YYYY-MM-DDTHH:MM:SS` in the site's local time, but they filter within the returned set and do not shift the 255-complaint window backwards.
+- To retrieve the full body and responses for an item, use the `id` with [reclame-aqui/complaint](/apis/reclame-aqui/complaint).
 - Data comes from Reclame Aqui and is returned as the source publishes it.
 
 ### Pricing

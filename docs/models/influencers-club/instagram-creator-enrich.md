@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/influencers-club/instagram-creator-en
 
 ## Details
 
-Complete upstream JSON response; pagination is explicit and optional fields may be absent or null.
+This API retrieves enriched profile details, verified contact information, and performance metrics for a creator using their canonical Instagram profile URL. It returns estimated demographics, platform engagement rates, and linked external websites. An optional parameter allows callers to require an email in the response.
 
-### When to use
+### Use cases
 
-Enrich by handle profile. One upstream call, 50 Firecrawl credits per call. Pagination is explicit; no automatic enrichment or follow-up calls. Reference: https://docs.influencers.club/openapi/enrich-by-handle-profile/public_v1_creators_enrich_handle_profile_create Platform is fixed to Instagram; pass the canonical Instagram profile URL as url.
+- Retrieve verified creator business emails for influencer marketing campaigns.
+- Evaluate account engagement rates, follower counts, and average likes before booking sponsorships.
+- Verify whether a creator has existing brand deals and linked storefronts in their bio.
+- Screen creator profiles by inferred age range, gender, and geographic location.
 
 ### Request
 
@@ -162,8 +165,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `result.email` | Direct contact or business email address associated with the profile. |
+| `result.email_status` | Verification status of the discovered email address, such as valid. |
+| `result.age_group.min` | Lower bound of the creator's estimated age group in years. |
+| `result.instagram.follower_count` | Total number of accounts following the Instagram profile. |
+| `result.instagram.avg_likes` | Average number of likes received per recent post. |
+| `result.instagram.engagement_percent` | Audience engagement rate expressed as a percentage. |
+| `result.instagram.is_verified` | Boolean flag indicating if the creator's Instagram account holds verified status. |
+| `result.location` | Inferred or declared geographic location string of the creator. |
+| `result.links_in_bio[]` | List of outbound URLs extracted from the creator's Instagram biography. |
+
 ### Notes
 
+- The url parameter requires a full canonical Instagram profile URL; short links are not supported.
+- Associated platform links (such as tiktok_link or youtube_link) return null when an external profile is not linked or detected.
+- To retrieve individual media items and content metrics for an account, see [influencers-club/instagram-creator-posts](/apis/influencers-club/instagram-creator-posts).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

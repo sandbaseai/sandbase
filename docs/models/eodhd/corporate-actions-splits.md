@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/eodhd/corporate-actions-splits` with 
 
 ## Details
 
-One row per split. split is new shares over old shares as two fixed-point numbers, such as 4.000000/1.000000; a smaller first number is a reverse split. An empty list is still billed. A 404 costs nothing.
+This API returns historical stock splits, reverse splits, and share reorganisations for a single instrument. Requests require a ticker formatted as SYMBOL.EXCHANGE and accept optional inclusive start and end dates to filter the record window. The response provides a chronological list of split execution dates alongside exact share multiplication ratios.
 
-### When to use
+### Use cases
 
-List stock splits, reverse splits, and share reorganisations for one instrument with the exact ratio. A successful call costs 10 Firecrawl credits, including an empty list. Use corporate-actions/dividends for payouts.
+- Adjusting historical share prices and trading volumes to produce continuous split-adjusted market data for backtesting.
+- Updating portfolio position quantities and cost bases following forward or reverse stock split executions.
+- Reconciling broker corporate action notices against official split dates and conversion ratios.
+- Normalising historical per-share metrics such as earnings per share and dividends per share across split events.
 
 ### Request
 
@@ -103,8 +106,20 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ]
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `[]` | Array containing historical stock split and share reorganisation records for the requested instrument. |
+| `[].date` | Effective execution date of the stock split in YYYY-MM-DD format. |
+| `[].split` | Ratio of new shares to old shares expressed as two fixed-point numbers separated by a slash (such as 2.000000/1.000000), where a smaller first number denotes a reverse split. |
+
 ### Notes
 
+- Tickers must be supplied as a single instrument in SYMBOL.EXCHANGE format (such as AAPL.US); comma-separated ticker lists are not supported.
+- Date filtering parameters 'from' and 'to' expect inclusive YYYY-MM-DD strings; omitting 'from' returns the complete historical record.
+- If an instrument has no recorded split events within the selected timeframe, the API returns an empty array.
+- For cash dividend distributions, use [eodhd/corporate-actions-dividends](/apis/eodhd/corporate-actions-dividends), or use [eodhd/prices-eod](/apis/eodhd/prices-eod) for historical daily pricing data.
 - Data comes from EODHD and is returned as the source publishes it.
 
 ### Pricing

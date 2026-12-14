@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "fda/records-warning-letter", "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/020702Orig1s081ltr.pdf"}'
+  -d '{"model": "fda/records-warning-letter", "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/sca-pharmaceuticals-llc-724202-09142026"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('fda/records-warning-letter', {'url': 'https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/020702Orig1s081ltr.pdf'})
+result = SandBase().run('fda/records-warning-letter', {'url': 'https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/sca-pharmaceuticals-llc-724202-09142026'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("fda/records-warning-letter", {
-  "url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/020702Orig1s081ltr.pdf"
+  "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/sca-pharmaceuticals-llc-724202-09142026"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "fda/records-warning-letter", sandbase.Params{
-	"url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/020702Orig1s081ltr.pdf",
+	"url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/sca-pharmaceuticals-llc-724202-09142026",
 })
 ```
 
@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/fda/records-warning-letter` with the 
 
 ## Details
 
-Read one FDA warning letter, or a posted close-out or response letter, from fda.gov: company, MARCS-CMS case number, letter date, issuing office, delivery method, regulated products, the recipient and office header blocks, and the full letter text as plain paragraphs.
+The FDA Records Warning Letter API retrieves the structured metadata and complete text of an individual FDA warning letter, close-out letter, or response letter published on fda.gov. It requires the letter's fda.gov page URL and returns fields such as the company name, MARCS-CMS case number, issuing office, recipient headers, and plain-text letter body.
 
-### When to use
+### Use cases
 
-Read the violations, cited regulations and requested corrective actions in a letter found with warning_letters, or a pasted fda.gov warning letter URL.
+- Extract cited regulatory violations and required remediation actions from a specific warning letter.
+- Retrieve recipient names, job titles, and physical addresses involved in an enforcement notice.
+- Review the full body text of letters identified during search queries in compliance workflows.
+- Verify whether a posted warning letter includes related close-out or response documentation.
 
 ### Request
 
@@ -75,7 +78,7 @@ Read the violations, cited regulations and requested corrective actions in a let
 curl -X POST "https://api.sandbase.ai/v1/api/fda/records-warning-letter" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"url": "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2024/020702Orig1s081ltr.pdf"}'
+  -d '{"url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/sca-pharmaceuticals-llc-724202-09142026"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,7 +91,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -100,7 +103,7 @@ Example response published by the data provider, trimmed: lists keep their first
   "letter_id": "sca-pharmaceuticals-llc-724202-09142026",
   "letter_type": "WARNING LETTER",
   "marcs_cms_number": "724202",
-  "observed_at_ms": 1792445854182,
+  "observed_at_ms": 1797263111449,
   "parties": [
     {
       "address": "8821 Knoedl Court, Little Rock, AR, 72205-4600, United States",
@@ -119,8 +122,25 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `company_name` | Name of the company or entity cited in the warning letter. |
+| `letter_date` | Date the letter was issued, formatted as YYYY-MM-DD. |
+| `letter_type` | Classification of the document, such as "WARNING LETTER". |
+| `marcs_cms_number` | Unique FDA MARCS-CMS tracking number for the enforcement case. |
+| `issuing_office` | FDA center or branch responsible for issuing the notice. |
+| `parties[].role` | Role of the entity in the letter, such as "Recipient" or "Issuing Office". |
+| `parties[].lines[]` | Recipient or office header lines containing individual names, job titles, or division names. |
+| `products[]` | Regulated product types referenced in the letter, such as "Drugs". |
+| `text` | Complete letter body and content preserved as plain paragraphs separated by newlines. |
+
 ### Notes
 
+- The url parameter must point to a valid warning letter path under fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/.
+- If the provided URL does not resolve to an active letter page, the API returns a not_found error.
+- To find letter URLs by company name, issue date, or product type, query [fda/records-warning-letters](/apis/fda/records-warning-letters).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

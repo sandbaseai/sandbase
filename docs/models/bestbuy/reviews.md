@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/bestbuy/reviews` with the body above 
 
 ## Details
 
-Page through all customer reviews of one Best Buy US product (SKU or product/review URL), 20 per source page, via the endpoint Best Buy's own review pages call. Each review: stable review_id, 1-5 rating, title, text, author display name, submitted_at (ISO 8601), verified_purchase, incentivized, recommended, helpful/unhelpful votes, pros/cons, attribute ratings, photo URLs and the purchased variant. Also total_reviews, average_rating and the 1-5 star rating_distribution. sort: newest (default), oldest, most_helpful, highest, lowest, relevant. Pass next_cursor back as cursor until it is null to read every review (pages=1-10 fetches that many source pages per call). Incremental sync: sort=newest and stop at the first review_id or submitted_at already stored; for a backfill under live writes prefer sort=oldest, whose offsets do not shift when new reviews arrive.
+The Best Buy Reviews API retrieves paginated customer reviews, rating distributions, and aggregate scores for a specific Best Buy US product. It requires either a numeric product SKU or a full Best Buy product or reviews URL. Results include detailed review metadata such as submission timestamps, verified purchase tags, reviewer ratings, and feedback text.
 
-### When to use
+### Use cases
 
-Page through all customer reviews of one Best Buy US product (SKU or product/review URL), 20 per source page, via the endpoint Best Buy's own review pages call. Each review: stable review_id, 1-5 rating, title, text, author display name, submitted_at (ISO 8601), verified_purchase, incentivized, recommended, helpful/unhelpful votes, pros/cons, attribute ratings, photo URLs and the purchased variant. Also total_reviews, average_rating and the 1-5 star rating_distribution. sort: newest (default), oldest, most_helpful, highest, lowest, relevant. Pass next_cursor back as cursor until it is null to read every review (pages=1-10 fetches that many source pages per call). Incremental sync: sort=newest and stop at the first review_id or submitted_at already stored; for a backfill under live writes prefer sort=oldest, whose offsets do not shift when new reviews arrive.
+- Track new customer feedback and sentiment trends over time for specific retail products.
+- Backfill an archive of historical product reviews and star ratings using sequential pagination.
+- Filter customer feedback to isolate verified purchase reviews from unverified or incentivized submissions.
+- Monitor user-reported pros, cons, and ownership duration to identify common product defects or strengths.
 
 ### Request
 
@@ -75,7 +78,7 @@ Page through all customer reviews of one Best Buy US product (SKU or product/rev
 curl -X POST "https://api.sandbase.ai/v1/api/bestbuy/reviews" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"sku": "6507524"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -92,31 +95,31 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "average_rating": 4.7,
   "country": "US",
   "next_cursor": "bb1.6507524.newest.2",
-  "observed_at_ms": 1791504000000,
+  "observed_at_ms": 1797262357384,
   "page": 1,
   "page_size": 20,
   "pages_fetched": 1,
   "rating_distribution": [
     {
-      "count": 560,
+      "count": 464,
       "stars": 5
     }
   ],
-  "recommended_percent": 96,
+  "recommended_percent": 95,
   "reviews": [
     {
-      "author": "Joe7",
+      "author": "JIMMYE",
       "brand_response_count": 0,
       "comment_count": 0,
       "cons": [],
-      "days_of_ownership": 47,
+      "days_of_ownership": 181,
       "helpful_votes": 0,
       "incentivized": true,
       "photo_count": 0,
@@ -124,11 +127,11 @@ Example response published by the data provider, trimmed: lists keep their first
       "pros": [],
       "rating": 5,
       "recommended": true,
-      "review_id": "749a2e5b-9d50-38e1-a2ad-81f324dfba46",
+      "review_id": "7d752178-6efd-3f1b-8a1c-3e40703dc429",
       "secondary_ratings": [],
-      "submitted_at": "2026-10-07T11:44:26.000-05:00",
-      "text": "Will recommend cheap options compare with other models",
-      "title": "Better than i thought",
+      "submitted_at": "2026-12-13T16:57:16.000-06:00",
+      "text": "My son loves this phone.  The setup was fast and easy.",
+      "title": "Amazing phone",
       "unhelpful_votes": 0,
       "variant_name": null,
       "variant_sku": null,
@@ -138,14 +141,33 @@ Example response published by the data provider, trimmed: lists keep their first
   "sku": "6507524",
   "sort": "newest",
   "source_url": "https://www.bestbuy.com/ugc/v2/reviews?page=1&pageSize=20&sku=6507524&sort=MOST_RECENT",
-  "total_pages": 34,
-  "total_reviews": 670,
-  "verified_purchase_count": 659
+  "total_pages": 28,
+  "total_reviews": 557,
+  "verified_purchase_count": 555
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `sku` | The unique 6- to 8-digit Best Buy product identifier. |
+| `average_rating` | The overall average customer rating on a 1.0 to 5.0 scale. |
+| `total_reviews` | The total number of customer reviews submitted for the product. |
+| `rating_distribution[].stars` | The star rating tier represented in the breakdown, ranging from 1 to 5. |
+| `rating_distribution[].count` | The total count of reviews assigned to that specific star rating. |
+| `reviews[].review_id` | A stable UUID string uniquely identifying the individual customer review. |
+| `reviews[].submitted_at` | The review submission timestamp formatted as an ISO 8601 string with timezone offset. |
+| `reviews[].rating` | The integer score from 1 to 5 assigned by the reviewer. |
+| `reviews[].verified_purchase` | A boolean indicating whether Best Buy confirmed the reviewer purchased the product. |
+| `next_cursor` | An opaque string used to retrieve the next page of reviews; returns null when no more pages exist. |
+
 ### Notes
 
+- Specify either a 6- to 8-digit `sku` or a full Best Buy `url` containing the SKU.
+- Paginate through results by passing the returned `next_cursor` into subsequent requests, or retrieve up to 10 source pages (200 reviews) in a single request using the `pages` parameter.
+- Use `sort=newest` to poll for recent reviews until an existing `review_id` is encountered, or use `sort=oldest` for historical backfills to prevent offset shifting from incoming reviews.
+- To retrieve high-level rating aggregates without fetching individual review entries, use [bestbuy/review-summary](/apis/bestbuy/review-summary).
 - Data comes from Best Buy and is returned as the source publishes it.
 
 ### Pricing

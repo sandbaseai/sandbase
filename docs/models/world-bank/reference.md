@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/world-bank/reference` with the body a
 
 ## Details
 
-Reference lists that other inputs take codes from: topics (21), regions (43), income levels (7) and lending types (4). Pass `code` to look one up.
+This API returns standardized World Bank reference lists, including topics, geographical regions, income levels, and lending types. Requests require a category kind and can optionally include a specific code to look up a single entry. The returned classification codes are used as inputs for filtering data across other World Bank endpoints.
 
-### When to use
+### Use cases
 
-Find valid `topic_id`, `region`, `income_level` or `lending_type` codes.
+- Retrieve valid region codes and income level codes before filtering country queries.
+- Fetch all standard development topic IDs to organize indicator categories.
+- Look up the name and scope description for a specific reference code.
+- List all World Bank lending types to classify country financing eligibility.
 
 ### Request
 
@@ -115,8 +118,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `kind` | The reference category requested, such as topic, region, income_level, or lending_type. |
+| `page` | The current page number of the returned record list. |
+| `total` | The total number of reference records available for the requested kind. |
+| `records[].id` | The unique identifier or classification code for the reference item. |
+| `records[].name` | The official display name of the reference item. |
+| `records[].description` | A text summary describing the scope or definition of the reference item. |
+| `records[].iso2_code` | The two-character ISO code associated with the item, or null if not applicable. |
+| `observed_at_ms` | Unix epoch timestamp in milliseconds when the response data was retrieved. |
+
 ### Notes
 
+- Pass a `code` parameter matching the regex `^[A-Za-z0-9]{1,4}$` to look up a single item instead of retrieving the full list.
+- Field values like `iso2_code` are null for categories such as topics that do not map to ISO country standards.
+- Use the returned reference IDs as filter parameters in [world-bank/countries](/apis/world-bank/countries) and [world-bank/indicators](/apis/world-bank/indicators).
 - Data comes from World Bank and is returned as the source publishes it.
 
 ### Pricing

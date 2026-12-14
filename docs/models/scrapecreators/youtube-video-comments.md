@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "scrapecreators/youtube-video-comments", "url": "<url>"}'
+  -d '{"model": "scrapecreators/youtube-video-comments", "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('scrapecreators/youtube-video-comments', {'url': '<url>'})
+result = SandBase().run('scrapecreators/youtube-video-comments', {'url': 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("scrapecreators/youtube-video-comments", {
-  "url": "<url>"
+  "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "scrapecreators/youtube-video-comments", sandbase.Params{
-	"url": "<url>",
+	"url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
 })
 ```
 
@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/scrapecreators/youtube-video-comments
 
 ## Details
 
-A list under comments, one row per item. The response also carries success, continuationToken. Pass back as continuationToken for the next page. Fields are the vendor's own; vendor account fields are omitted.
+This API retrieves comments and replies from a specified YouTube video. It requires a YouTube video URL and supports optional sorting and pagination parameters to traverse through comment threads.
 
-### When to use
+### Use cases
 
-Fetches comments and replies from a YouTube video, including each comment's text content, author details, like count, reply count, and post date. 1 Firecrawl credits when ScrapeCreators charges its 1 credit; a cache hit or an uncharged empty page costs nothing.
+- Analyze viewer sentiment and reactions across top comments on a published video.
+- Monitor user questions, feedback, and engagement metrics on product launch videos.
+- Export high-engagement discussion threads to identify trending topics or community ideas.
+- Track top commenters and verified channel interactions on high-reach video content.
 
 ### Request
 
@@ -77,7 +80,7 @@ Fetches comments and replies from a YouTube video, including each comment's text
 curl -X POST "https://api.sandbase.ai/v1/api/scrapecreators/youtube-video-comments" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"url": "<url>"}'
+  -d '{"url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -92,27 +95,57 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "comments": [
     {
-      "id": "<id>",
-      "content": "<content>",
-      "publishedTimeText": "<publishedTimeText>",
-      "publishedTime": "<publishedTime>",
-      "replyLevel": 0,
-      "author": {},
-      "engagement": {},
-      "repliesContinuationToken": "<repliesContinuationToken>"
+      "author": {
+        "avatarUrl": "https://yt3.ggpht.com/ytc/AIdro_kcDoQJUNDkDzTrA5kaF5ADVujN-6UcDjMP2Kydtw=s88-c-k-c0x00ffffff-no-rj",
+        "channelId": "UCdi6tGxvFvTRGe-7dAn7m7w",
+        "channelUrl": "https://youtube.com/@bdr8823",
+        "isCreator": false,
+        "isVerified": false,
+        "name": "@bdr8823"
+      },
+      "content": "My algebra teacher said that this was a link to the test answers",
+      "engagement": {
+        "likes": 76000,
+        "replies": 772
+      },
+      "id": "UgwPwTibxdgqCHZxktd4AaABAg",
+      "publishedTime": "2019-12-14T15:48:46.034Z",
+      "publishedTimeText": "7 years ago",
+      "repliesContinuationToken": "Eg0SC2RRdzR3OVdnWGNRGAYygwEaUBIaVWd3UHdUaWJ4ZGdxQ0haeGt0ZDRBYUFCQWciAggAKhhVQ3VBWEZrZ3N3MUw3eGFDZm5kNUpKT3cyC2RRdzR3OVdnWGNRQAFICoIBAggBQi9jb21tZW50LXJlcGxpZ...",
+      "replyLevel": 0
     }
-  ]
+  ],
+  "continuationToken": "Eg0SC2RRdzR3OVdnWGNRGAYy_gIK1AJnZXRfcmFua2VkX3N0cmVhbXMtLUNxWUJDSUFFRlJlMzBUZ2Ftd0VLbGdFSTJGOFFnQVFZQnlLTEFYdi1ESDRIMWhVd3ZLTVkzamhnNHdhU3BVUVJKUVJwLTNsMDE2U...",
+  "success": true
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `comments` | List of comment objects returned for the video. |
+| `comments[].id` | The unique identifier string for the YouTube comment. |
+| `comments[].content` | The raw text content of the comment. |
+| `comments[].author.name` | The display handle or name of the user who posted the comment. |
+| `comments[].author.isVerified` | Boolean indicating whether the comment author has a verified YouTube channel badge. |
+| `comments[].engagement.likes` | Total count of likes received by the comment. |
+| `comments[].engagement.replies` | Total number of replies posted in response to the comment. |
+| `comments[].publishedTime` | The ISO 8601 timestamp string representing when the comment was created. |
+| `comments[].repliesContinuationToken` | Token used to fetch nested replies for that specific comment thread. |
+| `continuationToken` | Token string passed into the next request to paginate the main comment list. |
+
 ### Notes
 
+- Paginate through the video's comments by passing the root `continuationToken` back into subsequent requests under the same parameter name.
+- Comments can be sorted using the `order` parameter (e.g., set to `top`).
+- To extract top-level video metadata and description alongside comments, use [scrapecreators/youtube-video](/apis/scrapecreators/youtube-video).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

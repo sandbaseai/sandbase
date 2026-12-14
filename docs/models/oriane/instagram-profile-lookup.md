@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/oriane/instagram-profile-lookup` with
 
 ## Details
 
-Indexed Instagram profiles. Fields depend on projection: basic identity, default adds bio, account counts and location, full adds language, public email and timestamps. Includes profileUrl.
+This API retrieves metadata for indexed Instagram accounts using a canonical profile URL. Returned data includes account identifiers, display names, follower and following counts, post totals, and biography details based on the selected projection. It accepts a profile URL and an optional projection parameter.
 
-### When to use
+### Use cases
 
-Pass a canonical Instagram profile URL to look up account details in Oriane's index. Returns profileUrl with each match. Short links and post URLs are unsupported; empty results do not trigger ingestion. Priced per returned row: 2 credits per returned row at basic projection, 21 at default, 42 at full. A lookup returns at most one row, so a default lookup costs up to 21 credits. Empty results cost zero.
+- Verifying an influencer's follower count and verification status during creator onboarding.
+- Enriching CRM contact entries with public bio text, website links, and platform IDs.
+- Validating account authenticity and public visibility before running outreach campaigns.
+- Extracting current profile photo links and post counts for social media dashboards.
 
 ### Request
 
@@ -141,8 +144,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data.results[].handle` | The account username without the leading at-symbol. |
+| `data.results[].displayName` | The display name set on the Instagram account. |
+| `data.results[].followersCount` | The total number of accounts following this profile. |
+| `data.results[].followingCount` | The total number of accounts this profile follows. |
+| `data.results[].postsCount` | The total count of posts published by the account. |
+| `data.results[].isVerified` | Boolean indicating whether the account holds verified badge status. |
+| `data.results[].bio` | The biography text displayed on the account profile. |
+| `data.results[].profileUrl` | The canonical web URL of the Instagram profile. |
+| `metadata.executionTime` | The server-side query processing duration in milliseconds. |
+
 ### Notes
 
+- The url parameter requires a canonical Instagram profile URL; short links and post URLs are not supported.
+- Lookups match against indexed accounts and return at most one result in the results array.
+- Accounts not found in the index return an empty results list.
+- To search for accounts by criteria rather than an exact URL, use [oriane/instagram-profiles-search](/apis/oriane/instagram-profiles-search).
 - Data comes from Oriane and is returned as the source publishes it.
 
 ### Pricing

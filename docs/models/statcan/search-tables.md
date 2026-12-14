@@ -67,11 +67,14 @@ Same call via the path form: `POST /v1/api/statcan/search-tables` with the body 
 
 ## Details
 
-Find Statistics Canada data tables by words or id. Downloads the WDS table list (getAllCubesListLite, every one of ~8,300 tables, ~5 MB) and filters it client-side: every word of the query must appear in the English or French title (case and accents ignored), or the query is a table id in any spelling (18100004, 1810000401, 18-10-0004-01) or a CANSIM id (326-0020). Exact-phrase hits rank first, then current tables, then shorter titles. Archived tables are excluded unless include_archived; frequency narrows to one cadence. Each row carries the product_id that table_metadata and table_data take, the printed table number, dates, last release time and the table-viewer URL. Paged with limit/offset; no match is a valid empty result.
+The Statistics Canada Search Tables API searches and filters the full catalog of Statistics Canada data tables. It accepts a search query matching English or French titles, table IDs, or legacy CANSIM identifiers, with optional filters for publication frequency and archived status. Responses return matched table identifiers, publication dates, titles, and release metadata.
 
-### When to use
+### Use cases
 
-Start here to find the table for a topic (CPI, population estimates, labour force, farm cash receipts) or to resolve a table number; then call table_metadata for its dimensions or table_data for values.
+- Find the `product_id` for key indicators like the Consumer Price Index, unemployment rate, or GDP.
+- Resolve legacy CANSIM identifiers or dotted table IDs into canonical product IDs for downstream queries.
+- Filter active or archived tables by specific reporting frequencies such as monthly or annual releases.
+- Identify available table date ranges and recent release timestamps before requesting full data sets.
 
 ### Request
 
@@ -136,8 +139,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `total_matches` | The total number of tables matching the query and filter criteria. |
+| `total_tables` | The total number of active and archived tables available in the full catalog. |
+| `next_offset` | The offset value to pass into the next page request, or null if no further pages exist. |
+| `tables[].product_id` | The numeric identifier used to request data or dimensions in downstream table endpoints. |
+| `tables[].table_id` | The formatted publication table identifier, such as '18-10-0004-01'. |
+| `tables[].cansim_id` | The legacy CANSIM table identifier associated with the product, if applicable. |
+| `tables[].frequency` | The publication cadence of the table, such as 'Monthly' or 'Annual'. |
+| `tables[].start_date` | The earliest date of available data in the table, formatted as YYYY-MM-DD. |
+| `tables[].release_time` | The timestamp of the most recent table release, formatted as an ISO 8601 UTC string. |
+| `tables[].url` | The direct web URL to view the interactive table on the Statistics Canada website. |
+
 ### Notes
 
+- All words in the `query` string must appear in either the English or French table title, or match an exact table or CANSIM identifier.
+- Archived tables are omitted by default unless `include_archived` is explicitly set to true.
+- Pagination is controlled using `limit` and `offset`, returning an empty list with `total_matches` set to 0 when no records match.
+- Use the returned `product_id` to query table dimensions via [statcan/table-metadata](/apis/statcan/table-metadata) or retrieve records using [statcan/table-data](/apis/statcan/table-data).
 - Data comes from Statistics Canada and is returned as the source publishes it.
 
 ### Pricing

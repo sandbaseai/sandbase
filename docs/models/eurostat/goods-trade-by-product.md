@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "eurostat/goods-trade-by-product", "partners": ["[]"], "product": "8541", "since": "2025-01"}'
+  -d '{"model": "eurostat/goods-trade-by-product", "partners": ["CN"], "product": "8541", "since": "2026-01"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('eurostat/goods-trade-by-product', {'partners': ['[]'], 'product': '8541', 'since': '2025-01'})
+result = SandBase().run('eurostat/goods-trade-by-product', {'partners': ['CN'], 'product': '8541', 'since': '2026-01'})
 print(result["outputs"])
 ```
 
@@ -40,10 +40,10 @@ import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("eurostat/goods-trade-by-product", {
   "partners": [
-    "[]"
+    "CN"
   ],
   "product": "8541",
-  "since": "2025-01"
+  "since": "2026-01"
 });
 console.log(result.outputs);
 ```
@@ -53,9 +53,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "eurostat/goods-trade-by-product", sandbase.Params{
-	"partners": []any{"[]"},
+	"partners": []any{"CN"},
 	"product": "8541",
-	"since": "2025-01",
+	"since": "2026-01",
 })
 ```
 
@@ -74,11 +74,14 @@ Same call via the path form: `POST /v1/api/eurostat/goods-trade-by-product` with
 
 ## Details
 
-Monthly EU international trade in goods from Eurostat's Comext database (dataset DS-045409, EU trade since 1988 by HS2-4-6 and CN8): value in euro, quantity in 100 kg and supplementary quantity (pieces, litres, ... where the product has one) for one product, one EU reporter, one flow and one or more partner countries, month by month from since. product is an HS chapter (85), heading (8541), subheading (854143) or 8-digit CN code. Months without declared trade and months after the latest release (about six weeks behind) are omitted rather than reported as zero. Only EU declarants are served: Eurostat's reuse notice excludes trade declared by non-EU countries, and CN8 detail declared by Austria, from commercial reuse.
+This API retrieves monthly EU international trade in goods data from Eurostat's Comext database (dataset DS-045409). It returns trade values, net mass in 100 kg, and supplementary units for specific goods, reporting EU entities, trade flows, and partner countries over a defined time range. Queries require a product code, trade flow, reporter code, one or more partner codes, and a starting month.
 
-### When to use
+### Use cases
 
-Questions like 'EU imports of HS 8541 from China by month this year' or 'German exports of HS 870380 to the US since January'. For the extra-EU total pass partner EXT_EU27_2020 with reporter EU27_2020; for a member state's total pass WORLD.
+- Track monthly EU imports of solar cells and semiconductors (HS 8541) from China.
+- Monitor German automotive exports (HS 870380) to the United States over recent months.
+- Analyze total extra-EU trade volumes by querying reporter EU27_2020 against partner EXT_EU27_2020.
+- Measure shifts in bilateral trade values and quantities between specific EU member states and global trading partners.
 
 ### Request
 
@@ -86,7 +89,7 @@ Questions like 'EU imports of HS 8541 from China by month this year' or 'German 
 curl -X POST "https://api.sandbase.ai/v1/api/eurostat/goods-trade-by-product" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"partners": ["[]"], "product": "8541", "since": "2025-01"}'
+  -d '{"partners": ["CN"], "product": "8541", "since": "2026-01"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -104,14 +107,14 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 6,
+  "count": 9,
   "dataset": "DS-045409",
   "flow": "imports",
-  "observed_at_ms": 1795303481061,
+  "observed_at_ms": 1797263097190,
   "product": "8541",
   "product_label": "Diodes, transistors and similar semiconductor devices; photosensitive semiconductor devices, incl. photovoltaic cells whether or not assembled in modules or ...",
   "reporter": "EU27_2020",
@@ -132,8 +135,27 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The total number of trade record rows returned in the response. |
+| `dataset` | The Eurostat Comext dataset identifier, such as DS-045409. |
+| `product_label` | The full text description of the queried HS or CN product code. |
+| `reporter_label` | The descriptive label of the declaring European Union entity or member state. |
+| `rows[].partner` | The ISO 3166 alpha-2 country code or aggregate code representing the trading partner. |
+| `rows[].period` | The reporting month formatted as YYYY-MM. |
+| `rows[].quantity_100kg` | The net trade mass recorded in units of 100 kilograms. |
+| `rows[].supplementary_quantity` | The trade volume in secondary units such as pieces or liters, or null if not applicable to the product. |
+| `rows[].value_eur` | The total declared trade value expressed in euros. |
+| `updated` | The timestamp indicating when the Eurostat source data was last updated, formatted with timezone offset. |
+
 ### Notes
 
+- Product codes must be 2, 4, 6, or 8 digits representing an HS chapter, heading, subheading, or CN8 code.
+- Periods with zero declared trade and months newer than the latest Eurostat release (typically a six-week lag) are omitted from the results rather than returned as zero values.
+- Only EU member states and EU27_2020 are valid reporters; commercial reuse excludes non-EU reporters and Austrian CN8-level details.
+- To analyze broader domestic manufacturing volumes alongside trade data, consult [eurostat/industrial-production-by-product](/apis/eurostat/industrial-production-by-product).
 - Data comes from Eurostat and is returned as the source publishes it.
 
 ### Pricing

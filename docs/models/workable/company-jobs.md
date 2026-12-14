@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/workable/company-jobs` with the body 
 
 ## Details
 
-One employer's profile on the public Workable job board and its published postings, by company id (the short id in jobs.workable.com/company/<id>/, or the account UUID search returns as company.id) or a pasted company URL: name, website, logo, about text, total posting count and 20 postings per page in the same shape as search items.
+Returns profile details and active job postings for a specific employer on the Workable public job board. It requires either the company's identifier (short ID or UUID) or its public company page URL. Responses include company metadata, a paginated list of up to 20 postings per request, and the total posting count.
 
-### When to use
+### Use cases
 
-List every board posting of an employer found through search (pass its company.id) or from a pasted jobs.workable.com/company/ URL. Pass next_cursor back as cursor for the next page; use board_job for one posting's full text. For an employer's own careers page use employer_jobs.
+- Monitor all active job openings for a specific company found via search.
+- Import an employer's company profile and current listings by providing their Workable directory URL.
+- Track hiring volume and department growth trends for a targeted organization.
+- Extract basic job metadata across multiple pages to feed into an automated pipeline for detailed posting extraction.
 
 ### Request
 
@@ -73,7 +76,7 @@ List every board posting of an employer found through search (pass its company.i
 curl -X POST "https://api.sandbase.ai/v1/api/workable/company-jobs" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"id": "02b8ecbf-46d5-4891-b7d9-cf0860a24171"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,59 +91,78 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "company": {
-    "description_html": "<p>Simply put, our mission is to use innovative technology, to\ntransform operations at sea, to enable people and the planet to thrive.</p><p>We are using and...",
-    "id": "4fd749ec-a03c-4b43-bb8d-d72b228d849f",
+    "description_html": "<p>From Earth to Space. From Space to everywhere else.</p>",
+    "id": "02b8ecbf-46d5-4891-b7d9-cf0860a24171",
     "is_hidden": false,
-    "logo_url": "https://workablehr.s3.amazonaws.com/uploads/account/logo/712929/logo",
-    "name": "Ocean Infinity",
-    "summary": null,
-    "url": "https://jobs.workable.com/company/aRQ2q8yapu851mu6dpxJ42/jobs-at-ocean-infinity",
-    "website": "https://oceaninfinity.com/"
+    "logo_url": "https://workablehr.s3.amazonaws.com/uploads/account/logo/509281/logo",
+    "name": "Dawn Aerospace",
+    "summary": "From Earth to Space. From Space to everywhere else",
+    "url": "https://jobs.workable.com/company/1kuSAhMjBptxb5WVbg9dBB/jobs-at-dawn-aerospace",
+    "website": "http://www.dawnaerospace.com"
   },
   "items": [
     {
       "company": {
-        "id": "4fd749ec-a03c-4b43-bb8d-d72b228d849f",
-        "logo_url": "https://workablehr.s3.amazonaws.com/uploads/account/logo/712929/logo",
-        "name": "Ocean Infinity",
-        "url": "https://jobs.workable.com/company/aRQ2q8yapu851mu6dpxJ42/jobs-at-ocean-infinity",
-        "website": "https://oceaninfinity.com/"
+        "id": "02b8ecbf-46d5-4891-b7d9-cf0860a24171",
+        "logo_url": "https://workablehr.s3.amazonaws.com/uploads/account/logo/509281/logo",
+        "name": "Dawn Aerospace",
+        "url": "https://jobs.workable.com/company/1kuSAhMjBptxb5WVbg9dBB/jobs-at-dawn-aerospace",
+        "website": "http://www.dawnaerospace.com"
       },
-      "created_at": "2026-09-15T12:26:25.299Z",
-      "employment_type": null,
-      "id": "57b3663c-8113-4348-a892-bcdbdddace75",
-      "is_featured": false,
+      "created_at": "2026-12-12T22:22:18.979Z",
+      "employment_type": "Full-time",
+      "id": "7ebead69-4c03-4994-9946-e8d193dda267",
+      "is_featured": true,
       "language": "en",
       "location": {
-        "city": "London",
-        "country": "United Kingdom",
-        "region": "England"
+        "city": "Christchurch",
+        "country": "New Zealand",
+        "region": "Canterbury Region"
       },
       "locations": [
-        "London, England, United Kingdom"
+        "Christchurch, Canterbury Region, New Zealand"
       ],
       "state": "published",
-      "title": "Senior Platform Engineer",
-      "updated_at": "2026-09-15T12:26:25.299Z",
-      "url": "https://jobs.workable.com/view/bQ7ZNwnhtou2k8AvXvvHJV/hybrid-senior-platform-engineer-in-london-at-ocean-infinity",
-      "workplace": "hybrid"
+      "title": "Talent Acquisition Specialist",
+      "updated_at": "2026-12-12T22:22:18.979Z",
+      "url": "https://jobs.workable.com/view/gDKWqLabkK73jaBGhxweHH/talent-acquisition-specialist-in-christchurch-at-dawn-aerospace",
+      "workplace": "on_site"
     }
   ],
-  "next_cursor": null,
-  "observed_at_ms": 1789390000000,
+  "next_cursor": "eyJzZWFyY2hBdCI6IjIwMjYtMTItMTRUMTU6NTk6NTkuOTk5WiIsIm9mZnNldCI6WzAuOTE5NjgwMjQsMCwxNzk1MzgwMjI2OTY3LCI3MTUwMDAzOS03ZTIxLTQ3YTQtYjM5Yy1lNmZkODk5OWI1OGUiXX0=",
+  "observed_at_ms": 1797262432175,
   "source": "workable.com",
   "terms_url": "https://www.workable.com/terms",
-  "total": 8
+  "total": 26
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `company.id` | The account UUID identifying the employer. |
+| `company.name` | The legal or display name of the employer. |
+| `company.website` | The URL of the company's official website. |
+| `items[].id` | The UUID identifying the individual job listing. |
+| `items[].title` | The job posting title. |
+| `items[].employment_type` | The nature of the employment arrangement, such as Full-time. |
+| `items[].workplace` | The work arrangement type, such as on_site or remote. |
+| `items[].location.country` | The country where the position is based. |
+| `total` | The total number of active public postings available for this employer. |
+| `next_cursor` | The opaque string token used to fetch the next page of results. |
+
 ### Notes
 
+- Supply either `id` (an 8 to 64 character short ID or UUID) or a full `url`; do not combine differing company references.
+- Pagination uses `cursor`; pass the `next_cursor` value along with the original `id` or `url` to retrieve the next 20 listings.
+- To read the complete text and application requirements of an individual listing, pass `items[].id` to [workable/board-job](/apis/workable/board-job).
+- For positions hosted directly on an organization's custom careers subdomain rather than the public board, use [workable/employer-jobs](/apis/workable/employer-jobs).
 - Data comes from Workable and is returned as the source publishes it.
 
 ### Pricing

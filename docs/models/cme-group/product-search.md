@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/cme-group/product-search` with the bo
 
 ## Details
 
-Search CME's product slate (futures, all venues) by name or code and get numeric product ids with Globex/clearing codes, group, exchange, volume and open interest, ranked by CME's rank; paged with page / page_size.
+This API searches CME Group's product catalog across all trading venues using contract names or trading codes. It returns paginated product listings containing numeric product IDs, clearing codes, exchange affiliations, and recent trading volume and open interest metrics. Use this endpoint to look up product identifiers required by other CME Group market data endpoints.
 
-### When to use
+### Use cases
 
-Start here to find the product_id for futures_quotes, futures_settlements, futures_volume and contract_specs.
+- Find the numeric product ID for a specific futures contract before requesting quotes or historical settlement prices.
+- Map Globex ticker symbols and clearing codes to standardized CME product metadata.
+- Search for available instruments within specific asset groups, such as interest rates or agricultural commodities.
+- Screen for actively traded contracts by checking reported volume and open interest values.
 
 ### Request
 
@@ -121,8 +124,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of product records returned in the current response page. |
+| `page` | The current page number of the paginated result set. |
+| `page_total` | The total number of result pages available for the given query. |
+| `products[].product_id` | The unique CME numeric identifier for the product, used as an input parameter in downstream endpoints. |
+| `products[].name` | The full descriptive name of the futures or options product. |
+| `products[].globex_code` | The trading symbol used for the contract on the CME Globex electronic trading platform. |
+| `products[].clearing_code` | The identifier assigned to the contract for post-trade clearing and settlement processing. |
+| `products[].exchange` | The specific CME Group exchange where the product is listed, such as CME or CBOT. |
+| `products[].volume` | The total number of contracts traded during the observed trading session. |
+| `products[].open_interest` | The total count of outstanding, unsettled derivative contracts active at the time of observation. |
+
 ### Notes
 
+- Pagination is controlled using the `page` and `page_size` request parameters; navigate subsequent results using `next_page`.
+- Search strings submitted via `query` match against both full product names and ticker symbols such as 'ZQ' or 'fed funds'.
+- Obtain `product_id` values from this endpoint to query [cme-group/futures-quotes](/apis/cme-group/futures-quotes) or [cme-group/contract-specs](/apis/cme-group/contract-specs).
 - Data comes from CME Group and is returned as the source publishes it.
 
 ### Pricing

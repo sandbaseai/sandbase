@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/influencers-club/creators-enrich-raw`
 
 ## Details
 
-Complete upstream JSON response; pagination is explicit and optional fields may be absent or null.
+The Influencers.club Creators Enrich Raw API returns the complete, unparsed JSON payload from an upstream social platform for a specified account. It requires a platform name and an account handle in the request body. Because the output preserves upstream platform structures, fields and nesting vary directly based on the platform requested.
 
-### When to use
+### Use cases
 
-Enrich by handle raw. One upstream call, 8 Firecrawl credits per call. Pagination is explicit; no automatic enrichment or follow-up calls. Reference: https://docs.influencers.club/openapi/enrich-by-handle-raw/public_v1_creators_enrich_handle_raw_create
+- Retrieve raw platform-specific metadata such as Discord guild status and vanity URLs for an account.
+- Monitor active community metrics including live online counts and total member numbers.
+- Access upstream verification levels, premium tiers, and server feature lists without abstracted transformations.
+- Fetch high-resolution avatar and profile picture URLs mapped directly from the source network.
 
 ### Request
 
@@ -147,8 +150,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `result.discord.code` | The vanity invite code or platform handle used to identify the target entity. |
+| `result.discord.guild.id` | The unique numerical identifier string for the Discord server or guild. |
+| `result.discord.guild.verification_level` | The integer representing the verification security level set on the Discord server. |
+| `result.discord.profile.member_count` | The total count of users registered in the community server. |
+| `result.discord.profile.online_count` | The number of community members currently online at the time of the query. |
+| `result.discord.profile.premium_subscription_count` | The count of active premium server boosts applied to the guild. |
+| `result.discord.profile.features` | An array of string flags indicating special features enabled on the server, such as 'COMMUNITY'. |
+| `result.discord.profile_picture_hd` | A fully qualified URL to the high-resolution profile picture or server avatar image. |
+
 ### Notes
 
+- The response payload structure is platform-dependent; querying Discord outputs a nested `discord` object, whereas other platforms will output their respective schemas.
+- Optional and unconfigured upstream attributes frequently return as null or empty objects (such as `inviter` or `banner_hash`).
+- This endpoint executes a single upstream pull without performing automated follow-ups or normalized schema mapping; for structured normalized profiles, use [influencers-club/creators-enrich-profile](/apis/influencers-club/creators-enrich-profile) or [influencers-club/creators-enrich-full](/apis/influencers-club/creators-enrich-full).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

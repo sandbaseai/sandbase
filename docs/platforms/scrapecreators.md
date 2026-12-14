@@ -1,12 +1,11 @@
-# ScrapeCreators API: 41 endpoints with pricing and code examples
+# ScrapeCreators API: 36 endpoints with pricing and code examples
 
-Call 41 ScrapeCreators endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 36 ScrapeCreators endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`scrapecreators/bluesky-post`](../models/scrapecreators/bluesky-post.md) | Fetches a single Bluesky post by URL, returning the post's record text, author info, embed content, replyCount, repostCount, likeCount,… | about $0.002 per call |
 | [`scrapecreators/bluesky-user-posts`](../models/scrapecreators/bluesky-user-posts.md) | Fetches a paginated feed of posts from a Bluesky user, returning each post's uri, record text, author info, embed content, replyCount,… | about $0.002 per call |
-| [`scrapecreators/facebook-comment-replies`](../models/scrapecreators/facebook-comment-replies.md) | Get the replies to a comment with cursor-based pagination. | about $0.002 per call |
 | [`scrapecreators/facebook-group-posts`](../models/scrapecreators/facebook-group-posts.md) | Fetches posts from a public Facebook group, limited to 3 posts per page due to API limitations. | about $0.002 per call |
 | [`scrapecreators/facebook-post`](../models/scrapecreators/facebook-post.md) | Retrieves a single public Facebook post or reel by URL. | about $0.002 per call |
 | [`scrapecreators/facebook-post-comments`](../models/scrapecreators/facebook-post-comments.md) | Fetches comments from a Facebook post or reel with cursor-based pagination. | about $0.002 per call |
@@ -19,7 +18,6 @@ Call 41 ScrapeCreators endpoints through SandBase with one API key: no separate 
 | [`scrapecreators/instagram-user-posts`](../models/scrapecreators/instagram-user-posts.md) | Returns a paginated feed of a user's public Instagram posts, including reels, photos, videos, and carousels. | about $0.002 per call |
 | [`scrapecreators/instagram-user-reels`](../models/scrapecreators/instagram-user-reels.md) | Returns a paginated list of a user's public Instagram reels (short-form videos). | about $0.002 per call |
 | [`scrapecreators/linkedin-company-posts`](../models/scrapecreators/linkedin-company-posts.md) | Retrieves paginated posts from a LinkedIn company or school page, including each post's URL, ID, publication date, and full text content. | about $0.002 per call |
-| [`scrapecreators/linkedin-post`](../models/scrapecreators/linkedin-post.md) | Fetches a single LinkedIn post or article, returning the title, headline, full description text, author info with follower count,… | about $0.002 per call |
 | [`scrapecreators/linkedin-search-posts`](../models/scrapecreators/linkedin-search-posts.md) | Finds public LinkedIn posts, feed updates, and Pulse articles by keyword using Google Search, then returns post details such as… | about $0.002 per call |
 | [`scrapecreators/pinterest-board`](../models/scrapecreators/pinterest-board.md) | Fetches a paginated list of pins from a Pinterest board by URL, returning each pin's id, description, title, images, board info, pin_join… | about $0.002 per call |
 | [`scrapecreators/pinterest-pin`](../models/scrapecreators/pinterest-pin.md) | Fetches detailed information about a single Pinterest pin by URL, returning title, description, link, dominantColor, originPinner, pinner,… | about $0.002 per call |
@@ -34,13 +32,10 @@ Call 41 ScrapeCreators endpoints through SandBase with one API key: no separate 
 | [`scrapecreators/tiktok-user-videos`](../models/scrapecreators/tiktok-user-videos.md) | Fetches videos posted by a TikTok user, sortable by latest or most popular — use this to get a creator's video feed or TikToks. | about $0.002 per call |
 | [`scrapecreators/tiktok-video`](../models/scrapecreators/tiktok-video.md) | Fetches detailed data for a single TikTok video by URL, including its metadata and engagement stats. | about $0.002 per call |
 | [`scrapecreators/tiktok-video-comments`](../models/scrapecreators/tiktok-video-comments.md) | Fetches comments on a TikTok video by URL — useful for reading audience reactions, replies, and engagement. | about $0.002 per call |
-| [`scrapecreators/truthsocial-post`](../models/scrapecreators/truthsocial-post.md) | Fetches a single Truth Social post by URL, returning text, id, created_at, url, content, account details, media_attachments, card link… | about $0.002 per call |
 | [`scrapecreators/truthsocial-user-posts`](../models/scrapecreators/truthsocial-user-posts.md) | Fetches a paginated list of posts from a Truth Social user, returning text, id, created_at, url, content, account info, media_attachments,… | about $0.002 per call |
-| [`scrapecreators/x-community-posts`](../models/scrapecreators/x-community-posts.md) | Fetches tweets posted within a Twitter/X Community by URL. | about $0.002 per call |
 | [`scrapecreators/x-post`](../models/scrapecreators/x-post.md) | Retrieves detailed information about a specific tweet by URL, including the author's profile and engagement metrics. | about $0.002 per call |
 | [`scrapecreators/x-user-posts`](../models/scrapecreators/x-user-posts.md) | Fetches tweets from a Twitter user's profile by handle. | about $0.002 per call |
 | [`scrapecreators/youtube-channel-videos`](../models/scrapecreators/youtube-channel-videos.md) | Fetches a paginated list of videos uploaded by a YouTube channel, including each video's title, URL, thumbnail, view count (views), post… | about $0.002 per call |
-| [`scrapecreators/youtube-community-post`](../models/scrapecreators/youtube-community-post.md) | Retrieves the full details of a YouTube community post, including its text content, attached images, like count, post date, and associated… | about $0.002 per call |
 | [`scrapecreators/youtube-community-posts`](../models/scrapecreators/youtube-community-posts.md) | Fetches community posts from a YouTube channel's Posts tab, including post ID, URL, content, images, attached video, like count, post… | about $0.002 per call |
 | [`scrapecreators/youtube-search`](../models/scrapecreators/youtube-search.md) | Searches YouTube by keyword query and returns matching videos, channels, playlists, shorts, shelves, and live streams. | about $0.002 per call |
 | [`scrapecreators/youtube-video`](../models/scrapecreators/youtube-video.md) | Fetches full details for a YouTube video or short, including title, description, thumbnail, view count (views), like count (likes),… | about $0.002 per call |

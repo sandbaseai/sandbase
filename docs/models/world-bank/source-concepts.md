@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/world-bank/source-concepts` with the 
 
 ## Details
 
-The dimensions (concepts) of one database: Country, Series and Time for most sources; International Debt Statistics adds Counterpart-Area. Concept ids are the values `concept_values` and `metadata` take.
+This API returns the structural dimension concepts available within a specified World Bank database source, such as Country, Series, or Time. It requires a single numeric database identifier passed as the `source_id` parameter. Call this endpoint to identify valid dimension keys prior to inspecting individual dimension values or fetching time series records.
 
-### When to use
+### Use cases
 
-Before `concept_values` or `source_data` on an unfamiliar source.
+- Inspecting supported query dimensions for an unfamiliar World Bank database source.
+- Validating concept keys before querying allowed dimension members using [world-bank/concept-values](/apis/world-bank/concept-values).
+- Checking whether a database includes specialized dimensions like Counterpart-Area alongside standard time and series keys.
+- Building dynamic schema filters prior to retrieving raw database records through [world-bank/source-data](/apis/world-bank/source-data).
 
 ### Request
 
@@ -105,8 +108,23 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `concepts` | List of structural dimension concepts available in the specified database source. |
+| `concepts[].id` | Machine identifier for the concept, used as a key in subsequent concept value and metadata requests. |
+| `concepts[].name` | Human-readable label for the dimension concept. |
+| `observed_at_ms` | Timestamp in milliseconds since the Unix epoch recording when the response was captured. |
+| `source_id` | Database source identifier matching the requested input string. |
+| `source_name` | Full name of the World Bank database. |
+| `source_url` | Upstream World Bank API endpoint URL used to retrieve the concept list. |
+
 ### Notes
 
+- `source_id` must be formatted as a string containing 1 to 5 digits (for example, `"2"` for World Development Indicators or `"6"` for International Debt Statistics).
+- The returned concept `id` strings can be passed directly to [world-bank/concept-values](/apis/world-bank/concept-values) to retrieve the allowed values for each dimension.
+- This endpoint returns all dimensions defined for the requested database source in a single response array without pagination.
 - Data comes from World Bank and is returned as the source publishes it.
 
 ### Pricing

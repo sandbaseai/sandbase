@@ -2,13 +2,15 @@
 
 `wikipedia/wikidata-labels` · data API · Wikipedia · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.002 per call · **Modes:** sync
+**Price:** about $0.002 per call · **Modes:** sync
 
 Get the name of a Wikidata item or property in every language, keyed by language code.
 
 ## Pricing
 
-- **$0.002 per call** (USD)
+- Depends on parameters ().
+
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.002)`
 
 ## Call it
 
@@ -62,11 +64,14 @@ Same call via the path form: `POST /v1/api/wikipedia/wikidata-labels` with the b
 
 ## Details
 
-One object mapping Wikimedia language code to the label in that language, for example { en: "Douglas Adams", fr: "Douglas Adams" }.
+The Wikipedia Wikidata Labels API returns localized names for a specified Wikidata entity or property across all available Wikimedia languages. It takes a Wikidata identifier, such as an item ID (Q-number) or a property ID (P-number), along with optional field filters. The response is a single JSON object mapping language codes to their corresponding label strings.
 
-### When to use
+### Use cases
 
-Get the name of a Wikidata item or property in every language, keyed by language code. Cheaper than wikidata/item when only names are needed, for example to label the property and value IDs in a statement. Beta upstream.
+- Translate entity and property IDs into human-readable titles across multiple languages for multilingual user interfaces.
+- Resolve property and value identifiers into localized labels when rendering Wikidata claim statements.
+- Build autocomplete search indexes that match localized entity titles against underlying Wikidata IDs.
+- Retrieve lightweight naming data for a known item without fetching full entity statements and claims.
 
 ### Request
 
@@ -88,16 +93,73 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "en": "<en>"
+  "ar": "دوغلاس آدمز",
+  "ary": "دوڭلاس أدامز",
+  "arz": "دوجلاس ادامز",
+  "as": "ড’গলাছ এডাম্‌ছ",
+  "az": "Duqlas Adams",
+  "azb": "داقلاس آدامز",
+  "ba": "Дуглас Адамс",
+  "be": "Дуглас Адамс",
+  "be-tarask": "Дуглас Адамз",
+  "bg": "Дъглас Адамс",
+  "bho": "डगलस एडम्स",
+  "bn": "ডগলাস অ্যাডামস",
+  "ckb": "دەگلاس ئادمز",
+  "cv": "Дуглас Адамс",
+  "el": "Ντάγκλας Άνταμς",
+  "fa": "داگلاس آدامز",
+  "gu": "ડગ્લાસ એડમ્સ",
+  "he": "דאגלס אדמס",
+  "hi": "डग्लस अ‍डम्स",
+  "hy": "Դուգլաս Ադամս",
+  "isv-cyrl": "Дуглас Адамс",
+  "iu": "ᑕᒡᓚᔅ ᐋᑕᒻᔅ",
+  "ja": "ダグラス・アダムズ",
+  "ka": "დაგლას ადამსი",
+  "kn": "ಡಗ್ಲಸ್ ಆಡಮ್ಸ್",
+  "ko": "더글러스 애덤스",
+  "ks": "ڈگلس ایڈمز",
+  "ky": "Дуглас Адамс",
+  "la": "Duglassius Adams",
+  "lv": "Duglass Adamss",
+  "mk": "Даглас Адамс",
+  "ml": "ഡഗ്ലസ് ആഡംസ്",
+  "mr": "डग्लस अॅडम्स",
+  "mrj": "Адамс",
+  "ms-arab": "دݢلس ايدمﺯ",
+  "mul": "Douglas Adams",
+  "mzn": "داگلاس آدامز",
+  "nan-hani": "道哥拉斯·亞當斯",
+  "nan-hant": "道哥拉斯·亞當斯",
+  "ne": "डगलस एडम्स"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `ar` | The label of the entity in Arabic script for standard Arabic. |
+| `el` | The label of the entity in Greek characters. |
+| `he` | The label of the entity in Hebrew script. |
+| `ja` | The label of the entity in Japanese script. |
+| `ko` | The label of the entity in Korean Hangul script. |
+| `la` | The label of the entity in Latin. |
+| `mul` | The international or multi-language fallback label for the entity. |
+| `ru` | The label of the entity in Cyrillic script for Russian. |
+| `zh` | The standard Chinese label for the entity. |
+| `zh-tw` | The regional variant label of the entity for Traditional Chinese in Taiwan. |
+
 ### Notes
 
+- The required `identifier` parameter accepts both Wikidata item identifiers (such as `Q42`) and property identifiers (such as `P31`).
+- Use the optional `fields` array with dot-notation paths to filter returned language keys down to specific language codes.
+- For complete item data including statements, claims, and site links instead of just labels, use the [wikipedia/wikidata-item](/apis/wikipedia/wikidata-item) endpoint.
 - Data comes from Wikipedia and is returned as the source publishes it.
 
 ### Pricing

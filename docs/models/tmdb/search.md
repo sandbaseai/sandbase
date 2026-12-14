@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/tmdb/search` with the body above minu
 
 ## Details
 
-Search TMDB for movies, TV shows and people by name through the site's search results page (the first page: up to 20 hits per media type, in the order the site lists them, matching translated and original titles). Each hit carries the TMDB id and media type needed by the other functions, the title, original title, year, release date, overview and poster; vote average, vote count and popularity come from the site's suggest endpoint and are null for hits it does not carry (get_title has every title's score). People carry their known-for department and up to three known-for titles. An unknown name returns an empty list; when the site counts more matches than the first page shows, coverage is partial.
+The TMDB Search API queries TMDB for movies, TV shows, and people matching a text string. It accepts a search term and an optional media type filter, returning the first page of up to 20 hits per type. Each match contains core identifiers, metadata, and poster URLs to resolve titles or people before requesting detailed records.
 
-### When to use
+### Use cases
 
-Resolve a title or person name to a TMDB id and media type before calling get_title, get_credits, get_watch_providers, get_release_dates, get_person or get_season.
+- Resolve a movie or show name to a TMDB ID before fetching full details with [tmdb/get-title](/apis/tmdb/get-title).
+- Look up a person's TMDB ID by name to retrieve their filmography via [tmdb/get-person](/apis/tmdb/get-person).
+- Display autocomplete search suggestions with posters and release years inside a media application.
+- Match localized titles and original titles against user input to find the correct media entity.
 
 ### Request
 
@@ -118,8 +121,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `media_type` | The media type filter applied to the search query, defaulting to 'multi'. |
+| `observed_at_ms` | Unix timestamp in milliseconds indicating when the search was executed. |
+| `query` | The text query submitted for the search. |
+| `results[].tmdb_id` | Unique integer identifier for the media item or person on TMDB. |
+| `results[].media_type` | Specific entity type of the result, such as 'movie', 'tv', or 'person'. |
+| `results[].title` | Display title of the media entry or full name of the person. |
+| `results[].original_title` | Original untranslated title of the media item. |
+| `results[].release_date` | Initial release date of the media formatted as YYYY-MM-DD, or null if unknown. |
+| `results[].vote_average` | User rating score out of 10, which can be null if not populated by the search index. |
+| `results[].poster_url` | Full HTTPS image URL for the promotional poster, or null if unavailable. |
+
 ### Notes
 
+- The query parameter must contain at least one non-whitespace character, and unknown searches return an empty list.
+- The API returns only the first page of results (up to 20 items per media type); coverage is partial if total matches exceed 20.
+- Score and popularity metrics (`vote_average`, `vote_count`, and `popularity`) may return as null; use [tmdb/get-title](/apis/tmdb/get-title) to retrieve guaranteed metrics for specific titles.
 - Data comes from TMDB and is returned as the source publishes it.
 
 ### Pricing

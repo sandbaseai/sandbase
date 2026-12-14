@@ -71,11 +71,14 @@ Same call via the path form: `POST /v1/api/benzinga/calendar-ratings` with the b
 
 ## Details
 
-Analyst upgrades, downgrades, initiations and price target changes, each carrying the analyst and firm ids that the roster capabilities resolve. Price targets arrive as strings.
+Returns analyst rating actions, including upgrades, downgrades, initiations, and price target adjustments. Requests accept filters for tickers, analyst IDs, firm IDs, rating action types, and date ranges. It delivers structured rating changes and numerical targets without full research reports or underlying commentary.
 
-### When to use
+### Use cases
 
-Use for how analysts have moved on a stock: upgrades, downgrades, initiations and target changes. Filter by parameters[analyst_id] or parameters[firm_id] to follow one analyst or firm. It carries the ratings, not the reasoning behind them.
+- Track recent price target revisions and rating upgrades for a portfolio of stocks.
+- Monitor all coverage actions published by a specific research firm or individual analyst.
+- Poll for intraday analyst rating changes using Unix timestamp increments.
+- Screen for high-conviction market calls by filtering on minimum importance levels.
 
 ### Request
 
@@ -145,8 +148,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `ratings[].action_company` | The analyst action applied to the company rating, such as 'Maintains', 'Upgrades', or 'Downgrades'. |
+| `ratings[].action_pt` | The action taken on the price target, such as 'Lowers' or 'Raises'. |
+| `ratings[].analyst_id` | Unique identifier for the individual analyst who issued the rating. |
+| `ratings[].firm_id` | Unique identifier for the brokerage or research firm issuing the rating. |
+| `ratings[].pt_current` | The updated price target formatted as a decimal string in the specified currency. |
+| `ratings[].pt_prior` | The previous price target formatted as a decimal string in the specified currency. |
+| `ratings[].pt_pct_change` | The percentage change from the previous price target to the new price target formatted as a string. |
+| `ratings[].rating_current` | The newly assigned recommendation, such as 'Buy', 'Hold', or 'Sell'. |
+| `ratings[].importance` | An integer score indicating the relative significance of the rating call. |
+| `ratings[].updated` | Unix timestamp in seconds recording when the rating entry was last updated. |
+
 ### Notes
 
+- Ticker filters in `parameters[tickers]` accept a comma-separated list of up to 50 stock symbols.
+- Analyst and research firm identifiers can be looked up through [benzinga/calendar-ratings-analysts](/apis/benzinga/calendar-ratings-analysts) and [benzinga/calendar-ratings-firms](/apis/benzinga/calendar-ratings-firms).
+- Pagination is configured using `page` (up to 100,000) and `pagesize` (up to 1,000 records per response).
+- Price targets arrive as decimal strings rather than raw numbers.
 - Data comes from Benzinga and is returned as the source publishes it.
 
 ### Pricing

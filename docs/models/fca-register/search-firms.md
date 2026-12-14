@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/fca-register/search-firms` with the b
 
 ## Details
 
-Search the register's firms (ShPo_LEX_Reg_SearchController.getFirmDetails) by name or firm reference number, one server page at a time (default 20 rows). Unauthorised and clone firms are hidden unless `include_unauthorised` is true. A query that matches nothing is a successful empty page (total 0).
+This API searches the UK Financial Conduct Authority (FCA) Register for firms using a company name or Firm Reference Number (FRN). It returns a paginated list of matching entities, including their authorisation status, permission categories, location details, and internal register IDs. You must provide a query string, with optional parameters to control pagination and whether to include unauthorised or clone firms.
 
-### When to use
+### Use cases
 
-You know (part of) a firm's name or its FRN and need its status, sectors, permission categories or the `firm_id` that get_firm takes.
+- Verify whether a UK financial institution is actively authorised before initiating a business partnership.
+- Look up a firm by its Firm Reference Number (FRN) to obtain the firm_id required for deeper queries.
+- Screen potential financial service providers against FCA scam warnings and unauthorized clone lists.
+- Identify the specific permission categories and market sectors a firm is regulated to operate within.
 
 ### Request
 
@@ -131,8 +134,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `results[].firm_id` | The unique internal alphanumeric identifier assigned to the firm by the FCA register. |
+| `results[].frn` | The official Firm Reference Number assigned to the entity by the regulator as a string. |
+| `results[].name` | The primary registered legal name of the firm. |
+| `results[].permission_categories` | An array of regulatory permissions the firm holds, such as Insurance Distribution or Regulated Home Finance. |
+| `results[].register_status` | The regulatory standing of the firm on the FCA register, such as Authorised. |
+| `results[].sectors` | An array of broad financial market sectors the firm operates within, such as Investment, Mortgage, or Debt. |
+| `results[].trading_names` | An array of alternative or commercial trading names used by the firm. |
+| `results[].source_url` | The full HTTPS URL pointing to the firm's official profile page on the FCA public register. |
+| `total` | The total number of firm records matching the search query across all pages. |
+| `next_page` | The integer page number for the next set of results, or null if on the last page. |
+
 ### Notes
 
+- Queries with no matches return an HTTP 200 response with a total of 0 and an empty results array.
+- Unauthorised firms, clone entities, and scam alerts are hidden by default unless include_unauthorised is set to true.
+- Pagination uses 1-based indexing controlled by the page and page_size parameters (defaulting to 20 rows per page).
+- Use the returned results[].firm_id value to fetch full regulatory profiles and permission histories via [fca-register/get-firm](/apis/fca-register/get-firm).
 - Data comes from FCA Register and is returned as the source publishes it.
 
 ### Pricing

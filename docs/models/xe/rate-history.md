@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/xe/rate-history` with the body above 
 
 ## Details
 
-A time series of XE's mid-market rate for one pair over the last 1 day to 10 years, decoded from XE's charting API and collapsed to one closing value per UTC day (`interval` day, default) or per hour (`hour`, ranges up to 1M). Points are `{time, rate}` with `rate` in units of `to` per 1 `from`. Ranges: 1D, 1W, 1M, 3M, 6M, 1Y, 2Y, 5Y, 10Y.
+The XE Currency Rate History API returns historical mid-market exchange rate time series for a single currency pair over a specified duration. It requires base and target currency codes (`from` and `to`), with optional parameters for the time range and aggregation interval. Output data points represent closing rates per hour or per UTC day.
 
-### When to use
+### Use cases
 
-Charting or trend analysis of one pair. For a single past date across all currencies use historical_table.
+- Plotting historical exchange rate charts for a currency pair across timeframes up to 10 years.
+- Analyzing short-term rate volatility using hourly closing exchange rates over periods up to one month.
+- Calculating rolling exchange rate moving averages for financial forecasting models.
+- Evaluating historical currency trends between two specific transaction dates.
 
 ### Request
 
@@ -117,8 +120,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The total number of historical rate data points returned in the points array. |
+| `from` | The three-letter base currency code used for the exchange rate calculation. |
+| `interval` | The time aggregation unit for each data point, such as 'day' or 'hour'. |
+| `observed_at_ms` | The Unix millisecond timestamp indicating when the API retrieved or generated the data. |
+| `points[]` | The list of time-series objects containing timestamps and closing exchange rates. |
+| `points[].rate` | The mid-market exchange rate expressed as the number of target currency units per one base currency unit. |
+| `points[].time` | The ISO 8601 UTC timestamp representing the closing time for the data point. |
+| `range` | The requested historical duration spanning back from the latest available rate, such as '1M' or '1D'. |
+| `series_timestamp` | The ISO 8601 UTC timestamp marking the latest data point available in the series. |
+| `to` | The three-letter quote currency code being evaluated against the base currency. |
+
 ### Notes
 
+- Supported `range` values are 1D, 1W, 1M, 3M, 6M, 1Y, 2Y, 5Y, and 10Y; defaults to 1M if omitted.
+- The `interval` parameter defaults to 'day', but can be set to 'hour' for ranges up to 1M.
+- For historical rates across multiple currencies on a single calendar date instead of a time series, use the [xe/historical-table](/apis/xe/historical-table) API.
 - Data comes from XE Currency and is returned as the source publishes it.
 
 ### Pricing

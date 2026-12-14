@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "particle/companies-products", "id": "<id>"}'
+  -d '{"model": "particle/companies-products", "id": "nvidia"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('particle/companies-products', {'id': '<id>'})
+result = SandBase().run('particle/companies-products', {'id': 'nvidia'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("particle/companies-products", {
-  "id": "<id>"
+  "id": "nvidia"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "particle/companies-products", sandbase.Params{
-	"id": "<id>",
+	"id": "nvidia",
 })
 ```
 
@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/particle/companies-products` with the
 
 ## Details
 
-The company's product hierarchy as a nested tree: segments containing product lines containing products.
+The Particle Companies Products API returns a company's product catalog organized as a nested hierarchical tree spanning business segments, product lines, and individual products. Requests require a company identifier—supplied as a slug, domain, or ID—and accept optional filters for lifecycle status.
 
-### When to use
+### Use cases
 
-Use to see what a company sells, structured by segment and product line, for example to match an ad read's offer to a product.
+- Map specific advertised offerings from sponsor ad reads to a parent product line or business segment.
+- Catalog a competitor's active hardware, software, and service lines for market research.
+- Enrich company profile directories with structured, multi-tier product hierarchies.
+- Filter out discontinued offerings to evaluate only currently active product catalogs.
 
 ### Request
 
@@ -76,7 +79,7 @@ Use to see what a company sells, structured by segment and product line, for exa
 curl -X POST "https://api.sandbase.ai/v1/api/particle/companies-products" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"id": "<id>"}'
+  -d '{"id": "nvidia"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -90,28 +93,70 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": [
     {
-      "id": "<id>",
-      "company_id": "<company_id>",
-      "name": "<name>",
-      "level": "<level>",
-      "description": "<description>",
-      "status": "<status>",
-      "product_url": "<product_url>",
-      "children": [],
-      "updated_at": "<updated_at>"
+      "children": [
+        {
+          "children": [
+            {
+              "company_id": "nvidia.com",
+              "description": "Open portfolio of reasoning vision-language-action models for autonomous vehicles",
+              "id": "4Bx7UWme0NQxSQEjsYDOou",
+              "level": "product",
+              "name": "Alpamayo Reasoning Models",
+              "status": "active",
+              "updated_at": "2026-03-25T09:54:23.664643Z"
+            }
+          ],
+          "company_id": "nvidia.com",
+          "description": "Complete end-to-end platform for autonomous vehicle development from cloud to vehicle including hardware and software",
+          "id": "7VQYG7n4qmjnyPjRI9BmGq",
+          "level": "product_line",
+          "name": "NVIDIA DRIVE",
+          "product_url": "https://www.nvidia.com/en-us/self-driving-cars/",
+          "status": "active",
+          "updated_at": "2026-03-25T09:54:18.106563Z"
+        }
+      ],
+      "company_id": "nvidia.com",
+      "description": "AI platforms and solutions for autonomous and electric vehicles",
+      "id": "6BsVni5re7N3JP5H5BzVjD",
+      "level": "segment",
+      "name": "Automotive",
+      "product_url": "https://www.nvidia.com/en-us/solutions/autonomous-vehicles/",
+      "status": "active",
+      "updated_at": "2026-03-25T09:53:13.651964Z"
     }
-  ]
+  ],
+  "has_more": false
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data[]` | Top-level array of the company's highest-level business units or segments. |
+| `data[].id` | Unique alphanumeric identifier for the segment, product line, or product node. |
+| `data[].company_id` | The root domain identifier of the company owning the product node, such as nvidia.com. |
+| `data[].name` | The display name of the segment, product line, or product. |
+| `data[].description` | A summary detailing what the segment, product line, or individual product does. |
+| `data[].level` | The tier of the node within the product hierarchy, indicating segment, product_line, or product. |
+| `data[].status` | The operational lifecycle status of the item, such as active. |
+| `data[].product_url` | The direct web address linking to the product, product line, or segment page. |
+| `data[].updated_at` | ISO 8601 UTC timestamp indicating when the catalog node was last updated. |
+| `data[].children[]` | Nested array of lower-tier nodes, containing product lines under segments or products under product lines. |
+
 ### Notes
 
+- The required `id` parameter accepts a company slug (such as `nvidia`), a domain name (`nvidia.com`), or an internal company ID.
+- The optional `status` parameter accepts a comma-separated list of lifecycle statuses, defaulting to `active`.
+- Hierarchy depth is standard across responses, nesting from `segment` to `product_line` down to `product` level objects.
+- If you need to locate valid company slugs or domains first, query [particle/companies-search](/apis/particle/companies-search).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

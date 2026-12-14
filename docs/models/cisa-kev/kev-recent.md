@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/cisa-kev/kev-recent` with the body ab
 
 ## Details
 
-CVEs CISA added to its Known Exploited Vulnerabilities (KEV) catalog in the last N days (default 7, 1 for today), read live from CISA's feed, newest first, with each full KEV entry (ransomware use, forensic triage, due date, required action, notes) and the catalog version, release time and count. What it adds over nvd-nist-gov and osv-dev: NVD's KEV fields appear only after NVD syncs, so new additions are missing or partial there for hours to days, and neither NVD nor OSV can list what CISA added on a given day.
+This endpoint returns entries recently added to CISA's Known Exploited Vulnerabilities (KEV) catalog, ordered newest first. It accepts an optional day lookback window, an optional page size, and a pagination cursor.
 
-### When to use
+### Use cases
 
-You need what CISA added to KEV today, this week or this month, or to answer a 'CISA adds N known exploited vulnerabilities' alert.
+- Monitor newly published active exploits added to KEV over the last 24 hours.
+- Check federal remediation due dates and required mitigations for newly listed vulnerabilities.
+- Triage daily vulnerability alerts against recently confirmed ransomware exploitation tags.
+- Track weekly changes in the total count and version of the published CISA KEV catalog.
 
 ### Request
 
@@ -131,8 +134,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `catalog.catalog_version` | The publication version identifier of the upstream CISA catalog, formatted as YYYY.MM.DD. |
+| `catalog.count` | The total number of vulnerability entries present in the full CISA catalog. |
+| `results[].cve_id` | The Common Vulnerabilities and Exposures identifier for the catalog entry. |
+| `results[].date_added` | The date CISA added the CVE to the KEV catalog, formatted as YYYY-MM-DD. |
+| `results[].due_date` | The mandatory remediation completion date for federal agencies under binding operational directives, in YYYY-MM-DD format. |
+| `results[].known_ransomware_campaign_use` | Whether CISA has observed the vulnerability being used in known ransomware campaigns (e.g., 'Known' or 'Unknown'). |
+| `results[].required_action` | The specific mitigation or remediation steps mandated by CISA for the entry. |
+| `window.days` | The active filter window length in days evaluated against CISA's US Eastern calendar. |
+| `total_matches` | The total number of CVEs added to the catalog within the requested date window. |
+| `next_cursor` | Pagination token to retrieve the next page of results, or null when there are no more pages. |
+
 ### Notes
 
+- The `days` parameter defaults to 7; pass 1 to fetch only entries added today according to the US Eastern date.
+- Use the opaque string from `next_cursor` in the `cursor` request parameter to paginate while preserving the original time window.
+- For specific CVE lookups across the entire catalog rather than recent additions, use [cisa-kev/kev-lookup](/apis/cisa-kev/kev-lookup).
 - Data comes from CISA KEV and is returned as the source publishes it.
 
 ### Pricing

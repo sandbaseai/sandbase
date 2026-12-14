@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "cargurus/model-owner-reviews", "entity_id": "t121713"}'
+  -d '{"model": "cargurus/model-owner-reviews", "entity_id": "d292"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('cargurus/model-owner-reviews', {'entity_id': 't121713'})
+result = SandBase().run('cargurus/model-owner-reviews', {'entity_id': 'd292'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("cargurus/model-owner-reviews", {
-  "entity_id": "t121713"
+  "entity_id": "d292"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "cargurus/model-owner-reviews", sandbase.Params{
-	"entity_id": "t121713",
+	"entity_id": "d292",
 })
 ```
 
@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/cargurus/model-owner-reviews` with th
 
 ## Details
 
-Latest owner reviews for one CarGurus model (entity id d<n>) as the site shows them. The site no longer serves the rating summary, so total_ratings, average_rating and rating_counts are null and ratings_by_year is empty unless it returns. A model the site does not know is not_found.
+This API retrieves recent CarGurus owner reviews and individual ratings for a specific vehicle model. It requires a single model entity identifier (such as `d292`) obtained from vehicle search or suggestion endpoints. The response includes review texts, author names, review publication timestamps, and vehicle trim details.
 
-### When to use
+### Use cases
 
-Research on a model's owner satisfaction, keyed by the model_id of a search result or suggestion.
+- Display authentic driver feedback and sentiment on specific car model detail pages.
+- Evaluate common reliability issues or praise across different model years of a vehicle.
+- Monitor user satisfaction trends by analyzing individual review ratings and timestamps.
+- Enrich vehicle comparison tools with real owner opinions and trim-specific impressions.
 
 ### Request
 
@@ -75,7 +78,7 @@ Research on a model's owner satisfaction, keyed by the model_id of a search resu
 curl -X POST "https://api.sandbase.ai/v1/api/cargurus/model-owner-reviews" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"entity_id": "t121713"}'
+  -d '{"entity_id": "d292"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,14 +91,14 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "average_rating": null,
   "count": 5,
   "entity_id": "d292",
-  "observed_at_ms": 1794096000000,
+  "observed_at_ms": 1797262407870,
   "rating_counts": null,
   "ratings_by_year": [],
   "reviews": [
@@ -114,8 +117,26 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `entity_id` | The CarGurus model entity identifier matching the request (e.g., 'd292'). |
+| `count` | The total number of review entries returned in the `reviews` array. |
+| `observed_at_ms` | Unix timestamp in milliseconds indicating when the review data was fetched. |
+| `reviews[].review_id` | Unique integer identifier for the specific owner review. |
+| `reviews[].author` | Name or handle of the user who submitted the review. |
+| `reviews[].rating` | Star rating assigned by the reviewer, typically on a scale from 1 to 5. |
+| `reviews[].title` | User-provided headline or title for their review submission. |
+| `reviews[].content` | Full text of the owner's written review. |
+| `reviews[].posted_at_ms` | Unix timestamp in milliseconds recording when the review was published. |
+| `reviews[].vehicle` | Specific model year, make, and trim described by the reviewer. |
+
 ### Notes
 
+- The required `entity_id` parameter follows the regex pattern `^d[0-9]{1,9}$` and can be retrieved using [cargurus/suggest-vehicles](/apis/cargurus/suggest-vehicles) or [cargurus/list-models](/apis/cargurus/list-models).
+- Model-level summary fields (`average_rating`, `rating_counts`, and `total_ratings`) are currently returned as `null`, and `ratings_by_year` returns an empty array.
+- Requesting an unlisted or unrecognized entity identifier returns a `not_found` error.
 - Data comes from CarGurus and is returned as the source publishes it.
 
 ### Pricing

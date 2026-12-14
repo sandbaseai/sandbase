@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/pubmed/article` with the body above m
 
 ## Details
 
-One PubMed record in full from NCBI E-utilities efetch XML (ep-19): title, abstract (plain text plus labelled sections for structured abstracts), authors with affiliations and ORCID, journal and issue, publication date and history, language, publication types, MeSH headings with qualifiers and major-topic flags, keywords, chemicals, grants, conflict-of-interest statement, identifiers (PMID, DOI, PMCID, PII) and the reference list with PMIDs where PubMed has them. NCBI Bookshelf records (GeneReviews, StatPearls, LiverTox, LactMed chapters and whole books) return the same shape with the journal fields null plus a `book` object (book title, NBK accession, publisher, editors). Accepts a PMID (`id` is an alias, and a number is accepted) or a `pubmed.ncbi.nlm.nih.gov/{pmid}/` URL. An unknown PMID is `not_found`. Unknown options are rejected by name.
+The PubMed Article API retrieves full metadata for a single PubMed or NCBI Bookshelf record. It provides abstracts, author affiliations, MeSH terms, identifiers, funding grants, publication history, and reference lists. Requests require either a PubMed ID (via `pmid` or `id`) or a canonical PubMed URL.
 
-### When to use
+### Use cases
 
-After `search` or `resolve_ids`, to read the abstract, MeSH indexing, affiliations, funding or references of one article.
+- Fetch structured abstracts and full author affiliation lists after identifying articles with [pubmed/search](/apis/pubmed/search).
+- Extract MeSH descriptors and major-topic flags to build biomedical classification models.
+- Parse grant identifiers and funding agency details to audit research support.
+- Extract citation lists and linked PMIDs to map citation networks between articles.
 
 ### Request
 
@@ -74,7 +77,7 @@ After `search` or `resolve_ids`, to read the abstract, MeSH indexing, affiliatio
 curl -X POST "https://api.sandbase.ai/v1/api/pubmed/article" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"pmid": "37742320"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -90,7 +93,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -161,7 +164,7 @@ Example response published by the data provider, trimmed: lists keep their first
       "ui": "D005260"
     }
   ],
-  "observed_at_ms": 1790282887946,
+  "observed_at_ms": 1797239581085,
   "pmid": "37742320",
   "pub_date": {
     "day": 29,
@@ -175,14 +178,39 @@ Example response published by the data provider, trimmed: lists keep their first
     "Review"
   ],
   "reference_count": 103,
-  "references": [],
+  "references": [
+    {
+      "citation": "Armstrong GA, Schmidt A, Sandmann G, Hearst JE. 1990. Genetic and biochemical characterization of carotenoid biosynthesis mutants of rhodobacter capsulatus. ...",
+      "doi": null,
+      "pmid": "2159477"
+    }
+  ],
   "title": "The Development and Expansion of in vivo Germline Editing Technologies in Arthropods: Receptor-Mediated Ovary Transduction of Cargo (ReMOT Control) and Beyond.",
   "url": "https://pubmed.ncbi.nlm.nih.gov/37742320/"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `pmid` | The PubMed identifier for the article as a string of digits. |
+| `title` | The complete title of the article or book chapter. |
+| `abstract_sections[].text` | The text content of an individual abstract section, paired with an optional label. |
+| `authors[].affiliations[]` | Institutional affiliation strings listed for each author. |
+| `identifiers.doi` | The Digital Object Identifier (DOI) assigned to the publication, if available. |
+| `journal.title` | The full title of the publishing journal; null for NCBI Bookshelf records. |
+| `mesh_headings[].descriptor` | The controlled vocabulary term from Medical Subject Headings (MeSH). |
+| `mesh_headings[].major_topic` | Boolean flag indicating whether the MeSH heading represents a major topic of the article. |
+| `grants[].grant_id` | The identifier assigned to the research grant by the funding agency. |
+| `references[].pmid` | The PubMed identifier for a cited reference, if linked in PubMed. |
+
 ### Notes
 
+- Provide exactly one identifier using `pmid` (or its alias `id`, which also accepts integers) or a PubMed `url`.
+- Set `include_references` to `false` to omit the full `references` array and return only `reference_count`.
+- NCBI Bookshelf records return null for journal fields and instead include a `book` object with accession and publisher details.
+- If you have DOIs or PMCIDs rather than a PMID, resolve them first using [pubmed/resolve-ids](/apis/pubmed/resolve-ids).
 - Data comes from PubMed and is returned as the source publishes it.
 
 ### Pricing

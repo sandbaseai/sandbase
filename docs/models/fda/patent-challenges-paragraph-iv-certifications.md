@@ -67,11 +67,14 @@ Same call via the path form: `POST /v1/api/fda/patent-challenges-paragraph-iv-ce
 
 ## Details
 
-Search FDA's Paragraph IV patent certifications list: per reference listed drug and strength, the date FDA received the first substantially complete ANDA with a Paragraph IV certification, how many ANDAs, 180-day exclusivity status (eligible, extinguished, deferred, non_forfeiture), decision posting, first applicant approval and first commercial marketing dates, and when the last qualifying patent expires. Read from the current workbook FDA links from its patent certifications page; newest submission first.
+This API retrieves records from the FDA's Paragraph IV patent certifications list for small-molecule drug products. It tracks generic drug challenges against reference listed drugs, including submission dates, generic counts, 180-day exclusivity determinations, and patent expiration dates. Users can filter results by application number, drug name, exclusivity status, and date ranges for submissions or patent expirations.
 
-### When to use
+### Use cases
 
-Small-molecule loss of exclusivity: whether generic makers have challenged a brand's patents and when, whether 180-day exclusivity is still possible, and when the last qualifying patent expires. Use orange_book for an NDA's full patent and exclusivity listing, first_generics for first generics FDA approved, and purple_book for biologics.
+- Track whether generic manufacturers have filed patent challenges against a specific brand-name drug.
+- Monitor the 180-day market exclusivity status and eligibility decisions for first-filing generic applicants.
+- Identify when the last qualifying patent expires for products undergoing Paragraph IV challenges.
+- Forecast generic market entry timelines by evaluating first applicant approval dates and submission volumes.
 
 ### Request
 
@@ -139,8 +142,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `certifications[].reference_listed_drug` | The brand name of the reference listed drug whose patents are challenged. |
+| `certifications[].rld_application_number` | The FDA New Drug Application (NDA) number for the reference listed drug. |
+| `certifications[].strength` | The specific dosage strength of the drug product, such as 42 mg. |
+| `certifications[].anda_count` | The number of substantially complete Abbreviated New Drug Applications submitted with a Paragraph IV certification. |
+| `certifications[].submission_date` | The date the FDA received the first substantially complete Paragraph IV certification, formatted as YYYY-MM-DD. |
+| `certifications[].exclusivity_status` | An array of FDA determinations regarding 180-day generic exclusivity, such as eligible, extinguished, or deferred. |
+| `certifications[].last_qualifying_patent_expirations[]` | The expiration date of the last qualifying patent associated with the challenge, in YYYY-MM-DD format. |
+| `total_matching` | The total count of certification records matching the specified query filters. |
+| `next_skip` | The offset value to pass into the skip parameter to retrieve the next page of results. |
+
 ### Notes
 
+- Pagination is managed using the `limit` and `skip` parameters, with `next_skip` indicating the offset for subsequent pages.
+- All date filter parameters (`submitted_from`, `submitted_to`, `patent_expires_from`, `patent_expires_to`) require the `YYYY-MM-DD` format.
+- To review comprehensive patent listings or approved generic market entries, consult the [fda/records-orange-book](/apis/fda/records-orange-book) and [fda/approvals-first-generics](/apis/fda/approvals-first-generics) endpoints.
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

@@ -70,11 +70,14 @@ Same call via the path form: `POST /v1/api/agoda/search` with the body above min
 
 ## Details
 
-Dated property listing near a landmark (`landmark_id`) or in a city (`city_id`) through Agoda's GraphQL landmarkSearch / citySearch: name, stars, type, page URL, address, coordinates, overall and Agoda-only review score and count, availability, cancellation type and free-cancellation deadline, and the cheapest offer's per-night and whole-stay price both excluding and including taxes and fees, in the requested currency. Paginated by `page`.
+Returns dated property listings for a city or landmark search on Agoda, including pricing, review scores, availability, and location data. It requires either a city identifier or a landmark identifier along with optional stay parameters like guest count, check-in date, and length of stay. Use this endpoint to compare accommodations and retrieve property IDs for downstream room or review lookups.
 
-### When to use
+### Use cases
 
-Compare properties for exact dates and guests; get property ids for the detail functions.
+- Find available hotels within a city for specific travel dates and guest counts.
+- Search accommodations located near a specific landmark or point of interest.
+- Compare property prices both with and without taxes and fees across multiple listings.
+- Extract property IDs to query detailed room options or guest reviews using related endpoints.
 
 ### Request
 
@@ -82,7 +85,7 @@ Compare properties for exact dates and guests; get property ids for the detail f
 curl -X POST "https://api.sandbase.ai/v1/api/agoda/search" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"city_id": 13170}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -106,88 +109,107 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "adults": 2,
-  "check_in": "2026-11-19",
-  "check_out": "2026-11-21",
+  "check_in": "2027-01-13",
+  "check_out": "2027-01-14",
   "children": 0,
   "city_id": 13170,
   "city_name": "Ho Chi Minh City",
-  "count": 11,
+  "count": 22,
   "currency": "USD",
   "is_complete": true,
-  "landmark_id": 1518284,
+  "landmark_id": null,
   "next_page": 2,
-  "nights": 2,
-  "observed_at_ms": 1792518164746,
+  "nights": 1,
+  "observed_at_ms": 1797262349962,
   "page": 1,
-  "page_size": 10,
+  "page_size": 20,
   "properties": [
     {
-      "accommodation_type_id": 29,
-      "agoda_review_count": 658,
-      "agoda_review_score": 7.5,
-      "area": "Bình Thạnh",
-      "area_id": 61314,
-      "bathrooms": 1,
+      "accommodation_type_id": 34,
+      "agoda_review_count": 7613,
+      "agoda_review_score": 8.6,
+      "area": "Tân Bình",
+      "area_id": 481744,
+      "bathrooms": null,
       "bedrooms": null,
-      "beds": 1,
+      "beds": null,
       "cancellation_type": "FreeCancellation",
       "city": "Ho Chi Minh City",
       "city_id": 13170,
       "country": "Vietnam",
       "country_code": "VN",
-      "default_name": "Landmark 81 & Vinhomes - ZEN Saigon Citypoint",
-      "free_cancellation_until": "2026-11-17T00:00:00.000+07:00",
-      "image_url": "https://pix8.agoda.net/hotelImages/66755965/0/e637908a96ebf4117bb7e0022bf89318.jpeg?ce=3",
+      "default_name": "ibis Saigon Airport",
+      "free_cancellation_until": "2027-01-11T00:00:00.000+07:00",
+      "image_url": "https://q-xx.bstatic.com/xdata/images/hotel/max500/948646098.jpg?k=31811606d1c84edec2eb780fdc52aeb56f422cc157b5638a832e73f5cc4a8829&o=",
       "is_available": true,
       "is_ready": true,
       "is_sponsored": false,
-      "latitude": 10.795099258422852,
-      "longitude": 106.72203063964844,
-      "name": "Landmark 81 & Vinhomes - ZEN Saigon Citypoint",
+      "latitude": 10.813243865966797,
+      "longitude": 106.66567993164062,
+      "name": "ibis Saigon Airport",
       "nearest_landmark": {
-        "distance_m": 2924.76,
-        "name": "Saigon Opera House (Ho Chi Minh Municipal Theater)"
+        "distance_m": 4761.96,
+        "name": "War Remnants Museum"
       },
       "pay_at_hotel": false,
       "pay_later": true,
       "price": {
         "currency": "USD",
-        "per_night_exclusive": 50.44,
-        "per_night_exclusive_original": 50.44,
-        "per_night_inclusive": 54.48,
-        "per_night_inclusive_original": 54.48,
-        "total_exclusive": 100.88,
-        "total_inclusive": 108.96,
+        "per_night_exclusive": 75.06,
+        "per_night_exclusive_original": 75.06,
+        "per_night_inclusive": 86.69,
+        "per_night_inclusive_original": 86.69,
+        "total_exclusive": 75.06,
+        "total_inclusive": 86.69,
         "total_inclusive_crossed_out": null
       },
-      "property_id": 66755965,
-      "property_type": "NonHotel",
+      "property_id": 1602693,
+      "property_type": "Hotel",
       "result_type": "NormalProperty",
-      "review_count": 658,
-      "review_score": 7.5,
-      "room_size_sqm": 59,
-      "rooms_left": 1,
-      "star_rating": 5,
-      "supplier_id": 332,
-      "url": "https://www.agoda.com/celavie-serviced-apartment-the-landmark-81/hotel/ho-chi-minh-city-vn.html"
+      "review_count": 13798,
+      "review_score": 8.6,
+      "room_size_sqm": null,
+      "rooms_left": 255,
+      "star_rating": 4,
+      "supplier_id": 29004,
+      "url": "https://www.agoda.com/ibis-saigon-airport_2/hotel/ho-chi-minh-city-vn.html"
     }
   ],
   "rooms": 1,
-  "scope": "landmark",
-  "scope_name": "Landmark 81 SkyView",
+  "scope": "city",
+  "scope_name": "Ho Chi Minh City",
   "sort": "recommended",
-  "source_url": "https://www.agoda.com/search?poi=1518284&city=13170&checkIn=2026-11-19&los=2&rooms=1&adults=2&children=0&currency=USD",
-  "total_properties": 395
+  "source_url": "https://www.agoda.com/search?city=13170&checkIn=2027-01-13&los=1&rooms=1&adults=2&children=0&currency=USD",
+  "total_properties": 8015
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `properties[].property_id` | The unique numeric identifier for the property on Agoda. |
+| `properties[].name` | The display name of the property. |
+| `properties[].star_rating` | The hotel star rating as an integer, or null if unrated. |
+| `properties[].review_score` | The overall aggregated guest review score on a 10-point scale. |
+| `properties[].nearest_landmark.distance_m` | The direct distance from the property to the nearest identified landmark in meters. |
+| `properties[].price.per_night_inclusive` | The lowest available nightly rate including all taxes and fees, denominated in the response currency. |
+| `properties[].price.total_inclusive` | The total stay price for the cheapest offer including all taxes and fees. |
+| `properties[].free_cancellation_until` | The ISO 8601 timestamp deadline indicating when free cancellation expires, if applicable. |
+| `properties[].is_sponsored` | A boolean indicating whether the listing is a sponsored advertisement. |
+| `total_properties` | The total number of properties matching the search criteria across all pages. |
+
 ### Notes
 
+- Location IDs can be resolved by searching city and landmark names using the [agoda/suggest](/apis/agoda/suggest) API.
+- Search results are paginated via `page` and `page_size`, though Agoda may append additional sponsored listings beyond the requested page size.
+- Dates must follow the `YYYY-MM-DD` format and default to 30 days from the current date if `check_in` is omitted.
+- Use retrieved `property_id` values to inspect room-level availability and rates via the [agoda/property-rooms](/apis/agoda/property-rooms) API.
 - Data comes from Agoda and is returned as the source publishes it.
 
 ### Pricing

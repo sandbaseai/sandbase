@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/eurostat/price-level-indices` with th
 
 ## Details
 
-Comparative price level indices for countries (EU27_2020 = 100) from dataset prc_ppp_ind_1 (indicator PLI_EU27_2020), by analytical category (A01 actual individual consumption, GDP, A0101 food, ... from codelist PPP_CAT18) and year. Covers EU members, EFTA, UK, candidate countries, US and Japan. Eurostat posts no city- or region-level price level index; see city_price_parities for the city-level purchasing power parities it does post.
+This API returns comparative country-level price level indices from Eurostat dataset prc_ppp_ind_1 benchmarked against the EU average (EU27_2020 = 100). Users can query by analytical expenditure category, country codes, and specific years or multi-year ranges. If no parameters are passed, it defaults to actual individual consumption across all available countries and years.
 
-### When to use
+### Use cases
 
-The 'how expensive is country X relative to the EU' question. Pass geo codes to restrict; omit year for the whole series.
+- Compare overall household consumption price levels between individual European countries and the EU average.
+- Track long-term changes in relative national price levels over time for specific categories like food or housing.
+- Evaluate cross-country cost differences between EU member states, candidate nations, the US, and Japan.
+- Benchmark GDP-level purchasing power parity indices across reporting economies.
 
 ### Request
 
@@ -119,8 +122,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `category` | The PPP_CAT18 analytical category code queried, such as A01 for actual individual consumption. |
+| `category_label` | The full descriptive name of the queried analytical expenditure category. |
+| `count` | The total number of observation records returned in the response. |
+| `rows[].geo` | The Eurostat country or regional aggregate code, such as EU27_2020, DE, or US. |
+| `rows[].geo_label` | The plain-text label for the reporting country or country grouping. |
+| `rows[].price_level_index` | The comparative price level index relative to the EU27 average baseline of 100. |
+| `rows[].status` | A statistical flag or observation status code, or null if standard data. |
+| `rows[].year` | The reference year for the price level observation, represented as a four-digit string. |
+| `updated` | The ISO 8601 timestamp with timezone offset indicating when the underlying Eurostat dataset was last updated. |
+
 ### Notes
 
+- Years can be filtered using the single `year` parameter or bound by `since` and `until` using four-digit strings (YYYY); omitting all three returns the full historical series.
+- Geographic filters take an array of Eurostat codes like DE, FR, or US; omit the `geo` parameter to receive all available countries and regional aggregates.
+- This dataset tracks national-level indices only; for subnational municipal comparisons, see the [eurostat/city-price-parities](/apis/eurostat/city-price-parities) API.
 - Data comes from Eurostat and is returned as the source publishes it.
 
 ### Pricing

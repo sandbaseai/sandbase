@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/smartrecruiters/get-job` with the bod
 
 ## Details
 
-One posting from its jobs.smartrecruiters.com page, given a numeric posting id or a publication UUID (from apply links and /ni/ URLs): title, employer, requisition reference, posting date, employment type, structured location with workplace type, salary when published, the extra details the employer lists, description sections as text and HTML, and the apply and canonical URLs.
+The SmartRecruiters Get Job API retrieves detailed information for a single job posting hosted on SmartRecruiters. It returns metadata including job title, company name, structured location, employment type, salary, apply links, and full description sections in both plain text and HTML. Requests accept either a full SmartRecruiters job URL or a company identifier paired with a posting ID or publication UUID.
 
-### When to use
+### Use cases
 
-For a pasted posting URL in any SmartRecruiters shape (jobs.smartrecruiters.com/<company>/<id>-<slug>, /ni/<company>/<uuid>, /oneclick-ui/company/<company>/publication/<uuid>, www.smartrecruiters.com/<company>/<id>, api.smartrecruiters.com/v1/companies/<company>/postings/<id>), or a company and id from list_company_jobs or search_jobs.
+- Extract full job descriptions and qualifications to populate internal job boards from pasted SmartRecruiters URLs.
+- Fetch detailed requirements and workplace type for job postings discovered via search or list endpoints.
+- Retrieve direct application links and publication IDs to redirect applicants into the SmartRecruiters candidate portal.
+- Track posting updates and recruitment active dates for specific employer requisitions.
 
 ### Request
 
@@ -73,7 +76,7 @@ For a pasted posting URL in any SmartRecruiters shape (jobs.smartrecruiters.com/
 curl -X POST "https://api.sandbase.ai/v1/api/smartrecruiters/get-job" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"url": "https://jobs.smartrecruiters.com/FeldcoFactoryDirect/89581892-outside-sales-representative-no-cold-calling"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,7 +91,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -111,7 +114,7 @@ Example response published by the data provider, trimmed: lists keep their first
     "workplace_type": "on_site"
   },
   "logo_url": "https://c.smartrecruiters.com/sr-company-logo-prod-aws-dc5/531737f1e4b072ac11a2859d/huge?r=s3-eu-central-1&_1408021629187",
-  "observed_at_ms": 1792696302966,
+  "observed_at_ms": 1797262430956,
   "publication_id": "691933bb-f655-450b-8c5e-a1e282798944",
   "reference": null,
   "salary": null,
@@ -130,8 +133,27 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `id` | The unique numeric identifier for the job posting as a string. |
+| `publication_id` | The UUID representing this specific publication of the job ad, used in apply and publication URLs. |
+| `apply_url` | Direct URL pointing to the candidate application flow for this posting. |
+| `date_posted` | The initial publication timestamp formatted as an ISO 8601 UTC string. |
+| `location.workplace_type` | Classification of the working arrangement, such as 'on_site', 'remote', or 'hybrid'. |
+| `location.formatted_address` | Human-readable summary of the posting's geographic location. |
+| `sections[].heading` | The display title for a section of the job description, such as 'Job Description' or 'Qualifications'. |
+| `sections[].html` | The formatted HTML content of the job description section. |
+| `sections[].text` | The plain-text content of the job description section. |
+| `salary` | The compensation details associated with the job posting, or null if not published. |
+
 ### Notes
 
+- Requests must provide either a single `url` or both `company` and `job_id`; providing both input styles or neither will fail.
+- Job identifiers can be discovered across an organization using [smartrecruiters/list-company-jobs](/apis/smartrecruiters/list-company-jobs) or [smartrecruiters/search-jobs](/apis/smartrecruiters/search-jobs).
+- Supported `url` patterns include standard job postings, publication links (`/ni/` or `/oneclick-ui/`), and SmartRecruiters API URLs.
+- Fields such as `salary`, `reference`, and detailed address properties will return `null` if the employer did not provide them.
 - Data comes from SmartRecruiters and is returned as the source publishes it.
 
 ### Pricing

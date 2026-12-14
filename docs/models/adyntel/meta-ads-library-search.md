@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/adyntel/meta-ads-library-search` with
 
 ## Details
 
-Matches in results. A recorded search page nests each collation as an array of ad objects. The page also has query, country_code, continuation_token, number_of_ads, and is_result_complete.
+The Adyntel Meta Ads Library Search API retrieves ads from the Meta Ad Library matching a specified text keyword. It accepts search parameters including the query string, target country code, and pagination tokens. Responses contain metadata about the query and a nested list of ad records grouped by collation.
 
-### When to use
+### Use cases
 
-Search the Meta ad library by keyword and read one page. 5 credits when results is not empty. An empty page and HTTP 204 cost nothing.
+- Monitor competitor ad creatives and marketing messaging running across Meta platforms for specific product categories.
+- Analyze call-to-action choices and destination landing pages used in active ad campaigns.
+- Track which publisher platforms like Facebook or Instagram are targeted by ads in a niche.
+- Extract image assets and carousel card copy associated with keyword-based advertising campaigns.
 
 ### Request
 
@@ -228,8 +231,21 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `query` | The search term submitted in the request. |
+| `number_of_ads` | Total count of ads identified matching the search parameters. |
+| `continuation_token` | Opaque cursor string used to fetch the next page of search results. |
+| `is_result_complete` | Boolean indicating whether the returned dataset represents the full set of results. |
+
 ### Notes
 
+- Filter by country using an ISO two-letter country code or pass "ALL" to search globally.
+- Paginate through results by passing the returned continuation_token into subsequent requests.
+- When results is empty or the endpoint returns an HTTP 204 status, no credits are deducted.
+- To retrieve advertisements directly associated with a specific brand instead of searching by keyword, use [adyntel/meta-ads-library-advertiser](/apis/adyntel/meta-ads-library-advertiser).
 - Data comes from Adyntel and is returned as the source publishes it.
 
 ### Pricing

@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/eurostat/get-dataset` with the body a
 
 ## Details
 
-Metadata card and dimension code lists for one dataset or table code: title, observation count, period range, data and structure change timestamps, DOI, ESMS metadata URL, data structure id/version, and every dimension with its codes and labels (from the Data Browser backend).
+Returns the metadata card, structure definitions, and allowed dimension values for a single Eurostat dataset or table code. It requires the dataset code and optionally accepts a language preference and a limit on the number of codes returned per dimension.
 
-### When to use
+### Use cases
 
-After search_datasets, to learn which dimensions and codes a dataset accepts before calling query_data.
+- Inspect allowed dimension codes before building filtering parameters for [eurostat/query-data](/apis/eurostat/query-data).
+- Display dataset descriptive information, such as titles and update dates, discovered via [eurostat/search-datasets](/apis/eurostat/search-datasets).
+- Check the available historical date range using the oldest and latest observed reporting periods.
+- Retrieve the direct link to the official European Statistical System Metadata Structure (ESMS) report for methodology verification.
 
 ### Request
 
@@ -135,8 +138,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `code` | The unique Eurostat dataset or table identifier. |
+| `title` | The full title describing the dataset in the requested language. |
+| `obs_count` | The total count of observations currently available in this dataset. |
+| `period_oldest` | The earliest time period present in the dataset, formatted according to the dataset's reporting frequency (for example, '2010-S2'). |
+| `period_latest` | The most recent time period present in the dataset (for example, '2026-S2'). |
+| `metadata_url` | Direct URL linking to the European Statistical System Metadata Structure (ESMS) documentation. |
+| `dimensions[].id` | The identifier of the dimension used for querying, such as 'freq', 'unit', or 'coicop'. |
+| `dimensions[].codes[].code` | The specific value code accepted by the dimension. |
+| `dimensions[].codes[].label` | The human-readable label describing the specific dimension code. |
+| `dimensions[].codes_truncated` | A boolean indicating whether the returned list of codes was limited by the 'max_codes' parameter. |
+
 ### Notes
 
+- The dataset 'code' is case-insensitive and must match the pattern ^[A-Za-z0-9_]{1,64}$.
+- Use 'max_codes' to limit the returned codes per dimension; check 'dimensions[].codes_truncated' to see if any codes were excluded by that limit.
+- Use this API after discovering datasets via [eurostat/search-datasets](/apis/eurostat/search-datasets) to gather parameters for [eurostat/query-data](/apis/eurostat/query-data).
 - Data comes from Eurostat and is returned as the source publishes it.
 
 ### Pricing

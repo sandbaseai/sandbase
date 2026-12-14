@@ -70,11 +70,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/ownership-institutional-hol
 
 ## Details
 
-One institutional holder per row, for one reported quarter. Paginated: the body also carries a `pagination` block with page, pageSize, totalCount, totalPages, hasNextPage and hasPreviousPage.
+This endpoint returns institutional ownership records for a specific company by quarter, detailing share counts, total position value, and quarter-over-quarter changes for each institution. Requests require a company identifier—such as companyKey, ticker with exchange, fscl, or cik—with optional year and quarter parameters to view historical positions. Results are paginated and include both the snapshot report date and SEC filing date.
 
-### When to use
+### Use cases
 
-Call to see who institutionally owns a company and who moved last quarter. 13F data lags: the report date is the quarter end, the filing date is up to 45 days later, and both are returned so the lag is visible.
+- Identify the largest institutional shareholders of a company and their percentage of shares outstanding.
+- Track quarter-over-quarter net changes in institutional holdings to see who accumulated or reduced shares.
+- Calculate the reporting lag by comparing the position report date to the SEC filing date.
+- Retrieve source filing URLs to audit the underlying 13F document for a specific institution.
 
 ### Request
 
@@ -82,7 +85,7 @@ Call to see who institutionally owns a company and who moved last quarter. 13F d
 curl -X POST "https://api.sandbase.ai/v1/api/fiscal-ai/ownership-institutional-holders" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"companyKey": "NASDAQ_AAPL"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -106,32 +109,72 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": [
     {
-      "holderId": "<holderId>",
-      "holderName": "<holderName>",
-      "cik": "<cik>",
-      "reportDate": "<reportDate>",
-      "filingDate": "<filingDate>",
-      "shares": 0,
-      "currency": "<currency>",
-      "value": 0,
-      "sharesChange": 0,
-      "sharesChangePercent": 0,
-      "valueChange": 0,
-      "percentOfSharesOutstanding": 0,
-      "sources": []
+      "cik": "2012383",
+      "currency": "USD",
+      "filingDate": "2026-11-13",
+      "funds": [],
+      "holderId": "902e37fb-9fb8-4e35-a185-c6a95f25658f",
+      "holderName": "BlackRock, Inc.",
+      "holderType": "institution",
+      "isCalculated": false,
+      "isSplitAdjusted": false,
+      "members": [],
+      "percentOfSharesOutstanding": 7.962129913869551,
+      "reportDate": "2026-09-30",
+      "shareClassName": "Common Shares",
+      "shares": 1157077341,
+      "sharesChange": -5919598,
+      "sharesChangePercent": -0.5089951487825886,
+      "sources": [
+        {
+          "document": "https://api.fiscal.ai/v1/ownership/filing/0002012383-26-003985/pdf?holderId=902e37fb-9fb8-4e35-a185-c6a95f25658f",
+          "filedCurrency": "USD",
+          "filedPercent": null,
+          "filedShares": 1157077341,
+          "filedValue": 385329896040
+        }
+      ],
+      "value": 385329896040,
+      "valueChange": 48805101690
     }
-  ]
+  ],
+  "pagination": {
+    "hasNextPage": true,
+    "hasPreviousPage": false,
+    "page": 1,
+    "pageSize": 250,
+    "totalCount": 6258,
+    "totalPages": 26
+  }
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data[].holderName` | Name of the reporting institutional shareholder. |
+| `data[].shares` | Total number of shares held by the institution at the end of the reporting period. |
+| `data[].sharesChange` | Net change in share count compared to the institution's prior quarterly filing. |
+| `data[].percentOfSharesOutstanding` | Percentage of the company's total outstanding shares represented by this position. |
+| `data[].value` | Reported market value of the holding in the currency specified by currency. |
+| `data[].reportDate` | The quarter-end snapshot date for the holdings, formatted as YYYY-MM-DD. |
+| `data[].filingDate` | The date the holding was submitted to regulatory authorities, formatted as YYYY-MM-DD. |
+| `data[].sources[].document` | URL linking to the parsed filing PDF document for this position. |
+| `pagination.totalPages` | Total number of pages available at the current pageSize. |
+
 ### Notes
 
+- The reportDate marks the end of the calendar quarter, while filingDate reflects the regulatory submission up to 45 days later.
+- Queries default to the latest reported quarter; specify both year and quarter to view a historical period.
+- Pagination is 1-indexed via pageNumber, with pageSize supporting up to 250 rows per request.
+- To view all companies held by a single institution rather than all holders of a stock, use [fiscal-ai/ownership-holder-holdings](/apis/fiscal-ai/ownership-holder-holdings).
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

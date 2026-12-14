@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/resident-advisor/areas` with the body
 
 ## Details
 
-Resolve a city or region to Resident Advisor areas: free-text search (`query`) or exact lookup by the area's url name and country code as they appear in `https://ra.co/events/{country}/{area}`. Returns each area's RA id, IANA time zone, country and currency, and the counts of listed events and venues.
+This API resolves cities and regions into Resident Advisor geographic areas. It accepts either a free-text search string or an exact lookup using a two-letter country code and area URL name. Responses provide the numeric area identifier, IANA time zone, country details, local currency, geographic coordinates, and active event and venue counts.
 
-### When to use
+### Use cases
 
-First step of event discovery: you need the numeric `area_id` for `events`, or the time zone and currency of a city.
+- Retrieve the numeric area ID required to filter listings in the [resident-advisor/events](/apis/resident-advisor/events) API.
+- Resolve Resident Advisor event URLs like `/events/de/berlin` into structured location metadata.
+- Identify the IANA time zone and currency code associated with a specific city or region.
+- Evaluate local music scene activity using total listed event and venue counts.
 
 ### Request
 
@@ -73,7 +76,7 @@ First step of event discovery: you need the numeric `area_id` for `events`, or t
 curl -X POST "https://api.sandbase.ai/v1/api/resident-advisor/areas" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"query": "berlin"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,7 +91,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -99,7 +102,7 @@ Example response published by the data provider, trimmed: lists keep their first
         "currency": "EUR",
         "name": "Germany"
       },
-      "events_count": 1410,
+      "events_count": 1466,
       "id": "34",
       "is_country": false,
       "latitude": 52.521819,
@@ -108,17 +111,35 @@ Example response published by the data provider, trimmed: lists keep their first
       "source_url": "https://ra.co/events/de/berlin",
       "timezone": "Europe/Berlin",
       "url_name": "berlin",
-      "venues_count": 2037
+      "venues_count": 2150
     }
   ],
   "count": 1,
-  "observed_at_ms": 1790018789825,
+  "observed_at_ms": 1797262574208,
   "query": "berlin"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `areas[].id` | The internal Resident Advisor area identifier, returned as a numeric string. |
+| `areas[].name` | The standard display name of the city or region. |
+| `areas[].url_name` | The URL slug for the area as used in Resident Advisor web paths. |
+| `areas[].timezone` | The IANA time zone string representing the area, such as Europe/Berlin. |
+| `areas[].country.code` | The two-letter ISO country code where the area is located. |
+| `areas[].country.currency` | The three-letter currency code used within the area's country. |
+| `areas[].latitude` | The approximate latitude of the area in decimal degrees. |
+| `areas[].events_count` | The total number of events listed for this area. |
+| `areas[].venues_count` | The total number of venues indexed for this area. |
+| `observed_at_ms` | Unix timestamp in milliseconds recording when the area data was retrieved. |
+
 ### Notes
 
+- You can search flexibly using `query`, or perform an exact lookup by specifying both `country_code` and `url_name`.
+- `url_name` cannot be queried alone and requires an accompanying two-letter `country_code`.
+- Use the returned `areas[].id` string as the area filter when querying the [resident-advisor/events](/apis/resident-advisor/events) endpoint.
 - Data comes from Resident Advisor and is returned as the source publishes it.
 
 ### Pricing

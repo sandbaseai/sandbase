@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/fda/biologics-cell-gene-therapies` wi
 
 ## Details
 
-List CBER's approved cellular and gene therapy products, the list FDA maintains, joined to the CBER BLAs in the Purple Book's monthly data file: product and trade name, proper name, manufacturer, FDA product page, first approval date, and per BLA the applicant, proprietary names, licensure, reference product and orphan exclusivity end dates. Newest approval first.
+This API returns FDA Center for Biologics Evaluation and Research (CBER) approved cellular and gene therapy products joined with Biologics License Application (BLA) metadata from the Purple Book. Users can filter results by approval date ranges, search text across product names and manufacturers, or retrieve paginated records.
 
-### When to use
+### Use cases
 
-Which cell and gene therapies FDA has approved, when, by whom, and when their exclusivities end. A curated subset of purple_book with center CBER, which also lists vaccines, blood products and other CBER biologics.
+- Track new cell and gene therapy approvals granted by the FDA in reverse chronological order.
+- Identify Biologics License Application (BLA) numbers and application holders for specific gene therapies.
+- Monitor orphan drug exclusivity and reference product exclusivity expiration dates for advanced therapies.
+- Search for licensed cellular therapy products manufactured by a specific pharmaceutical company.
 
 ### Request
 
@@ -138,8 +141,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `total_matching` | Total number of cell and gene therapy records matching the query parameters. |
+| `next_skip` | The skip offset value to supply in the subsequent request to fetch the next page of results. |
+| `products[].name` | Full trade and non-proprietary name combination for the approved therapy. |
+| `products[].proper_name` | Official non-proprietary scientific name established for the biologic. |
+| `products[].first_approval_date` | Date when the therapy received its initial FDA approval, formatted as YYYY-MM-DD. |
+| `products[].product_url` | Official FDA web page URL containing detailed information about the product. |
+| `products[].blas[].bla_number` | Unique FDA Biologics License Application tracking identifier string. |
+| `products[].blas[].applicant` | Entity or sponsor holding the Biologics License Application. |
+| `products[].blas[].reference_product_exclusivity_expires` | Date when reference product exclusivity lapses under the Public Health Service Act, or null if unlisted. |
+| `purple_book_release` | Year and month release of the Purple Book data file integrated into the results, formatted as YYYY-MM. |
+
 ### Notes
 
+- Dates for 'approved_from' and 'approved_to' must follow the YYYY-MM-DD format.
+- Pagination is managed using 'limit' to control batch size and 'skip' to offset records, with 'next_skip' signaling the offset for the next page.
+- For broader biologic coverage spanning vaccines, blood products, and CDER biologics, use [fda/biologics-purple-book](/apis/fda/biologics-purple-book).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "ikea/discover", "url": "https://www.ikea.com/us/en/p/billy-bookcase-white-20522046/"}'
+  -d '{"model": "ikea/discover", "url": "https://www.ikea.com/us/en/cat/bookcases-10382/"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('ikea/discover', {'url': 'https://www.ikea.com/us/en/p/billy-bookcase-white-20522046/'})
+result = SandBase().run('ikea/discover', {'url': 'https://www.ikea.com/us/en/cat/bookcases-10382/'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("ikea/discover", {
-  "url": "https://www.ikea.com/us/en/p/billy-bookcase-white-20522046/"
+  "url": "https://www.ikea.com/us/en/cat/bookcases-10382/"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "ikea/discover", sandbase.Params{
-	"url": "https://www.ikea.com/us/en/p/billy-bookcase-white-20522046/",
+	"url": "https://www.ikea.com/us/en/cat/bookcases-10382/",
 })
 ```
 
@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/ikea/discover` with the body above mi
 
 ## Details
 
-Discover product cards on the first page of an IKEA category in any IKEA market on www.ikea.com (/{country}/{language}/ storefronts such as /us/en/, /gb/en/, /de/de/, /ae/ar/ or /jp/ja/), with prices in that market's currency. Partial collection only; no filtering or pagination. Follow a returned product URL for detail.
+The IKEA Discover API extracts product listings shown on the first page of an IKEA category URL across global storefronts. It requires a canonical category URL for a supported country and language path, returning high-level product card details along with regional pricing. This endpoint provides partial collection results without supporting category filtering or pagination.
 
-### When to use
+### Use cases
 
-Discover product cards on the first page of an IKEA category in any IKEA market on www.ikea.com (/{country}/{language}/ storefronts such as /us/en/, /gb/en/, /de/de/, /ae/ar/ or /jp/ja/), with prices in that market's currency. Partial collection only; no filtering or pagination. Follow a returned product URL for detail.
+- Monitor introductory product prices within specific categories across international IKEA markets.
+- Track catalog additions and product URLs displayed on the landing page of a department.
+- Aggregate high-level customer ratings and review totals for featured category items.
+- Harvest product URLs from category pages to feed into downstream product detail lookups.
 
 ### Request
 
@@ -75,7 +78,7 @@ Discover product cards on the first page of an IKEA category in any IKEA market 
 curl -X POST "https://api.sandbase.ai/v1/api/ikea/discover" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"url": "https://www.ikea.com/us/en/p/billy-bookcase-white-20522046/"}'
+  -d '{"url": "https://www.ikea.com/us/en/cat/bookcases-10382/"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,7 +91,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -98,7 +101,7 @@ Example response published by the data provider, trimmed: lists keep their first
   "delivery_availability": null,
   "language": "en",
   "market": "US",
-  "observed_at_ms": 1789507805840,
+  "observed_at_ms": 1797262586660,
   "records": [
     {
       "article_number": null,
@@ -109,8 +112,8 @@ Example response published by the data provider, trimmed: lists keep their first
       "height": null,
       "name": "BILLY, Bookcase, white, 31 1/2x11x79 1/2 \"",
       "price": 79,
-      "rating": 4.6,
-      "review_count": 3126,
+      "rating": 4.5,
+      "review_count": 2170,
       "url": "https://www.ikea.com/us/en/p/billy-bookcase-white-20522046/",
       "width": null
     }
@@ -120,8 +123,26 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `currency` | The three-letter ISO currency code associated with the localized category page. |
+| `market` | The two-letter ISO country code representing the regional IKEA market. |
+| `language` | The two-letter language code used by the localized category storefront. |
+| `observed_at_ms` | Unix timestamp in milliseconds indicating when the category page was fetched. |
+| `records[].name` | Full product display name including the product line, type, color, and dimensions. |
+| `records[].price` | Numeric retail price of the item in the localized market currency. |
+| `records[].rating` | Average user review rating on a scale up to 5.0. |
+| `records[].review_count` | Total count of submitted customer reviews for the product. |
+| `records[].url` | Canonical product page URL for the specific item. |
+| `complete` | Boolean flag indicating whether the entire category dataset was returned; defaults to false as only the first page is fetched. |
+
 ### Notes
 
+- Category URLs must follow the format `.../cat/{category-name-id}/` with no query parameters or hash fragments.
+- Results are limited to the initial page of category results; pagination parameters and sorting filters are not supported.
+- Detailed product attributes like stock or materials are omitted, but product URLs can be resolved using [ikea/variants](/apis/ikea/variants) or [ikea/availability](/apis/ikea/availability).
 - Data comes from IKEA and is returned as the source publishes it.
 
 ### Pricing

@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "etsy/similar-listings", "listing_id": 10}'
+  -d '{"model": "etsy/similar-listings", "listing_id": 1442569696}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('etsy/similar-listings', {'listing_id': 10})
+result = SandBase().run('etsy/similar-listings', {'listing_id': 1442569696})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("etsy/similar-listings", {
-  "listing_id": 10
+  "listing_id": 1442569696
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "etsy/similar-listings", sandbase.Params{
-	"listing_id": 10,
+	"listing_id": 1442569696,
 })
 ```
 
@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/etsy/similar-listings` with the body 
 
 ## Details
 
-Listings Etsy recommends as similar to a seed listing: up to `limit` listing cards with title, URL, price, state, shop and primary image. The only discovery surface reachable without a browser session; results are recommendation-driven and vary between calls. No pagination (the API ignores offsets).
+Returns a list of Etsy listing recommendations related to a specific seed listing. It requires a seed `listing_id` and accepts optional parameters for `currency` and a `limit` on the number of returned items. Each result includes basic product metadata, pricing, shop info, and primary image links.
 
-### When to use
+### Use cases
 
-Fan out from one known listing to related listings. Etsy keyword search is DataDome-gated and not available; use search_suggestions for query completions.
+- Discover related products starting from an initial known listing identifier.
+- Monitor competitive pricing and offerings within the same product subcategory.
+- Identify competing Etsy shops that produce similar or substitute goods.
+- Build product recommendation feeds or related-item carousels in external shopping apps.
 
 ### Request
 
@@ -77,7 +80,7 @@ Fan out from one known listing to related listings. Etsy keyword search is DataD
 curl -X POST "https://api.sandbase.ai/v1/api/etsy/similar-listings" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"listing_id": 10}'
+  -d '{"listing_id": 1442569696}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -92,11 +95,11 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 3,
+  "count": 12,
   "currency": "USD",
   "listings": [
     {
@@ -129,13 +132,31 @@ Example response published by the data provider, trimmed: lists keep their first
       "url": "https://www.etsy.com/listing/1442564560/coffee-glass-iced-coffee-glass-beer-can"
     }
   ],
-  "observed_at_ms": 1789767414592,
+  "observed_at_ms": 1797239613074,
   "seed_listing_id": 1442569696
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The total number of recommended listings returned in the response. |
+| `seed_listing_id` | The numeric ID of the listing used to generate the recommendations. |
+| `listings[].listing_id` | The unique numeric identifier for the recommended listing. |
+| `listings[].title` | The product title string for the recommended listing. |
+| `listings[].category_path` | Dot-delimited taxonomy hierarchy representing the listing's category classification. |
+| `listings[].price.amount` | The listing price formatted as a decimal string. |
+| `listings[].price.amount_minor` | The listing price represented in minor currency units (cents). |
+| `listings[].shop.shop_id` | The unique numeric identifier for the shop selling the listing. |
+| `listings[].is_available` | A boolean indicating whether the recommended listing is currently available for purchase. |
+| `listings[].image_url` | The direct URL to the primary product image for the listing. |
+
 ### Notes
 
+- Pagination is not supported; offset parameters are ignored and only the first batch up to `limit` is returned.
+- Results are recommendation-driven and may change dynamically across different requests for the same seed listing.
+- Full product details or variation breakdowns can be fetched via [etsy/listing](/apis/etsy/listing) and [etsy/listing-variations](/apis/etsy/listing-variations).
 - Data comes from Etsy and is returned as the source publishes it.
 
 ### Pricing

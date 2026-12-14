@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "particle/people-show-guests", "id": "<id>"}'
+  -d '{"model": "particle/people-show-guests", "id": "the-daily"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('particle/people-show-guests', {'id': '<id>'})
+result = SandBase().run('particle/people-show-guests', {'id': 'the-daily'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("particle/people-show-guests", {
-  "id": "<id>"
+  "id": "the-daily"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "particle/people-show-guests", sandbase.Params{
-	"id": "<id>",
+	"id": "the-daily",
 })
 ```
 
@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/particle/people-show-guests` with the
 
 ## Details
 
-The identified guests of the show, grouped by person, with per-show appearance counts and first and last dates.
+This API returns a list of identified guests who have appeared on a specified podcast show, aggregated by individual. Each guest record includes total appearance counts on the show, overall podcast appearances, initial and latest appearance timestamps, and standardized expertise classifications. It requires a show identifier and supports optional cursor-based pagination parameters.
 
-### When to use
+### Use cases
 
-Use for who has been on a show and how often. For who it could book next use people/show-recommended-guests.
+- Audit guest frequency to identify recurring contributors and regulars on a specific show.
+- Evaluate the career seniority and occupational domains of people interviewed by a program.
+- Determine the first and most recent appearance dates of commentators on a series.
+- Check whether an expert has previously been interviewed on a show before pitching a new appearance.
 
 ### Request
 
@@ -77,7 +80,7 @@ Use for who has been on a show and how often. For who it could book next use peo
 curl -X POST "https://api.sandbase.ai/v1/api/particle/people-show-guests" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"id": "<id>"}'
+  -d '{"id": "the-daily"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -92,28 +95,72 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
+  "cursor": "r.4gfFCT",
   "data": [
     {
-      "id": "<id>",
-      "slug": "<slug>",
-      "name": "<name>",
-      "description": "<description>",
-      "image_url": "<image_url>",
-      "appearance_count": 0,
-      "distinct_podcasts": 0,
-      "first_appearance_at": "<first_appearance_at>",
-      "last_appearance_at": "<last_appearance_at>"
+      "appearance_count": 82,
+      "distinct_podcasts": 11,
+      "expertise": {
+        "fields": [
+          {
+            "code": "480702",
+            "level": 3,
+            "parent_code": "4807",
+            "slug": "constitutional-law",
+            "standard": "anzsrc_for_2020",
+            "title": "Constitutional law"
+          }
+        ],
+        "occupations": [
+          {
+            "code": "27-3023",
+            "established": true,
+            "level": 2,
+            "parent_code": "27-0000",
+            "practicing": true,
+            "slug": "news-analysts-reporters-and-journalists",
+            "standard": "soc_2018",
+            "title": "News Analysts, Reporters, and Journalists"
+          }
+        ],
+        "seniority": "senior",
+        "standing": "established"
+      },
+      "first_appearance_at": "2017-02-01T10:18:28Z",
+      "id": "51GxJMAI5nsaXeybpHp4Pa",
+      "last_appearance_at": "2026-12-13T11:00:00Z",
+      "name": "Adam Liptak",
+      "slug": "adam-liptak"
     }
-  ]
+  ],
+  "has_more": true
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data[].id` | Unique identifier for the guest. |
+| `data[].name` | Full name of the guest. |
+| `data[].appearance_count` | Total number of recorded episodes the person has appeared on for this specific show. |
+| `data[].distinct_podcasts` | Total count of different podcast shows the person has appeared on across the catalog. |
+| `data[].first_appearance_at` | ISO 8601 timestamp representing the guest's earliest recorded episode appearance on this show. |
+| `data[].last_appearance_at` | ISO 8601 timestamp representing the guest's most recent recorded episode appearance on this show. |
+| `data[].expertise.seniority` | Standardized career level designation for the individual, such as senior or distinguished. |
+| `data[].expertise.occupations[].title` | Standardized occupation title mapped to the person under SOC taxonomy standards. |
+| `cursor` | Opaque pagination token to supply in the next request to fetch the following page of records. |
+| `has_more` | Boolean flag indicating whether more guest records are available to fetch. |
+
 ### Notes
 
+- The id parameter accepts a Particle ID, a numeric Apple collection ID, or a show slug; slugs must be sourced directly from API responses, as manually constructed slugs result in 404 errors.
+- Pagination uses opaque cursor tokens; keep the same request parameters when passing a cursor to retrieve subsequent pages.
+- To retrieve suggested future booking candidates rather than past guest history, use [particle/people-show-recommended-guests](/apis/particle/people-show-recommended-guests).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

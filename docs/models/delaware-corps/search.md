@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/delaware-corps/search` with the body 
 
 ## Details
 
-Search the Delaware ICIS entity registry by entity name (substring, case-insensitive; wrap the name in double quotes for the site's exact-name search) or by file number. Returns up to 50 rows of file number and entity name; the site caps a query at 50 rows without pagination, reported as `truncated: true` with the site's notice. No legal status is included (the site sells that separately).
+This API searches the Delaware entity registry and returns matching entity names and their assigned file numbers. Requests require exactly one parameter: an entity name string or a numeric Delaware file number. Responses return up to 50 matching records without corporate legal status.
 
-### When to use
+### Use cases
 
-You know an entity name or a Delaware file number and need the matching registrations and their file numbers; follow up with `entity` for the free details.
+- Find the official Delaware file number associated with a known company name or substring.
+- Confirm the exact legal name of a Delaware entity using its file number.
+- Check for existing entity names before filing a new business registration in Delaware.
+- Obtain entity file numbers to use as input for retrieving full corporate records.
 
 ### Request
 
@@ -72,7 +75,7 @@ You know an entity name or a Delaware file number and need the matching registra
 curl -X POST "https://api.sandbase.ai/v1/api/delaware-corps/search" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"name": "sideguide"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -86,7 +89,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -99,7 +102,7 @@ Example response published by the data provider, trimmed: lists keep their first
     }
   ],
   "notice": null,
-  "observed_at_ms": 1790283762263,
+  "observed_at_ms": 1797263161037,
   "query": {
     "file_number": null,
     "name": "sideguide"
@@ -110,8 +113,24 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The total number of entity records returned in the current response. |
+| `entities[]` | The array of matching Delaware entity search results. |
+| `entities[].details_available` | Boolean indicating whether detailed entity records can be fetched for this registration. |
+| `entities[].file_number` | The unique numeric filing identifier assigned to the entity by Delaware. |
+| `entities[].name` | The registered legal name of the entity. |
+| `notice` | Informational message or system notice returned by the registry, or null if empty. |
+| `observed_at_ms` | Timestamp of the registry query in Unix milliseconds. |
+| `truncated` | Boolean set to true if the search matched more than the 50-record limit imposed by the registry. |
+
 ### Notes
 
+- Provide exactly one lookup parameter: `name` (case-insensitive substring; wrap in double quotes for exact match) or `file_number` (1 to 10 digits).
+- Results are capped at 50 records without pagination; queries returning 50 records set `truncated` to true.
+- Search results omit legal status; pass the returned `file_number` to [delaware-corps/entity](/apis/delaware-corps/entity) to retrieve entity details.
 - Data comes from Delaware Corporations and is returned as the source publishes it.
 
 ### Pricing

@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "espn/boxscore", "event_id": "401892533", "league": "mens-college-basketball", "sport": "hockey"}'
+  -d '{"model": "espn/boxscore", "event_id": "401892533", "league": "nhl", "sport": "hockey"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('espn/boxscore', {'event_id': '401892533', 'league': 'mens-college-basketball', 'sport': 'hockey'})
+result = SandBase().run('espn/boxscore', {'event_id': '401892533', 'league': 'nhl', 'sport': 'hockey'})
 print(result["outputs"])
 ```
 
@@ -40,7 +40,7 @@ import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("espn/boxscore", {
   "event_id": "401892533",
-  "league": "mens-college-basketball",
+  "league": "nhl",
   "sport": "hockey"
 });
 console.log(result.outputs);
@@ -52,7 +52,7 @@ console.log(result.outputs);
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "espn/boxscore", sandbase.Params{
 	"event_id": "401892533",
-	"league": "mens-college-basketball",
+	"league": "nhl",
 	"sport": "hockey",
 })
 ```
@@ -69,11 +69,14 @@ Same call via the path form: `POST /v1/api/espn/boxscore` with the body above mi
 
 ## Details
 
-Player box score (player stats, props auditing) for one game from ESPN's `site.api.espn.com/apis/site/v2/sports/{sport}/{league}/summary?event=`: the event card (status, final score), per-team per-period linescores, and every player's stat line grouped by ESPN's categories with ESPN's stat keys, labels and descriptions preserved: NFL passing/rushing/receiving/defensive/kicking/punting/returns, NHL forwards/defense and goalies (shots on goal = key `shotsTotal`, time on ice, saves, save percentage), NBA points/rebounds/assists/minutes, MLB batting and pitching, football (soccer) match rosters including goalkeepers (saves, goals conceded), each team with ESPN's `formation` (e.g. 4-2-3-1) when it sends one. Categories are read generically, so any league ESPN gives a box score for works. Since 1.3.1 a category with no `name` or `type` is kept and named from `label`, `displayName`, or its first stat key (an NBA or college basketball table has none of those and is named `minutes`). A player row whose `stats` length differs from `keys` is kept: missing cells are null, extra cells are dropped, and `note` names the rows. `upstream_schema_changed` is reserved for a payload that cannot be read. Also the per-team game leaders (e.g. passing/rushing/receiving yards, goals/assists/points). A scheduled game has no player lines (`teams: []` with a `note`); when ESPN reports every player stat as 0 for a match with a non-zero score (some women's soccer competitions) the lines are null with a `note` rather than zeros. An unknown event, or an event of another league, is `not_found`.
+The ESPN Boxscore API returns game summary details, period-by-period linescores, team game leaders, and complete player-level stat lines across categories for a single match. It requires an ESPN event ID along with sport and league slugs. The response handles multiple sports generically, maintaining sport-specific statistical keys and descriptions.
 
-### When to use
+### Use cases
 
-Get player-level box score stats for a game (shots on goal, passing/rushing/receiving yards, points, rebounds, strikeouts, saves) to audit props or bets, plus per-period scoring; find the event_id with scoreboard or team_schedule.
+- Audit sports betting player prop settlements such as shots on goal, points, assists, or passing yards.
+- Display detailed post-game box score tables with period-by-period breakdowns on sport scoreboards.
+- Extract individual athlete playing time and detailed in-game performance metrics for fantasy sports tracking.
+- Compare team leaders across primary counting statistics such as goals, assists, and points after game completion.
 
 ### Request
 
@@ -81,7 +84,7 @@ Get player-level box score stats for a game (shots on goal, passing/rushing/rece
 curl -X POST "https://api.sandbase.ai/v1/api/espn/boxscore" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"event_id": "401892533", "league": "mens-college-basketball", "sport": "hockey"}'
+  -d '{"event_id": "401892533", "league": "nhl", "sport": "hockey"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -96,7 +99,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -211,7 +214,7 @@ Example response published by the data provider, trimmed: lists keep their first
     }
   ],
   "note": null,
-  "observed_at_ms": 1792444867904,
+  "observed_at_ms": 1797262439102,
   "player_stats_available": true,
   "sport": "hockey",
   "teams": [
@@ -281,8 +284,25 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `event.status.name` | Internal status code indicating the game state, such as STATUS_FINAL for completed games. |
+| `event.competitors[].score` | Final score for the team formatted as a string. |
+| `linescores[].periods[].value` | Numeric score recorded by the team during a specific period or quarter. |
+| `leaders[].categories[].leaders[].athlete_id` | Unique ESPN identifier for the athlete leading a statistical category for their team. |
+| `teams[].categories[].name` | Statistical grouping name for athlete stat lines, such as forwards, passing, or batting. |
+| `teams[].categories[].athletes[].stats.timeOnIce` | Total active game time logged by the player, formatted as MM:SS. |
+| `teams[].categories[].athletes[].stats.shotsTotal` | Total number of shots directed on goal by the player during the contest. |
+| `player_stats_available` | Boolean flag indicating whether individual player stat lines are present in the response. |
+
 ### Notes
 
+- Retrieve required `event_id` values from endpoints like [espn/team-schedule](/apis/espn/team-schedule), and verify league slugs via [espn/leagues](/apis/espn/leagues).
+- Scheduled games that have not yet started will return an empty `teams` array alongside a note explaining the absence of player lines.
+- Missing athlete stat cells are normalized to `null` if the upstream stat values do not align with category keys, while extra cells are discarded.
+- Requests for invalid event IDs or events belonging to a different league will return a `not_found` error.
 - Data comes from ESPN and is returned as the source publishes it.
 
 ### Pricing

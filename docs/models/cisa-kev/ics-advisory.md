@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/cisa-kev/ics-advisory` with the body 
 
 ## Details
 
-One CISA ICS (ICSA) or ICS medical (ICSMA) advisory by id or cisa.gov advisory URL, normalised from CISA's CSAF 2.0 document: title, vendor, every affected product with version or range, each CVE with CWE, CVSS v3 (v4 and v2 where CISA gives them), SSVC, affected/fixed product lists and remediations (vendor fixes, mitigations, workarounds), critical infrastructure sectors, countries deployed, vendor headquarters, CISA's recommended practices, acknowledgements and revision history. CISA coordinates disclosure for OT and medical vendors (Siemens, Rockwell, Schneider Electric, Hitachi Energy, Baxter and others) whose products NVD CPEs and OSV package ecosystems match poorly; these advisories add the vendor's own product and firmware version ranges, critical infrastructure sectors, deployment countries and CISA's mitigations.
+This API retrieves normalized CISA Industrial Control Systems (ICSA) and ICS Medical (ICSMA) advisories derived from CISA's CSAF 2.0 documents. It returns affected product models, firmware version ranges, associated CVEs, CVSS scores, vendor remediations, and critical infrastructure sectors. Requests accept either an advisory identifier or an advisory web or CSAF URL.
 
-### When to use
+### Use cases
 
-You have an ICSA-/ICSMA- id (ICSA-24-284-20) or a cisa.gov/news-events/ics-advisories or ics-medical-advisories URL and need affected OT or medical device versions, fixes and mitigations. For a CVE's NVD record use nvd-nist-gov; for open-source package vulnerabilities use osv-dev.
+- Determine exact firmware version ranges and vendor fixes for medical or operational technology equipment.
+- Map published CVEs to specific critical infrastructure sectors and affected deployment regions.
+- Extract CISA-recommended mitigations and workarounds for industrial devices when patches cannot be immediately deployed.
+- Ingest structured vulnerability metadata, including CVSS and SSVC vectors, into OT asset management systems.
 
 ### Request
 
@@ -72,7 +75,7 @@ You have an ICSA-/ICSMA- id (ICSA-24-284-20) or a cisa.gov/news-events/ics-advis
 curl -X POST "https://api.sandbase.ai/v1/api/cisa-kev/ics-advisory" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"advisory_id": "ICSMA-26-344-01"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -86,7 +89,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -94,26 +97,26 @@ Example response published by the data provider, trimmed: lists keep their first
     "acknowledgments": [
       {
         "names": [
-          "Trevor Flynn"
+          "An anonymous researcher"
         ],
         "organization": null,
-        "summary": "reporting this vulnerability to CISA"
+        "summary": "reported these vulnerabilities to CISA"
       }
     ],
-    "advisory_url": "https://www.cisa.gov/news-events/ics-advisories/icsa-24-284-20",
+    "advisory_url": "https://www.cisa.gov/news-events/ics-medical-advisories/icsma-26-344-01",
     "countries": [
       "Worldwide"
     ],
-    "csaf_url": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2024/icsa-24-284-20.json",
-    "current_release_date": "2024-10-10T06:00:00.000000Z",
-    "headquarters": "United States",
-    "id": "ICSA-24-284-20",
-    "initial_release_date": "2024-10-10T06:00:00.000000Z",
-    "kind": "ics",
+    "csaf_url": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsma-26-344-01.json",
+    "current_release_date": "2026-12-10T06:00:00.000000Z",
+    "headquarters": "China",
+    "id": "ICSMA-26-344-01",
+    "initial_release_date": "2026-12-10T06:00:00.000000Z",
+    "kind": "ics_medical",
     "legal_notices": [
       {
-        "text": "All information products included in https://us-cert.cisa.gov/ics are provided \"as is\" for informational purposes only. The Department of Homeland Security (...",
-        "title": "Legal Notice"
+        "text": "This product is provided subject to this Notification (https://www.cisa.gov/notification) and this Privacy & Use policy (https://www.cisa.gov/privacy-policy).",
+        "title": "Legal Notice and Terms of Use"
       }
     ],
     "max_cvss_v3": {
@@ -123,17 +126,17 @@ Example response published by the data provider, trimmed: lists keep their first
     "products": [
       {
         "family": null,
-        "name": "Rockwell Automation ControlLogix 5580: <V33.017_V34.014_V35.013_V36.011",
-        "product": "ControlLogix 5580",
+        "name": "Mindray TE7 Max <=5.9.0",
+        "product": "TE7 Max",
         "product_id": "CSAFPID-0001",
-        "vendor": "Rockwell Automation",
-        "version": "<V33.017_V34.014_V35.013_V36.011",
+        "vendor": "Mindray",
+        "version": "<=5.9.0",
         "version_kind": "range"
       }
     ],
     "prose_withheld": false,
     "recommended_practices": [
-      "CISA recommends users take defensive measures to minimize the risk of exploitation of this vulnerability, such as:"
+      "CISA recommends users take defensive measures to minimize the risk of exploitation of these vulnerabilities."
     ],
     "references": [
       {
@@ -143,76 +146,93 @@ Example response published by the data provider, trimmed: lists keep their first
     ],
     "revision_history": [
       {
-        "date": "2024-10-10T06:00:00.000000Z",
+        "date": "2026-12-10T06:00:00.000000Z",
         "number": "1",
         "summary": "Initial Publication"
       }
     ],
-    "risk_evaluation": "Successful exploitation of this vulnerability could allow an attacker to send a specially crafted CIP message and cause a denial-of-service condition on the ...",
+    "risk_evaluation": "Successful exploitation of these vulnerabilities could allow an attacker to utilize an insecure update mechanism, obtain sensitive information, and use hard-...",
     "sectors": [
-      "Critical Manufacturing"
+      "Healthcare and Public Health"
     ],
     "status": "final",
-    "title": "Rockwell Automation ControlLogix",
+    "title": "Mindray TE5, TE7, TE7 Max Ultrasound Machines",
     "tlp": "WHITE",
     "vendors": [
-      "Rockwell Automation"
+      "Mindray"
     ],
     "version": "1",
     "vulnerabilities": [
       {
-        "cve": "CVE-2024-6207",
+        "cve": "CVE-2026-130825",
         "cvss_v2": null,
         "cvss_v3": {
           "base_score": 7.5,
           "severity": "HIGH",
-          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
           "version": "3.1"
         },
         "cvss_v4": {
           "base_score": null,
           "severity": null,
-          "vector": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N"
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
         },
         "cwe": {
-          "id": "CWE-20",
-          "name": "Improper Input Validation"
+          "id": "CWE-494",
+          "name": "Download of Code Without Integrity Check"
         },
         "fixed": [],
         "known_affected": [
-          "Rockwell Automation ControlLogix 5580: <V33.017_V34.014_V35.013_V36.011"
+          "Mindray TE5 >=5.0.0|<=5.9.0"
         ],
         "known_not_affected": [],
         "references": [
           {
-            "summary": "www.cve.org",
-            "url": "https://www.cve.org/CVERecord?id=CVE-2024-6207"
+            "summary": "www.first.org",
+            "url": "https://www.first.org/cvss/calculator/4.0#CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
           }
         ],
         "remediations": [
           {
-            "category": "mitigation",
-            "details": "Rockwell Automations recommends users update to V33.017, V34.014, V35.013, or V36.011.",
+            "category": "vendor_fix",
+            "details": "Mindray recommends users update TE5, TE7, and TE7 Max ultrasound machines to v5.10.0. The Mindray TE5, TE7, and TE7 Max does not typically require internet a...",
             "products": [
-              "Rockwell Automation ControlLogix 5580: <V33.017_V34.014_V35.013_V36.011"
+              "Mindray TE5 >=5.0.0|<=5.9.0"
             ],
             "url": null
           }
         ],
-        "ssvc": null,
-        "summary": "A denial-of-service vulnerability exists in the affected products that will cause the device to result in a major nonrecoverable fault (MNRF) when it receive...",
-        "title": null
+        "ssvc": "SSVCv2/E:N/A:N/T:T/2026-11-24T14:50:10Z/",
+        "summary": "The Mindray TE5, TE7, and TE7 Max includes a legacy insecure update mechanism. During startup, the TE5, TE7, TE7 Max automatically checks for and downloads a...",
+        "title": "Mindray TE5, TE7, and TE7 Max Download of code without integrity check"
       }
     ],
-    "vulnerability_count": 1
+    "vulnerability_count": 3
   },
-  "observed_at_ms": 1792790936868,
-  "source_url": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2024/icsa-24-284-20.json"
+  "observed_at_ms": 1797263126977,
+  "source_url": "https://raw.githubusercontent.com/cisagov/CSAF/develop/csaf_files/OT/white/2026/icsma-26-344-01.json"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `advisory.id` | The unique CISA advisory identifier, formatted with an ICSA or ICSMA prefix. |
+| `advisory.kind` | The category of the advisory, such as 'ics_medical' or 'ics'. |
+| `advisory.products[].version` | The affected version or version comparison expression for the specific hardware or software product. |
+| `advisory.sectors[]` | The critical infrastructure sectors associated with the affected product deployment, such as 'Healthcare and Public Health'. |
+| `advisory.vulnerabilities[].cve` | The Common Vulnerabilities and Exposures (CVE) identifier assigned to the specific flaw. |
+| `advisory.vulnerabilities[].cvss_v3.base_score` | The CVSS version 3.x base severity score, expressed as a float from 0.0 to 10.0. |
+| `advisory.vulnerabilities[].remediations[].details` | The vendor remediation instructions, patch recommendations, or mitigation steps. |
+| `advisory.vulnerabilities[].ssvc` | The Stakeholder-Specific Vulnerability Categorization decision string and timestamp. |
+| `observed_at_ms` | The Unix timestamp in milliseconds indicating when the advisory data was fetched. |
+
 ### Notes
 
+- Requests require either `advisory_id` (case-insensitive, matching the pattern `^\s*[Ii][Cc][Ss]([Aa]|[Mm][Aa])-[0-9]{2}-[0-9]{3}-[0-9]{2}[A-Za-z]?(-[0-9]{1,2})?\s*$`) or `url` pointing to a cisa.gov advisory page or raw CSAF JSON file.
+- CVSS v2, v3, and v4 objects are populated conditionally depending on what scoring data CISA provided in the advisory source.
+- To search across advisory records rather than fetching by a known identifier, use [cisa-kev/ics-search](/apis/cisa-kev/ics-search), or list the most recently published items with [cisa-kev/ics-latest](/apis/cisa-kev/ics-latest).
 - Data comes from CISA KEV and is returned as the source publishes it.
 
 ### Pricing

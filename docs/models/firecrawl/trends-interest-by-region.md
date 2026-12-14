@@ -70,11 +70,14 @@ Same call via the path form: `POST /v1/api/firecrawl/trends-interest-by-region` 
 
 ## Details
 
-Search interest by location for 1-5 terms or topics (Trends Explore 'Interest by subregion'). With one keyword values are 0-100 relative to the top location (share of that location's searches, so a small place can outrank a large one); with several, each keyword's percentage share of the location's searches. Values are relative, not absolute search counts. Resolutions offers by geo: worldwide: country (default), metro, city; US: region (default), metro (Nielsen DMA), city; another country: region (default), city (metro is a US breakdown and lists no locations in e.g. DE or LT, so requesting it there is invalid_input); a US state: metro (default), city; a US metro or a non-US region: city only. An unsupported combination is invalid_input at /resolution. Locations without data for any keyword are omitted, as on 's page. When the requested (or default) breakdown has no location with data, the next coarser one is tried: city, then metro, then region in the US; city, then region in other countries; city or metro, then country worldwide; city, then metro in a US state. `resolution` is the breakdown returned, `requested_resolution` the one asked for, and a warning such as city_resolution_unavailable_fallback_metro says so. If no breakdown has data, `regions` is empty with data_status insufficient_volume and an insufficient_search_volume warning: has too little search volume, which is not zero demand. City breakdowns list 's own sample of about 200 places, and for many terms outside the largest markets none of them has data.
+This API returns geographic search interest breakdowns for one to five search terms or topics across countries, regions, metros, or cities. Requests require at least one keyword and can be filtered by geographic scope, search property, category, time window, and geographic resolution. Single-term results normalize values on a 0 to 100 scale based on the top-ranking area, while multi-term queries report each term's percentage share of regional searches.
 
-### When to use
+### Use cases
 
-Where a term is most popular: top states, countries, metros or cities.
+- Identify which US states or metro areas show the highest relative search interest for a specific product.
+- Compare the regional market penetration of competing brand names across worldwide countries.
+- Determine top-performing cities or regions before deploying localized marketing campaigns.
+- Assess geographic demand variations between YouTube and standard web search for a topic.
 
 ### Request
 
@@ -132,8 +135,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data_status` | Status string for the query results, such as "ok" or "insufficient_volume". |
+| `keywords[]` | Search term or topic identifier included in the comparison. |
+| `requested_resolution` | The geographic granularity requested in the input, such as "country", "region", "metro", or "city". |
+| `resolution` | The actual geographic granularity returned after any necessary fallback due to low data volume. |
+| `regions[].geo_code` | Geographic identifier for the location, such as an ISO country or regional code. |
+| `regions[].geo_name` | Full display name of the country, region, metro, or city. |
+| `regions[].has_data[]` | Array of booleans corresponding to each keyword indicating whether sufficient search activity was recorded in the area. |
+| `regions[].values[]` | Array of integer values (0 to 100) representing the relative search interest for each keyword in that location. |
+
 ### Notes
 
+- Accepts 1 to 5 terms in `keywords`; values reflect relative proportion of searches within each location rather than absolute search counts.
+- Valid `resolution` options depend strictly on `geo`: `metro` breakdowns only exist in the US, and unsupported combinations return an `invalid_input` error.
+- If the requested resolution lacks data, the API automatically falls back to a coarser level (e.g., city to metro to region); if all levels lack data, `regions` is empty and `data_status` is `insufficient_volume`.
+- To analyze query trajectory over dates rather than geography, query [firecrawl/trends-interest-over-time](/apis/firecrawl/trends-interest-over-time).
 - Data comes from Firecrawl Trends and is returned as the source publishes it.
 
 ### Pricing

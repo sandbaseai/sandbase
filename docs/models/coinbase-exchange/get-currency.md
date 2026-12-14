@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "coinbase-exchange/get-currency", "currency_id": "list_currencies"}'
+  -d '{"model": "coinbase-exchange/get-currency", "currency_id": "BTC"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('coinbase-exchange/get-currency', {'currency_id': 'list_currencies'})
+result = SandBase().run('coinbase-exchange/get-currency', {'currency_id': 'BTC'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("coinbase-exchange/get-currency", {
-  "currency_id": "list_currencies"
+  "currency_id": "BTC"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "coinbase-exchange/get-currency", sandbase.Params{
-	"currency_id": "list_currencies",
+	"currency_id": "BTC",
 })
 ```
 
@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/coinbase-exchange/get-currency` with 
 
 ## Details
 
-One currency's definition (`GET /currencies/{currency_id}`): name, status, minimum size and precision, type, convertible-to list, and every supported network with contract address, confirmations and withdrawal limits. Unknown ids are `not_found`.
+This endpoint returns the complete configuration and metadata for a single currency using its unique currency identifier. The response details asset precision, transfer thresholds, and individual configuration profiles for each supported blockchain network.
 
-### When to use
+### Use cases
 
-Networks and precision of an asset before interpreting sizes or addresses.
+- Look up minimum withdrawal thresholds and network confirmation requirements before submitting crypto transfer requests.
+- Determine decimal precision rules to format currency amounts properly before placing exchange orders.
+- Identify all supported blockchain networks and relevant token contract addresses for a given asset.
+- Retrieve block explorer URL templates to construct live transaction and address tracking links.
 
 ### Request
 
@@ -75,7 +78,7 @@ Networks and precision of an asset before interpreting sizes or addresses.
 curl -X POST "https://api.sandbase.ai/v1/api/coinbase-exchange/get-currency" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"currency_id": "list_currencies"}'
+  -d '{"currency_id": "BTC"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,7 +91,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -118,7 +121,7 @@ Example response published by the data provider, trimmed: lists keep their first
   "message": null,
   "min_size": "0.00000001",
   "name": "Bitcoin",
-  "observed_at_ms": 1790268887908,
+  "observed_at_ms": 1797263024670,
   "source_url": "https://api.exchange.coinbase.com/currencies/BTC",
   "status": "online",
   "supported_networks": [
@@ -140,8 +143,26 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `id` | The unique currency identifier, such as BTC or USD. |
+| `status` | The overall operational status of the currency, such as online. |
+| `min_size` | The smallest allowable order or increment size for the currency, represented as a decimal string. |
+| `max_precision` | The maximum decimal precision supported for the currency. |
+| `default_network` | The identifier of the default blockchain network used for handling the currency. |
+| `supported_networks[].id` | The unique identifier of a specific supported blockchain network, such as arbitrum or bitcoin. |
+| `supported_networks[].contract_address` | The smart contract address for the asset on the specified network, or null for native coins. |
+| `supported_networks[].min_withdrawal_amount` | The minimum amount of the asset allowed per withdrawal on this specific network. |
+| `supported_networks[].max_withdrawal_amount` | The maximum amount of the asset allowed per withdrawal on this specific network. |
+| `supported_networks[].crypto_transaction_link` | A block explorer URL template containing a {{txId}} placeholder for viewing transaction status. |
+
 ### Notes
 
+- The currency_id parameter accepts case-insensitive alphanumeric strings between 1 and 20 characters; to find valid IDs, consult [coinbase-exchange/list-currencies](/apis/coinbase-exchange/list-currencies).
+- Unknown currency IDs return a not_found error message instead of an asset definition.
+- Explorer URL patterns in crypto_address_link and crypto_transaction_link require substituting the {{address}} or {{txId}} template strings with actual values.
 - Data comes from Coinbase Exchange and is returned as the source publishes it.
 
 ### Pricing

@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/eurostat/city-price-parities` with th
 
 ## Details
 
-Semi-annual purchasing power parities for 33 EU/UK capital and duty-station cities relative to Brussels (= 1) from dataset prc_colc_ppptot: the only city-level price comparison Eurostat posts. It is the staff-remuneration correction-coefficient dataset (COICOP TOTAL or TOTAL except actual rents), not a general consumer price level index. City codes are Eurostat geo codes such as BE_CAP (Brussels), DE_CAP (Berlin), DE_DEL2 (Munich), FR_CAP (Paris), IT_DEL (Varese), NL_DEL (Den Haag).
+Returns semi-annual purchasing power parities for 33 EU and UK capital and duty-station cities indexed against Brussels (= 1) from Eurostat dataset prc_colc_ppptot. Requests accept optional filters for specific city geo codes, an expenditure aggregate (COICOP code), and a semi-annual date range.
 
-### When to use
+### Use cases
 
-The 'how expensive is EU city X relative to Brussels' question at half-year granularity. Omit cities for all 33; use since/until for a period range.
+- Compare relative living costs across EU duty stations to calibrate expatriate compensation against a Brussels baseline.
+- Track changes in city-level purchasing power parity between capital cities like Berlin and Paris over multiple half-year periods.
+- Isolate non-housing consumer price differences across European capitals by excluding actual rents.
+- Benchmark municipal price disparities across major administrative hubs using official European civil service correction coefficients.
 
 ### Request
 
@@ -115,8 +118,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `coicop` | The COICOP classification code used for the query, such as TOTAL or TOT_X_CP041_042. |
+| `coicop_label` | The human-readable description of the selected COICOP consumption category. |
+| `count` | Total number of observation records returned in the rows array. |
+| `rows[].city_code` | Eurostat geo code for the duty station or capital city, such as BE_CAP or DE_CAP. |
+| `rows[].city_label` | Name of the duty-station city in its local or conventional designation. |
+| `rows[].index_brussels_1` | Purchasing power parity value expressed relative to Brussels as the base (Brussels = 1.0). |
+| `rows[].period` | The semi-annual period of observation formatted as YYYY-S1 or YYYY-S2. |
+| `rows[].status` | Statistical observation status flag, or null if no special Eurostat flag applies. |
+| `updated` | ISO 8601 timestamp with timezone offset indicating when the underlying Eurostat dataset was last updated. |
+
 ### Notes
 
+- Period parameters 'since' and 'until' must match the semi-annual regex pattern ^[0-9]{4}-S[12]$, such as 2025-S1.
+- Omitting the 'cities' array returns data for all 33 available EU and UK capital and duty-station cities.
+- This dataset measures staff remuneration correction parities rather than general national consumer price levels; for broader country-level comparisons, use [eurostat/price-level-indices](/apis/eurostat/price-level-indices).
 - Data comes from Eurostat and is returned as the source publishes it.
 
 ### Pricing

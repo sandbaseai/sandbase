@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/coinbase-exchange/list-volume-summary
 
 ## Details
 
-24-hour and 30-day traded volume for every Coinbase Exchange market (`GET /products/volume-summary`, ~3100 rows including RFQ-only and conversion markets), with client-side filters on market type, base/quote currency and a free-text match, sorted by id and paged.
+Returns 24-hour and 30-day trading volumes across all Coinbase Exchange markets, broken down by order book, RFQ, and conversion channels. All query parameters are optional, allowing client-side filtering by market type, currency pair, or text search, with offset-based pagination.
 
-### When to use
+### Use cases
 
-Rank or screen markets by volume, or check whether a pair trades on the spot book, RFQ or conversions.
+- Screen for high-liquidity trading pairs across 24-hour or 30-day trading windows.
+- Verify whether a specific asset pair supports central limit order book spot trading or only RFQ conversions.
+- Monitor shifts in trading activity between institutional RFQ blocks and standard spot order books.
+- Filter active markets for a specific base or quote asset such as USD or BTC.
 
 ### Request
 
@@ -131,8 +134,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of market records returned in the current response page. |
+| `total_count` | The total number of available markets matching the requested filter criteria. |
+| `next_offset` | The row offset value to pass into the next request to fetch the following page of results. |
+| `observed_at_ms` | Unix timestamp in milliseconds indicating when the volume snapshot was captured. |
+| `markets[].id` | The unique market product identifier, formatted as base currency and quote currency separated by a hyphen. |
+| `markets[].market_types[]` | Trading mechanisms supported by the market, such as rfq or spot. |
+| `markets[].spot_volume_24hour` | Total trading volume on the central order book over the trailing 24 hours, or null if the market does not support spot trading. |
+| `markets[].rfq_volume_30day` | Total request-for-quote volume executed over the trailing 30 days, represented as a numeric string. |
+| `markets[].conversion_volume_24hour` | Total conversion trade volume executed over the trailing 24 hours, represented as a numeric string. |
+
 ### Notes
 
+- Pagination uses `limit` and `offset`; supply the returned `next_offset` value to fetch subsequent pages.
+- Volume fields return numeric strings or `null` when a specific execution channel (like spot order book) is unavailable for that pair.
+- Currency parameters (`base_currency` and `quote_currency`) accept alphanumeric codes up to 20 characters and are case-insensitive.
+- To retrieve order book state or individual trades for a discovered spot pair, use [coinbase-exchange/get-order-book](/apis/coinbase-exchange/get-order-book) or [coinbase-exchange/list-trades](/apis/coinbase-exchange/list-trades).
 - Data comes from Coinbase Exchange and is returned as the source publishes it.
 
 ### Pricing

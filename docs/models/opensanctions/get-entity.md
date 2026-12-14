@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/opensanctions/get-entity` with the bo
 
 ## Details
 
-Full public profile of one OpenSanctions entity: name, topics, every property with its values and source count, descriptions quoted from sources, relationship tables (sanctions, positions, family, ownership, ...), the data sources that mention it, source data identifiers and first-seen / last-change timestamps.
+The OpenSanctions Get Entity API returns the comprehensive public profile of an individual or organization, including names, source descriptions, datasets, properties, and structured relationship tables like sanctions and directorships. It requires a single `entity_id` parameter, which accepts canonical IDs, source-specific identifiers, or full OpenSanctions entity profile URLs.
 
-### When to use
+### Use cases
 
-After search_entities, with an entity_id. Accepts canonical ids (Q7747, NK-..., addr-...) and source identifiers (ofac-35096), which the site redirects to the canonical entity.
+- Retrieve complete sanction and directorship records for an entity found via search.
+- Verify aliases and original script spellings (e.g., Cyrillic) across multiple source registers.
+- Inspect the exact government source datasets and reference IDs associated with a sanctioned target.
+- Map corporate control by extracting related assets, directorships, and ownership percentages.
 
 ### Request
 
@@ -163,8 +166,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `entity_id` | Canonical OpenSanctions identifier for the entity as a string. |
+| `schema_org_type` | Schema.org entity type classification, such as 'Person' or 'Organization'. |
+| `topics[]` | Categorical tags assigned to the entity, such as 'Sanctioned' or 'Person of interest'. |
+| `datasets[].dataset` | Unique slug identifier for an underlying dataset that references this entity. |
+| `descriptions[].date` | Timestamp in ISO 8601 format when the source description was recorded. |
+| `properties[].label` | Display name of an entity attribute, such as 'Name', 'Alias', or 'First name'. |
+| `properties[].values[]` | Array of string values recorded for the given property across sources. |
+| `relationships[].title` | Category name for structured association tables, such as 'Sanctions' or 'Directorships'. |
+| `source_ids[]` | List of original record identifiers assigned by source publishers and registries. |
+| `last_change` | ISO 8601 timestamp marking the most recent modification to the entity's data. |
+
 ### Notes
 
+- The `entity_id` parameter accepts canonical IDs (e.g., Q124822348, NK-...), source-specific IDs (e.g., ofac-35096), or full URLs, which the API resolves to the canonical record.
+- Typically invoked following an initial lookup performed with [opensanctions/search-entities](/apis/opensanctions/search-entities).
+- Individual dataset information listed in the `datasets` array can be explored further using [opensanctions/get-dataset](/apis/opensanctions/get-dataset).
 - Data comes from OpenSanctions and is returned as the source publishes it.
 
 ### Pricing

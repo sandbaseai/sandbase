@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/xe/live-rates` with the body above mi
 
 ## Details
 
-XE's live mid-market table re-based to one currency: one row per currency with the rate (units of that currency per 1 `base`) and its inverse, sorted by code (about 220 codes including obsolete currencies, metals and crypto). `quotes` restricts the rows to the listed codes.
+This API returns mid-market exchange rates and their inverse values against a specified base currency. It accepts an optional base currency code and an optional list of quote currencies to filter and order the results. The response covers over 200 currency codes, including fiat, metals, and cryptocurrencies.
 
-### When to use
+### Use cases
 
-Many rates against one base in one call. For one pair with statistics use convert.
+- Updating product catalog prices across multiple regional currencies from a single primary store currency.
+- Displaying live multi-currency reference boards on financial dashboards.
+- Converting multi-currency portfolio balances into a single accounting currency at the current mid-market rate.
+- Periodically synchronizing internal exchange rate tables in ERP and billing systems.
 
 ### Request
 
@@ -106,8 +109,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `base` | The currency code against which all quoted exchange rates are calculated. |
+| `count` | The total number of currency rate objects returned in the rates array. |
+| `observed_at_ms` | Unix timestamp in milliseconds recording when the rates were fetched. |
+| `rate_timestamp` | The ISO 8601 UTC timestamp indicating when the mid-market rate was recorded. |
+| `rate_timestamp_ms` | The publication timestamp of the rates represented as a Unix epoch in milliseconds. |
+| `rates[].currency` | The identifier or code of the quote currency, metal, or cryptocurrency. |
+| `rates[].rate` | The units of the quote currency equivalent to one unit of the base currency. |
+| `rates[].inverse` | The units of the base currency equivalent to one unit of the quote currency. |
+| `source_url` | The reference URL corresponding to the base rate conversion lookup. |
+
 ### Notes
 
+- The base parameter defaults to USD if not provided in the request.
+- Supply an array of currency codes in the quotes parameter to limit the response to specific currencies in that explicit order.
+- For converting a single currency pair with additional spread or range statistics, use [xe/convert](/apis/xe/convert).
+- To look up the full list of supported fiat, cryptocurrency, and metal identifiers, refer to [xe/list-currencies](/apis/xe/list-currencies).
 - Data comes from XE Currency and is returned as the source publishes it.
 
 ### Pricing

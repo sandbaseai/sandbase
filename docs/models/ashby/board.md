@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/ashby/board` with the body above minu
 
 ## Details
 
-Describe an employer's Ashby job board: organization identity, public website, timezone, indexing policy, board intro/outro text, logo URLs, and its team tree with the number of listed postings per team, from jobs.ashbyhq.com's non-user GraphQL (ApiOrganizationFromHostedJobsPageName + ApiJobBoardWithTeams).
+The Ashby Board API retrieves metadata, organization details, and department hierarchies for an employer's hosted job board on Ashby. It requires either the board's slug string or a full board URL. The response includes branding assets, total listing counts, introductory and concluding HTML descriptions, and a breakdown of teams with open position tallies.
 
-### When to use
+### Use cases
 
-To confirm a board slug exists on Ashby and read the employer's name, teams and posting count before listing openings with jobs. Team names here match the team/department filters of jobs.
+- Verify that an employer's Ashby board slug exists and is active before querying individual openings.
+- Inspect the department hierarchy and team names to map filter parameters for the jobs list endpoint.
+- Retrieve employer branding assets, such as logo and wordmark image URLs, along with public website links.
+- Monitor total open job counts to detect changes in hiring activity at a specific company.
 
 ### Request
 
@@ -72,7 +75,7 @@ To confirm a board slug exists on Ashby and read the employer's name, teams and 
 curl -X POST "https://api.sandbase.ai/v1/api/ashby/board" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"board": "ashby"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -86,7 +89,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -98,10 +101,10 @@ Example response published by the data provider, trimmed: lists keep their first
   "description_top_html": "<h1>Where we're coming from</h1><p style=\"min-height:1.5em\"><a target=\"_blank\" rel=\"noopener noreferrer nofollow\" href=\"https://www.linkedin.com/in/abhikpram...",
   "hosted_jobs_page_slug": "Ashby",
   "is_demo_org": false,
-  "job_count": 66,
+  "job_count": 65,
   "logo_url": "https://app.ashbyhq.com/api/images/org-theme-logo/4ea5f68e-c33e-4ac9-831a-e732bee4a303/64810b5d-c23a-403d-8681-24bc4e8a77a2/a1d9b646-5e96-4366-b094-059d21b23...",
   "name": "Ashby",
-  "observed_at_ms": 1790495433388,
+  "observed_at_ms": 1797262247735,
   "organization_id": "4ea5f68e-c33e-4ac9-831a-e732bee4a303",
   "public_website": "https://www.ashbyhq.com",
   "show_job_filters": true,
@@ -123,8 +126,26 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `board` | The normalized identifier slug for the employer's hosted Ashby board. |
+| `job_count` | The total number of published job postings currently active on the board. |
+| `name` | The display name of the employer or organization. |
+| `public_website` | The URL of the company's primary corporate website. |
+| `timezone` | The primary IANA timezone identifier configured for the organization. |
+| `allow_job_post_indexing` | A boolean indicating whether search engines are allowed to index the employer's job postings. |
+| `teams[].id` | The UUID identifier for the department or team. |
+| `teams[].name` | The label of the team, corresponding to department filters in job listings. |
+| `teams[].parent_id` | The UUID of the parent department, or null if the team sits at the root level. |
+| `teams[].job_count` | The number of active job postings assigned specifically to this team. |
+
 ### Notes
 
+- Requests must include exactly one lookup parameter: either `board` (the slug or URL path segment) or `url` (the full board address).
+- Team names returned in `teams[].name` match the department filter names accepted by [ashby/jobs](/apis/ashby/jobs).
+- The `parent_id` field within the `teams` array allows reconstructing the employer's nested departmental tree.
 - Data comes from Ashby and is returned as the source publishes it.
 
 ### Pricing

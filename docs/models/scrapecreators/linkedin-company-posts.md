@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "scrapecreators/linkedin-company-posts", "url": "<url>"}'
+  -d '{"model": "scrapecreators/linkedin-company-posts", "url": "https://www.linkedin.com/company/google"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('scrapecreators/linkedin-company-posts', {'url': '<url>'})
+result = SandBase().run('scrapecreators/linkedin-company-posts', {'url': 'https://www.linkedin.com/company/google'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("scrapecreators/linkedin-company-posts", {
-  "url": "<url>"
+  "url": "https://www.linkedin.com/company/google"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "scrapecreators/linkedin-company-posts", sandbase.Params{
-	"url": "<url>",
+	"url": "https://www.linkedin.com/company/google",
 })
 ```
 
@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/scrapecreators/linkedin-company-posts
 
 ## Details
 
-A list under posts, one row per item. The response also carries success. Fields are the vendor's own; vendor account fields are omitted.
+This API retrieves paginated posts published by a LinkedIn company or school page. It requires the profile URL of the target organization and accepts an optional page number parameter. The response returns an array of post objects containing timestamps, IDs, URLs, and post text.
 
-### When to use
+### Use cases
 
-Retrieves paginated posts from a LinkedIn company or school page, including each post's URL, ID, publication date, and full text content. 1 Firecrawl credits when ScrapeCreators charges its 1 credit; a cache hit or an uncharged empty page costs nothing.
+- Tracking corporate announcement history and product updates from specific companies.
+- Monitoring brand messaging and executive quotes shared across competitor LinkedIn pages.
+- Aggregating school or university news feeds into internal research portals.
+- Building analytical pipelines that process historical LinkedIn post texts for sentiment and topic trends.
 
 ### Request
 
@@ -76,7 +79,7 @@ Retrieves paginated posts from a LinkedIn company or school page, including each
 curl -X POST "https://api.sandbase.ai/v1/api/scrapecreators/linkedin-company-posts" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"url": "<url>"}'
+  -d '{"url": "https://www.linkedin.com/company/google"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -90,23 +93,38 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "posts": [
     {
-      "url": "<url>",
-      "id": "<id>",
-      "datePublished": "<datePublished>",
-      "text": "<text>"
+      "datePublished": "2026-12-11T20:43:51.187Z",
+      "id": "7537255854639611904",
+      "text": "What does it take to go from a PhD to leading AI innovation at Google? At NeurIPS in Sydney, we sat down with Partha Ranganathan — VP & Engineering Fellow, G...",
+      "url": "https://www.linkedin.com/posts/google_what-does-it-take-to-go-from-a-phd-to-leading-activity-7537255854639611904-vZP2"
     }
-  ]
+  ],
+  "success": true
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `posts` | List of post records retrieved for the requested company or school page. |
+| `posts[].datePublished` | ISO 8601 UTC timestamp indicating when the post was published. |
+| `posts[].id` | The unique numerical identifier assigned to the LinkedIn post as a string. |
+| `posts[].text` | The full text content of the post update. |
+| `posts[].url` | The direct web URL linking to the post on LinkedIn. |
+| `success` | Boolean status flag indicating whether the request completed successfully. |
+
 ### Notes
 
+- The `url` parameter accepts both LinkedIn company profiles (`/company/`) and school profiles (`/school/`).
+- Pagination is controlled using the numeric `page` parameter to navigate beyond the initial batch of posts.
+- To extract details from individual post links returned by this endpoint, use the [scrapecreators/linkedin-post](/apis/scrapecreators/linkedin-post) API.
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

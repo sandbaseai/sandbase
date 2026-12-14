@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/fda/records-device-clearances` with t
 
 ## Details
 
-Search device 510(k) submission decision records and resolve a k_number. Preserve decision_code and decision_date; do not equate every returned submission with clearance or PMA approval.
+This API queries FDA 510(k) premarket notification records and resolves submission identifiers to specific clearance determinations. It accepts either an openFDA-formatted query string or an exact submission record ID, along with pagination parameters. Not every returned record represents a cleared device; each entry includes formal decision codes and dates indicating the final outcome.
 
-### When to use
+### Use cases
 
-Search device 510(k) submission decision records and resolve a k_number. Preserve decision_code and decision_date; do not equate every returned submission with clearance or PMA approval.
+- Look up the determination status and clearance date for a known 510(k) tracking number (k_number).
+- Search cleared devices by applicant name to compile competitive product portfolios.
+- Track devices reviewed within specific medical specialties or product codes like intravascular administration sets.
+- Extract regulation numbers and classification details to verify predicate devices for new regulatory submissions.
 
 ### Request
 
@@ -149,8 +152,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `records[].record_id` | The unique record identifier matching the 510(k) submission number. |
+| `records[].data.k_number` | The FDA premarket notification tracking number, typically starting with 'K'. |
+| `records[].data.device_name` | The proprietary or commercial name of the medical device submitted for review. |
+| `records[].data.applicant` | The company, organization, or sponsor submitting the 510(k) notification. |
+| `records[].data.decision_code` | The FDA decision outcome code, such as 'SESE' for substantially equivalent. |
+| `records[].data.decision_date` | The date the FDA issued its formal determination on the submission, in YYYY-MM-DD format. |
+| `records[].data.product_code` | The three-letter FDA product classification code assigned to the device. |
+| `records[].data.openfda.device_class` | The risk-based regulatory classification assigned to the device (1, 2, or 3). |
+| `records[].data.openfda.regulation_number` | The Code of Federal Regulations (CFR) section governing the device type. |
+| `total_matching` | The total number of records matching the search criteria across the entire dataset. |
+
 ### Notes
 
+- The `query` and `record_id` parameters are mutually exclusive; omitting both returns default dataset order.
+- Do not URL-encode the `query` parameter or use '+' as a space; use explicit whitespace around boolean operators like 'AND', 'OR', and 'TO'.
+- Pagination uses `limit` and `skip`, with `next_skip` in the response body indicating the offset for the next page.
+- For high-risk devices approved through premarket approvals rather than 510(k) clearance, use [fda/devices-pma-approvals](/apis/fda/devices-pma-approvals).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

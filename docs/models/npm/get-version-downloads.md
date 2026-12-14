@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/npm/get-version-downloads` with the b
 
 ## Details
 
-Last-week download counts per published version of one package (`api.npmjs.org/versions/{name}/last-week`, the only period npm serves), sorted by downloads descending, with the total. An unknown package is `not_found` (checked against the registry, because the API answers an empty map for both unknown packages and packages with no downloads).
+Returns download counts from the previous seven days broken down by individual published versions of an npm package, sorted from highest to lowest volume. It requires a single package name, supporting standard names as well as unencoded scoped packages. The response includes version-level counts alongside the overall aggregate total for the week.
 
-### When to use
+### Use cases
 
-See which versions of a package are actually installed this week (major-version adoption, whether a deprecated line is still in use).
+- Track adoption rates of a newly released major or minor version relative to older releases.
+- Assess whether deprecated package versions still receive enough traffic to require critical security backports.
+- Determine the most active legacy release lines across an ecosystem to prioritize maintenance efforts.
+- Verify whether users have migrated off an unmaintained release following a deprecation notice.
 
 ### Request
 
@@ -106,8 +109,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `observed_at_ms` | Unix epoch timestamp in milliseconds when the download data was recorded. |
+| `package` | The npm package name queried, including scope prefixes where applicable. |
+| `period` | The reporting interval for the download counts, fixed to `last-week`. |
+| `source_url` | The canonical npm API URL from which the version download data was gathered. |
+| `total` | Total count of downloads across all published versions combined over the last week. |
+| `versions[]` | List of version download records, sorted in descending order by download count. |
+| `versions[].downloads` | Number of downloads recorded for this specific version during the last week. |
+| `versions[].version` | Semantic version identifier for the published release. |
+
 ### Notes
 
+- Package names must be provided without URL encoding, including scoped packages (for example, `@types/node`).
+- Version-level granularity is only provided by npm for the `last-week` time window; historical version breakdowns are not available.
+- If the package does not exist in the npm registry, the request results in a `not_found` error.
+- To retrieve historical download ranges or daily totals for the overall package, see [npm/get-download-range](/apis/npm/get-download-range) or [npm/get-downloads](/apis/npm/get-downloads).
 - Data comes from npm and is returned as the source publishes it.
 
 ### Pricing

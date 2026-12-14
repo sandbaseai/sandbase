@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "espn/player", "athlete_id": "5080172", "league": "mens-college-basketball", "sport": "hockey"}'
+  -d '{"model": "espn/player", "athlete_id": "3139477", "league": "nfl", "sport": "football"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('espn/player', {'athlete_id': '5080172', 'league': 'mens-college-basketball', 'sport': 'hockey'})
+result = SandBase().run('espn/player', {'athlete_id': '3139477', 'league': 'nfl', 'sport': 'football'})
 print(result["outputs"])
 ```
 
@@ -39,9 +39,9 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("espn/player", {
-  "athlete_id": "5080172",
-  "league": "mens-college-basketball",
-  "sport": "hockey"
+  "athlete_id": "3139477",
+  "league": "nfl",
+  "sport": "football"
 });
 console.log(result.outputs);
 ```
@@ -51,9 +51,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "espn/player", sandbase.Params{
-	"athlete_id": "5080172",
-	"league": "mens-college-basketball",
-	"sport": "hockey",
+	"athlete_id": "3139477",
+	"league": "nfl",
+	"sport": "football",
 })
 ```
 
@@ -70,11 +70,14 @@ Same call via the path form: `POST /v1/api/espn/player` with the body above minu
 
 ## Details
 
-One athlete's public profile from `site.web.api.espn.com/apis/common/v3/sports/{sport}/{league}/athletes/{athlete_id}` (identity, position, current team, status, age, birth date/place, height, weight, experience, draft, college, headshot) and, unless `include_statistics` is false, career statistics by season from `.../athletes/{athlete_id}/stats`: ESPN's categories with labels, stat names, display names, per-season rows (team, position, values as ESPN prints them) and career totals. Stat names and units are sport-specific and kept verbatim; a player without a statistics page keeps `statistics: null` with a warning. `athlete_id` is ESPN's own athlete id (the number in an espn.com player URL, or from `search`, `roster`, `boxscore`), not MLB.com/MLBAM, Baseball-Reference or another site's id: an id ESPN does not know is `not_found` with a message that says so; resolve a name with `search` first. A football (soccer) player's full line for one competition and season (appearances, minutes, goals, assists, shots, cards, saves) is `player_season_stats`. ESPN's career statistics endpoint answers 404 for many soccer players (goalkeepers included); then `statistics` is null with `statistics_unavailable_reason`, and `season_summary` carries the bio's current-season headline stats (saves, clean sheets, goals against for a goalkeeper).
+The ESPN Player API returns an athlete's biographical profile, current team affiliation, and season-by-season career statistics. It requires a sport slug, league slug, and an ESPN-specific numeric athlete ID. Career statistics can optionally be excluded via the include_statistics parameter.
 
-### When to use
+### Use cases
 
-Read a player's bio and season-by-season statistics after finding the athlete_id in roster or search.
+- Display an athlete's core bio including height, weight, age, draft history, college, and current team.
+- Render career stat tables broken down by season and sport-specific categories like passing, rushing, or receiving.
+- Fetch current-season headline stats from the season summary for quick player cards or scoreboards.
+- Retrieve the direct CDN URL for a player's official headshot image.
 
 ### Request
 
@@ -82,7 +85,7 @@ Read a player's bio and season-by-season statistics after finding the athlete_id
 curl -X POST "https://api.sandbase.ai/v1/api/espn/player" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"athlete_id": "5080172", "league": "mens-college-basketball", "sport": "hockey"}'
+  -d '{"athlete_id": "3139477", "league": "nfl", "sport": "football"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -98,7 +101,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -146,13 +149,24 @@ Example response published by the data provider, trimmed: lists keep their first
     "name": "National Football League",
     "slug": "nfl"
   },
-  "observed_at_ms": 1790018267623,
+  "observed_at_ms": 1797262451781,
   "season": {
     "name": "Regular Season",
     "type": 2,
     "year": 2026
   },
-  "season_summary": null,
+  "season_summary": {
+    "display_name": "2026 regular season stats",
+    "statistics": [
+      {
+        "abbreviation": "YDS",
+        "display_name": "Passing Yards",
+        "display_value": "3,441",
+        "name": "passingYards",
+        "value": 3441
+      }
+    ]
+  },
   "sport": "football",
   "statistics": {
     "categories": [
@@ -184,7 +198,7 @@ Example response published by the data provider, trimmed: lists keep their first
           }
         ],
         "totals": [
-          "128"
+          "139"
         ]
       }
     ],
@@ -200,8 +214,26 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `athlete.display_name` | Full name of the athlete as formatted for display. |
+| `athlete.status` | Current roster status of the athlete, such as 'Active'. |
+| `athlete.headshot` | URL to the athlete's official headshot image. |
+| `athlete.team.display_name` | Full display name of the athlete's current team. |
+| `season_summary.statistics[].display_value` | Formatted string value for a headline stat in the current season. |
+| `statistics.categories[].name` | Machine-readable identifier for the statistical category, such as 'passing' or 'rushing'. |
+| `statistics.categories[].labels[]` | Column header abbreviations for the category metrics, aligned with the values array. |
+| `statistics.categories[].seasons[].values[]` | Recorded statistical values for the season as string entries matching the order of labels. |
+| `statistics.categories[].totals[]` | Career aggregate values across all recorded seasons for each metric in the category. |
+| `statistics_unavailable_reason` | Error message or explanation when the career statistics object is null, otherwise null. |
+
 ### Notes
 
+- The athlete_id parameter must be an ESPN numeric ID (found in player URLs or via [espn/roster](/apis/espn/roster)); third-party IDs like MLBAM or Baseball-Reference will return a not_found error.
+- Career statistics often return null for soccer athletes; when null, check season_summary for basic current-year metrics or query [espn/player-season-stats](/apis/espn/player-season-stats) for competition-specific lines.
+- Metric names, column counts, and category labels vary by sport and are preserved verbatim as formatted by ESPN.
 - Data comes from ESPN and is returned as the source publishes it.
 
 ### Pricing

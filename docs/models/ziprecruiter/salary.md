@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "ziprecruiter/salary", "title": "Video Recorder - Remote"}'
+  -d '{"model": "ziprecruiter/salary", "title": "Software Engineer"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('ziprecruiter/salary', {'title': 'Video Recorder - Remote'})
+result = SandBase().run('ziprecruiter/salary', {'title': 'Software Engineer'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("ziprecruiter/salary", {
-  "title": "Video Recorder - Remote"
+  "title": "Software Engineer"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "ziprecruiter/salary", sandbase.Params{
-	"title": "Video Recorder - Remote",
+	"title": "Software Engineer",
 })
 ```
 
@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/ziprecruiter/salary` with the body ab
 
 ## Details
 
-ZipRecruiter's annual base salary estimate for a job title in a US city (or nationally): 10th/25th/median/75th/90th percentiles in USD per year, from the Occupation JSON-LD of the public /Salaries/<Title>-Salary-in-<City>,<ST> page.
+This API returns annual base salary estimates and percentiles for a given job title either across the United States or within a specified city. It accepts a job title and an optional US city and state parameter. The endpoint provides aggregate market compensation benchmarks rather than salaries for individual job listings.
 
-### When to use
+### Use cases
 
-salary benchmark for a title and city; not a posting's salary (that is on the job card).
+- Benchmarking internal compensation bands against local market rates for a specific role.
+- Displaying estimated salary ranges to job seekers searching by role and metropolitan area.
+- Comparing regional labor cost variations between different US cities for workforce planning.
+- Evaluating candidate salary expectations against 10th-through-90th percentile market distribution data.
 
 ### Request
 
@@ -76,7 +79,7 @@ salary benchmark for a title and city; not a posting's salary (that is on the jo
 curl -X POST "https://api.sandbase.ai/v1/api/ziprecruiter/salary" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"title": "Video Recorder - Remote"}'
+  -d '{"location": "Austin, TX", "title": "Software Engineer"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -90,26 +93,44 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "currency": "USD",
   "location": "Austin, TX, US",
-  "median": 146227,
-  "observed_at_ms": 1789907496443,
-  "percentile_10": 94660,
+  "median": 146173,
+  "observed_at_ms": 1797262570895,
+  "percentile_10": 94625,
   "percentile_25": 118900,
-  "percentile_75": 171500,
-  "percentile_90": 203197,
+  "percentile_75": 171400,
+  "percentile_90": 203123,
   "period": "P1Y",
   "source_url": "https://www.ziprecruiter.com/Salaries/Software-Engineer-Salary-in-Austin,TX",
   "title": "Software Engineer"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `currency` | Three-letter ISO currency code for the reported salary figures, such as USD. |
+| `location` | Geographic area for the benchmark, formatted as city, state abbreviation, and country code. |
+| `median` | Estimated median annual base salary in whole currency units. |
+| `observed_at_ms` | Unix timestamp in milliseconds representing when the benchmark data was captured. |
+| `percentile_10` | Estimated 10th percentile annual base salary. |
+| `percentile_25` | Estimated 25th percentile annual base salary. |
+| `percentile_75` | Estimated 75th percentile annual base salary. |
+| `percentile_90` | Estimated 90th percentile annual base salary. |
+| `period` | ISO 8601 duration code indicating the payment interval, such as P1Y for annual. |
+| `source_url` | Public URL of the ZipRecruiter salary report page corresponding to the query. |
+
 ### Notes
 
+- Format the location parameter as "City, ST" (e.g., "Austin, TX"); omit the field entirely to return national estimates.
+- This endpoint provides aggregated role benchmarks; to retrieve salary details for a specific active posting, use [ziprecruiter/job](/apis/ziprecruiter/job).
+- Standardize role and market search inputs using [ziprecruiter/suggest-titles](/apis/ziprecruiter/suggest-titles) and [ziprecruiter/suggest-locations](/apis/ziprecruiter/suggest-locations).
 - Data comes from ZipRecruiter and is returned as the source publishes it.
 
 ### Pricing

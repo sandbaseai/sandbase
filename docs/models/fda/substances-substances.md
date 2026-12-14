@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/fda/substances-substances` with the b
 
 ## Details
 
-Look up FDA's substance registry (UNIIs from the Global Substance Registration System) through openFDA by UNII, name or code: display name, substance class, definition level, molecular formula, weight, SMILES and stereochemistry for chemicals, every name with its type (official, systematic, brand, common, code), codes in other systems (CAS, WHO-ATC, MeSH, RxNorm RXCUI, NCI Thesaurus, PubChem and others) and related substances such as active moieties, salts and metabolites.
+The FDA Substances API queries the FDA Global Substance Registration System for chemical and biological substance records. It returns chemical structures, molecular formulas, systematic and commercial names, cross-system identifier mappings, and substance relationships. Queries require at least one identifier parameter such as a UNII, an external system code, or an exact substance name.
 
-### When to use
+### Use cases
 
-Resolve an ingredient to its UNII or a UNII to its names, map between CAS, ATC, MeSH and RxNorm codes, or find a salt's active moiety. A name must equal one of a substance's names apart from casing, so partial names find nothing; use unii when you have it. Use drug_labels or drug_ndc for products containing the substance.
+- Resolve a pharmaceutical ingredient name to its official 10-character UNII identifier.
+- Map external taxonomy identifiers like WHO-ATC, RxNorm RXCUI, or CAS numbers directly to an FDA substance entry.
+- Retrieve chemical structural data including molecular formula, molecular weight, SMILES string, and stereochemistry.
+- Identify related chemical entities such as parent compounds, salts, impurities, and active moieties.
 
 ### Request
 
@@ -75,7 +78,7 @@ Resolve an ingredient to its UNII or a UNII to its names, map between CAS, ATC, 
 curl -X POST "https://api.sandbase.ai/v1/api/fda/substances-substances" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"unii": "362O9ITL9D"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -92,7 +95,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -104,7 +107,7 @@ Example response published by the data provider, trimmed: lists keep their first
     "url": "https://open.fda.gov/license/"
   },
   "next_skip": null,
-  "observed_at_ms": 1793395070816,
+  "observed_at_ms": 1797263111932,
   "pagination_truncated": false,
   "skip": 0,
   "source_url": "https://api.fda.gov/other/substance.json?search=unii%3A%22362O9ITL9D%22&skip=0&limit=5",
@@ -139,15 +142,34 @@ Example response published by the data provider, trimmed: lists keep their first
       "stereochemistry": "ACHIRAL",
       "substance_class": "chemical",
       "unii": "362O9ITL9D",
-      "version": "163"
+      "version": "220"
     }
   ],
   "total_matching": 1
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `substances[].unii` | The 10-character alphanumeric Unique Ingredient Identifier assigned by the FDA. |
+| `substances[].name` | The primary preferred display name for the registered substance. |
+| `substances[].substance_class` | The general category of the substance, such as chemical or polymer. |
+| `substances[].molecular_weight` | The calculated molecular weight of the substance in atomic mass units (g/mol). |
+| `substances[].smiles` | The Simplified Molecular Input Line Entry System (SMILES) chemical structure representation. |
+| `substances[].codes[].code` | The identifier value assigned to this substance in an external registry or classification system. |
+| `substances[].codes[].code_system` | The naming authority or database for the external code, such as WHO-ATC or RXCUI. |
+| `substances[].names[].name` | An alternate name, synonym, or brand designation for the substance. |
+| `substances[].relationships[].type` | The nature of the relationship to another substance, such as ACTIVE MOIETY or IMPURITY->PARENT. |
+| `total_matching` | The total number of substance records that match the query parameters. |
+
 ### Notes
 
+- Substance name lookups require full, exact matching (case-insensitive across several casing variations); partial substring searches do not return results.
+- UNII search parameters must match the 10-character alphanumeric format ^ *[A-Za-z0-9]{10} *$.
+- Pagination is controlled using the `limit` and `skip` query parameters, with next page offsets indicated by `next_skip`.
+- To find finished drug products containing a specific active substance, query [fda/records-drug-ndc](/apis/fda/records-drug-ndc) or [fda/records-drug-labels](/apis/fda/records-drug-labels).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

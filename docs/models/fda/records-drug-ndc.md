@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/fda/records-drug-ndc` with the body a
 
 ## Details
 
-NDC Directory product listings: product NDC, brand and generic names, labeler, dosage form, route, active ingredients, marketing category and packages. Search e.g. brand_name:Lipitor, generic_name:atorvastatin or labeler_name:Pfizer, or resolve a product_ndc using record_id. A listing is not proof of FDA approval.
+This API retrieves National Drug Code (NDC) Directory product listings published by the FDA, covering both prescription and over-the-counter drugs. It provides details on active ingredients, dosage forms, packaging configurations, routes of administration, and marketing status. You can query records using openFDA search syntax or look up a specific product using its product NDC via the record identifier.
 
-### When to use
+### Use cases
 
-NDC Directory product listings: product NDC, brand and generic names, labeler, dosage form, route, active ingredients, marketing category and packages. Search e.g. brand_name:Lipitor, generic_name:atorvastatin or labeler_name:Pfizer, or resolve a product_ndc using record_id. A listing is not proof of FDA approval.
+- Verify package-level NDC codes and packaging descriptions for pharmacy inventory systems.
+- Identify active pharmaceutical ingredients and their strengths for a given brand or generic drug.
+- Check drug marketing categories, application numbers, and listing expiration dates.
+- Track pharmaceutical labelers and manufacturers associated with specific drug products.
 
 ### Request
 
@@ -159,8 +162,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `records[].record_id` | The product-level National Drug Code identifier (such as 76354-666) matching the listing. |
+| `records[].data.brand_name` | The commercial trade name under which the drug product is marketed. |
+| `records[].data.generic_name` | The non-proprietary or generic chemical name of the drug product. |
+| `records[].data.dosage_form` | The physical form of the medication, such as LOTION or CAPSULE, COATED PELLETS. |
+| `records[].data.active_ingredients[].name` | The established name of an active pharmaceutical ingredient in the drug. |
+| `records[].data.active_ingredients[].strength` | The potency and measurement units of the active ingredient, such as 120 mg/mL or 40 mg/1. |
+| `records[].data.packaging[].package_ndc` | The full 10- or 11-digit package-level NDC code identifying the specific container size and type. |
+| `records[].data.marketing_category` | The regulatory pathway or category for marketing, such as ANDA or OTC MONOGRAPH DRUG. |
+| `records[].data.listing_expiration_date` | The date when the drug listing is scheduled to expire, formatted as YYYYMMDD. |
+| `records[].data.openfda.rxcui[]` | Standard concept identifiers from RxNorm associated with the medication. |
+
 ### Notes
 
+- Use `query` for openFDA field searches (e.g., `brand_name:Lipitor`) or `record_id` for exact product NDC lookups, but do not supply both in the same request.
+- Pagination is controlled using the `skip` and `limit` integer parameters, with `next_skip` indicating the offset for the subsequent batch.
+- Drug listings in the NDC Directory do not represent FDA approval; you can cross-reference approved medications using [fda/records-orange-book](/apis/fda/records-orange-book) or review structured product information via [fda/records-drug-labels](/apis/fda/records-drug-labels).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

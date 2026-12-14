@@ -53,11 +53,14 @@ Same call via the path form: `POST /v1/api/statcan/daily-releases` with the body
 
 ## Details
 
-The Daily's 'In the news' page: the latest release day and each release published that day, with its theme, one-paragraph summary and article URL for daily_release.
+This API returns the latest daily publications from Statistics Canada's 'The Daily' bulletin. It provides the current release date, total article count, and a list of published releases containing titles, themes, summaries, and official URLs. The endpoint takes no input parameters.
 
-### When to use
+### Use cases
 
-To see what Statistics Canada released most recently.
+- Tracking new statistical releases from the Canadian government in real time.
+- Displaying the latest Canadian economic and demographic news headlines on an internal dashboard.
+- Triggering downstream data ingestion workflows when releases under specific themes are published.
+- Directing users to full Statistics Canada analytical articles via direct URLs.
 
 ### Request
 
@@ -92,8 +95,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `attribution` | Official copyright and licensing statement from Statistics Canada. |
+| `count` | Total number of releases published on the reported release day. |
+| `observed_at_ms` | Unix timestamp in milliseconds when the release data was recorded. |
+| `release_day` | The publication date of the releases, formatted as a human-readable string. |
+| `releases[].title` | Headline title of the individual release. |
+| `releases[].theme` | Subject classification or industry sector for the release. |
+| `releases[].summary` | One-paragraph text overview highlighting key findings of the release. |
+| `releases[].url` | Direct URL to the full HTML article on the Statistics Canada website. |
+| `source_url` | Web address of the Statistics Canada Daily index page where the content was published. |
+
 ### Notes
 
+- No request parameters are accepted; the endpoint always returns the single most recent release day.
+- All release links point directly to official bilingual Statistics Canada HTML articles.
+- To look up newly updated numerical data tables rather than narrative releases, use [statcan/changed-tables](/apis/statcan/changed-tables).
 - Data comes from Statistics Canada and is returned as the source publishes it.
 
 ### Pricing

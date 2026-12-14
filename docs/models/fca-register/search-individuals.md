@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/fca-register/search-individuals` with
 
 ## Details
 
-Search approved individuals and directory persons (ShPo_LEX_Reg_SearchController.getContactIds) by name, one server page at a time (default 20 rows); the name is split on whitespace like the register's own search box. Each hit lists the individual's controlled functions with the firm they are held at. No match is a successful empty page (total 0).
+The FCA Register Search Individuals API searches approved individuals and directory persons on the UK Financial Conduct Authority register by name or Individual Reference Number (IRN). It returns matching individuals alongside their associated firms and controlled functions. Requests require a query string and support optional pagination parameters.
 
-### When to use
+### Use cases
 
-You know an individual's name (or IRN) and need their status, roles, the firms they are approved at or the `individual_id` that get_individual takes.
+- Look up an individual's unique identifier to query their full record via [fca-register/get-individual](/apis/fca-register/get-individual).
+- Verify the controlled functions and active roles an individual holds at authorized firms.
+- Search for individuals across the FCA register using their Individual Reference Number (IRN).
+- Check whether an individual appears as an approved person or directory person under FCA regulation.
 
 ### Request
 
@@ -107,8 +110,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of individual records returned in the current page. |
+| `next_page` | The 1-based index of the subsequent page of results, or null if there are no more pages. |
+| `observed_at_ms` | The Unix timestamp in milliseconds when the register search was performed. |
+| `page` | The 1-based index of the current results page. |
+| `page_size` | The maximum number of records requested per page (defaults to 20). |
+| `query` | The search term submitted in the request, matched against individual names or IRNs. |
+| `results` | The list of matching individual records containing their identifiers, roles, and linked firms. |
+| `total` | The total number of matching records found across all pages. |
+
 ### Notes
 
+- The `query` parameter accepts an Individual Reference Number (IRN) or a name, with multi-word names split on whitespace to match terms separately.
+- Pagination is 1-based; when additional results exist, pass the integer from `next_page` into the `page` parameter of your next request.
+- Searches that yield no matches return a standard 200 response with `total` set to 0 and `results` as an empty array.
+- Use the identifier retrieved from `results` to fetch detailed profiles with [fca-register/get-individual](/apis/fca-register/get-individual).
 - Data comes from FCA Register and is returned as the source publishes it.
 
 ### Pricing

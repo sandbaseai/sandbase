@@ -70,11 +70,14 @@ Same call via the path form: `POST /v1/api/companies-house/advanced-search` with
 
 ## Details
 
-Search companies by name, free-text registered-office address, dates, status, type and one SIC code. Returns one page; source limits access to 10,000 results and dissolved coverage to 2010 onward.
+This API performs advanced searches on UK companies registered with Companies House using specific criteria such as name patterns, registered address text, incorporation or dissolution date ranges, statuses, types, and SIC codes. It returns paginated company summaries containing identifiers, company types, registration statuses, and relevant filing dates. Dissolution search coverage starts from 2010 onward, and overall query results are capped at 10,000 records.
 
-### When to use
+### Use cases
 
-Search companies by name, free-text registered-office address, dates, status, type and one SIC code. Returns one page; source limits access to 10,000 results and dissolved coverage to 2010 onward.
+- Find active businesses within a specific industry by providing a single 5-digit SIC code.
+- Identify companies incorporated or dissolved within a specific calendar range.
+- Locate companies sharing a specific registered office address string or postal area.
+- Filter prospective business entities by inclusion and exclusion terms in their registered names.
 
 ### Request
 
@@ -82,7 +85,7 @@ Search companies by name, free-text registered-office address, dates, status, ty
 curl -X POST "https://api.sandbase.ai/v1/api/companies-house/advanced-search" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"name_includes": "TESCO"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -106,24 +109,24 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "dissolved_coverage_from": "2010-01-01",
-  "observed_at_ms": 1789834000000,
+  "observed_at_ms": 1797262182918,
   "pagination": {
     "end_reason": null,
     "limited_by_source": false,
     "next_cursor": null,
     "next_page": 2,
-    "next_url": "https://find-and-update.company-information.service.gov.uk/advanced-search/get-results?companyNameIncludes=tesco&incorporationFromDay=&incorporationFromMonth...",
+    "next_url": "https://find-and-update.company-information.service.gov.uk/advanced-search/get-results?companyNameIncludes=TESCO&incorporationFromDay=&incorporationFromMonth...",
     "page": 1,
     "previous_cursor": null,
     "previous_page": null,
     "previous_url": null,
     "source_result_limit": 10000,
-    "total_reported": 102
+    "total_reported": 255
   },
   "records": [
     {
@@ -146,13 +149,32 @@ Example response published by the data provider, trimmed: lists keep their first
     }
   ],
   "returned": 20,
-  "source_url": "https://find-and-update.company-information.service.gov.uk/advanced-search/get-results?companyNameIncludes=tesco&status=active&incorporationFromDay=&incorpor...",
+  "source_url": "https://find-and-update.company-information.service.gov.uk/advanced-search/get-results?companyNameIncludes=TESCO&incorporationFromDay=&incorporationFromMonth...",
   "state": "found"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `pagination.page` | Current 1-based page number of the search results. |
+| `pagination.total_reported` | Total number of matching company records reported by the registry for the given query. |
+| `pagination.source_result_limit` | Maximum upper bound of reachable search results enforced by the registry (10,000). |
+| `records[].company_number` | Official registration identifier assigned to the company by Companies House. |
+| `records[].name` | Full registered legal name of the company. |
+| `records[].company_type` | Legal structure classification of the entity, such as Private limited company or Assurance company. |
+| `records[].status` | Operational state of the company, such as Active, Open, or Dissolved. |
+| `records[].address` | Full registered office address text on file, or null if unlisted. |
+| `records[].sic_codes[]` | Standard Industrial Classification codes associated with the business activities. |
+| `records[].dissolved_on` | Dissolution date of the entity formatted as DD Month YYYY, or null if still active. |
+
 ### Notes
 
+- Date parameters ('dissolved_from', 'dissolved_to', 'incorporated_from', 'incorporated_to') require 'YYYY-MM-DD' format, with dissolution searches limited to 2010 or later.
+- Each page yields up to 20 records, and queries cannot paginate beyond the 10,000-result threshold.
+- Only a single 5-digit SIC code string ('^[0-9]{5}$') is accepted at a time; comma-separated lists or multiple SIC inputs are rejected.
+- For detailed company profiles using the returned 'company_number', query [companies-house/company](/apis/companies-house/company).
 - Data comes from Companies House and is returned as the source publishes it.
 
 ### Pricing

@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "statcan/vector-data", "vectors": ["[]"]}'
+  -d '{"model": "statcan/vector-data", "vectors": ["v41690973"]}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('statcan/vector-data', {'vectors': ['[]']})
+result = SandBase().run('statcan/vector-data', {'vectors': ['v41690973']})
 print(result["outputs"])
 ```
 
@@ -40,7 +40,7 @@ import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("statcan/vector-data", {
   "vectors": [
-    "[]"
+    "v41690973"
   ]
 });
 console.log(result.outputs);
@@ -51,7 +51,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "statcan/vector-data", sandbase.Params{
-	"vectors": []any{"[]"},
+	"vectors": []any{"v41690973"},
 })
 ```
 
@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/statcan/vector-data` with the body ab
 
 ## Details
 
-Values of Statistics Canada series by vector id (v41690973 or 41690973; up to 50 per call): each series' table, coordinate, title, unit, scale and decimals with its latest_n periods (default 12) or a start_period/end_period range of data points. Unknown vectors are listed in missing; when none exist the call is not_found. WDS getSeriesInfoFromVector and getDataFromVectorsAndLatestNPeriods / getDataFromVectorByReferencePeriodRange.
+This API retrieves time series observations and metadata from Statistics Canada using specific vector identifiers. It accepts up to 50 vector IDs per request and returns metadata such as series titles, units, and frequencies alongside a specified number of recent periods or a custom date range.
 
-### When to use
+### Use cases
 
-When a vector id is already known (from table_data, a StatCan page or a citation), e.g. v41690973 for the all-items CPI in Canada.
+- Retrieve the latest monthly Consumer Price Index (CPI) figures using known vector v41690973.
+- Track historical values for a set of known economic indicators across a specific date range.
+- Monitor revisions and preliminary flags for specific macroeconomic series as updates are released.
+- Extract structured time series points for charting components when vector IDs are already known.
 
 ### Request
 
@@ -80,7 +83,7 @@ When a vector id is already known (from table_data, a StatCan page or a citation
 curl -X POST "https://api.sandbase.ai/v1/api/statcan/vector-data" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"vectors": ["[]"]}'
+  -d '{"latest_n": 3, "vectors": ["v41690973"]}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -96,7 +99,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -123,7 +126,7 @@ Example response published by the data provider, trimmed: lists keep their first
     }
   },
   "missing": [],
-  "observed_at_ms": 1792968968432,
+  "observed_at_ms": 1797263103107,
   "series": [
     {
       "coordinate": "2.2.0.0.0.0.0.0.0.0",
@@ -133,12 +136,12 @@ Example response published by the data provider, trimmed: lists keep their first
       "points": [
         {
           "confidential": false,
-          "ref_period": "2026-07-01",
+          "ref_period": "2026-09-01",
           "ref_period_end": null,
-          "release_time": "2026-08-17T08:30",
+          "release_time": "2026-10-19T08:30",
           "status": null,
           "symbol": null,
-          "value": 169.9
+          "value": 170
         }
       ],
       "product_id": 18100004,
@@ -158,8 +161,25 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `missing` | List of vector identifiers requested in the call that could not be found. |
+| `series[].table_id` | Identifier of the parent Statistics Canada data table formatted as digits separated by hyphens (e.g., '18-10-0004-01'). |
+| `series[].title_en` | Descriptive title of the time series in English. |
+| `series[].unit` | Measurement unit or base reference period for the series values (e.g., '2002=100'). |
+| `series[].frequency` | Reporting cadence for the series observations, such as 'Monthly'. |
+| `series[].points[].ref_period` | Observation date for the specific data point formatted as YYYY-MM-DD. |
+| `series[].points[].value` | Numeric measurement for the observation period. |
+| `series[].points[].release_time` | ISO 8601 timestamp indicating when Statistics Canada published this specific observation. |
+| `series[].points[].symbol` | Revision or preliminary indicator flag, such as 'p' for preliminary or 'r' for revised. |
+
 ### Notes
 
+- Accepts up to 50 vector IDs per call, provided as strings either with or without the leading 'v' prefix.
+- Specify either 'latest_n' (defaults to 12) to get recent points, or provide 'start_period' and optional 'end_period' using YYYY, YYYY-MM, or YYYY-MM-DD strings.
+- If you need to discover vector IDs associated with a specific data set first, query [statcan/table-data](/apis/statcan/table-data) or [statcan/table-metadata](/apis/statcan/table-metadata).
 - Data comes from Statistics Canada and is returned as the source publishes it.
 
 ### Pricing

@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "particle/advertising-company", "id": "<id>"}'
+  -d '{"model": "particle/advertising-company", "id": "nvidia"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('particle/advertising-company', {'id': '<id>'})
+result = SandBase().run('particle/advertising-company', {'id': 'nvidia'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("particle/advertising-company", {
-  "id": "<id>"
+  "id": "nvidia"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "particle/advertising-company", sandbase.Params{
-	"id": "<id>",
+	"id": "nvidia",
 })
 ```
 
@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/particle/advertising-company` with th
 
 ## Details
 
-One company as Particle holds it, returned directly: name, description, identifiers (slug, domain, ticker, CIK, QID) and profile links.
+The Particle Advertising Company API returns a single company record containing descriptive details, standard industry identifiers, and verified external web links. It accepts a company identifier such as an internal ID, domain name, or slug.
 
-### When to use
+### Use cases
 
-Use for the company record behind a sponsor, an entity or a companies/search hit. For its podcast advertising footprint use advertising/company/overview; for firmographics or funding, a company data provider is the better source.
+- Resolve a sponsor identifier from an ad campaign into a standardized company entity.
+- Map a company's web domain or slug to financial and knowledge base identifiers like CIK, ticker, and Wikidata QID.
+- Display company overview metadata including description, official logo, and social profile links.
+- Look up the underlying entity record corresponding to a search hit from the companies search endpoint.
 
 ### Request
 
@@ -75,7 +78,7 @@ Use for the company record behind a sponsor, an entity or a companies/search hit
 curl -X POST "https://api.sandbase.ai/v1/api/particle/advertising-company" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"id": "<id>"}'
+  -d '{"id": "nvidia"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,23 +91,68 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "id": "<id>",
-  "name": "<name>",
-  "description": "<description>",
-  "identifiers": {},
-  "external_links": [],
-  "image_url": "<image_url>",
-  "image_mode": "<image_mode>",
-  "updated_at": "<updated_at>"
+  "description": "Nvidia is a leading developer of graphics processing units. Traditionally, GPUs were used to enhance the experience on computing platforms, most notably in g...",
+  "external_links": [
+    {
+      "identifier": "nvidia.com",
+      "platform": {
+        "display_name": "Website Domain",
+        "name": "domain",
+        "type": "website"
+      },
+      "url": "https://nvidia.com"
+    }
+  ],
+  "id": "3CensCwu5G2oKCFgPrNf89",
+  "identifiers": {
+    "cik": "0001045810",
+    "domain": "nvidia.com",
+    "entity": {
+      "description": "AI company",
+      "id": "44RuOBDhphH",
+      "image_url": "https://cdn.particle.pro/url/media/kge/m/09rh_/4e39a3c9940a5674fa394aeccae839791424adc98086fd900be0de40735efc8e",
+      "name": "Nvidia",
+      "slug": "nvidia",
+      "type": {
+        "name": "Company",
+        "slug": "company"
+      },
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Nvidia"
+    },
+    "qid": "Q182477",
+    "ticker": "NVDA"
+  },
+  "image_url": "https://cdn.particle.pro/tickers/NVDA_icon.png",
+  "name": "Nvidia",
+  "slug": "nvidia",
+  "updated_at": "2026-09-06T07:23:35.752263Z"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `id` | The unique internal identifier string for the company. |
+| `name` | The official commercial name of the company. |
+| `slug` | The URL-safe string slug representing the company. |
+| `description` | A text summary describing the company and its primary business activities. |
+| `image_url` | The absolute URL pointing to the company's icon or logo image. |
+| `identifiers.cik` | The 10-digit Central Index Key assigned to the company by the SEC. |
+| `identifiers.ticker` | The stock ticker symbol associated with the company. |
+| `identifiers.qid` | The Wikidata entity identifier for the company. |
+| `external_links[].url` | The direct URL to the company's external profile, domain, or regulatory filing page. |
+| `updated_at` | The ISO 8601 UTC timestamp indicating when the company profile was last updated. |
+
 ### Notes
 
+- The required `id` parameter accepts a unique internal ID, domain name (e.g., `nvidia.com`), or company slug (e.g., `nvidia`).
+- This endpoint returns static entity data; to view ad spend and podcast campaign footprints, use [particle/advertising-company-overview](/apis/particle/advertising-company-overview).
+- To find an entity's slug or ID starting from free text, use [particle/companies-search](/apis/particle/companies-search).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

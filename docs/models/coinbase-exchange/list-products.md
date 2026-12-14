@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/coinbase-exchange/list-products` with
 
 ## Details
 
-List Coinbase Exchange trading pairs (`GET /products`) with client-side filters on base/quote currency, status and a free-text match, sorted by id and paged with limit/offset. Each product carries its increments, minimum funds, status and trading flags. This is the discovery step for every `product_id`.
+This API lists all trading pairs available on Coinbase Exchange along with their order book rules, tick increments, and trading statuses. It accepts optional filter parameters such as base currency, quote currency, trading status, a free-text search query, and pagination controls. Use this endpoint to discover valid market identifiers needed to query other market data endpoints.
 
-### When to use
+### Use cases
 
-Find the `product_id` (e.g. `BTC-USD`) for tickers, order books, trades and candles, or list every market quoted in a currency.
+- Look up valid product identifiers like BTC-USD to query ticker and order book endpoints.
+- Filter markets by quote currency to find all pairs denominated in EUR or USD.
+- Check order sizing rules like base increment, quote increment, and minimum market funds before placing trades.
+- Identify active versus delisted pairs by filtering on the trading status field.
 
 ### Request
 
@@ -137,8 +140,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of product records returned in the current page. |
+| `next_offset` | The offset value to pass into the next request to retrieve the subsequent page of results. |
+| `total_count` | The total number of products matching the applied filter criteria. |
+| `products[].id` | The unique product trading pair identifier, such as '1INCH-EUR'. |
+| `products[].base_increment` | The minimum order size unit for the base currency as a decimal string. |
+| `products[].quote_increment` | The smallest price tick size for the quote currency as a decimal string. |
+| `products[].min_market_funds` | The minimum order value required in quote currency funds to place a market order. |
+| `products[].status` | The operational state of the product, such as 'online' or 'delisted'. |
+| `products[].trading_disabled` | A boolean indicating whether active trading is currently suspended for this pair. |
+
 ### Notes
 
+- Use the returned `id` values with endpoints like [coinbase-exchange/get-ticker](/apis/coinbase-exchange/get-ticker) or [coinbase-exchange/get-order-book](/apis/coinbase-exchange/get-order-book).
+- Pagination uses `limit` and `offset`; supply the `next_offset` value from the response to fetch subsequent pages.
+- Set the `status` filter parameter to `all` to include inactive and delisted markets in the output.
 - Data comes from Coinbase Exchange and is returned as the source publishes it.
 
 ### Pricing

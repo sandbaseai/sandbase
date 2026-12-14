@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/claude-help/get-article` with the bod
 
 ## Details
 
-One Claude Help Center article as clean Markdown (the Markdown twin Intercom posts at the article URL plus `.md`) with metadata from the article's JSON twin: title, description, last-updated time, collection breadcrumb, an outline of headings with their page anchors, related articles and the locales it is translated into. Tables (plan limits, context windows, model availability) are kept as compact GitHub-flavored Markdown tables. `section` (heading text or `h_...` anchor) returns only that heading and its subsections; `max_chars` cuts the content. Accepts an article path, id or pasted URL in any of the 12 locales; an anchor in the URL selects that section. Unknown articles and sections are `not_found`.
+This API retrieves a single Claude Help Center article in Markdown format along with structured metadata such as breadcrumbs, section outlines, and translations. It requires an article identifier, path, or full URL, and optionally accepts section filters, locale codes, and character limits.
 
-### When to use
+### Use cases
 
-To read a Claude Help Center article: plan and billing rules, usage and length limits, account and data controls, Team and Enterprise administration, SSO and SCIM, Claude Code and connectors setup, release notes. Use `locale` to read the same article in another language.
+- Display full Claude documentation articles with preserved GitHub-flavored Markdown tables inside internal developer portals.
+- Fetch specific subheadings or policy limits, such as context window tables or billing terms, without retrieving the entire page.
+- Retrieve translated versions of support articles across different supported locales.
+- Integrate up-to-date Claude Team, Enterprise, and SSO administration guides into onboarding workflows.
 
 ### Request
 
@@ -75,7 +78,7 @@ To read a Claude Help Center article: plan and billing rules, usage and length l
 curl -X POST "https://api.sandbase.ai/v1/api/claude-help/get-article" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"path": "/en/articles/7996845-what-are-some-things-i-can-use-claude-for"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -92,7 +95,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -113,7 +116,7 @@ Example response published by the data provider, trimmed: lists keep their first
   "description": null,
   "locale": "en",
   "markdown_url": "https://support.claude.com/en/articles/7996845-what-are-some-things-i-can-use-claude-for.md",
-  "observed_at_ms": 1792694082321,
+  "observed_at_ms": 1797262537654,
   "outline": [],
   "related_articles": [
     {
@@ -130,8 +133,27 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `article_id` | The unique numeric identifier of the Help Center article as a string. |
+| `title` | The title of the article. |
+| `content` | The article body rendered as clean Markdown, preserving subheadings and tables. |
+| `chars` | The character count of the returned Markdown content. |
+| `truncated` | Boolean flag indicating whether the content was cut off by the `max_chars` parameter. |
+| `locale` | The language code of the returned article content, such as `en`. |
+| `available_locales[]` | List of language codes for which translations of this article exist. |
+| `breadcrumbs[].name` | The display name of a collection in the article's navigation hierarchy. |
+| `related_articles[].article_id` | The numeric ID string of a related support article. |
+| `updated_at` | The timestamp indicating when the article was last modified, formatted in ISO 8601 UTC. |
+
 ### Notes
 
+- You can specify an article using a path (`/en/articles/7996845`), a numeric ID (`7996845`), or a full URL (`https://support.claude.com/...`).
+- Target specific article sections by setting `section` to a heading string or anchor ID, or by including the anchor (`#h_...`) directly in the `path` or `url` parameter.
+- Use `max_chars` to truncate the returned Markdown body; when content is truncated, `truncated` is set to `true`.
+- To discover article identifiers or search for specific topics, use [claude-help/search-articles](/apis/claude-help/search-articles) or [claude-help/list-articles](/apis/claude-help/list-articles).
 - Data comes from Claude Help Center and is returned as the source publishes it.
 
 ### Pricing

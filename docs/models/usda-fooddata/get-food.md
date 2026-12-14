@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/usda-fooddata/get-food` with the body
 
 ## Details
 
-The complete FoodData Central record of one food by FDC id (GET /portal-data/external/{fdcId}, the web portal's own backend; also accepts a pasted fdc.nal.usda.gov/food-details/{fdcId}/... URL). Returns identity (data type, NDB number / FNDDS food code / GTIN-UPC, category, publication and change dates), every nutrient with its per-100 g value, unit, data points, min/max/median, derivation and source, portions with gram weights, nutrient conversion factors, ontology attributes (FoodOn, NCBI taxon), the Survey input foods, and for Branded foods the brand, ingredients, serving size and label nutrients. Section-header rows without a value (e.g. 'Proximates') and the per-sample laboratory analysis details of Foundation foods are not returned; `analyses` counts them. Missing optional fields are null. An unknown id is `not_found`.
+Returns the complete FoodData Central record for a single food item, including its full per-100 g nutrient profile, portion gram weights, and category metadata. The request requires either an FDC identifier or a USDA food details web URL.
 
-### When to use
+### Use cases
 
-After `search_foods` or `search_foods_by_nutrient` returned an FDC id, or when the user pastes a food-details URL.
+- Displaying the full nutrition facts panel and portion weight equivalents for a food selected from a search query.
+- Calculating dietary intake totals by multiplying 100 g nutrient values against portion gram weights.
+- Reviewing component survey input foods and recipe breakdowns for Survey (FNDDS) items.
+- Fetching structured nutrient data by extracting the food ID directly from a pasted USDA portal link.
 
 ### Request
 
@@ -72,7 +75,7 @@ After `search_foods` or `search_foods_by_nutrient` returned an FDC id, or when t
 curl -X POST "https://api.sandbase.ai/v1/api/usda-fooddata/get-food" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"fdc_id": 2705709}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -86,7 +89,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -132,7 +135,7 @@ Example response published by the data provider, trimmed: lists keep their first
       "value": 23.3
     }
   ],
-  "observed_at_ms": 1791014877628,
+  "observed_at_ms": 1797262635218,
   "portions": [
     {
       "amount": null,
@@ -163,8 +166,25 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `fdc_id` | Unique integer identifier for the food record in FoodData Central. |
+| `data_type` | Classification of the food dataset, such as "Survey (FNDDS)", "Foundation", or "Branded". |
+| `description` | The standard descriptive name of the food. |
+| `nutrients[].name` | Name of the nutrient, such as "Protein" or "Total lipid (fat)". |
+| `nutrients[].value` | Measured or calculated amount of the nutrient per 100 grams of food. |
+| `nutrients[].unit` | Unit of measurement for the nutrient value, such as "g" or "mg". |
+| `portions[].description` | Standard or household portion description, such as "1 slice" or "1 cup, shredded". |
+| `portions[].gram_weight` | Total weight in grams for the specified portion description. |
+| `survey.input_foods[].description` | Name of an underlying component food used to calculate the survey item's nutrient profile. |
+
 ### Notes
 
+- Provide either `fdc_id` or `url` in the request body; invalid or nonexistent IDs return a `not_found` error.
+- All values in `nutrients[]` are standardized per 100 grams; multiply these values by `portions[].gram_weight` divided by 100 to calculate nutrients for specific serving sizes.
+- To find IDs before calling this endpoint, use [usda-fooddata/search-foods](/apis/usda-fooddata/search-foods) or [usda-fooddata/search-foods-by-nutrient](/apis/usda-fooddata/search-foods-by-nutrient).
 - Data comes from USDA FoodData and is returned as the source publishes it.
 
 ### Pricing

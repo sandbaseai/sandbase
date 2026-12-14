@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "companies-house/insolvency", "company_number": "00445790"}'
+  -d '{"model": "companies-house/insolvency", "company_number": "03782379"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('companies-house/insolvency', {'company_number': '00445790'})
+result = SandBase().run('companies-house/insolvency', {'company_number': '03782379'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("companies-house/insolvency", {
-  "company_number": "00445790"
+  "company_number": "03782379"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "companies-house/insolvency", sandbase.Params{
-	"company_number": "00445790",
+	"company_number": "03782379",
 })
 ```
 
@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/companies-house/insolvency` with the 
 
 ## Details
 
-Read published insolvency cases for a company with an available insolvency page. An unavailable route is not evidence of no cases.
+This API retrieves published insolvency proceedings for a UK company, detailing liquidation cases, key filing dates, and appointed insolvency practitioners. It requires an eight-character company number with leading zeros and uppercase prefixes preserved.
 
-### When to use
+### Use cases
 
-Read published insolvency cases for a company with an available insolvency page. An unavailable route is not evidence of no cases.
+- Checking potential business partners or suppliers for compulsory liquidation and winding-up orders.
+- Extracting insolvency practitioner contact details to lodge creditor claims.
+- Auditing corporate distress history and petition dates during due diligence.
+- Tracking insolvency event milestones for high-risk accounts in credit monitoring workflows.
 
 ### Request
 
@@ -75,7 +78,7 @@ Read published insolvency cases for a company with an available insolvency page.
 curl -X POST "https://api.sandbase.ai/v1/api/companies-house/insolvency" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"company_number": "00445790"}'
+  -d '{"company_number": "03782379"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,14 +91,14 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "company_name": "CARILLION PLC",
   "company_number": "03782379",
   "count_summary": "1 Insolvency case",
-  "observed_at_ms": 1789834000000,
+  "observed_at_ms": 1797262183119,
   "records": [
     {
       "case_number": 1,
@@ -114,8 +117,26 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `company_name` | The official registered name of the company. |
+| `company_number` | The eight-character alphanumeric company registration identifier. |
+| `count_summary` | A brief text summary of the total number of insolvency cases recorded. |
+| `observed_at_ms` | Unix timestamp in milliseconds recording when the record was observed. |
+| `records[].case_number` | The sequential integer identifier for the insolvency case. |
+| `records[].description` | The case title describing the case number and insolvency procedure type. |
+| `records[].fields[].label` | The title of a case detail field, such as petition date or practitioner. |
+| `records[].fields[].value` | The text value or date associated with the case detail field. |
+| `returned` | The count of insolvency case records returned in this response. |
+| `state` | The search outcome status, such as "found". |
+
 ### Notes
 
+- The `company_number` parameter must match the eight-character pattern `^[A-Z0-9]{8}$`, maintaining uppercase letters and leading zeros.
+- An unavailable insolvency record or route does not guarantee the absence of insolvency proceedings.
+- To review broader corporate status or secured debts, check [Company Profile](/apis/companies-house/company) and [Charges](/apis/companies-house/charges).
 - Data comes from Companies House and is returned as the source publishes it.
 
 ### Pricing

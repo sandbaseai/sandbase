@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "npm/get-downloads", "packages": ["[]"]}'
+  -d '{"model": "npm/get-downloads", "packages": ["express", "react"]}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('npm/get-downloads', {'packages': ['[]']})
+result = SandBase().run('npm/get-downloads', {'packages': ['express', 'react']})
 print(result["outputs"])
 ```
 
@@ -40,7 +40,8 @@ import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("npm/get-downloads", {
   "packages": [
-    "[]"
+    "express",
+    "react"
   ]
 });
 console.log(result.outputs);
@@ -51,7 +52,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "npm/get-downloads", sandbase.Params{
-	"packages": []any{"[]"},
+	"packages": []any{"express", "react"},
 })
 ```
 
@@ -66,11 +67,14 @@ Same call via the path form: `POST /v1/api/npm/get-downloads` with the body abov
 
 ## Details
 
-Download counts for one or more packages over a period from npm's downloads API (`api.npmjs.org/downloads/point/{period}/{names}`). Unscoped names are fetched in one bulk request; scoped names (`@scope/name`) one request each, as the API requires. A package the API does not know is reported with null counts when several are asked, and as `not_found` when it is the only one.
+The npm Get Downloads API returns point download totals for one or more packages across a specified timeframe. It accepts a list of package names alongside standard relative periods or explicit date ranges.
 
-### When to use
+### Use cases
 
-Compare popularity of a few packages or get the weekly/monthly/yearly download total of one; use `get_download_range` for a daily series.
+- Compare the total weekly download counts between competing open-source libraries.
+- Track the monthly download volume of a specific package over time.
+- Evaluate package popularity metrics before adopting a new dependency.
+- Monitor total annual downloads across a suite of organizational packages.
 
 ### Request
 
@@ -78,7 +82,7 @@ Compare popularity of a few packages or get the weekly/monthly/yearly download t
 curl -X POST "https://api.sandbase.ai/v1/api/npm/get-downloads" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"packages": ["[]"]}'
+  -d '{"packages": ["express", "react"], "period": "last-week"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -92,18 +96,18 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "observed_at_ms": 1790282745703,
+  "observed_at_ms": 1797263144724,
   "period": "last-week",
   "results": [
     {
-      "downloads": 101489586,
-      "end": "2026-09-21",
+      "downloads": 226740757,
+      "end": "2026-12-13",
       "package": "express",
-      "start": "2026-09-15"
+      "start": "2026-12-07"
     }
   ],
   "source_urls": [
@@ -112,8 +116,25 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `observed_at_ms` | Unix timestamp in milliseconds representing when the data was retrieved. |
+| `period` | The period queried for the download counts, matching the requested relative preset or date range. |
+| `results[]` | List of download metrics returned for each requested package. |
+| `results[].downloads` | Total integer count of package downloads recorded over the specified date window. |
+| `results[].end` | The end date of the measured download window in YYYY-MM-DD format. |
+| `results[].package` | The name of the npm package corresponding to the download count. |
+| `results[].start` | The start date of the measured download window in YYYY-MM-DD format. |
+| `source_urls[]` | List of upstream npm API endpoints queried to construct the response. |
+
 ### Notes
 
+- Accepts between 1 and 128 package names, supporting both unscoped and scoped (`@scope/name`) formats.
+- The `period` parameter accepts preset strings (`last-day`, `last-week`, `last-month`, `last-year`), a single `YYYY-MM-DD` date, or a `YYYY-MM-DD:YYYY-MM-DD` range capped at 18 months.
+- Download numbers lag behind the current day by 1 to 3 days, and unrecognized packages return null download counts or a `not_found` status.
+- For day-by-day download breakdowns rather than aggregated totals, use [npm/get-download-range](/apis/npm/get-download-range).
 - Data comes from npm and is returned as the source publishes it.
 
 ### Pricing

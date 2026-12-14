@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/prices-splits` with the bod
 
 ## Details
 
-Every historical split and stock dividend.
+This endpoint returns a historical list of stock splits and stock dividends for a specified company. Requests require an identifier such as `companyKey`, `fscl`, a `ticker` with `exchange`, or security identifiers like `cik`, `isin`, `cusip`, or `figi`.
 
-### When to use
+### Use cases
 
-Call to explain a discontinuity, or to reconcile against a price series from elsewhere that is not split-adjusted. The series returned by prices/daily already is, so this is not needed to correct it.
+- Identify corporate actions responsible for abrupt price drops in unadjusted historical share series.
+- Reconcile raw trade records against unadjusted price feeds from third-party sources.
+- Calculate historical share quantities held before and after corporate restructuring events.
+- Audit portfolio share distributions across historical stock dividend execution dates.
 
 ### Request
 
@@ -78,7 +81,7 @@ Call to explain a discontinuity, or to reconcile against a price series from els
 curl -X POST "https://api.sandbase.ai/v1/api/fiscal-ai/prices-splits" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"companyKey": "NASDAQ_AAPL"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -98,23 +101,37 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 [
   {
-    "announceDate": "<announceDate>",
-    "recordDate": "<recordDate>",
-    "exDate": "<exDate>",
-    "payDate": "<payDate>",
-    "splitType": "<splitType>",
-    "rate": 0
+    "announceDate": "2020-07-30",
+    "exDate": "2020-08-31",
+    "payDate": null,
+    "rate": 4,
+    "recordDate": "2020-08-24",
+    "splitType": "Stock Split"
   }
 ]
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `[].announceDate` | The date the company announced the split or stock dividend, formatted as YYYY-MM-DD, or null if unrecorded. |
+| `[].exDate` | The ex-date on or after which the stock trades at the new split-adjusted price, formatted as YYYY-MM-DD. |
+| `[].payDate` | The distribution date when split shares were issued to shareholders, formatted as YYYY-MM-DD, or null if unavailable. |
+| `[].rate` | The split multiplier factor, such as 4 for a 4-for-1 forward stock split. |
+| `[].recordDate` | The date determining which registered shareholders are eligible to receive split shares, formatted as YYYY-MM-DD. |
+| `[].splitType` | The classification of the corporate action, such as 'Stock Split'. |
+
 ### Notes
 
+- Historical price data returned by [fiscal-ai/prices-daily](/apis/fiscal-ai/prices-daily) is already split-adjusted, so this endpoint is not needed to adjust prices from that feed.
+- Identification requires at least one parameter; `fscl` persists across ticker changes and corporate renamings, while `companyKey` joins the exchange code and ticker with an underscore.
+- The endpoint returns an empty array if the requested company has no recorded stock splits or stock dividends.
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

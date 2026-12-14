@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/nvd/cve` with the body above minus `m
 
 ## Details
 
-One CVE record from NIST's National Vulnerability Database by CVE id or NVD detail-page URL: English description, NVD status, publication and modification dates, every CVSS v4.0/v3.1/v3.0/v2 metric with a headline score, CWE weaknesses, all CPE applicability matches with version ranges, the CISA Known Exploited Vulnerabilities (KEV) flag with date added, due date and required action, and all references with tags. Carries NVD's required notice.
+This API retrieves a single vulnerability record from the National Vulnerability Database using either a standard CVE identifier or an NVD detail page URL. The returned payload contains detailed severity metrics, associated CWE weaknesses, affected Common Platform Enumeration (CPE) configurations, references, and CISA Known Exploited Vulnerabilities (KEV) data. An optional NVD API key can be supplied to increase downstream request throughput.
 
-### When to use
+### Use cases
 
-You have a CVE id (CVE-2021-44228) or an nvd.nist.gov/vuln/detail URL and need its severity, weakness, affected products, exploitation status or advisories.
+- Look up headline CVSS scores and vector strings to prioritize patch management workflows.
+- Check whether a reported vulnerability is tracked in the CISA KEV catalog along with required remediation deadlines.
+- Evaluate software dependencies against vulnerable CPE match criteria and version ranges.
+- Retrieve official vendor advisories and technical exploit links associated with a specific CVE.
 
 ### Request
 
@@ -73,7 +76,7 @@ You have a CVE id (CVE-2021-44228) or an nvd.nist.gov/vuln/detail URL and need i
 curl -X POST "https://api.sandbase.ai/v1/api/nvd/cve" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"cve_id": "CVE-2025-0282"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,7 +91,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -164,14 +167,32 @@ Example response published by the data provider, trimmed: lists keep their first
     "status": "Analyzed"
   },
   "notice": "This product uses the NVD API but is not endorsed or certified by the NVD.",
-  "nvd_timestamp": "2026-10-08T01:25:05.420",
-  "observed_at_ms": 1791423210641,
+  "nvd_timestamp": "2026-12-14T15:45:30.199",
+  "observed_at_ms": 1797263130223,
   "source_url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2025-0282"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `cve.cve_id` | The standard vulnerability identifier, formatted as CVE-YYYY-NNNN. |
+| `cve.status` | The current processing status assigned by NVD, such as Analyzed. |
+| `cve.cvss.base_score` | The primary CVSS baseline severity score on a numerical scale from 0.0 to 10.0. |
+| `cve.cvss.vector` | The standardized CVSS vector string defining component metrics. |
+| `cve.cwes[].cwe_id` | The Common Weakness Enumeration identifier assigned to this vulnerability, such as CWE-121. |
+| `cve.cpe_matches[].criteria` | The CPE 2.3 URI string identifying affected hardware, operating systems, or application packages. |
+| `cve.in_kev` | A boolean indicating whether the vulnerability is listed in CISA's Known Exploited Vulnerabilities catalog. |
+| `cve.kev.action_due` | The remediation due date for federal agencies under CISA KEV requirements, in YYYY-MM-DD format. |
+| `cve.references[].url` | An external link to an advisory, exploit documentation, or security announcement. |
+| `cve.published` | The initial publication timestamp of the vulnerability in ISO 8601 format. |
+
 ### Notes
 
+- You must provide either `cve_id` or `url`, as the two input parameters are mutually exclusive.
+- Supplying an `api_key_param` increases upstream NVD rate limits from 5 requests to 50 requests per 30 seconds.
+- To discover vulnerability identifiers across broader criteria rather than fetching an individual record, use [nvd/search](/apis/nvd/search) or check [nvd/recent](/apis/nvd/recent).
 - Data comes from NVD and is returned as the source publishes it.
 
 ### Pricing

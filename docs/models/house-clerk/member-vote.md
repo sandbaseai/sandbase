@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "house-clerk/member-vote", "bioguide_id": "O000172", "congress": 101, "roll": 10, "session_param": 2}'
+  -d '{"model": "house-clerk/member-vote", "bioguide_id": "O000172", "congress": 119, "roll": 145, "session_param": 1}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('house-clerk/member-vote', {'bioguide_id': 'O000172', 'congress': 101, 'roll': 10, 'session_param': 2})
+result = SandBase().run('house-clerk/member-vote', {'bioguide_id': 'O000172', 'congress': 119, 'roll': 145, 'session_param': 1})
 print(result["outputs"])
 ```
 
@@ -40,9 +40,9 @@ import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("house-clerk/member-vote", {
   "bioguide_id": "O000172",
-  "congress": 101,
-  "roll": 10,
-  "session_param": 2
+  "congress": 119,
+  "roll": 145,
+  "session_param": 1
 });
 console.log(result.outputs);
 ```
@@ -53,9 +53,9 @@ console.log(result.outputs);
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "house-clerk/member-vote", sandbase.Params{
 	"bioguide_id": "O000172",
-	"congress": 101,
-	"roll": 10,
-	"session_param": 2,
+	"congress": 119,
+	"roll": 145,
+	"session_param": 1,
 })
 ```
 
@@ -72,11 +72,14 @@ Same call via the path form: `POST /v1/api/house-clerk/member-vote` with the bod
 
 ## Details
 
-How one House member, identified by Bioguide ID, voted on a given roll call (congress, session, roll call number), with the vote's question, legislation, type, result, date and totals. Read from the same roll call XML as `vote`.
+This API retrieves how an individual U.S. House representative voted on a specific roll call vote, along with the overall vote outcome and vote totals. It requires the member's Bioguide ID, the Congress number, session number, and roll call number.
 
-### When to use
+### Use cases
 
-Answering 'how did member X vote on roll call N of session S of the Cth Congress'.
+- Checking whether a specific representative voted for or against a key legislative bill.
+- Displaying an individual lawmaker's vote on an issue tracker or constituent scorecard.
+- Auditing whether a member was present or not voting during a particular roll call.
+- Comparing an individual member's recorded vote against the aggregate chamber result.
 
 ### Request
 
@@ -84,7 +87,7 @@ Answering 'how did member X vote on roll call N of session S of the Cth Congress
 curl -X POST "https://api.sandbase.ai/v1/api/house-clerk/member-vote" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"bioguide_id": "O000172", "congress": 101, "roll": 10, "session_param": 2}'
+  -d '{"bioguide_id": "O000172", "congress": 119, "roll": 145, "session_param": 1}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -100,7 +103,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -119,7 +122,7 @@ Example response published by the data provider, trimmed: lists keep their first
     "state": "NY",
     "vote": "Nay"
   },
-  "observed_at_ms": 1791767769539,
+  "observed_at_ms": 1797262503745,
   "page_url": "https://clerk.house.gov/Votes/2025145",
   "question": "On Passage",
   "result": "Passed",
@@ -139,8 +142,24 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `member.vote` | The vote position cast by the specified member, such as 'Yea', 'Nay', or 'Not Voting'. |
+| `member.bioguide_id` | The unique Biographical Directory of Congress identifier for the representative. |
+| `question` | The formal question or procedural motion acted upon, such as 'On Passage'. |
+| `result` | The final outcome of the roll call vote, such as 'Passed'. |
+| `bill_number` | The bill identifier associated with the roll call vote, such as 'HR1'. |
+| `date` | The calendar date when the vote took place, formatted as YYYY-MM-DD. |
+| `totals.yea` | The total number of affirmative votes cast across the full chamber. |
+| `totals.nay` | The total number of negative votes cast across the full chamber. |
+
 ### Notes
 
+- The bioguide_id parameter is case-insensitive and requires one letter followed by six digits (for example, 'O000172').
+- To view the complete voting roster for an entire roll call, call [house-clerk/vote](/apis/house-clerk/vote).
+- To view multiple roll call votes cast by the same lawmaker, query [house-clerk/member-votes](/apis/house-clerk/member-votes).
 - Data comes from House Clerk and is returned as the source publishes it.
 
 ### Pricing

@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/kickstarter/get-project-stats` with t
 
 ## Details
 
-Live funding counters the project page polls (GET /projects/{creator}/{slug}/stats.json?v=1, CDN-cached for 5 s): state, backers_count, pledged (project currency), comments_count. ~170 bytes; the cheapest way to track a campaign's progress. Unknown projects are `not_found`.
+This API returns real-time funding statistics and status indicators for a specific Kickstarter campaign, including current pledged amounts, backer counts, and comment totals. It requires either a full campaign `url` or both the `creator` and `slug` path identifiers.
 
-### When to use
+### Use cases
 
-Refresh backers and pledged totals for a known project without re-reading the full page.
+- Polling pledged totals and backer counts at short intervals during an active campaign.
+- Updating high-level dashboard metrics for tracked projects without fetching full campaign details.
+- Detecting when a project changes state, such as transitioning to successful or ended.
+- Monitoring community activity velocity by tracking changes in comment counts over time.
 
 ### Request
 
@@ -73,7 +76,7 @@ Refresh backers and pledged totals for a known project without re-reading the fu
 curl -X POST "https://api.sandbase.ai/v1/api/kickstarter/get-project-stats" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"creator": "crowdgames", "slug": "city-of-the-great-machine-rl"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,14 +91,14 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "backers_count": 2306,
   "comments_count": 1457,
   "comments_for_display_count": 482,
-  "observed_at_ms": 1791175243067,
+  "observed_at_ms": 1797263154533,
   "pledged": 164859,
   "project_id": 543943974,
   "project_url": "https://www.kickstarter.com/projects/crowdgames/city-of-the-great-machine-rl",
@@ -105,8 +108,25 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `backers_count` | Total number of users who have pledged money to the campaign. |
+| `comments_count` | Total number of comments left on the campaign, including replies. |
+| `comments_for_display_count` | Number of top-level or visible comments displayed directly on the campaign page. |
+| `observed_at_ms` | Unix timestamp in milliseconds recording when the project metrics were observed. |
+| `pledged` | Total amount of funds committed to the project, expressed as an integer in the project's native currency. |
+| `project_id` | Unique numeric identifier for the project. |
+| `project_url` | Canonical web address of the project on Kickstarter. |
+| `state` | Current status of the project, such as 'successful', 'live', or 'failed'. |
+| `state_changed_at` | Unix timestamp in seconds recording when the campaign last transitioned states. |
+
 ### Notes
 
+- You can target a project by providing either a complete `url` or both the `creator` and `slug` parameters.
+- Requests for unknown or deleted campaigns return a `not_found` error response.
+- For complete project metadata, reward tiers, and creator details, use [kickstarter/get-project](/apis/kickstarter/get-project).
 - Data comes from Kickstarter and is returned as the source publishes it.
 
 ### Pricing

@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/fca-register/search-funds` with the b
 
 ## Details
 
-Search funds / collective investment schemes (ShPo_LEX_Reg_SearchController.getProducts) by name or product reference number. The register returns every match at once; `page`/`page_size` slice that list (default 20 rows). No match is a successful empty result (total 0).
+This API searches the UK Financial Conduct Authority (FCA) Register for collective investment schemes and funds using a name or Product Reference Number (PRN). It returns a paginated list of matching fund records along with total hit counts. Requests require a search query string and accept optional pagination parameters.
 
-### When to use
+### Use cases
 
-You know (part of) a fund or umbrella name or a PRN and need its status, structure or the `fund_id` that get_fund takes.
+- Verify whether a marketed collective investment scheme holds active authorization on the FCA Register.
+- Resolve a fund name or Product Reference Number to its identifier for detailed lookup in fca-register/get-fund.
+- Search for umbrella fund structures and sub-funds matching a given name keyword.
+- Audit fund product references against official regulatory registration records.
 
 ### Request
 
@@ -107,8 +110,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of fund records returned in the current response slice. |
+| `next_page` | The index number of the subsequent page, or null if no further pages exist. |
+| `observed_at_ms` | Unix epoch timestamp in milliseconds recording when the register response was captured. |
+| `page` | The 1-based index of the current page slice. |
+| `page_size` | The maximum number of fund rows configured for the response page. |
+| `query` | The raw search string or Product Reference Number submitted in the request. |
+| `results` | An array containing matching fund and collective investment scheme records. |
+| `total` | The total number of funds matching the search criteria across all pages. |
+
 ### Notes
 
+- The query parameter matches fund names and Product Reference Numbers (PRNs) case-insensitively.
+- Searches with no matching register records return an HTTP 200 response with a total of 0 and an empty results array.
+- Pagination uses 1-based indexing for page and defaults to 20 records per slice via page_size.
+- Use the fund identifiers found in search results to retrieve detailed fund information via [fca-register/get-fund](/apis/fca-register/get-fund).
 - Data comes from FCA Register and is returned as the source publishes it.
 
 ### Pricing

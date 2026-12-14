@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "adyntel/google-keywords", "company_domain": "tesla"}'
+  -d '{"model": "adyntel/google-keywords", "company_domain": "nike.com"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('adyntel/google-keywords', {'company_domain': 'tesla'})
+result = SandBase().run('adyntel/google-keywords', {'company_domain': 'nike.com'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("adyntel/google-keywords", {
-  "company_domain": "tesla"
+  "company_domain": "nike.com"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "adyntel/google-keywords", sandbase.Params{
-	"company_domain": "tesla",
+	"company_domain": "nike.com",
 })
 ```
 
@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/adyntel/google-keywords` with the bod
 
 ## Details
 
-One overview. organic and paid hold counts, traffic, and, for paid, estimated budget and CPC. The percentage objects split those counts.
+This API returns an aggregated overview of Google Search keyword metrics for a specific domain, broken down into organic and paid search performance. Responses include total keyword counts, estimated traffic, position bracket distributions, and estimated advertising spend and cost-per-click for paid keywords. Requests require a target company domain, with optional settings for language and result limits.
 
-### When to use
+### Use cases
 
-Compare paid and organic keyword counts, traffic, budget, and CPC for one domain. 10 credits when the overview comes back. HTTP 204 costs nothing. The page size is 1.
+- Compare a domain's organic search traffic volume directly against its paid search traffic.
+- Monitor ranking volatility by tracking counts of new, rising, and falling search keywords.
+- Estimate a competitor's Google Search advertising spend and average cost-per-click.
+- Evaluate what percentage of a domain's search presence occupies top positions versus lower result tiers.
 
 ### Request
 
@@ -77,7 +80,7 @@ Compare paid and organic keyword counts, traffic, budget, and CPC for one domain
 curl -X POST "https://api.sandbase.ai/v1/api/adyntel/google-keywords" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"company_domain": "tesla"}'
+  -d '{"company_domain": "nike.com"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -92,19 +95,111 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "organic": {},
-  "organic_percentages": {},
-  "paid": {},
-  "paid_percentages": {}
+  "organic": {
+    "count": 1743110,
+    "estimated_traffic": 39211236,
+    "is_down": 362140,
+    "is_lost": 0,
+    "is_new": 856538,
+    "is_up": 321458,
+    "pos_1": 469907,
+    "pos_11_20": 290028,
+    "pos_21_30": 190530,
+    "pos_2_3": 193770,
+    "pos_31_40": 116966,
+    "pos_41_50": 64192,
+    "pos_4_10": 323730,
+    "pos_51_60": 34357,
+    "pos_61_70": 21560,
+    "pos_71_80": 16696,
+    "pos_81_90": 12993,
+    "pos_91_100": 8381
+  },
+  "organic_percentages": {
+    "is_down": 20.78,
+    "is_lost": 0,
+    "is_new": 49.14,
+    "is_up": 18.44,
+    "pos_1": 26.96,
+    "pos_11_20": 16.64,
+    "pos_21_30": 10.93,
+    "pos_2_3": 11.12,
+    "pos_31_40": 6.71,
+    "pos_41_50": 3.68,
+    "pos_4_10": 18.57,
+    "pos_51_60": 1.97,
+    "pos_61_70": 1.24,
+    "pos_71_80": 0.96,
+    "pos_81_90": 0.75,
+    "pos_91_100": 0.48
+  },
+  "paid": {
+    "count": 552,
+    "estimated_ad_budget": 57824,
+    "estimated_avg_cpc": 0.29,
+    "estimated_traffic": 201943,
+    "is_down": 5,
+    "is_lost": 0,
+    "is_new": 542,
+    "is_up": 4,
+    "pos_1": 516,
+    "pos_11_20": 0,
+    "pos_21_30": 0,
+    "pos_2_3": 32,
+    "pos_31_40": 0,
+    "pos_41_50": 0,
+    "pos_4_10": 4,
+    "pos_51_60": 0,
+    "pos_61_70": 0,
+    "pos_71_80": 0,
+    "pos_81_90": 0,
+    "pos_91_100": 0
+  },
+  "paid_percentages": {
+    "is_down": 0.91,
+    "is_lost": 0,
+    "is_new": 98.19,
+    "is_up": 0.72,
+    "pos_1": 93.48,
+    "pos_11_20": 0,
+    "pos_21_30": 0,
+    "pos_2_3": 5.8,
+    "pos_31_40": 0,
+    "pos_41_50": 0,
+    "pos_4_10": 0.72,
+    "pos_51_60": 0,
+    "pos_61_70": 0,
+    "pos_71_80": 0,
+    "pos_81_90": 0,
+    "pos_91_100": 0
+  }
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `organic.count` | Total count of organic search keywords for which the domain ranks. |
+| `organic.estimated_traffic` | Estimated total search visits generated by the domain's organic keyword rankings. |
+| `organic.pos_1` | Number of organic search keywords where the domain holds the first position. |
+| `organic_percentages.is_new` | Percentage of the domain's organic keywords that are newly detected. |
+| `paid.count` | Total count of keywords targeted by the domain through paid search ads. |
+| `paid.estimated_ad_budget` | Estimated total advertising spend allocated to paid search campaigns. |
+| `paid.estimated_avg_cpc` | Estimated average cost per click for paid search placements. |
+| `paid.estimated_traffic` | Estimated search visits generated from the domain's paid Google ads. |
+| `paid_percentages.pos_1` | Percentage of paid search ads that appear in the top ad position. |
+
 ### Notes
 
+- Pass a clean domain hostname in company_domain without protocol prefixes or URL paths (for example, nike.com).
+- The limit parameter only accepts the value 1, as the endpoint produces a single overview record per domain.
+- The API returns HTTP 204 if no keyword tracking data exists for the requested domain.
+- To review specific ad creatives and campaign copy, use [adyntel/google-ads](/apis/adyntel/google-ads).
 - Data comes from Adyntel and is returned as the source publishes it.
 
 ### Pricing

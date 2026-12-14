@@ -67,11 +67,14 @@ Same call via the path form: `POST /v1/api/fda/devices-pma-approvals` with the b
 
 ## Details
 
-Search FDA's premarket approval (PMA) database through openFDA: originals and supplements with PMA and supplement number, applicant, trade and generic name, product code, device class, advisory committee, supplement type and reason, dates received and decided, decision code and the approval order statement. Newest decision first.
+This API retrieves FDA Premarket Approval (PMA) records for Class III medical devices, covering original approvals and post-approval supplements. Users can query the database using parameters such as PMA number, applicant name, FDA product code, device keywords, and decision date ranges. Results are sorted with the most recent regulatory decisions first.
 
-### When to use
+### Use cases
 
-Class III device approvals: a PMA's supplement history (pma_number P160048), PMA approvals for a device, applicant or product code in a period, or what a supplement changed. Use device_clearances for 510(k)s, device_classifications for what a product code is, device_udi for marketed versions and models, and device_events for reports on a device.
+- Track the full regulatory supplement history and manufacturing changes for an approved PMA number.
+- Monitor newly approved Class III medical devices across specific FDA advisory committees or product codes.
+- Review applicant-specific PMA portfolios and approval timelines over a specified date range.
+- Identify approved modifications to device labeling, shelf-life, or components via approval order statements.
 
 ### Request
 
@@ -142,8 +145,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `approvals[]` | List of matching PMA approval and supplement records. |
+| `approvals[].pma_number` | Base premarket approval tracking identifier assigned by the FDA, such as P210007. |
+| `approvals[].supplement_number` | Supplement tracking identifier for modifications following the original approval, such as S009. |
+| `approvals[].trade_name` | Commercial trade name of the approved device. |
+| `approvals[].applicant` | Company or entity holding the device premarket approval. |
+| `approvals[].product_code` | Three-letter FDA product code classifying the device type, such as QPY or LMH. |
+| `approvals[].decision_date` | FDA action date formatted as YYYY-MM-DD. |
+| `approvals[].approval_order_statement` | Summary statement describing the specific scope or modification approved in the filing. |
+| `next_skip` | Offset integer to pass into the skip parameter for fetching the next page of records. |
+| `total_matching` | Total count of records satisfying the query criteria across all pages. |
+
 ### Notes
 
+- Filter queries to original applications or post-approval changes using the `submission` parameter set to either `original` or `supplement`.
+- Date filters (`decided_from` and `decided_to`) require the `YYYY-MM-DD` format, and PMA numbers accept base IDs like `P160048` or full supplement codes like `P160048/S031`.
+- To look up 510(k) clearances rather than Class III PMAs, use [fda/records-device-clearances](/apis/fda/records-device-clearances), or look up device adverse events using [fda/adverse-events-device-events](/apis/fda/adverse-events-device-events).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

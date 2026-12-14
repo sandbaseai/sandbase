@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/coinbase-exchange/list-currencies` wi
 
 ## Details
 
-Currencies known to Coinbase Exchange (`GET /currencies`, ~500 crypto and fiat) with client-side filters on type, status and a free-text match on id or name, sorted by id and paged. Rows carry status, precision, default network and network count; `get_currency` has the networks.
+Returns a paginated list of all cryptocurrency and fiat currencies known to Coinbase Exchange, along with their status, precision limits, and network details. Requests accept optional parameters to filter by status, currency type, or a free-text search string across currency names and identifiers.
 
-### When to use
+### Use cases
 
-Find a currency id, or list every online crypto or fiat currency.
+- Look up a specific currency ID by searching its name or ticker symbol.
+- Filter and retrieve all currently active crypto assets supported on the exchange.
+- Retrieve minimum order sizes and maximum precision constraints for transaction validation.
+- Inspect default blockchain networks and total supported network counts for supported assets.
 
 ### Request
 
@@ -126,8 +129,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | Number of currency records returned in the current response page. |
+| `total_count` | Total number of currencies matching the query criteria across all pages. |
+| `next_offset` | The offset value to provide in the subsequent request to retrieve the next page of results, or null if no further pages exist. |
+| `observed_at_ms` | Unix timestamp in milliseconds when the currency snapshot was retrieved. |
+| `currencies[].id` | Unique currency identifier code, such as '1INCH' or 'BTC'. |
+| `currencies[].name` | Full name of the currency. |
+| `currencies[].status` | Current operational status of the currency on the exchange, such as 'online'. |
+| `currencies[].type` | Asset classification, such as 'crypto' or 'fiat'. |
+| `currencies[].max_precision` | Smallest fractional increment permitted for quotes and balances, represented as a decimal string. |
+| `currencies[].default_network` | The default blockchain network used for transfer and settlement, such as 'ethereum'. |
+
 ### Notes
 
+- Pagination uses `limit` and `offset`; supply the `next_offset` value from the response into the next request's `offset` parameter to fetch subsequent pages.
+- The `query` parameter performs a case-insensitive substring match on `id`, `name`, and `display_name`.
+- To inspect the complete breakdown of supported blockchain networks for a specific asset, use [coinbase-exchange/get-currency](/apis/coinbase-exchange/get-currency).
 - Data comes from Coinbase Exchange and is returned as the source publishes it.
 
 ### Pricing

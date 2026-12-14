@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "particle/podcasts-show-external-links", "id": "<id>"}'
+  -d '{"model": "particle/podcasts-show-external-links", "id": "the-daily"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('particle/podcasts-show-external-links', {'id': '<id>'})
+result = SandBase().run('particle/podcasts-show-external-links', {'id': 'the-daily'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("particle/podcasts-show-external-links", {
-  "id": "<id>"
+  "id": "the-daily"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "particle/podcasts-show-external-links", sandbase.Params{
-	"id": "<id>",
+	"id": "the-daily",
 })
 ```
 
@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/particle/podcasts-show-external-links
 
 ## Details
 
-Every third-party presence of the show: directories (Apple Podcasts, Spotify), social profiles, video channels and the website, each with its platform-native id and resolved URL.
+The Particle Podcasts Show External Links API returns third-party links, directory identifiers, and social channels associated with a given podcast. It requires a podcast identifier, which can be an official slug, a Particle ID, or an Apple collection ID. Optional parameters allow paging through results and limiting result counts.
 
-### When to use
+### Use cases
 
-Use to get a show's Apple, Spotify or YouTube ids and links, its social handles, or its website. The reverse direction, platform id to show, is podcasts/lookup.
+- Retrieve direct streaming links for platforms like Apple Podcasts, Spotify, and Amazon Music to embed on a show page.
+- Collect platform-native IDs across directories to map podcast listings to external catalog databases.
+- Extract official social profile handles and websites associated with a podcast.
+- Resolve a show's external platform listings before querying other third-party APIs.
 
 ### Request
 
@@ -77,7 +80,7 @@ Use to get a show's Apple, Spotify or YouTube ids and links, its social handles,
 curl -X POST "https://api.sandbase.ai/v1/api/particle/podcasts-show-external-links" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"id": "<id>"}'
+  -d '{"id": "the-daily"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -92,23 +95,42 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": [
     {
-      "platform": {},
-      "identifier": "<identifier>",
-      "url": "<url>",
-      "attributes": []
+      "identifier": "65957f22-45da-431f-8090-83fae75e505a",
+      "platform": {
+        "display_name": "Amazon Music",
+        "name": "amazon_music",
+        "type": "music_service"
+      },
+      "url": "https://music.amazon.com/podcasts/65957f22-45da-431f-8090-83fae75e505a"
     }
-  ]
+  ],
+  "has_more": false
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data[]` | List of external profile, directory, and streaming platform records for the podcast. |
+| `data[].identifier` | The platform-specific unique identifier or ID string for the podcast on that service. |
+| `data[].platform.display_name` | Human-readable label of the destination platform, such as 'Apple Podcasts' or 'Amazon Music'. |
+| `data[].platform.name` | Machine-readable platform key, such as 'apple' or 'amazon_music'. |
+| `data[].platform.type` | Category classification for the destination service, such as 'podcast_directory' or 'music_service'. |
+| `data[].url` | Fully resolved web URL pointing to the show's profile or listing on the external platform. |
+| `has_more` | Boolean flag indicating whether additional pages of external links are available. |
+
 ### Notes
 
+- The 'id' parameter accepts a verified slug, Particle ID, or numeric Apple collection ID; manually constructed slugs return a 404.
+- Pagination is handled via an opaque 'cursor' string along with an optional 'limit' integer.
+- To resolve a third-party directory ID back into a podcast record, use [particle/podcasts-lookup](/apis/particle/podcasts-lookup).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

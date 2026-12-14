@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/sam-gov/exclusions-get` with the body
 
 ## Details
 
-One exclusion by SAM Number (the UUID in the extract's `SAM Number` column, served by SAM.gov's view-exclusion-details service), or every exclusion of a UEI or CAGE code (the v4 exclusions API, with the SAM Number resolved through the UI exclusion index). Same record shape as exclusions_list; the `source` field says which service answered.
+This endpoint returns SAM.gov federal exclusion records for an individual, firm, or entity. Requests accept a single identifier: a 36-character exclusion SAM Number UUID, a 12-character Unique Entity Identifier (`uei_sam`), or a 5-character CAGE code (`cage_code`). When queried by UEI or CAGE code, the endpoint returns every exclusion record tied to that identifier.
 
-### When to use
+### Use cases
 
-Look up one exclusion record, or check whether a registrant is excluded.
+- Verify whether a prospective contractor with a known UEI or CAGE code has active federal debarments.
+- Retrieve complete case details, including excluding agency and cause treatment codes, using an exclusion UUID.
+- Check whether an active exclusion has a scheduled end date or is marked as indefinite.
+- Inspect the physical address and agency contact information associated with a specific debarment record.
 
 ### Request
 
@@ -73,7 +76,7 @@ Look up one exclusion record, or check whether a registrant is excluded.
 curl -X POST "https://api.sandbase.ai/v1/api/sam-gov/exclusions-get" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"sam_number": "bf32fd84-e837-4758-a315-4457e3ff5a15"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,7 +91,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -126,9 +129,9 @@ Example response published by the data provider, trimmed: lists keep their first
       "npi": "NA",
       "open_data_flag": null,
       "prefix": null,
-      "publication_id": "view-exclusion-details/v3:2026-10-18",
+      "publication_id": "view-exclusion-details/v3:2026-12-14",
       "record_status": "Active",
-      "retrieved_at": "2026-10-18T22:35:02Z",
+      "retrieved_at": "2026-12-14T15:30:58Z",
       "row_number": null,
       "sam_number": "bf32fd84-e837-4758-a315-4457e3ff5a15",
       "source": "view_exclusion_details_v3",
@@ -141,13 +144,30 @@ Example response published by the data provider, trimmed: lists keep their first
     }
   ],
   "requested": "bf32fd84-e837-4758-a315-4457e3ff5a15",
-  "retrieved_at": "2026-10-18T22:35:02Z",
+  "retrieved_at": "2026-12-14T15:30:58Z",
   "source_url": "https://sam.gov/api/prod/view-exclusion-details/v3/api/exclusion/bf32fd84-e837-4758-a315-4457e3ff5a15"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The total number of exclusion records returned for the requested identifier. |
+| `records[].sam_number` | The UUID uniquely identifying the exclusion record in SAM.gov. |
+| `records[].name` | The legal name of the excluded firm or individual. |
+| `records[].classification` | The category of the excluded party, such as "Firm", "Individual", or "Special Entity Designation". |
+| `records[].record_status` | The current state of the exclusion, such as "Active" or "Inactive". |
+| `records[].exclusion_type` | The formal administrative classification of the action, such as "Ineligible (Proceedings Complete)". |
+| `records[].excluding_agency_name` | The federal department or agency responsible for issuing the exclusion. |
+| `records[].active_date` | The date the exclusion took effect, formatted as YYYY-MM-DD. |
+| `records[].termination_date` | The end date of the exclusion in YYYY-MM-DD format, or "Indefinite" if no expiration is set. |
+
 ### Notes
 
+- Provide exactly one lookup parameter per request: `sam_number` (36-character UUID), `uei_sam` (12 alphanumeric characters), or `cage_code` (5 alphanumeric characters).
+- To quickly check if an entity is barred without retrieving full exclusion details, consider using [sam-gov/exclusions-status](/apis/sam-gov/exclusions-status).
+- To paginate or stream across the full catalog of federal exclusions, use [sam-gov/exclusions-list](/apis/sam-gov/exclusions-list).
 - Data comes from SAM.gov and is returned as the source publishes it.
 
 ### Pricing

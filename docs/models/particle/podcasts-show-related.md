@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "particle/podcasts-show-related", "id": "<id>"}'
+  -d '{"model": "particle/podcasts-show-related", "id": "the-daily"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('particle/podcasts-show-related', {'id': '<id>'})
+result = SandBase().run('particle/podcasts-show-related', {'id': 'the-daily'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("particle/podcasts-show-related", {
-  "id": "<id>"
+  "id": "the-daily"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "particle/podcasts-show-related", sandbase.Params{
-	"id": "<id>",
+	"id": "the-daily",
 })
 ```
 
@@ -72,11 +72,14 @@ Same call via the path form: `POST /v1/api/particle/podcasts-show-related` with 
 
 ## Details
 
-Shows most related to this one, best first, each with a calibrated score and a band (strong, moderate, weak). An empty page carries a coverage note saying why.
+This API returns a ranked list of podcasts related to a specified show, ordered by similarity. Each result includes a calibrated relationship band, a fused similarity score, and basic show metadata. It requires a podcast identifier, such as a Particle ID, canonical slug, or numeric Apple collection ID.
 
-### When to use
+### Use cases
 
-Use for shows like this one: competitive sets, a listener's next show, or the peer set a sponsor or guest pitch cites. Branch on band rather than on the raw score.
+- Build 'listeners also listen to' recommendation lists on podcast show pages.
+- Generate competitive sets for benchmarking show performance and audience overlap.
+- Identify adjacent peer shows when building sponsor pitch lists.
+- Find relevant sister podcasts for guest cross-promotions and outreach.
 
 ### Request
 
@@ -84,7 +87,7 @@ Use for shows like this one: competitive sets, a listener's next show, or the pe
 curl -X POST "https://api.sandbase.ai/v1/api/particle/podcasts-show-related" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"id": "<id>"}'
+  -d '{"id": "the-daily"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -106,23 +109,53 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
+  "cursor": "r.4gfFCT",
   "data": [
     {
-      "podcast": {},
-      "score": 0,
-      "band": "<band>",
-      "basis": {}
+      "band": "strong",
+      "podcast": {
+        "id": "4NAc4Hf8cc0yNMn1ZsqXfX",
+        "image_url": "https://cdn.particle.pro/url/media/8fb4fca7-8980-5961-911c-48cb3f92feb3/943d2c230d5da10f172e4753a7cc70477cb9338138b429bebe1965f63d4d4778",
+        "popularity": 0.9907442869909358,
+        "publisher": {
+          "id": "2o6ePRcSNxUaxZwQBeb7M1",
+          "name": "The New York Times",
+          "slug": "the-new-york-times"
+        },
+        "slug": "the-headlines",
+        "title": "The Headlines"
+      },
+      "score": 0.9998204708099365
     }
-  ]
+  ],
+  "has_more": true
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `cursor` | Opaque pagination cursor token used to retrieve the next page of results. |
+| `has_more` | Indicates whether additional related shows are available on subsequent pages. |
+| `data[].band` | Calibrated relationship category, with values such as strong, moderate, or weak. |
+| `data[].score` | Fused similarity score between the input show and the matched show, scaled from 0 to 1. |
+| `data[].podcast.id` | Particle unique identifier for the related podcast show. |
+| `data[].podcast.title` | Display title of the related podcast. |
+| `data[].podcast.slug` | Canonical URL slug for the related podcast. |
+| `data[].podcast.popularity` | Popularity score of the podcast expressed as a percentile between 0 and 1. |
+| `data[].podcast.publisher.name` | Name of the network or organization that publishes the podcast. |
+
 ### Notes
 
+- Filter downstream logic using data[].band rather than raw data[].score values.
+- The id parameter accepts a Particle ID, Apple collection ID, or slug; slugs must come directly from previous API responses rather than manual string construction.
+- Paginate using the cursor parameter while keeping all other filter parameters identical across requests.
+- To fetch full profile details for any related show, pass its identifier to [particle/podcasts-show](/apis/particle/podcasts-show).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

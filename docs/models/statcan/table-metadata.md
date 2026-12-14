@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/statcan/table-metadata` with the body
 
 ## Details
 
-Describe one Statistics Canada table: title, frequency, coverage dates, last release, archive status, series and data-point counts, and every dimension with its members (member_id, parent, English and French names, geographic classification code, unit). This is how to find the member names or ids table_data takes (e.g. Geography = Edmonton, Alberta; Products and product groups = All-items). member_query keeps only members whose name contains the text (case and accents ignored), and max_members caps each dimension's list (members_truncated says when). Footnotes are counted and returned with include_footnotes. WDS getCubeMetadata plus getCodeSets for unit names. An unknown table id is not_found.
+This API returns detailed structure and metadata for a single Statistics Canada data table, including its dimensions, member hierarchies, release dates, and data-point counts. It requires either a table identifier or a Statistics Canada table viewer URL. You can also filter dimension members by name and control pagination limits.
 
-### When to use
+### Use cases
 
-After search_tables, to see a table's dimensions and member names before calling table_data; or to resolve a table number pasted from a page.
+- Inspect available dimensions and member IDs to build query filters for [statcan/table-data](/apis/statcan/table-data).
+- Resolve a table URL copied from the Statistics Canada website into standardized IDs and metadata.
+- Verify the temporal coverage, update frequency, and archive status of a specific statistical cube.
+- Search for specific geographic regions or product categories within large dimension member hierarchies.
 
 ### Request
 
@@ -75,7 +78,7 @@ After search_tables, to see a table's dimensions and member names before calling
 curl -X POST "https://api.sandbase.ai/v1/api/statcan/table-metadata" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"table": "18100004"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -92,7 +95,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -100,20 +103,20 @@ Example response published by the data provider, trimmed: lists keep their first
   "archived": false,
   "attribution": "Source: Statistics Canada. Reproduced and distributed on an \"as is\" basis under the Statistics Canada Open Licence.",
   "cansim_id": "326-0020",
-  "datapoint_count": 1154918,
+  "datapoint_count": 1158928,
   "dimensions": [
     {
       "has_unit": false,
-      "matching_count": 3,
+      "matching_count": 30,
       "member_count": 30,
       "members": [
         {
-          "classification_code": "48",
-          "geo_level": 2,
-          "member_id": 23,
-          "name_en": "Alberta",
-          "name_fr": "Alberta",
-          "parent_member_id": 2,
+          "classification_code": "11124",
+          "geo_level": 0,
+          "member_id": 2,
+          "name_en": "Canada",
+          "name_fr": "Canada",
+          "parent_member_id": null,
           "terminated": false,
           "unit": null
         }
@@ -124,14 +127,14 @@ Example response published by the data provider, trimmed: lists keep their first
       "position": 1
     }
   ],
-  "end_date": "2026-09-01",
+  "end_date": "2026-11-01",
   "footnote_count": 79,
   "footnotes": null,
   "frequency": "Monthly",
-  "member_query": "alberta",
-  "observed_at_ms": 1792968985032,
+  "member_query": null,
+  "observed_at_ms": 1797263102700,
   "product_id": 18100004,
-  "release_time": "2026-10-19T08:30",
+  "release_time": "2026-12-14T08:30",
   "series_count": 2139,
   "source_url": "https://www150.statcan.gc.ca/t1/wds/rest/getCubeMetadata",
   "start_date": "1914-01-01",
@@ -148,8 +151,27 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `table_id` | The standard hyphenated Statistics Canada table identifier, such as 18-10-0004-01. |
+| `archived` | A boolean indicating whether the table is inactive and no longer updated. |
+| `datapoint_count` | The total number of individual data points stored across all series in the table. |
+| `start_date` | The earliest observation date covered by the table, formatted as YYYY-MM-DD. |
+| `end_date` | The latest observation date covered by the table, formatted as YYYY-MM-DD. |
+| `dimensions[].name_en` | The English label for the dimension, such as Geography or Products and product groups. |
+| `dimensions[].members[].member_id` | The integer identifier for the specific member within the dimension, used when querying data. |
+| `dimensions[].members[].name_en` | The English name of the dimension member. |
+| `dimensions[].members[].parent_member_id` | The member_id of the parent category in the hierarchy, or null if the member is at the top level. |
+| `dimensions[].members_truncated` | A boolean indicating whether the returned member list was capped by the max_members limit. |
+
 ### Notes
 
+- Accepts table identifiers in multiple formats (such as 18100004, 18-10-0004-01, or 1810000401) or via direct URL in the url parameter.
+- Use member_query to filter dimension members by English or French text without regard to case or accents.
+- Member lists can be capped per dimension using max_members, and dimensions[].members_truncated will indicate if any entries were omitted.
+- Footnotes are excluded by default and can be retrieved by setting include_footnotes to true.
 - Data comes from Statistics Canada and is returned as the source publishes it.
 
 ### Pricing

@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/greenhouse/board` with the body above
 
 ## Details
 
-Describe an employer's Greenhouse job board: its name and the employer's introduction text, from the public Job Board API (GET /v1/boards/<token>).
+The Greenhouse Board API returns basic metadata and introductory copy for an employer's public Greenhouse job board. It requires either a company board token slug or a full Greenhouse board URL to identify the organization.
 
-### When to use
+### Use cases
 
-To confirm a board token exists on Greenhouse and read the employer's name and blurb before listing its openings with jobs or search.
+- Verify that an employer board token is active and valid before running job listings queries.
+- Display a company's introductory blurb and official name on an employer profile page.
+- Resolve a pasted Greenhouse career page URL into its canonical board token and standard job board URL.
+- Check when a company's public job board metadata was last fetched.
 
 ### Request
 
@@ -72,7 +75,7 @@ To confirm a board token exists on Greenhouse and read the employer's name and b
 curl -X POST "https://api.sandbase.ai/v1/api/greenhouse/board" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"board_token": "discord"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -86,7 +89,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -95,14 +98,30 @@ Example response published by the data provider, trimmed: lists keep their first
   "description_html": "<p><a href=\"https://discord.com/\">Discord</a> is a voice, video and text platform that helps friends come together to hang out, play games and have fun. When...",
   "description_text": "Discord is a voice, video and text platform that helps friends come together to hang out, play games and have fun. When Jason Citron and Stanislav Vishnevski...",
   "name": "Discord",
-  "observed_at_ms": 1789866009866,
+  "observed_at_ms": 1797262232041,
   "source": "greenhouse.io",
   "source_url": "https://boards-api.greenhouse.io/v1/boards/discord"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `board_token` | The unique identifier slug for the employer on Greenhouse. |
+| `board_url` | The public web address of the employer's hosted job board. |
+| `description_html` | The employer's introductory summary formatted with HTML markup. |
+| `description_text` | The employer's introductory summary stripped of HTML formatting as plain text. |
+| `name` | The official display name of the employer. |
+| `observed_at_ms` | Unix timestamp in milliseconds indicating when this board information was retrieved. |
+| `source` | The domain name of the platform hosting the board data. |
+| `source_url` | The direct public API endpoint used to query this board's information. |
+
 ### Notes
 
+- Requests must supply exactly one of `board_token` (a 1 to 100 character alphanumeric slug) or `url` (a supported Greenhouse board web address, including EU-hosted variants).
+- `board_token` matching is case-insensitive.
+- After confirming a board's existence, list its current open roles using [greenhouse/jobs](/apis/greenhouse/jobs) or query specific positions with [greenhouse/search](/apis/greenhouse/search).
 - Data comes from Greenhouse and is returned as the source publishes it.
 
 ### Pricing

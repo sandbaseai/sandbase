@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/huggingface/model` with the body abov
 
 ## Details
 
-One model repository: canonical id, author, license(s), pipeline tag, library, 30-day and all-time downloads, likes, trending score, gating, tags, languages, base models, training datasets, file list, safetensors parameter counts, config architecture, inference providers and the parsed model-card front matter.
+This API retrieves metadata, file manifests, and usage metrics for a specific Hugging Face model repository. It accepts a repository identifier or a model URL using the repo_id parameter or one of its aliases. The returned data includes licensing details, parameter counts, pipeline tags, download counts, and inference provider availability.
 
-### When to use
+### Use cases
 
-One model repository: canonical id, author, license(s), pipeline tag, library, 30-day and all-time downloads, likes, trending score, gating, tags, languages, base models, training datasets, file list, safetensors parameter counts, config architecture, inference providers and the parsed model-card front matter.
+- Verify model licensing, gating restrictions, and privacy status before integrating weights into a pipeline.
+- Inspect safetensors parameter counts and data types to plan GPU memory requirements for inference.
+- Monitor 30-day download counts, likes, and trending scores to track model adoption.
+- Retrieve the canonical pipeline tag and supported inference providers to automate model serving workflows.
 
 ### Request
 
@@ -77,7 +80,7 @@ One model repository: canonical id, author, license(s), pipeline tag, library, 3
 curl -X POST "https://api.sandbase.ai/v1/api/huggingface/model" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"repo_id": "google-bert/bert-base-uncased"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -96,7 +99,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -120,8 +123,8 @@ Example response published by the data provider, trimmed: lists keep their first
     "bookcorpus"
   ],
   "disabled": false,
-  "downloads_30d": 46435111,
-  "downloads_all_time": 3226212301,
+  "downloads_30d": 29376466,
+  "downloads_all_time": 3326625974,
   "file_count": 16,
   "files": [
     ".gitattributes"
@@ -148,9 +151,9 @@ Example response published by the data provider, trimmed: lists keep their first
   "licenses": [
     "apache-2.0"
   ],
-  "likes": 3337,
+  "likes": 2847,
   "model_type": "bert",
-  "observed_at_ms": 1789431350661,
+  "observed_at_ms": 1797262646592,
   "pipeline_tag": "fill-mask",
   "private": false,
   "requested_repo_id": "google-bert/bert-base-uncased",
@@ -170,14 +173,32 @@ Example response published by the data provider, trimmed: lists keep their first
     "pipeline_tag": "fill-mask",
     "processor": "AutoTokenizer"
   },
-  "trending_score": 190,
+  "trending_score": 4,
   "url": "https://huggingface.co/google-bert/bert-base-uncased",
   "used_storage_bytes": 6722260570
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `id` | The canonical repository identifier, formatted as owner/name or a legacy model name. |
+| `pipeline_tag` | The primary machine learning task associated with the model, such as fill-mask. |
+| `downloads_30d` | The total number of file downloads recorded over the preceding 30 days. |
+| `downloads_all_time` | The cumulative count of all downloads since the repository was created. |
+| `safetensors.total_parameters` | The total number of model parameters declared in the safetensors metadata. |
+| `safetensors.parameters_by_dtype` | A mapping of parameter counts grouped by data type, such as F32. |
+| `used_storage_bytes` | The total storage volume consumed by repository files, measured in bytes. |
+| `inference_providers[].status` | The operational availability status of a hosted inference provider, such as live. |
+| `files[]` | A list of file paths present in the root of the repository. |
+
 ### Notes
 
+- The target repository can be supplied via repo_id or any of its aliases: id, model, model_id, name, repo, or url.
+- Input values can be an owner/name path, a legacy root name, or a full huggingface.co repository URL.
+- URL suffixes pointing to /tree, /blob, or /resolve paths are trimmed automatically and used only for card revision targeting.
+- To discover or query multiple repositories at once, use the [huggingface/models](/apis/huggingface/models) API.
 - Data comes from Hugging Face and is returned as the source publishes it.
 
 ### Pricing

@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/benzinga/calendar-ratings-firms` with
 
 ## Details
 
-The research firms that post analyst ratings. The sample payload carries only id and name per firm; the reference additionally documents currency, homepage and updated.
+This API returns a directory of research firms that issue analyst ratings, providing unique identifiers and firm names. Requests require no mandatory parameters, but callers can filter by firm identifier, query records modified after a given Unix timestamp, or request specific fields.
 
-### When to use
+### Use cases
 
-Use to enumerate the covering firms or to turn a firm name into the id that calendar/ratings filters on as parameters[firm_id]. For an individual analyst and their track record use calendar/ratings-analysts; for the ratings themselves use calendar/ratings.
+- Look up a research firm's unique identifier by name to use as a filter in ratings endpoints.
+- Poll for newly added or renamed analyst firms since a prior sync timestamp.
+- Populate firm selection dropdowns and autocomplete menus in equity research tools.
+- Retrieve the canonical name and details of a research firm using an existing firm identifier.
 
 ### Request
 
@@ -105,8 +108,20 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `analyst_ratings_firm` | Array of research firm records matching the query parameters. |
+| `analyst_ratings_firm[].id` | Unique alphanumeric identifier for the research firm. |
+| `analyst_ratings_firm[].name` | Full legal or commercial name of the research firm. |
+
 ### Notes
 
+- Pagination is controlled by `page` (0 to 100000) and `pageSize` (up to 1000 records per request).
+- Filter for incremental updates by providing a UTC Unix timestamp in the `updated` query parameter.
+- Use the returned firm `id` to filter historical and upcoming ratings via [benzinga/calendar-ratings](/apis/benzinga/calendar-ratings).
+- To view individual analyst profiles and their specific coverage track records, call [benzinga/calendar-ratings-analysts](/apis/benzinga/calendar-ratings-analysts).
 - Data comes from Benzinga and is returned as the source publishes it.
 
 ### Pricing

@@ -71,11 +71,14 @@ Same call via the path form: `POST /v1/api/yahoo-auctions-jp/search` with the bo
 
 ## Details
 
-Search Yahoo! Auctions Japan listings by keyword, category and/or seller. status OPEN lists live auctions; status CLOSED lists ended auctions with their final price and adds avg/min/max sold-price statistics for the whole result set. Like the site's own result page, rows include Yahoo! Flea Market (Yahoo!フリマ) cross-listings (is_fleamarket_item true, z-prefixed ids) unless seller_types narrows the seller kinds: pass ["AUC_STORE", "AUCTION"] for Yahoo! Auctions listings only, so total, items and statistics cover auctions only. When no listing matches the whole query the site answers listings matching only some of its keywords and rewritten_query is set (null for real matches); check it before trusting total or statistics. Prices are JPY integers, times are JST (+09:00) ISO strings, text is Japanese.
+This API searches Yahoo! Auctions Japan listings by keyword query, category ID, or seller ID, returning active items or ended listings with final sold prices. It requires at least one identifier among `query`, `category_id`, or `seller_id` to execute a search. Listings can include both standard auctions and Yahoo! Flea Market cross-listings depending on configured seller filters.
 
-### When to use
+### Use cases
 
-Start here to find auction ids (then call item) or to get sold-price history for a keyword. Provide at least one of query, category_id or seller_id.
+- Look up active auction IDs by keyword to fetch full details using the item API.
+- Retrieve historical closed listings to calculate average resale prices for specific equipment.
+- Monitor newly published listings from a specific seller ID.
+- Filter fixed-price listings across specific category IDs within target price boundaries.
 
 ### Request
 
@@ -83,7 +86,7 @@ Start here to find auction ids (then call item) or to get sold-price history for
 curl -X POST "https://api.sandbase.ai/v1/api/yahoo-auctions-jp/search" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"query": "nikon f3"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -108,23 +111,23 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "category_id": 0,
-  "count": 3,
+  "count": 20,
   "country": "JP",
   "currency": "JPY",
   "items": [
     {
-      "auction_id": "w1247826750",
-      "bid_count": 11,
-      "brand_id": 101345,
-      "buy_now_price": 89800,
+      "auction_id": "t1256078676",
+      "bid_count": 2,
+      "brand_id": null,
+      "buy_now_price": null,
       "category": {
-        "id": 2084044778,
-        "name": "ニコン"
+        "id": 23760,
+        "name": "その他"
       },
       "category_path": [
         {
@@ -133,28 +136,28 @@ Example response published by the data provider, trimmed: lists keep their first
         }
       ],
       "condition": "USED20",
-      "end_time": "2026-10-13T22:16:34+09:00",
-      "image_url": "https://auc-pctr.c.yimg.jp/i/auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0210/user/f6d3e6510b82cf1988071f8fe1a2b4705839accc92c0249f6ce972c8...",
+      "end_time": "2026-12-15T22:26:24+09:00",
+      "image_url": "https://auc-pctr.c.yimg.jp/i/auctions.c.yimg.jp/images.auctions.yahoo.co.jp/image/dr000/auc0212/user/337500e56cc9a183e059a88db5bea373e9ae8eb92d69f393d04f5240...",
       "is_fixed_price": false,
       "is_fleamarket_item": false,
       "is_free_shipping": false,
-      "prefecture_code": "23",
-      "price": 27055,
+      "prefecture_code": "27",
+      "price": 30300,
       "seller": {
-        "good_rating": "99.2%",
+        "good_rating": "99.9%",
         "is_store": false,
-        "user_id": "Fh6Ce79ib2EA3LSdwp5HWBDYk3LqJ"
+        "user_id": "FT4dYK6qzNPSPHjJPn83aqoU7Cxuw"
       },
-      "shipping_fee": 750,
-      "start_time": "2026-10-10T20:16:43+09:00",
-      "title": "★超美品★Nikon ニコン F3 HP ボディ 使用感の少ない綺麗な外観！クリアーな光学！0970",
-      "url": "https://auctions.yahoo.co.jp/jp/auction/w1247826750",
-      "watch_count": 21
+      "shipping_fee": null,
+      "start_time": "2026-12-13T17:27:06+09:00",
+      "title": "ニコン Nikon F3用 DW-3 ウエストレベルファインダー 元箱 　美品",
+      "url": "https://auctions.yahoo.co.jp/jp/auction/t1256078676",
+      "watch_count": 10
     }
   ],
-  "limit": 3,
-  "next_offset": 3,
-  "observed_at_ms": 1791819826148,
+  "limit": 20,
+  "next_offset": 20,
+  "observed_at_ms": 1797262560633,
   "offset": 0,
   "query": "nikon f3",
   "rewritten_query": null,
@@ -162,12 +165,31 @@ Example response published by the data provider, trimmed: lists keep their first
   "sort": "-RANKING",
   "statistics": null,
   "status": "OPEN",
-  "total": 6439
+  "total": 7371
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `items[].auction_id` | Unique listing identifier for the auction or flea market item. |
+| `items[].price` | Current bid price or final winning bid in JPY integer units. |
+| `items[].buy_now_price` | Direct purchase price in JPY integers if buy-now is available, otherwise null. |
+| `items[].end_time` | Auction scheduled closing timestamp formatted as an ISO 8601 string with JST (+09:00) timezone offset. |
+| `items[].is_fleamarket_item` | Boolean indicating whether the item is cross-listed from Yahoo! Flea Market rather than a native auction. |
+| `items[].condition` | Condition classification code ranging from NEW to various tiers of USED (such as USED20 or USED40). |
+| `items[].seller.user_id` | Identifier token for the listing seller. |
+| `next_offset` | Starting integer offset to pass into the offset parameter for the next page of results. |
+| `rewritten_query` | Fallback query applied when the original keywords return no exact matches; null when direct matches exist. |
+| `total` | Total count of matching listings found across the entire search result set. |
+
 ### Notes
 
+- Pagination uses `offset` and `limit`, with the cursor for the next batch returned in `next_offset`.
+- To exclude Yahoo! Flea Market cross-listings and focus purely on auctions, set `seller_types` to `["AUC_STORE", "AUCTION"]`.
+- When `status` is set to `CLOSED`, the response returns historical ended auctions and populates the `statistics` field with sold-price metrics.
+- Obtain target category identifiers using [yahoo-auctions-jp/category-facets](/apis/yahoo-auctions-jp/category-facets), or inspect individual listing details via [yahoo-auctions-jp/item](/apis/yahoo-auctions-jp/item).
 - Data comes from Yahoo Auctions Japan and is returned as the source publishes it.
 
 ### Pricing

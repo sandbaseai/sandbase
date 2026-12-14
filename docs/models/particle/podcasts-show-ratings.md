@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "particle/podcasts-show-ratings", "id": "<id>"}'
+  -d '{"model": "particle/podcasts-show-ratings", "id": "the-daily"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('particle/podcasts-show-ratings', {'id': '<id>'})
+result = SandBase().run('particle/podcasts-show-ratings', {'id': 'the-daily'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("particle/podcasts-show-ratings", {
-  "id": "<id>"
+  "id": "the-daily"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "particle/podcasts-show-ratings", sandbase.Params{
-	"id": "<id>",
+	"id": "the-daily",
 })
 ```
 
@@ -70,11 +70,14 @@ Same call via the path form: `POST /v1/api/particle/podcasts-show-ratings` with 
 
 ## Details
 
-Individual listener ratings, newest first: stars, optional title and review text, platform and locale. Today's source is Apple Podcasts across the Anglophone storefronts.
+This API retrieves individual listener reviews and ratings for a podcast show, ordered from newest to oldest. It requires a podcast identifier—such as a valid Particle podcast slug, internal Particle ID, or Apple collection ID—and supports optional filters for star counts, platforms, locales, and publication dates.
 
-### When to use
+### Use cases
 
-Use to read what listeners wrote about a show. For the averages and histogram use podcasts/show/ratings-summary.
+- Analyze recent listener feedback and sentiment for a specific podcast.
+- Monitor low-star reviews to identify technical or editorial issues reported by listeners.
+- Track audience reception across specific storefronts and locales.
+- Surface authentic listener testimonials and review quotes for display in media apps.
 
 ### Request
 
@@ -82,7 +85,7 @@ Use to read what listeners wrote about a show. For the averages and histogram us
 curl -X POST "https://api.sandbase.ai/v1/api/particle/podcasts-show-ratings" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"id": "<id>"}'
+  -d '{"id": "the-daily"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -102,30 +105,51 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
+  "cursor": "r.4gfFCT",
   "data": [
     {
-      "id": "<id>",
-      "platform_rating_id": "<platform_rating_id>",
-      "platform_slug": "<platform_slug>",
-      "locale": "<locale>",
-      "stars": 0,
-      "title": "<title>",
-      "body": "<body>",
-      "author_display_name": "<author_display_name>",
-      "author_uri": "<author_uri>",
-      "link_href": "<link_href>",
-      "posted_at": "<posted_at>"
+      "author_display_name": "fmsdxt",
+      "author_uri": "https://itunes.apple.com/us/reviews/id346955935",
+      "body": "This is exactly why people are losing trust in the New York Times.\n\nWith everything happening after the murder of Jacky Liang by three teenagers, including p...",
+      "id": "3ouCyCqSvjsDMNaLi4i3vc",
+      "link_href": "https://itunes.apple.com/us/review?id=1200361736&type=Podcast",
+      "locale": "us",
+      "platform_rating_id": "14906230142",
+      "platform_slug": "apple",
+      "posted_at": "2026-12-13T02:34:42Z",
+      "stars": 1,
+      "title": "Biased and selective reporting."
     }
-  ]
+  ],
+  "has_more": true
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `cursor` | An opaque string used to retrieve the next page of results. |
+| `has_more` | A boolean indicating whether additional review records are available. |
+| `data[].id` | The unique Particle identifier for the review entry. |
+| `data[].stars` | The star rating assigned by the reviewer, represented as an integer. |
+| `data[].title` | The headline or title of the review left by the listener. |
+| `data[].body` | The full text content of the listener's review. |
+| `data[].posted_at` | The date and time the rating was published, formatted as an ISO 8601 timestamp in UTC. |
+| `data[].locale` | The platform storefront or country code where the review was published, such as 'us'. |
+| `data[].author_display_name` | The public username or display handle of the listener who submitted the review. |
+| `data[].link_href` | The URL linking directly to the review submission page on the host platform. |
+
 ### Notes
 
+- Podcast slugs must be acquired directly from API responses, as manually constructed slugs will return a 404.
+- Date filters `since` and `until` must be formatted as ISO 8601 strings.
+- Pagination is handled via the opaque `cursor` field; all original query filters must be included when making subsequent requests.
+- For aggregate metrics, star distributions, and historical averages instead of raw reviews, use [particle/podcasts-show-ratings-summary](/apis/particle/podcasts-show-ratings-summary).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "particle/suitability-show", "id": "<id>"}'
+  -d '{"model": "particle/suitability-show", "id": "the-daily"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('particle/suitability-show', {'id': '<id>'})
+result = SandBase().run('particle/suitability-show', {'id': 'the-daily'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("particle/suitability-show", {
-  "id": "<id>"
+  "id": "the-daily"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "particle/suitability-show", sandbase.Params{
-	"id": "<id>",
+	"id": "the-daily",
 })
 ```
 
@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/particle/suitability-show` with the b
 
 ## Details
 
-The show's latest brand-suitability assessment, returned directly: overall tier, per-category prevalence and treatment across the 12 categories, evidence excerpts and methodology. 404 when not yet analysed.
+Returns the brand-suitability assessment for a podcast show, detailing risk levels across 12 standard content categories along with supporting excerpts and methodology. It requires a show identifier such as a slug, Particle ID, or Apple collection ID, and accepts an optional parameter to include trend comparisons and historical assessments. Unanalyzed shows return a 404 status code.
 
-### When to use
+### Use cases
 
-Use for whether a show is safe to advertise on and in which categories it is exposed, with the evidence. The tier alone rides on every show record as suitability_tier.
+- Verify whether a podcast meets brand-safety thresholds before approving ad buys.
+- Inspect flagged transcript excerpts to understand the exact context of sensitive topic mentions.
+- Evaluate a show's risk posture across specific categories like crime, weapons, or adult content.
+- Audit the episode sample window and methodology used to generate a show's suitability rating.
 
 ### Request
 
@@ -76,7 +79,7 @@ Use for whether a show is safe to advertise on and in which categories it is exp
 curl -X POST "https://api.sandbase.ai/v1/api/particle/suitability-show" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"id": "<id>"}'
+  -d '{"id": "the-daily"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -90,27 +93,63 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "overall_tier": "<overall_tier>",
-  "confidence": "<confidence>",
-  "summary": "<summary>",
-  "categories": [],
-  "methodology": "<methodology>",
-  "episodes_analyzed": 0,
-  "sample_episode_ids": [],
-  "sample_window_start_at": "<sample_window_start_at>",
-  "sample_window_end_at": "<sample_window_end_at>",
-  "evaluated_at": "<evaluated_at>",
-  "trend": {},
-  "history": []
+  "categories": [
+    {
+      "code": "adult_sexual",
+      "description": "Adult or sexually explicit content.",
+      "evidence": [
+        {
+          "episode_id": "2BCjs0JMp78HMWXzzHxUp9",
+          "episode_slug": "the-firestorm-over-a-rape-allegation-at-cornell",
+          "episode_title": "The Firestorm Over a Rape Allegation at Cornell",
+          "excerpt": "Investigative reconstruction of the alleged Cornell sexual assault: 'she says she's really too intoxicated to consent... She says she's given more drugs, she..."
+        }
+      ],
+      "prevalence": "INCIDENTAL",
+      "reasoning": "The only sexual content in the window is journalistic coverage of an alleged campus sexual assault at Cornell, reported from documents and interviews with th...",
+      "risk_level": "LOW",
+      "treatment": "DOCUMENTARY",
+      "verdict_basis": "content"
+    }
+  ],
+  "confidence": "HIGH",
+  "episodes_analyzed": 25,
+  "evaluated_at": "2026-10-20T10:05:46.435395Z",
+  "methodology": "Analyzed 25 contiguous episodes (Sept 26–Oct 20, 2026) via a full segment survey across all episodes, word-for-word transcripts of seven flagged segments (Co...",
+  "overall_tier": "LIMITED",
+  "sample_episode_ids": [
+    "6ascPD1NdxE7XIiMc7ffWH"
+  ],
+  "sample_window_end_at": "2026-10-20T09:45:00Z",
+  "sample_window_start_at": "2026-09-26T10:00:00Z",
+  "summary": "The Daily is a mainstream daily news program whose window is dominated by midterm-election coverage, the Ukraine war, and culture/business reporting, all del..."
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `overall_tier` | The overall brand-suitability tier assigned to the podcast, such as LIMITED. |
+| `confidence` | The confidence rating of the assessment evaluation, such as HIGH. |
+| `categories[].code` | The machine-readable identifier for the evaluated brand-safety category. |
+| `categories[].prevalence` | The frequency of the category's subject matter within the analyzed sample window, such as INCIDENTAL or OCCASIONAL. |
+| `categories[].treatment` | How the subject matter is handled contextually within the audio, such as DOCUMENTARY. |
+| `categories[].evidence[].excerpt` | Direct transcript excerpt illustrating the flagged content occurrence. |
+| `episodes_analyzed` | The total integer count of contiguous episodes included in the evaluation sample. |
+| `sample_window_start_at` | The ISO 8601 UTC timestamp marking the beginning of the analyzed episode date range. |
+| `methodology` | A text description of the sampling strategy, segment survey coverage, and transcript analysis applied. |
+
 ### Notes
 
+- The `id` parameter accepts a Particle show ID, Apple collection ID, or show slug, but slugs must be retrieved from API responses rather than hand-constructed.
+- Pass `include=trend` or `include=history` (comma-separated) to append comparative data against prior evaluations.
+- If a podcast has not yet been processed through brand-suitability analysis, the endpoint returns a 404 response.
+- For basic show metadata and the top-level `suitability_tier` property without granular evidence, use [particle/podcasts-show](/apis/particle/podcasts-show).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/cisa-kev/ics-latest` with the body ab
 
 ## Details
 
-The CISA ICS and ICS medical advisories most recently published or revised, newest first, from the CSAF repository's change log, each with vendors, product names with versions, CVEs, the highest CVSS v3 score, sectors, countries, whether it is a revision, and the cisa.gov and CSAF links. CISA coordinates disclosure for OT and medical vendors (Siemens, Rockwell, Schneider Electric, Hitachi Energy, Baxter and others) whose products NVD CPEs and OSV package ecosystems match poorly; these advisories add the vendor's own product and firmware version ranges, critical infrastructure sectors, deployment countries and CISA's mitigations.
+This API retrieves the most recently published or updated CISA Industrial Control Systems (ICS) and medical device security advisories, sorted newest first. It provides vulnerability details including CVE IDs, affected vendors, product version ranges, CVSS scores, and critical infrastructure sectors. Users can optionally filter results by advisory category and control the number of returned records.
 
-### When to use
+### Use cases
 
-What did CISA post or change for industrial control systems or medical devices this week? Use ics_search with published_from for a fixed date range.
+- Monitor recently released OT and ICS security advisories to detect new risks to manufacturing networks.
+- Track emergency updates and version revisions for clinical healthcare equipment and medical software.
+- Enrich internal asset management databases with vendor-specific firmware vulnerability ranges.
+- Automate alerting pipelines for high-severity or critical CVSS advisories impacting specific infrastructure sectors.
 
 ### Request
 
@@ -128,8 +131,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The total number of advisory records returned in this response. |
+| `observed_at_ms` | Unix millisecond timestamp indicating when the advisory change log was processed. |
+| `results[].id` | The official CISA identifier for the advisory, such as ICSMA-26-344-01. |
+| `results[].kind` | The advisory category, such as ics for industrial control systems or ics_medical for medical devices. |
+| `results[].is_revision` | Boolean flag indicating whether the advisory is an updated revision rather than an initial publication. |
+| `results[].current_release_date` | The ISO 8601 UTC timestamp when the advisory was most recently published or revised. |
+| `results[].cves[]` | Standard CVE identifier assigned to the vulnerability tracked in the advisory. |
+| `results[].products[]` | Affected hardware or software product name alongside its vulnerable version expression. |
+| `results[].max_cvss_v3.base_score` | The highest CVSS v3 base score recorded across all vulnerabilities in the advisory, ranging from 0.0 to 10.0. |
+| `results[].sectors[]` | Critical infrastructure sector associated with the affected systems, such as Healthcare and Public Health. |
+
 ### Notes
 
+- The optional kind parameter accepts either ics (for ICSA advisories) or ics_medical (for ICSMA advisories) to restrict results.
+- The limit parameter controls the maximum count of returned advisories in a single call.
+- For historical lookups or date-bounded queries instead of the latest change feed, use [cisa-kev/ics-search](/apis/cisa-kev/ics-search).
 - Data comes from CISA KEV and is returned as the source publishes it.
 
 ### Pricing

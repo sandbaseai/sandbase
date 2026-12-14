@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/coinbase-exchange/get-wrapped-asset` 
 
 ## Details
 
-Supply, staking yield and conversion rate of a Coinbase wrapped asset such as cbETH (`GET /wrapped-assets/{id}` and `GET /wrapped-assets/{id}/conversion-rate`). Only the assets the exchange wraps exist (currently CBETH); anything else is `not_found`.
+Returns supply metrics, annual percentage yield, and conversion rates for a specific Coinbase-wrapped asset. It requires a single wrapped asset identifier, such as CBETH, passed in the request.
 
-### When to use
+### Use cases
 
-The cbETH:ETH conversion rate, APY and circulating supply.
+- Calculate the current exchange ratio between a wrapped token like cbETH and its underlying native asset.
+- Display real-time staking yield estimates and redemption wait times in portfolio trackers.
+- Monitor circulating versus total token supply for liquidity and on-chain collateral risk management.
+- Value wrapped asset balances in accounting systems based on the latest conversion rate.
 
 ### Request
 
@@ -105,8 +108,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `id` | Identifier code of the wrapped asset, such as CBETH. |
+| `apy` | Estimated annualized staking yield as a decimal string (for example, 0.026 represents 2.6%). |
+| `conversion_rate` | Exchange rate of one unit of the wrapped asset to its underlying asset, formatted as a string. |
+| `conversion_rate_now` | High-precision current exchange rate of the wrapped asset against the underlying asset. |
+| `circulating_supply` | Current circulating supply of the wrapped asset expressed as an exact decimal string. |
+| `total_supply` | Total supply of the wrapped asset including locked or uncirculated units. |
+| `redeem_time_estimate_days` | Estimated duration in days required to complete an unwrap or redemption request. |
+| `observed_at_ms` | Timestamp representing when these metrics were recorded, in Unix milliseconds. |
+
 ### Notes
 
+- The `wrapped_asset_id` parameter is case-insensitive, accepts alphanumeric values up to 20 characters, and only supports assets officially wrapped by Coinbase (such as CBETH).
+- Requesting an unsupported or non-wrapped asset ID will result in a not found error.
+- To retrieve market pricing or trading volume for the wrapped asset against other currencies, use [coinbase-exchange/get-ticker](/apis/coinbase-exchange/get-ticker) or [coinbase-exchange/get-product](/apis/coinbase-exchange/get-product).
 - Data comes from Coinbase Exchange and is returned as the source publishes it.
 
 ### Pricing

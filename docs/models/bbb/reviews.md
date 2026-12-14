@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/bbb/reviews` with the body above minu
 
 ## Details
 
-One page (10) of BBB customer reviews for a business identified by profile URL or bbb_id + business_id: star rating, reviewer display name, date, text and business/customer follow-up responses, plus the profile's review total and average star rating.
+This API retrieves paginated customer reviews and rating summaries for a Better Business Bureau (BBB) profile. A business must be identified either by its full BBB profile URL or by providing both `bbb_id` and `business_id`. Each response returns up to 10 reviews per page, including review text, star ratings, submission dates, and overall rating metrics.
 
-### When to use
+### Use cases
 
-One page (10) of BBB customer reviews for a business identified by profile URL or bbb_id + business_id: star rating, reviewer display name, date, text and business/customer follow-up responses, plus the profile's review total and average star rating.
+- Monitoring recent customer feedback and star ratings for specific businesses.
+- Extracting review text and responses for customer sentiment analysis.
+- Auditing overall review volumes and average ratings across multiple vendors.
+- Verifying customer feedback history alongside formal dispute data.
 
 ### Request
 
@@ -75,7 +78,7 @@ One page (10) of BBB customer reviews for a business identified by profile URL o
 curl -X POST "https://api.sandbase.ai/v1/api/bbb/reviews" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"bbb_id": "1296", "business_id": "7039385"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -92,25 +95,60 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
+  "bbb_id": "1296",
+  "business_id": "7039385",
+  "count": 10,
+  "has_more": true,
+  "name": "Amazon.com",
+  "observed_at_ms": 1797262245143,
+  "page": 1,
+  "page_size": 10,
+  "rating": null,
   "reviews": [
     {
-      "id": "<id>",
-      "star_rating": 0,
-      "display_name": "<display_name>",
-      "date": "<date>",
-      "text": "<text>",
-      "responses": []
+      "date": "2026-12-11",
+      "display_name": "Johnny C",
+      "id": "1296_7039385_898549",
+      "responses": [],
+      "star_rating": 1,
+      "text": "******** company! ***** has screwed me around for weeks about my cameras. Of course outsourcing calls to ***** and the false promises to correct problem."
     }
-  ]
+  ],
+  "reviews_summary": {
+    "average_star_rating": 1.1,
+    "suppressed": false,
+    "total": 4631
+  },
+  "sort": "reviewDate desc, id desc",
+  "source_url": "https://www.bbb.org/us/wa/seattle/profile/ecommerce/amazoncom-1296-7039385/customer-reviews?page=1",
+  "total_found": 4631,
+  "total_pages": 464
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `reviews[].id` | Unique identifier string assigned to the review. |
+| `reviews[].star_rating` | Numeric rating given by the reviewer, expressed as an integer from 1 to 5. |
+| `reviews[].display_name` | Public name or formatted initials of the customer who posted the review. |
+| `reviews[].date` | Submission date of the review in YYYY-MM-DD format. |
+| `reviews[].text` | Full text content of the customer review. |
+| `reviews_summary.average_star_rating` | Overall average star rating calculated across all customer reviews. |
+| `reviews_summary.total` | Total count of customer reviews associated with the business profile. |
+| `has_more` | Boolean indicator showing if additional pages of reviews are available. |
+| `total_pages` | Total number of review pages available. |
+
 ### Notes
 
+- Provide either a complete BBB profile `url` or pair the 4-digit `bbb_id` with `business_id`, which can be retrieved using [bbb/search](/apis/bbb/search).
+- Pagination is handled via the `page` parameter from 1 to 100, returning 10 reviews per page ordered by newest first.
+- To retrieve formal customer disputes rather than star-rated reviews, use [bbb/complaints](/apis/bbb/complaints).
 - Data comes from BBB and is returned as the source publishes it.
 
 ### Pricing

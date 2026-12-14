@@ -10,14 +10,14 @@ Call 7 Discogs endpoints through SandBase with one API key: no separate account,
 | [`discogs/label-releases`](../models/discogs/label-releases.md) | A label's catalog, one page at a time: one row per catalog number, shown by its first release, with artist, title, format and year, in… | about $0.01 per call |
 | [`discogs/master`](../models/discogs/master.md) | One Discogs master release (the grouping of all pressings of the same album or single) by master ID: title, artists, original year, main… | about $0.01 per call |
 | [`discogs/release`](../models/discogs/release.md) | One Discogs release (a specific pressing or edition) by release ID: artists, labels with catalog numbers, companies and pressing plants,… | about $0.01 per call |
-| [`discogs/search`](../models/discogs/search.md) | Search the Discogs database for releases, masters, artists or labels by free text, artist, release title, track, label, catalog number or… | $0.01 per call |
+| [`discogs/search`](../models/discogs/search.md) | Search the Discogs database for releases, masters, artists or labels by free text, artist, release title, track, label, catalog number or… | about $0.01 per call |
 
 ## Quick start
 
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "discogs/artist", "artist_id": "3840"}'
+  -d '{"model": "discogs/artist", "artist_id": 3840}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

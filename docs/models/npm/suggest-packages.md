@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/npm/suggest-packages` with the body a
 
 ## Details
 
-Typeahead suggestions from npmjs.com (`/search/suggestions?q=`): the handful of packages the site proposes for a prefix, each with latest version, description, publisher, post date, weekly/monthly downloads and dependents count.
+The npm Suggest Packages API returns typeahead package suggestions for a given search query or prefix. It accepts a partial package name and returns matching packages alongside their latest version, publisher, download counts, and dependent metrics. For paginated full-text catalog search instead of autocomplete, use [npm/search-packages](/apis/npm/search-packages).
 
-### When to use
+### Use cases
 
-Resolve a partial or misspelled package name to real package names quickly; use `search_packages` for full result pages.
+- Powering real-time package autocomplete dropdowns in developer tools and web search bars.
+- Resolving partial or misspelled package names to valid npm package names before running installations.
+- Quickly checking weekly download volume and dependent counts for candidate packages.
+- Looking up the latest published version and release date for a package prefix.
 
 ### Request
 
@@ -113,8 +116,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `observed_at_ms` | Unix timestamp in milliseconds when the suggestions were fetched. |
+| `query` | The query prefix submitted in the request. |
+| `suggestions[]` | List of recommended package matches for the query prefix. |
+| `suggestions[].name` | Full npm package name, including the scope prefix if applicable. |
+| `suggestions[].version` | Latest version string published for the suggested package. |
+| `suggestions[].description` | Package description text taken from its manifest. |
+| `suggestions[].downloads.weekly` | Number of times the package was downloaded over the past seven days. |
+| `suggestions[].downloads.monthly` | Number of times the package was downloaded over the past thirty days. |
+| `suggestions[].dependents` | Count of other public npm packages that declare this package as a dependency. |
+| `suggestions[].published_at` | Publication date and time of the latest release in ISO 8601 format. |
+
 ### Notes
 
+- Pass partial names, scopes, or full package names in the `query` parameter (e.g., `react-rout`).
+- Returns a fixed, limited set of top-ranked matches intended for typeahead displays; pagination is not supported.
+- For complete, paginated search results with custom filters and sorting, use [npm/search-packages](/apis/npm/search-packages).
 - Data comes from npm and is returned as the source publishes it.
 
 ### Pricing

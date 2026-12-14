@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "fireround/investors-profile", "id": "firecrawl:series_b:2026-09-22"}'
+  -d '{"model": "fireround/investors-profile", "id": "andreessen-horowitz"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('fireround/investors-profile', {'id': 'firecrawl:series_b:2026-09-22'})
+result = SandBase().run('fireround/investors-profile', {'id': 'andreessen-horowitz'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("fireround/investors-profile", {
-  "id": "firecrawl:series_b:2026-09-22"
+  "id": "andreessen-horowitz"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "fireround/investors-profile", sandbase.Params{
-	"id": "firecrawl:series_b:2026-09-22",
+	"id": "andreessen-horowitz",
 })
 ```
 
@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/fireround/investors-profile` with the
 
 ## Details
 
-One investor's profile.
+Returns profile information and funding track record details for an individual investor, including recent investments, stage breakdown, and frequent co-investors. The endpoint accepts a single identifier, which can be an investor slug, company name, or domain name.
 
-### When to use
+### Use cases
 
-One investor's track record on Fireround, which covers rounds from 2026 onward: the rounds it led and joined, the sectors and stages it backs, the investors it co-invests with, and its newest rounds with its role in each. Takes the id from investors/search or investors/top, or the investor's name. Coverage limit: Fireround tracks rounds announced from 2026 onward. It holds a few thousand companies, most of them startups that raised in 2026, and earlier rounds only for some of those. Most companies, and most rounds before 2026, are not on record, so a lookup of an arbitrary company's full funding history, its pre-2026 rounds, an investor's whole portfolio or acquisitions usually returns nothing here; use a company-data provider with historical funding coverage for those.
+- Identify which other investment firms frequently co-invest alongside a specific venture firm.
+- Evaluate an investor's stage and sector distribution based on their activity from 2026 onward.
+- Inspect an investor's recent deals to determine whether they typically lead rounds or join as a participant.
+- Retrieve high-level portfolio metrics such as total rounds led and estimated lead capital deployed.
 
 ### Request
 
@@ -75,7 +78,7 @@ One investor's track record on Fireround, which covers rounds from 2026 onward: 
 curl -X POST "https://api.sandbase.ai/v1/api/fireround/investors-profile" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"id": "firecrawl:series_b:2026-09-22"}'
+  -d '{"id": "andreessen-horowitz"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,68 +91,84 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "id": "khosla",
-  "name": "Khosla Ventures",
-  "domain": "khoslaventures.com",
-  "url": "https://fireround.dev/investors/khosla",
-  "kind": "Venture capital",
-  "description": null,
-  "headquarters": null,
-  "totals": {
-    "rounds_led": 15,
-    "rounds_co_led": 8,
-    "rounds_participated": 13,
-    "lead_share_usd_millions": 693.167
-  },
-  "sectors": [
-    {
-      "sector": "ai",
-      "count": 7
-    }
-  ],
-  "stages": [
-    {
-      "stage": "series_a",
-      "count": 9
-    }
-  ],
   "co_investors": [
     {
       "id": "sequoia",
       "name": "Sequoia Capital",
-      "shared_rounds": 5
+      "shared_rounds": 34
     }
   ],
+  "description": null,
+  "domain": "a16z.com",
+  "headquarters": null,
+  "id": "andreessen-horowitz",
+  "kind": "Venture capital",
+  "name": "Andreessen Horowitz",
   "recent_rounds": [
     {
-      "company": "Oratomic",
-      "company_domain": "oratomic.com",
-      "company_url": "https://fireround.dev/companies/oratomic",
-      "stage": "series_b",
-      "stage_as_written": "Series B",
       "amount": {
-        "usd_millions": 475,
-        "as_written": "475 million dollars"
+        "as_written": "$41 million",
+        "usd_millions": 41
       },
-      "announced_on": "2026-10-08",
-      "role": "lead",
+      "announced_on": "2026-12-09",
       "certainty": "announced",
+      "company": "Hercules",
+      "company_domain": "hercules.app",
+      "company_url": "https://fireround.dev/companies/hercules-2",
+      "earlier_round": false,
       "lead_investors": [
-        "Spark Capital"
+        "Anthropic"
       ],
-      "sector": "quantum",
-      "earlier_round": false
+      "role": "participant",
+      "sector": "ai",
+      "stage": "series_a",
+      "stage_as_written": "Series A"
     }
-  ]
+  ],
+  "sectors": [
+    {
+      "count": 67,
+      "sector": "ai"
+    }
+  ],
+  "stages": [
+    {
+      "count": 42,
+      "stage": "series_b"
+    }
+  ],
+  "totals": {
+    "lead_share_usd_millions": 17572.302,
+    "rounds_co_led": 48,
+    "rounds_led": 90,
+    "rounds_participated": 108
+  },
+  "url": "https://fireround.dev/investors/andreessen-horowitz"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `co_investors[].shared_rounds` | The integer number of tracked funding rounds shared between this investor and the listed co-investor. |
+| `recent_rounds[].amount.usd_millions` | The total funding round amount converted to millions of US dollars. |
+| `recent_rounds[].announced_on` | The date the funding round was announced, in YYYY-MM-DD format. |
+| `recent_rounds[].role` | The investor's role in the specific round, such as `lead` or `participant`. |
+| `sectors[].count` | The integer count of tracked investments the firm has made within the specified sector. |
+| `stages[].stage` | The normalized stage code for categorized investments, such as `series_a` or `series_b`. |
+| `totals.lead_share_usd_millions` | The estimated aggregate capital share deployed as a lead investor, represented in millions of US dollars. |
+| `totals.rounds_led` | The total number of rounds in the database where this investor served as a lead. |
+
 ### Notes
 
+- To obtain a valid `id`, look up firms using [fireround/investors-search](/apis/fireround/investors-search) or browse leading firms via [fireround/investors-top](/apis/fireround/investors-top).
+- Coverage is focused on funding events announced from 2026 onward, meaning complete historical portfolios and pre-2026 rounds are generally not present.
+- The `id` parameter accepts Fireround investor slugs (such as `andreessen-horowitz`), formal firm names, or primary domains (such as `a16z.com`).
 - Data comes from Fireround and is returned as the source publishes it.
 
 ### Pricing

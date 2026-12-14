@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/inpi/search-trademarks` with the body
 
 ## Details
 
-Search trademarks with effect in France: INPI national marks (FR), EU trade marks (EM/EUIPO) and international registrations (WO/Madrid) indexed by data.inpi.fr. Full-text `q` matches mark names, applicants and representatives; `mark_name` restricts the match to the mark's word element (the site's advanced-search field). Filter by Nice class, office, status and mark feature; sort by relevance, filing date or mark name; page through with `page`.
+This API searches trademarks active in France, covering French national marks (FR), European Union trademarks (EM), and international registrations via WIPO (WO). Queries require either a general full-text query `q` or a mark-name-specific filter `mark_name`, with optional filters for Nice classes, offices, and registration statuses. Responses return matching trademark records, pagination counters, and source update timestamps.
 
-### When to use
+### Use cases
 
-Find trademarks by name, owner or Nice class, e.g. all FR/EM/WO marks named 'chanel' in class 3. Chain the returned `items[].id` into get_trademarks for the full record.
+- Check for conflicting brand names across French, EU, and WIPO trademark registers.
+- Monitor new trademark applications filed by specific applicants or competitors.
+- Find existing trademarks registered under specific Nice classes such as class 18 for leather goods.
+- Retrieve trademark IDs to fetch detailed registration records using [inpi/get-trademarks](/apis/inpi/get-trademarks).
 
 ### Request
 
@@ -80,7 +83,7 @@ Find trademarks by name, owner or Nice class, e.g. all FR/EM/WO marks named 'cha
 curl -X POST "https://api.sandbase.ai/v1/api/inpi/search-trademarks" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"q": "CHANEL"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -102,29 +105,29 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 2,
+  "count": 20,
   "items": [
     {
       "applicants": [
         {
-          "city": "Neuilly-sur-Seine",
+          "city": "NEUILLY-SUR-SEINE",
           "country": "FR",
           "identifier": "542052766",
           "name": "CHANEL"
         }
       ],
-      "application_date": "2025-12-30",
+      "application_date": "2026-10-27",
       "application_language": "fr",
-      "application_number": "5212927",
-      "expiry_date": "2035-12-30",
+      "application_number": "5313596",
+      "expiry_date": "2036-10-27",
       "goods_services": [
         {
-          "description": "Produits cosmétiques et préparations de toilette non médicamenteux ; produits de parfumerie ; huiles essentielles ; eau de Cologne ; eau de parfum ; eau de t...",
-          "nice_class": "3"
+          "description": "Cuir et imitations du cuir, peaux d'animaux, sacs, sacs à main, sacs à bandoulière, pochettes (sacs à main de soirée), sacs de voyage, sacs à dos, bourses (s...",
+          "nice_class": "18"
         }
       ],
       "holders": [
@@ -135,43 +138,62 @@ Example response published by the data provider, trimmed: lists keep their first
           "name": "CHANEL"
         }
       ],
-      "id": "FR5212927",
-      "image_url": "https://data.inpi.fr/image/marques/FR5212927",
-      "last_record_kind": "Enregistrement avec modification",
+      "id": "FR5313596",
+      "image_url": "https://data.inpi.fr/image/marques/FR5313596",
+      "last_record_kind": "Publication",
       "mark_feature": "Word",
       "mark_kind": null,
-      "mark_name": "COCO CHANEL",
+      "mark_name": "COCO CLOCK",
       "nice_classes": [
-        "3"
+        "18"
       ],
       "office": "FR",
-      "opposition_period_end_date": null,
-      "publication_date": "2026-05-15",
-      "registration_date": "2026-05-15",
+      "opposition_period_end_date": "2027-01-20",
+      "publication_date": "2026-11-20",
+      "registration_date": null,
       "registration_number": null,
       "representatives": [],
-      "status": "Marque enregistrée",
-      "url": "https://data.inpi.fr/marques/FR5212927"
+      "status": "Demande publiée",
+      "url": "https://data.inpi.fr/marques/FR5313596"
     }
   ],
   "kind": "trademark",
   "last_update": {
-    "eu": "2026-09-18T03:25:13Z",
-    "fr": "2026-09-18T03:23:57Z",
-    "wo": "2026-09-18T03:27:51Z"
+    "eu": "2026-12-11T04:32:51Z",
+    "fr": "2026-12-11T04:29:40Z",
+    "wo": "2026-12-11T04:37:13Z"
   },
   "next_page": 2,
-  "observed_at_ms": 1790188936672,
+  "observed_at_ms": 1797262486117,
   "page": 1,
-  "per_page": 2,
+  "per_page": 20,
   "source": "data.inpi.fr",
-  "total": 772,
+  "total": 2154,
   "total_relation": "eq"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of trademark items returned in the current response page. |
+| `items[].id` | Unique trademark identifier prefixed by office code, such as FR5313596 or WO1954706. |
+| `items[].mark_name` | The text or word element of the trademark. |
+| `items[].office` | The issuing trademark authority, such as FR for France or WO for WIPO. |
+| `items[].application_date` | The trademark filing date in ISO 8601 YYYY-MM-DD format. |
+| `items[].status` | Current legal status string as reported by the trademark office, or null. |
+| `items[].nice_classes[]` | List of Nice classification numbers associated with the trademark. |
+| `items[].goods_services[].description` | Text description of goods and services covered within the specified Nice class. |
+| `items[].image_url` | Direct URL pointing to the mark's visual asset hosted on data.inpi.fr. |
+| `total` | Total count of matching trademarks found across all pages. |
+
 ### Notes
 
+- Provide either `q` (searches mark names, applicants, and representatives) or `mark_name` (restricts to the word element).
+- Pagination is 1-based, and the offset calculated as `page * per_page` must not exceed 10,000 results.
+- Filter by Nice classes 1 through 45 using the `nice_classes` array, and restrict jurisdictions via the `offices` array (FR, EM, WO).
+- Individual trademark IDs from `items[].id` can be looked up for full details using [inpi/get-trademarks](/apis/inpi/get-trademarks).
 - Data comes from INPI and is returned as the source publishes it.
 
 ### Pricing

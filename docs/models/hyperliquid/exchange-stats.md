@@ -53,11 +53,14 @@ Same call via the path form: `POST /v1/api/hyperliquid/exchange-stats` with the 
 
 ## Details
 
-Exchange-wide totals (all-time and 24h volume, user count, open interest) and the perps currently at their open-interest cap.
+The Hyperliquid Exchange Stats API returns platform-wide metrics including cumulative and 24-hour trading volumes, total open interest, registered user counts, and markets that have reached their open interest limit. It requires an empty request body and takes no query parameters.
 
-### When to use
+### Use cases
 
-A quick health and size read of the exchange; the at-cap list tells which markets cannot take new open interest right now.
+- Check whether an asset is restricted from taking on new open interest before routing trade orders.
+- Monitor aggregate exchange volume and user growth metrics for macro trading analytics.
+- Display top-level platform statistics on dashboards and exchange health monitors.
+- Track exchange-wide leverage exposure using total open interest figures.
 
 ### Request
 
@@ -87,8 +90,23 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `at_open_interest_cap` | List of asset ticker symbols currently at their maximum open-interest limit and unable to accept new open interest. |
+| `at_open_interest_cap[]` | Ticker symbol of a specific market currently operating at its open interest cap. |
+| `daily_volume` | Exchange-wide trading volume over the last 24 hours as a USD floating-point number. |
+| `observed_at_ms` | Unix timestamp in milliseconds when the exchange snapshot was captured. |
+| `open_interest` | Total exchange-wide open interest formatted as a decimal string in USD. |
+| `total_volume` | All-time cumulative trading volume across the exchange as a USD floating-point number. |
+| `user_count` | Total number of unique user accounts created on the platform. |
+
 ### Notes
 
+- The request body must be an empty JSON object `{}`.
+- The `at_open_interest_cap` field returns an empty list if no markets are restricted by position caps.
+- For detailed per-asset metadata and individual market states, refer to [hyperliquid/markets](/apis/hyperliquid/markets) or [hyperliquid/order-book](/apis/hyperliquid/order-book).
 - Data comes from Hyperliquid and is returned as the source publishes it.
 
 ### Pricing

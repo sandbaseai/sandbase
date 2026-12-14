@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/kickstarter/get-project` with the bod
 
 ## Details
 
-One Kickstarter project from its public page (GET /projects/{creator}/{slug}): the `window.current_project` JSON Kickstarter embeds, with funding progress (goal, pledged, usd_pledged, percent_funded, backers_count, deadline), creator, category, location, counts of comments and updates, tags, and every reward tier and add-on (minimum pledge, backers, availability, limits, shipping, estimated delivery, included items). Works for live and finished projects; an unknown creator/slug is `not_found`.
+Returns comprehensive details for a single Kickstarter campaign, including funding metrics, creator information, category, location, and the full list of reward tiers and add-ons. It accepts either a combination of `creator` and project `slug` (or numeric project ID) or a full Kickstarter project `url`. The endpoint works for both active and completed campaigns.
 
-### When to use
+### Use cases
 
-Full detail, reward tiers and add-ons for a project found with search_projects or suggest_projects, or from a pasted kickstarter.com/projects URL.
+- Retrieve complete reward tier configurations and item breakdowns for a campaign found via search.
+- Monitor real-time funding progress, total backers, and percent-funded metrics for a live project.
+- Parse Kickstarter campaign URLs submitted by users to auto-populate project profile pages.
+- Inspect delivery dates, shipping rules, and pledge limits across individual reward tiers.
 
 ### Request
 
@@ -73,7 +76,7 @@ Full detail, reward tiers and add-ons for a project found with search_projects o
 curl -X POST "https://api.sandbase.ai/v1/api/kickstarter/get-project" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"creator": "crowdgames", "slug": "543943974"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,7 +91,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -140,7 +143,7 @@ Example response published by the data provider, trimmed: lists keep their first
     "type": "Town"
   },
   "name": "City of the Great Machine",
-  "observed_at_ms": 1791175261663,
+  "observed_at_ms": 1797263148119,
   "percent_funded": 701.53,
   "photo_url": "https://i.kickstarter.com/assets/035/283/086/76b5b6de1955b24a4643323eade0fc50_original.jpg?anim=false&fit=cover&gravity=auto&height=315&origin=ugc&q=92&v=163...",
   "pledged": 164859,
@@ -178,20 +181,37 @@ Example response published by the data provider, trimmed: lists keep their first
   "state": "successful",
   "state_changed_at": 1637353200,
   "static_usd_rate": 1,
-  "stats_url": "https://www.kickstarter.com/projects/crowdgames/city-of-the-great-machine-rl/stats.json?v=1",
+  "stats_url": "https://www.kickstarter.com/projects/crowdgames/543943974/stats.json?v=1",
   "supports_addons": false,
   "tags": [],
-  "updated_at": 1790087638,
-  "updates_count": 46,
+  "updated_at": 1791895754,
+  "updates_count": 47,
   "updates_url": "https://www.kickstarter.com/projects/crowdgames/city-of-the-great-machine-rl/posts",
   "url": "https://www.kickstarter.com/projects/crowdgames/city-of-the-great-machine-rl",
   "usd_pledged": 164859,
-  "video_url": "https://v2.kickstarter.com/1791131073-AH9oaSONOC4M7mhMKWOByejSXXdwKxN3MhBuIaENGRg%3D/projects/4248033/video-1128999-h264_high.mp4"
+  "video_url": "https://v2.kickstarter.com/1797202072-%2BbxIji9nw7AtItYPibsEXQnpADETUxyeHVlCSWa%2BRzc%3D/projects/4248033/video-1128999-h264_high.mp4"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `id` | Unique numeric identifier for the Kickstarter project. |
+| `pledged` | Total amount pledged toward the campaign, expressed in the project's native currency. |
+| `goal` | Funding target amount set by the creator in the campaign's native currency. |
+| `percent_funded` | Percentage of the funding goal achieved, calculated as pledged amount divided by goal. |
+| `deadline_iso` | Campaign end date and time formatted as an ISO 8601 UTC timestamp. |
+| `creator.slug` | URL-friendly string identifier for the project creator's profile. |
+| `rewards[].minimum` | Minimum pledge amount required to select the reward tier, in project currency. |
+| `rewards[].estimated_delivery_date` | Target fulfillment date for the reward tier in YYYY-MM-DD format, or null if unstated. |
+| `rewards[].items[].name` | Display title of a specific item bundled inside the reward tier. |
+
 ### Notes
 
+- You can identify the campaign using either `url` or a pair of `creator` and `slug` (where `slug` also accepts numeric project IDs).
+- Invalid creator or project identifiers will result in a `not_found` error.
+- Project identifiers can be discovered dynamically using [kickstarter/search-projects](/apis/kickstarter/search-projects) or [kickstarter/suggest-projects](/apis/kickstarter/suggest-projects).
 - Data comes from Kickstarter and is returned as the source publishes it.
 
 ### Pricing

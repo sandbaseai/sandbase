@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/claude-com/get-page` with the body ab
 
 ## Details
 
-Any public claude.com page as clean Markdown: product, solution, feature and pricing pages, resources articles and guides, customer stories, marketplace connector and plugin pages, event and program pages (/code-with-claude, /programs/startups), localized copies (/de/..., /ja/...), and the claude.com help docs under /docs (read from their Markdown twins). Returns the title, meta description, publication date (articles), page facts (article category, product, date and reading time; customer industry, size, product and location; connector maker), an outline of headings (level, text, anchor) and the content. Pass `section` (heading text or anchor, case-insensitive) for one heading's subtree and `max_chars` to cap the content. Unknown pages, pages that redirect off claude.com (unknown paths redirect to claude.ai) and unknown sections are `not_found`.
+This API retrieves public claude.com web pages converted into clean Markdown along with page metadata, heading outlines, and extracted facts. Requests accept either a relative page `path` or a full `url`, with optional parameters to target a specific `section` or truncate the body using `max_chars`.
 
-### When to use
+### Use cases
 
-To read a claude.com page an agent was given or found: a customer story, an announcement article, a product page such as /product/claude-code, a solutions page, or a claude.com help docs page (connectors, plugins, skills, Claude Tag, Claude Science, government). Also reads one marketplace entry's full page (/marketplace/connectors/{slug}). For structured prices use get_pricing; for lists use search_resources, list_customers and list_marketplace.
+- Reading the full Markdown text and instructions of a documentation guide or connector page.
+- Extracting metadata, industry facts, and story text from a customer case study page.
+- Fetching a single isolated section of a product page using a heading text or anchor tag.
+- Retrieving published articles and announcements for content indexing or summarization.
 
 ### Request
 
@@ -74,7 +77,7 @@ To read a claude.com page an agent was given or found: a customer story, an anno
 curl -X POST "https://api.sandbase.ai/v1/api/claude-com/get-page" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"path": "docs/connectors/mcp-tunnels/overview"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -90,40 +93,48 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "chars": 3627,
-  "content": "# Claude Sonnet 4 now supports 1M tokens of context\n\n***Update:** Now available on Google Cloud's Vertex AI (Aug 26, 2025)*\n\nClaude Sonnet 4 now supports up ...",
-  "description": "Claude Sonnet 4 now supports up to 1 million tokens of context—a 5x increase that lets you process entire codebases, synthesize extensive document sets, and ...",
-  "facts": [
-    {
-      "label": "Category",
-      "value": "Announcements"
-    }
-  ],
-  "kind": "article",
-  "markdown_url": null,
-  "observed_at_ms": 1792694709524,
-  "outline": [
-    {
-      "anchor": "longer-context-more-use-cases",
-      "level": 3,
-      "text": "Longer context, more use cases"
-    }
-  ],
-  "path": "resources/articles/1m-context",
-  "published_date": "2025-08-12",
+  "chars": 306,
+  "content": "# MCP tunnels\n\n> MCP tunnels connect Claude to MCP servers inside your private network. The documentation has moved to the Claude Platform docs.\n\nThe MCP tun...",
+  "description": "MCP tunnels connect Claude to MCP servers inside your private network. The documentation has moved to the Claude Platform docs.",
+  "facts": [],
+  "kind": "docs",
+  "markdown_url": "https://claude.com/docs/connectors/mcp-tunnels/overview.md",
+  "observed_at_ms": 1797262597843,
+  "outline": [],
+  "path": "docs/connectors/mcp-tunnels/overview",
+  "published_date": null,
   "section": null,
-  "title": "Claude Sonnet 4 now supports 1M tokens of context",
-  "truncated": true,
-  "url": "https://claude.com/resources/articles/1m-context"
+  "title": "MCP tunnels",
+  "truncated": false,
+  "url": "https://claude.com/docs/connectors/mcp-tunnels/overview"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `title` | The title of the page. |
+| `description` | The meta description of the page. |
+| `kind` | The page classification, such as `docs`. |
+| `content` | The text body of the page or requested section formatted as Markdown. |
+| `chars` | The character count of the returned Markdown content. |
+| `truncated` | Whether the content was shortened to meet the `max_chars` limit. |
+| `outline` | A list of section headings containing each heading's level, text, and anchor ID. |
+| `facts` | A list of extracted page properties, such as category, reading time, industry, or partner maker. |
+| `observed_at_ms` | Unix timestamp in milliseconds when the page snapshot was recorded. |
+| `url` | The canonical URL of the retrieved claude.com page. |
+
 ### Notes
 
+- Provide either `path` (such as `docs/connectors/mcp-tunnels/overview`) or `url`; URLs outside the `claude.com` domain are rejected.
+- You can isolate a single heading and its subsections by passing `section` as plain heading text or an anchor slug, or by appending `#anchor` to `url`.
+- Requests return `not_found` if the page does not exist, redirects off claude.com, or contains an invalid section.
+- To locate relevant doc paths prior to retrieval, use [claude-com/search-docs](/apis/claude-com/search-docs), or use [claude-com/get-pricing](/apis/claude-com/get-pricing) for structured pricing models.
 - Data comes from Claude.com and is returned as the source publishes it.
 
 ### Pricing

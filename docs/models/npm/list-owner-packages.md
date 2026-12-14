@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/npm/list-owner-packages` with the bod
 
 ## Details
 
-Packages maintained by a user (`npmjs.com/~{user}`) or owned by an organization (`npmjs.com/org/{org}`): the owner record (type, name, full name or GitHub handle, creation time), the total and one page of 25 packages with latest version, description, publisher, maintainers, dist-tags, post, creation and change times and npm's high-impact flag. `page` is 0-based; the site's pagination reports whether a next page exists. Served from a public cache of up to 4 hours.
+Returns profile details and a paginated list of npm packages maintained by a specific user or owned by an organization. The response includes package release metadata, distribution tags, maintainer lists, and high-impact flags. Requests require either an org or user parameter, with an optional 0-based page number.
 
-### When to use
+### Use cases
 
-List everything a maintainer or an organization posts; provide exactly one of `user` or `org`.
+- Auditing all published packages associated with a corporate npm organization.
+- Cataloging open-source packages maintained by an individual developer.
+- Identifying high-impact packages within an organization's repository portfolio.
+- Tracking TypeScript type package availability across an author's packages.
 
 ### Request
 
@@ -73,7 +76,7 @@ List everything a maintainer or an organization posts; provide exactly one of `u
 curl -X POST "https://api.sandbase.ai/v1/api/npm/list-owner-packages" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"org": "expressjs"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,11 +91,11 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "observed_at_ms": 1790282776644,
+  "observed_at_ms": 1797263151809,
   "owner": {
     "created": "2015-04-26T05:52:19.041Z",
     "description": null,
@@ -108,7 +111,7 @@ Example response published by the data provider, trimmed: lists keep their first
       "dist_tags": [
         {
           "tag": "latest",
-          "version": "1.3.8"
+          "version": "1.3.9"
         }
       ],
       "is_high_impact": true,
@@ -117,11 +120,11 @@ Example response published by the data provider, trimmed: lists keep their first
       ],
       "name": "accepts",
       "package_url": "https://www.npmjs.com/package/accepts",
-      "published_at": "2022-02-02T23:52:08.772Z",
-      "publisher": "dougwilson",
+      "published_at": "2026-12-07T18:47:10.070Z",
+      "publisher": "blakeembrey",
       "types_package": "@types/accepts",
       "updated": "2025-09-15T18:35:57.825Z",
-      "version": "1.3.8"
+      "version": "1.3.9"
     }
   ],
   "page": 0,
@@ -131,8 +134,25 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `owner.name` | The npm username or organization identifier. |
+| `owner.type` | Account type for the owner, such as "org". |
+| `total` | Total number of packages published or maintained by the owner. |
+| `packages[].name` | Package name as published on the npm registry. |
+| `packages[].version` | Current latest semantic version string for the package. |
+| `packages[].dist_tags[].tag` | Distribution tag label, such as "latest" or "next". |
+| `packages[].is_high_impact` | Boolean flag indicating whether npm considers the package high-impact based on popularity. |
+| `packages[].maintainers[]` | npm username of an account with publish rights to the package. |
+| `packages[].published_at` | ISO 8601 timestamp of when the listed version was published. |
+
 ### Notes
 
+- Requests must supply exactly one of "org" or "user"; providing both or neither will fail.
+- Pagination is 0-based using the "page" parameter and returns up to 25 packages per page.
+- To retrieve full dependency details or historical version manifests for a discovered package, use [npm/get-package](/apis/npm/get-package).
 - Data comes from npm and is returned as the source publishes it.
 
 ### Pricing

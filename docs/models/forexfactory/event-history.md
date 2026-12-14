@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "forexfactory/event-history", "event_id": 10}'
+  -d '{"model": "forexfactory/event-history", "event_id": 148235}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('forexfactory/event-history', {'event_id': 10})
+result = SandBase().run('forexfactory/event-history', {'event_id': 148235})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("forexfactory/event-history", {
-  "event_id": 10
+  "event_id": 148235
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "forexfactory/event-history", sandbase.Params{
-	"event_id": 10,
+	"event_id": 148235,
 })
 ```
 
@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/forexfactory/event-history` with the 
 
 ## Details
 
-An indicator's release history (newest first) keyed by any of its release event ids: date, actual, forecast, previous, revision and the site's better/worse judgement. `depth` is the site's Show More step and is cumulative: each step returns a longer prefix of the same history (observed 15 rows at depth 1, 35 at 2, 65 at 3), so one call at the returned continuation depth supersedes the previous one; `has_more` says whether a deeper step exists.
+This API retrieves the historical release records for a macroeconomic indicator, ordered chronologically with the newest events first. It requires an indicator's `event_id` and accepts an optional `depth` parameter to control how far back the history extends. Results include past dates, actual values, forecasts, prior figures, revisions, and performance judgements.
 
-### When to use
+### Use cases
 
-To read an indicator's release history further back than the five rows event_detail returns; event_graph gives the same values as numbers for charting.
+- Auditing past forecasts against actual released values over multiple historical cycles.
+- Tracking historical revisions to previous indicator releases to evaluate initial reporting accuracy.
+- Fetching release history beyond the default five entries provided by [forexfactory/event-detail](/apis/forexfactory/event-detail).
+- Analyzing qualitative outcome assessments (better or worse) across past economic data releases.
 
 ### Request
 
@@ -76,7 +79,7 @@ To read an indicator's release history further back than the five rows event_det
 curl -X POST "https://api.sandbase.ai/v1/api/forexfactory/event-history" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"event_id": 10}'
+  -d '{"event_id": 148235}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -90,7 +93,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -114,13 +117,31 @@ Example response published by the data provider, trimmed: lists keep their first
   "has_data_values": true,
   "has_more": true,
   "next_depth": 2,
-  "observed_at_ms": 1791018187423,
+  "observed_at_ms": 1797262553489,
   "source_url": "https://www.forexfactory.com/calendar/history/1-148235?i=1"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `depth` | The current expansion step level used for the query, starting at 1. |
+| `event_count` | The total number of historical release events returned in this response. |
+| `events[].date` | The release date of the historical event formatted as 'Mon DD, YYYY'. |
+| `events[].actual` | The reported value for the release, formatted as a string with units such as percentages. |
+| `events[].actual_better_worse` | The performance judgement of the actual release compared to expectations, such as 'worse' or null. |
+| `events[].forecast` | The market consensus forecast value prior to the release. |
+| `events[].previous` | The value reported in the prior period's release. |
+| `events[].revision` | The updated revision of the previous figure, if applicable, or null. |
+| `has_more` | A boolean indicating whether older historical entries are available at a higher depth level. |
+| `next_depth` | The integer value to pass into the `depth` parameter of the next request to fetch a larger history prefix. |
+
 ### Notes
 
+- Pagination uses cumulative depth: each successive `depth` level returns an expanded prefix containing both existing and older records rather than an isolated page.
+- Set `depth` to the returned `next_depth` value in subsequent requests as long as `has_more` is true.
+- Values such as `actual` and `forecast` are returned as formatted display strings; for numeric series suitable for plotting, use [forexfactory/event-graph](/apis/forexfactory/event-graph).
 - Data comes from Forex Factory and is returned as the source publishes it.
 
 ### Pricing

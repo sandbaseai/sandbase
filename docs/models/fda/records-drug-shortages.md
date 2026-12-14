@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/fda/records-drug-shortages` with the 
 
 ## Details
 
-FDA drug shortage entries: generic name, company, presentation, status (Current, Resolved, To Be Discontinued), therapeutic category and posting and change dates. Search e.g. generic_name:amoxicillin, status:Current or company_name:Pfizer, or resolve a package_ndc using record_id; one package NDC can appear in more than one entry.
+This API retrieves FDA drug shortage entries, covering product availability, manufacturer details, therapeutic categories, and status updates. Users can search by specific fields such as generic names or status using openFDA queries, look up single entries via package NDC identifiers, or page through the entire dataset.
 
-### When to use
+### Use cases
 
-FDA drug shortage entries: generic name, company, presentation, status (Current, Resolved, To Be Discontinued), therapeutic category and posting and change dates. Search e.g. generic_name:amoxicillin, status:Current or company_name:Pfizer, or resolve a package_ndc using record_id; one package NDC can appear in more than one entry.
+- Monitor active prescription medication shortages across specific therapeutic categories like anesthesia or cardiovascular drugs.
+- Verify product availability and manufacturer contact details for a specific package NDC.
+- Track historical resolution dates and discontinuation notifications for generic pharmaceuticals.
+- Alert clinical procurement workflows when critical hospital injectables enter shortage status.
 
 ### Request
 
@@ -169,8 +172,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `records[].data.generic_name` | Generic active ingredient and dosage formulation of the drug. |
+| `records[].data.company_name` | Name of the drug manufacturer or distributor reporting the shortage status. |
+| `records[].data.package_ndc` | National Drug Code identifier for the specific package presentation in 10-digit hyphenated format. |
+| `records[].data.status` | Current shortage state, such as 'Current', 'Resolved', or 'To Be Discontinued'. |
+| `records[].data.availability` | Reported stock state for the specific presentation, such as 'Available' or 'Unavailable'. |
+| `records[].data.shortage_reason` | Underlying cause of the shortage, such as manufacturing delays or discontinuation. |
+| `records[].data.therapeutic_category[]` | Clinical classification or medical specialty associated with the medication. |
+| `records[].data.update_date` | Date when the shortage entry was last updated or reverified, in MM/DD/YYYY format. |
+| `records[].record_id` | Source identifier assigned to the record, matching the package NDC. |
+| `total_matching` | Total count of drug shortage records matching the query. |
+
 ### Notes
 
+- The 'query' and 'record_id' parameters are mutually exclusive; omitting both returns records in default order.
+- When using 'query', use standard openFDA syntax with spaces around operators like 'AND', 'OR', and 'TO' without URL encoding.
+- Pagination is controlled using 'skip' and 'limit', with the next page offset indicated by 'next_skip'.
+- To look up comprehensive product labeling and NDC directory details for listed medications, refer to [fda/records-drug-ndc](/apis/fda/records-drug-ndc) and [fda/records-drug-labels](/apis/fda/records-drug-labels).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

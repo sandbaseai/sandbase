@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/sam-gov/entities-search` with the bod
 
 ## Details
 
-Search SAM.gov entity registrations (the public Entity Management API served keyless from sam.gov) by legal business name, primary or any NAICS code, physical-address state or city, CAGE or UEI, for active (default) or expired registrations. Each record carries UEI, CAGE, legal and DBA name, registration status and dates, exclusion flag, physical and mailing address, entity structure, state of incorporation, business types, primary NAICS and NAICS list, and the government and electronic business points of contact (name, title, address; the public tier has no email or phone). Pages of at most 10; SAM.gov serves at most 10,000 records per query.
+The SAM.gov Entities Search API retrieves official entity registration records from SAM.gov, including UEI, CAGE codes, business types, NAICS codes, and physical locations. It accepts queries based on business name, industry classification codes, location details, CAGE, or UEI. When an exact UEI or CAGE is already known, use [sam-gov/entities-get](/apis/sam-gov/entities-get) instead.
 
-### When to use
+### Use cases
 
-Find registrants by name, NAICS or state; use entities_get when you already have a UEI or CAGE.
+- Locate active federal contractors operating in a specific state and city.
+- Search for registered vendors assigned to a specific six-digit primary NAICS code.
+- Look up a business by legal name to discover its Unique Entity Identifier (UEI) and CAGE code.
+- Identify certified Small Disadvantaged Businesses or Women-Owned Small Businesses qualified for federal awards.
 
 ### Request
 
@@ -80,7 +83,7 @@ Find registrants by name, NAICS or state; use entities_get when you already have
 curl -X POST "https://api.sandbase.ai/v1/api/sam-gov/entities-search" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"legal_business_name": "moserworks"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -102,7 +105,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -110,7 +113,7 @@ Example response published by the data provider, trimmed: lists keep their first
   "has_more": false,
   "next_page": null,
   "page": 0,
-  "publication_id": "entity-information/v4:2026-10-18",
+  "publication_id": "entity-information/v4:2026-12-14",
   "query": {
     "cage_code": null,
     "city": null,
@@ -201,13 +204,13 @@ Example response published by the data provider, trimmed: lists keep their first
       "primary_naics": "541990",
       "profit_structure_desc": "For Profit Organization",
       "psc_list": [],
-      "publication_id": "entity-information/v4:2026-10-18",
+      "publication_id": "entity-information/v4:2026-12-14",
       "purpose_of_registration_code": "Z2",
       "purpose_of_registration_desc": "All Awards",
       "registration_date": "2025-01-20",
       "registration_expiration_date": "2027-01-07",
       "registration_status": "Active",
-      "retrieved_at": "2026-10-18T22:34:54Z",
+      "retrieved_at": "2026-12-14T15:30:59Z",
       "sba_business_types": [],
       "sections_present": {
         "assertions": true,
@@ -223,15 +226,34 @@ Example response published by the data provider, trimmed: lists keep their first
     }
   ],
   "result_cap": 10000,
-  "retrieved_at": "2026-10-18T22:34:54Z",
+  "retrieved_at": "2026-12-14T15:30:59Z",
   "size": 10,
   "source_url": "https://sam.gov/api/prod/entity-information/v4/entities?legalBusinessName=moserworks&registrationStatus=A&includeSections=entityRegistration,coreData,asserti...",
   "total_records": 1
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of entity records returned in the current response page. |
+| `total_records` | The total number of entity records matching the search criteria across all pages. |
+| `records[].uei_sam` | The 12-character alphanumeric Unique Entity Identifier assigned to the business by SAM.gov. |
+| `records[].cage_code` | The five-character Commercial and Government Entity code assigned by the Defense Logistics Agency. |
+| `records[].legal_business_name` | The official registered legal business name of the entity. |
+| `records[].registration_status` | The current status of the registration, such as 'Active' or 'Expired'. |
+| `records[].registration_expiration_date` | The expiration date of the current registration formatted as YYYY-MM-DD. |
+| `records[].primary_naics` | The six-digit primary North American Industry Classification System code. |
+| `records[].exclusion_status_flag` | A single-letter indicator ('Y' or 'N') stating whether the entity has an active exclusion record. |
+| `records[].physical_address.state_or_province_code` | The two-letter postal abbreviation for the entity's physical state or province. |
+
 ### Notes
 
+- Results are paginated using 0-based indexing (`page`) with a maximum page `size` of 10 records.
+- Queries have a hard cap: `page * size` cannot exceed 10,000 records.
+- Public point-of-contact objects (`government_business_poc`, `electronic_business_poc`) include names and addresses, but exclude email addresses and phone numbers.
+- If you have an exact entity identifier, lookups can be run directly using [sam-gov/entities-get](/apis/sam-gov/entities-get).
 - Data comes from SAM.gov and is returned as the source publishes it.
 
 ### Pricing

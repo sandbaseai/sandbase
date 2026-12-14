@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "sec-edgar/ownership-13d13g-get", "accession": "0001437749-26-039419"}'
+  -d '{"model": "sec-edgar/ownership-13d13g-get", "accession": "0000059478-26-000095"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('sec-edgar/ownership-13d13g-get', {'accession': '0001437749-26-039419'})
+result = SandBase().run('sec-edgar/ownership-13d13g-get', {'accession': '0000059478-26-000095'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("sec-edgar/ownership-13d13g-get", {
-  "accession": "0001437749-26-039419"
+  "accession": "0000059478-26-000095"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "sec-edgar/ownership-13d13g-get", sandbase.Params{
-	"accession": "0001437749-26-039419",
+	"accession": "0000059478-26-000095",
 })
 ```
 
@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/sec-edgar/ownership-13d13g-get` with 
 
 ## Details
 
-One Schedule 13D/13G filing by accession number: located in the submissions document of a filer or the subject company (data.sec.gov), then its primary_doc.xml parsed when the form is a structured SCHEDULE 13D/13G[/A] (legacy SC 13D/13G filings return metadata only). An accession that is not a 13D/13G, or not among that CIK's filings, is not_found.
+This endpoint retrieves ownership details and reporting entities from a single SEC Schedule 13D or 13G filing. It requires an EDGAR accession number and an optional filer or subject company CIK. For structured XML filings, the API parses reporting persons, share counts, and voting authority; legacy filings return submission metadata only.
 
-### When to use
+### Use cases
 
-To read one filing's reporting persons and ownership figures when its accession is known.
+- Extracting beneficial ownership percentages and share counts for a known Schedule 13D or 13G accession number.
+- Auditing sole versus shared voting and dispositive power allocations across co-filers.
+- Identifying the reporting entities, fund types, and CUSIPs associated with a major stake acquisition.
+- Obtaining direct links to the raw submission text and parsed XML documents on EDGAR.
 
 ### Request
 
@@ -76,7 +79,7 @@ To read one filing's reporting persons and ownership figures when its accession 
 curl -X POST "https://api.sandbase.ai/v1/api/sec-edgar/ownership-13d13g-get" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"accession": "0001437749-26-039419", "cik": "320193"}'
+  -d '{"accession": "0000059478-26-000095", "cik": "0000059478"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -90,13 +93,13 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "located_by_cik": "0000059478",
-  "observed_at_ms": 1792363615081,
-  "publication_id": "9cfe1b2fcefe209f70224999dc353600987764a8ca8278d388fbc01232f4e0d3",
+  "observed_at_ms": 1797262185199,
+  "publication_id": "aabeedd119ad0054255a384f7d7a0552dc74669773d061d5207175a5e95e352d",
   "record": {
     "accession": "0000059478-26-000095",
     "amendment": false,
@@ -119,7 +122,7 @@ Example response published by the data provider, trimmed: lists keep their first
     "issuer_cik": "0002139097",
     "issuer_name": "TRex Bio, Inc.",
     "primary_doc_url": "https://www.sec.gov/Archives/edgar/data/59478/000005947826000095/primary_doc.xml",
-    "publication_id": "9cfe1b2fcefe209f70224999dc353600987764a8ca8278d388fbc01232f4e0d3",
+    "publication_id": "aabeedd119ad0054255a384f7d7a0552dc74669773d061d5207175a5e95e352d",
     "reporting_person_count": 1,
     "reporting_persons": [
       {
@@ -138,7 +141,7 @@ Example response published by the data provider, trimmed: lists keep their first
         "type_of_reporting_person": "CO"
       }
     ],
-    "retrieved_at": "2026-10-18T22:46:55Z",
+    "retrieved_at": "2026-12-14T15:29:45Z",
     "rules": [],
     "schedule": "13D",
     "schema_version": "X0202",
@@ -153,8 +156,26 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `record.accession` | The unique 20-character EDGAR accession number in `##########-##-######` format. |
+| `record.event_date` | The date when the reporting threshold event occurred, formatted as YYYY-MM-DD. |
+| `record.issuer_cik` | The ten-digit CIK identifier of the issuer whose securities are being reported. |
+| `record.cusips[]` | List of 9-character CUSIP identifiers for the securities covered by the filing. |
+| `record.structured` | True if the filing was parsed from a structured XML submission, or false if it is a legacy text-only form. |
+| `record.reporting_persons[].name` | The legal name of the beneficial owner or reporting entity. |
+| `record.reporting_persons[].aggregate_amount_owned` | Total number of shares or units beneficially owned by the reporting person. |
+| `record.reporting_persons[].percent_of_class` | Percentage of the security class beneficially owned by the reporting person. |
+| `record.reporting_persons[].sole_voting_power` | Number of shares over which the reporting person exercises sole voting control. |
+
 ### Notes
 
+- The `accession` parameter must match the EDGAR accession regex pattern `^[0-9]{10}-[0-9]{2}-[0-9]{6}$`.
+- If the schedule was submitted by a filing agent rather than self-filed, provide the filer or issuer CIK in `cik` to locate the record.
+- Requests return `not_found` if the accession is not a Schedule 13D/13G or does not appear in the target CIK's submissions document.
+- To locate accession numbers by date or entity, use [sec-edgar/ownership-13d13g-list](/apis/sec-edgar/ownership-13d13g-list).
 - Data comes from SEC EDGAR and is returned as the source publishes it.
 
 ### Pricing

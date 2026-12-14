@@ -86,11 +86,14 @@ Same call via the path form: `POST /v1/api/upspring/ads-search` with the body ab
 
 ## Details
 
-{data: ads, meta: {order, note, next_cursor}}. Pass meta.next_cursor back as cursor for the next page; null on the last. With exactly one advertiser_id, meta also carries status (ready, pending: retry after meta.retry_after_seconds, or unavailable).
+This API searches a competitor ad database for Meta ads matching a free-text concept or keyword query. It returns relevance-ranked ad records containing advertiser profiles, creative hooks, one-line summaries, marketing taxonomy dimensions, and delivery strength indicators. Requests require a query string and accept optional filters for countries, verticals, advertisers, active status, and ad dimensions.
 
-### When to use
+### Use cases
 
-Use to find Meta ads matching a free-text idea, relevance-ranked across Upspring's competitor ad corpus, optionally in given countries. Re-rank the page by strength.impressions, then open the finalists with ads/detail. For the newest or best-performing ads without a query, or to filter by language, use ads/browse.
+- Find competitor ad creatives and messaging angles matching a specific product concept or keyword.
+- Identify high-performing ad variations by filtering search results using minimum impression scores.
+- Analyze hook text and creative formats used across specific marketing funnel stages or buyer personas.
+- Track active ads run by select competitors across specific target country markets.
 
 ### Request
 
@@ -194,8 +197,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data[].id` | Unique identifier string for the ad record. |
+| `data[].ad_library_url` | Direct URL to view the ad listing in Meta's Ad Library. |
+| `data[].advertiser.name` | Display name of the brand or page running the ad. |
+| `data[].countries[]` | ISO country code where the ad was detected running. |
+| `data[].dimensions` | Categorization object mapping the ad to taxonomy attributes such as archetype, funnel, mechanism, and persona. |
+| `data[].hook_text` | Opening copy or headline extracted from the ad creative, or null if not detected. |
+| `data[].is_active` | Boolean indicating whether the ad is currently running (true) or has ceased delivery (false). |
+| `data[].started_at` | ISO 8601 UTC timestamp recording when the ad was first observed. |
+| `data[].strength.impressions` | Integer from 1 to 5 indicating Meta delivery strength, or null if unrated. |
+| `meta.next_cursor` | Opaque pagination token to pass as the cursor parameter for the next page, or null on the last page. |
+
 ### Notes
 
+- Paginate by sending meta.next_cursor back as the cursor query parameter; the value is null when on the final page.
+- When filtering by exactly one advertiser_id, meta may return a status of pending, indicating you should retry after the duration in meta.retry_after_seconds.
+- Use [upspring/ads-detail](/apis/upspring/ads-detail) to fetch complete creative assets and copy for specific ad IDs found in search results.
+- To browse newest or top-performing ads without a text search query, use [upspring/ads-browse](/apis/upspring/ads-browse).
 - Data comes from Upspring and is returned as the source publishes it.
 
 ### Pricing

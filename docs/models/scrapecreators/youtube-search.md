@@ -70,11 +70,14 @@ Same call via the path form: `POST /v1/api/scrapecreators/youtube-search` with t
 
 ## Details
 
-A list under videos, one row per item. The response also carries success, channels, playlists, shorts, shelves, lives, continuationToken. Pass back as continuationToken for the next page. Fields are the vendor's own; vendor account fields are omitted.
+This API queries YouTube by keyword and returns matching videos, channels, playlists, shorts, shelves, and live streams. It requires a search query string and accepts optional parameters to filter by upload date, video duration, content type, and geographic region.
 
-### When to use
+### Use cases
 
-Searches YouTube by keyword query and returns matching videos, channels, playlists, shorts, shelves, and live streams. 1 Firecrawl credits when ScrapeCreators charges its 1 credit; a cache hit or an uncharged empty page costs nothing.
+- Track YouTube search rankings and visibility for specific brand or product keywords.
+- Find recent video uploads and active live streams within specific time windows.
+- Collect video identifiers related to a topic to query for deeper metrics.
+- Surface topical YouTube Shorts and playlists matching niche search terms.
 
 ### Request
 
@@ -184,8 +187,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `continuationToken` | Pagination string that must be passed into subsequent requests to fetch the next page of search results. |
+| `videos[].id` | Unique YouTube identifier string for the returned video. |
+| `videos[].title` | Display title of the video. |
+| `videos[].lengthSeconds` | Video runtime measured as an integer count of seconds. |
+| `videos[].viewCountInt` | Total lifetime views for the video represented as an integer. |
+| `videos[].channel.id` | Unique identifier of the channel that published the video. |
+| `lives[].id` | Unique YouTube identifier string for the live broadcast or stream recording. |
+| `playlists[].id` | Unique identifier string for the playlist. |
+| `shorts[].id` | Unique YouTube identifier string for the short-form video. |
+
 ### Notes
 
+- Paginate through results by extracting the `continuationToken` from the response and providing it in the `continuationToken` query parameter of the next request.
+- The `sortBy` parameter only supports `relevance` and `popular`; passing `view_count`, `upload_date`, or `rating` results in an HTTP 400 error.
+- The `type` filter requires plural strings: `videos`, `shorts`, `channels`, or `playlists`.
+- To fetch complete engagement statistics, descriptions, or comment data for a video, pass the video ID to [youtube-video](/apis/scrapecreators/youtube-video).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

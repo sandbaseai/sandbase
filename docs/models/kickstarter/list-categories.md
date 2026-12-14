@@ -53,11 +53,14 @@ Same call via the path form: `POST /v1/api/kickstarter/list-categories` with the
 
 ## Details
 
-Kickstarter's category tree and featured tag collections from the home page (GET /, `data-subcategories`, `data-tags`, `data-metrics`): 15 top-level categories with their subcategories (ids for `category_id`, slugs, discover URLs), the open-call / spotlight / on-our-radar tag slugs (for `tag`), and site-wide pledge totals.
+This endpoint returns Kickstarter's complete category taxonomy, featured tag groupings, and platform-wide funding metrics. It requires no input parameters and delivers a hierarchical tree of top-level categories and subcategories.
 
-### When to use
+### Use cases
 
-Find category ids and tag slugs for search_projects.
+- Look up category and subcategory IDs to filter queries in project search endpoints.
+- Retrieve active campaign tags such as open calls and spotlights for targeted project discovery.
+- Build category navigation menus or filtering interfaces for Kickstarter analytics tools.
+- Track platform-level aggregate metrics including total dollars pledged and total projects.
 
 ### Request
 
@@ -131,8 +134,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `categories[].id` | Unique integer identifier for the top-level category. |
+| `categories[].name` | Display name of the top-level category. |
+| `categories[].subcategories[].id` | Unique integer identifier for the subcategory, used as a category_id filter. |
+| `categories[].subcategories[].parent_id` | Integer ID of the parent top-level category. |
+| `categories[].subcategories[].url` | Full discover URL on Kickstarter for the subcategory. |
+| `metrics.total_dollars_pledged` | Total platform-wide pledge amount summed across all projects, in US dollars. |
+| `metrics.number_of_projects` | Total count of projects launched on Kickstarter. |
+| `tags.open_calls[].slug` | URL-friendly string slug for featured open call tags, usable in search tag filters. |
+| `tags.spotlights[].name` | Display name of the featured creator spotlight tag. |
+| `observed_at_ms` | Unix timestamp in milliseconds indicating when the data snapshot was captured. |
+
 ### Notes
 
+- The endpoint takes no parameters and returns the full category tree in a single response without pagination.
+- Category IDs and subcategory IDs obtained here can be passed directly to [kickstarter/search-projects](/apis/kickstarter/search-projects) to filter results.
+- Tag slugs under open_calls, spotlights, and on_our_radar can be used with the tag filter in [kickstarter/search-projects](/apis/kickstarter/search-projects).
 - Data comes from Kickstarter and is returned as the source publishes it.
 
 ### Pricing

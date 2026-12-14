@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "census/variables", "dataset": "acs/acs5", "vintage": 2000}'
+  -d '{"model": "census/variables", "dataset": "acs/acs5", "vintage": 2023}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('census/variables', {'dataset': 'acs/acs5', 'vintage': 2000})
+result = SandBase().run('census/variables', {'dataset': 'acs/acs5', 'vintage': 2023})
 print(result["outputs"])
 ```
 
@@ -40,7 +40,7 @@ import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("census/variables", {
   "dataset": "acs/acs5",
-  "vintage": 2000
+  "vintage": 2023
 });
 console.log(result.outputs);
 ```
@@ -51,7 +51,7 @@ console.log(result.outputs);
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "census/variables", sandbase.Params{
 	"dataset": "acs/acs5",
-	"vintage": 2000,
+	"vintage": 2023,
 })
 ```
 
@@ -70,11 +70,14 @@ Same call via the path form: `POST /v1/api/census/variables` with the body above
 
 ## Details
 
-List variables of one dataset vintage. Input: dataset path and vintage, plus a group (table id such as B01003 or DP05) and/or a free-text query matched against group descriptions and variable labels. Returns variable name, verbatim label, concept, predicate type, group and the unit phrase the label carries.
+This API returns variable metadata for a specified US Census dataset and vintage. It requires the dataset path and vintage year, along with an optional table group ID or text query to locate variables. Each record includes the variable ID, descriptive label, concept, predicate data type, and associated group.
 
-### When to use
+### Use cases
 
-List variables of one dataset vintage. Input: dataset path and vintage, plus a group (table id such as B01003 or DP05) and/or a free-text query matched against group descriptions and variable labels. Returns variable name, verbatim label, concept, predicate type, group and the unit phrase the label carries.
+- Look up variable IDs like estimates and margins of error for a known Census table such as B01003.
+- Search for demographic or economic variables by keywords across variable labels and concepts.
+- Determine the data type of specific Census variables before building automated ingestion pipelines.
+- Inspect metadata and field annotations when migrating between different vintage years of a survey dataset.
 
 ### Request
 
@@ -82,7 +85,7 @@ List variables of one dataset vintage. Input: dataset path and vintage, plus a g
 curl -X POST "https://api.sandbase.ai/v1/api/census/variables" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"dataset": "acs/acs5", "vintage": 2000}'
+  -d '{"dataset": "acs/acs5", "group": "B01003", "vintage": 2023}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -100,16 +103,16 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "complete": true,
-  "count": 1,
+  "count": 6,
   "dataset": "acs/acs5",
   "group": "B01003",
   "next_cursor": null,
-  "observed_at_ms": 1789084800000,
+  "observed_at_ms": 1797262559231,
   "records": [
     {
       "attributes": [],
@@ -127,7 +130,7 @@ Example response published by the data provider, trimmed: lists keep their first
       "vintage": 2023
     }
   ],
-  "retrieved_at": "2026-09-11T00:00:00Z",
+  "retrieved_at": "2026-12-14T15:35:59Z",
   "schema_version": "1.0.0",
   "source_updated_at": null,
   "source_url": "https://api.census.gov/data/2023/acs/acs5/groups/B01003.json",
@@ -137,8 +140,26 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `complete` | Indicates whether the entire result set was returned without truncation. |
+| `count` | The number of variable records included in the current response page. |
+| `total` | The total number of variables matching the query across all pages. |
+| `next_cursor` | Opaque pagination cursor string to fetch the subsequent page of results, or null if on the last page. |
+| `records[].name` | The Census variable identifier used in data queries, such as B01003_001E. |
+| `records[].label` | The hierarchical label describing the variable, separated by double exclamation marks. |
+| `records[].concept` | The overarching topic or table description associated with the variable. |
+| `records[].predicate_type` | The data type of the variable value, such as int or string. |
+| `records[].group` | The table identifier that the variable belongs to, such as B01003. |
+| `records[].source_url` | The Census Bureau endpoint URL from which this variable metadata was retrieved. |
+
 ### Notes
 
+- Pagination is controlled using `page_size` and the opaque `cursor` parameter; `next_cursor` will be null when all records have been read.
+- When `group` is omitted, `query` searches against table group titles and descriptions, returning the first 5 matching groups.
+- Discover valid dataset paths and available survey years using the [census/datasets](/apis/census/datasets) API before looking up variables.
 - Data comes from US Census and is returned as the source publishes it.
 
 ### Pricing

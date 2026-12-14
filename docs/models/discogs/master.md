@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "discogs/master", "master_id": "2507"}'
+  -d '{"model": "discogs/master", "master_id": 2507}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('discogs/master', {'master_id': '2507'})
+result = SandBase().run('discogs/master', {'master_id': 2507})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("discogs/master", {
-  "master_id": "2507"
+  "master_id": 2507
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "discogs/master", sandbase.Params{
-	"master_id": "2507",
+	"master_id": 2507,
 })
 ```
 
@@ -59,7 +59,7 @@ Same call via the path form: `POST /v1/api/discogs/master` with the body above m
 
 | name | type | required | description |
 |---|---|---|---|
-| `master_id` | string | yes | Discogs master ID from search or artist_releases, or from a discogs.com/master/<id> URL.  |
+| `master_id` | number | yes | Discogs master ID from search or artist_releases, or from a discogs.com/master/<id> URL.  |
 
 ## Details
 
@@ -77,7 +77,7 @@ This API retrieves metadata for a single Discogs master release, which groups al
 curl -X POST "https://api.sandbase.ai/v1/api/discogs/master" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"master_id": "2507"}'
+  -d '{"master_id": 2507}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -86,7 +86,7 @@ The result is returned in `outputs[0].data`.
 
 | Name | Type | Required | Description |
 |---|---|---|---|
-| `master_id` | string | Yes | Discogs master ID from search or artist_releases, or from a discogs.com/master/<id> URL. |
+| `master_id` | number | Yes | Discogs master ID from search or artist_releases, or from a discogs.com/master/<id> URL. |
 
 ### Example response
 

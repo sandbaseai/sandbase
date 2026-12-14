@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "particle/advertising-show-sponsors", "id": "<id>"}'
+  -d '{"model": "particle/advertising-show-sponsors", "id": "the-daily"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('particle/advertising-show-sponsors', {'id': '<id>'})
+result = SandBase().run('particle/advertising-show-sponsors', {'id': 'the-daily'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("particle/advertising-show-sponsors", {
-  "id": "<id>"
+  "id": "the-daily"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "particle/advertising-show-sponsors", sandbase.Params{
-	"id": "<id>",
+	"id": "the-daily",
 })
 ```
 
@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/particle/advertising-show-sponsors` w
 
 ## Details
 
-Per-sponsor activity on the show, most ads first. Network promos are excluded.
+This API returns the list of commercial sponsors that have advertised on a specific podcast, ordered from most ads to least. It requires a podcast identifier and supports filtering by parent company ID or episode release date range.
 
-### When to use
+### Use cases
 
-Use for every advertiser on one show with counts and recency, or one company's brands on it. Set since and until on shows with extensive ad history to keep the query bounded.
+- Audit all commercial sponsors and total ad frequencies across a podcast's episode archive.
+- Track which brand subsidiaries of a specific parent company have run ads on a show.
+- Identify active advertisers on a podcast within a designated date window.
+- Measure advertiser retention by comparing total episode counts against the last seen ad timestamp.
 
 ### Request
 
@@ -80,7 +83,7 @@ Use for every advertiser on one show with counts and recency, or one company's b
 curl -X POST "https://api.sandbase.ai/v1/api/particle/advertising-show-sponsors" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"id": "<id>"}'
+  -d '{"id": "the-daily"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -98,23 +101,52 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
+  "cursor": "r.4gfFCT",
   "data": [
     {
-      "sponsor": {},
-      "ad_count": 0,
-      "episode_count": 0,
-      "last_seen_at": "<last_seen_at>"
+      "ad_count": 3346,
+      "episode_count": 1515,
+      "last_seen_at": "2026-10-19T09:45:00Z",
+      "sponsor": {
+        "company": {
+          "domain": "youtube.com",
+          "id": "youtube.com",
+          "name": "YouTube",
+          "slug": "youtube"
+        },
+        "id": "53KbadgcGwGHabDg5qDILd",
+        "name": "YouTube Premium"
+      }
     }
-  ]
+  ],
+  "has_more": true
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `cursor` | Opaque pagination string to submit in subsequent requests to retrieve the next page. |
+| `has_more` | Boolean indicating whether additional sponsor records exist past the current response. |
+| `data[].ad_count` | Total count of ad spots detected for the sponsor on this show within the query window. |
+| `data[].episode_count` | Number of distinct episodes on this show that contained ads from the sponsor. |
+| `data[].last_seen_at` | ISO 8601 UTC timestamp representing the publish time of the most recent episode containing an ad for the sponsor. |
+| `data[].sponsor.id` | Unique alphanumeric identifier for the sponsor brand. |
+| `data[].sponsor.name` | Display name of the advertised sponsor brand. |
+| `data[].sponsor.company.name` | Name of the parent company linked to the sponsor. |
+| `data[].sponsor.company.domain` | Primary website domain for the sponsor's parent company. |
+
 ### Notes
 
+- The `id` parameter accepts a Particle ID, an Apple collection ID, or a podcast slug retrieved from endpoints like [podcasts-search](/apis/particle/podcasts-search); constructed slugs return a 404.
+- Network promotional spots are excluded from ad and episode counts.
+- Use `since` and `until` with ISO 8601 dates or date-times to constrain query volume on long-running podcasts.
+- Pagination is cursor-based; when `has_more` is true, pass the returned `cursor` value with identical filter parameters to fetch the next set of results.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

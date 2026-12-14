@@ -82,11 +82,14 @@ Same call via the path form: `POST /v1/api/recherche-entreprises/search-companie
 
 ## Details
 
-Search French legal units (unités légales) in Sirene + RNE by name, address, executive name or SIREN/SIRET, and/or filter by NAF activity code or section, salaried headcount band, INSEE category (PME/ETI/GE), legal form, postal code, commune, department, region, active/ceased status, public labels (ESS, sole proprietorship, association, RGE, Qualiopi, mission company...), latest revenue and net-income ranges, and executive or elected-official name and birth-date range. Each result is the full company record (legal form, NAF code and label, headcount band decoded to a range, category, creation date, status, head office with address and coordinates, executives, latest published revenue and net income, establishment counts, VAT numbers, labels) plus the establishments that matched the query. 10 per page by default (25 max), `next_page` continues; the API serves at most 10,000 results per query.
+This API searches French legal units (unités légales) across the Sirene and RNE registers. It accepts text search terms like company names, SIREN numbers, or executive names, alongside filters for NAF industry codes, headcount bands, administrative geography, public labels, financial metrics, and executive age ranges. Responses contain full corporate profiles including head office coordinates, executive rosters, recent revenue and net income, and matching establishments.
 
-### When to use
+### Use cases
 
-Screening and prospect lists of French companies: e.g. software publishers (58.29C) or IT consultancies (62.02A) in Île-de-France with 50-249 employees and over EUR 10M revenue, manufacturers whose executive is 60+ (succession targets), ESS structures in a department, or finding a company's SIREN from its name. Chain `results[].siren` into get_company.
+- Build targeted B2B prospect lists filtered by NAF activity code, region, and minimum revenue.
+- Identify corporate acquisition targets by filtering for specific industry sections and executives born before a specific year.
+- Screen for suppliers holding public certifications such as RGE, ESS, or Qualiopi within designated departments.
+- Resolve company names or executive identities to official SIREN identifiers for corporate onboarding and KYC.
 
 ### Request
 
@@ -94,7 +97,7 @@ Screening and prospect lists of French companies: e.g. software publishers (58.2
 curl -X POST "https://api.sandbase.ai/v1/api/recherche-entreprises/search-companies" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"q": "TOTALENERGIES"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -130,24 +133,24 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "next_page": null,
+  "next_page": 2,
   "notice": "Source: API Recherche d'entreprises (DINUM, annuaire-entreprises.data.gouv.fr), compiled from INSEE Sirene, INPI RNE and other French public registers; Licen...",
-  "observed_at_ms": 1791536460000,
+  "observed_at_ms": 1797262268926,
   "page": 1,
   "per_page": 10,
   "results": [
     {
       "acronym": null,
       "activity": {
-        "naf25_code": "70.10Y",
-        "naf_code": "70.10Z",
-        "naf_label": "Activités des sièges sociaux",
-        "section": "M",
-        "section_label": "Activités spécialisées, scientifiques et techniques"
+        "naf25_code": "35.12Y",
+        "naf_code": "35.11Z",
+        "naf_label": "Production d’électricité",
+        "section": "D",
+        "section_label": "Production et distribution d'électricité, de gaz, de vapeur et d'air conditionné"
       },
       "association_id": null,
       "category": {
@@ -156,118 +159,136 @@ Example response published by the data provider, trimmed: lists keep their first
         "year": 2024
       },
       "ceased_on": null,
-      "created_on": "1954-01-01",
+      "created_on": "2011-11-30",
       "diffusion_status": "O",
-      "establishments_count": 16,
+      "establishments_count": 22,
       "executives": [
         {
-          "birth_month": "1954-01",
-          "birth_year": 1954,
-          "first_names": "PRENOM1",
-          "kind": "person",
-          "last_name": "NOM1",
-          "name": null,
+          "birth_month": null,
+          "birth_year": null,
+          "first_names": null,
+          "kind": "company",
+          "last_name": null,
+          "name": "TOTALENERGIES RENOUVELABLES FRANCE",
           "nationality": null,
-          "role": "Administrateur",
-          "siren": null
+          "role": "Président de SAS",
+          "siren": "434836276"
         }
       ],
       "finances": [
         {
-          "net_income": 16031000000,
-          "revenue": 214550000000,
+          "net_income": 95471,
+          "revenue": 1000050,
           "year": 2024
         }
       ],
       "head_office": {
-        "address": "LA DEFENSE 6 2 PLACE JEAN MILLIER 92400 COURBEVOIE",
+        "address": "ZAC DE MAZERAN 74 RUE LIEUTENANT DE MONTCABRIER 34500 BEZIERS",
         "closed_on": null,
-        "commune": "COURBEVOIE",
-        "commune_code": "92026",
-        "created_on": "2000-03-22",
-        "department": "92",
+        "commune": "BEZIERS",
+        "commune_code": "34032",
+        "created_on": "2021-11-25",
+        "department": "34",
         "foreign_country": null,
         "headcount": {
-          "band": "51",
-          "label": "2,000 to 4,999 employees",
-          "max": 4999,
-          "min": 2000,
-          "year": 2024
+          "band": "NN",
+          "label": "Non-employer unit (no employees during the reference year)",
+          "max": 0,
+          "min": 0,
+          "year": null
         },
         "is_head_office": true,
-        "latitude": 48.892593777,
-        "longitude": 2.2430590926,
-        "naf_code": "70.10Z",
-        "postal_code": "92400",
-        "region": "Île-de-France",
-        "region_code": "11",
+        "latitude": 43.3623912239991,
+        "longitude": 3.25090408933289,
+        "naf_code": "35.11Z",
+        "postal_code": "34500",
+        "region": "Occitanie",
+        "region_code": "76",
         "signs": [],
-        "siret": "54205118000066",
+        "siret": "53861245800199",
         "status": "active",
-        "trade_name": "TOTALENERGIE SE"
+        "trade_name": null
       },
       "headcount": {
-        "band": "51",
-        "label": "2,000 to 4,999 employees",
-        "max": 4999,
-        "min": 2000,
-        "year": 2024
+        "band": "NN",
+        "label": "Non-employer unit (no employees during the reference year)",
+        "max": 0,
+        "min": 0,
+        "year": null
       },
       "labels": [
-        "finess"
+        "ess"
       ],
       "legal_form": {
-        "code": "5800",
-        "label": "Société européenne"
+        "code": "5710",
+        "label": "SAS, société par actions simplifiée"
       },
-      "legal_name": "TOTALENERGIES SE",
+      "legal_name": "TOTALENERGIES SOLAR FRANCE",
       "matching_establishments": [
         {
-          "address": "LA DEFENSE 6 2 PLACE JEAN MILLIER 92400 COURBEVOIE",
+          "address": "RUE DES VIGNES ROUGES 74500 PUBLIER",
           "closed_on": null,
-          "commune": "COURBEVOIE",
-          "commune_code": "92026",
-          "created_on": "2000-03-22",
-          "department": "92",
+          "commune": "PUBLIER",
+          "commune_code": "74218",
+          "created_on": "2018-12-19",
+          "department": "74",
           "foreign_country": null,
           "headcount": {
-            "band": "51",
-            "label": "2,000 to 4,999 employees",
-            "max": 4999,
-            "min": 2000,
-            "year": 2024
+            "band": "NN",
+            "label": "Non-employer unit (no employees during the reference year)",
+            "max": 0,
+            "min": 0,
+            "year": null
           },
-          "is_head_office": true,
-          "latitude": 48.892593777,
-          "longitude": 2.2430590926,
-          "naf_code": "70.10Z",
-          "postal_code": "92400",
-          "region": "Île-de-France",
-          "region_code": "11",
+          "is_head_office": false,
+          "latitude": 46.389583625,
+          "longitude": 6.5153760357,
+          "naf_code": "35.11Z",
+          "postal_code": "74500",
+          "region": "Auvergne-Rhône-Alpes",
+          "region_code": "84",
           "signs": [],
-          "siret": "54205118000066",
+          "siret": "53861245800033",
           "status": "active",
-          "trade_name": "TOTALENERGIE SE"
+          "trade_name": null
         }
       ],
-      "name": "TOTALENERGIES SE (TOTALENERGIE SE)",
-      "open_establishments_count": 3,
-      "siren": "542051180",
+      "name": "TOTALENERGIES SOLAR FRANCE",
+      "open_establishments_count": 18,
+      "siren": "538612458",
       "status": "active",
-      "updated_at": "2026-10-08T09:05:45",
+      "updated_at": "2026-12-14T09:06:41",
       "vat_numbers": [
-        "FR59542051180"
+        "FR37538612458"
       ]
     }
   ],
-  "source_url": "https://recherche-entreprises.api.gouv.fr/search?q=totalenergies+se&nature_juridique=5800&etat_administratif=A&page=1&per_page=10",
-  "total_pages": 1,
-  "total_results": 1
+  "source_url": "https://recherche-entreprises.api.gouv.fr/search?q=TOTALENERGIES&page=1&per_page=10",
+  "total_pages": 65,
+  "total_results": 644
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `next_page` | The page index to pass in the next request to continue iterating through results, or null when on the last page. |
+| `results[].siren` | The nine-digit French national identification number uniquely identifying the legal unit. |
+| `results[].activity.naf_code` | The primary activity code (NAF rév. 2) assigned to the legal unit, such as '35.11Z'. |
+| `results[].category.code` | The INSEE company size category, such as PME (small/medium), ETI (mid-cap), or GE (large enterprise). |
+| `results[].finances[].revenue` | The total revenue declared in the company's latest annual accounts, expressed in euros. |
+| `results[].headcount.band` | The INSEE salaried headcount classification code representing an employment range (e.g., 'NN' for non-employer or '42' for 1,000 to 1,999 employees). |
+| `results[].head_office.siret` | The 14-digit SIRET identifier for the legal unit's registered head office establishment. |
+| `results[].head_office.latitude` | The geographic latitude of the head office location in decimal degrees. |
+| `results[].executives[].role` | The legal title or administrative function held by the executive within the organization. |
+| `results[].matching_establishments[].siret` | The 14-digit SIRET identifier of an individual branch or facility that matched the query parameters. |
+
 ### Notes
 
+- Pagination is configured using `page` and `per_page` (maximum 25 per request), with an overall query depth limit of 10,000 results (`page * per_page ≤ 10,000`).
+- Executive birth date parameters require the format `YYYY-MM` or `YYYY-MM-DD`, with the day component ignored when evaluating age criteria.
+- Retrieve the complete, standalone record for any discovered legal entity by passing its SIREN identifier to [recherche-entreprises/get-company](/apis/recherche-entreprises/get-company).
 - Data comes from French Company Search and is returned as the source publishes it.
 
 ### Pricing

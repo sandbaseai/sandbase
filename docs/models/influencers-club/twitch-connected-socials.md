@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "influencers-club/twitch-connected-socials", "url": "https://www.instagram.com/mkbhd"}'
+  -d '{"model": "influencers-club/twitch-connected-socials", "url": "https://www.twitch.tv/ninja"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('influencers-club/twitch-connected-socials', {'url': 'https://www.instagram.com/mkbhd'})
+result = SandBase().run('influencers-club/twitch-connected-socials', {'url': 'https://www.twitch.tv/ninja'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("influencers-club/twitch-connected-socials", {
-  "url": "https://www.instagram.com/mkbhd"
+  "url": "https://www.twitch.tv/ninja"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "influencers-club/twitch-connected-socials", sandbase.Params{
-	"url": "https://www.instagram.com/mkbhd",
+	"url": "https://www.twitch.tv/ninja",
 })
 ```
 
@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/influencers-club/twitch-connected-soc
 
 ## Details
 
-Complete upstream JSON response; pagination is explicit and optional fields may be absent or null.
+This API retrieves external social media profiles associated with a given Twitch creator. It accepts a single canonical Twitch profile URL and returns connected accounts across platforms like Instagram, YouTube, and TikTok. Each entry includes account metrics, verification status, and profile URLs.
 
-### When to use
+### Use cases
 
-Connected Socials. One upstream call, 125 Firecrawl credits per call. Pagination is explicit; no automatic enrichment or follow-up calls. Reference: https://docs.influencers.club/openapi/connected-socials/public_v1_creators_socials_create Platform is fixed to Twitch; pass the canonical Twitch profile URL as url.
+- Cross-platform creator identification starting from a Twitch streamer channel.
+- Evaluating aggregate follower footprint and engagement rates across different social networks.
+- Detecting external monetization signals, such as active brand deals or commercial links in bio.
+- Resolving third-party user IDs and profile URLs for downstream creator data ingestion.
 
 ### Request
 
@@ -75,7 +78,7 @@ Connected Socials. One upstream call, 125 Firecrawl credits per call. Pagination
 curl -X POST "https://api.sandbase.ai/v1/api/influencers-club/twitch-connected-socials" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"url": "https://www.instagram.com/mkbhd"}'
+  -d '{"url": "https://www.twitch.tv/ninja"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,17 +91,55 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "result": [],
-  "response_meta": {}
+  "result": [
+    {
+      "engagement_percent": 0.029999999329447746,
+      "follower_count": 11233072,
+      "full_name": "Tyler “Ninja” Blevins",
+      "gender": null,
+      "has_brand_deals": true,
+      "has_link_in_bio": false,
+      "is_business": false,
+      "is_creator": true,
+      "is_verified": true,
+      "links_in_bio": [
+        "https://teamninja.com"
+      ],
+      "location": "Knoxville, Tennessee, United States",
+      "platform": "instagram",
+      "profile_picture": "https://pictures.influencersclub.workers.dev/img/X5OAPPDDZ2XuGb6SVV7fsoqvH1fb_LjOMgpdW1GJieU6uuspsBQCOHz1dLjT4cAHuoknP9Vi_UOx4tRSSg4CpJaafnXTMKwT7GvRgyYhSVaJ...",
+      "speaking_language": "en",
+      "url": "https://www.instagram.com/ninja",
+      "user_id": "2077685663",
+      "username": "ninja"
+    }
+  ]
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `result[].platform` | The name of the connected social network, such as instagram, youtube, or tiktok. |
+| `result[].url` | The canonical URL to the creator's profile on the connected platform. |
+| `result[].user_id` | The platform-specific unique user identifier string. |
+| `result[].follower_count` | The total number of followers on the connected profile as an integer. |
+| `result[].engagement_percent` | The average engagement rate on the connected platform represented as a percentage float. |
+| `result[].is_verified` | Boolean indicator of whether the account holds verified status on that platform. |
+| `result[].has_brand_deals` | Boolean indicating whether sponsored content or brand partnerships have been detected on the profile. |
+| `result[].links_in_bio[]` | An array of external destination URLs extracted from the creator's profile biography. |
+| `result[].speaking_language` | Two-letter ISO language code identifying the primary language used by the creator. |
+
 ### Notes
 
+- The input `url` must be a canonical Twitch profile URL (e.g., `https://www.twitch.tv/ninja`); short links and redirects are unsupported.
+- Optional profile attributes like `gender` may return `null` if unpopulated or unavailable.
+- To analyze the channel's native Twitch streaming metrics directly, use [twitch-creator-enrich](/apis/influencers-club/twitch-creator-enrich), or query other networks via [creators-connected-socials](/apis/influencers-club/creators-connected-socials).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

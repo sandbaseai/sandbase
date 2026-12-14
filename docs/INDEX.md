@@ -1,13 +1,13 @@
 # SandBase capability index
 
-3889 capabilities · generated 2026-12-14T16:27:27Z
+3875 capabilities · generated 2026-12-14T20:25:45Z
 
-- [api](#api) (3095)
+- [api](#api) (3079)
 - [audio](#audio) (165)
 - [embedding](#embedding) (2)
 - [image](#image) (253)
 - [llm](#llm) (138)
-- [video](#video) (236)
+- [video](#video) (238)
 
 ## api
 
@@ -369,7 +369,6 @@
 | [`cme-group/futures-volume`](models/cme-group/futures-volume.md) | ~0.01 | sync | Use for liquidity and positioning in the Fed Funds or SOFR futures contracts FedWatch is derived from. |
 | [`cme-group/product-search`](models/cme-group/product-search.md) | ~0.01 | sync | Start here to find the product_id for futures_quotes, futures_settlements, futures_volume and contract_specs. |
 | [`cme-group/sofr-rates`](models/cme-group/sofr-rates.md) | ~0.01 | sync | Use for the SOFR benchmark levels alongside FedWatch probabilities. |
-| [`cme-group/trading-hours-by-product`](models/cme-group/trading-hours-by-product.md) | ~0.01 | sync | When you need the open, close or reopen times of specific CME products on specific dates, including holiday schedules… |
 | [`cme-group/trading-hours-holidays`](models/cme-group/trading-hours-holidays.md) | ~0.01 | sync | To learn which dates are CME trading holidays and the asset_class_id / sub_group_id / exchange values for… |
 | [`cme-group/trading-hours-search`](models/cme-group/trading-hours-search.md) | ~0.01 | sync | To find CME products (including options, which product_search omits) and their trading hours for a date window in one… |
 | [`cn-social/search`](models/cn-social/search.md) | 0.028571 / call | sync | Search recent posts and articles across Chinese news sites, Weibo, WeChat, Zhihu, Douyin, Xiaohongshu, Bilibili and… |
@@ -588,7 +587,7 @@
 | [`discogs/label-releases`](models/discogs/label-releases.md) | ~0.01 | sync | A label's catalog, one page at a time: one row per catalog number, shown by its first release, with artist, title,… |
 | [`discogs/master`](models/discogs/master.md) | ~0.01 | sync | One Discogs master release (the grouping of all pressings of the same album or single) by master ID: title, artists,… |
 | [`discogs/release`](models/discogs/release.md) | ~0.01 | sync | One Discogs release (a specific pressing or edition) by release ID: artists, labels with catalog numbers, companies… |
-| [`discogs/search`](models/discogs/search.md) | 0.01 / call | sync | Search the Discogs database for releases, masters, artists or labels by free text, artist, release title, track,… |
+| [`discogs/search`](models/discogs/search.md) | ~0.01 | sync | Search the Discogs database for releases, masters, artists or labels by free text, artist, release title, track,… |
 | [`doi/metadata`](models/doi/metadata.md) | ~0.01 | sync | You need the title, authors, venue, year or a citation for a DOI, or the full CSL/DataCite record. |
 | [`doi/monthly-statistics`](models/doi/monthly-statistics.md) | ~0.01 | sync | Chart DOI system growth or resolution volume over time. |
 | [`doi/prefix`](models/doi/prefix.md) | ~0.01 | sync | Learn which agency and which metadata endpoint serve every DOI under a prefix. |
@@ -952,9 +951,9 @@
 | [`eodhd/corporate-actions-splits`](models/eodhd/corporate-actions-splits.md) | ~0.2 | sync | List stock splits, reverse splits, and share reorganisations for one instrument with the exact ratio. |
 | [`eodhd/exchanges-list`](models/eodhd/exchanges-list.md) | ~0.2 | sync | List the exchanges EODHD covers, about 70, with the exchange code used as the ticker suffix, operating MICs, country,… |
 | [`eodhd/exchanges-symbols`](models/eodhd/exchanges-symbols.md) | ~0.2 | sync | List every active or delisted ticker on one exchange, or check whether specific codes are covered there with symbols. |
-| [`eodhd/fundamentals-company`](models/eodhd/fundamentals-company.md) | 0.2 / call | sync | Read company fundamentals for one listed stock, ETF, fund, or index on any of EODHD's 70+ exchanges, not only SEC… |
-| [`eodhd/prices-eod`](models/eodhd/prices-eod.md) | 0.2 / call | sync | Read daily, weekly, or monthly OHLCV history with a split- and dividend-adjusted close for one stock, ETF, fund,… |
-| [`eodhd/symbols-search`](models/eodhd/symbols-search.md) | 0.2 / call | sync | Resolve a company name, ticker, or ISIN to EODHD tickers, with exchange, type, country, currency, ISIN,… |
+| [`eodhd/fundamentals-company`](models/eodhd/fundamentals-company.md) | ~0.2 | sync | Read company fundamentals for one listed stock, ETF, fund, or index on any of EODHD's 70+ exchanges, not only SEC… |
+| [`eodhd/prices-eod`](models/eodhd/prices-eod.md) | ~0.2 | sync | Read daily, weekly, or monthly OHLCV history with a split- and dividend-adjusted close for one stock, ETF, fund,… |
+| [`eodhd/symbols-search`](models/eodhd/symbols-search.md) | ~0.2 | sync | Resolve a company name, ticker, or ISIN to EODHD tickers, with exchange, type, country, currency, ISIN,… |
 | [`epic-games/browse-discounted-games`](models/epic-games/browse-discounted-games.md) | 0.03 / call | sync | Browses the Epic Games Store catalog filtered to discounted games only (priceTier=tierDiscounted). Supports the same… |
 | [`epic-games/browse-games`](models/epic-games/browse-games.md) | 0.03 / call | sync | Browses the Epic Games Store catalog with optional filtering and sorting. Returns paginated results with total count.… |
 | [`epic-games/discover-something-new`](models/epic-games/discover-something-new.md) | 0.03 / call | sync | Returns games from the Discover Something New section on the Epic Games Store homepage. These are recently highlighted… |
@@ -1129,9 +1128,9 @@
 | [`firecrawl/crawl`](models/firecrawl/crawl.md) | 0.0075 | async | Crawl an entire website starting from a URL. Discovers and scrapes all reachable pages, returning clean markdown for… |
 | [`firecrawl/map`](models/firecrawl/map.md) | 0.0075 / call | sync | Discovers and returns URLs found across a target website. Provide an HTTPS target address and define the maximum link… |
 | [`firecrawl/maps-directions`](models/firecrawl/maps-directions.md) | ~0.01 | sync | Routes between two addresses, place names, or coordinate pairs. |
-| [`firecrawl/maps-rating-trend`](models/firecrawl/maps-rating-trend.md) | 0.01 / call | sync | Monthly rating trend for one business from its newest 60 reviews (one request): per calendar month the review count,… |
-| [`firecrawl/maps-reviews`](models/firecrawl/maps-reviews.md) | 0.02 / call | sync | Public reviews (e.g. |
-| [`firecrawl/maps-search`](models/firecrawl/maps-search.md) | 0.02 / call | sync | Find businesses such as restaurants, cafes, hotels and shops on Maps by free-text query (name and/or 'category in… |
+| [`firecrawl/maps-rating-trend`](models/firecrawl/maps-rating-trend.md) | ~0.01 | sync | Monthly rating trend for one business from its newest 60 reviews (one request): per calendar month the review count,… |
+| [`firecrawl/maps-reviews`](models/firecrawl/maps-reviews.md) | ~0.02 | sync | Public reviews (e.g. |
+| [`firecrawl/maps-search`](models/firecrawl/maps-search.md) | ~0.02 | sync | Find businesses such as restaurants, cafes, hotels and shops on Maps by free-text query (name and/or 'category in… |
 | [`firecrawl/scrape`](models/firecrawl/scrape.md) | 0.0075 / call | sync | Scrapes content from target web pages with automatic handling of JavaScript rendering. Returns extracted page data… |
 | [`firecrawl/search`](models/firecrawl/search.md) | 0.015 / call | sync | Searches the web using a text query and returns relevant pages with their titles, descriptions, and source URLs.… |
 | [`firecrawl/trends-interest-by-region`](models/firecrawl/trends-interest-by-region.md) | ~0.01 | sync | Where a term is most popular: top states, countries, metros or cities. |
@@ -1165,14 +1164,11 @@
 | [`fiscal-ai/financials-income-statement-as-reported`](models/fiscal-ai/financials-income-statement-as-reported.md) | ~0.06 | sync | Call when fidelity to the filing matters more than comparability: the labels and groupings are the company's own, so… |
 | [`fiscal-ai/fund-letters-companies`](models/fiscal-ai/fund-letters-companies.md) | ~0.03 | sync | Call to find which companies professional investors are actually writing about, and how heavily, before asking what… |
 | [`fiscal-ai/fund-letters-company`](models/fiscal-ai/fund-letters-company.md) | ~0.03 | sync | Call for the qualitative case on a company as professional investors put it, with the stance and conviction attached. |
-| [`fiscal-ai/fund-letters-detail`](models/fiscal-ai/fund-letters-detail.md) | ~0.03 | sync | Call for what one letter actually argued. |
-| [`fiscal-ai/fund-letters-investor`](models/fiscal-ai/fund-letters-investor.md) | ~0.03 | sync | Call to understand how a firm invests before weighting what it says about a company. |
 | [`fiscal-ai/fund-letters-investors`](models/fiscal-ai/fund-letters-investors.md) | ~0.03 | sync | Call to find the investorId for a firm, or to pick firms by style or sector focus before reading any letters. |
 | [`fiscal-ai/fund-letters-list`](models/fiscal-ai/fund-letters-list.md) | ~0.03 | sync | Call to see what was published in a quarter. |
 | [`fiscal-ai/metrics-ratios-list`](models/fiscal-ai/metrics-ratios-list.md) | ~0.001 | sync | Call to find a ratio id before requesting a series, and to check `hasDailyData` before asking for a daily one - not… |
 | [`fiscal-ai/metrics-standardized`](models/fiscal-ai/metrics-standardized.md) | ~0.001 | sync | Call to find the standardized metric id for a concept before requesting statements, rather than guessing at a name. |
 | [`fiscal-ai/metrics-standardized-by-template`](models/fiscal-ai/metrics-standardized-by-template.md) | ~0.001 | sync | Call rather than the full list when the template is already known - it is the only place the prose definition and the… |
-| [`fiscal-ai/ownership-holder-holdings`](models/fiscal-ai/ownership-holder-holdings.md) | ~0.03 | sync | Call to read ownership from the investor's end rather than the company's - what a fund holds and how it is weighted. |
 | [`fiscal-ai/ownership-holders-list`](models/fiscal-ai/ownership-holders-list.md) | ~0.001 | sync | Call to resolve an institution's name to the holder id that ownership/holder-holdings needs. |
 | [`fiscal-ai/ownership-insider-holders`](models/fiscal-ai/ownership-insider-holders.md) | ~0.03 | sync | Call for the current standing position of officers and directors, including holdings held through trusts and other… |
 | [`fiscal-ai/ownership-insider-transactions`](models/fiscal-ai/ownership-insider-transactions.md) | ~0.03 | sync | Call to see insider activity over time. |
@@ -1180,7 +1176,6 @@
 | [`fiscal-ai/prices-daily`](models/fiscal-ai/prices-daily.md) | ~0.002 | sync | Call for a daily close series. |
 | [`fiscal-ai/prices-intraday`](models/fiscal-ai/prices-intraday.md) | ~0.03 | sync | Call when the question is about movement within a session - a reaction to an announcement, say. |
 | [`fiscal-ai/prices-splits`](models/fiscal-ai/prices-splits.md) | ~0.03 | sync | Call to explain a discontinuity, or to reconcile against a price series from elsewhere that is not split-adjusted. |
-| [`fiscal-ai/ratios-daily`](models/fiscal-ai/ratios-daily.md) | ~0.03 | sync | Call when the question is how a ratio moved between reporting dates rather than what it was at them. |
 | [`fiscal-ai/ratios-series`](models/fiscal-ai/ratios-series.md) | ~0.03 | sync | Call for valuation, margin and leverage ratios already computed against the reported statements, rather than… |
 | [`flightradar24/flights`](models/flightradar24/flights.md) | 0.01 / call | sync | Get live flights from Flightradar24 by airport, flight number, airline, aircraft type or map bounds, with position,… |
 | [`foreplay/ad-search`](models/foreplay/ad-search.md) | ~0.0525 | sync | Search the Foreplay library of live and past social ads from Facebook, Instagram, TikTok, YouTube and more by keyword,… |
@@ -1368,7 +1363,6 @@
 | [`homes-com/search`](models/homes-com/search.md) | 0.00015 / call | async | Get Homes.com listings from a search results URL with address, price, beds, baths, size and listing link. |
 | [`house-clerk/member`](models/house-clerk/member.md) | ~0.01 | sync | You have a Bioguide ID (from `vote`, `member_vote` or a congress.gov URL) and want the member's current profile. |
 | [`house-clerk/member-vote`](models/house-clerk/member-vote.md) | ~0.01 | sync | Answering 'how did member X vote on roll call N of session S of the Cth Congress'. |
-| [`house-clerk/member-votes`](models/house-clerk/member-votes.md) | ~0.01 | sync | Listing how a current member has been voting recently. |
 | [`house-clerk/members`](models/house-clerk/members.md) | ~0.01 | sync | Finding a member's Bioguide ID by state or party, or enumerating a delegation. |
 | [`house-clerk/vote`](models/house-clerk/vote.md) | ~0.01 | sync | You know the congress, session and roll call number (for example from `votes` or from a… |
 | [`house-clerk/votes`](models/house-clerk/votes.md) | ~0.01 | sync | Finding roll call numbers (to pass to `vote` or `member_vote`) for a bill, a date range or a session; browsing what… |
@@ -1432,7 +1426,6 @@
 | [`influencers-club/dictionary-audience-interests`](models/influencers-club/dictionary-audience-interests.md) | ~0.001 | sync | Audience Interests. |
 | [`influencers-club/dictionary-audience-locations`](models/influencers-club/dictionary-audience-locations.md) | ~0.001 | sync | Audience Locations. |
 | [`influencers-club/dictionary-brands`](models/influencers-club/dictionary-brands.md) | ~0.001 | sync | Brands. |
-| [`influencers-club/dictionary-games`](models/influencers-club/dictionary-games.md) | ~0.001 | sync | Twitch Games. |
 | [`influencers-club/dictionary-languages`](models/influencers-club/dictionary-languages.md) | ~0.001 | sync | Languages. |
 | [`influencers-club/dictionary-locations`](models/influencers-club/dictionary-locations.md) | ~0.001 | sync | Platform Locations. |
 | [`influencers-club/dictionary-niche`](models/influencers-club/dictionary-niche.md) | ~0.001 | sync | Niche. |
@@ -1882,8 +1875,6 @@
 | [`particle/people-profile`](models/particle/people-profile.md) | ~0.01 | sync | Use to go from a name on an episode to the person: who they are, where they work and worked, and their profile links. |
 | [`particle/people-show-guests`](models/particle/people-show-guests.md) | ~0.03 | sync | Use for who has been on a show and how often. |
 | [`particle/people-show-recommended-guests`](models/particle/people-show-recommended-guests.md) | ~0.05 | sync | Use as a booking pipeline for a show: guests its peers chose that it has not had yet. |
-| [`particle/podcasts-clip`](models/particle/podcasts-clip.md) | ~0.03 | sync | Use when a segment needs to be cited as a playable range rather than as text. |
-| [`particle/podcasts-clip-transcript`](models/particle/podcasts-clip-transcript.md) | ~0.03 | sync | Use to quote a clip verbatim with speaker labels, or export it as subtitles with format srt. |
 | [`particle/podcasts-clips`](models/particle/podcasts-clips.md) | ~0.03 | sync | Use to browse quotable moments by show, speaker or kind. |
 | [`particle/podcasts-episode`](models/particle/podcasts-episode.md) | ~0.01 | sync | Use episode.id from a search match to get the full record and, when available, its web URL or direct audio stream. |
 | [`particle/podcasts-episode-clips`](models/particle/podcasts-episode-clips.md) | ~0.01 | sync | Use for the quotable moments of an episode as bounded, playable ranges with a kind and a speaker. |
@@ -1905,8 +1896,6 @@
 | [`particle/podcasts-publisher-shows`](models/particle/podcasts-publisher-shows.md) | ~0.03 | sync | Use to walk a network's catalogue by audience. |
 | [`particle/podcasts-publishers`](models/particle/podcasts-publishers.md) | ~0.03 | sync | Use to find a network's slug by name before asking about its shows, advertising, bias or suitability. |
 | [`particle/podcasts-search`](models/particle/podcasts-search.md) | ~0.01 | sync | Use to turn a show name into its slug and record. |
-| [`particle/podcasts-segment`](models/particle/podcasts-segment.md) | ~0.01 | sync | Use to see what a matched segment is (an interview, a topic discussion, an ad) and its time range. |
-| [`particle/podcasts-segment-transcript`](models/particle/podcasts-segment-transcript.md) | ~0.03 | sync | Use to read the words of one segment in full and in order, at the price of a segment rather than an episode. |
 | [`particle/podcasts-segments`](models/particle/podcasts-segments.md) | ~0.01 | sync | Use to pull one kind of section across a show: every interview, every ad read, every topic discussion in a date range. |
 | [`particle/podcasts-show`](models/particle/podcasts-show.md) | ~0.01 | sync | Use when a search or an episode record gave you a podcast id and the full show record is needed, including the… |
 | [`particle/podcasts-show-episodes`](models/particle/podcasts-show-episodes.md) | ~0.03 | sync | Use to get from a show to its episodes and their ids: the latest episode, an episode by title, or the run of episodes… |
@@ -2105,7 +2094,6 @@
 | [`scholar/search-web`](models/scholar/search-web.md) | 0.0036 / call | sync | Returns web search results tailored to academic and research topics. Supports filtering by publication year ranges and… |
 | [`scrapecreators/bluesky-post`](models/scrapecreators/bluesky-post.md) | ~0.002 | sync | Fetches a single Bluesky post by URL, returning the post's record text, author info, embed content, replyCount,… |
 | [`scrapecreators/bluesky-user-posts`](models/scrapecreators/bluesky-user-posts.md) | ~0.002 | sync | Fetches a paginated feed of posts from a Bluesky user, returning each post's uri, record text, author info, embed… |
-| [`scrapecreators/facebook-comment-replies`](models/scrapecreators/facebook-comment-replies.md) | ~0.002 | sync | Get the replies to a comment with cursor-based pagination. |
 | [`scrapecreators/facebook-group-posts`](models/scrapecreators/facebook-group-posts.md) | ~0.002 | sync | Fetches posts from a public Facebook group, limited to 3 posts per page due to API limitations. |
 | [`scrapecreators/facebook-post`](models/scrapecreators/facebook-post.md) | ~0.002 | sync | Retrieves a single public Facebook post or reel by URL. |
 | [`scrapecreators/facebook-post-comments`](models/scrapecreators/facebook-post-comments.md) | ~0.002 | sync | Fetches comments from a Facebook post or reel with cursor-based pagination. |
@@ -2118,7 +2106,6 @@
 | [`scrapecreators/instagram-user-posts`](models/scrapecreators/instagram-user-posts.md) | ~0.002 | sync | Returns a paginated feed of a user's public Instagram posts, including reels, photos, videos, and carousels. |
 | [`scrapecreators/instagram-user-reels`](models/scrapecreators/instagram-user-reels.md) | ~0.002 | sync | Returns a paginated list of a user's public Instagram reels (short-form videos). |
 | [`scrapecreators/linkedin-company-posts`](models/scrapecreators/linkedin-company-posts.md) | ~0.002 | sync | Retrieves paginated posts from a LinkedIn company or school page, including each post's URL, ID, publication date, and… |
-| [`scrapecreators/linkedin-post`](models/scrapecreators/linkedin-post.md) | ~0.002 | sync | Fetches a single LinkedIn post or article, returning the title, headline, full description text, author info with… |
 | [`scrapecreators/linkedin-search-posts`](models/scrapecreators/linkedin-search-posts.md) | ~0.002 | sync | Finds public LinkedIn posts, feed updates, and Pulse articles by keyword using Google Search, then returns post… |
 | [`scrapecreators/pinterest-board`](models/scrapecreators/pinterest-board.md) | ~0.002 | sync | Fetches a paginated list of pins from a Pinterest board by URL, returning each pin's id, description, title, images,… |
 | [`scrapecreators/pinterest-pin`](models/scrapecreators/pinterest-pin.md) | ~0.002 | sync | Fetches detailed information about a single Pinterest pin by URL, returning title, description, link, dominantColor,… |
@@ -2133,13 +2120,10 @@
 | [`scrapecreators/tiktok-user-videos`](models/scrapecreators/tiktok-user-videos.md) | ~0.002 | sync | Fetches videos posted by a TikTok user, sortable by latest or most popular — use this to get a creator's video feed or… |
 | [`scrapecreators/tiktok-video`](models/scrapecreators/tiktok-video.md) | ~0.002 | sync | Fetches detailed data for a single TikTok video by URL, including its metadata and engagement stats. |
 | [`scrapecreators/tiktok-video-comments`](models/scrapecreators/tiktok-video-comments.md) | ~0.002 | sync | Fetches comments on a TikTok video by URL — useful for reading audience reactions, replies, and engagement. |
-| [`scrapecreators/truthsocial-post`](models/scrapecreators/truthsocial-post.md) | ~0.002 | sync | Fetches a single Truth Social post by URL, returning text, id, created_at, url, content, account details,… |
 | [`scrapecreators/truthsocial-user-posts`](models/scrapecreators/truthsocial-user-posts.md) | ~0.002 | sync | Fetches a paginated list of posts from a Truth Social user, returning text, id, created_at, url, content, account… |
-| [`scrapecreators/x-community-posts`](models/scrapecreators/x-community-posts.md) | ~0.002 | sync | Fetches tweets posted within a Twitter/X Community by URL. |
 | [`scrapecreators/x-post`](models/scrapecreators/x-post.md) | ~0.002 | sync | Retrieves detailed information about a specific tweet by URL, including the author's profile and engagement metrics. |
 | [`scrapecreators/x-user-posts`](models/scrapecreators/x-user-posts.md) | ~0.002 | sync | Fetches tweets from a Twitter user's profile by handle. |
 | [`scrapecreators/youtube-channel-videos`](models/scrapecreators/youtube-channel-videos.md) | ~0.002 | sync | Fetches a paginated list of videos uploaded by a YouTube channel, including each video's title, URL, thumbnail, view… |
-| [`scrapecreators/youtube-community-post`](models/scrapecreators/youtube-community-post.md) | ~0.002 | sync | Retrieves the full details of a YouTube community post, including its text content, attached images, like count, post… |
 | [`scrapecreators/youtube-community-posts`](models/scrapecreators/youtube-community-posts.md) | ~0.002 | sync | Fetches community posts from a YouTube channel's Posts tab, including post ID, URL, content, images, attached video,… |
 | [`scrapecreators/youtube-search`](models/scrapecreators/youtube-search.md) | ~0.002 | sync | Searches YouTube by keyword query and returns matching videos, channels, playlists, shorts, shelves, and live streams. |
 | [`scrapecreators/youtube-video`](models/scrapecreators/youtube-video.md) | ~0.002 | sync | Fetches full details for a YouTube video or short, including title, description, thumbnail, view count (views), like… |
@@ -2816,9 +2800,9 @@
 | [`whole-foods/search`](models/whole-foods/search.md) | 0.00015 / call | async | Search Whole Foods Market grocery products by keyword with name, brand, price, size and product URL, optionally for a… |
 | [`wikipedia/reference-languages`](models/wikipedia/reference-languages.md) | ~0.001 | sync | List the language codes Wikimedia projects use, with names and writing direction, to choose the language option or… |
 | [`wikipedia/reference-projects`](models/wikipedia/reference-projects.md) | ~0.001 | sync | List the Wikimedia projects available for lookup, to find the project identifier for a language and project type, such… |
-| [`wikipedia/wikidata-item`](models/wikipedia/wikidata-item.md) | 0.002 / call | sync | Read a Wikidata item by QID: labels, descriptions and aliases in every language, all statements (property values with… |
-| [`wikipedia/wikidata-labels`](models/wikipedia/wikidata-labels.md) | 0.002 / call | sync | Get the name of a Wikidata item or property in every language, keyed by language code. |
-| [`wikipedia/wikidata-property`](models/wikipedia/wikidata-property.md) | 0.002 / call | sync | Read a Wikidata property by PID: its labels, descriptions, datatype and statements. |
+| [`wikipedia/wikidata-item`](models/wikipedia/wikidata-item.md) | ~0.002 | sync | Read a Wikidata item by QID: labels, descriptions and aliases in every language, all statements (property values with… |
+| [`wikipedia/wikidata-labels`](models/wikipedia/wikidata-labels.md) | ~0.002 | sync | Get the name of a Wikidata item or property in every language, keyed by language code. |
+| [`wikipedia/wikidata-property`](models/wikipedia/wikidata-property.md) | ~0.002 | sync | Read a Wikidata property by PID: its labels, descriptions, datatype and statements. |
 | [`wipo/get-coverage`](models/wipo/get-coverage.md) | ~0.01 | sync | To list the office codes accepted by search_trademarks and see how fresh each collection is. |
 | [`wipo/get-database-stats`](models/wipo/get-database-stats.md) | ~0.01 | sync | For the size of the database and the distribution of records by office or country. |
 | [`wipo/get-trademark`](models/wipo/get-trademark.md) | ~0.01 | sync | After search_trademarks, with a result's st13. |
@@ -3854,6 +3838,8 @@
 | [`kwaivgi/kling-video/v3/standard/motion-control`](models/kwaivgi/kling-video/v3/standard/motion-control.md) | ~0.63 | async | Kling V3 Standard Motion Control by Kuaishou transfers the motion, expressions, and camera movement of a reference… |
 | [`kwaivgi/kling-video/v3/standard/text-to-video`](models/kwaivgi/kling-video/v3/standard/text-to-video.md) | 0.252–1.008 | async | Kling V3 Standard Text to Video by Kuaishou turns a text prompt into a 3-15 second 720p video with optional native… |
 | [`kwaivgi/kling-video/v4`](models/kwaivgi/kling-video/v4.md) | ~1.175 | async | Kling V4 by KwaiVGI in one endpoint: generate 3-30 second videos with native audio from text, start and end frames,… |
+| [`kwaivgi/kling-video/v4.5-preview/image-to-video`](models/kwaivgi/kling-video/v4.5-preview/image-to-video.md) | 0.471–12.69 | async | Kling 4.5 Preview Image to Video by Kuaishou animates a start image, optionally toward an end image, into a 3-45… |
+| [`kwaivgi/kling-video/v4.5-preview/text-to-video`](models/kwaivgi/kling-video/v4.5-preview/text-to-video.md) | 0.471–12.69 | async | Kling 4.5 Preview Text to Video by Kuaishou turns a text prompt into a 3-45 second video at 480p or 1080p. It is an… |
 | [`kwaivgi/kling-video/v4/flash/image-to-video`](models/kwaivgi/kling-video/v4/flash/image-to-video.md) | 0.282–1.88 | async | Kling V4 Flash Image to Video by Kuaishou animates a start image into a 3-20 second 720p video at a lower price than… |
 | [`kwaivgi/kling-video/v4/flash/reference-to-video`](models/kwaivgi/kling-video/v4/flash/reference-to-video.md) | ~0.47 | async | Kling V4 Flash Reference to Video by Kuaishou generates a 3-20 second 720p video that keeps characters, objects and… |
 | [`kwaivgi/kling-video/v4/flash/text-to-video`](models/kwaivgi/kling-video/v4/flash/text-to-video.md) | 0.282–1.88 | async | Kling V4 Flash Text to Video by Kuaishou turns a text prompt into a 3-20 second 720p video at a lower price than Kling… |

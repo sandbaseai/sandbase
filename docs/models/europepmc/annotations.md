@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/europepmc/annotations` with the body 
 
 ## Details
 
-Text-mined annotations of one article from the Europe PMC annotations platform (SciLite): the genes and proteins, diseases, chemicals, organisms, GO terms, experimental methods and database accession numbers named in it, each grounded to a database identifier (UniProt, NCBI Taxonomy, ChEBI, GO, UMLS, EFO, PDB, ENA and others), plus gene-disease, gene-drug and disease-drug relationships (Open Targets) and gene-function statements (SIB). Entities are merged per identifier with a mention count, the matched spellings, the sections they occur in and one example in context, sorted by mentions; relationships keep the sentence that states them. Coverage is the abstract for every article and the body for open-access full text. For an article whose licence does not allow commercial reuse, sentences and context from outside the title and abstract are left out (`text_withheld`) while entities and identifiers stay. Europe PMC posts annotations as public domain.
+Returns text-mined biomedical annotations and relationships extracted from a single research article in the Europe PMC database, grounded to external identifiers like UniProt, NCBI Taxonomy, and EFO. It requires either an article identifier (PMID, PMCID, preprint ID, DOI, or Europe PMC source ID) or an article URL. Results can be filtered by specific entity types and article sections.
 
-### When to use
+### Use cases
 
-After `search` or `get`, to list the genes, diseases, chemicals, organisms or accessions an article discusses with machine-readable IDs, e.g. to pass UniProt accessions to a protein database or PDB IDs to a structure database. Filter with `types` and `sections` (e.g. only `methods`).
+- Extract UniProt or Ensembl gene and protein IDs mentioned in a paper to query downstream biological databases.
+- Identify experimental organisms and chemical compounds cited specifically within the methods section of a study.
+- Mine gene-disease and disease-drug relationships with their supporting source sentences for knowledge graph construction.
+- Retrieve accession numbers and ontology terms across abstracts and open-access full-text articles.
 
 ### Request
 
@@ -75,7 +78,7 @@ After `search` or `get`, to list the genes, diseases, chemicals, organisms or ac
 curl -X POST "https://api.sandbase.ai/v1/api/europepmc/annotations" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"id": "PMC3257301"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -92,7 +95,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -112,7 +115,7 @@ Example response published by the data provider, trimmed: lists keep their first
   },
   "attribution": {
     "terms_url": "https://europepmc.org/AnnotationsSubmission",
-    "text": "Text-mined annotations from the Europe PMC annotations platform (Europe PMC), published by Europe PMC as public domain. Cite: Europe PMC in 2023, Nucleic Aci..."
+    "text": "Text-mined annotations from the Europe PMC annotations platform (Europe PMC, HES-SO / SIB Text Mining for Elixir, Open Targets Platform), published by Europe..."
   },
   "entities": [
     {
@@ -131,24 +134,57 @@ Example response published by the data provider, trimmed: lists keep their first
       "uri": "https://www.uniprot.org/uniprotkb/P40341/entry"
     }
   ],
-  "limit": 5,
-  "observed_at_ms": 1792530591400,
+  "limit": 25,
+  "observed_at_ms": 1797262617059,
   "providers": [
     "Europe PMC"
   ],
-  "relations": [],
+  "relations": [
+    {
+      "entities": [
+        {
+          "database": "uniprot",
+          "identifier": "P40341",
+          "name": "Rca1p appears to regulate cellular metabolism in response to CO(2) availability in environments as diverse as the phagosome, yeast communities or liquid cult...",
+          "uri": "https://www.uniprot.org/uniprot/P40341"
+        }
+      ],
+      "provider": "HES-SO / SIB Text Mining for Elixir",
+      "section": "abstract",
+      "text": "Rca1p appears to regulate cellular metabolism in response to CO(2) availability in environments as diverse as the phagosome, yeast communities or liquid cult...",
+      "type": "gene_function"
+    }
+  ],
   "sections": null,
   "text_withheld": false,
-  "total_entities": 75,
-  "total_relations": 0,
+  "total_entities": 134,
+  "total_relations": 2,
   "types": [
     "genes_proteins"
   ]
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `article.pmcid` | The PubMed Central identifier for the article. |
+| `article.license.commercial_reuse` | Boolean indicating whether the article's license allows commercial reuse. |
+| `entities[].database` | The external database used to ground the entity, such as uniprot or ncbi_taxonomy. |
+| `entities[].identifier` | The database accession ID or taxonomy code for the recognized entity. |
+| `entities[].mentions` | The total number of times the entity appears across the processed article text. |
+| `entities[].sections[]` | Document sections where the entity was identified, such as abstract, methods, or results. |
+| `relations[].type` | The relationship category, such as gene_function, gene_disease, or disease_drug. |
+| `relations[].text` | The exact sentence from the article text asserting the relationship. |
+| `text_withheld` | Boolean flag indicating if body sentences and context were omitted due to commercial reuse licensing restrictions. |
+| `total_entities` | The total count of unique grounded entities found before applying response limits. |
+
 ### Notes
 
+- Use either `id` (accepting PMID, PMCID, DOI, preprint ID, or source ID) or `url` (accepting PubMed, PMC, Europe PMC, bioRxiv, or medRxiv URLs) to identify the article.
+- If an article's license does not permit commercial reuse, `text_withheld` is set to `true`, and context sentences outside the title and abstract are omitted while identifiers remain intact.
+- Pair this endpoint with [europepmc/search](/apis/europepmc/search) to discover candidate article IDs or [europepmc/get](/apis/europepmc/get) to fetch complete article metadata.
 - Data comes from Europe PMC and is returned as the source publishes it.
 
 ### Pricing

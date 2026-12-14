@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/fca-register/get-firm` with the body 
 
 ## Details
 
-Read one firm's register record (ShPo_LEX_Reg_FirmDetailController.initMethod) by register id, by FRN (resolved through the firm search) or from a pasted /s/firm?id= URL: identity and status, dates, Companies House number, client money permission, PSD/e-money/CBTL statuses, names, principal address, complaints contact address, regulators, permissions with their investment/customer-type conditions, requirements, disciplinary history, waivers, appointed representatives (current and previous), passport countries, clone firms and the firm's current individuals (first `max_individuals`, counts for the rest).
+This endpoint returns the full regulatory register record for a financial firm listed on the UK Financial Conduct Authority (FCA) register. It requires either an internal firm identifier, a numeric Firm Reference Number (FRN), or a direct FCA register URL. The returned payload includes regulatory statuses, permissions, conditions, disciplinary actions, appointed representatives, and approved individuals.
 
-### When to use
+### Use cases
 
-You have a firm_id or FRN (from search_firms, a controlled function or a register URL) and need the full regulatory record.
+- Verify whether a firm holds valid FCA authorization and specific client money permissions during partner due diligence.
+- Inspect regulatory requirements, restrictions, and historical enforcement fines levied against an entity.
+- Map out a firm's current and previous appointed representatives and tied agents.
+- Check known clone firm warnings associated with an entity to protect against impersonation fraud.
 
 ### Request
 
@@ -74,7 +77,7 @@ You have a firm_id or FRN (from search_firms, a controlled function or a registe
 curl -X POST "https://api.sandbase.ai/v1/api/fca-register/get-firm" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"firm_id": "001b000000MfF1EAAV"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -90,78 +93,129 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "appointed_representatives": {
-    "current": [],
-    "current_count": 0,
-    "previous": [],
-    "previous_count": 0
+    "current": [
+      {
+        "effective_date": "2017-08-14",
+        "firm_id": "001b000003wQTsSAAW",
+        "frn": "786625",
+        "insurance_mediation": true,
+        "name": "Barclays Execution Services Limited",
+        "sub_type": "Full",
+        "termination_date": null,
+        "tied_agent": false
+      }
+    ],
+    "current_count": 2,
+    "previous": [
+      {
+        "effective_date": "2016-02-10",
+        "firm_id": "001b000003ILFVpAAP",
+        "frn": "736119",
+        "insurance_mediation": false,
+        "name": "Barclays Mercantile Business Finance Limited",
+        "sub_type": "Full",
+        "termination_date": "2021-06-30",
+        "tied_agent": false
+      }
+    ],
+    "previous_count": 10
   },
   "business_type": "Regulated",
-  "cbtl_status": null,
-  "client_money_permission": "Not hold and not control client money",
-  "clone_firms": [],
-  "companies_house_number": "10825314",
+  "cbtl_status": "Registered",
+  "client_money_permission": "Control but not hold client money",
+  "clone_firms": [
+    {
+      "date_added": "2019-11-11",
+      "name": "Aproch Bank (clone of FCA firm)",
+      "status": "Active"
+    }
+  ],
+  "companies_house_number": "01026167",
   "complaints_contact": {
     "country": "UNITED KINGDOM",
-    "county": null,
+    "county": "Northamptonshire",
     "email": null,
     "lines": [
-      "Barclays Bank UK PLC"
+      "1234 Pavilion Drive"
     ],
-    "phone": "+44 02071169000",
-    "postcode": "L7 9PQ",
-    "town": "Liverpool",
+    "phone": "+44 02071161000",
+    "postcode": "NN4 7SG",
+    "town": "Northampton",
     "website": null
   },
   "country_of_incorporation": "UNITED KINGDOM",
-  "disciplinary_history": [],
-  "dual_regulated": false,
+  "disciplinary_history": [
+    {
+      "date": "2009-09-08",
+      "details": "On 19 August 2009, the FSA imposed a penalty on Barclays Bank plc and Barclays Capital Securities Limited (\"Barclays\") of £2,450,000 (discounted from £3,500,...",
+      "enforcement_type": "FSMA",
+      "type": "Fines"
+    }
+  ],
+  "dual_regulated": true,
   "emoney_status": "Authorised",
-  "firm_id": "001b000003rt5wcAAA",
-  "first_authorisation_date": "2017-08-18",
-  "frn": "783115",
+  "firm_id": "001b000000MfF1EAAV",
+  "first_authorisation_date": "2001-12-01",
+  "frn": "122702",
   "individuals": {
     "current": [
       {
         "controlled_functions": [
-          "SMF3 Executive Director"
+          "SMF24 Chief Operations"
         ],
-        "individual_id": "0034G00002irDIFQA2",
-        "irn": "JXC70277",
-        "name": "Judith Currie",
-        "role_type": "Hybrid",
-        "source_url": "https://register.fca.org.uk/s/individual?id=0034G00002irDIFQA2",
-        "status": "Approved by regulator;Certified / assessed by firm",
+        "individual_id": "003Sk00000EgNoCIAV",
+        "irn": "LXM00722",
+        "name": "Leonhard Felix Muller",
+        "role_type": "Approved Person",
+        "source_url": "https://register.fca.org.uk/s/individual?id=003Sk00000EgNoCIAV",
+        "status": "Approved by regulator",
         "status_code": "A"
       }
     ],
-    "current_count": 3,
-    "historic_count": 11
+    "current_count": 3276,
+    "historic_count": 4000
   },
-  "name": "Barclays Security Trustee Limited",
-  "observed_at_ms": 1791167073560,
+  "name": "Barclays Bank Plc",
+  "observed_at_ms": 1797263124177,
   "other_names": [
     {
-      "effective_from": "2017-08-18",
+      "effective_from": "2001-12-01",
       "effective_to": null,
-      "name": "Barclays Security Trustee Limited",
+      "name": "Barclays Bank Plc",
       "type": "Registered"
     }
   ],
-  "passport_countries": [],
+  "passport_countries": [
+    "GIBRALTAR"
+  ],
   "permissions": [
     {
-      "activity": "Debt Administration",
-      "category": "Consumer credit",
-      "conditions": [],
-      "effective_date": "2017-08-18"
+      "activity": "Accepting Deposits",
+      "category": "Banking",
+      "conditions": [
+        {
+          "type": "Customer Type",
+          "values": [
+            "All"
+          ]
+        }
+      ],
+      "effective_date": "2001-12-01"
     }
   ],
-  "previous_names": [],
+  "previous_names": [
+    {
+      "effective_from": "1995-12-18",
+      "effective_to": "2025-11-18",
+      "name": "Barclays Bank Plc",
+      "type": "Registered"
+    }
+  ],
   "principal_address": {
     "country": "UNITED KINGDOM",
     "county": null,
@@ -169,34 +223,75 @@ Example response published by the data provider, trimmed: lists keep their first
     "lines": [
       "1 Churchill Place"
     ],
-    "phone": "+44 02071161000",
+    "phone": "+44 2071161000",
     "postcode": "E14 5HP",
     "town": "London",
-    "website": "http://www.barclays.com"
+    "website": "www.barclays.com"
   },
-  "psd_status": null,
+  "psd_status": "PSD2 Excluded",
   "register_status": "Authorised",
-  "regulated_activity_category": "Consumer Credit",
+  "regulated_activity_category": "Designated Investment Business",
   "regulators": [
     {
-      "effective_date": "2017-08-18",
+      "effective_date": "2013-04-01",
       "name": "Financial Conduct Authority",
       "termination_date": null
     }
   ],
-  "requirements": [],
-  "smcr_category": null,
-  "source_url": "https://register.fca.org.uk/s/firm?id=001b000003rt5wcAAA",
+  "requirements": [
+    {
+      "effective_date": "2020-03-23",
+      "financial_promotion": false,
+      "id": "a2P4G000002PXUGUA4",
+      "non_standard": true,
+      "reference": "OR-0170047",
+      "short_description": "Written Notice - Market Risk Consolidation",
+      "text": "REQUIREMENTS RELEVANT TO THE MARKET RISK CONSOLIDATION PERMISSION THAT THE FIRM HAS SOUGHT AND THE PRA IMPOSES UNDER SECTION 55M (5) OF THE ACT\n\n1.This Marke..."
+    }
+  ],
+  "smcr_category": "UK Banks",
+  "source_url": "https://register.fca.org.uk/s/firm?id=001b000000MfF1EAAV",
   "status": "Authorised",
   "status_description": "A firm that is given permission to provide regulated products and services.",
-  "status_effective_date": "2017-08-18",
-  "trading_names": [],
-  "waivers": []
+  "status_effective_date": "2001-12-01",
+  "trading_names": [
+    "Barclaycard"
+  ],
+  "waivers": [
+    {
+      "document_name": "A4823494P.pdf",
+      "id": "a3k0X000000NeyEQAS",
+      "rules": [
+        {
+          "handbook": "CRR",
+          "rule": "Ar 313"
+        }
+      ]
+    }
+  ]
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `firm_id` | The unique 15- or 18-character identifier assigned to the firm in the register. |
+| `frn` | The firm's official numeric Firm Reference Number. |
+| `register_status` | The firm's current status on the register, such as Authorised. |
+| `client_money_permission` | The firm's authorized capability for holding or controlling client money. |
+| `permissions[].activity` | Name of the regulated financial activity the firm is permitted to conduct. |
+| `permissions[].conditions[].values` | Specific customer types, investment types, or limitations applied to the permitted activity. |
+| `disciplinary_history[].details` | Text description of regulatory enforcement actions, penalties, or fines. |
+| `appointed_representatives.current[].frn` | Firm Reference Number of an active appointed representative operating under this firm's authorization. |
+| `clone_firms[].name` | Name and description of an unauthorized clone firm identified by the regulator. |
+| `individuals.current_count` | Total count of active approved individuals associated with the firm. |
+
 ### Notes
 
+- Lookup can be performed using `firm_id`, `frn`, or `url`; firms can be located beforehand via [search-firms](/apis/fca-register/search-firms).
+- The `max_individuals` parameter restricts the number of individual profiles returned in `individuals.current` (default 50, maximum 500), but `current_count` and `historic_count` always reflect actual totals.
+- Individual profile records listed under `individuals.current` can be inspected in detail using [get-individual](/apis/fca-register/get-individual) with the `individual_id`.
 - Data comes from FCA Register and is returned as the source publishes it.
 
 ### Pricing

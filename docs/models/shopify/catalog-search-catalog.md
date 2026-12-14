@@ -71,11 +71,14 @@ Same call via the path form: `POST /v1/api/shopify/catalog-search-catalog` with 
 
 ## Details
 
-Product records, product metadata and optional messages. Search includes pagination.cursor/has_next_page; repeat the original query with the returned cursor.
+This API searches products across Shopify merchants and returns product records, merchant details, variant options, and ratings. It requires a text query or similarity search inputs, with optional parameters for pagination, currency, and geographical filtering.
 
-### When to use
+### Use cases
 
-Search products across Shopify merchants by query, such as trail running shoes under $150. Narrow results by country and use limit and cursor to page through them. Results are estimates, not an exhaustive merchant inventory.
+- Search for specific products across multiple merchant catalogs using keyword queries.
+- Filter multi-merchant search results by country, region, and currency for localized shopping.
+- Locate product variants within target price thresholds.
+- Retrieve merchant product URLs, media, and checkout links for e-commerce integrations.
 
 ### Request
 
@@ -83,7 +86,7 @@ Search products across Shopify merchants by query, such as trail running shoes u
 curl -X POST "https://api.sandbase.ai/v1/api/shopify/catalog-search-catalog" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"query": "trail running shoes"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -108,28 +111,158 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
+  "messages": [],
+  "pagination": {
+    "cursor": "eyJvZmZzZXQiOjEwLCJ0b3RhbF9jb3VudCI6NjU2LCJyZXR1cm5lZCI6MTB9",
+    "has_next_page": true,
+    "total_count": 656
+  },
   "products": [
     {
-      "id": "<id>",
-      "title": "<title>",
-      "description": {},
-      "price_range": {},
-      "variants": [],
-      "media": [],
-      "rating": {},
-      "options": [],
-      "metadata": {}
+      "description": {
+        "plain": "<p> Stay nimble on the path in the HOKA Speedgoat 7! This speedy           trailblazer combines responsive cushioning and aggressive                  tractio..."
+      },
+      "handle": "hoka-speedgoat-7-mens-black-white",
+      "id": "gid://shopify/p/3GmGe01iPiPdqsYphKg2VO",
+      "media": [
+        {
+          "alt_text": "HOKA Speedgoat 7 Men's Black/White",
+          "height": 2084,
+          "preview": {
+            "height": 2084,
+            "url": "https://cdn.shopify.com/s/files/1/2006/8755/files/044183_3.jpg",
+            "width": 2084
+          },
+          "type": "image",
+          "url": "https://cdn.shopify.com/s/files/1/2006/8755/files/044183_3.jpg",
+          "width": 2084
+        }
+      ],
+      "metadata": {
+        "top_features": [
+          "Aggressive Vibram Megagrip lugs: Delivers superior traction on technical trails for confident footing"
+        ],
+        "unique_selling_points": [
+          "Combines Hoka's trusted cushioning with aggressive Vibram Megagrip lugs and a breathable woven upper for superior trail performance."
+        ]
+      },
+      "options": [
+        {
+          "name": "Color",
+          "values": [
+            {
+              "label": "Bay Leaf / Sea Glass"
+            }
+          ]
+        }
+      ],
+      "price_range": {
+        "max": {
+          "amount": 16495,
+          "currency": "USD"
+        },
+        "min": {
+          "amount": 16495,
+          "currency": "USD"
+        }
+      },
+      "rating": {
+        "count": 45,
+        "scale_max": 5,
+        "scale_min": 1,
+        "value": 4.8
+      },
+      "title": "HOKA Speedgoat 7 Men's Black/White",
+      "variants": [
+        {
+          "availability": {
+            "available": true
+          },
+          "checkout_url": "https://www.holabirdsports.com/buy/45991774781630:1?ucp/version=2026-08-25&attribution/utm_source=shopify&attribution/utm_medium=catalog&attribution/click_id...",
+          "condition": [
+            "new"
+          ],
+          "description": {
+            "plain": "<p> Stay nimble on the path in the HOKA Speedgoat 7! This speedy           trailblazer combines responsive cushioning and aggressive                  tractio..."
+          },
+          "eligible": {
+            "native_checkout": false
+          },
+          "handle": "hoka-speedgoat-7-mens-black-white",
+          "id": "gid://shopify/ProductVariant/45991774781630",
+          "list_price": {
+            "amount": 16500,
+            "currency": "USD"
+          },
+          "media": [
+            {
+              "alt_text": "HOKA Speedgoat 7 Men's Black/White",
+              "height": 2084,
+              "preview": {
+                "height": 2084,
+                "url": "https://cdn.shopify.com/s/files/1/2006/8755/files/044183_3.jpg",
+                "width": 2084
+              },
+              "type": "image",
+              "url": "https://cdn.shopify.com/s/files/1/2006/8755/files/044183_3.jpg",
+              "width": 2084
+            }
+          ],
+          "price": {
+            "amount": 16495,
+            "currency": "USD"
+          },
+          "rating": {
+            "count": 6,
+            "scale_max": 5,
+            "scale_min": 1,
+            "value": 5
+          },
+          "seller": {
+            "domain": "holabird-shopify-dev.myshopify.com",
+            "id": "gid://shopify/Shop/20068755",
+            "links": [
+              {
+                "type": "privacy_policy",
+                "url": "https://checkout.shopify.com/20068755/policies/84738058.html"
+              }
+            ],
+            "name": "Holabird Sports",
+            "url": "https://www.holabirdsports.com"
+          },
+          "seller_product_id": "gid://shopify/Product/8695217848510",
+          "source": "shopify",
+          "title": "HOKA Speedgoat 7 Men's Black/White",
+          "url": "https://www.holabirdsports.com/products/hoka-speedgoat-7-mens-black-white?variant=45991774781630&_gsid=RSYQmaatzSdw&utm_source=shopify&utm_medium=catalog"
+        }
+      ]
     }
   ]
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `pagination.cursor` | An opaque string token to pass into the cursor parameter for fetching the next page of results. |
+| `pagination.has_next_page` | A boolean indicating whether additional result pages are available. |
+| `pagination.total_count` | The estimated total number of products matching the search query. |
+| `products[].id` | The unique global Shopify identifier for the product. |
+| `products[].title` | The product display title. |
+| `products[].price_range.min.amount` | The lowest price among product variants in minor currency units (for example, 16495 represents 164.95). |
+| `products[].rating.value` | The average review score for the product based on scale_min and scale_max. |
+| `products[].variants[].seller.name` | The commercial name of the merchant offering the variant. |
+| `products[].variants[].checkout_url` | A direct URL to initiate a purchase checkout for the specific product variant. |
+
 ### Notes
 
+- Pagination is cursor-based; include the returned `pagination.cursor` value in subsequent requests while keeping original query parameters identical.
+- Results represent estimated matches rather than an exhaustive store inventory; for individual product retrieval, use [shopify/catalog-lookup-catalog](/apis/shopify/catalog-lookup-catalog).
 - Data comes from Shopify and is returned as the source publishes it.
 
 ### Pricing

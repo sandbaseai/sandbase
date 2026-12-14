@@ -69,11 +69,14 @@ Same call via the path form: `POST /v1/api/upspring/ads-landing-pages` with the 
 
 ## Details
 
-{data: pages, meta: {next_cursor}}.
+This API returns landing pages associated with Meta ad campaigns, including page metadata, traffic share metrics, and full or preview screenshots. It accepts query filters for keywords, advertiser IDs, taxonomy verticals, target countries, languages, and page types.
 
-### When to use
+### Use cases
 
-Use to find the landing pages brands return their Meta ads to, by type, market or language.
+- Track the specific landing page templates and layouts direct competitors use for paid acquisition.
+- Identify top landing pages by ad traffic share within a specific retail or service vertical.
+- Collect desktop and mobile preview screenshots of email capture pages running in specific target markets.
+- Audit active landing page URLs and metadata for a designated advertiser ID.
 
 ### Request
 
@@ -149,8 +152,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data[].page_id` | Unique alphanumeric identifier for the captured landing page. |
+| `data[].url` | Full destination URL where the ad directs traffic. |
+| `data[].title` | HTML title tag of the landing page at capture time. |
+| `data[].active_ad_count` | Count of currently running ads directing users to this landing page. |
+| `data[].traffic_share` | Proportion of the advertiser's total active ad volume directed to this page, expressed as a decimal from 0 to 1. |
+| `data[].advertiser.name` | Display name of the brand running the advertisements. |
+| `data[].page_type.id` | Categorical identifier representing the page format, such as the_homepage or the_email_capture. |
+| `data[].screenshots.desktop.preview_url` | URL pointing to the generated preview screenshot of the landing page on desktop. |
+| `data[].screenshots.mobile.full_url` | URL pointing to the full-length captured screenshot of the landing page on mobile devices. |
+| `meta.next_cursor` | Opaque pagination cursor string to pass into the next request to retrieve subsequent results. |
+
 ### Notes
 
+- Pagination uses cursor-based navigation; pass `meta.next_cursor` as the `cursor` parameter while maintaining all original filter parameters to prevent request rejection.
+- Filter by specific category hierarchies using identifiers obtained from [upspring/taxonomy-verticals](/apis/upspring/taxonomy-verticals).
+- Fetch deep details for an individual landing page using its `page_id` via [upspring/ads-landing-page](/apis/upspring/ads-landing-page).
+- Page sizes can range from 1 to 50 results per request, defaulting to 25.
 - Data comes from Upspring and is returned as the source publishes it.
 
 ### Pricing

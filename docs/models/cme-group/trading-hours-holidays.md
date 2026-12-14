@@ -53,11 +53,14 @@ Same call via the path form: `POST /v1/api/cme-group/trading-hours-holidays` wit
 
 ## Details
 
-CME Globex holiday calendar from the trading-hours page: each upcoming holiday with its date and the start/end of the affected period (the window to pass to trading_hours_by_product), plus the exchange, asset-class/sub-group and Futures/Options filter vocabularies trading_hours_search accepts. Forward-looking only: CME lists upcoming holidays (about a year ahead), never past ones. Columbus Day and Veterans Day are not CME Globex holidays and do not appear.
+This endpoint returns the upcoming CME Globex trading holiday schedule, including holiday dates and affected session windows, alongside filter taxonomy for asset classes, sub-groups, and exchanges. It requires no input parameters. Results are strictly forward-looking and cover holidays approximately one year in advance.
 
-### When to use
+### Use cases
 
-To learn which dates are CME trading holidays and the asset_class_id / sub_group_id / exchange values for trading_hours_search. For hours on a specific date (past or future) call trading_hours_by_product directly.
+- Identifying upcoming CME market closures and modified holiday trading sessions to adjust automated trading operations.
+- Extracting asset class and sub-group IDs required for filtering product schedules in trading hours searches.
+- Obtaining the exact start and end period dates needed to query product-specific holiday trading schedules.
+- Populating dropdown menus and validation lists with supported CME exchange codes and contract types.
 
 ### Request
 
@@ -116,8 +119,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `as_of` | The ISO 8601 UTC timestamp when the holiday schedule was captured. |
+| `holiday_count` | The total number of upcoming holiday events included in the response. |
+| `holidays[].name` | The standard name of the observed CME holiday. |
+| `holidays[].date` | The calendar date of the holiday in YYYY-MM-DD format. |
+| `holidays[].start_period` | The start date of the affected trading session window in YYYY-MM-DD format. |
+| `holidays[].end_period` | The end date of the affected trading session window in YYYY-MM-DD format. |
+| `asset_classes[].id` | Unique integer identifier for the asset class. |
+| `asset_classes[].sub_groups[].id` | Unique integer identifier for a specific product sub-group within an asset class. |
+| `exchanges[].id` | The short string identifier for the CME exchange division, such as CME, CBOT, or COMEX. |
+| `cleared_options[].value` | The code representing the instrument type, such as 'F' for Futures or 'O' for Options. |
+
 ### Notes
 
+- The holiday list is forward-looking only (roughly one year out); past holidays are never returned, and non-CME Globex holidays like Columbus Day and Veterans Day are excluded.
+- Use the returned `start_period` and `end_period` dates as date inputs when querying [cme-group/trading-hours-by-product](/apis/cme-group/trading-hours-by-product) for product-level schedules.
+- The taxonomy values provided in `asset_classes`, `sub_groups`, and `exchanges` supply the filter criteria accepted by [cme-group/trading-hours-search](/apis/cme-group/trading-hours-search).
 - Data comes from CME Group and is returned as the source publishes it.
 
 ### Pricing

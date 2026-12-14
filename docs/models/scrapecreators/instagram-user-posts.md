@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/scrapecreators/instagram-user-posts` 
 
 ## Details
 
-A list under items, one row per item. The response also carries success, next_max_id, num_results, more_available, user. Pass back as next_max_id for the next page. Fields are the vendor's own; vendor account fields are omitted.
+This API returns a paginated list of public Instagram posts published by a target profile, including photos, videos, and multi-slide carousels. It requires an Instagram account handle and accepts pagination cursors alongside an optional flag to trim response payloads.
 
-### When to use
+### Use cases
 
-Returns a paginated feed of a user's public Instagram posts, including reels, photos, videos, and carousels. 1 Firecrawl credits when ScrapeCreators charges its 1 credit; a cache hit or an uncharged empty page costs nothing.
+- Archiving media assets, captions, and publication timestamps for public creator accounts.
+- Tracking post engagement trends and comment counts over time.
+- Extracting tagged accounts and co-authors across brand collaboration posts.
+- Monitoring new content releases from competing social media profiles.
 
 ### Request
 
@@ -146,7 +149,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
             "candidates": [
               {
                 "height": 1350,
-                "url": "https://scontent-lga3-3.cdninstagram.com/v/t51.82787-15/946301959_18676285936049152_8966813607639299285_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_...",
+                "url": "https://scontent-lga3-3.cdninstagram.com/v/t51.82787-15/946301959_18676285936049152_8966813607639299285_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDA0NzEwODI4MzI3NjU2MzM5NA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHIuMTA3NC5zZHIucmVndWxhcl9waG90by5DMy5BcCJ9&_nc_ohc=Y8ifymRuFxkQ7kNvwGY6aKx&_nc_oc=AdpB4W1fSVYgoc3J5v5ZMZZMovQMWFJT91VDAfCfiVnWFQSD6IK1tVwRE1lG7XiNkd8&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&se=8&_nc_ht=scontent-lga3-3.cdninstagram.com&_nc_gid=E2Hb9vY6Rvzc_cd_b_yueA&_nc_ss=7239b&_nc_ct=FQQlFBUKLDwVCBUCJQQAAAA&oh=00_AQXSYOt4_niUzBxoyHHdvA83vcFfYYFhiG0ULRrsyrF2SQ&oe=6B24F0B8",
                 "width": 1074
               }
             ]
@@ -161,20 +164,8 @@ Real response for the request above, trimmed: lists keep their first item and lo
           "usertags": {
             "in": [
               {
-                "position": [
-                  0.5
-                ],
-                "user": {
-                  "full_name": "NASA Goddard",
-                  "id": "3808579",
-                  "is_private": false,
-                  "is_verified": true,
-                  "pk": "3808579",
-                  "profile_pic_id": "2713502617231003089_3808579",
-                  "profile_pic_url": "https://scontent-lga3-1.cdninstagram.com/v/t51.2885-19/259425979_4763874963660268_347188873176140064_n.jpg?stp=dst-jpg_e0_s150x150_tt6&_nc_cat=103&_nc_map=ur...",
-                  "strong_id__": "3808579",
-                  "username": "nasagoddard"
-                }
+                "position": "...",
+                "user": "..."
               }
             ]
           },
@@ -316,8 +307,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
       },
       "video_dash_manifest": null,
       "video_duration": null,
-      "video_sticker_locales": null,
-      "video_versions": null
+      "video_sticker_locales": null
     }
   ],
   "more_available": true,
@@ -343,8 +333,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `items[].code` | The unique shortcode identifying the post in an Instagram URL. |
+| `items[].caption.text` | The full text caption associated with the post. |
+| `items[].created_at` | The publication date and time represented as an ISO 8601 UTC timestamp string. |
+| `items[].comment_count` | The total number of comments posted under the item. |
+| `items[].carousel_media_count` | The total number of media slides included within a carousel post. |
+| `items[].carousel_media[].display_uri` | The direct CDN URL for an image slide within a carousel. |
+| `items[].carousel_media[].media_type` | An integer representing the media format of a carousel slide, such as 1 for an image. |
+| `items[].coauthor_producers[].username` | The Instagram handle of an invited co-author or collaborator on the post. |
+
 ### Notes
 
+- Pass the returned next_max_id value into subsequent requests to paginate through older profile posts until more_available returns false.
+- Setting trim to true returns a reduced payload with fewer nested metadata fields.
+- To retrieve individual conversation threads for a post code, use [Instagram Post Comments](/apis/scrapecreators/instagram-post-comments).
+- To fetch short-form video timelines specifically, use [Instagram User Reels](/apis/scrapecreators/instagram-user-reels).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

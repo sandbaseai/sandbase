@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/benzinga/calendar-ratings-analysts` w
 
 ## Details
 
-The roster of analysts who issue ratings, each with their firm and, when present, a rank and ratings_accuracy block of historical hit rates. The docs list the top-level fields; the rank and ratings_accuracy objects are nested and their child attributes are collapsed in the reference.
+This endpoint returns a directory of equity research analysts, including their affiliated firms and historical performance statistics. It accepts optional filter parameters such as analyst ID, analyst name, firm ID, firm name, and update timestamps.
 
-### When to use
+### Use cases
 
-Use to resolve an analyst by name, or to judge how accurate a particular analyst has been, and to get the id you then pass to calendar/ratings as parameters[analyst_id]. For the ratings themselves use calendar/ratings; for the list of firms rather than people use calendar/ratings-firms.
+- Resolve an analyst name to an analyst ID before querying historical recommendations.
+- Evaluate an individual analyst's historical success rate and average return over multiple holding horizons.
+- List all tracked research analysts working at a specific investment bank or brokerage firm.
+- Poll for profile updates and score adjustments using a cutoff timestamp.
 
 ### Request
 
@@ -155,8 +158,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `analyst_ratings_analyst[].id` | Unique alphanumeric identifier for the analyst. |
+| `analyst_ratings_analyst[].name_full` | Full name of the analyst. |
+| `analyst_ratings_analyst[].firm_id` | Unique identifier for the research firm or institution employing the analyst. |
+| `analyst_ratings_analyst[].firm_name` | Name of the research firm or brokerage. |
+| `analyst_ratings_analyst[].ratings_accuracy.smart_score` | Composite performance score for the analyst, represented as a decimal string. |
+| `analyst_ratings_analyst[].ratings_accuracy.overall_success_rate` | Percentage of historically profitable ratings across all evaluated recommendations, formatted as a decimal string. |
+| `analyst_ratings_analyst[].ratings_accuracy.overall_average_return` | Average percentage return across all historical ratings issued by the analyst, formatted as a decimal string. |
+| `analyst_ratings_analyst[].ratings_accuracy.total_ratings` | Total count of ratings issued by the analyst that were evaluated in the accuracy metrics. |
+| `analyst_ratings_analyst[].updated` | Unix epoch timestamp in UTC marking when the analyst record was last updated. |
+
 ### Notes
 
+- Use `pageSize` (up to 1,000) and `page` (up to 100,000) to paginate through the directory, or use `updated` to poll incrementally.
+- To retrieve individual rating events published by an analyst, pass `id` into [benzinga/calendar-ratings](/apis/benzinga/calendar-ratings).
+- To browse research institutions instead of individual people, query [benzinga/calendar-ratings-firms](/apis/benzinga/calendar-ratings-firms).
 - Data comes from Benzinga and is returned as the source publishes it.
 
 ### Pricing

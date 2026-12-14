@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "particle/podcasts-publisher", "id": "<id>"}'
+  -d '{"model": "particle/podcasts-publisher", "id": "iheartpodcasts"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('particle/podcasts-publisher', {'id': '<id>'})
+result = SandBase().run('particle/podcasts-publisher', {'id': 'iheartpodcasts'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("particle/podcasts-publisher", {
-  "id": "<id>"
+  "id": "iheartpodcasts"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "particle/podcasts-publisher", sandbase.Params{
-	"id": "<id>",
+	"id": "iheartpodcasts",
 })
 ```
 
@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/particle/podcasts-publisher` with the
 
 ## Details
 
-One publisher, returned directly: id, slug, name and catalogue size. Its shows are podcasts/publisher/shows.
+The Particle Podcasts Publisher API returns profile and catalogue size information for a single podcast publisher or network. It requires either the unique publisher identifier or the publisher slug as input.
 
-### When to use
+### Use cases
 
-Use to go from a show's publisher reference to the network record. For the network's shows call podcasts/publisher/shows; for its advertising, bias or suitability roll-ups use the capabilities under those concepts.
+- Resolve a publisher reference from a podcast show object to a verified network record.
+- Verify the total catalogue size and active podcast count managed by a network.
+- Convert human-readable publisher slugs into stable internal publisher IDs.
+- Validate publisher naming and metadata before querying network-wide shows or analytics.
 
 ### Request
 
@@ -75,7 +78,7 @@ Use to go from a show's publisher reference to the network record. For the netwo
 curl -X POST "https://api.sandbase.ai/v1/api/particle/podcasts-publisher" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"id": "<id>"}'
+  -d '{"id": "iheartpodcasts"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,19 +91,31 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "id": "<id>",
-  "slug": "<slug>",
-  "name": "<name>",
-  "podcast_count": 0
+  "id": "bvj125PtZl0wGlioOSGOS",
+  "name": "iHeartPodcasts",
+  "podcast_count": 498,
+  "slug": "iheartpodcasts"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `id` | The unique alphanumeric identifier assigned to the podcast publisher. |
+| `name` | The formal display name of the podcast publisher or network. |
+| `podcast_count` | The total number of podcast shows associated with this publisher in the catalogue. |
+| `slug` | The URL-safe slug string representing the publisher. |
+
 ### Notes
 
+- The request parameter `id` accepts either the publisher's alphanumeric ID or its URL slug (e.g., 'iheartpodcasts').
+- To retrieve the individual shows owned by this network, pass the publisher identifier to [particle/podcasts-publisher-shows](/apis/particle/podcasts-publisher-shows).
+- For network-level advertising analysis, use [particle/advertising-publisher](/apis/particle/advertising-publisher).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

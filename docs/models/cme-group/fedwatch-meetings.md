@@ -53,11 +53,14 @@ Same call via the path form: `POST /v1/api/cme-group/fedwatch-meetings` with the
 
 ## Details
 
-CME FedWatch (QuikStrike) current view: the upcoming FOMC meeting tabs and, for the default (nearest) meeting, the 30 Day Fed Funds contract behind it, the ease / no change / hike probabilities and the target-rate probability table compared with one day, one week and one month earlier. The figures move intraday with the 30 Day Fed Funds futures; data_as_of is FedWatch's stamp as printed (12-hour clock, no AM/PM) and data_as_of_iso is the same instant as an unambiguous RFC 3339 Central timestamp. Mints a QuikStrike session (two requests: entry page with the cmegroup.com referer, then the view).
+This API returns the current CME FedWatch overview, including a list of upcoming FOMC meeting dates and market-implied rate probabilities for the nearest meeting. It provides ease, hike, and no-change probabilities alongside historical comparison points based on 30 Day Fed Funds futures. The endpoint requires no input parameters.
 
-### When to use
+### Use cases
 
-Start here for market-implied probabilities of the next FOMC rate decision and the list of meeting dates to pass to fedwatch_probability_history.
+- Retrieve the current implied probability of an interest rate hike, cut, or pause for the next FOMC meeting.
+- Collect upcoming FOMC meeting dates to query detailed historical trends in other endpoints.
+- Compare current target rate distribution probabilities against levels from one day, one week, and one month ago.
+- Monitor contract pricing, open interest, and volume for the 30 Day Fed Funds future associated with the nearest rate decision.
 
 ### Request
 
@@ -122,8 +125,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data_as_of_iso` | The timestamp indicating when the FedWatch calculations were generated, formatted as an RFC 3339 string with a Central Time offset. |
+| `meetings[].meeting_date` | The scheduled FOMC meeting date formatted as YYYY-MM-DD. |
+| `meetings[].selected` | A boolean indicating whether this meeting's detailed probability breakdown is currently populated in selected_meeting. |
+| `selected_meeting.contract` | The symbol of the 30 Day Fed Funds futures contract corresponding to the selected meeting. |
+| `selected_meeting.current_target_range_bps` | The prevailing Federal Reserve target rate range at calculation time, expressed in basis points. |
+| `selected_meeting.probabilities_pct.hike` | The market-implied probability of an interest rate hike at the selected meeting, expressed as a percentage. |
+| `selected_meeting.probabilities_pct.no_change` | The market-implied probability that interest rates remain unchanged at the selected meeting, expressed as a percentage. |
+| `selected_meeting.probabilities_pct.ease` | The market-implied probability of an interest rate cut at the selected meeting, expressed as a percentage. |
+| `selected_meeting.target_rates[].range_bps` | The prospective Fed Funds target rate band evaluated by the model, expressed in basis points. |
+| `selected_meeting.target_rates[].now_pct` | The current percentage probability assigned to the target rate range, or null if the probability is effectively zero or unpriced. |
+
 ### Notes
 
+- Takes no request parameters and always defaults to returning full probability breakdowns for the nearest upcoming meeting (index 0).
+- Use the values in `meetings[].meeting_date` to fetch historical distribution data from [cme-group/fedwatch-probability-history](/apis/cme-group/fedwatch-probability-history).
+- Meeting entries beyond standard scheduled releases represent projected dates, as indicated by the top-level note field.
 - Data comes from CME Group and is returned as the source publishes it.
 
 ### Pricing

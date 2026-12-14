@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "influencers-club/youtube-video-details", "url": "https://www.instagram.com/mkbhd"}'
+  -d '{"model": "influencers-club/youtube-video-details", "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('influencers-club/youtube-video-details', {'url': 'https://www.instagram.com/mkbhd'})
+result = SandBase().run('influencers-club/youtube-video-details', {'url': 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("influencers-club/youtube-video-details", {
-  "url": "https://www.instagram.com/mkbhd"
+  "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "influencers-club/youtube-video-details", sandbase.Params{
-	"url": "https://www.instagram.com/mkbhd",
+	"url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
 })
 ```
 
@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/influencers-club/youtube-video-detail
 
 ## Details
 
-Complete upstream JSON response; pagination is explicit and optional fields may be absent or null.
+The YouTube Video Details API retrieves metadata, engagement statistics, captions, or comments for a single YouTube video. It requires a canonical YouTube video URL and an optional parameter specifying whether to return metadata, comments, or transcripts. Responses reflect the structured video object, with optional fields depending on the content type selected.
 
-### When to use
+### Use cases
 
-Post Details. One upstream call, 10 Firecrawl credits per call (20 for a TikTok transcript, 0 when it comes back empty). Pagination is explicit; no automatic enrichment or follow-up calls. Reference: https://docs.influencers.club/openapi/post-details/public_v1_creators_content_details_create Platform is fixed to YouTube; pass the canonical YouTube video URL as url.
+- Tracking engagement metrics including view, like, and comment counts for competitive video benchmarking.
+- Extracting video descriptions, tags, and topic categories for automated content classification.
+- Fetching full video transcripts to support text summarization or sentiment analysis pipelines.
+- Retrieving audience comment threads to evaluate viewer feedback and community engagement.
 
 ### Request
 
@@ -77,7 +80,7 @@ Post Details. One upstream call, 10 Firecrawl credits per call (20 for a TikTok 
 curl -X POST "https://api.sandbase.ai/v1/api/influencers-club/youtube-video-details" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"url": "https://www.instagram.com/mkbhd"}'
+  -d '{"url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -92,16 +95,122 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "result": {}
+  "result": {
+    "contentDetails": {
+      "caption": "true",
+      "contentRating": {},
+      "definition": "hd",
+      "dimension": "2d",
+      "duration": "PT3M34S",
+      "licensedContent": true,
+      "projection": "rectangular"
+    },
+    "etag": "7FyZRdSzB2oXVefQ1L7rqWheb8g",
+    "id": "dQw4w9WgXcQ",
+    "kind": "youtube#video",
+    "localizations": {
+      "en": {
+        "description": "The official video for “Never Gonna Give You Up” by Rick Astley. \n\nNever: The Autobiography 📚 OUT NOW! \nFollow this link to get your copy and listen to Rick’...",
+        "title": "Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)"
+      }
+    },
+    "player": {
+      "embedHtml": "<iframe width=\"480\" height=\"270\" src=\"//www.youtube.com/embed/dQw4w9WgXcQ\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; ..."
+    },
+    "recordingDetails": {},
+    "snippet": {
+      "categoryId": "10",
+      "channelId": "UCuAXFkgsw1L7xaCfnd5JJOw",
+      "channelTitle": "Rick Astley",
+      "defaultAudioLanguage": "en",
+      "defaultLanguage": "en",
+      "description": "The official video for “Never Gonna Give You Up” by Rick Astley. \n\nNever: The Autobiography 📚 OUT NOW! \nFollow this link to get your copy and listen to Rick’...",
+      "liveBroadcastContent": "none",
+      "localized": {
+        "description": "The official video for “Never Gonna Give You Up” by Rick Astley. \n\nNever: The Autobiography 📚 OUT NOW! \nFollow this link to get your copy and listen to Rick’...",
+        "title": "Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)"
+      },
+      "publishedAt": "2009-10-25T06:57:33Z",
+      "tags": [
+        "rick astley"
+      ],
+      "thumbnails": {
+        "default": {
+          "height": 90,
+          "url": "https://i.ytimg.com/vi/dQw4w9WgXcQ/default.jpg",
+          "width": 120
+        },
+        "high": {
+          "height": 360,
+          "url": "https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg",
+          "width": 480
+        },
+        "maxres": {
+          "height": 720,
+          "url": "https://i.ytimg.com/vi/dQw4w9WgXcQ/maxresdefault.jpg",
+          "width": 1280
+        },
+        "medium": {
+          "height": 180,
+          "url": "https://i.ytimg.com/vi/dQw4w9WgXcQ/mqdefault.jpg",
+          "width": 320
+        },
+        "standard": {
+          "height": 480,
+          "url": "https://i.ytimg.com/vi/dQw4w9WgXcQ/sddefault.jpg",
+          "width": 640
+        }
+      },
+      "title": "Rick Astley - Never Gonna Give You Up (Official Video) (4K Remaster)"
+    },
+    "statistics": {
+      "commentCount": "2463704",
+      "favoriteCount": "0",
+      "likeCount": "19540837",
+      "viewCount": "1846791593"
+    },
+    "status": {
+      "embeddable": true,
+      "license": "youtube",
+      "madeForKids": false,
+      "privacyStatus": "public",
+      "publicStatsViewable": true,
+      "uploadStatus": "processed"
+    },
+    "topicDetails": {
+      "topicCategories": [
+        "https://en.wikipedia.org/wiki/Electronic_music"
+      ]
+    }
+  }
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `result.id` | The unique YouTube identifier for the video. |
+| `result.snippet.title` | The title of the video as published on YouTube. |
+| `result.snippet.channelId` | The unique identifier of the YouTube channel that uploaded the video. |
+| `result.snippet.publishedAt` | The date and time the video was published, formatted as an ISO 8601 UTC timestamp. |
+| `result.snippet.tags[]` | A list of keyword tags assigned to the video by the uploader. |
+| `result.contentDetails.duration` | The playback length of the video formatted as an ISO 8601 duration string (for example, PT3M34S). |
+| `result.statistics.viewCount` | The total lifetime view count for the video, represented as a numeric string. |
+| `result.statistics.likeCount` | The total number of likes received by the video, represented as a numeric string. |
+| `result.statistics.commentCount` | The total number of public comments on the video, represented as a numeric string. |
+| `result.topicDetails.topicCategories[]` | An array of Wikipedia URLs describing the high-level topics and genres associated with the video. |
+
 ### Notes
 
+- The url parameter must be a canonical YouTube URL (such as https://www.youtube.com/watch?v=...); shortened links are not accepted.
+- The content_type parameter accepts 'data' (default), 'comments', or 'transcript' to dictate the contents of the response payload.
+- Pagination is not resolved automatically; pass the returned pagination_token in subsequent requests to retrieve additional comment pages.
+- To obtain video URLs from a specific channel, use [influencers-club/youtube-creator-posts](/apis/influencers-club/youtube-creator-posts).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

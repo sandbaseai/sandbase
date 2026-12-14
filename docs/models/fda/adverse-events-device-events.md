@@ -69,11 +69,14 @@ Same call via the path form: `POST /v1/api/fda/adverse-events-device-events` wit
 
 ## Details
 
-Search MAUDE, FDA's database of medical device reports (adverse events and malfunctions), through openFDA. One row per report: MDR report key and number, dates received and of the event, event type (death, injury, malfunction, other), report source, the devices involved (brand, generic name, manufacturer, model, lot, product code, device class, UDI-DI), product and patient problems, patient outcomes, remedial actions, the event description and the manufacturer narrative. Newest received first. With count_by it returns counts instead of reports: by event type, product problem, patient problem, manufacturer, brand name, product code or month received. Names, addresses and phone numbers of reporters and contacts are left out.
+This API searches the FDA Manufacturer and User Facility Device Experience (MAUDE) database for post-market medical device adverse event and malfunction reports. It accepts filters such as device brand or generic name, manufacturer, product code, event type, date ranges, narrative search terms, or specific report identifiers. Results are sorted newest first by date received, or can be aggregated into summary counts using the count_by parameter.
 
-### When to use
+### Use cases
 
-Post-market device safety: reports for a device or manufacturer in a period, deaths or injuries reported with a device, which problems are reported most (count_by), or one report by MDR key or report number. MAUDE reports are unverified and cannot show that a device caused an event or how often events happen. Use device_recalls for recalls, device_clearances for 510(k)s, pma_approvals for PMAs, device_udi to identify a device from its UDI, and drug_events for drug adverse events.
+- Audit death and serious injury reports associated with a specific device model or brand name.
+- Monitor incoming malfunction reports submitted for a particular manufacturer within a specified date range.
+- Aggregate reported product or patient problems across a three-letter FDA product code using the count_by feature.
+- Retrieve the full details and device metadata for a specific adverse event using an MDR report key or report number.
 
 ### Request
 
@@ -172,8 +175,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `total_matching` | Total number of medical device reports matching the search criteria. |
+| `reports[].report_key` | FDA internal MDR report key identifying the individual report. |
+| `reports[].report_number` | MDR report identifier assigned by the reporting entity or manufacturer. |
+| `reports[].event_type` | Classification of the adverse event, such as Malfunction, Injury, or Death. |
+| `reports[].date_received` | Date the report was received by the FDA, formatted as YYYY-MM-DD. |
+| `reports[].date_of_event` | Date the adverse incident or malfunction took place, formatted as YYYY-MM-DD. |
+| `reports[].devices[].brand_name` | Commercial brand name of the medical device involved in the report. |
+| `reports[].devices[].product_code` | Three-letter FDA product classification code for the device. |
+| `reports[].devices[].udi_di` | Unique Device Identifier Device Identifier (UDI-DI) string for the device. |
+| `reports[].product_problems[]` | Specific device malfunction or performance problem terms assigned to the report. |
+
 ### Notes
 
+- Dates for received_from and received_to must be provided in YYYY-MM-DD format, and product_code requires a three-letter alphabetic string.
+- When using count_by to aggregate data, skip must be set to 0, and the response populates the counts array instead of reports.
+- MAUDE records contain unconfirmed submissions; to review clearance documentation or device recalls, use [fda/records-device-clearances](/apis/fda/records-device-clearances) and [fda/records-device-recalls](/apis/fda/records-device-recalls).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

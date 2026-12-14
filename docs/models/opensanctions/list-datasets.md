@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/opensanctions/list-datasets` with the
 
 ## Details
 
-The OpenSanctions dataset catalogue from the public data mirror: every source, collection and external dataset with publisher, entity counts, last change and export timestamps and version. Filter by free text, type or parent collection; 20 per page.
+This API returns the OpenSanctions dataset catalogue, detailing available sources, collections, and external datasets along with publisher metadata, entity counts, and export versions. It accepts optional filter parameters including free text search, dataset type, parent collection name, and pagination tokens. No parameters are strictly required to retrieve the first page of datasets.
 
-### When to use
+### Use cases
 
-To discover dataset names for search_entities (datasets / scope) and get_dataset.
+- Discover dataset identifiers to pass into the scope or dataset filters of entity search endpoints.
+- Retrieve individual dataset metadata before querying full dataset records via the dataset lookup endpoint.
+- Audit available sanction, PEP, and crime monitoring sources by publisher or country.
+- Track updates and version changes across public watchlists by inspecting export and change timestamps.
 
 ### Request
 
@@ -132,8 +135,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `datasets[].dataset` | The unique machine-readable identifier for the dataset, used in API queries. |
+| `datasets[].collections[]` | Names of top-level grouping collections that include this dataset, such as 'default', 'crime', or 'peps'. |
+| `datasets[].entity_count` | Total number of entities contained within the dataset. |
+| `datasets[].target_count` | The number of primary target entities (such as sanctioned individuals or companies) in the dataset. |
+| `datasets[].last_export` | ISO 8601 UTC timestamp indicating when the dataset artifacts were last generated. |
+| `datasets[].publisher.name` | Name of the government agency or organization that originally published the data. |
+| `datasets[].publisher.country` | Two-letter ISO country code of the publishing organization. |
+| `next_continuation` | Opaque string token to pass as the continuation parameter to fetch the next page of results. |
+| `total` | Total number of datasets matching the applied query filters. |
+
 ### Notes
 
+- Results are paginated with 20 items per page; supply the value of `next_continuation` into the `continuation` query parameter to fetch subsequent pages.
+- The `q` parameter performs a case-insensitive substring match across dataset names, titles, summaries, and publisher names.
+- Dataset identifiers retrieved from `datasets[].dataset` can be passed directly into [opensanctions/get-dataset](/apis/opensanctions/get-dataset) or used to scope queries in [opensanctions/search-entities](/apis/opensanctions/search-entities).
 - Data comes from OpenSanctions and is returned as the source publishes it.
 
 ### Pricing

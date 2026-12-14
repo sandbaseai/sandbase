@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/recherche-entreprises/get-company` wi
 
 ## Details
 
-One French legal unit by SIREN (or a pasted annuaire-entreprises.data.gouv.fr link): name, legal name, acronym, legal form with label, NAF activity with label, salaried headcount band decoded to a range, INSEE category, creation and cessation dates, status, head office (SIRET, address, postcode, commune, department, region, coordinates, activity, headcount), establishment counts, executives as published (natural persons with role, birth year/month and nationality when the source posts them; legal entities such as auditors with their SIREN), latest published revenue and net income, VAT numbers, RNA id and public labels. not_found when the SIREN is unknown or not diffusible in open data.
+This endpoint returns comprehensive administrative, financial, and executive details for a single French legal entity. It requires either a 9-digit SIREN number or an Annuaire des Entreprises URL as input. When the company is unknown or marked as non-diffusible, a not_found response is returned.
 
-### When to use
+### Use cases
 
-Due diligence or M&A screening on one French company: SIREN, headcount band, revenue and executives in one call. Use search_companies first when you only have a name.
+- Verify French corporate identity, legal status, and VAT numbers during partner onboarding.
+- Screen key company executives, auditors, and beneficial roles for corporate due diligence.
+- Assess company scale using decoded employee headcount bands, enterprise category, and recent annual revenue.
+- Map and validate a business entity's primary head office address and geographic coordinates.
 
 ### Request
 
@@ -186,8 +189,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `company.siren` | The unique 9-digit French business identification number (Système d'Identification du Répertoire des Entreprises). |
+| `company.activity` | The primary economic activity classification, including the NAF code, standard label, and broader economic section. |
+| `company.executives[]` | A list of executives and corporate officers, containing natural persons (with name, role, and birth period) and legal entities (with SIREN). |
+| `company.finances[]` | Historical financial performance figures reporting annual revenue and net income in euros by fiscal year. |
+| `company.head_office` | Detailed information about the company's registered headquarters, including full address, commune code, coordinates, and 14-digit SIRET. |
+| `company.headcount` | The decoded salaried headcount band containing employee count ranges (min and max) and description. |
+| `company.legal_form` | French administrative legal structure classification code and its full legal form label. |
+| `company.open_establishments_count` | Total count of active, non-closed physical business establishments associated with this legal unit. |
+| `company.vat_numbers[]` | A list of intra-community French VAT identification numbers associated with the entity. |
+
 ### Notes
 
+- Accepts a 9-digit SIREN validated with the Luhn checksum (spacing permitted) or an `annuaire-entreprises.data.gouv.fr` URL.
+- If you only have a company name or keyword rather than a SIREN, resolve it first using [recherche-entreprises/search-companies](/apis/recherche-entreprises/search-companies).
+- Returns `not_found` when the identifier does not exist in the official registers or when the legal entity has opted out of public data distribution.
 - Data comes from French Company Search and is returned as the source publishes it.
 
 ### Pricing

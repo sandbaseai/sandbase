@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "particle/advertising-sponsor-publishers", "id": "<id>"}'
+  -d '{"model": "particle/advertising-sponsor-publishers", "id": "betterhelp.com"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('particle/advertising-sponsor-publishers', {'id': '<id>'})
+result = SandBase().run('particle/advertising-sponsor-publishers', {'id': 'betterhelp.com'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("particle/advertising-sponsor-publishers", {
-  "id": "<id>"
+  "id": "betterhelp.com"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "particle/advertising-sponsor-publishers", sandbase.Params{
-	"id": "<id>",
+	"id": "betterhelp.com",
 })
 ```
 
@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/particle/advertising-sponsor-publishe
 
 ## Details
 
-Publishers the sponsor advertises across, ordered by how many of each catalogue's shows it appears on. High coverage across a network is the signature of a network buy.
+This API returns the podcast publishers and networks an advertiser runs campaigns with, sorted by the volume of shows covered within each publisher's catalogue. It requires an advertiser identifier, such as a sponsor ID, company slug, domain, or company ID. It is primarily used to detect network-wide bundle buys versus individual show placements.
 
-### When to use
+### Use cases
 
-Use to tell network buys from per-show buys: a sponsor at 60 to 100 percent coverage of several publishers is buying bundles.
+- Identify whether an advertiser is buying broad network bundles or individual podcast placements based on coverage share.
+- Map out an advertiser's primary podcast publisher partners ranked by ad count and catalogue coverage.
+- Track the timeline of an advertising partnership by checking the first and last recorded ad appearances on a network.
+- Evaluate an advertiser's penetration across a specific publisher's total catalogue of shows.
 
 ### Request
 
@@ -77,7 +80,7 @@ Use to tell network buys from per-show buys: a sponsor at 60 to 100 percent cove
 curl -X POST "https://api.sandbase.ai/v1/api/particle/advertising-sponsor-publishers" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"id": "<id>"}'
+  -d '{"id": "betterhelp.com"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -92,27 +95,51 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
+  "cursor": "r.4gfFCT",
   "data": [
     {
-      "publisher": {},
-      "podcast_coverage": 0,
-      "publisher_podcast_count": 0,
-      "coverage_share": 0,
-      "ad_count": 0,
-      "episode_reach": 0,
-      "first_seen_at": "<first_seen_at>",
-      "last_seen_at": "<last_seen_at>"
+      "ad_count": 2525,
+      "coverage_share": 0.0963855421686747,
+      "episode_reach": 1977,
+      "first_seen_at": "2026-03-02T00:16:21.820168Z",
+      "last_seen_at": "2026-12-14T09:17:03.502809Z",
+      "podcast_coverage": 48,
+      "publisher": {
+        "id": "bvj125PtZl0wGlioOSGOS",
+        "name": "iHeartPodcasts",
+        "slug": "iheartpodcasts"
+      },
+      "publisher_podcast_count": 498
     }
-  ]
+  ],
+  "has_more": true
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data[].publisher.name` | Name of the podcast publisher or network. |
+| `data[].ad_count` | Total count of detected ad placements for the sponsor across the publisher's shows. |
+| `data[].episode_reach` | Number of unique podcast episodes across the network that contained an ad for this sponsor. |
+| `data[].podcast_coverage` | Count of distinct podcast shows on this publisher that carried the sponsor's ads. |
+| `data[].publisher_podcast_count` | Total number of podcast shows tracked in the publisher's catalogue. |
+| `data[].coverage_share` | Proportion of the publisher's total catalogue carrying the sponsor's ads, as a float between 0 and 1. |
+| `data[].first_seen_at` | UTC ISO 8601 timestamp when the sponsor's ads were first detected on this publisher. |
+| `data[].last_seen_at` | UTC ISO 8601 timestamp when the sponsor's ads were most recently detected on this publisher. |
+| `cursor` | Opaque pagination string to send in the cursor parameter of the next request. |
+| `has_more` | Boolean indicating whether additional publisher records remain on subsequent pages. |
+
 ### Notes
 
+- The id parameter accepts a sponsor ID, company ID, slug, or root domain (such as betterhelp.com); company references automatically aggregate across all child sponsor entities.
+- Pagination is handled using cursor and limit; keep all original request parameters identical when passing a returned cursor.
+- For show-level breakdown for a sponsor, see [particle/advertising-sponsor-shows](/apis/particle/advertising-sponsor-shows), or inspect a network's overall sponsor roster with [particle/advertising-publisher-sponsors](/apis/particle/advertising-publisher-sponsors).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

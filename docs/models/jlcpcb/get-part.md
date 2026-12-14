@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/jlcpcb/get-part` with the body above 
 
 ## Details
 
-Full detail for one part from its JLCPCB detail page: identity, category, package, basic/extended type, stock, assembly and buy price breaks (USD), order quantities, attributes, MSL, ECCN, datasheet and related parts. Address the part by LCSC C-number, by manufacturer part number (resolved through an exact-match search), or by a pasted jlcpcb.com/partdetail URL. An unknown C-number is a not_found failure.
+The JLCPCB Parts Get Part API returns detailed specifications, pricing tiers, stock availability, and metadata for a single electronic component. Callers identify the target component using an LCSC C-number, a manufacturer part number, or a full JLCPCB part URL. The response includes technical attributes, datasheet links, assembly constraints, and related alternative parts.
 
-### When to use
+### Use cases
 
-After search_parts, or when the caller already has a C-number, MPN or a JLCPCB part URL.
+- Check current stock counts and quantity-based pricing breaks before generating a bill of materials.
+- Verify component package footprints, MSL ratings, and electrical specifications against design requirements.
+- Retrieve direct PDF datasheet links and compliance codes like ECCN and RoHS status.
+- Find alternative part numbers and stock levels when a primary component is unavailable.
 
 ### Request
 
@@ -73,7 +76,7 @@ After search_parts, or when the caller already has a C-number, MPN or a JLCPCB p
 curl -X POST "https://api.sandbase.ai/v1/api/jlcpcb/get-part" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"component_code": "C1525"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,7 +91,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -97,7 +100,7 @@ Example response published by the data provider, trimmed: lists keep their first
     {
       "max_qty": 999,
       "min_qty": 1,
-      "price": 0.0046
+      "price": 0.0021
     }
   ],
   "attributes": [
@@ -106,7 +109,7 @@ Example response published by the data provider, trimmed: lists keep their first
       "value": "16V"
     }
   ],
-  "attrition_qty": 10,
+  "attrition_qty": 15,
   "category": "Capacitors",
   "category_id": 2,
   "component_code": "C1525",
@@ -122,31 +125,31 @@ Example response published by the data provider, trimmed: lists keep their first
   "min_order_qty": 1,
   "mpn": "CL05B104KO5NNNC",
   "msl": "MSL 1",
-  "observed_at_ms": 1791923070359,
+  "observed_at_ms": 1797262594416,
   "package": "0402",
-  "pre_order_min_qty": 2578,
+  "pre_order_min_qty": 6941,
   "preferred": false,
   "purchasable": true,
   "purchase_prices": [
     {
       "max_qty": 999,
       "min_qty": 1,
-      "price": 0.0044
+      "price": 0.002
     }
   ],
   "reel_qty": 10000,
   "related_parts": [
     {
-      "component_code": "C307412",
+      "component_code": "C7588166",
       "manufacturer": "Samsung Electro-Mechanics",
-      "mpn": "CL05A104MO5NNNC",
-      "price": 0.0065,
+      "mpn": "CL05B104KO5NNWC",
+      "price": 0.0398,
       "stock": 0,
-      "url": "https://jlcpcb.com/partdetail/291086-CL05A104MO5NNNC/C307412"
+      "url": "https://jlcpcb.com/partdetail/8706692-CL05B104KO5NNWC/C7588166"
     }
   ],
   "rohs": true,
-  "stock": 23503516,
+  "stock": 34776136,
   "subcategory": "Multilayer Ceramic Capacitors MLCC - SMD/SMT",
   "subcategory_id": 2929,
   "title": "Samsung Electro-Mechanics CL05B104KO5NNNC",
@@ -154,8 +157,25 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `component_code` | The unique LCSC identifier for the part, starting with 'C' followed by digits. |
+| `library_type` | The JLCPCB library classification, indicating whether the part is 'basic' or 'extended'. |
+| `stock` | The total number of units currently available in stock. |
+| `assembly_prices[].price` | Unit assembly cost in USD for the specific quantity range defined by min_qty and max_qty. |
+| `attributes[].name` | The label of a technical specification, such as Voltage Rating or Capacitance. |
+| `attributes[].value` | The measured value and unit corresponding to the technical specification name. |
+| `datasheet_url` | A direct URL to download the manufacturer or distributor datasheet PDF. |
+| `min_assembly_qty` | The minimum order quantity required when scheduling PCBA assembly. |
+| `related_parts[].mpn` | The manufacturer part number of a recommended alternative or variant component. |
+
 ### Notes
 
+- Target parts can be looked up by `component_code` (e.g., C1525), exact `mpn`, or a JLCPCB detail `url`.
+- If an MPN matches multiple parts, the API selects the first exact match and emits a warning; use [jlcpcb/search-parts](/apis/jlcpcb/search-parts) to review all candidate parts first.
+- Passing an invalid or nonexistent C-number results in a `not_found` error response.
 - Data comes from JLCPCB Parts and is returned as the source publishes it.
 
 ### Pricing

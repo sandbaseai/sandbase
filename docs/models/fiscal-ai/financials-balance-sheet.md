@@ -70,11 +70,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/financials-balance-sheet` w
 
 ## Details
 
-Balance sheet mapped onto a common schema - assets, liabilities and equity - so figures line up across companies. The dictionary and the periods arrive together as one body; a period's values are keyed by the metric ids in `metrics`.
+Returns standardized balance sheet financial statements mapped onto a consistent schema across companies. Requests require an identifier such as `companyKey`, `ticker` with `exchange`, or the stable `fscl` identifier. Each period includes both the standardized metric values and the exact as-reported line items used to derive them.
 
-### When to use
+### Use cases
 
-Call when comparing companies, screening, or computing anything that has to mean the same thing across two filers. The mapping is visible: each standardized metric names the as-reported lines behind it, so a surprising figure can be traced rather than trusted. Values are the latest on file, not point-in-time: there is no as-of or vintage option, so when a later filing restates a period, the response returns the restated figure. `isRestated` flags such a period and `lastSourceFilingDate` names the filing it was last sourced from.
+- Compare assets, liabilities, and debt levels across multiple companies on a common reporting taxonomy.
+- Screen for companies based on balance sheet health, working capital, or leverage metrics.
+- Audit standardized financial figures back to original source SEC filing pages and line items.
+- Track restated balance sheet figures across reporting periods using the latest filing data.
 
 ### Request
 
@@ -82,7 +85,7 @@ Call when comparing companies, screening, or computing anything that has to mean
 curl -X POST "https://api.sandbase.ai/v1/api/fiscal-ai/financials-balance-sheet" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"companyKey": "NASDAQ_AAPL"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -106,18 +109,319 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "reportingTemplate": "<reportingTemplate>",
-  "metrics": [],
-  "data": []
+  "data": [
+    {
+      "calendarQuarter": 3,
+      "calendarYear": 2026,
+      "earningsDate": "2026-11-02",
+      "earningsTimeOfDay": "21:30:23Z",
+      "fiscalQuarter": 4,
+      "fiscalYear": 2026,
+      "isRestated": true,
+      "lastSourceFilingDate": "2026-11-03",
+      "lastSourceFilingTimeOfDay": "13:05:15Z",
+      "metricsValues": {
+        "balance_sheet_accounts_payable": {
+          "asReportedValues": [
+            "..."
+          ],
+          "calcType": "reported",
+          "currency": "USD",
+          "isCalculated": false,
+          "mappingType": "composite",
+          "originalCurrency": "USD",
+          "unit": "M",
+          "value": 82252000000
+        },
+        "balance_sheet_accounts_receivable": {
+          "asReportedValues": [
+            "..."
+          ],
+          "calcType": "reported",
+          "currency": "USD",
+          "isCalculated": false,
+          "mappingType": "composite",
+          "originalCurrency": "USD",
+          "unit": "M",
+          "value": 43817000000
+        },
+        "balance_sheet_accumulated_other_comprehensive_income": {
+          "asReportedValues": [
+            "..."
+          ],
+          "calcType": "reported",
+          "currency": "USD",
+          "isCalculated": false,
+          "mappingType": "composite",
+          "originalCurrency": "USD",
+          "unit": "M",
+          "value": -6422000000
+        },
+        "balance_sheet_cash_and_cash_equivalents": {
+          "asReportedValues": [
+            "..."
+          ],
+          "calcType": "reported",
+          "currency": "USD",
+          "isCalculated": false,
+          "mappingType": "composite",
+          "originalCurrency": "USD",
+          "unit": "M",
+          "value": 36305000000
+        },
+        "balance_sheet_common_stock": {
+          "asReportedValues": [
+            "..."
+          ],
+          "calcType": "reported",
+          "currency": "USD",
+          "isCalculated": false,
+          "mappingType": "composite",
+          "originalCurrency": "USD",
+          "unit": "M",
+          "value": 104815000000
+        },
+        "balance_sheet_current_portion_of_long_term_debt": {
+          "asReportedValues": [
+            "..."
+          ],
+          "calcType": "reported",
+          "currency": "USD",
+          "isCalculated": false,
+          "mappingType": "composite",
+          "originalCurrency": "USD",
+          "unit": "M",
+          "value": 9906000000
+        },
+        "balance_sheet_inventories": {
+          "asReportedValues": [
+            "..."
+          ],
+          "calcType": "reported",
+          "currency": "USD",
+          "isCalculated": false,
+          "mappingType": "direct",
+          "originalCurrency": "USD",
+          "unit": "M",
+          "value": 14541000000
+        },
+        "balance_sheet_long_term_debt": {
+          "asReportedValues": [
+            "..."
+          ],
+          "calcType": "reported",
+          "currency": "USD",
+          "isCalculated": false,
+          "mappingType": "composite",
+          "originalCurrency": "USD",
+          "unit": "M",
+          "value": 68208000000
+        },
+        "balance_sheet_long_term_investments": {
+          "asReportedValues": [
+            "..."
+          ],
+          "calcType": "reported",
+          "currency": "USD",
+          "isCalculated": false,
+          "mappingType": "composite",
+          "originalCurrency": "USD",
+          "unit": "M",
+          "value": 80213000000
+        },
+        "balance_sheet_net_intangible_assets": {
+          "asReportedValues": [
+            "..."
+          ],
+          "calcType": "reported",
+          "currency": "USD",
+          "isCalculated": false,
+          "mappingType": "composite",
+          "originalCurrency": "USD",
+          "unit": "M",
+          "value": 20278000000
+        },
+        "balance_sheet_net_property_plant_and_equipment": {
+          "asReportedValues": [
+            "..."
+          ],
+          "calcType": "reported",
+          "currency": "USD",
+          "isCalculated": false,
+          "mappingType": "direct",
+          "originalCurrency": "USD",
+          "unit": "M",
+          "value": 52084000000
+        },
+        "balance_sheet_other_current_assets": {
+          "asReportedValues": [
+            "..."
+          ],
+          "calcType": "reported",
+          "currency": "USD",
+          "isCalculated": false,
+          "mappingType": "composite",
+          "originalCurrency": "USD",
+          "unit": "M",
+          "value": 18881000000
+        },
+        "balance_sheet_other_current_liabilities": {
+          "asReportedValues": [
+            "..."
+          ],
+          "calcType": "reported",
+          "currency": "USD",
+          "isCalculated": false,
+          "mappingType": "composite",
+          "originalCurrency": "USD",
+          "unit": "M",
+          "value": 66124000000
+        },
+        "balance_sheet_other_long_term_assets": {
+          "asReportedValues": [
+            "..."
+          ],
+          "calcType": "reported",
+          "currency": "USD",
+          "isCalculated": false,
+          "mappingType": "composite",
+          "originalCurrency": "USD",
+          "unit": "M",
+          "value": 78116000000
+        },
+        "balance_sheet_other_long_term_liabilities": {
+          "asReportedValues": [
+            "..."
+          ],
+          "calcType": "reported",
+          "currency": "USD",
+          "isCalculated": false,
+          "mappingType": "composite",
+          "originalCurrency": "USD",
+          "unit": "M",
+          "value": 54332000000
+        },
+        "balance_sheet_other_receivables": {
+          "asReportedValues": [
+            "..."
+          ],
+          "calcType": "reported",
+          "currency": "USD",
+          "isCalculated": false,
+          "mappingType": "composite",
+          "originalCurrency": "USD",
+          "unit": "M",
+          "value": 39896000000
+        },
+        "balance_sheet_retained_earnings": {
+          "asReportedValues": [
+            "..."
+          ],
+          "calcType": "reported",
+          "currency": "USD",
+          "isCalculated": false,
+          "mappingType": "composite",
+          "originalCurrency": "USD",
+          "unit": "M",
+          "value": 13700000000
+        },
+        "balance_sheet_short_term_debt": {
+          "asReportedValues": [
+            "..."
+          ],
+          "calcType": "reported",
+          "currency": "USD",
+          "isCalculated": false,
+          "mappingType": "composite",
+          "originalCurrency": "USD",
+          "unit": "M",
+          "value": 1997000000
+        },
+        "balance_sheet_short_term_investments": {
+          "asReportedValues": [
+            "..."
+          ],
+          "calcType": "reported",
+          "currency": "USD",
+          "isCalculated": false,
+          "mappingType": "composite",
+          "originalCurrency": "USD",
+          "unit": "M",
+          "value": 20417000000
+        },
+        "balance_sheet_total_assets": {
+          "asReportedValues": [
+            "..."
+          ],
+          "calcType": "reported",
+          "currency": "USD",
+          "isCalculated": false,
+          "mappingType": "direct",
+          "originalCurrency": "USD",
+          "unit": "M",
+          "value": 404548000000
+        }
+      },
+      "periodDuration": "12 Months",
+      "periodId": "1_Annual_2026-09-26",
+      "periodType": "Annual",
+      "reportDate": "2026-09-26"
+    }
+  ],
+  "metrics": [
+    {
+      "asReportedMetrics": [
+        {
+          "asReportedMetricId": "1_BS_31501",
+          "headers": [
+            "Assets"
+          ],
+          "isCurrency": true,
+          "isKeyMetric": false,
+          "isPerShare": false,
+          "isPointInTime": true,
+          "metricFormat": "number",
+          "metricName": "Cash and cash equivalents",
+          "operation": "+"
+        }
+      ],
+      "headers": [
+        "Assets"
+      ],
+      "isCurrency": true,
+      "isPointInTime": true,
+      "isTotal": false,
+      "metricFormat": "number",
+      "metricName": "Cash and Cash Equivalents",
+      "standardizedMetricId": "balance_sheet_cash_and_cash_equivalents"
+    }
+  ],
+  "reportingTemplate": "Standard"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data[].calendarYear` | Calendar year corresponding to the financial reporting period as an integer. |
+| `data[].isRestated` | Boolean flag indicating whether the financial period figures were restated in a subsequent filing. |
+| `data[].lastSourceFilingDate` | Date of the most recent filing from which the period's figures were retrieved, formatted as YYYY-MM-DD. |
+| `data[].metricsValues` | Object mapping standardized balance sheet metric IDs to their calculated values and reporting provenance. |
+| `data[].metricsValues.balance_sheet_accounts_payable.value` | Standardized monetary value for the metric in the reported unit, represented as a numeric scalar. |
+| `data[].metricsValues.balance_sheet_accounts_payable.mappingType` | Classification of the mapping method used to construct the standardized metric, such as 'composite' or 'direct'. |
+| `data[].metricsValues.balance_sheet_accounts_payable.asReportedValues[].metricName` | Original line-item description as reported in the company's source filing. |
+| `data[].metricsValues.balance_sheet_accounts_payable.asReportedValues[].sources[].originalSourceUrl` | Direct URL link to the official regulatory filing where the raw line item was disclosed. |
+
 ### Notes
 
+- Data reflects the latest figures on file rather than point-in-time snapshots; restated periods are flagged with `isRestated: true` and reference the update date via `lastSourceFilingDate`.
+- Specify period types with `periodType` (such as `annual`, `quarterly`, or `ltm`), which defaults to `annual` when omitted.
+- If unstandardized balance sheet disclosures are needed directly, refer to [fiscal-ai/financials-balance-sheet-as-reported](/apis/fiscal-ai/financials-balance-sheet-as-reported), or inspect income statements using [fiscal-ai/financials-income-statement](/apis/fiscal-ai/financials-income-statement).
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

@@ -67,11 +67,14 @@ Same call via the path form: `POST /v1/api/influencers-club/creators-enrich-prof
 
 ## Details
 
-Complete upstream JSON response; pagination is explicit and optional fields may be absent or null.
+This API retrieves detailed profile metadata, server statistics, and contact availability for a creator on a specified platform. It requires a creator handle and target platform string, with an optional flag to enforce email availability. The response includes platform-specific server details, membership counts, active user stats, and profile images.
 
-### When to use
+### Use cases
 
-Enrich by handle profile. One upstream call, 50 Firecrawl credits per call. Pagination is explicit; no automatic enrichment or follow-up calls. Reference: https://docs.influencers.club/openapi/enrich-by-handle-profile/public_v1_creators_enrich_handle_profile_create
+- Checking real-time community scale by inspecting total member and active online counts.
+- Validating creator identity and official vanity URLs across supported community platforms.
+- Retrieving hosted profile picture and badge image URLs for creator directories.
+- Determining creator outreach feasibility using the email status and contact fields.
 
 ### Request
 
@@ -152,8 +155,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `result.discord.code` | The vanity code or handle identifier associated with the server or profile. |
+| `result.discord.guild.id` | The platform identifier string for the creator's guild or server. |
+| `result.discord.guild.verification_level` | Numeric security verification level assigned to the guild. |
+| `result.discord.guild.premium_subscription_count` | The total number of active premium boosts or subscriptions applied to the guild. |
+| `result.discord.profile.member_count` | The total number of members in the community. |
+| `result.discord.profile.online_count` | The number of members currently online at the time of lookup. |
+| `result.discord.profile.features[]` | Array of string flags representing platform-enabled community features. |
+| `result.discord.profile_picture_hd` | Direct HTTPS URL to the high-definition profile avatar image. |
+| `result.email_status` | Status string indicating email availability, such as 'no_email'. |
+
 ### Notes
 
+- Requests require both handle and platform parameters in the JSON request body, with email_required accepting configuration strings like must_have.
+- Unpopulated attributes, including email, splash, banner, and badge colors, return null when no data is set on the platform.
+- For wider metadata and cross-channel profile data, see [influencers-club/creators-enrich-full](/apis/influencers-club/creators-enrich-full) or [influencers-club/creators-enrich-analytics](/apis/influencers-club/creators-enrich-analytics).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

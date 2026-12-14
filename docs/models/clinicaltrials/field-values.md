@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "clinicaltrials/field-values", "fields": ["[]"]}'
+  -d '{"model": "clinicaltrials/field-values", "fields": ["OverallStatus", "Phase"]}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('clinicaltrials/field-values', {'fields': ['[]']})
+result = SandBase().run('clinicaltrials/field-values', {'fields': ['OverallStatus', 'Phase']})
 print(result["outputs"])
 ```
 
@@ -40,7 +40,8 @@ import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("clinicaltrials/field-values", {
   "fields": [
-    "[]"
+    "OverallStatus",
+    "Phase"
   ]
 });
 console.log(result.outputs);
@@ -51,7 +52,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "clinicaltrials/field-values", sandbase.Params{
-	"fields": []any{"[]"},
+	"fields": []any{"OverallStatus", "Phase"},
 })
 ```
 
@@ -65,11 +66,14 @@ Same call via the path form: `POST /v1/api/clinicaltrials/field-values` with the
 
 ## Details
 
-Registry-wide value statistics for up to 20 field pieces (GET /api/v2/stats/field/values): for enums and strings the distinct values with study counts, for dates and integers min/max, for booleans true/false counts, plus how many studies lack the field. Use it to learn the exact enum values (OverallStatus, Phase, StudyType, DateType, ...) accepted by search filters and Essie expressions.
+This API returns registry-wide value statistics and distributions for specified ClinicalTrials.gov study fields. It requires a list of field pieces, such as enum or attribute names, supporting up to 20 fields per request. Responses provide distinct values, study frequency counts, data types, and counts of studies missing each field.
 
-### When to use
+### Use cases
 
-You need the valid values of a registry field or the distribution of a field across all studies.
+- Discover valid enum values to build exact filter queries in clinicaltrials/search.
+- Measure the distribution and frequency of trial phases across all registered studies.
+- Check how many registered studies omit a specific metadata field.
+- Validate accepted syntax and terms before building Essie search expressions.
 
 ### Request
 
@@ -77,7 +81,7 @@ You need the valid values of a registry field or the distribution of a field acr
 curl -X POST "https://api.sandbase.ai/v1/api/clinicaltrials/field-values" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"fields": ["[]"]}'
+  -d '{"fields": ["OverallStatus", "Phase"]}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -90,11 +94,11 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "api_url": "https://clinicaltrials.gov/api/v2/stats/field/values?fields=OverallStatus,Phase,StudyType",
+  "api_url": "https://clinicaltrials.gov/api/v2/stats/field/values?fields=OverallStatus,Phase",
   "fields": [
     {
       "field": "protocolSection.statusModule.overallStatus",
@@ -103,7 +107,7 @@ Example response published by the data provider, trimmed: lists keep their first
       "stats": {},
       "top_values": [
         {
-          "studies_count": 330531,
+          "studies_count": 338062,
           "value": "COMPLETED"
         }
       ],
@@ -111,12 +115,29 @@ Example response published by the data provider, trimmed: lists keep their first
       "unique_values_count": 14
     }
   ],
-  "observed_at_ms": 1790705156544
+  "observed_at_ms": 1797263017060
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `api_url` | The full ClinicalTrials.gov API URL that was queried. |
+| `observed_at_ms` | Unix timestamp in milliseconds recording when the field statistics were calculated. |
+| `fields[].piece` | The short field identifier specified in the request, such as "OverallStatus" or "Phase". |
+| `fields[].field` | The full JSON path of the field within a study record schema. |
+| `fields[].type` | The data type of the field, such as "ENUM". |
+| `fields[].missing_studies_count` | The number of studies across the entire registry that do not populate this field. |
+| `fields[].unique_values_count` | The total number of distinct values found for this field across all studies. |
+| `fields[].top_values[].value` | A distinct value recorded for the field, such as an enum name. |
+| `fields[].top_values[].studies_count` | The number of studies in the registry that contain this exact value. |
+
 ### Notes
 
+- The request parameter fields accepts an array of up to 20 field piece names.
+- Supplying unlisted or mistyped field names will return an invalid_input error.
+- Returned enum names can be used directly as filter values when querying [clinicaltrials/search](/apis/clinicaltrials/search).
 - Data comes from ClinicalTrials.gov and is returned as the source publishes it.
 
 ### Pricing

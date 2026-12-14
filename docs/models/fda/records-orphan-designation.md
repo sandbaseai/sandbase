@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/fda/records-orphan-designation` with 
 
 ## Details
 
-Read one FDA orphan drug designation by its OOPD key or a pasted OOPD detail-page URL, with the fields orphan_designations returns: designation and date, sponsor and country, status, withdrawal date and every orphan approval with approved indication and exclusivity end date.
+The FDA Records Orphan Designation API retrieves detailed records for a single FDA orphan drug designation, including approved indications, sponsor metadata, and marketing exclusivity periods. It requires an FDA Office of Orphan Products Development (OOPD) numerical key or a full OOPD detail-page URL as the identifier. Use this endpoint to parse specific designation details or verify regulatory approval statuses.
 
-### When to use
+### Use cases
 
-Get a clean record for a pasted OOPD page (detailedIndex.cfm?cfgridkey=...) or re-read a designation found with orphan_designations.
+- Verify the orphan drug exclusivity expiration date for an approved therapeutic indication.
+- Parse the regulatory status and withdrawal history directly from an FDA OOPD page URL.
+- Look up detailed sponsor and designation data using an ID obtained from [fda/records-orphan-designations](/apis/fda/records-orphan-designations).
+- Monitor orphan indication approvals and trade names associated with a generic compound.
 
 ### Request
 
@@ -116,8 +119,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `designation_id` | The unique numerical identifier assigned to the orphan designation record by the FDA OOPD. |
+| `designation` | The medical condition or rare disease indication for which the drug was granted orphan status. |
+| `designation_date` | The date the orphan drug designation was granted, formatted as YYYY-MM-DD. |
+| `status` | The current regulatory status of the designation, such as 'withdrawn_or_revoked'. |
+| `sponsor` | The company or entity holding the orphan drug designation. |
+| `approvals[].approval_date` | The date the FDA approved the drug for the designated orphan use, formatted as YYYY-MM-DD. |
+| `approvals[].approved_indication` | The specific approved clinical indication text associated with the orphan drug authorization. |
+| `approvals[].exclusivity_end_date` | The date when the statutory orphan drug market exclusivity period expires, formatted as YYYY-MM-DD. |
+| `withdrawn_or_revoked_date` | The date when the orphan status or approval was withdrawn or revoked, formatted as YYYY-MM-DD, or null if active. |
+| `observed_at_ms` | The Unix timestamp in milliseconds indicating when the record data was captured. |
+
 ### Notes
 
+- The designation_id parameter accepts either a 1- to 9-digit numeric OOPD key (cfgridkey) or a complete FDA detailedIndex.cfm URL.
+- If the provided designation key does not exist in the FDA database, the query returns a not_found error.
+- To search designations across sponsors or compounds before fetching individual records, use [fda/records-orphan-designations](/apis/fda/records-orphan-designations).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

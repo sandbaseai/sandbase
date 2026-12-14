@@ -10,9 +10,9 @@ Call 9 EODHD endpoints through SandBase with one API key: no separate account, o
 | [`eodhd/corporate-actions-splits`](../models/eodhd/corporate-actions-splits.md) | List stock splits, reverse splits, and share reorganisations for one instrument with the exact ratio. | about $0.2 per call |
 | [`eodhd/exchanges-list`](../models/eodhd/exchanges-list.md) | List the exchanges EODHD covers, about 70, with the exchange code used as the ticker suffix, operating MICs, country, and currency. | about $0.2 per call |
 | [`eodhd/exchanges-symbols`](../models/eodhd/exchanges-symbols.md) | List every active or delisted ticker on one exchange, or check whether specific codes are covered there with symbols. | about $0.2 per call |
-| [`eodhd/fundamentals-company`](../models/eodhd/fundamentals-company.md) | Read company fundamentals for one listed stock, ETF, fund, or index on any of EODHD's 70+ exchanges, not only SEC filers: profile,… | $0.2 per call |
-| [`eodhd/prices-eod`](../models/eodhd/prices-eod.md) | Read daily, weekly, or monthly OHLCV history with a split- and dividend-adjusted close for one stock, ETF, fund, index, forex pair, or… | $0.2 per call |
-| [`eodhd/symbols-search`](../models/eodhd/symbols-search.md) | Resolve a company name, ticker, or ISIN to EODHD tickers, with exchange, type, country, currency, ISIN, primary-listing flag, and previous… | $0.2 per call |
+| [`eodhd/fundamentals-company`](../models/eodhd/fundamentals-company.md) | Read company fundamentals for one listed stock, ETF, fund, or index on any of EODHD's 70+ exchanges, not only SEC filers: profile,… | about $0.2 per call |
+| [`eodhd/prices-eod`](../models/eodhd/prices-eod.md) | Read daily, weekly, or monthly OHLCV history with a split- and dividend-adjusted close for one stock, ETF, fund, index, forex pair, or… | about $0.2 per call |
+| [`eodhd/symbols-search`](../models/eodhd/symbols-search.md) | Resolve a company name, ticker, or ISIN to EODHD tickers, with exchange, type, country, currency, ISIN, primary-listing flag, and previous… | about $0.2 per call |
 
 ## Quick start
 

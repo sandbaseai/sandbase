@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/fda/biologics-purple-book` with the b
 
 ## Details
 
-Search the Purple Book, FDA's database of licensed biological products (CDER and CBER), from its latest monthly data file. One row per BLA: applicant, proper and proprietary names, license types (351(a) reference product, 351(k) biosimilar or interchangeable), the reference product a biosimilar cites, first approval date, date of first licensure, reference product, first interchangeable and orphan exclusivity end dates, whether a patent list was provided, and every licensed presentation with strength, dosage form, route, marketing status and approval dates. Newest first approval first.
+This API retrieves records from the FDA Purple Book database covering licensed biological products evaluated by CDER and CBER, structured with one entry per Biologics License Application (BLA). It provides approval dates, licensing pathways, regulatory exclusivity periods, and licensed presentations with dosage forms, strengths, and administration routes. Searches accept parameters such as applicant name, BLA number, proprietary or proper drug names, license type, and approval date ranges.
 
-### When to use
+### Use cases
 
-Biologic loss of exclusivity: when a reference product's 12-year exclusivity ends, which biosimilars and interchangeables cite a reference product, or what a BLA licenses. Use orange_book for small-molecule patents and exclusivities, cell_gene_therapies for CBER's curated cell and gene therapy list, and paragraph_iv_certifications for generic patent challenges. Words match at word starts.
+- Track when an originator biologic's 12-year reference product exclusivity period expires.
+- Identify all approved biosimilars and interchangeable products referencing a specific brand like Lucentis or Xgeva.
+- Retrieve presentation details, strengths, and packaging formats licensed under a specific BLA number.
+- Screen newly approved 351(k) biosimilar applications within a defined approval date range.
 
 ### Request
 
@@ -167,8 +170,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `biologics[].bla_number` | The Biologics License Application number assigned by the FDA, such as 761187. |
+| `biologics[].applicant` | The pharmaceutical company or entity that holds the BLA license. |
+| `biologics[].proper_name` | The non-proprietary chemical or biological name of the active ingredient, including the four-letter suffix. |
+| `biologics[].license_types[]` | Regulatory license classifications, such as 351(a), 351(k) Biosimilar, or 351(k) Interchangeable. |
+| `biologics[].reference_product.proprietary_names[]` | Brand names of the originator reference biologic cited by a biosimilar or interchangeable submission. |
+| `biologics[].first_approval_date` | The earliest approval date recorded for the BLA, formatted as YYYY-MM-DD. |
+| `biologics[].products[].strength` | Active ingredient potency and concentration for the presentation, such as 10MG/ML (0.5MG/0.05ML). |
+| `biologics[].products[].dosage_form` | The pharmaceutical form of the product presentation, such as Injection. |
+| `total_matching` | The total count of BLA records matching the supplied query filters. |
+
 ### Notes
 
+- String query filters such as applicant, name, and reference_product match at the beginning of words.
+- Date parameters approved_from and approved_to strictly require YYYY-MM-DD formatting.
+- Pagination is controlled using limit and skip, with next_skip indicating the offset for the subsequent batch of results.
+- For small-molecule drug exclusivities and patents, query [fda/records-orange-book](/apis/fda/records-orange-book); for CBER-curated cell and gene therapies, use [fda/biologics-cell-gene-therapies](/apis/fda/biologics-cell-gene-therapies).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

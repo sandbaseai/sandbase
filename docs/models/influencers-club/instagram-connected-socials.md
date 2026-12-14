@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/influencers-club/instagram-connected-
 
 ## Details
 
-Complete upstream JSON response; pagination is explicit and optional fields may be absent or null.
+The Influencers.club Instagram Connected Socials API returns an array of verified social media profiles associated with a specified creator across multiple platforms such as YouTube and TikTok. It requires a single canonical Instagram profile URL as input. The returned data includes core profile metrics, verification flags, and bio links for each connected account.
 
-### When to use
+### Use cases
 
-Connected Socials. One upstream call, 125 Firecrawl credits per call. Pagination is explicit; no automatic enrichment or follow-up calls. Reference: https://docs.influencers.club/openapi/connected-socials/public_v1_creators_socials_create Platform is fixed to Instagram; pass the canonical Instagram profile URL as url.
+- Discover cross-platform social profiles belonging to an Instagram creator.
+- Compare follower counts and engagement rates across an influencer's connected accounts.
+- Extract outbound bio links and listed locations for creator identity verification.
+- Identify creator account types, verification statuses, and brand deal participation across platforms.
 
 ### Request
 
@@ -118,8 +121,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `result[]` | An array of connected social profile records discovered for the creator. |
+| `result[].platform` | The name of the social platform where the account exists, such as 'instagram', 'youtube', or 'tiktok'. |
+| `result[].url` | The canonical URL linking to the creator's profile on the specified platform. |
+| `result[].follower_count` | The total number of followers or subscribers for the account as an integer. |
+| `result[].engagement_percent` | The calculated audience engagement rate for the account expressed as a percentage float. |
+| `result[].is_verified` | A boolean indicating whether the profile has a verified badge on that platform. |
+| `result[].has_brand_deals` | A boolean indicating whether sponsored content or commercial partnerships were detected on the account. |
+| `result[].links_in_bio[]` | A list of external web URLs extracted from the account's biography. |
+| `result[].user_id` | The platform-specific unique identifier string for the account. |
+| `result[].speaking_language` | The two-letter ISO language code representing the primary language spoken or used by the creator. |
+
 ### Notes
 
+- The input url must be a full canonical Instagram profile URL; short URLs are not supported.
+- Optional attributes like gender may return null if the data cannot be determined for a specific platform.
+- For deeper metrics and audience analysis on an Instagram profile, use the [influencers-club/instagram-creator-enrich](/apis/influencers-club/instagram-creator-enrich) endpoint.
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

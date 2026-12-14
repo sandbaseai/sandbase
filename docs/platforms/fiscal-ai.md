@@ -1,6 +1,6 @@
-# Fiscal.ai API: 34 endpoints with pricing and code examples
+# Fiscal.ai API: 30 endpoints with pricing and code examples
 
-Call 34 Fiscal.ai endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 30 Fiscal.ai endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -21,14 +21,11 @@ Call 34 Fiscal.ai endpoints through SandBase with one API key: no separate accou
 | [`fiscal-ai/financials-income-statement-as-reported`](../models/fiscal-ai/financials-income-statement-as-reported.md) | Call when fidelity to the filing matters more than comparability: the labels and groupings are the company's own, so two companies cannot… | about $0.06 per call |
 | [`fiscal-ai/fund-letters-companies`](../models/fiscal-ai/fund-letters-companies.md) | Call to find which companies professional investors are actually writing about, and how heavily, before asking what they said. | about $0.03 per call |
 | [`fiscal-ai/fund-letters-company`](../models/fiscal-ai/fund-letters-company.md) | Call for the qualitative case on a company as professional investors put it, with the stance and conviction attached. | about $0.03 per call |
-| [`fiscal-ai/fund-letters-detail`](../models/fiscal-ai/fund-letters-detail.md) | Call for what one letter actually argued. | about $0.03 per call |
-| [`fiscal-ai/fund-letters-investor`](../models/fiscal-ai/fund-letters-investor.md) | Call to understand how a firm invests before weighting what it says about a company. | about $0.03 per call |
 | [`fiscal-ai/fund-letters-investors`](../models/fiscal-ai/fund-letters-investors.md) | Call to find the investorId for a firm, or to pick firms by style or sector focus before reading any letters. | about $0.03 per call |
 | [`fiscal-ai/fund-letters-list`](../models/fiscal-ai/fund-letters-list.md) | Call to see what was published in a quarter. | about $0.03 per call |
 | [`fiscal-ai/metrics-ratios-list`](../models/fiscal-ai/metrics-ratios-list.md) | Call to find a ratio id before requesting a series, and to check `hasDailyData` before asking for a daily one - not every ratio has it. | about $0.001 per call |
 | [`fiscal-ai/metrics-standardized`](../models/fiscal-ai/metrics-standardized.md) | Call to find the standardized metric id for a concept before requesting statements, rather than guessing at a name. | about $0.001 per call |
 | [`fiscal-ai/metrics-standardized-by-template`](../models/fiscal-ai/metrics-standardized-by-template.md) | Call rather than the full list when the template is already known - it is the only place the prose definition and the sub-component… | about $0.001 per call |
-| [`fiscal-ai/ownership-holder-holdings`](../models/fiscal-ai/ownership-holder-holdings.md) | Call to read ownership from the investor's end rather than the company's - what a fund holds and how it is weighted. | about $0.03 per call |
 | [`fiscal-ai/ownership-holders-list`](../models/fiscal-ai/ownership-holders-list.md) | Call to resolve an institution's name to the holder id that ownership/holder-holdings needs. | about $0.001 per call |
 | [`fiscal-ai/ownership-insider-holders`](../models/fiscal-ai/ownership-insider-holders.md) | Call for the current standing position of officers and directors, including holdings held through trusts and other vehicles. | about $0.03 per call |
 | [`fiscal-ai/ownership-insider-transactions`](../models/fiscal-ai/ownership-insider-transactions.md) | Call to see insider activity over time. | about $0.03 per call |
@@ -36,7 +33,6 @@ Call 34 Fiscal.ai endpoints through SandBase with one API key: no separate accou
 | [`fiscal-ai/prices-daily`](../models/fiscal-ai/prices-daily.md) | Call for a daily close series. | about $0.002 per call |
 | [`fiscal-ai/prices-intraday`](../models/fiscal-ai/prices-intraday.md) | Call when the question is about movement within a session - a reaction to an announcement, say. | about $0.03 per call |
 | [`fiscal-ai/prices-splits`](../models/fiscal-ai/prices-splits.md) | Call to explain a discontinuity, or to reconcile against a price series from elsewhere that is not split-adjusted. | about $0.03 per call |
-| [`fiscal-ai/ratios-daily`](../models/fiscal-ai/ratios-daily.md) | Call when the question is how a ratio moved between reporting dates rather than what it was at them. | about $0.03 per call |
 | [`fiscal-ai/ratios-series`](../models/fiscal-ai/ratios-series.md) | Call for valuation, margin and leverage ratios already computed against the reported statements, rather than recomputing them from… | about $0.03 per call |
 
 ## Quick start

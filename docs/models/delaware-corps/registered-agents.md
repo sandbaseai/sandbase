@@ -59,11 +59,14 @@ Same call via the path form: `POST /v1/api/delaware-corps/registered-agents` wit
 
 ## Details
 
-The Delaware Division of Corporations' list of registered agents (corp.delaware.gov/agents/, one static page, about 110 agents): name, street address lines, city, state, postal code, county, phone, fax, email and website as the Division posts them. Optional case-insensitive substring filter on the agent name.
+This API returns the Delaware Division of Corporations' directory of registered agents, including business names, physical addresses, and direct contact details. It accepts an optional substring filter to search for specific agent names, or returns the full directory when omitted.
 
-### When to use
+### Use cases
 
-You need the contact details of a Delaware registered agent named on an entity record, or the full list of agents the Division posts.
+- Looking up service-of-process contact details for an agent identified in a Delaware entity filing.
+- Validating and normalizing registered agent mailing addresses across Delaware company portfolios.
+- Selecting an active registered agent for new Delaware business incorporations.
+- Auditing registered agent market share and geographic distribution within Delaware counties.
 
 ### Request
 
@@ -112,8 +115,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `agents[].name` | The official legal name of the registered agent entity or individual. |
+| `agents[].address_lines[]` | Street address lines for the registered agent's physical office location. |
+| `agents[].city` | The Delaware city where the registered agent is located. |
+| `agents[].county` | The Delaware county where the registered agent is situated, or null if not provided. |
+| `agents[].postal_code` | The 5-digit ZIP code for the registered agent address. |
+| `agents[].phone` | The primary telephone number for contacting the registered agent. |
+| `agents[].email` | The registered agent's public contact email address, or null if unavailable. |
+| `agents[].website` | The official website URL for the registered agent, or null if unavailable. |
+| `count` | The number of agent records returned in the current response matching the query. |
+| `observed_at_ms` | Unix epoch timestamp in milliseconds indicating when the source directory was accessed. |
+
 ### Notes
 
+- Provide an empty request body `{}` to retrieve the complete directory of approximately 110 registered agents.
+- The `query` parameter performs a case-insensitive substring match against `agents[].name`.
+- Fields such as `county`, `email`, `fax`, and `website` return `null` if omitted by the Division of Corporations.
+- To find an entity's assigned agent name before looking up contact details here, use [delaware-corps/entity](/apis/delaware-corps/entity) or search by company name using [delaware-corps/search](/apis/delaware-corps/search).
 - Data comes from Delaware Corporations and is returned as the source publishes it.
 
 ### Pricing

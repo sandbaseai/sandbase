@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/hyperliquid/account` with the body ab
 
 ## Details
 
-Perpetual account state for an address: margin summaries, withdrawable balance and open positions with entry, liquidation price, leverage and cumulative funding.
+The Hyperliquid Account API returns the current perpetual trading state for a specified on-chain address. It provides overall account equity, margin utilization, withdrawable USD balances, and active perpetual positions. Requests require a single 40-hexadecimal EVM-style address corresponding to a user, sub-account, or vault.
 
-### When to use
+### Use cases
 
-Positions and liquidation prices for a trader, sub-account or vault address (from recent_trades users, account_fills or a vault). An address the chain has never seen is not_found; an empty account is a success with no positions.
+- Monitor active perpetual positions, leverage, and liquidation prices for a specific trader.
+- Track account margin utilization and remaining withdrawable balances in real time.
+- Assess portfolio liquidation risk across cross-margin and isolated-margin balances.
+- Inspect current open positions for a vault found via the [hyperliquid/vault](/apis/hyperliquid/vault) endpoint.
 
 ### Request
 
@@ -115,8 +118,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `address` | The normalized lowercase 0x-prefixed 40-character hexadecimal address of the account. |
+| `cross_maintenance_margin_used` | The maintenance margin requirement currently used across all cross-margin positions, formatted as a string decimal in USD. |
+| `cross_margin_summary.account_value` | The total account value attributable to cross-margin collateral, expressed as a string decimal in USD. |
+| `margin_summary.account_value` | The total overall account value across all collateral pools, expressed as a string decimal in USD. |
+| `margin_summary.total_margin_used` | The total initial margin actively tied up by open positions, formatted as a string decimal in USD. |
+| `position_count` | The integer count of currently open perpetual positions associated with the address. |
+| `positions` | A list containing individual open position objects, detailing leverage, entry price, liquidation price, and cumulative funding. |
+| `withdrawable` | The total amount of USD collateral eligible for immediate withdrawal, formatted as a string decimal. |
+| `observed_at_ms` | Unix timestamp in milliseconds recording when this account state snapshot was observed. |
+
 ### Notes
 
+- The address parameter must be a valid 40-character hexadecimal string prefixed with 0x; inputs are case-insensitive and normalized to lowercase in responses.
+- Addresses that have never traded or interacted with the chain return a not_found error, whereas established accounts with zero open trades return successful responses with an empty positions array.
+- Historical execution records and trade details related to an account can be retrieved using [hyperliquid/account-fills](/apis/hyperliquid/account-fills).
 - Data comes from Hyperliquid and is returned as the source publishes it.
 
 ### Pricing

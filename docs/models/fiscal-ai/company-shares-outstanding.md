@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/company-shares-outstanding`
 
 ## Details
 
-Share count as of the latest filing, broken down by class.
+This endpoint returns historical and point-in-time share counts broken down by share class as reported in company regulatory filings. It accepts company identifiers including the Fiscal.ai identifier (`fscl`), `companyKey`, ticker and exchange, CUSIP, ISIN, FIGI, or SEC CIK. It is primarily used to evaluate capital structure and compute exact per-share metrics.
 
-### When to use
+### Use cases
 
-Call when a per-share figure has to be computed, or when a dual-class structure means the headline share count is misleading. Point-in-time, not a series.
+- Calculate custom per-share financial metrics when standard headline counts are insufficient.
+- Evaluate equity dilution and voting power across multiple share classes in dual-class companies.
+- Verify the source filing and precise record date for reported shares outstanding figures.
+- Track historical changes in share count across consecutive quarterly and annual regulatory filings.
 
 ### Request
 
@@ -78,7 +81,7 @@ Call when a per-share figure has to be computed, or when a dual-class structure 
 curl -X POST "https://api.sandbase.ai/v1/api/fiscal-ai/company-shares-outstanding" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"companyKey": "NASDAQ_AAPL"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -98,21 +101,44 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 [
   {
-    "date": "<date>",
-    "totalSharesOutstanding": 0,
-    "ordinaryTotalSharesOutstanding": 0,
-    "shareClasses": []
+    "date": "2026-10-23",
+    "shareClasses": [
+      {
+        "conversionRate": 1,
+        "isMainShareClass": true,
+        "shareClass": "Common Stock",
+        "sharesOutstanding": 14532182000,
+        "sourceDocument": "https://api.fiscal.ai/v1/filing/0000320193-26-000026/pdf?companyKey=NASDAQ_AAPL"
+      }
+    ],
+    "totalSharesOutstanding": 14532182000
   }
 ]
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `[].date` | The balance sheet or filing record date for the share count, formatted as YYYY-MM-DD. |
+| `[].totalSharesOutstanding` | The combined total number of shares outstanding across all classes as of the given date. |
+| `[].shareClasses[]` | An array of objects detailing individual share classes and their specific share counts. |
+| `[].shareClasses[].shareClass` | The formal name of the equity class, such as 'Common Stock'. |
+| `[].shareClasses[].isMainShareClass` | A boolean indicating whether this class represents the primary traded equity class. |
+| `[].shareClasses[].sharesOutstanding` | The total number of shares outstanding specifically for this share class. |
+| `[].shareClasses[].conversionRate` | The conversion multiplier relative to the primary common stock. |
+| `[].shareClasses[].sourceDocument` | A URL linking directly to the source regulatory filing document where the count was published. |
+
 ### Notes
 
+- Pass a single identifier; `fscl` is recommended because it persists across ticker changes and corporate renamings.
+- When querying via `ticker`, always pair it with the corresponding `exchange` or use `companyKey` formatted as `EXCHANGE_TICKER`.
+- To pair share counts with broader company metadata or market cap, cross-reference data using [fiscal-ai/company-profile](/apis/fiscal-ai/company-profile) or check filed documents directly via [fiscal-ai/filings-list](/apis/fiscal-ai/filings-list).
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

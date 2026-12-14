@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "pypi/release", "project": "-", "version": "2.32.3"}'
+  -d '{"model": "pypi/release", "project": "requests", "version": "2.32.3"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('pypi/release', {'project': '-', 'version': '2.32.3'})
+result = SandBase().run('pypi/release', {'project': 'requests', 'version': '2.32.3'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("pypi/release", {
-  "project": "-",
+  "project": "requests",
   "version": "2.32.3"
 });
 console.log(result.outputs);
@@ -50,7 +50,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "pypi/release", sandbase.Params{
-	"project": "-",
+	"project": "requests",
 	"version": "2.32.3",
 })
 ```
@@ -67,11 +67,14 @@ Same call via the path form: `POST /v1/api/pypi/release` with the body above min
 
 ## Details
 
-One release from the JSON API (`/pypi/{project}/{version}/json`): that version's metadata (`requires_python`, `requires_dist`, license, classifiers, yanked state), its files with sizes, hashes and upload times, and vulnerabilities affecting it.
+This API retrieves metadata, distribution files, and known security advisories for a specific release version of a PyPI package. It requires a package name and a valid PEP 440 version string, with an optional flag to include the project's long description. The response provides dependency constraints, Python compatibility rules, cryptographic file hashes, and vulnerability details.
 
-### When to use
+### Use cases
 
-Check a specific version: dependency pins, Python compatibility, wheels/sdist available with hashes, whether it was yanked, and advisories for that exact version.
+- Verify file integrity and checksums against PyPI distribution artifacts during automated builds.
+- Check whether a pinned dependency version has been yanked or marked with security advisories.
+- Extract direct dependency requirements and supported Python version ranges before installation.
+- Enumerate downloadable wheel and sdist files alongside their upload timestamps and package types.
 
 ### Request
 
@@ -79,7 +82,7 @@ Check a specific version: dependency pins, Python compatibility, wheels/sdist av
 curl -X POST "https://api.sandbase.ai/v1/api/pypi/release" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"project": "-", "version": "2.32.3"}'
+  -d '{"project": "requests", "version": "2.32.3"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -94,7 +97,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -130,7 +133,7 @@ Example response published by the data provider, trimmed: lists keep their first
   "maintainer_email": null,
   "name": "requests",
   "normalized_name": "requests",
-  "observed_at_ms": 1790032659930,
+  "observed_at_ms": 1797262530916,
   "project_url": "https://pypi.org/project/requests/",
   "project_urls": [
     {
@@ -170,8 +173,25 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `requires_python` | The Python version specification required to install and run this release, formatted as a PEP 440 version specifier. |
+| `requires_dist[]` | The package dependencies declared for this release, including version bounds and environment markers. |
+| `yanked` | A boolean indicating whether this specific release has been yanked by maintainers from the registry. |
+| `files[].filename` | The name of the distribution file artifact, such as a wheel or source tarball. |
+| `files[].sha256` | The hex-encoded SHA-256 hash used to verify the integrity of the release file. |
+| `files[].size` | The size of the distribution file measured in bytes. |
+| `files[].upload_time` | The ISO 8601 UTC timestamp recording when the distribution file was uploaded to PyPI. |
+| `vulnerabilities[].id` | The vulnerability identifier for an advisory affecting this release, such as a GHSA or CVE ID. |
+| `vulnerabilities[].fixed_in[]` | A list of release versions that resolve the associated vulnerability advisory. |
+
 ### Notes
 
+- The `project` parameter applies PEP 503 normalization, treating case differences and the characters `.`, `-`, and `_` as interchangeable.
+- The `version` parameter requires an exact PEP 440 string match; fuzzy matching or range queries are not supported.
+- To inspect overall project-level information or list all available versions rather than a single release, use [pypi/project](/apis/pypi/project), or inspect distribution files directly across releases via [pypi/files](/apis/pypi/files).
 - Data comes from PyPI and is returned as the source publishes it.
 
 ### Pricing

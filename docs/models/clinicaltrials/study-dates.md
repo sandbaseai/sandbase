@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "clinicaltrials/study-dates", "nct_ids": ["[]"]}'
+  -d '{"model": "clinicaltrials/study-dates", "nct_ids": ["NCT05159778", "NCT03544723"]}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('clinicaltrials/study-dates', {'nct_ids': ['[]']})
+result = SandBase().run('clinicaltrials/study-dates', {'nct_ids': ['NCT05159778', 'NCT03544723']})
 print(result["outputs"])
 ```
 
@@ -40,7 +40,8 @@ import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("clinicaltrials/study-dates", {
   "nct_ids": [
-    "[]"
+    "NCT05159778",
+    "NCT03544723"
   ]
 });
 console.log(result.outputs);
@@ -51,7 +52,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "clinicaltrials/study-dates", sandbase.Params{
-	"nct_ids": []any{"[]"},
+	"nct_ids": []any{"NCT05159778", "NCT03544723"},
 })
 ```
 
@@ -65,11 +66,14 @@ Same call via the path form: `POST /v1/api/clinicaltrials/study-dates` with the 
 
 ## Details
 
-Raw status and date metadata for up to 200 known NCT numbers in one request (GET /api/v2/studies?filter.ids=...). Each study returns overallStatus, lastKnownStatus, whyStopped, statusVerifiedDate and the start, primary-completion, completion, first-post and last-change-post date structs with their ACTUAL or ESTIMATED type exactly as the registry states them. NCT numbers the registry does not know are listed in not_found_ids; the call fails with not_found only when none of them is known.
+This API retrieves trial statuses and milestone dates for a list of up to 200 NCT IDs in a single request. It returns start, primary completion, and study completion dates along with explicit tags indicating whether each date is actual or estimated. It also provides verification dates, status reasons, and lists any IDs that were not found in the registry.
 
-### When to use
+### Use cases
 
-You already have NCT numbers and need to know whether their start and primary completion dates are actual or estimated, or their current status.
+- Confirm whether clinical trial start and completion milestones are verified actual dates or planned estimates.
+- Track recruitment status updates, study terminations, and stated reasons for halted trials across a portfolio.
+- Audit the staleness of clinical trial records using verification and last update posting dates.
+- Validate a batch of NCT identifiers before running more comprehensive queries on individual studies.
 
 ### Request
 
@@ -77,7 +81,7 @@ You already have NCT numbers and need to know whether their start and primary co
 curl -X POST "https://api.sandbase.ai/v1/api/clinicaltrials/study-dates" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"nct_ids": ["[]"]}'
+  -d '{"nct_ids": ["NCT05159778", "NCT03544723"]}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -90,15 +94,15 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "api_url": "https://clinicaltrials.gov/api/v2/studies?filter.ids=NCT05159778,NCT03544723,NCT05681728&fields=NCTId,OverallStatus,LastKnownStatus,WhyStopped,StatusVerified...",
-  "found_count": 3,
+  "api_url": "https://clinicaltrials.gov/api/v2/studies?filter.ids=NCT05159778,NCT03544723&fields=NCTId,OverallStatus,LastKnownStatus,WhyStopped,StatusVerifiedDate,StartDa...",
+  "found_count": 2,
   "not_found_ids": [],
-  "observed_at_ms": 1790705149522,
-  "requested_count": 3,
+  "observed_at_ms": 1797263020944,
+  "requested_count": 2,
   "studies": [
     {
       "completion_date": {
@@ -132,8 +136,25 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `found_count` | The total number of submitted NCT IDs that were successfully located in the registry. |
+| `not_found_ids` | An array of requested NCT IDs that could not be found in the registry. |
+| `studies[].nct_id` | The unique identifier assigned to the trial by ClinicalTrials.gov. |
+| `studies[].overall_status` | The current recruitment or execution status of the trial, such as COMPLETED, RECRUITING, or UNKNOWN. |
+| `studies[].start_date.date` | The date the study began or is scheduled to begin, formatted as YYYY-MM-DD. |
+| `studies[].start_date.type` | Indicates whether the start date is ACTUAL or ESTIMATED. |
+| `studies[].primary_completion_date.date` | The date the final participant was examined or received an intervention for primary outcome data collection, formatted as YYYY-MM-DD. |
+| `studies[].status_verified_date` | The most recent month and year the sponsor verified the trial information, formatted as YYYY-MM. |
+| `studies[].why_stopped` | An explanation provided by the sponsor if the trial was halted, suspended, or terminated early, or null if active or normally completed. |
+
 ### Notes
 
+- Accepts an array of up to 200 NCT IDs per request, and duplicate IDs are automatically deduplicated.
+- If some requested IDs are invalid or unknown, they appear in not_found_ids while valid ones are returned; the request only fails if none of the provided IDs exist.
+- To retrieve comprehensive trial details beyond dates and status, query [clinicaltrials/study](/apis/clinicaltrials/study) with the specific NCT ID.
 - Data comes from ClinicalTrials.gov and is returned as the source publishes it.
 
 ### Pricing

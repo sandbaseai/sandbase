@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/ecb/search-dataflows` with the body a
 
 ## Details
 
-List or keyword-search the ECB Data Portal's dataflows (about 100: EXR, EST, FM, ICP, BSI, MIR, YC, BOP, ...) by id, name and description; or, with `flow`, describe one dataflow's dimensions in key order with the codes that currently carry data (optionally narrowed by a partial key and a code text filter) so a series key can be built for `series`.
+This API lists and searches European Central Bank (ECB) dataflows or returns the dimension structure and valid codes for a specific dataflow. It accepts search keywords to filter datasets, or a dataflow identifier with optional partial keys and code filters to inspect dimension schemas. All input parameters are optional; sending an empty request lists all available dataflows.
 
-### When to use
+### Use cases
 
-Finding which ECB dataflow holds a statistic, or which dimension codes make up a series key, before calling series.
+- Locate the dataflow identifier that corresponds to a specific topic like exchange rates, interest rates, or inflation.
+- Inspect dimension codes and ordering for a specific flow to construct a valid series key before requesting time series data.
+- Filter allowed dimension values by text, such as finding the currency code for the US dollar within exchange rate dimensions.
+- Check direct ECB portal URLs and structural metadata for all registered ECB statistical datasets.
 
 ### Request
 
@@ -119,8 +122,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `attribution` | Attribution statement naming the source provider. |
+| `dataflows[].id` | Identifier code for the dataflow, such as 'AGR' or 'BKN'. |
+| `dataflows[].name` | Display name or title of the dataflow. |
+| `dataflows[].description` | Text description explaining the scope of the dataflow, or null if unprovided. |
+| `dataflows[].portal_url` | Direct URL to view the dataset on the ECB Data Portal. |
+| `dataflows[].structure_id` | Underlying data structure definition identifier associated with the dataflow. |
+| `match_count` | Total number of dataflows matching the search criteria. |
+| `mode` | Current output mode, such as 'list' when browsing dataflows. |
+| `observed_at_ms` | Unix timestamp in milliseconds indicating when the catalog response was generated. |
+| `total_dataflows` | Total count of all dataflows registered in the ECB catalog. |
+
 ### Notes
 
+- Provide the `flow` parameter to switch from browsing the dataflow catalog to inspecting dimension keys and valid codes for that specific dataflow.
+- When inspecting a flow, use `key` (such as `D..EUR.SP00.A`) to narrow down available codes to a specific series structure, which can then be fetched via [ecb/series](/apis/ecb/series).
+- Keywords provided in `query` are case-insensitive and require all space-separated terms to match within a dataflow's ID, name, or description.
 - Data comes from ECB and is returned as the source publishes it.
 
 ### Pricing

@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/financials-adjusted-metrics
 
 ## Details
 
-The adjusted, non-GAAP figures management presents alongside the statements. Dictionary and periods arrive together, as with the statements themselves.
+This API returns company-reported adjusted and non-GAAP financial metrics across reporting periods, alongside source filing links and conversion details. It requires a company identifier such as `companyKey`, `ticker` with `exchange`, or the permanent `fscl` ID. Callers can optionally filter by period type and convert values into a target currency.
 
-### When to use
+### Use cases
 
-Call when comparing against analyst estimates or consensus, which are quoted on an adjusted basis rather than a GAAP one. Not a substitute for the statements: these are management's adjustments, and the exclusions are theirs.
+- Benchmark corporate earnings performance against sell-side consensus figures that use non-GAAP definitions.
+- Extract management-adjusted EBITDA, free cash flow, and operating margins across multiple fiscal quarters or years.
+- Verify the underlying SEC source documents, page numbers, and filings for non-GAAP reconciliation line items.
+- Convert historical adjusted company performance into a unified currency for multi-company comparisons.
 
 ### Request
 
@@ -80,7 +83,7 @@ Call when comparing against analyst estimates or consensus, which are quoted on 
 curl -X POST "https://api.sandbase.ai/v1/api/fiscal-ai/financials-adjusted-metrics" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"companyKey": "NASDAQ_AAPL"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -102,17 +105,207 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "metrics": [],
-  "data": []
+  "data": [
+    {
+      "calendarQuarter": 3,
+      "calendarYear": 2026,
+      "earningsDate": "2026-11-02",
+      "earningsTimeOfDay": "21:30:23Z",
+      "fiscalQuarter": 4,
+      "fiscalYear": 2026,
+      "isRestated": true,
+      "lastSourceFilingDate": "2026-11-03",
+      "lastSourceFilingTimeOfDay": "13:05:15Z",
+      "metricValues": {
+        "adjusted_capex": {
+          "adjusted": false,
+          "appliedExchangeRate": 1,
+          "currency": "USD",
+          "originalCurrency": "USD",
+          "originalValue": -9041000000,
+          "sources": [
+            {
+              "document": "https://api.fiscal.ai/v1/filing/0000320193-26-000026/pdf?ticker=AAPL&exchange=NASDAQ",
+              "image": "https://api.fiscal.ai/v1/filing/0000320193-26-000026/page/39/image?ticker=AAPL&exchange=NASDAQ",
+              "originalSourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+              "pageNumber": 39
+            }
+          ],
+          "unit": "Actual",
+          "value": -9041000000
+        },
+        "adjusted_ebit": {
+          "adjusted": false,
+          "appliedExchangeRate": 1,
+          "currency": "USD",
+          "originalCurrency": "USD",
+          "originalValue": 158063000000,
+          "sources": [
+            {
+              "document": "https://api.fiscal.ai/v1/filing/0000320193-26-000026/pdf?ticker=AAPL&exchange=NASDAQ",
+              "image": "https://api.fiscal.ai/v1/filing/0000320193-26-000026/page/35/image?ticker=AAPL&exchange=NASDAQ",
+              "originalSourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+              "pageNumber": 35
+            }
+          ],
+          "unit": "Actual",
+          "value": 158063000000
+        },
+        "adjusted_ebit_margin": {
+          "adjusted": false,
+          "currency": "",
+          "sources": [],
+          "unit": "Actual",
+          "value": 0.33
+        },
+        "adjusted_ebitda": {
+          "adjusted": false,
+          "appliedExchangeRate": 1,
+          "currency": "USD",
+          "originalCurrency": "USD",
+          "originalValue": 171486000000,
+          "sources": [],
+          "unit": "Actual",
+          "value": 171486000000
+        },
+        "adjusted_ebitda_margin": {
+          "adjusted": false,
+          "currency": "",
+          "sources": [],
+          "unit": "Actual",
+          "value": 0.358
+        },
+        "adjusted_eps": {
+          "adjusted": false,
+          "appliedExchangeRate": 1,
+          "currency": "USD",
+          "originalCurrency": "USD",
+          "originalValue": 8.98,
+          "sources": [],
+          "unit": "Per Share",
+          "value": 8.98
+        },
+        "adjusted_free_cash_flow": {
+          "adjusted": false,
+          "appliedExchangeRate": 1,
+          "currency": "USD",
+          "originalCurrency": "USD",
+          "originalValue": 136056000000,
+          "sources": [],
+          "unit": "Actual",
+          "value": 136056000000
+        },
+        "adjusted_free_cash_flow_margin": {
+          "adjusted": false,
+          "currency": "",
+          "sources": [],
+          "unit": "Actual",
+          "value": 0.284
+        },
+        "adjusted_gross_margin": {
+          "adjusted": false,
+          "currency": "",
+          "sources": [],
+          "unit": "Actual",
+          "value": 0.488
+        },
+        "adjusted_gross_profit": {
+          "adjusted": false,
+          "appliedExchangeRate": 1,
+          "currency": "USD",
+          "originalCurrency": "USD",
+          "originalValue": 233602000000,
+          "sources": [
+            {
+              "document": "https://api.fiscal.ai/v1/filing/0000320193-26-000026/pdf?ticker=AAPL&exchange=NASDAQ",
+              "image": "https://api.fiscal.ai/v1/filing/0000320193-26-000026/page/35/image?ticker=AAPL&exchange=NASDAQ",
+              "originalSourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+              "pageNumber": 35
+            }
+          ],
+          "unit": "Actual",
+          "value": 233602000000
+        },
+        "adjusted_net_income": {
+          "adjusted": false,
+          "appliedExchangeRate": 1,
+          "currency": "USD",
+          "originalCurrency": "USD",
+          "originalValue": 132175000000,
+          "sources": [
+            {
+              "document": "https://api.fiscal.ai/v1/filing/0000320193-26-000026/pdf?ticker=AAPL&exchange=NASDAQ",
+              "image": "https://api.fiscal.ai/v1/filing/0000320193-26-000026/page/35/image?ticker=AAPL&exchange=NASDAQ",
+              "originalSourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+              "pageNumber": 35
+            }
+          ],
+          "unit": "Actual",
+          "value": 132175000000
+        },
+        "adjusted_net_income_margin": {
+          "adjusted": false,
+          "currency": "",
+          "sources": [],
+          "unit": "Actual",
+          "value": 0.276
+        },
+        "adjusted_revenue": {
+          "adjusted": false,
+          "appliedExchangeRate": 1,
+          "currency": "USD",
+          "originalCurrency": "USD",
+          "originalValue": 478834000000,
+          "sources": [
+            {
+              "document": "https://api.fiscal.ai/v1/filing/0000320193-26-000026/pdf?ticker=AAPL&exchange=NASDAQ",
+              "image": "https://api.fiscal.ai/v1/filing/0000320193-26-000026/page/35/image?ticker=AAPL&exchange=NASDAQ",
+              "originalSourceUrl": "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm",
+              "pageNumber": 35
+            }
+          ],
+          "unit": "Actual",
+          "value": 478834000000
+        }
+      },
+      "periodDuration": "12 Months",
+      "periodId": "1_Annual_2026-09-26",
+      "periodType": "Annual",
+      "reportDate": "2026-09-26"
+    }
+  ],
+  "metrics": [
+    {
+      "isCurrency": true,
+      "isKeyMetric": false,
+      "isPerShare": false,
+      "metricFormat": "number",
+      "metricId": "adjusted_revenue",
+      "metricName": "Adjusted Revenue"
+    }
+  ]
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data[].fiscalYear` | The four-digit fiscal year corresponding to the reporting period. |
+| `data[].fiscalQuarter` | The numerical fiscal quarter (1 through 4) for the given reporting period. |
+| `data[].isRestated` | Boolean flag indicating whether the reported figures for this period have been restated in later filings. |
+| `data[].reportDate` | The closing date of the accounting period in YYYY-MM-DD format. |
+
 ### Notes
 
+- Metrics represent management-defined non-GAAP adjustments rather than standardized accounting rules; for standardized GAAP statements, use [fiscal-ai/financials-income-statement](/apis/fiscal-ai/financials-income-statement).
+- Identify companies using `fscl` to maintain continuity through ticker changes and relistings, or use `companyKey` formatted as exchange and ticker separated by an underscore (for example, `NASDAQ_AAPL`).
+- `periodType` accepts comma-separated values such as `annual`, `quarterly`, `semi-annual`, `ltm`, `ytd`, or `latest`, and defaults to `annual` when omitted.
+- Ratios and margin metrics (such as `adjusted_ebit_margin`) leave the `currency` string empty and carry no source filing citations.
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

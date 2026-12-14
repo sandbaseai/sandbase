@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/successfactors/get-job` with the body
 
 ## Details
 
-Read one posting from a SuccessFactors career site: title, posting and requisition ids, location, posted and valid-through dates (schema.org JobPosting microdata), employment type and every labelled field the posting page shows, hiring organization, job segments, apply URL and the full description as text and HTML.
+The SuccessFactors Jobs Get Job API retrieves detailed information for a single job posting hosted on an SAP SuccessFactors career site. It returns the job title, full description in both text and HTML formats, location, apply link, and custom-labeled fields. Requests accept either a direct posting URL or an employer's career site URL combined with a job ID.
 
-### When to use
+### Use cases
 
-With a pasted SuccessFactors posting URL (https://{site}/[...]/job/{slug}/{id}/), or career_site plus a search_jobs job_id.
+- Extract structured job specifications and application links from pasted career site URLs.
+- Fetch the full text and HTML job descriptions for postings discovered through [successfactors/search-jobs](/apis/successfactors/search-jobs).
+- Monitor active job listings to verify closing dates and requisition details for specific employers.
+- Collect localized job details by requesting specific language versions using locale codes.
 
 ### Request
 
@@ -74,7 +77,7 @@ With a pasted SuccessFactors posting URL (https://{site}/[...]/job/{slug}/{id}/)
 curl -X POST "https://api.sandbase.ai/v1/api/successfactors/get-job" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"url": "https://jobs.fraunhofer.de/job/Chemnitz-Initiativbewerbung-administrative-Fachkr%C3%A4fte-09126/765197101/"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -90,7 +93,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -118,9 +121,9 @@ Example response published by the data provider, trimmed: lists keep their first
   "layout": "classic",
   "locale": "de_DE",
   "location": "Chemnitz, DE, 09126",
-  "observed_at_ms": 1791538994451,
-  "posted_date": "2026-09-11",
-  "posted_text": "11.09.2026",
+  "observed_at_ms": 1797262568208,
+  "posted_date": "2026-12-07",
+  "posted_text": "07.12.2026",
   "requisition_id": null,
   "title": "Initiativbewerbung administrative Fachkräfte",
   "url": "https://jobs.fraunhofer.de/job/Chemnitz-Initiativbewerbung-administrative-Fachkr%C3%A4fte-09126/765197101/",
@@ -128,8 +131,26 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `title` | The official job title displayed on the posting. |
+| `job_id` | The unique identifier for the job posting on the SuccessFactors site. |
+| `apply_url` | Direct URL where an applicant can submit their application for this job. |
+| `location` | The standardized location string of the position, including city, country code, and postal code. |
+| `description_text` | The complete plain text content of the job description. |
+| `description_html` | The raw HTML markup of the job description as rendered on the page. |
+| `fields[]` | List of labeled key-value metadata items extracted from the job posting sidebar or header. |
+| `fields[].label` | The localized display label for the field as shown on the web page. |
+| `job_segments[]` | List of industry or functional categories assigned to the posting. |
+| `posted_date` | The date the position was published, formatted as YYYY-MM-DD. |
+
 ### Notes
 
+- You must supply either a full posting `url` or both `career_site` and `job_id` together.
+- Job IDs retrieved via [successfactors/search-jobs](/apis/successfactors/search-jobs) can be passed directly into the `job_id` parameter.
+- The `locale` parameter accepts standard language-country codes (such as `en_US` or `de_DE`) to retrieve localized versions of the posting.
 - Data comes from SuccessFactors Jobs and is returned as the source publishes it.
 
 ### Pricing

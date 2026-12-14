@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/statcan/changed-tables` with the body
 
 ## Details
 
-Tables Statistics Canada released or updated on one day (WDS getChangedCubeList), titled from the table list: product id, table number, English and French title, frequency, release time and viewer URL. A day without releases (weekends, holidays) is a valid empty list with a note; a future date is invalid input.
+This API returns the list of Statistics Canada tables released or updated on a specified calendar day. It requires a single date parameter formatted as YYYY-MM-DD in Eastern time. Each record includes product identifiers, English and French titles, reporting frequency, release time, and viewer URLs.
 
-### When to use
+### Use cases
 
-To see what was published on a given day, or to check whether a table was refreshed before re-reading it.
+- Check whether target tables were updated on a given date before triggering data ingestion pipelines.
+- Monitor daily releases of economic and demographic tables across Statistics Canada.
+- Map internal dataset inventories to official table identifiers and frequencies.
+- Provide direct links to official Statistics Canada web viewers for recently updated indicators.
 
 ### Request
 
@@ -112,8 +115,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | Total number of tables released or updated on the specified date. |
+| `date` | The queried calendar release date in YYYY-MM-DD format. |
+| `note` | Informational string explaining missing data (such as weekends or holidays), or null when releases exist. |
+| `tables[].product_id` | The eight-digit numeric identifier for the table or cube. |
+| `tables[].table_id` | The standard hyphenated table identifier string (e.g., "10-10-0132-01"). |
+| `tables[].title_en` | The official English title of the table. |
+| `tables[].title_fr` | The official French title of the table. |
+| `tables[].frequency` | The update cadence of the table, such as Daily, Weekly, or Monthly. |
+| `tables[].release_time` | Local Eastern release timestamp formatted as YYYY-MM-DDTHH:MM. |
+| `tables[].url` | Direct URL to access the table on the Statistics Canada web viewer. |
+
 ### Notes
 
+- The date parameter must match the pattern YYYY-MM-DD in Eastern time; dates in the future are rejected.
+- Dates without scheduled publications, such as weekends and Canadian statutory holidays, return an empty tables array with an explanation in the note field.
+- To retrieve the actual data rows or structure for an identified table, query [statcan/table-data](/apis/statcan/table-data) or [statcan/table-metadata](/apis/statcan/table-metadata).
 - Data comes from Statistics Canada and is returned as the source publishes it.
 
 ### Pricing

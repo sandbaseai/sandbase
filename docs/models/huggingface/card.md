@@ -67,11 +67,14 @@ Same call via the path form: `POST /v1/api/huggingface/card` with the body above
 
 ## Details
 
-The README model or dataset card of one repository at a revision: raw YAML front matter, markdown body, section headings, word count and the Hub's parsed card data, plus license and gating. Works for gated repositories; `has_card` is false when the repository has no README.
+This API retrieves the README model or dataset card for a specified Hugging Face repository at a given revision. It returns the raw YAML front matter, the parsed markdown body, structured metadata, section outlines, and access controls like gating and licensing. Requests require a repository identifier or URL, with optional parameters for repo type and git revision.
 
-### When to use
+### Use cases
 
-The README model or dataset card of one repository at a revision: raw YAML front matter, markdown body, section headings, word count and the Hub's parsed card data, plus license and gating. Works for gated repositories; `has_card` is false when the repository has no README.
+- Extract structured metadata such as training datasets and supported languages directly from model cards.
+- Inspect repository licensing and gating status before downloading or integrating models into pipelines.
+- Parse markdown content and section headers to index documentation or display summaries in internal tools.
+- Verify whether a specific branch or commit revision contains an active README documentation file.
 
 ### Request
 
@@ -79,7 +82,7 @@ The README model or dataset card of one repository at a revision: raw YAML front
 curl -X POST "https://api.sandbase.ai/v1/api/huggingface/card" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"repo_id": "google-bert/bert-base-uncased"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -100,7 +103,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -121,7 +124,7 @@ Example response published by the data provider, trimmed: lists keep their first
   "has_card": true,
   "last_modified": "2024-02-19T11:06:12.000Z",
   "license": "apache-2.0",
-  "observed_at_ms": 1789431352194,
+  "observed_at_ms": 1797262644313,
   "repo_id": "google-bert/bert-base-uncased",
   "repo_type": "model",
   "requested_repo_id": "google-bert/bert-base-uncased",
@@ -138,8 +141,27 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `has_card` | Boolean indicating whether the specified repository and revision contains a README card. |
+| `body` | The full raw markdown text content of the README card. |
+| `front_matter` | The raw unparsed YAML header string located at the top of the README file. |
+| `card_data` | Parsed key-value object of the card's front matter, including attributes like language, license, and dataset tags. |
+| `license` | The identifier for the repository license, such as apache-2.0. |
+| `gated` | Boolean indicating whether the repository requires user agreement or approval before access is granted. |
+| `sections[].title` | The heading text for a section parsed from the markdown body. |
+| `sections[].level` | The markdown heading depth level for the section, represented as an integer (e.g., 1 for H1, 2 for H2). |
+| `word_count` | Total number of words contained in the README card. |
+| `last_modified` | ISO 8601 UTC timestamp recording when the README file was last updated. |
+
 ### Notes
 
+- The repository can be specified using `repo_id`, a full URL via `url`, or aliases such as `id`, `model`, `model_id`, `name`, or `repo`.
+- When providing a Hugging Face URL containing `/datasets/`, `repo_type` defaults to `dataset`; otherwise, it defaults to `model`.
+- If a target repository does not contain a README, `has_card` returns `false` with null or empty content fields.
+- For broader model-level metadata beyond the card documentation, query [huggingface/model](/apis/huggingface/model) or [huggingface/dataset](/apis/huggingface/dataset).
 - Data comes from Hugging Face and is returned as the source publishes it.
 
 ### Pricing

@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/bol/product` with the body above minu
 
 ## Details
 
-Get public bol.com product details by product id or URL: title, brand, EAN, buy-box EUR price and reference price, seller, delivery promise and shipping cost, availability, rating and review count, category path, specifications and images.
+The bol.com Product API retrieves public product details from bol.com, including title, brand, category hierarchy, current buy-box pricing, and seller information. It also provides product availability, shipping terms, customer ratings, image links, and detailed attribute specifications. To fetch data, provide either a bol.com product ID or a full product page URL.
 
-### When to use
+### Use cases
 
-Get public bol.com product details by product id or URL: title, brand, EAN, buy-box EUR price and reference price, seller, delivery promise and shipping cost, availability, rating and review count, category path, specifications and images.
+- Track current buy-box prices and seller assignment for specific bol.com inventory items.
+- Monitor stock status and promised delivery dates across monitored product IDs.
+- Extract structured technical specifications and category classifications to enrich product catalogs.
+- Collect review scores and rating counts to analyze customer sentiment on bol.com listings.
 
 ### Request
 
@@ -72,7 +75,7 @@ Get public bol.com product details by product id or URL: title, brand, EAN, buy-
 curl -X POST "https://api.sandbase.ai/v1/api/bol/product" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"product_id": "9300000407574438"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -86,12 +89,12 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "availability": "InStock",
-  "availability_text": "Op voorraad. Voor 23:59 uur besteld, maandag in huis",
+  "availability_text": "Op voorraad. Voor 23:59 uur besteld, morgen in huis",
   "available": true,
   "brand": "999 Games",
   "category_path": [
@@ -99,18 +102,18 @@ Example response published by the data provider, trimmed: lists keep their first
   ],
   "country": "NL",
   "currency": "EUR",
-  "delivery_date": "2026-10-26",
-  "ean": "8717249196235",
-  "id": "1004004012362052",
+  "delivery_date": "2026-12-15",
+  "ean": "8721184280119",
+  "id": "9300000407574438",
   "images": [
-    "https://media.s-bol.com/3n2QVp1KOz2n/mZmwlAR/1133x1200.jpg"
+    "https://media.s-bol.com/YOlE02vVqW50/pZ1KlRX/1416x1500.jpg"
   ],
-  "list_price": 44.99,
-  "list_price_label": "Adviesprijs",
-  "observed_at_ms": 1792807200000,
-  "price": 34.99,
+  "list_price": null,
+  "list_price_label": null,
+  "observed_at_ms": 1797262618416,
+  "price": 44.99,
   "rating": 4.7,
-  "review_count": 1300,
+  "review_count": 1369,
   "seller": "bol",
   "seller_id": "0",
   "seller_rating": null,
@@ -119,16 +122,34 @@ Example response published by the data provider, trimmed: lists keep their first
     {
       "group": "Afmetingen & Maten",
       "name": "Verpakkingsgewicht",
-      "value": "1.31 kg"
+      "value": "1.17 kg"
     }
   ],
-  "title": "999 Games - Catan - Basisspel - Bordspel - Het populaire handelsspel - 15+ spellenprijzen wereldwijd - Gezelschapsspel - Familiespel",
-  "url": "https://www.bol.com/nl/nl/p/999games-catan-basisspel/1004004012362052/"
+  "title": "999 Games - CATAN: Basisspel - Bordspel - Het populaire handelsspel - 15+ spellenprijzen wereldwijd - Gezelschapsspel - Familiespel",
+  "url": "https://www.bol.com/nl/nl/p/999-games-catan-basisspel-bordspel-vernieuwde-versie/9300000407574438/"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `id` | The unique numeric bol.com product identifier, represented as a string. |
+| `title` | The full title of the product listing as displayed on bol.com. |
+| `brand` | The brand name associated with the product. |
+| `ean` | The European Article Number (EAN) or barcode associated with the product. |
+| `price` | The current buy-box purchase price in the currency specified by the currency field (EUR). |
+| `shipping_cost` | The shipping fee charged for standard delivery in the active currency. |
+| `availability` | Standardized inventory availability status, such as 'InStock'. |
+| `delivery_date` | The promised delivery date formatted as YYYY-MM-DD. |
+| `category_path[]` | Ordered list of category breadcrumbs navigating from the root to the specific category. |
+| `specifications[].name` | The attribute name within a product specification group, such as 'Verpakkingsgewicht'. |
+
 ### Notes
 
+- Requests accept either a numeric 'product_id' (10 to 20 digits) or a canonical 'url' matching the bol.com product URL schema.
+- When products are not sold directly by bol.com, 'seller' and 'seller_id' identify the active merchant winning the buy-box.
+- To discover product IDs from text queries or keywords, use the [bol/search](/apis/bol/search) API.
 - Data comes from bol.com and is returned as the source publishes it.
 
 ### Pricing

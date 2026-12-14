@@ -67,11 +67,14 @@ Same call via the path form: `POST /v1/api/influencers-club/creators-enrich-anal
 
 ## Details
 
-Complete upstream JSON response; pagination is explicit and optional fields may be absent or null.
+The Influencers.club Creators Enrich Analytics API returns detailed audience demographics, credibility metrics, brand affinities, and lookalike creators for a given social profile. It requires a creator's handle and target platform, with an optional flag to include lookalike profiles. The response provides granular analytical breakdowns based on audience followers and engagement data.
 
-### When to use
+### Use cases
 
-Enrich by handle analytics. One upstream call, 200 Firecrawl credits per call. Pagination is explicit; no automatic enrichment or follow-up calls. Reference: https://docs.influencers.club/openapi/enrich-by-handle-analytics/public_v1_creators_enrich_handle_analytics_create
+- Analyze follower demographics including age, gender, ethnicity, and geographic distribution for targeted campaign planning.
+- Evaluate audience credibility scores and follower distributions to detect potentially fraudulent or inflated followings.
+- Discover brand affinities and niche interests to match creators with appropriate sponsorship opportunities.
+- Identify lookalike creator accounts with similar audience profiles and engagement benchmarks.
 
 ### Request
 
@@ -129,12 +132,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
               {
                 "affinity": 1.344851,
                 "id": 1408,
-                "interest": [
-                  {
-                    "id": 190,
-                    "name": "Toys, Children & Baby"
-                  }
-                ],
+                "interest": "...",
                 "name": "Walt Disney",
                 "weight": 0.111947
               }
@@ -162,58 +160,16 @@ Real response for the request above, trimmed: lists keep their first item and lo
             ],
             "audience_geo": {
               "cities": [
-                {
-                  "coords": {
-                    "lat": 34.05223,
-                    "lon": -118.24368
-                  },
-                  "country": {
-                    "code": "US",
-                    "id": 148838,
-                    "name": "United States"
-                  },
-                  "id": 207359,
-                  "name": "Los Angeles",
-                  "state": {
-                    "id": 165475,
-                    "name": "California"
-                  },
-                  "weight": 0.015066
-                }
+                "..."
               ],
               "countries": [
-                {
-                  "code": "US",
-                  "id": 148838,
-                  "name": "United States",
-                  "weight": 0.204331
-                }
+                "..."
               ],
               "states": [
-                {
-                  "country": {
-                    "code": "US",
-                    "id": 148838,
-                    "name": "United States"
-                  },
-                  "id": 165475,
-                  "name": "California",
-                  "weight": 0.041902
-                }
+                "..."
               ],
               "subdivisions": [
-                {
-                  "code": "US",
-                  "id": 148838,
-                  "items": [
-                    {
-                      "id": 165475,
-                      "name": "California",
-                      "weight": 0.041902
-                    }
-                  ],
-                  "name": "United States"
-                }
+                "..."
               ]
             },
             "audience_interests": [
@@ -236,50 +192,11 @@ Real response for the request above, trimmed: lists keep their first item and lo
                 "engagements": 15509,
                 "followers": 9171116,
                 "fullname": "International Space Station",
-                "geo": {
-                  "city": {
-                    "coords": {
-                      "lat": 34.05223,
-                      "lon": -118.24368
-                    },
-                    "id": 207359,
-                    "name": "Los Angeles"
-                  },
-                  "country": {
-                    "code": "US",
-                    "coords": {
-                      "lat": 38.89511,
-                      "lon": -77.03637
-                    },
-                    "id": 148838,
-                    "name": "United States"
-                  },
-                  "state": {
-                    "coords": {
-                      "lat": 37.231633,
-                      "lon": -119.664078
-                    },
-                    "id": 165475,
-                    "name": "California"
-                  },
-                  "subdivision": {
-                    "coords": {
-                      "lat": 37.231633,
-                      "lon": -119.664078
-                    },
-                    "id": 165475,
-                    "name": "California"
-                  }
-                },
+                "geo": "...",
                 "is_verified": true,
-                "picture": "https://img.onsocial.ai/v2?mb0KwpL92uYofJiSjDn1%2F6peL1lBwv3s%2BUvShHERlDYW9hcI5BCEiq0C7kKRpNfsFaBB3V8YjjxF4FJn5PJQnzReXrxlSgjihNfLWkCCJ5vyHLMtjJTtI5%2Feimxi...",
+                "picture": "https://img.onsocial.ai/v2?mb0KwpL92uYofJiSjDn1%2F6peL1lBwv3s%2BUvShHERlDYW9hcI5BCEiq0C7kKRpNfsFaBB3V8YjjxF4FJn5PJQnzReXrxlSgjihNfLWkCCJ5vyHLMtjJTtI5%2FeimxiaTcpg%2Bxyy0iVudXYli5ANlF4vA%3D%3D",
                 "score": 0.143416,
-                "stats": [
-                  {
-                    "engagements": 15509,
-                    "post_type": "all"
-                  }
-                ],
+                "stats": "...",
                 "url": "https://www.instagram.com/iss",
                 "user_id": "953293389",
                 "username": "iss"
@@ -303,25 +220,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
                 "engagements": 1153795,
                 "followers": 362190689,
                 "fullname": "Ariana Grande",
-                "geo": {
-                  "country": {
-                    "code": "US",
-                    "coords": {
-                      "lat": 38.89511,
-                      "lon": -77.03637
-                    },
-                    "id": 148838,
-                    "name": "United States"
-                  }
-                },
+                "geo": "...",
                 "is_verified": true,
-                "picture": "https://img.onsocial.ai/v2?mb0KwpL92uYofJiSjDn1%2F6peL1lBwv3s%2BUvShHERlDbcGiYx%2BLDMbnXUNCiki8Xn9UXSIpF1QW5%2FtnUHO5doIAeoMTl1rbX00Nu4k8w1GVbo%2BQ7MEAAfolR8...",
-                "stats": [
-                  {
-                    "engagements": 1153795,
-                    "post_type": "all"
-                  }
-                ],
+                "picture": "https://img.onsocial.ai/v2?mb0KwpL92uYofJiSjDn1%2F6peL1lBwv3s%2BUvShHERlDbcGiYx%2BLDMbnXUNCiki8Xn9UXSIpF1QW5%2FtnUHO5doIAeoMTl1rbX00Nu4k8w1GVbo%2BQ7MEAAfolR82u3nQMSvg%2Bxyy0iVudXYli5ANlF4vA%3D%3D",
+                "stats": "...",
                 "url": "https://www.instagram.com/arianagrande",
                 "user_id": "7719696",
                 "username": "arianagrande"
@@ -350,12 +252,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
               {
                 "affinity": 1.310916,
                 "id": 138,
-                "interest": [
-                  {
-                    "id": 3,
-                    "name": "Music"
-                  }
-                ],
+                "interest": "...",
                 "name": "Apple",
                 "weight": 0.12816
               }
@@ -383,54 +280,16 @@ Real response for the request above, trimmed: lists keep their first item and lo
             ],
             "audience_geo": {
               "cities": [
-                {
-                  "coords": {
-                    "lat": 51.500524,
-                    "lon": -0.10938
-                  },
-                  "country": {
-                    "code": "GB",
-                    "id": 62149,
-                    "name": "United Kingdom"
-                  },
-                  "id": 175342,
-                  "name": "Greater London",
-                  "weight": 0.015373
-                }
+                "..."
               ],
               "countries": [
-                {
-                  "code": "IN",
-                  "id": 304716,
-                  "name": "India",
-                  "weight": 0.148106
-                }
+                "..."
               ],
               "states": [
-                {
-                  "country": {
-                    "code": "US",
-                    "id": 148838,
-                    "name": "United States"
-                  },
-                  "id": 165475,
-                  "name": "California",
-                  "weight": 0.022122
-                }
+                "..."
               ],
               "subdivisions": [
-                {
-                  "code": "US",
-                  "id": 148838,
-                  "items": [
-                    {
-                      "id": 165475,
-                      "name": "California",
-                      "weight": 0.022122
-                    }
-                  ],
-                  "name": "United States"
-                }
+                "..."
               ]
             },
             "audience_interests": [
@@ -466,41 +325,10 @@ Real response for the request above, trimmed: lists keep their first item and lo
                 "engagements": 3860,
                 "followers": 103259,
                 "fullname": "Bria",
-                "geo": {
-                  "country": {
-                    "code": "US",
-                    "coords": {
-                      "lat": 38.89511,
-                      "lon": -77.03637
-                    },
-                    "id": 148838,
-                    "name": "United States"
-                  },
-                  "state": {
-                    "coords": {
-                      "lat": 37.231633,
-                      "lon": -119.664078
-                    },
-                    "id": 165475,
-                    "name": "California"
-                  },
-                  "subdivision": {
-                    "coords": {
-                      "lat": 37.231633,
-                      "lon": -119.664078
-                    },
-                    "id": 165475,
-                    "name": "California"
-                  }
-                },
+                "geo": "...",
                 "is_verified": true,
-                "picture": "https://img.onsocial.ai/v2?mb0KwpL92uYofJiSjDn1%2F6peL1lBwv3s%2BUvShHERlDbcGiYx%2BLDMbnXUNCiki8XnRuXzzPE6Tu6LyUc5Xc4Uia9%2BOg9WugW0SrzYZFi2HOLEIqRehKhpxV%2B5...",
-                "stats": [
-                  {
-                    "engagements": 3860,
-                    "post_type": "all"
-                  }
-                ],
+                "picture": "https://img.onsocial.ai/v2?mb0KwpL92uYofJiSjDn1%2F6peL1lBwv3s%2BUvShHERlDbcGiYx%2BLDMbnXUNCiki8XnRuXzzPE6Tu6LyUc5Xc4Uia9%2BOg9WugW0SrzYZFi2HOLEIqRehKhpxV%2B5lWJ%2FR0Shg%2Bxyy0iVudXYli5ANlF4vA%3D%3D",
+                "stats": "...",
                 "url": "https://www.instagram.com/bria.elis",
                 "user_id": "1176464803",
                 "username": "bria.elis"
@@ -580,8 +408,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `result.instagram.audience.audience_followers.data.audience_credibility` | Overall follower credibility score expressed as a decimal ratio between 0 and 1. |
+| `result.instagram.audience.audience_followers.data.audience_ages[].code` | Age bracket category string for the audience segment (e.g., '18-24'). |
+| `result.instagram.audience.audience_followers.data.audience_ages[].weight` | Proportion of the audience falling into the specified age bracket, represented as a decimal fraction summing toward 1. |
+| `result.instagram.audience.audience_followers.data.audience_genders[].code` | Audience gender classification code, such as 'MALE' or 'FEMALE'. |
+| `result.instagram.audience.audience_followers.data.audience_geo.countries[].code` | Two-letter ISO country code representing the location of a follower segment. |
+| `result.instagram.audience.audience_followers.data.audience_brand_affinity[].name` | Name of the commercial brand associated with audience affinity. |
+| `result.instagram.audience.audience_followers.data.audience_interests[].affinity` | Relative index score measuring the audience's affinity for an interest category compared to platform baselines. |
+| `result.instagram.audience.audience_credibility_followers_histogram[].total` | Count of evaluated follower accounts falling within the specific credibility score range. |
+
 ### Notes
 
+- Requests require both 'handle' and 'platform' string fields; setting 'include_lookalikes' to true will append similar creator accounts to the audience data.
+- Individual sub-metrics may return error blocks, such as 'empty_audience' with a false 'success' flag, if insufficient data exists for that metric.
+- For complete profile metadata beyond audience analytics, query [influencers-club/creators-enrich-full](/apis/influencers-club/creators-enrich-full), or check [influencers-club/creators-audience-overlap](/apis/influencers-club/creators-audience-overlap) to compare shared audiences.
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/world-bank/countries` with the body a
 
 ## Details
 
-List economies and aggregates with ISO codes, region, admin region, income level, lending type, capital and coordinates. Filters `region`, `income_level` and `lending_type` (codes from `reference`) combine. `include_aggregates: false` drops regional and income groupings (region NA) from the page after fetching it.
+This API lists World Bank country entries and regional aggregates along with metadata including ISO codes, capital cities, coordinates, income levels, and lending types. Requests accept optional filters for region, income group, lending classification, and pagination settings. Setting include_aggregates to false removes non-country grouping entries from the output.
 
-### When to use
+### Use cases
 
-Resolve country codes for `data`, or enumerate the members of a region or income group.
+- Look up ISO2 and ISO3 country identifiers before querying time series indicators in data APIs.
+- Retrieve the full list of economies belonging to a specific geographic region like Sub-Saharan Africa.
+- Filter national economies by World Bank income level classification such as low or middle income.
+- Extract capital city names and geographic coordinate centroids for mapping country data.
 
 ### Request
 
@@ -137,8 +140,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `records[].country_id` | Three-letter identifier for the economy or aggregate region. |
+| `records[].iso2_code` | Two-letter ISO code for the country or aggregate entity. |
+| `records[].name` | Display name of the country or regional grouping. |
+| `records[].is_aggregate` | Boolean flag indicating whether the entry is a multi-country aggregate rather than an individual economy. |
+| `records[].capital_city` | Name of the country's capital city, or null for aggregate entities. |
+| `records[].latitude` | Centroid latitude coordinate in decimal degrees, or null for aggregate entries. |
+| `records[].longitude` | Centroid longitude coordinate in decimal degrees, or null for aggregate entries. |
+| `records[].region.id` | Three-character code representing the World Bank geographic region, or 'NA' for aggregates. |
+| `records[].income_level.id` | Income level category identifier, such as 'HIC', 'UMC', 'LMC', or 'LIC'. |
+| `records[].lending_type.id` | Lending category identifier, such as 'IBD', 'IDB', 'IDX', or 'LNX'. |
+
 ### Notes
 
+- Use classification codes from [world-bank/reference](/apis/world-bank/reference) to populate the `region`, `income_level`, and `lending_type` query filters.
+- Pagination is 1-based; inspect `next_page` to determine the subsequent `page` index, or check `pages` for the total page count.
+- Setting `include_aggregates` to false removes regional and income groupings (`region` value 'NA') after fetching the records.
 - Data comes from World Bank and is returned as the source publishes it.
 
 ### Pricing

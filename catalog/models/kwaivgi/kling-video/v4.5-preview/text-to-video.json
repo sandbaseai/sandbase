@@ -1,0 +1,247 @@
+{
+  "name": "kwaivgi/kling-video/v4.5-preview/text-to-video",
+  "display_name": "Kling 4.5 Preview Text to Video",
+  "type": "video",
+  "vendor": "KwaiVGI",
+  "vendor_slug": "kwaivgi",
+  "description": "Kling 4.5 Preview Text to Video by Kuaishou turns a text prompt into a 3-45 second video at 480p or 1080p. It is an early-access preview of Kling 4.5 with stronger motion, camera control and prompt adherence than Kling 4.0.",
+  "tags": [
+    "text-to-video"
+  ],
+  "capabilities": [
+    "text-to-video"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt"
+    ],
+    "properties": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "A detective in a black trench coat stands on a rooftop in the rain, looking through a telescope at the street below."
+        ],
+        "description": "Describe subject, action, camera and light."
+      },
+      "duration": {
+        "type": "integer",
+        "title": "Duration",
+        "default": 5,
+        "maximum": 45,
+        "minimum": 3,
+        "description": "Output length in seconds (3-45)."
+      },
+      "resolution": {
+        "enum": [
+          "480p",
+          "1080p"
+        ],
+        "type": "string",
+        "title": "Resolution",
+        "default": "1080p",
+        "description": "Output resolution."
+      },
+      "aspect_ratio": {
+        "enum": [
+          "16:9",
+          "9:16",
+          "1:1",
+          "21:9",
+          "4:3",
+          "3:4"
+        ],
+        "type": "string",
+        "title": "Aspect Ratio",
+        "default": "16:9",
+        "description": "Output frame shape."
+      },
+      "dynamic_range": {
+        "enum": [
+          "sdr",
+          "hdr"
+        ],
+        "type": "string",
+        "title": "Dynamic Range",
+        "default": "sdr",
+        "description": "hdr outputs 10-bit HDR video; 1080p and 4k only."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(params.duration ?? 5) * (((params.resolution ?? \"1080p\") == \"480p\" ? 0.157 : 0.235) + ((params.dynamic_range ?? \"sdr\") == \"hdr\" ? ((params.resolution ?? \"1080p\") == \"1080p\" ? 0.047 : 0.0) : 0.0))",
+    "formula_variables": [
+      "params.duration",
+      "params.dynamic_range",
+      "params.resolution"
+    ],
+    "reference_price": 1.175,
+    "price_examples": [
+      {
+        "params": {
+          "duration": 3,
+          "dynamic_range": "sdr",
+          "resolution": "480p"
+        },
+        "usd": 0.471
+      },
+      {
+        "params": {
+          "duration": 3,
+          "dynamic_range": "sdr",
+          "resolution": "1080p"
+        },
+        "usd": 0.705
+      },
+      {
+        "params": {
+          "duration": 3,
+          "dynamic_range": "hdr",
+          "resolution": "480p"
+        },
+        "usd": 0.471
+      },
+      {
+        "params": {
+          "duration": 3,
+          "dynamic_range": "hdr",
+          "resolution": "1080p"
+        },
+        "usd": 0.846
+      },
+      {
+        "params": {
+          "duration": 5,
+          "dynamic_range": "sdr",
+          "resolution": "480p"
+        },
+        "usd": 0.785
+      },
+      {
+        "params": {
+          "duration": 5,
+          "dynamic_range": "sdr",
+          "resolution": "1080p"
+        },
+        "usd": 1.175
+      },
+      {
+        "params": {
+          "duration": 5,
+          "dynamic_range": "hdr",
+          "resolution": "480p"
+        },
+        "usd": 0.785
+      },
+      {
+        "params": {
+          "duration": 5,
+          "dynamic_range": "hdr",
+          "resolution": "1080p"
+        },
+        "usd": 1.41
+      },
+      {
+        "params": {
+          "duration": 45,
+          "dynamic_range": "sdr",
+          "resolution": "480p"
+        },
+        "usd": 7.065
+      },
+      {
+        "params": {
+          "duration": 45,
+          "dynamic_range": "sdr",
+          "resolution": "1080p"
+        },
+        "usd": 10.575
+      },
+      {
+        "params": {
+          "duration": 45,
+          "dynamic_range": "hdr",
+          "resolution": "480p"
+        },
+        "usd": 7.065
+      },
+      {
+        "params": {
+          "duration": 45,
+          "dynamic_range": "hdr",
+          "resolution": "1080p"
+        },
+        "usd": 12.69
+      }
+    ]
+  },
+  "readme": "# Kling 4.5 Preview Text to Video\nKling 4.5 Preview text-to-video: write a scene and get back a 3–45 second clip at 480p or 1080p, with stronger motion, camera work and prompt adherence than Kling 4.0.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 2,500 characters. |\n| `aspect_ratio` | `16:9` / `9:16` / `1:1` / `21:9` / `4:3` / `3:4` | `16:9` | Output frame shape. |\n| `resolution` | `480p` / `1080p` | `1080p` | Output resolution. |\n| `dynamic_range` | `sdr` / `hdr` | `sdr` | `hdr` outputs 10-bit HDR video. 1080p only. |\n| `duration` | 3–45 | 5 | Output length in seconds. |\n## Billing\nBilled per output second: $0.157 at 480p, $0.235 at 1080p. HDR adds $0.047 per output second at 1080p.\n| Output | Price |\n|---|---|\n| 5s, 1080p (default) | $1.175 |\n| 5s, 480p | $0.785 |\n| 5s, 1080p, HDR | $1.41 |\n| 10s, 1080p | $2.35 |\n| 45s, 1080p | $10.575 |\nFailed runs are not charged.\n## Prompting\n- Describe subject, action, camera move and light in order. Long clips can follow a shot-by-shot outline.\n## Limits\n- Kling 4.5 is in early access (preview). Output and availability may change when the final release ships.\n- Clips are 3–45 seconds. Resolution is 480p or 1080p (no 720p or 4K).\n## Also on SandBase\nKling 4.5 Preview: `kwaivgi/kling-video/v4.5-preview/text-to-video`, `kwaivgi/kling-video/v4.5-preview/image-to-video`. Kling 4.0: `kwaivgi/kling-video/v4/text-to-video`, `kwaivgi/kling-video/v4/image-to-video`, `kwaivgi/kling-video/v4/reference-to-video`, `kwaivgi/kling-video/v4/video-edit`.\n",
+  "page_url": "https://www.sandbase.ai/model/kwaivgi/kling-video/v4.5-preview/text-to-video",
+  "published_at": "2026-12-15T00:00:00Z",
+  "created_at": "2026-12-14T16:35:12.009Z"
+}

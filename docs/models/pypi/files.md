@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "pypi/files", "project": "-"}'
+  -d '{"model": "pypi/files", "project": "requests"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('pypi/files', {'project': '-'})
+result = SandBase().run('pypi/files', {'project': 'requests'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("pypi/files", {
-  "project": "-"
+  "project": "requests"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "pypi/files", sandbase.Params{
-	"project": "-",
+	"project": "requests",
 })
 ```
 
@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/pypi/files` with the body above minus
 
 ## Details
 
-Every distribution file of a project from the Simple repository API (PEP 691 JSON, `/simple/{project}/`): filename, download URL, sha256, size, upload time, `requires_python`, yanked state and provenance URL, plus the full version list and project status. The index has no server pages; `cursor`/`limit` window the file list.
+This API returns the full list of distribution files, version numbers, and repository status for a specified PyPI project. It requires a `project` name and accepts optional `cursor` and `limit` parameters to paginate through the files. Each file entry includes direct download links, SHA256 hashes, file sizes, Python version requirements, and yanked status flags.
 
-### When to use
+### Use cases
 
-Enumerate all files across all versions of a package (for mirroring, hash pinning or compatibility scans), or get the complete version list cheaply.
+- Verify local package caches against official SHA256 hashes to prevent supply chain tampering.
+- Enumerate all downloadable wheel and source distributions to populate an internal package mirror.
+- Inspect `requires_python` specifications across historical distributions to analyze Python version support.
+- Check all project distributions to detect yanked files and retrieve withdrawal reasons.
 
 ### Request
 
@@ -77,7 +80,7 @@ Enumerate all files across all versions of a package (for mirroring, hash pinnin
 curl -X POST "https://api.sandbase.ai/v1/api/pypi/files" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"project": "-"}'
+  -d '{"project": "requests"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -92,7 +95,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -113,9 +116,9 @@ Example response published by the data provider, trimmed: lists keep their first
   ],
   "last_serial": 37059094,
   "name": "requests",
-  "next_cursor": "5",
+  "next_cursor": "100",
   "normalized_name": "requests",
-  "observed_at_ms": 1790032664545,
+  "observed_at_ms": 1797262522716,
   "offset": 0,
   "project_status": "active",
   "source_url": "https://pypi.org/simple/requests/",
@@ -126,8 +129,26 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `files[].filename` | The distribution filename, such as a source archive (.tar.gz) or wheel (.whl). |
+| `files[].url` | The absolute HTTPS download URL for the package distribution file. |
+| `files[].sha256` | The 64-character hexadecimal SHA256 hash digest of the distribution file. |
+| `files[].size` | The file size in bytes. |
+| `files[].upload_time` | The ISO 8601 UTC timestamp recording when the distribution file was uploaded to PyPI. |
+| `files[].requires_python` | The Python version specifier string required by this distribution, or null if not defined. |
+| `files[].yanked` | Boolean indicating whether the file has been yanked from the PyPI index. |
+| `version_count` | The total number of unique release versions published for the project. |
+| `versions[]` | An array containing every published version string for the project. |
+| `next_cursor` | Opaque pagination cursor string to pass into `cursor` on the next request to fetch the next batch of files. |
+
 ### Notes
 
+- Project names are automatically normalized under PEP 503 rules, meaning names are case-insensitive and hyphens, underscores, and periods are treated as identical.
+- File arrays are paginated using `cursor` and `limit`, while `versions` always contains the complete version history regardless of pagination offset.
+- For granular per-release metadata such as project descriptions, dependencies, and author profiles, use [pypi/release](/apis/pypi/release) or [pypi/project](/apis/pypi/project).
 - Data comes from PyPI and is returned as the source publishes it.
 
 ### Pricing

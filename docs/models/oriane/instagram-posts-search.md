@@ -10,7 +10,7 @@ Search Oriane's indexed Instagram posts, captions and engagement.
 
 - Depends on parameters (`params.limit`).
 
-Formula: `output.data?.alexandria != nil ? 0.0 : (0.042 * Math.max(1.0, Math.min(200.0, (params.limit ?? 10) * 1.0)))`
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.042 * Math.max(1.0, Math.min(200.0, (output.data?.data?.results != nil ? len(output.data.data.results) : (params.limit ?? 10)) * 1.0)))`
 
 ## Call it
 
@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/oriane/instagram-posts-search` with t
 
 ## Details
 
-Indexed Instagram posts/videos. Fields depend on projection: basic identity, default adds engagement rates and audience fields, full adds transcript and richer content fields. Includes profileUrl and postUrl when available.
+Oriane Instagram Posts Search queries an indexed database of Instagram posts, reels, and carousels. It accepts search parameters such as handle, caption keywords, format, and sorting options, requiring at least one search field to execute. Results include post captions, engagement metrics, media objects, author profile information, and aggregate performance stats.
 
-### When to use
+### Use cases
 
-Search Oriane's indexed Instagram posts, captions and engagement. Platform is fixed to Instagram. Coverage and freshness depend on the existing index; this is not a complete live feed. Results include profileUrl; an empty result does not trigger ingestion. Priced per returned row: 2 credits per returned row at basic projection, 21 at default, 42 at full. Limit is at most 100 and defaults to 10; a default search (10 rows, default projection) costs up to 210 credits. Empty results cost zero.
+- Retrieve historical posts and engagement metrics for a specific Instagram account.
+- Monitor mentions or topics across indexed Instagram captions.
+- Filter an account's feed specifically for video reels, carousels, or single-image posts.
+- Analyze overall account performance through aggregate likes, views, and average engagement rates.
 
 ### Request
 
@@ -78,7 +81,7 @@ Search Oriane's indexed Instagram posts, captions and engagement. Platform is fi
 curl -X POST "https://api.sandbase.ai/v1/api/oriane/instagram-posts-search" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"handle": "nasa"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -98,65 +101,148 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": {
     "aggregations": {
-      "totalViewsCount": 1012525,
-      "totalInteractionsCount": 40289
+      "averageEngagementRatePerFollowers": 0.5349869624185901,
+      "averageEngagementRatePerViews": 3.469086391454468,
+      "averageInteractionsCount": 533346.1764705882,
+      "averageLikesCount": 503474.07843137253,
+      "averageViewsCount": 11054615.336842105,
+      "averageViewsRatePerFollowers": 10.593841361833512,
+      "totalInteractionsCount": 81601965,
+      "totalLikesCount": 77031534,
+      "totalViewsCount": 1050188457
     },
     "results": [
       {
-        "id": "cnt_cb7cc6d14074d29ef87ec9f70533",
-        "matchedQueries": [],
-        "platform": "instagram",
-        "profileHandle": "sebastianhardy_",
-        "profileDisplayName": "Sebastian Hardy | AI Marketing",
-        "format": "video",
-        "caption": "Out of the box Claude can talk about a website but it can’t open one. These five change what it can physically do.\n \nPlaywright hands it a real browser, so i...",
-        "captionLanguage": "en",
-        "thumbnailMediaId": "med_8d98403a55ce165510a2ee372968",
-        "publishedAt": "2026-09-17T22:20:05.000Z",
-        "profileId": "prf_e72634d504bd71694a3f7d798742",
-        "thumbnailMediaUrl": "https://oriane-contents.s3.us-east-1.amazonaws.com/instagram/DdZ62eCxqzk/thumbnail.webp",
-        "viewsCount": 2362,
-        "likesCount": 20,
-        "sharesCount": 13,
-        "commentsCount": 36,
-        "interactionsCount": 69,
-        "engagementRatePerViews": 2.9212531752751905,
-        "engagementRatePerFollowers": 0.21978021978021978,
-        "profileFollowersCount": 31395,
-        "profileFollowingCount": 356,
-        "profilePostsCount": 482,
-        "mediaCount": 1,
-        "duration": 42.955,
-        "hashtags": [
-          "#claudeai"
+        "audioAuthor": "nasa",
+        "audioCopyrighted": false,
+        "audioPlatformId": "29081660021536145",
+        "audioTitle": "Original audio",
+        "audioType": "original",
+        "caption": "In 2026, we sent four astronauts around the Moon, announced 25 missions to the Moon Base, flew our experimental X-59 plane over 40 times, and much, much more...",
+        "coAuthors": [
+          {
+            "id": "prf_d55ddb199bc2ae07e194672104fb",
+            "platformId": "79712351002",
+            "profileHandle": "nasaadmin"
+          }
         ],
-        "coAuthors": [],
+        "commentsCount": 518,
+        "commentsGlobalSentimentPolarity": 0,
+        "commentsGlobalSentimentPolarityConfidence": 0,
+        "engagementRatePerFollowers": 0.09348078120221225,
+        "engagementRatePerViews": 4.181249654317272,
+        "format": "video",
+        "hashtags": [
+          "#2026recap"
+        ],
+        "id": "cnt_78a5219f2135502a846fc0687d4e",
+        "interactionsCount": 97521,
+        "likesCount": 97003,
+        "locationAddress": null,
+        "locationCity": null,
+        "locationCityConfidence": null,
+        "locationCitySource": null,
+        "locationCompleteAddress": null,
+        "locationCoordinates": null,
+        "locationCoordinatesConfidence": null,
+        "locationCoordinatesSource": null,
+        "locationCountry": null,
+        "locationCountryCode": null,
+        "locationCountryConfidence": null,
+        "locationCountrySource": null,
+        "locationName": null,
+        "locationPlatformId": null,
+        "locationProvince": null,
+        "locationProvinceConfidence": null,
+        "locationProvinceSource": null,
+        "matchedQueries": [],
+        "media": [
+          {
+            "caption": null,
+            "duration": 73.279,
+            "onScreenText": [
+              "IN AMERICA'S 250TH YEAR"
+            ],
+            "tags": [],
+            "transcript": null,
+            "transcriptSentimentPolarity": null,
+            "transcriptSentimentPolarityConfidence": null,
+            "type": "video"
+          }
+        ],
+        "mediaCount": 1,
         "mentions": [],
-        "profileUrl": "https://www.instagram.com/sebastianhardy_/",
-        "postUrl": null
+        "platform": "instagram",
+        "platformId": "Dg0iHhQK_Q9",
+        "platformType": "reel",
+        "postUrl": "https://www.instagram.com/p/Dg0iHhQK_Q9/",
+        "profileBio": "Making the seemingly impossible, possible. ✨",
+        "profileDisplayName": "NASA",
+        "profileEmails": [
+          "public-inquiries@hq.nasa.gov"
+        ],
+        "profileFollowersCount": 104321978,
+        "profileFollowingCount": 92,
+        "profileHandle": "nasa",
+        "profileId": "prf_da1e2ecfcff9e7db83435e4c470b",
+        "profileLocationCompleteAddress": null,
+        "profileLocationLatitude": 0,
+        "profileLocationLongitude": 0,
+        "profileLocationPlatformId": "54971236771",
+        "profilePictureUrl": "https://social-catalog-static.oriane.xyz/oriane-handles/instagram/nasa/pfp.webp",
+        "profilePlatformId": "528817151",
+        "profilePostsCount": 4927,
+        "profileUrl": "https://www.instagram.com/nasa/",
+        "profileVerified": true,
+        "publishedAt": "2026-12-11T19:58:22.000Z",
+        "sharesCount": null,
+        "thumbnailMediaId": "med_1c6a9e18211fae408b5b3f0fdcc0",
+        "thumbnailMediaUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/instagram/Dg0iHhQK_Q9/thumbnail.webp",
+        "title": null,
+        "viewsCount": 2332341,
+        "viewsRatePerFollowers": 2.2357139355620728
       }
     ]
   },
   "metadata": {
+    "executionTime": 135,
     "pagination": {
+      "limit": 10,
       "offset": 0,
-      "limit": 5,
-      "totalCount": 10
+      "totalCount": 153
     },
-    "executionTime": 64,
-    "timestamp": 1790891529594
+    "timestamp": 1797263166258
   }
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data.aggregations.averageEngagementRatePerFollowers` | The average percentage engagement rate relative to follower count across the matching posts. |
+| `data.aggregations.totalViewsCount` | The cumulative number of views across all matching posts in the aggregated set. |
+| `data.results[].id` | The internal Oriane identifier for the indexed post content, prefixed with 'cnt_'. |
+| `data.results[].platformId` | The Instagram shortcode or platform identifier for the post. |
+| `data.results[].postUrl` | The direct URL to the post on Instagram. |
+| `data.results[].format` | The media format of the post, such as 'video', 'image', or 'carousel'. |
+| `data.results[].engagementRatePerViews` | The post's engagement rate calculated as total interactions divided by total views. |
+| `data.results[].media[].duration` | The length of the media file in seconds, populated for video formats and null for static images. |
+| `data.results[].media[].onScreenText` | An array of text strings detected visually within the post media. |
+| `data.results[].publishedAt` | The ISO 8601 UTC timestamp indicating when the post was published to Instagram. |
+
 ### Notes
 
+- Results reflect Oriane's pre-indexed database; empty search results do not trigger automatic live crawling or ingestion.
+- The 'limit' parameter accepts values between 1 and 100 with a default of 10, and pagination is controlled via 'offset'.
+- Selecting higher 'projection' tiers ('basic', 'default', or 'full') unlocks richer metadata such as engagement rates, audience details, or transcripts.
+- To find creator accounts instead of individual posts, use the [oriane/instagram-profiles-search](/apis/oriane/instagram-profiles-search) API.
 - Data comes from Oriane and is returned as the source publishes it.
 
 ### Pricing

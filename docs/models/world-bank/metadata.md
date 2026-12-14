@@ -69,11 +69,14 @@ Same call via the path form: `POST /v1/api/world-bank/metadata` with the body ab
 
 ## Details
 
-Extended metadata attributes for one series (definition, aggregation method, periodicity, license type, statistical concept, ...) or one economy (currency, income group, national accounts base year, census years, ...) within a database. Attribute ids are upstream's `metatype` ids.
+This API retrieves detailed metadata attributes for a specific series or economy within a World Bank database. It requires the dimension concept name, the target entity identifier, and the numeric source database identifier. The response provides methodology notes, definitions, aggregation rules, or statistical profiles associated with that entity.
 
-### When to use
+### Use cases
 
-Read the definition, license or methodology notes behind a series, or an economy's statistical profile.
+- Look up the statistical aggregation methodology and definition for an indicator before running analytical models.
+- Check the licensing rules and citation requirements associated with a specific indicator dataset.
+- Retrieve an economy's national accounts base year and census years to evaluate data coverage.
+- Display indicator descriptions and dataset names alongside metrics in reporting dashboards.
 
 ### Request
 
@@ -115,8 +118,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `concept` | The dimension type of the requested entity, such as Series or Country. |
+| `id` | The unique code identifying the indicator series or economy. |
+| `source_id` | The numeric identifier of the World Bank source database as a string. |
+| `source_name` | The official name of the World Bank database containing the entity. |
+| `source_url` | The upstream World Bank API URL used to fetch the metadata record. |
+| `observed_at_ms` | The Unix timestamp in milliseconds indicating when the metadata record was fetched. |
+| `attributes[].id` | The name or key of the metadata attribute, such as Aggregationmethod or IndicatorName. |
+| `attributes[].value` | The textual description, definition, or value assigned to the metadata attribute. |
+
 ### Notes
 
+- The `source_id` must be provided as a numeric string of up to 5 digits, matching database IDs found in [world-bank/sources](/apis/world-bank/sources).
+- The `id` parameter accepts alphanumeric codes including dots, underscores, and hyphens (such as `BM.GSR.TOTL.CD` or `BRA`).
+- To find valid concept dimensions for a database, use [world-bank/source-concepts](/apis/world-bank/source-concepts).
 - Data comes from World Bank and is returned as the source publishes it.
 
 ### Pricing

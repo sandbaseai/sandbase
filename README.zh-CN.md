@@ -113,14 +113,14 @@ TypeScript 和 Go 的用法一样，见 [`sdk/typescript`](sdk/typescript) 和 [
 <!-- inside:zh -->
 | | 数量 | 包括 |
 |---|---|---|
-| **AI 模型** | 750+ | LLM 100+、视频 200+、图像 250+、音频 150+：Alibaba, Google, OpenAI, Kling, Meshy, ByteDance, MiniMax, Tripo3D 等 |
+| **AI 模型** | 750+ | LLM 100+、视频 200+、图像 250+、音频 150+：Alibaba, Google, Kling, OpenAI, Meshy, ByteDance, MiniMax, Tripo3D 等 |
 | 社媒与内容 | 1,200+ | Douyin, TikTok, Instagram, Xiaohongshu, Weibo, YouTube, Zhihu, Bilibili, Kuaishou, LinkedIn 等 |
 | 搜索、SEO 与网页数据 | 350+ | DataForSEO, Ahrefs, Google, Similarweb, Semrush, Firecrawl, Baidu, Brave, Bing, DuckDuckGo 等 |
 | 电商、应用与点评 | 250+ | 1688, Amazon, Best Buy, Epic Games Store, H&M, Channel3, GetApp, Temu, Etsy, Taobao 等 |
 | 金融、加密与市场 | 200+ | Polymarket, FRED, Financial Datasets, CoinGecko, Nasdaq, MarketBeat, XE, Eastmoney, SECForm4, X-Rates 等 |
 | 公司、人物与招聘 | 100+ | SEC EDGAR, Tendata, Web3.career, Akta, Apollo, Levels.fyi, Glassdoor, Y Combinator, Wellfound, Crunchbase 等 |
 | 出行、本地生活与天气 | 70+ | AAA, Open-Meteo, Google Maps, Yellow Pages, Google Hotels, Google Flights, IQAir, AccuWeather, Tripadvisor, Yelp 等 |
-| 更多 | 750+ | Particle, ScrapeCreators, Influencers.club, Fiscal.ai, FDA, ESPN, Companies House, Upspring, US Census Bureau, Hyperliquid 等 |
+| 更多 | 750+ | Particle, Influencers.club, ScrapeCreators, Fiscal.ai, FDA, ESPN, Companies House, Upspring, US Census Bureau, Hyperliquid 等 |
 <!-- /inside:zh -->
 
 每个模型和 API 都有一页文档，写明 schema、价格，并附四种语言的示例。完整列表见[全部模型和 API](docs/INDEX.md)，也可以[按平台浏览](docs/platforms/README.md)：[抖音](docs/platforms/douyin.md) · [小红书](docs/platforms/xiaohongshu.md) · [TikTok](docs/platforms/tiktok.md) · [Instagram](docs/platforms/instagram.md) · [YouTube](docs/platforms/youtube.md) · [微博](docs/platforms/weibo.md) · [知乎](docs/platforms/zhihu.md) · [B 站](docs/platforms/bilibili.md) · [OpenAI](docs/platforms/openai.md) · [可灵](docs/platforms/kwaivgi.md)

@@ -69,11 +69,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/ownership-insider-holders` 
 
 ## Details
 
-One insider per row, with their positions. Paginated: the body also carries a `pagination` block with page, pageSize, totalCount, totalPages, hasNextPage and hasPreviousPage.
+Returns current equity ownership positions for company officers and directors, itemized by direct and indirect holdings. Requests require a company identifier, such as `fscl`, `companyKey`, or a `ticker` and `exchange` pair. Use this endpoint to inspect standing insider share counts and portfolio values rather than historical trade activity.
 
-### When to use
+### Use cases
 
-Call for the current standing position of officers and directors, including holdings held through trusts and other vehicles. Use insider-transactions for what they have been doing rather than what they hold.
+- Audit current total equity ownership and voting power for executive leadership teams.
+- Inspect indirect insider holdings distributed across family trusts, spouses, or corporate entities.
+- Link reported insider holdings directly to their underlying regulatory filing PDFs.
+- Screen for governance risks by measuring insider ownership as a percentage of total shares outstanding.
 
 ### Request
 
@@ -81,7 +84,7 @@ Call for the current standing position of officers and directors, including hold
 curl -X POST "https://api.sandbase.ai/v1/api/fiscal-ai/ownership-insider-holders" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"companyKey": "NASDAQ_AAPL"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -104,30 +107,78 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": [
     {
-      "holderId": "<holderId>",
-      "holderName": "<holderName>",
-      "cik": "<cik>",
-      "title": "<title>",
-      "relationship": [],
-      "isActive": false,
-      "sharesHeldTotal": 0,
-      "valueTotal": 0,
-      "percentOfSharesOutstanding": 0,
-      "currency": "<currency>",
-      "holdings": []
+      "cik": "1214128",
+      "currency": "USD",
+      "holderId": "9522e64c-77df-4df6-8ff2-0cfae7844e89",
+      "holderName": "Arthur D. Levinson",
+      "holdings": [
+        {
+          "countedUnder": null,
+          "derivativeKind": null,
+          "filingDate": "2026-11-16",
+          "isCountedInTotal": true,
+          "ownershipType": "direct",
+          "ownershipVehicle": null,
+          "percentOfSharesOutstanding": 0.024494435866547776,
+          "securityName": "Common Stock",
+          "securityType": "common",
+          "sharesHeld": 3559576,
+          "sources": [
+            {
+              "document": "https://api.fiscal.ai/v1/company/ownership/filing/0001140361-26-044773/pdf?companyKey=NASDAQ_AAPL",
+              "filedShares": 3559576,
+              "pageNumber": null
+            }
+          ],
+          "value": 1210540606.08
+        }
+      ],
+      "isActive": true,
+      "percentOfSharesOutstanding": 0.024879787495091926,
+      "relationship": [
+        "director"
+      ],
+      "sharesHeldTotal": 3615576,
+      "title": "Director",
+      "valueTotal": 1229585086.08
     }
-  ]
+  ],
+  "pagination": {
+    "hasNextPage": false,
+    "hasPreviousPage": false,
+    "page": 1,
+    "pageSize": 250,
+    "totalCount": 18,
+    "totalPages": 1
+  }
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data[].holderName` | Full legal name of the reporting insider. |
+| `data[].relationship[]` | Roles held by the insider at the company, such as 'director' or 'officer'. |
+| `data[].sharesHeldTotal` | Sum of all shares held across direct and indirect holdings. |
+| `data[].percentOfSharesOutstanding` | Combined share ownership expressed as a percentage of total shares outstanding. |
+| `data[].holdings[].ownershipType` | Classification of ownership, designated as either 'direct' or 'indirect'. |
+| `data[].holdings[].ownershipVehicle` | Name or description of the holding entity or vehicle, such as a family trust or spouse, when ownership is indirect. |
+| `data[].holdings[].sources[].document` | URL pointing to the regulatory filing PDF documenting the reported position. |
+| `pagination.totalPages` | Total count of available result pages based on the selected `pageSize`. |
+
 ### Notes
 
+- To track past buying and selling activity rather than current static holdings, query [fiscal-ai/ownership-insider-transactions](/apis/fiscal-ai/ownership-insider-transactions).
+- Company identification supports multiple standards; use `fscl` to track companies across renames and ticker migrations, or `companyKey` (format: `EXCHANGE_TICKER`) for exchange-specific lookups.
+- Results are paginated up to 250 records per page; increment `pageNumber` while `pagination.hasNextPage` is true.
+- Inactive holders are excluded by default and can be included by passing `includeInactive: true`.
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

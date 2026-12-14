@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/nvd/recent` with the body above minus
 
 ## Details
 
-List NIST NVD CVE records published, or modified (new analysis, scores, CPEs, KEV entries, references), in the last 1 to 120 days, optionally only CISA KEV entries or one CVSS v3 severity. Returns one page (up to 50) with CVSS scores, CWEs, the first 25 CPE matches, the KEV flag and the reference count, ordered by publication (oldest first), with the total and a cursor that keeps the same time window. Carries NVD's required notice.
+Returns recent NIST National Vulnerability Database (NVD) CVE records that were published or modified within a rolling window of 1 to 120 days. You can specify the window length in days, filter by newly published versus modified records, and optionally restrict results by CVSS v3 severity or CISA Known Exploited Vulnerabilities (KEV) status. Each response includes one page of vulnerabilities with CVSS metrics, CWE tags, affected CPE matches, and cursor information for pagination.
 
-### When to use
+### Use cases
 
-Monitoring: what NVD published or changed recently, e.g. critical CVEs modified in the last day. Use `search` for fixed date ranges combined with product or weakness filters.
+- Alert on critical severity vulnerabilities modified in the NVD within the past 24 hours.
+- Ingest newly published CVE entries daily to keep an internal security database up to date.
+- Track newly added or updated records that appear in CISA's Known Exploited Vulnerabilities catalog.
+- Monitor recent metadata and score revisions for existing CVEs without re-indexing the entire database.
 
 ### Request
 
@@ -163,8 +166,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | Number of CVE records returned in the current page. |
+| `next_cursor` | Opaque cursor string required to fetch the next page of results while preserving the same time window. |
+| `total_results` | Total number of CVE records matching the selected change type and filters within the time window. |
+| `window.change` | The change type applied to the window, either 'modified' or 'published'. |
+| `results[].cve_id` | The standard CVE identifier for the vulnerability, such as 'CVE-2024-1139'. |
+| `results[].cvss.base_score` | The primary CVSS numerical base score on a scale from 0.0 to 10.0. |
+| `results[].cwes[].cwe_id` | Common Weakness Enumeration identifier associated with the vulnerability, such as 'CWE-200'. |
+| `results[].cpe_matches[].criteria` | CPE 2.3 formatted string identifying an affected platform, application, or hardware version. |
+| `results[].in_kev` | Boolean flag indicating whether the vulnerability is listed in CISA's Known Exploited Vulnerabilities catalog. |
+| `results[].last_modified` | ISO 8601 timestamp of when the CVE record was last updated in the NVD. |
+
 ### Notes
 
+- Use `next_cursor` alongside the exact same query parameters from the initial request to iterate through subsequent pages.
+- Up to 50 records are returned per page, and individual records include at most the first 25 matching CPE entries.
+- Results are ordered by publication date with oldest first within the requested window.
+- For complex queries combining fixed historical date ranges, vendor names, or specific CWEs, use [nvd/search](/apis/nvd/search), or retrieve single records by identifier using [nvd/cve](/apis/nvd/cve).
 - Data comes from NVD and is returned as the source publishes it.
 
 ### Pricing

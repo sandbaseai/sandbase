@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "particle/people-guest-appearances", "id": "<id>"}'
+  -d '{"model": "particle/people-guest-appearances", "id": "ryan-day"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('particle/people-guest-appearances', {'id': '<id>'})
+result = SandBase().run('particle/people-guest-appearances', {'id': 'ryan-day'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("particle/people-guest-appearances", {
-  "id": "<id>"
+  "id": "ryan-day"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "particle/people-guest-appearances", sandbase.Params{
-	"id": "<id>",
+	"id": "ryan-day",
 })
 ```
 
@@ -71,11 +71,14 @@ Same call via the path form: `POST /v1/api/particle/people-guest-appearances` wi
 
 ## Details
 
-The episodes the guest appeared on, most recent first, each with the show, speaking time and the show's bias and suitability tier when evaluated.
+Returns a reverse-chronological list of podcast episodes where a specified person appeared as a guest. Requests require a person slug, entity slug, or encoded ID, with optional filters for show, topic, date range, minimum speaking time, and brand suitability tier.
 
-### When to use
+### Use cases
 
-Use for where someone has appeared, episode by episode, to read what they said: take episode.id to podcasts/transcript with speaker set to their name.
+- Track all recent media tours and podcast interview appearances for a public figure or executive.
+- Filter a guest's appearances to only include episodes where they spoke for a meaningful duration.
+- Screen guest appearances against brand safety thresholds using IAB suitability tiers.
+- Retrieve episode IDs to inspect exact spoken dialogue using the transcript API.
 
 ### Request
 
@@ -83,7 +86,7 @@ Use for where someone has appeared, episode by episode, to read what they said: 
 curl -X POST "https://api.sandbase.ai/v1/api/particle/people-guest-appearances" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"id": "<id>"}'
+  -d '{"id": "ryan-day"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -104,24 +107,60 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
+  "cursor": "r.4gfFCT",
   "data": [
     {
-      "episode": {},
-      "podcast": {},
-      "speaking_seconds": 0,
-      "bias": "<bias>",
-      "suitability_tier": "<suitability_tier>"
+      "episode": {
+        "duration_seconds": 2661,
+        "id": "4mjba5VacbRLUF92tzxCIL",
+        "podcast": {
+          "id": "4SWPCyE8e1n8YhkrlBXlK3",
+          "image_url": "https://cdn.particle.pro/url/media/928b0210-1c60-525f-98e5-6fa99365cc9f/a50c3eb8dd4d2b24675dd119387552215ead1d6b271dc567cf27ae57b5677b7e",
+          "slug": "the-herd",
+          "title": "The Herd with Colin Cowherd"
+        },
+        "published_at": "2026-10-16T19:34:33Z",
+        "slug": "the-herd-hour-3-ryan-day-on-facing-5-indiana",
+        "title": "THE HERD – HOUR 3 – Ryan Day on Facing #5 Indiana",
+        "web_url": "https://radar.particle.pro/podcasts/the-herd/episodes/the-herd-hour-3-ryan-day-on-facing-5-indiana"
+      },
+      "podcast": {
+        "id": "4SWPCyE8e1n8YhkrlBXlK3",
+        "image_url": "https://cdn.particle.pro/url/media/928b0210-1c60-525f-98e5-6fa99365cc9f/a50c3eb8dd4d2b24675dd119387552215ead1d6b271dc567cf27ae57b5677b7e",
+        "slug": "the-herd",
+        "title": "The Herd with Colin Cowherd"
+      },
+      "speaking_seconds": 324.020999957,
+      "suitability_tier": "SAFE"
     }
-  ]
+  ],
+  "has_more": true
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data[].episode.id` | Unique identifier for the podcast episode. |
+| `data[].episode.title` | Title of the episode featuring the guest. |
+| `data[].episode.published_at` | Publication timestamp of the episode in ISO 8601 format. |
+| `data[].episode.duration_seconds` | Total duration of the episode in seconds. |
+| `data[].podcast.title` | Title of the podcast show where the appearance occurred. |
+| `data[].speaking_seconds` | Total duration of identified speaking time by the guest in seconds. |
+| `data[].suitability_tier` | Evaluated IAB Tech Lab brand-suitability tier for the appearance. |
+| `cursor` | Opaque pagination token to pass in subsequent requests to retrieve the next page. |
+| `has_more` | Boolean indicating whether additional records are available beyond the current page. |
+
 ### Notes
 
+- The `id` parameter accepts a person slug, knowledge-graph entity slug, or encoded person ID.
+- Pagination uses cursor tokens; when `has_more` is true, pass the returned `cursor` string along with all original query filters.
+- To read what the guest said during an appearance, pass `data[].episode.id` and the person's name to [particle/podcasts-transcript](/apis/particle/podcasts-transcript).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

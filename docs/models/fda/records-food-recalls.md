@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/fda/records-food-recalls` with the bo
 
 ## Details
 
-Search food enforcement recall records and resolve a recall_number. Source recall status and affected product descriptions are preserved.
+The FDA Records Food Recalls API provides access to FDA food enforcement reports, safety alerts, and recall actions. It accepts openFDA search expressions to filter records or an exact record identifier to retrieve a single recall event. Supplying an empty request returns the default feed of food recall records.
 
-### When to use
+### Use cases
 
-Search food enforcement recall records and resolve a recall_number. Source recall status and affected product descriptions are preserved.
+- Look up whether a specific food product, lot number, or UPC code has been recalled.
+- Monitor active and terminated food recalls initiated by a particular manufacturer or distributor.
+- Filter recalls within a specific date range or hazard classification level.
+- Track contamination causes and geographic distribution patterns for food safety audits.
 
 ### Request
 
@@ -139,8 +142,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `records[].record_id` | The unique source identifier for the recall, which corresponds to the FDA recall number. |
+| `records[].data.recall_number` | The official FDA-assigned food recall tracking code (e.g., 'F-0276-2017'). |
+| `records[].data.classification` | The assigned risk classification designating the severity of the hazard (e.g., 'Class I', 'Class II'). |
+| `records[].data.status` | The current resolution status of the recall action, such as 'Ongoing' or 'Terminated'. |
+| `records[].data.product_description` | Detailed description of the affected food item, packaging details, and brand name. |
+| `records[].data.reason_for_recall` | The specific adulteration, contamination, labeling error, or safety issue that prompted the recall. |
+| `records[].data.recall_initiation_date` | The date the firm first initiated the recall, formatted as YYYYMMDD. |
+| `records[].data.recalling_firm` | The legal name of the company or entity responsible for recalling the product. |
+| `records[].data.distribution_pattern` | States, territories, or regions where the affected product was distributed. |
+| `total_matching` | Total number of records that match the requested query. |
+
 ### Notes
 
+- The `query` and `record_id` parameters are mutually exclusive; omit both to browse the dataset in default order.
+- Search expressions in `query` use openFDA syntax with literal spaces around operators (`AND`, `OR`, `TO`) and should not be URL-encoded.
+- Pagination is controlled using `skip` and `limit`, with `next_skip` providing the offset for fetching the next page.
+- To access recall reports for other product categories, refer to [fda/records-drug-recalls](/apis/fda/records-drug-recalls) and [fda/records-device-recalls](/apis/fda/records-device-recalls).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

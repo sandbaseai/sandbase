@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/statcan/daily-release` with the body 
 
 ## Details
 
-One article of The Daily, Statistics Canada's official release bulletin, by URL or by release date and letter (a, b, c... in publication order that day): title, release date, the headline indicator boxes (label, value, reference period, change and its basis, source tables), the article text (headings marked ##, chart and navigation panels left out, notes to readers kept), every table it cites with its viewer URL, and the links to its tables page, PDF and previous release. An article that does not exist is not_found.
+This API retrieves a single publication from The Daily, Statistics Canada's official release bulletin. Requests accept either a direct article URL or a publication date paired with an article sequence letter. The response provides the full article text, key headline indicators, and cross-references to underlying data tables.
 
-### When to use
+### Use cases
 
-To read or cite a StatCan release (CPI, Labour Force Survey, GDP) as published, and to find the tables behind it.
+- Ingesting scheduled economic releases such as the Consumer Price Index, Labour Force Survey, or GDP reports as soon as they are published.
+- Extracting headline figures, percentage changes, and reference periods from summary indicator cards.
+- Discovering and resolving the specific Statistics Canada data tables cited in an official announcement.
+- Linking historical or recurring news releases to their corresponding official PDF reports and prior editions.
 
 ### Request
 
@@ -73,7 +76,7 @@ To read or cite a StatCan release (CPI, Labour Force Survey, GDP) as published, 
 curl -X POST "https://api.sandbase.ai/v1/api/statcan/daily-release" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261021/dq261021a-eng.htm"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,7 +91,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -110,7 +113,7 @@ Example response published by the data provider, trimmed: lists keep their first
       "value": "$23.5 billion"
     }
   ],
-  "observed_at_ms": 1792968969016,
+  "observed_at_ms": 1797263095284,
   "pdf_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/261021/dq261021a-eng.pdf",
   "previous_release_url": "https://www150.statcan.gc.ca/n1/daily-quotidien/260921/dq260921b-eng.htm",
   "release_date": "2026-10-21",
@@ -129,8 +132,26 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `title` | The official headline title of the release. |
+| `release_date` | The publication date of the article in YYYY-MM-DD format. |
+| `text` | The body text of the article with section headings marked with ## and notes to readers included. |
+| `indicators[].label` | The name or description of the headline metric featured in the release. |
+| `indicators[].change` | The magnitude of change recorded for the indicator, such as a percentage or numeric delta. |
+| `indicators[].change_basis` | The time frame or comparison standard for the change, such as 'monthly change'. |
+| `tables[].table_id` | The hyphenated Statistics Canada table identifier, such as '34-10-0293-01'. |
+| `tables[].product_id` | The numeric product identifier corresponding to the cited table. |
+| `pdf_url` | The direct web address to download the PDF edition of the release. |
+
 ### Notes
 
+- Provide either an article 'url' or both 'date' (YYYY-MM-DD) and 'letter' (a single character such as 'a' representing the day's release sequence).
+- If an article matching the specified parameters does not exist, the API returns a not_found error.
+- To list article letters and URLs available on a given date, query [statcan/daily-releases](/apis/statcan/daily-releases).
+- To extract raw data series from the table IDs found in 'tables', use [statcan/table-data](/apis/statcan/table-data).
 - Data comes from Statistics Canada and is returned as the source publishes it.
 
 ### Pricing

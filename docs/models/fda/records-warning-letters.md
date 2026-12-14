@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/fda/records-warning-letters` with the
 
 ## Details
 
-Search FDA warning letters posted on fda.gov: company, letter issue and posted dates, issuing office, subject, links to any posted response or close-out letter, and a matching excerpt. Filter by full-text query (company, subject or letter text), issuing office, issue year, or letters issued or posted in the last 7, 30, 60 or 90 days. The fda.gov listing holds letters posted since January 2021; older letters are in FDA's archive and not searched.
+This API searches FDA warning letters published on fda.gov since January 2021, providing company details, subjects, issuing offices, dates, and related response links. It accepts optional filters including full-text keywords, issuing office name, issue year, and publication recency windows.
 
-### When to use
+### Use cases
 
-Find warning letters about a company, product, ingredient or violation type, or recent letters from one FDA center. Read a letter's full text with warning_letter.
+- Monitor recently issued FDA warning letters within the last 7 to 90 days for regulatory tracking.
+- Check a specific company or manufacturer's regulatory compliance history across FDA centers.
+- Investigate enforcement actions concerning specific active ingredients, drugs, or dietary supplements.
+- Track enforcement trends and common violation topics from a specific office such as CDER.
 
 ### Request
 
@@ -125,8 +128,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `letters[].company_name` | The name of the company, organization, or individual that received the warning letter. |
+| `letters[].letter_id` | The unique identifier string assigned to the warning letter, usable in detail lookups. |
+| `letters[].issuing_office` | The FDA center or division that issued the warning letter, such as Center for Drug Evaluation and Research (CDER). |
+| `letters[].letter_issue_date` | The date the warning letter was formally issued, formatted as YYYY-MM-DD. |
+| `letters[].posted_date` | The date the letter was published to the FDA website, formatted as YYYY-MM-DD. |
+| `letters[].subject` | The primary violation category or descriptive subject line of the warning letter. |
+| `letters[].url` | The complete direct web URL to the warning letter on fda.gov. |
+| `letters[].closeout_letter` | Link or metadata for an FDA close-out letter if the violations have been addressed, otherwise null. |
+| `next_skip` | The offset value to pass into the skip parameter to retrieve the next page of results. |
+| `total_matching` | The total number of warning letters that match the applied search filters. |
+
 ### Notes
 
+- Only letters published since January 2021 are indexed; older archived letters are not available through this search.
+- Recency filters `issued_within_days` and `posted_within_days` only accept intervals of 7, 30, 60, or 90 days.
+- Paginate through results by supplying the returned `next_skip` value to the `skip` parameter in subsequent requests.
+- To retrieve the complete text of an individual letter, pass the `letter_id` to [fda/records-warning-letter](/apis/fda/records-warning-letter).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

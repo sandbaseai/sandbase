@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "resident-advisor/events", "area_id": 10}'
+  -d '{"model": "resident-advisor/events", "area_id": 34}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('resident-advisor/events', {'area_id': 10})
+result = SandBase().run('resident-advisor/events', {'area_id': 34})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("resident-advisor/events", {
-  "area_id": 10
+  "area_id": 34
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "resident-advisor/events", sandbase.Params{
-	"area_id": 10,
+	"area_id": 34,
 })
 ```
 
@@ -70,11 +70,14 @@ Same call via the path form: `POST /v1/api/resident-advisor/events` with the bod
 
 ## Details
 
-Event listings for one RA area and a local date window (default: today and the next 7 days), page by page. Optional genre slug and title keyword filters, sort by date or by attendance. Each row carries the RA event id, local date and start/end times with the area's IANA time zone, venue, artists, genres, promoters, ticketed flag, promoter-entered display price and attendance counts; the response also carries genre and event-type facets for the window. Availability and structured ticket prices are in `event`.
+The Resident Advisor Events API returns paginated listings of electronic music events for a specific geographic area and date range. It requires an area identifier and accepts optional filters for dates, genre slugs, keywords, and sort orders. Each record includes event metadata, associated venues, performing artists, and attendee counts.
 
-### When to use
+### Use cases
 
-Discover events by city and date; take `area_id` from `areas` and chain each `events[].id` into `event` for tickets.
+- Populate a local nightlife calendar for a specific city like Berlin or London over an upcoming weekend.
+- Filter scheduled club nights within an area by electronic subgenres such as techno or ambient.
+- Identify the most popular upcoming events in a region by sorting through attendee numbers.
+- Retrieve event IDs across an area to query ticket availability and pricing via downstream endpoints.
 
 ### Request
 
@@ -82,7 +85,7 @@ Discover events by city and date; take `area_id` from `areas` and chain each `ev
 curl -X POST "https://api.sandbase.ai/v1/api/resident-advisor/events" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"area_id": 10}'
+  -d '{"area_id": 34}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -102,43 +105,43 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "area": {
-    "country_code": "US",
-    "currency": "USD",
-    "id": "8",
-    "name": "New York City",
-    "timezone": "America/New_York",
-    "url_name": "newyorkcity"
+    "country_code": "DE",
+    "currency": "EUR",
+    "id": "34",
+    "name": "Berlin",
+    "timezone": "Europe/Berlin",
+    "url_name": "berlin"
   },
-  "count": 5,
-  "date_from": "2026-09-21",
-  "date_to": "2026-09-28",
+  "count": 20,
+  "date_from": "2026-12-14",
+  "date_to": "2026-12-21",
   "events": [
     {
       "area": {
-        "country_code": "US",
-        "currency": "USD",
-        "id": "8",
-        "name": "New York City",
-        "timezone": "America/New_York",
-        "url_name": "newyorkcity"
+        "country_code": "DE",
+        "currency": "EUR",
+        "id": "34",
+        "name": "Berlin",
+        "timezone": "Europe/Berlin",
+        "url_name": "berlin"
       },
       "artists": [
         {
-          "id": "107433",
-          "name": "James Axon",
-          "source_url": "https://ra.co/dj/jamesaxon"
+          "id": "96813",
+          "name": "Peachlyfe",
+          "source_url": "https://ra.co/dj/peachlyfe"
         }
       ],
-      "attending": 28,
-      "cost_display": "0",
-      "date": "2026-09-21",
-      "end_time": "2026-09-22T04:00:00",
-      "flyer_url": "https://images.ra.co/30a51a6fe404e533624968fe9b0a4e704205a4ca.jpg",
+      "attending": 217,
+      "cost_display": null,
+      "date": "2026-12-14",
+      "end_time": "2026-12-15T08:00:00",
+      "flyer_url": "https://images.ra.co/e6865f7b90751359f2716077fc1d460ed3213643.jpg",
       "genres": [
         {
           "id": "5",
@@ -146,43 +149,43 @@ Example response published by the data provider, trimmed: lists keep their first
           "slug": "techno"
         }
       ],
-      "id": "2507323",
-      "interested_count": 28,
+      "id": "2588451",
+      "interested_count": 217,
       "is_festival": false,
-      "is_pick": true,
-      "is_ticketed": false,
-      "listing_date": "2026-09-21",
+      "is_pick": false,
+      "is_ticketed": true,
+      "listing_date": "2026-12-14",
       "live": true,
-      "minimum_age": 21,
+      "minimum_age": null,
       "promoters": [
         {
-          "id": "156422",
-          "name": "TAKE TIME BK"
+          "id": "8711",
+          "name": "Tresor Club"
         }
       ],
-      "source_url": "https://ra.co/events/2507323",
-      "start_time": "2026-09-21T19:00:00",
+      "source_url": "https://ra.co/events/2588451",
+      "start_time": "2026-12-14T23:00:00",
       "status": "LIVE",
-      "timezone": "America/New_York",
-      "title": "TELEPORT: 3 YEARS OF TELEMETRY",
+      "timezone": "Europe/Berlin",
+      "title": "◥◣SINGULARITY◥◣",
       "venue": {
-        "id": "71292",
+        "id": "5494",
         "live": true,
-        "name": "Bossa Nova Civic Club",
-        "source_url": "https://ra.co/clubs/71292"
+        "name": "Tresor / Globus",
+        "source_url": "https://ra.co/clubs/5494"
       }
     }
   ],
   "facets": {
     "event_types": [
       {
-        "count": 118,
+        "count": 123,
         "value": 1
       }
     ],
     "genres": [
       {
-        "count": 4,
+        "count": 1,
         "label": "Acid",
         "slug": "acid"
       }
@@ -190,17 +193,36 @@ Example response published by the data provider, trimmed: lists keep their first
   },
   "genre": null,
   "next_page": 2,
-  "observed_at_ms": 1790018862504,
+  "observed_at_ms": 1797262583631,
   "page": 1,
-  "page_size": 5,
+  "page_size": 20,
   "query": null,
   "sort": "date",
-  "total_results": 263
+  "total_results": 223
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `events[].id` | The unique identifier for the Resident Advisor event as a string. |
+| `events[].title` | The name or headline title of the event. |
+| `events[].start_time` | The event start date and time formatted as an ISO 8601 string in the local time zone. |
+| `events[].end_time` | The event end date and time formatted as an ISO 8601 string in the local time zone. |
+| `events[].attending` | The total number of users marked as attending or interested in the event. |
+| `events[].venue.name` | The name of the venue hosting the event. |
+| `events[].artists[].name` | The name of a performing artist or DJ on the event lineup. |
+| `events[].is_ticketed` | A boolean indicating whether tickets are being sold for the event. |
+| `facets.genres[].slug` | A URL-friendly genre slug representing an available genre facet within the query window. |
+| `next_page` | The 1-based index of the next page of results, or null if on the final page. |
+
 ### Notes
 
+- Obtain required area IDs using [resident-advisor/areas](/apis/resident-advisor/areas) before querying events.
+- Dates must be formatted as YYYY-MM-DD; `date_to` defaults to 7 days after `date_from` and cannot exceed a span of 366 days.
+- Pagination is 1-based using `page` and `page_size`, with the subsequent page index indicated by `next_page`.
+- For complete ticket breakdowns and tier pricing, pass `events[].id` to [resident-advisor/event](/apis/resident-advisor/event).
 - Data comes from Resident Advisor and is returned as the source publishes it.
 
 ### Pricing

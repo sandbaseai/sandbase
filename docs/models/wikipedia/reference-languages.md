@@ -53,11 +53,14 @@ Same call via the path form: `POST /v1/api/wikipedia/reference-languages` with t
 
 ## Details
 
-Every language with at least one Wikimedia project.
+This API returns the full list of languages associated with at least one Wikimedia project. It requires no path parameters, query parameters, or request body. The response provides language codes, English names, native autonyms, and text writing directions.
 
-### When to use
+### Use cases
 
-List the language codes Wikimedia projects use, with names and writing direction, to choose the language option or build a project identifier. Codes are two or three letters, sometimes with a suffix (zh-yue). Free.
+- Populate language selector menus in multi-language Wikipedia client applications.
+- Apply correct text direction rules (left-to-right or right-to-left) to user interface containers based on selected language.
+- Validate language code strings before dispatching queries to language-specific Wikipedia endpoints.
+- Map Wikimedia language identifiers to project names alongside [wikipedia/reference-projects](/apis/wikipedia/reference-projects).
 
 ### Request
 
@@ -85,8 +88,21 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ]
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `[]` | Top-level array containing language metadata objects. |
+| `[].identifier` | The Wikimedia language code, consisting of two or three lowercase letters, occasionally with a hyphenated dialect suffix (e.g., 'gag', 'zh-yue'). |
+| `[].name` | The standard English name of the language. |
+| `[].alternate_name` | The autonym or native-script name of the language. |
+| `[].direction` | The script reading direction, returning 'ltr' for left-to-right or 'rtl' for right-to-left. |
+
 ### Notes
 
+- The endpoint accepts an empty request with no parameters or payload.
+- Results are not paginated; all supported languages are returned in a single array.
+- Language codes returned by this endpoint can be used with [wikipedia/reference-projects](/apis/wikipedia/reference-projects) to construct project domains and targets.
 - Data comes from Wikipedia and is returned as the source publishes it.
 
 ### Pricing

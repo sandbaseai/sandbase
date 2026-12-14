@@ -79,11 +79,14 @@ Same call via the path form: `POST /v1/api/benzinga/news-wiims` with the body ab
 
 ## Details
 
-Why Is It Moving items, newest first, each a short explanation filed against the tickers it concerns.
+This API returns Benzinga's "Why Is It Moving" (WIIM) feed, providing concise, attributed explanations for stock price movements sorted newest first. Requests can be filtered by ticker symbols, dates, publication timestamps, topics, or importance rankings, with optional parameters to control pagination and the level of text detail returned.
 
-### When to use
+### Use cases
 
-Use this to answer why a stock moved: WIIMs are the short attributed explanations Benzinga files against a ticker's price action. For the underlying coverage use news/search, and for the company's own announcement use news/press-releases.
+- Display real-time driver explanations next to anomalous intraday stock price movements in a trading interface.
+- Poll updates by timestamp to maintain an internal feed of market-moving stock news.
+- Review historical catalysts for specific tickers during end-of-day portfolio attribution analysis.
+- Filter market mover commentary by sector or GICS classification to understand thematic industry rallies.
 
 ### Request
 
@@ -158,8 +161,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ]
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `[].id` | Unique integer identifier for the news item. |
+| `[].title` | The headline providing the concise explanation for the stock's price action. |
+| `[].author` | The desk or individual author attributed to writing the update, such as 'Benzinga Newsdesk'. |
+| `[].created` | Publication timestamp formatted as an RFC 2822 date-time string with timezone offset. |
+| `[].importance_rank` | Integer importance rank from 1 to 5, where lower numbers designate higher significance. |
+| `[].stocks[].name` | Stock ticker symbol associated with the explanation. |
+| `[].stocks[].exchange` | Stock exchange where the ticker trades, such as NASDAQ or AMEX. |
+| `[].stocks[].gics` | Full Global Industry Classification Standard (GICS) classification path for the company. |
+| `[].stocks[].sector` | Broad economic sector category for the stock, such as 'Health Care' or 'Industrials'. |
+| `[].url` | Web URL linking to the relevant Benzinga quote or coverage page. |
+
 ### Notes
 
+- Pagination is controlled using the `page` parameter (0–100,000) alongside `pageSize`, which supports a maximum of 100 items per call.
+- Ticker, ISIN, and CUSIP identifier filters accept comma-separated strings with a limit of up to 50 values per request.
+- For broader full-article news coverage, use [benzinga/news-search](/apis/benzinga/news-search); for direct company announcements, use [benzinga/news-press-releases](/apis/benzinga/news-press-releases).
 - Data comes from Benzinga and is returned as the source publishes it.
 
 ### Pricing

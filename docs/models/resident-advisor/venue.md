@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/resident-advisor/venue` with the body
 
 ## Details
 
-A Resident Advisor venue (club) profile: name, address, coordinates, website, capacity, closed flag, follower and event counts, area with IANA time zone and currency, and up to 20 upcoming events listed at the venue.
+This endpoint returns detailed profile information for a Resident Advisor venue, including its address, geographic coordinates, social metrics, and operational status. It also retrieves a list of upcoming events scheduled at the club along with their performing artists. Requests require either a numeric venue ID or a full Resident Advisor club URL.
 
-### When to use
+### Use cases
 
-You have a venue id (from `search`, `events[].venue.id`, or a pasted `https://ra.co/clubs/{id}` URL) and need the venue's details or its upcoming events.
+- Displaying club address, coordinates, and contact details on a nightlife directory.
+- Listing scheduled upcoming events and lineups for a specific venue.
+- Tracking venue popularity and activity levels through follower counts and annual event totals.
+- Verifying whether a specific nightlife venue is currently operational or marked as closed.
 
 ### Request
 
@@ -73,7 +76,7 @@ You have a venue id (from `search`, `events[].venue.id`, or a pasted `https://ra
 curl -X POST "https://api.sandbase.ai/v1/api/resident-advisor/venue" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"venue_id": "71292"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,7 +91,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -102,8 +105,8 @@ Example response published by the data provider, trimmed: lists keep their first
     "url_name": "newyorkcity"
   },
   "capacity": null,
-  "event_count_this_year": 413,
-  "follower_count": 6636,
+  "event_count_this_year": 534,
+  "follower_count": 6981,
   "id": "71292",
   "is_closed": false,
   "latitude": 40.697974,
@@ -111,7 +114,7 @@ Example response published by the data provider, trimmed: lists keep their first
   "logo_url": "https://static.ra.co/images/clubs/us-bossanovacivicclub.jpg?dateUpdated=1783975242130",
   "longitude": -73.927965,
   "name": "Bossa Nova Civic Club",
-  "observed_at_ms": 1790018816151,
+  "observed_at_ms": 1797262583473,
   "phone": null,
   "photo_url": "https://static.ra.co/images/clubs/lg/dscf1612.jpeg?dateUpdated=1783975242130",
   "source_url": "https://ra.co/clubs/71292",
@@ -119,19 +122,19 @@ Example response published by the data provider, trimmed: lists keep their first
     {
       "artists": [
         {
-          "id": "107433",
-          "name": "James Axon"
+          "id": "57952",
+          "name": "Mario Polanco"
         }
       ],
-      "cost_display": "0",
-      "date": "2026-09-21",
-      "end_time": "2026-09-22T04:00:00",
-      "id": "2507323",
+      "cost_display": "10",
+      "date": "2026-12-14",
+      "end_time": "2026-12-15T04:00:00",
+      "id": "2598479",
       "is_ticketed": false,
-      "source_url": "https://ra.co/events/2507323",
-      "start_time": "2026-09-21T19:00:00",
+      "source_url": "https://ra.co/events/2598479",
+      "start_time": "2026-12-14T19:00:00",
       "timezone": "America/New_York",
-      "title": "TELEPORT: 3 YEARS OF TELEMETRY",
+      "title": "Telemetry presents: TELEPORT",
       "venue": {
         "area": {
           "country_code": "US",
@@ -151,8 +154,25 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `id` | The unique numeric identifier for the venue. |
+| `is_closed` | A boolean indicating whether the venue is marked as permanently or temporarily closed. |
+| `latitude` | The geographic latitude coordinate of the venue in decimal degrees. |
+| `longitude` | The geographic longitude coordinate of the venue in decimal degrees. |
+| `area.timezone` | The IANA time zone identifier for the venue's local area (for example, "America/New_York"). |
+| `event_count_this_year` | The total number of events hosted or scheduled at the venue in the current calendar year. |
+| `follower_count` | The total number of Resident Advisor users following this venue. |
+| `upcoming_events[].start_time` | The event start date and local time in ISO 8601 string format without a UTC offset. |
+| `upcoming_events[].artists[].name` | The stage name of an artist billed for the upcoming event. |
+
 ### Notes
 
+- You must supply exactly one lookup parameter: either `venue_id` (a 1 to 12 digit string) or `url` (formatted as `https://ra.co/clubs/{id}`).
+- The `events_limit` parameter sets the maximum number of items returned in `upcoming_events`, with a default of 20.
+- Venue IDs can be looked up using [resident-advisor/search](/apis/resident-advisor/search) or extracted from individual listings via [resident-advisor/event](/apis/resident-advisor/event).
 - Data comes from Resident Advisor and is returned as the source publishes it.
 
 ### Pricing

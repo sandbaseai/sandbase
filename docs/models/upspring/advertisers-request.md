@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "upspring/advertisers-request", "id": "<id>"}'
+  -d '{"model": "upspring/advertisers-request", "id": "101077004856501"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('upspring/advertisers-request', {'id': '<id>'})
+result = SandBase().run('upspring/advertisers-request', {'id': '101077004856501'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("upspring/advertisers-request", {
-  "id": "<id>"
+  "id": "101077004856501"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "upspring/advertisers-request", sandbase.Params{
-	"id": "<id>",
+	"id": "101077004856501",
 })
 ```
 
@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/upspring/advertisers-request` with th
 
 ## Details
 
-{data: {id, status, refetch_after?, name?, category?, domain?, geo?}}. ready: already available, nothing happens. pending: being fulfilled; poll advertisers/brief.
+This API triggers data ingestion for an advertiser using their Facebook page ID. It returns status information indicating whether the profile is already available or currently being collected. Use this endpoint when an advertiser ID is known but brief or breakdown data is not yet found.
 
-### When to use
+### Use cases
 
-Use when advertisers/brief answers not found or status unavailable for an advertiser id you know exists: asks Upspring to source it, then poll advertisers/brief. Idempotent; each new advertiser counts against a daily limit.
+- Queueing a brand profile for ingestion after a search fails to locate an existing brief record.
+- Checking if an advertiser ID is already indexed and ready for analytical queries.
+- Triggering profile processing for an advertiser ID identified within an ad creative payload.
+- Confirming profile availability before scheduling downstream batch retrieval workflows.
 
 ### Request
 
@@ -75,7 +78,7 @@ Use when advertisers/brief answers not found or status unavailable for an advert
 curl -X POST "https://api.sandbase.ai/v1/api/upspring/advertisers-request" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"id": "<id>"}'
+  -d '{"id": "101077004856501"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,20 +91,30 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": {
-    "id": "<id>",
-    "status": "<status>",
-    "refetch_after": 0
+    "id": "101077004856501",
+    "status": "ready"
   }
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data` | The root object containing the advertiser request status and metadata. |
+| `data.id` | The advertiser identifier, represented as the brand's Facebook page ID string. |
+| `data.status` | The fulfillment status of the advertiser, returning 'ready' if already present or 'pending' if being processed. |
+
 ### Notes
 
+- Requires an `id` string matching an advertiser's Facebook page ID, which can be retrieved from [upspring/advertisers-search](/apis/upspring/advertisers-search) or [upspring/advertisers-by-domain](/apis/upspring/advertisers-by-domain).
+- Calls are idempotent, but requesting an advertiser that has not been indexed previously consumes one unit of your daily sourcing limit.
+- If the response status is 'pending', poll [upspring/advertisers-brief](/apis/upspring/advertisers-brief) until data collection completes.
 - Data comes from Upspring and is returned as the source publishes it.
 
 ### Pricing

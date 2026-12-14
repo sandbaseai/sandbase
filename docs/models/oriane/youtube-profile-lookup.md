@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/oriane/youtube-profile-lookup` with t
 
 ## Details
 
-Indexed YouTube profiles. Fields depend on projection: basic identity, default adds bio, account counts and location, full adds language, public email and timestamps. Includes profileUrl.
+The Oriane YouTube Profile Lookup API retrieves indexed YouTube channel information using a canonical profile URL. Depending on the requested projection level, it returns profile metadata such as channel identity, subscriber counts, bio details, and contact information. It accepts a channel URL and an optional projection parameter.
 
-### When to use
+### Use cases
 
-Pass a canonical YouTube profile URL to look up account details in Oriane's index. Returns profileUrl with each match. Short links and post URLs are unsupported; empty results do not trigger ingestion. Priced per returned row: 2 credits per returned row at basic projection, 21 at default, 42 at full. A lookup returns at most one row, so a default lookup costs up to 21 credits. Empty results cost zero.
+- Retrieve current subscriber numbers and video counts for a specific YouTube channel.
+- Verify channel authenticity and verified status before initiating brand sponsorships.
+- Extract the bio text and external links associated with a creator's YouTube page.
+- Resolve YouTube channel handles and custom URLs to their unique platform ID.
 
 ### Request
 
@@ -141,8 +144,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data.results[].platformId` | The unique canonical YouTube channel ID (e.g., 'UCLA_DiR1FfKNvjuUpBHmylQ'). |
+| `data.results[].displayName` | The public display name of the YouTube channel. |
+| `data.results[].handle` | The unique channel handle without the leading @ symbol. |
+| `data.results[].followersCount` | The total number of subscribers for the channel. |
+| `data.results[].postsCount` | The total number of public videos uploaded to the channel. |
+| `data.results[].bio` | The full channel description text provided in the channel's about section. |
+| `data.results[].bioLink` | The primary external website URL linked in the channel's profile. |
+| `data.results[].isVerified` | A boolean indicating whether the channel has a verified badge on YouTube. |
+| `data.results[].profileUrl` | The canonical URL pointing to the YouTube channel. |
+| `metadata.executionTime` | The time taken by the server to execute the request, measured in milliseconds. |
+
 ### Notes
 
+- Requests require a canonical YouTube profile URL (e.g., 'https://www.youtube.com/@NASA'); short links and specific video URLs are not supported.
+- The API only looks up channels already present in the index and does not trigger real-time ingestion when a profile is missing.
+- Responses return at most one matching record under `data.results[]`.
+- To discover channels by criteria rather than an exact URL, use [oriane/youtube-profiles-search](/apis/oriane/youtube-profiles-search).
 - Data comes from Oriane and is returned as the source publishes it.
 
 ### Pricing

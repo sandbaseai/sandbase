@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/cisa-kev/aa-search` with the body abo
 
 ## Details
 
-Search CISA's cybersecurity advisories, alerts and analysis reports through the JSON index behind www.cisa.gov's advisories listing (about 5,000 items since 2004, 180 AA- advisories), newest first: full-text query words (threat actor names like Volt Typhoon, malware, CVE ids, vendors), kind (default cybersecurity_advisory), nation-state threat_actor (China, Iran, North Korea, Russia), critical infrastructure sector, co-sealing partner (FBI, NSA, Five Eyes) and release dates. Each result carries its alert code, title, URL, release date and CISA's actor, sector, partner and ATT&CK tactic tags; a pasted listing URL keeps its search words and facet filters. Not ICS advisories: ICSA-/ICSMA- ids are ics_advisory. What it adds over nvd-nist-gov, osv-dev and KEV: the threat context (actors, TTPs, IOCs, mitigations) CISA and its partners post about exploitation, not vulnerability records.
+This API searches CISA's official cybersecurity advisories, alerts, and analysis reports, returning matching documents ordered from newest to oldest. It accepts full-text search terms such as threat actor names, CVEs, or malware, alongside filters for publication dates, nation-state actors, partner agencies, and industry sectors. Alternatively, it can parse and execute the search parameters contained in a standard cisa.gov advisories listing URL.
 
-### When to use
+### Use cases
 
-You need the CISA advisories about an actor, malware, CVE, sector or period, or want to turn a filtered cisa.gov listing URL into data.
+- Find all joint cybersecurity advisories co-authored by the FBI or NSA concerning specific ransomware strains.
+- Track nation-state threat activity associated with China, Russia, Iran, or North Korea targeting critical infrastructure.
+- Identify historical and recent CISA advisories mentioning specific CVE IDs to analyze documented in-the-wild exploitation.
+- Convert a filtered advisory search URL from cisa.gov into structured JSON records for threat intelligence ingestion.
 
 ### Request
 
@@ -132,8 +135,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of advisory items returned in the current response page. |
+| `next_cursor` | An opaque pagination token passed to the cursor parameter of subsequent requests to retrieve the next page of results. |
+| `observed_at_ms` | The Unix epoch timestamp in milliseconds when the search query was executed against the index. |
+| `results[].id` | The unique advisory identifier assigned by CISA, such as an AA-prefixed alert code. |
+| `results[].kind` | The category key of the publication, defaulting to cybersecurity_advisory. |
+| `results[].mitre_attack_tactics[]` | MITRE ATT&CK tactic categories mapped to the advisory, including name and tactic ID. |
+| `results[].partners[]` | Agencies and international bodies that co-authored or co-sealed the advisory, such as the Federal Bureau of Investigation. |
+| `results[].release_date` | The publication date of the advisory formatted as YYYY-MM-DD. |
+| `results[].title` | The headline title of the advisory as published on cisa.gov. |
+| `results[].url` | The canonical web URL pointing to the full advisory on cisa.gov. |
+
 ### Notes
 
+- Pagination is cursor-based; provide the `next_cursor` string from a response into the `cursor` parameter to fetch subsequent pages.
+- Dates passed to `published_from` and `published_to` must strictly follow the `YYYY-MM-DD` format.
+- This endpoint focuses on cybersecurity advisories (`AA-`); for Industrial Control Systems advisories (`ICSA-` and `ICSMA-`), use [cisa-kev/ics-search](/apis/cisa-kev/ics-search), or retrieve full alert details with [cisa-kev/aa-advisory](/apis/cisa-kev/aa-advisory).
 - Data comes from CISA KEV and is returned as the source publishes it.
 
 ### Pricing

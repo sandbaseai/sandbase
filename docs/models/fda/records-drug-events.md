@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/fda/records-drug-events` with the bod
 
 ## Details
 
-FAERS drug adverse event reports: patient reactions, suspect and concomitant drugs, seriousness and reporter qualification. Search e.g. patient.drug.medicinalproduct:aspirin, patient.reaction.reactionmeddrapt:nausea or receivedate:[20250101 TO 20251231], or resolve a safetyreportid using record_id. A report is not evidence that the drug caused the reaction; FAERS lags the calendar by months.
+This API provides access to FDA Adverse Event Reporting System (FAERS) records, covering post-marketing reports of adverse drug reactions, patient demographics, and therapeutic indications. Users can query by specific fields such as drug names, reaction terms, and date ranges, or retrieve a specific report directly using its unique source identifier.
 
-### When to use
+### Use cases
 
-FAERS drug adverse event reports: patient reactions, suspect and concomitant drugs, seriousness and reporter qualification. Search e.g. patient.drug.medicinalproduct:aspirin, patient.reaction.reactionmeddrapt:nausea or receivedate:[20250101 TO 20251231], or resolve a safetyreportid using record_id. A report is not evidence that the drug caused the reaction; FAERS lags the calendar by months.
+- Track reported adverse reactions and side effects associated with specific medicinal products.
+- Analyze patient demographic trends such as age and sex in reported drug reactions.
+- Identify seriousness outcomes including hospitalizations or fatalities across distinct reporting periods.
+- Cross-reference suspect drugs with standardized product identifiers like NDC and RxCUI.
 
 ### Request
 
@@ -156,8 +159,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `records[].record_id` | The unique identifier for the safety report within the dataset, matching the report's safetyreportid. |
+| `records[].data.safetyreportid` | The FAERS identifier assigned to the individual adverse event case report. |
+| `records[].data.receivedate` | The date the report was received by the FDA, formatted as YYYYMMDD. |
+| `records[].data.serious` | An indicator code ('1' for true) designating whether the adverse event resulted in a serious clinical outcome. |
+| `records[].data.patient.patientonsetage` | The age of the patient at the time the reaction began, represented as a numeric string. |
+| `records[].data.patient.patientsex` | The coded sex of the patient, where '1' represents male and '2' represents female. |
+| `records[].data.patient.drug[].medicinalproduct` | The reported commercial or generic brand name of the drug administered to the patient. |
+| `records[].data.patient.drug[].openfda.package_ndc[]` | Standardized National Drug Code package identifiers associated with the reported product. |
+| `records[].data.patient.reaction[].reactionmeddrapt` | The adverse event term mapped to the Medical Dictionary for Regulatory Activities (MedDRA) Preferred Term. |
+| `records[].data.primarysource.qualification` | A coded identifier designating the occupation or qualification of the person reporting the event. |
+
 ### Notes
 
+- The query and record_id parameters are mutually exclusive; omitting both returns records in default order.
+- Search expressions in query must not be URL-encoded and must use explicit spaces around operators such as AND, OR, and TO (e.g., receivedate:[20250101 TO 20251231]).
+- Pagination is handled via limit and skip parameters, with next_skip indicating the offset for subsequent pages.
+- To review manufacturer details and packaging data for reported medications, cross-reference records with [fda/records-drug-ndc](/apis/fda/records-drug-ndc) or [fda/records-drug-labels](/apis/fda/records-drug-labels).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

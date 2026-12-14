@@ -53,11 +53,14 @@ Same call via the path form: `POST /v1/api/xe/list-currencies` with the body abo
 
 ## Details
 
-Every currency in XE's encyclopedia index (about 180 ISO currencies, metals and crypto): code, encyclopedia slug (the `currency_profile` identifier), XE's popularity rank and the index group, sorted by code; plus XE's `popular` shortlist in its order.
+This endpoint returns the full list of currencies tracked in XE's index, covering national fiat currencies, precious metals, and cryptocurrencies. Each entry includes its currency code, profile slug, alphabetical group, and XE popularity ranking, alongside a shortlist of top currencies. The endpoint accepts no request parameters.
 
-### When to use
+### Use cases
 
-Discover valid codes and slugs before calling the other functions.
+- Populate currency selection dropdowns and pickers in user interfaces.
+- Look up valid currency slugs required to query [xe/currency-profile](/apis/xe/currency-profile).
+- Sort currencies by global popularity rank to show commonly traded currencies first.
+- Validate currency codes before querying conversion endpoints like [xe/convert](/apis/xe/convert).
 
 ### Request
 
@@ -93,8 +96,24 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | Total number of currency entries returned in the currencies array. |
+| `currencies[].code` | Standard currency identifier, such as a three-letter ISO currency code or cryptocurrency ticker. |
+| `currencies[].group` | Alphabetical index grouping letter for the currency based on its code. |
+| `currencies[].popularity` | Integer popularity rank assigned by XE, where 1 indicates the most popular currency. |
+| `currencies[].slug` | URL-friendly string identifier used to access encyclopedia data for the currency. |
+| `observed_at_ms` | Unix timestamp in milliseconds recording when the index data was observed. |
+| `popular[]` | Array of currency codes highlighting XE's most frequently referenced currencies in ranked order. |
+| `source_url` | Canonical web URL for XE's currency directory page. |
+
 ### Notes
 
+- The endpoint requires an empty request body and returns all available currencies in a single response without pagination.
+- Items in the `currencies` array are pre-sorted alphabetically by `code`.
+- Use the `slug` field as the identifier parameter when requesting detailed profile information from [xe/currency-profile](/apis/xe/currency-profile).
 - Data comes from XE Currency and is returned as the source publishes it.
 
 ### Pricing

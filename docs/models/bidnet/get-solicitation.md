@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/bidnet/get-solicitation` with the bod
 
 ## Details
 
-One solicitation or notice detail page. Give `id` (the 10-digit reference number of a BidNet-hosted solicitation such as 0000411581, or the 12-digit id of an aggregated statewide/federal notice such as 444172273888; `kind` disambiguates ids of other lengths) or the detail page `url` from `search_solicitations`. Closed BidNet-hosted solicitations return the full public notice: reference number, issuing organization, type, solicitation number, source id, location, delivery point, piggyback flag, description, publication / question / closing dates, buyer contact, requirements, submission type, instructions and the NIGP and/or NAICS categories (one extra request). Open solicitations and notices are teasers: title, location, publication and closing dates (notices also an AI overview, closed notices also the description and the originating portal's `source_url`); fields the site shows to registered members only are null and named in `locked_fields`, with partial coverage. An unknown id is `not_found`.
+The BidNet Get Solicitation API retrieves detailed information for a single public solicitation or notice from BidNet Direct. It accepts either a numeric identifier (`id`) along with an optional `kind` parameter, or the direct solicitation page `url`. Depending on whether the bid is open or closed, the endpoint returns complete public details or a summary teaser listing the locked member-only fields.
 
-### When to use
+### Use cases
 
-Read the detail of a solicitation found through `search_solicitations`, or of a pasted bidnetdirect.com solicitation URL.
+- Fetch full descriptions, category codes, and requirements for closed solicitations discovered via the search API.
+- Parse submission deadlines, locations, and titles directly from pasted bidnetdirect.com solicitation URLs.
+- Identify member-restricted fields on open bids before determining whether to acquire access.
+- Track closing dates and solicitation status updates for specific public procurement opportunities.
 
 ### Request
 
@@ -73,7 +76,7 @@ Read the detail of a solicitation found through `search_solicitations`, or of a 
 curl -X POST "https://api.sandbase.ai/v1/api/bidnet/get-solicitation" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"id": "0000446401"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,63 +91,70 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "additional_instructions": "Submit by email to purchasing@asd20.org",
+  "additional_instructions": null,
   "ai_overview": null,
-  "award_requirements": [
-    "All or None Award"
-  ],
-  "bid_intent": "Not Available",
-  "bid_submission_type": "Physical Bid Submission",
-  "closing_date": "2026-03-03",
-  "closing_date_text": "03/03/2026 02:00 PM MST",
-  "contact": {
-    "email": "zoran.vidic@asd20.org",
-    "name": "Zoran Vidic",
-    "phone": "7192341275"
-  },
-  "delivery_point": "1110 Chapel Hills Drive, Colorado Springs, CO 80920",
-  "description": "The Academy District 20 IT Department is seeking proposals from experienced Internet Service Providers (ISPs) to provide internet connectivity to and from ou...",
-  "documents_count": 2,
-  "general_requirements": [
-    "Insurance Required"
-  ],
-  "id": "0000411581",
-  "issuing_organization": "Academy District 20",
-  "issuing_organization_url": "https://www.bidnetdirect.com/academy-school-district-twenty",
+  "award_requirements": [],
+  "bid_intent": null,
+  "bid_submission_type": null,
+  "closing_date": "2026-12-30",
+  "closing_date_text": "12/30/2026 01:00 PM EST",
+  "contact": null,
+  "delivery_point": null,
+  "description": null,
+  "documents_count": null,
+  "general_requirements": [],
+  "id": "0000446401",
+  "issuing_organization": null,
+  "issuing_organization_url": null,
   "kind": "solicitation",
-  "location": "United States, Colorado, El Paso County",
-  "locked_fields": [],
-  "nigp_categories": [
-    {
-      "code": "208",
-      "depth": 1,
-      "name": "COMPUTER SOFTWARE FOR MICROCOMPUTERS, SYSTEMS, INCLUDING CLOUD-BASED (PREPROGRAMMED)"
-    }
+  "location": "New York",
+  "locked_fields": [
+    "Issuing Organization"
   ],
-  "observed_at_ms": 1791631956798,
-  "piggyback_contract": "No",
-  "publication_date": "2026-02-03",
-  "publication_date_text": "02/03/2026 02:50 PM MST",
-  "purchasing_group_id": "8409951",
-  "question_deadline_text": "02/11/2026 02:00 PM MST",
-  "questions_online": "No",
-  "reference_number": "0000411581",
-  "solicitation_number": "RFP 26-ZV-0202",
-  "solicitation_type": "RFP - Request for Proposal (Formal)",
-  "source_id": "PU.AG.USA.1987.C18115751",
+  "naics_categories": null,
+  "nigp_categories": null,
+  "observed_at_ms": 1797262510438,
+  "piggyback_contract": null,
+  "publication_date": "2026-12-12",
+  "publication_date_text": "12/12/2026",
+  "purchasing_group_id": "8411151",
+  "question_deadline_text": null,
+  "questions_online": null,
+  "reference_number": null,
+  "solicitation_number": null,
+  "solicitation_type": null,
+  "source_id": null,
   "source_url": null,
-  "status": "closed",
-  "title": "RFP 26-ZV-0202 - Internet Service Provider for EAC Data Center",
-  "url": "https://www.bidnetdirect.com/colorado/academy-school-district-twenty/solicitations/Internet-Service-Provider-for-EAC-Data-Center/0000411581"
+  "status": "open",
+  "title": "Real Estate Agent",
+  "url": "https://www.bidnetdirect.com/new-york/solicitations/open-bids/Real-Estate-Agent/0000446401"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `id` | The unique numerical identifier for the solicitation or notice, matching the request query. |
+| `title` | The public title or headline describing the procurement opportunity. |
+| `status` | The current state of the procurement opportunity, such as 'open'. |
+| `location` | The geographic state or region associated with the opportunity. |
+| `publication_date` | The date the solicitation was published, formatted as an ISO 8601 date string (YYYY-MM-DD). |
+| `closing_date_text` | The exact submission deadline date, time, and timezone as displayed on the source listing. |
+| `locked_fields[]` | An array of field names that require a member login on BidNet Direct and are returned as null in the response. |
+| `purchasing_group_id` | The internal numerical identifier for the regional purchasing group hosting the bid. |
+| `url` | The canonical web URL of the solicitation page on bidnetdirect.com. |
+| `observed_at_ms` | The Unix timestamp in milliseconds when the record data was captured. |
+
 ### Notes
 
+- Open solicitations return teaser details with member-restricted data set to null and enumerated in `locked_fields`, whereas closed solicitations return full public specifications.
+- The `id` parameter accepts 10-digit hosted solicitation IDs or 12-digit notice IDs; pass `kind` to explicitly distinguish between notice and solicitation when using other ID formats.
+- Use [bidnet/search-solicitations](/apis/bidnet/search-solicitations) to query for available opportunities and obtain their IDs or page URLs before calling this endpoint.
 - Data comes from BidNet and is returned as the source publishes it.
 
 ### Pricing

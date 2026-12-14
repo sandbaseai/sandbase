@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "particle/podcasts-show-mentions", "id": "<id>"}'
+  -d '{"model": "particle/podcasts-show-mentions", "id": "the-daily"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('particle/podcasts-show-mentions', {'id': '<id>'})
+result = SandBase().run('particle/podcasts-show-mentions', {'id': 'the-daily'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("particle/podcasts-show-mentions", {
-  "id": "<id>"
+  "id": "the-daily"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "particle/podcasts-show-mentions", sandbase.Params{
-	"id": "<id>",
+	"id": "the-daily",
 })
 ```
 
@@ -70,11 +70,14 @@ Same call via the path form: `POST /v1/api/particle/podcasts-show-mentions` with
 
 ## Details
 
-Episodes of this show where the entity appears, newest first, each with salience, occurrence count and the roles it held.
+Returns an episode-level list of mentions for a specified entity or company within a single podcast show, sorted with the newest episodes first. It requires a show identifier alongside an entity or company identifier to isolate mentions to that specific podcast. Results include per-episode occurrence counts, entity salience scores, and episode metadata.
 
-### When to use
+### Use cases
 
-Use for how much one show talks about a person or company: an episode-level roll-up inside one podcast. For the dialogue lines themselves, across shows, use podcasts/mentions.
+- Measure how frequently a specific company is discussed across all episodes of an industry podcast.
+- Track the salience and narrative prominence of a public figure within a news show over time.
+- Filter an interview podcast for episodes where a specific person participated as an invited guest.
+- Identify recent episodes of a show that focused heavily on a target organization for media monitoring.
 
 ### Request
 
@@ -82,7 +85,7 @@ Use for how much one show talks about a person or company: an episode-level roll
 curl -X POST "https://api.sandbase.ai/v1/api/particle/podcasts-show-mentions" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"id": "<id>"}'
+  -d '{"id": "the-daily", "entity_id": "sam-altman"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -102,23 +105,53 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
+  "cursor": "r.4gfFCT",
   "data": [
     {
-      "episode": {},
-      "salience": 0,
-      "occurrences": 0,
-      "speaker_roles": []
+      "episode": {
+        "clip_count": 8,
+        "duration_seconds": 2886.426122445,
+        "has_transcript": true,
+        "id": "50qcCytkCw6w8ou8BmmzNP",
+        "published_at": "2026-12-12T11:00:00Z",
+        "segment_count": 18,
+        "slug": "sarah-huckabee-sanders-says-maga-isnt-dead-2",
+        "title": "Sarah Huckabee Sanders Says MAGA Isn’t Dead",
+        "transcript_status": "transcribed"
+      },
+      "occurrences": 3,
+      "salience": 0.25
     }
-  ]
+  ],
+  "has_more": true
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `cursor` | An opaque pagination token to pass into subsequent requests to retrieve the next page of results. |
+| `has_more` | A boolean indicating whether additional matching records exist beyond the current page. |
+| `data[].occurrences` | The total number of times the target entity was mentioned in the episode. |
+| `data[].salience` | A decimal score representing the entity's relevance or prominence within the episode's content. |
+| `data[].episode.id` | The unique identifier for the podcast episode. |
+| `data[].episode.title` | The title of the episode containing the mentions. |
+| `data[].episode.published_at` | The ISO 8601 UTC timestamp indicating when the episode was published. |
+| `data[].episode.duration_seconds` | The total playback length of the episode in seconds. |
+| `data[].episode.has_transcript` | A boolean flag indicating whether a text transcript is available for the episode. |
+| `data[].episode.transcript_status` | The current processing status of the episode's transcript, such as 'transcribed'. |
+
 ### Notes
 
+- Show `id` accepts a Particle slug, Particle ID, or Apple collection ID, but slugs must be retrieved from API responses rather than manually constructed to avoid 404 errors.
+- Results support cursor-based pagination; supply `cursor` on subsequent calls alongside the original query parameters.
+- Publishing dates can be restricted using ISO 8601 formatted strings in `published_after` and `published_before`.
+- To extract exact dialogue lines and transcript quotes across multiple shows, use [particle/podcasts-mentions](/apis/particle/podcasts-mentions) instead.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

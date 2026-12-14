@@ -73,11 +73,14 @@ Same call via the path form: `POST /v1/api/particle/podcasts-episodes-timeseries
 
 ## Details
 
-Zero-filled UTC buckets under buckets, with range totals beside them at the top level. Totals: total_episodes, distinct_podcasts and, with a search term, total_mentions.
+This API returns aggregated, zero-filled time-series buckets of podcast episode counts alongside overall totals for distinct podcasts and episodes. It accepts filters for specific podcasts, entities, people, companies, or transcript search queries across customizable intervals and date ranges.
 
-### When to use
+### Use cases
 
-Use for a trend rather than a list: how often a person appeared by month, how a show's output changed, how many episodes discussed a term each week. One call replaces paging the episode list per period.
+- Track the publishing frequency and output consistency of a specific podcast show over time.
+- Measure the trend of how frequently an entity, person, or company is mentioned across podcast episodes by week or month.
+- Monitor weekly episode discussion volumes for a target keyword without paginating raw episode records.
+- Evaluate topic trend trajectories using semantic search over defined date windows.
 
 ### Request
 
@@ -85,7 +88,7 @@ Use for a trend rather than a list: how often a person appeared by month, how a 
 curl -X POST "https://api.sandbase.ai/v1/api/particle/podcasts-episodes-timeseries" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"podcast_id": "1T88vwYCcGD71j6IkLI3SQ"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -112,22 +115,42 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "buckets": [
     {
-      "start": "<start>",
-      "count": 0,
-      "mention_count": 0
+      "count": 3,
+      "start": "2017-01-30"
     }
-  ]
+  ],
+  "distinct_podcasts": 1,
+  "end": "2026-12-14",
+  "interval": "week",
+  "start": "2017-01-30",
+  "total_episodes": 3063
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `buckets[]` | List of zero-filled chronological time buckets covering the requested time range. |
+| `buckets[].count` | Number of matching episodes published within this bucket. |
+| `buckets[].start` | UTC start date for the bucket formatted as YYYY-MM-DD. |
+| `distinct_podcasts` | Total number of unique podcast shows represented across the matching episodes. |
+| `end` | End date of the overall timeseries range formatted as YYYY-MM-DD. |
+| `interval` | Bucket duration used for the time series aggregation, such as week. |
+| `start` | Start date of the overall timeseries range formatted as YYYY-MM-DD. |
+| `total_episodes` | Total count of matching episodes found across all buckets in the time range. |
+
 ### Notes
 
+- All time buckets are zero-filled and UTC-aligned, with weekly intervals starting on Monday.
+- The keyword_search and semantic_search parameters are mutually exclusive, and semantic_search requires published_after to be set.
+- To retrieve individual episode records instead of aggregate trend counts, query [particle/podcasts-episodes-search](/apis/particle/podcasts-episodes-search) or [particle/podcasts-episodes-list](/apis/particle/podcasts-episodes-list).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

@@ -67,11 +67,14 @@ Same call via the path form: `POST /v1/api/workable/employer-jobs` with the body
 
 ## Details
 
-Published jobs on one employer's Workable careers page (apply.workable.com/<account>/ or a legacy <account>.workable.com page), filtered by keyword, country/region/city, work type and workplace; 10 per page with shortcode, title, locations, department, post date, posting URL and application URL. next_cursor walks the whole board (the careers page's load-more).
+Returns a paginated list of published job openings from a specific employer's Workable careers portal. It requires either the employer's account slug or a full Workable careers page URL, with optional filters for location, workplace arrangement, work type, and keywords. Each result provides job metadata including titles, departments, locations, and direct application links.
 
-### When to use
+### Use cases
 
-List an employer's open roles when you know its Workable account slug or careers URL. Pass next_cursor back as cursor with the same filters. Use employer for the account's departments and locations, employer_job for one posting's text.
+- Sync active job postings from an employer's Workable careers portal into an external job directory.
+- Monitor an employer's hiring volume and departmental growth over time.
+- Retrieve direct application URLs for specific roles within an organization.
+- Filter an employer's open roles by location and workplace model such as on-site or remote.
 
 ### Request
 
@@ -79,7 +82,7 @@ List an employer's open roles when you know its Workable account slug or careers
 curl -X POST "https://api.sandbase.ai/v1/api/workable/employer-jobs" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"account": "blueground"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -100,7 +103,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -110,47 +113,65 @@ Example response published by the data provider, trimmed: lists keep their first
     {
       "account": "blueground",
       "account_uid": "91dbb93a-9802-4b3d-89b7-80e7243d0ba2",
-      "application_url": "https://apply.workable.com/blueground/j/08717EF2F6/apply/",
+      "application_url": "https://apply.workable.com/blueground/j/DF694D45CA/apply/",
       "code": null,
       "departments": [
-        "Shared Services"
+        "City Core"
       ],
-      "id": 6083341,
+      "id": 4811050,
       "language": "en",
       "location": {
-        "city": "Athens",
-        "country": "Greece",
-        "country_code": "GR",
-        "region": "Attica"
+        "city": "New York",
+        "country": "United States",
+        "country_code": "US",
+        "region": "New York"
       },
       "locations": [
         {
-          "city": "Athens",
-          "country": "Greece",
-          "country_code": "GR",
-          "region": "Attica"
+          "city": "New York",
+          "country": "United States",
+          "country_code": "US",
+          "region": "New York"
         }
       ],
-      "published_at": "2026-09-10T00:00:00.000Z",
+      "published_at": "2026-12-08T00:00:00.000Z",
       "remote": false,
-      "shortcode": "08717EF2F6",
+      "shortcode": "DF694D45CA",
       "state": "published",
-      "title": "Senior Product Designer & Builder",
-      "url": "https://apply.workable.com/blueground/j/08717EF2F6/",
-      "workplace": "hybrid",
+      "title": "Field Operations Lead - Apartment Turnovers & Maintenance",
+      "url": "https://apply.workable.com/blueground/j/DF694D45CA/",
+      "workplace": "on_site",
       "worktype": "full"
     }
   ],
-  "next_cursor": "WzE3NjIzODcyMDAwMDAsNTI3Njk4OF0=",
-  "observed_at_ms": 1789390000000,
+  "next_cursor": null,
+  "observed_at_ms": 1797262431448,
   "source": "workable.com",
   "terms_url": "https://www.workable.com/terms",
-  "total": 20
+  "total": 3
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `account` | The unique employer slug used in the Workable careers portal URL. |
+| `careers_url` | The canonical URL to the employer's Workable careers page. |
+| `items[].shortcode` | The alphanumeric identifier for the specific job posting. |
+| `items[].title` | The title of the job posting. |
+| `items[].departments[]` | Names of the corporate departments associated with the role. |
+| `items[].location.country_code` | Two-letter ISO 3166-1 alpha-2 country code representing the role's primary location. |
+| `items[].published_at` | ISO 8601 timestamp indicating when the job was published. |
+| `items[].application_url` | The direct URL where candidates submit their application for the job. |
+| `next_cursor` | Opaque pagination token to pass as the cursor parameter to fetch the next page of results, or null if on the last page. |
+| `total` | The total number of job postings matching the query. |
+
 ### Notes
 
+- Provide either the employer `account` slug or a careers portal `url`; filtering by `city` or `region` requires providing a valid two-letter `country_code`.
+- Pagination advances 10 items per page by passing `next_cursor` from the response as the `cursor` parameter in the subsequent request alongside identical filters.
+- To view full job descriptions and posting text, fetch individual roles using the [workable/employer-job](/apis/workable/employer-job) API.
 - Data comes from Workable and is returned as the source publishes it.
 
 ### Pricing

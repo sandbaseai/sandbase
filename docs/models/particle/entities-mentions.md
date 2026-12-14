@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "particle/entities-mentions", "id": "<id>"}'
+  -d '{"model": "particle/entities-mentions", "id": "ryan-day"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('particle/entities-mentions', {'id': '<id>'})
+result = SandBase().run('particle/entities-mentions', {'id': 'ryan-day'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("particle/entities-mentions", {
-  "id": "<id>"
+  "id": "ryan-day"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "particle/entities-mentions", sandbase.Params{
-	"id": "<id>",
+	"id": "ryan-day",
 })
 ```
 
@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/particle/entities-mentions` with the 
 
 ## Details
 
-One knowledge-graph entity, returned directly: name, slug, type, description, and the linked company or person record.
+This endpoint returns a single knowledge-graph entity record matching a given identifier or slug. It provides the entity's name, type, description, external links, and references to associated person or company records. It requires an entity ID, entity slug, or linked person slug provided via the id parameter.
 
-### When to use
+### Use cases
 
-Use to resolve an entity slug to its record and its linked company or person. For where it was mentioned use podcasts/mentions (dialogue lines) or podcasts/episodes/list with entity_id (episodes).
+- Resolving an entity or person slug into a canonical entity ID and profile metadata.
+- Obtaining an entity's linked person ID to query deeper personal profiles.
+- Displaying entity summary cards with an image, Wikipedia link, and brief description.
+- Validating the category type of an entity before fetching related podcast appearances.
 
 ### Request
 
@@ -75,7 +78,7 @@ Use to resolve an entity slug to its record and its linked company or person. Fo
 curl -X POST "https://api.sandbase.ai/v1/api/particle/entities-mentions" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"id": "<id>"}'
+  -d '{"id": "ryan-day"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,24 +91,45 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "id": "<id>",
-  "slug": "<slug>",
-  "name": "<name>",
-  "description": "<description>",
-  "type": {},
-  "company": {},
-  "person": {},
-  "image_url": "<image_url>",
-  "wikipedia_url": "<wikipedia_url>"
+  "description": "American football coach",
+  "id": "4cdLogADQpwycpL",
+  "image_url": "https://cdn.particle.pro/url/media/kge/m/012prkxg/b82bbd339278b8b08ea24279bd88117104fe47ee2810df6f8d4e1766485ffc20",
+  "name": "Ryan Day",
+  "person": {
+    "id": "6f4FefbjfX4Nll78K0yAMB"
+  },
+  "slug": "ryan-day",
+  "type": {
+    "name": "Person",
+    "slug": "person"
+  },
+  "wikipedia_url": "https://en.wikipedia.org/wiki/Ryan_Day"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `id` | The unique identifier of the knowledge-graph entity. |
+| `name` | The full display name of the entity. |
+| `slug` | The URL-safe slug string representing the entity. |
+| `description` | A brief text description or professional summary of the entity. |
+| `image_url` | A direct URL to an avatar or representative image of the entity. |
+| `type.name` | The display name of the entity type, such as Person. |
+| `type.slug` | The slug identifier for the entity classification. |
+| `person.id` | The unique identifier of the linked person record, if applicable. |
+| `wikipedia_url` | The full URL to the entity's primary Wikipedia article. |
+
 ### Notes
 
+- The id request parameter accepts either an entity ID, an entity slug (such as apple or ryan-day), or a linked person slug.
+- To find transcript lines where this entity is mentioned, query [particle/podcasts-mentions](/apis/particle/podcasts-mentions).
+- To list podcast episodes where this entity appears or is discussed, pass the entity id to [particle/podcasts-episodes-list](/apis/particle/podcasts-episodes-list).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

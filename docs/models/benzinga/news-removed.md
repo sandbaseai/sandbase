@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/benzinga/news-removed` with the body 
 
 ## Details
 
-Stories Benzinga has withdrawn, flattened to one list from the keyed groups the endpoint answers with. drop every id here from any copy you hold; the feed never carries the story itself.
+This API returns a list of identifiers for Benzinga news stories that have been withdrawn or retracted. It accepts optional pagination parameters (`page`, `pageSize`) and an `updatedSince` timestamp to filter for removals logged after a specific time. Each returned record contains only the story ID and the removal timestamp, without article body or headline content.
 
-### When to use
+### Use cases
 
-Use this when you keep a copy of Benzinga news and need to know which stories have been withdrawn so you can drop them, which Schedule C.10 requires. It never returns story content; for the stories themselves use news/search.
+- Purge retracted articles from local storage to remain compliant with content licensing agreements.
+- Delete withdrawn stories from customer-facing search indexes and news feeds.
+- Filter out retracted articles when training quantitative models or calculating historical news sentiment.
+- Reconcile a local news database after downtime by querying removals that occurred since the last sync timestamp.
 
 ### Request
 
@@ -99,8 +102,19 @@ Real response for the request above, trimmed: lists keep their first item and lo
 ]
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `[].id` | Unique integer identifier of the retracted story that must be dropped from local copies. |
+| `[].updated` | Timestamp indicating when the retraction was recorded, formatted as an RFC 2822 date string with timezone offset. |
+
 ### Notes
 
+- The `updatedSince` parameter expects a UTC Unix timestamp in seconds to return only removals recorded since that time.
+- Pagination is offset-based via `page` and `pageSize` (maximum 1,000), with the total offset (`page` multiplied by `pageSize`) capped at 10,000.
+- The endpoint returns an empty array when no stories have been withdrawn within the requested timeframe.
+- This feed only lists withdrawals and contains no article text; use [benzinga/news-search](/apis/benzinga/news-search) to retrieve story content.
 - Data comes from Benzinga and is returned as the source publishes it.
 
 ### Pricing

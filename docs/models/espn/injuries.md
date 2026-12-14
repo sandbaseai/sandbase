@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "espn/injuries", "league": "mens-college-basketball", "sport": "hockey"}'
+  -d '{"model": "espn/injuries", "league": "nba", "sport": "basketball"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('espn/injuries', {'league': 'mens-college-basketball', 'sport': 'hockey'})
+result = SandBase().run('espn/injuries', {'league': 'nba', 'sport': 'basketball'})
 print(result["outputs"])
 ```
 
@@ -39,8 +39,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("espn/injuries", {
-  "league": "mens-college-basketball",
-  "sport": "hockey"
+  "league": "nba",
+  "sport": "basketball"
 });
 console.log(result.outputs);
 ```
@@ -50,8 +50,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "espn/injuries", sandbase.Params{
-	"league": "mens-college-basketball",
-	"sport": "hockey",
+	"league": "nba",
+	"sport": "basketball",
 })
 ```
 
@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/espn/injuries` with the body above mi
 
 ## Details
 
-NFL, NBA, WNBA, MLB, NHL and college football injury report (who is out, injured reserve, day-to-day, questionable) from `site.api.espn.com/apis/site/v2/sports/{sport}/{league}/injuries` (one keyless request): every team ESPN lists with its injured players, each with athlete_id, name, position, status (Out, Day-To-Day, Questionable, Injured Reserve, IL...), note date, short and long comment, injury type and details when ESPN gives them, and the ESPN player URL, plus the feed timestamp. ESPN omits teams with no injuries from the report (e.g. NHL: 31 of 32 clubs listed), so pass `team` (one or more ESPN team ids or abbreviations, comma-separated, e.g. `MIN,CAR,CBJ` for tonight's clubs): each named team is always returned, a healthy one with an empty list, `count: 0` and a note (one extra request resolves the names against the league's team list; an unknown team is `not_found`). Common abbreviations ESPN does not use resolve for the NBA (WAS, NYK, GSW, UTA, SAS, NOP) and the NFL (WAS, JAC). `status` filters players. Verified for basketball/nba, basketball/wnba, football/nfl, baseball/mlb, hockey/nhl and football/college-football; a league with no listed injuries (offseason, or one ESPN does not report, e.g. soccer) is an empty `teams` list with a `note`. An unknown sport/league, or a league ESPN keeps no injury report for (racing, golf, MMA), is `not_found`.
+Returns current injury reports grouped by team for major sports leagues, including player injury statuses, descriptions, and expected return timelines. It requires the target sport and league slugs, with optional filters for specific team identifiers and injury status types.
 
-### When to use
+### Use cases
 
-Check NHL, NFL, NBA, MLB or WNBA injuries (Out, IR, day-to-day, questionable) before a game, for tonight's clubs, fantasy lineups or betting/props research; feed athlete_id to `player`.
+- Verify player availability and status designations before setting fantasy sports lineups.
+- Evaluate roster health and lineup changes for sports betting and player proposition analysis.
+- Track expected return dates and medical updates for injured athletes across a league.
+- Monitor active injury counts for opposing teams ahead of upcoming scheduled matchups.
 
 ### Request
 
@@ -80,7 +83,7 @@ Check NHL, NFL, NBA, MLB or WNBA injuries (Out, IR, day-to-day, questionable) be
 curl -X POST "https://api.sandbase.ai/v1/api/espn/injuries" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"league": "mens-college-basketball", "sport": "hockey"}'
+  -d '{"league": "nba", "sport": "basketball"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -96,57 +99,57 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "feed_timestamp": "2026-10-14T19:10:49Z",
+  "feed_timestamp": "2026-12-14T15:33:59Z",
   "league": "nba",
   "note": null,
-  "observed_at_ms": 1792005055861,
-  "player_count": 139,
+  "observed_at_ms": 1797262445597,
+  "player_count": 96,
   "season": {
     "display_name": "2026-27",
-    "name": "Preseason",
-    "type": 1,
+    "name": "Regular Season",
+    "type": 2,
     "year": 2027
   },
   "sport": "basketball",
   "status_filter": null,
-  "team_count": 30,
+  "team_count": 29,
   "team_filter": null,
   "teams": [
     {
       "abbreviation": "ATL",
-      "count": 9,
+      "count": 6,
       "display_name": "Atlanta Hawks",
       "injuries": [
         {
-          "athlete_id": "4585618",
+          "athlete_id": "4397020",
           "current_team_id": "1",
-          "date": "2026-10-12T21:36Z",
+          "date": "2026-12-14T00:11Z",
           "details": {
-            "detail": "Tendinitis",
+            "detail": "Sprain",
             "fantasy_status": "GTD",
-            "location": "Leg",
-            "return_date": "2026-10-16",
+            "location": "Arm",
+            "return_date": "2026-12-14",
             "side": "Left"
           },
-          "display_name": "Keshon Gilbert",
-          "first_name": "Keshon",
-          "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4585618.png",
-          "injury_id": "534140",
-          "injury_type": "Knee",
-          "last_name": "Gilbert",
-          "long_comment": "Gilbert continues to deal with patella tendinitis. His last chance to appear this preseason is Friday against the Mavericks.",
+          "display_name": "Luguentz Dort",
+          "first_name": "Luguentz",
+          "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4397020.png",
+          "injury_id": "543454",
+          "injury_type": "Shoulder",
+          "last_name": "Dort",
+          "long_comment": "Dort has missed the previous two games due to an AC joint sprain in his left shoulder. On Dec. 7, Atlanta stated he would be re-evaluated in seven to 10 days...",
           "position": "G",
           "position_name": "Guard",
-          "short_comment": "Gilbert (knee) won't play in Monday's preseason game against the Thunder, per Brad Rowland of the Locked On Podcast Network.",
-          "short_name": "K. Gilbert",
-          "status": "Day-To-Day",
-          "status_abbreviation": "DD",
-          "status_code": "INJURY_STATUS_DAYTODAY",
-          "url": "https://www.espn.com/nba/player/_/id/4585618/keshon-gilbert"
+          "short_comment": "Dort (shoulder) is listed as questionable for Monday's game against the Suns.",
+          "short_name": "L. Dort",
+          "status": "Out",
+          "status_abbreviation": "O",
+          "status_code": "INJURY_STATUS_OUT",
+          "url": "https://www.espn.com/nba/player/_/id/4397020/luguentz-dort"
         }
       ],
       "note": null,
@@ -158,8 +161,25 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `feed_timestamp` | ISO 8601 timestamp indicating when the injury report feed was generated. |
+| `player_count` | Total count of injured players across all returned teams. |
+| `teams[].team_id` | Unique ESPN identifier string for the team. |
+| `teams[].count` | Number of players currently listed on the injury report for this team. |
+| `teams[].injuries[].athlete_id` | Unique ESPN identifier string for the injured athlete. |
+| `teams[].injuries[].status` | Current playing status designation, such as Out, Day-To-Day, or Questionable. |
+| `teams[].injuries[].details.return_date` | Target return date for the athlete formatted as YYYY-MM-DD. |
+| `teams[].injuries[].injury_type` | Body part affected or general reason for the absence, such as Shoulder, Ankle, or Rest. |
+| `teams[].injuries[].short_comment` | Brief summary of the injury report and game availability status. |
+
 ### Notes
 
+- Supported combinations include basketball/nba, basketball/wnba, football/nfl, baseball/mlb, hockey/nhl, and football/college-football; unsupported leagues or off-season periods return an empty list or not_found.
+- Teams with no injuries are excluded by default, but querying specific teams via the team parameter guarantees they appear in the output with an empty injury list and a count of 0.
+- You can use the returned athlete_id to look up detailed player profiles and career stats via [espn/player](/apis/espn/player) or check full club details with [espn/team](/apis/espn/team).
 - Data comes from ESPN and is returned as the source publishes it.
 
 ### Pricing

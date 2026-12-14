@@ -546,7 +546,6 @@ cme-group/futures-settlements,api,CME Group,formula,,,,0.01,0.01,,sync,POST /v1/
 cme-group/futures-volume,api,CME Group,formula,,,,0.01,0.01,,sync,POST /v1/run
 cme-group/product-search,api,CME Group,formula,,,,0.01,0.01,,sync,POST /v1/run
 cme-group/sofr-rates,api,CME Group,formula,,,,0.01,0.01,,sync,POST /v1/run
-cme-group/trading-hours-by-product,api,CME Group,formula,,,,0.01,0.01,,sync,POST /v1/run
 cme-group/trading-hours-holidays,api,CME Group,formula,,,,0.01,0.01,,sync,POST /v1/run
 cme-group/trading-hours-search,api,CME Group,formula,,,,0.01,0.01,,sync,POST /v1/run
 cn-social/search,api,China Social Media,per_call,0.028571,,,,,,sync,POST /v1/run
@@ -777,7 +776,7 @@ discogs/label,api,Discogs,formula,,,,0.01,0.01,,sync,POST /v1/run
 discogs/label-releases,api,Discogs,formula,,,,0.01,0.01,,sync,POST /v1/run
 discogs/master,api,Discogs,formula,,,,0.01,0.01,,sync,POST /v1/run
 discogs/release,api,Discogs,formula,,,,0.01,0.01,,sync,POST /v1/run
-discogs/search,api,Discogs,per_call,0.01,,,,,,sync,POST /v1/run
+discogs/search,api,Discogs,formula,,,,0.01,0.01,,sync,POST /v1/run
 doi/metadata,api,DOI,formula,,,,0.01,0.01,,sync,POST /v1/run
 doi/monthly-statistics,api,DOI,formula,,,,0.01,0.01,,sync,POST /v1/run
 doi/prefix,api,DOI,formula,,,,0.01,0.01,,sync,POST /v1/run
@@ -1158,9 +1157,9 @@ eodhd/corporate-actions-dividends,api,EODHD,formula,,,,0.2,0.2,,sync,POST /v1/ru
 eodhd/corporate-actions-splits,api,EODHD,formula,,,,0.2,0.2,,sync,POST /v1/run
 eodhd/exchanges-list,api,EODHD,formula,,,,0.2,0.2,,sync,POST /v1/run
 eodhd/exchanges-symbols,api,EODHD,formula,,,,0.2,0.2,,sync,POST /v1/run
-eodhd/fundamentals-company,api,EODHD,per_call,0.2,,,,,,sync,POST /v1/run
-eodhd/prices-eod,api,EODHD,per_call,0.2,,,,,,sync,POST /v1/run
-eodhd/symbols-search,api,EODHD,per_call,0.2,,,,,,sync,POST /v1/run
+eodhd/fundamentals-company,api,EODHD,formula,,,,0.2,0.2,,sync,POST /v1/run
+eodhd/prices-eod,api,EODHD,formula,,,,0.2,0.2,,sync,POST /v1/run
+eodhd/symbols-search,api,EODHD,formula,,,,0.2,0.2,,sync,POST /v1/run
 epic-games/browse-discounted-games,api,Epic Games Store,per_call,0.03,,,,,,sync,POST /v1/run
 epic-games/browse-games,api,Epic Games Store,per_call,0.03,,,,,,sync,POST /v1/run
 epic-games/discover-something-new,api,Epic Games Store,per_call,0.03,,,,,,sync,POST /v1/run
@@ -1335,9 +1334,9 @@ firecrawl/batch/scrape,api,Firecrawl,formula,,,,0.0075,0.0075,,async,POST /v1/ru
 firecrawl/crawl,api,Firecrawl,formula,,,,0.0075,0.0075,,async,POST /v1/run
 firecrawl/map,api,Firecrawl,per_call,0.0075,,,,,,sync,POST /v1/run
 firecrawl/maps-directions,api,Firecrawl,formula,,,,0.01,0.01,,sync,POST /v1/run
-firecrawl/maps-rating-trend,api,Firecrawl,per_call,0.01,,,,,,sync,POST /v1/run
-firecrawl/maps-reviews,api,Firecrawl,per_call,0.02,,,,,,sync,POST /v1/run
-firecrawl/maps-search,api,Firecrawl,per_call,0.02,,,,,,sync,POST /v1/run
+firecrawl/maps-rating-trend,api,Firecrawl,formula,,,,0.01,0.01,,sync,POST /v1/run
+firecrawl/maps-reviews,api,Firecrawl,formula,,,,0.02,0.02,,sync,POST /v1/run
+firecrawl/maps-search,api,Firecrawl,formula,,,,0.02,0.02,,sync,POST /v1/run
 firecrawl/scrape,api,Firecrawl,per_call,0.0075,,,,,,sync,POST /v1/run
 firecrawl/search,api,Firecrawl,per_call,0.015,,,,,,sync,POST /v1/run
 firecrawl/trends-interest-by-region,api,Firecrawl,formula,,,,0.01,0.01,,sync,POST /v1/run
@@ -1371,14 +1370,11 @@ fiscal-ai/financials-income-statement,api,Fiscal.ai,formula,,,,0.002,0.002,,sync
 fiscal-ai/financials-income-statement-as-reported,api,Fiscal.ai,formula,,,,0.06,0.06,,sync,POST /v1/run
 fiscal-ai/fund-letters-companies,api,Fiscal.ai,formula,,,,0.03,0.03,,sync,POST /v1/run
 fiscal-ai/fund-letters-company,api,Fiscal.ai,formula,,,,0.03,0.03,,sync,POST /v1/run
-fiscal-ai/fund-letters-detail,api,Fiscal.ai,formula,,,,0.03,0.03,,sync,POST /v1/run
-fiscal-ai/fund-letters-investor,api,Fiscal.ai,formula,,,,0.03,0.03,,sync,POST /v1/run
 fiscal-ai/fund-letters-investors,api,Fiscal.ai,formula,,,,0.03,0.03,,sync,POST /v1/run
 fiscal-ai/fund-letters-list,api,Fiscal.ai,formula,,,,0.03,0.03,,sync,POST /v1/run
 fiscal-ai/metrics-ratios-list,api,Fiscal.ai,formula,,,,0.001,0.001,,sync,POST /v1/run
 fiscal-ai/metrics-standardized,api,Fiscal.ai,formula,,,,0.001,0.001,,sync,POST /v1/run
 fiscal-ai/metrics-standardized-by-template,api,Fiscal.ai,formula,,,,0.001,0.001,,sync,POST /v1/run
-fiscal-ai/ownership-holder-holdings,api,Fiscal.ai,formula,,,,0.03,0.03,,sync,POST /v1/run
 fiscal-ai/ownership-holders-list,api,Fiscal.ai,formula,,,,0.001,0.001,,sync,POST /v1/run
 fiscal-ai/ownership-insider-holders,api,Fiscal.ai,formula,,,,0.03,0.03,,sync,POST /v1/run
 fiscal-ai/ownership-insider-transactions,api,Fiscal.ai,formula,,,,0.03,0.03,,sync,POST /v1/run
@@ -1386,7 +1382,6 @@ fiscal-ai/ownership-institutional-holders,api,Fiscal.ai,formula,,,,0.03,0.03,,sy
 fiscal-ai/prices-daily,api,Fiscal.ai,formula,,,,0.002,0.002,,sync,POST /v1/run
 fiscal-ai/prices-intraday,api,Fiscal.ai,formula,,,,0.03,0.03,,sync,POST /v1/run
 fiscal-ai/prices-splits,api,Fiscal.ai,formula,,,,0.03,0.03,,sync,POST /v1/run
-fiscal-ai/ratios-daily,api,Fiscal.ai,formula,,,,0.03,0.03,,sync,POST /v1/run
 fiscal-ai/ratios-series,api,Fiscal.ai,formula,,,,0.03,0.03,,sync,POST /v1/run
 flightradar24/flights,api,Flightradar24,per_call,0.01,,,,,,sync,POST /v1/run
 foreplay/ad-search,api,Foreplay,usage_based,,,,0.0525,0.0525,,sync,POST /v1/run
@@ -1666,7 +1661,6 @@ home-depot/search,api,Home Depot,per_call,0.015,,,,,,async,POST /v1/run
 homes-com/search,api,Homes.com,per_call,0.00015,,,,,,async,POST /v1/run
 house-clerk/member,api,U.S. House Clerk,formula,,,,0.01,0.01,,sync,POST /v1/run
 house-clerk/member-vote,api,U.S. House Clerk,formula,,,,0.01,0.01,,sync,POST /v1/run
-house-clerk/member-votes,api,U.S. House Clerk,formula,,,,0.01,0.01,,sync,POST /v1/run
 house-clerk/members,api,U.S. House Clerk,formula,,,,0.01,0.01,,sync,POST /v1/run
 house-clerk/vote,api,U.S. House Clerk,formula,,,,0.01,0.01,,sync,POST /v1/run
 house-clerk/votes,api,U.S. House Clerk,formula,,,,0.01,0.01,,sync,POST /v1/run
@@ -1741,7 +1735,6 @@ influencers-club/dictionary-audience-brand-names,api,Influencers.club,formula,,,
 influencers-club/dictionary-audience-interests,api,Influencers.club,formula,,,,0.001,0.001,,sync,POST /v1/run
 influencers-club/dictionary-audience-locations,api,Influencers.club,formula,,,,0.001,0.001,,sync,POST /v1/run
 influencers-club/dictionary-brands,api,Influencers.club,formula,,,,0.001,0.001,,sync,POST /v1/run
-influencers-club/dictionary-games,api,Influencers.club,formula,,,,0.001,0.001,,sync,POST /v1/run
 influencers-club/dictionary-languages,api,Influencers.club,formula,,,,0.001,0.001,,sync,POST /v1/run
 influencers-club/dictionary-locations,api,Influencers.club,formula,,,,0.001,0.001,,sync,POST /v1/run
 influencers-club/dictionary-niche,api,Influencers.club,formula,,,,0.001,0.001,,sync,POST /v1/run
@@ -2002,6 +1995,8 @@ kwaivgi/kling-video/v3/standard/image-to-video,video,KwaiVGI,formula,,,,0.252,1.
 kwaivgi/kling-video/v3/standard/motion-control,video,KwaiVGI,formula,,,,0.63,0.63,,async,POST /v1/run
 kwaivgi/kling-video/v3/standard/text-to-video,video,KwaiVGI,formula,,,,0.252,1.008,,async,POST /v1/run
 kwaivgi/kling-video/v4,video,KwaiVGI,formula,,,,1.175,1.175,,async,POST /v1/run
+kwaivgi/kling-video/v4.5-preview/image-to-video,video,KwaiVGI,formula,,,,0.471,12.69,,async,POST /v1/run
+kwaivgi/kling-video/v4.5-preview/text-to-video,video,KwaiVGI,formula,,,,0.471,12.69,,async,POST /v1/run
 kwaivgi/kling-video/v4/flash/image-to-video,video,KwaiVGI,formula,,,,0.282,1.88,,async,POST /v1/run
 kwaivgi/kling-video/v4/flash/reference-to-video,video,KwaiVGI,formula,,,,0.47,0.47,,async,POST /v1/run
 kwaivgi/kling-video/v4/flash/text-to-video,video,KwaiVGI,formula,,,,0.282,1.88,,async,POST /v1/run
@@ -2480,8 +2475,6 @@ particle/people-guests-trending,api,Particle,formula,,,,0.05,0.05,,sync,POST /v1
 particle/people-profile,api,Particle,formula,,,,0.01,0.01,,sync,POST /v1/run
 particle/people-show-guests,api,Particle,formula,,,,0.03,0.03,,sync,POST /v1/run
 particle/people-show-recommended-guests,api,Particle,formula,,,,0.05,0.05,,sync,POST /v1/run
-particle/podcasts-clip,api,Particle,formula,,,,0.03,0.03,,sync,POST /v1/run
-particle/podcasts-clip-transcript,api,Particle,formula,,,,0.03,0.03,,sync,POST /v1/run
 particle/podcasts-clips,api,Particle,formula,,,,0.03,0.03,,sync,POST /v1/run
 particle/podcasts-episode,api,Particle,formula,,,,0.01,0.01,,sync,POST /v1/run
 particle/podcasts-episode-clips,api,Particle,formula,,,,0.01,0.01,,sync,POST /v1/run
@@ -2503,8 +2496,6 @@ particle/podcasts-publisher,api,Particle,formula,,,,0.03,0.03,,sync,POST /v1/run
 particle/podcasts-publisher-shows,api,Particle,formula,,,,0.03,0.03,,sync,POST /v1/run
 particle/podcasts-publishers,api,Particle,formula,,,,0.03,0.03,,sync,POST /v1/run
 particle/podcasts-search,api,Particle,formula,,,,0.01,0.01,,sync,POST /v1/run
-particle/podcasts-segment,api,Particle,formula,,,,0.01,0.01,,sync,POST /v1/run
-particle/podcasts-segment-transcript,api,Particle,formula,,,,0.03,0.03,,sync,POST /v1/run
 particle/podcasts-segments,api,Particle,formula,,,,0.01,0.01,,sync,POST /v1/run
 particle/podcasts-show,api,Particle,formula,,,,0.01,0.01,,sync,POST /v1/run
 particle/podcasts-show-episodes,api,Particle,formula,,,,0.03,0.03,,sync,POST /v1/run
@@ -2739,7 +2730,6 @@ scholar/search-scholar,api,Scholar,per_call,0.0036,,,,,,sync,POST /v1/run
 scholar/search-web,api,Scholar,per_call,0.0036,,,,,,sync,POST /v1/run
 scrapecreators/bluesky-post,api,ScrapeCreators,formula,,,,0.002,0.002,,sync,POST /v1/run
 scrapecreators/bluesky-user-posts,api,ScrapeCreators,formula,,,,0.002,0.002,,sync,POST /v1/run
-scrapecreators/facebook-comment-replies,api,ScrapeCreators,formula,,,,0.002,0.002,,sync,POST /v1/run
 scrapecreators/facebook-group-posts,api,ScrapeCreators,formula,,,,0.002,0.002,,sync,POST /v1/run
 scrapecreators/facebook-post,api,ScrapeCreators,formula,,,,0.002,0.002,,sync,POST /v1/run
 scrapecreators/facebook-post-comments,api,ScrapeCreators,formula,,,,0.002,0.002,,sync,POST /v1/run
@@ -2752,7 +2742,6 @@ scrapecreators/instagram-search-reels,api,ScrapeCreators,formula,,,,0.002,0.002,
 scrapecreators/instagram-user-posts,api,ScrapeCreators,formula,,,,0.002,0.002,,sync,POST /v1/run
 scrapecreators/instagram-user-reels,api,ScrapeCreators,formula,,,,0.002,0.002,,sync,POST /v1/run
 scrapecreators/linkedin-company-posts,api,ScrapeCreators,formula,,,,0.002,0.002,,sync,POST /v1/run
-scrapecreators/linkedin-post,api,ScrapeCreators,formula,,,,0.002,0.002,,sync,POST /v1/run
 scrapecreators/linkedin-search-posts,api,ScrapeCreators,formula,,,,0.002,0.002,,sync,POST /v1/run
 scrapecreators/pinterest-board,api,ScrapeCreators,formula,,,,0.002,0.002,,sync,POST /v1/run
 scrapecreators/pinterest-pin,api,ScrapeCreators,formula,,,,0.002,0.002,,sync,POST /v1/run
@@ -2767,13 +2756,10 @@ scrapecreators/tiktok-search-videos,api,ScrapeCreators,formula,,,,0.002,0.002,,s
 scrapecreators/tiktok-user-videos,api,ScrapeCreators,formula,,,,0.002,0.002,,sync,POST /v1/run
 scrapecreators/tiktok-video,api,ScrapeCreators,formula,,,,0.002,0.002,,sync,POST /v1/run
 scrapecreators/tiktok-video-comments,api,ScrapeCreators,formula,,,,0.002,0.002,,sync,POST /v1/run
-scrapecreators/truthsocial-post,api,ScrapeCreators,formula,,,,0.002,0.002,,sync,POST /v1/run
 scrapecreators/truthsocial-user-posts,api,ScrapeCreators,formula,,,,0.002,0.002,,sync,POST /v1/run
-scrapecreators/x-community-posts,api,ScrapeCreators,formula,,,,0.002,0.002,,sync,POST /v1/run
 scrapecreators/x-post,api,ScrapeCreators,formula,,,,0.002,0.002,,sync,POST /v1/run
 scrapecreators/x-user-posts,api,ScrapeCreators,formula,,,,0.002,0.002,,sync,POST /v1/run
 scrapecreators/youtube-channel-videos,api,ScrapeCreators,formula,,,,0.002,0.002,,sync,POST /v1/run
-scrapecreators/youtube-community-post,api,ScrapeCreators,formula,,,,0.002,0.002,,sync,POST /v1/run
 scrapecreators/youtube-community-posts,api,ScrapeCreators,formula,,,,0.002,0.002,,sync,POST /v1/run
 scrapecreators/youtube-search,api,ScrapeCreators,formula,,,,0.002,0.002,,sync,POST /v1/run
 scrapecreators/youtube-video,api,ScrapeCreators,formula,,,,0.002,0.002,,sync,POST /v1/run
@@ -3559,9 +3545,9 @@ whole-foods/product,api,Whole Foods Market,per_call,0.00015,,,,,,async,POST /v1/
 whole-foods/search,api,Whole Foods Market,per_call,0.00015,,,,,,async,POST /v1/run
 wikipedia/reference-languages,api,Wikipedia,formula,,,,0.001,0.001,,sync,POST /v1/run
 wikipedia/reference-projects,api,Wikipedia,formula,,,,0.001,0.001,,sync,POST /v1/run
-wikipedia/wikidata-item,api,Wikipedia,per_call,0.002,,,,,,sync,POST /v1/run
-wikipedia/wikidata-labels,api,Wikipedia,per_call,0.002,,,,,,sync,POST /v1/run
-wikipedia/wikidata-property,api,Wikipedia,per_call,0.002,,,,,,sync,POST /v1/run
+wikipedia/wikidata-item,api,Wikipedia,formula,,,,0.002,0.002,,sync,POST /v1/run
+wikipedia/wikidata-labels,api,Wikipedia,formula,,,,0.002,0.002,,sync,POST /v1/run
+wikipedia/wikidata-property,api,Wikipedia,formula,,,,0.002,0.002,,sync,POST /v1/run
 wipo/get-coverage,api,WIPO,formula,,,,0.01,0.01,,sync,POST /v1/run
 wipo/get-database-stats,api,WIPO,formula,,,,0.01,0.01,,sync,POST /v1/run
 wipo/get-trademark,api,WIPO,formula,,,,0.01,0.01,,sync,POST /v1/run

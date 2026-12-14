@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/justwatch/title-detail` with the body
 
 ## Details
 
-Full record for a movie, show or season: titles, description, release date, runtime, age certification, production countries, genres, IMDb/TMDB/Wikidata ids, ratings, cast and directors, poster, backdrops, trailers, seasons (for shows), upcoming releases, streaming-chart rank, and the best offers for one country.
+This API retrieves full metadata, external identifiers, media assets, and regional streaming offers for a single movie, TV show, or season. Requests require either a JustWatch title ID (`title_id`) or a JustWatch web page URL (`url`). Optional parameters allow filtering offers by country code and localizing text fields into specific languages.
 
-### When to use
+### Use cases
 
-After search_titles, or with a pasted justwatch.com URL. For offers in several countries use title_offers; for episodes use season_episodes with a season id from `seasons`.
+- Displaying comprehensive media detail pages with synopses, cast lists, trailers, and ratings.
+- Mapping JustWatch records to external databases using IMDb, TMDB, or Wikidata identifiers.
+- Checking localized streaming, rental, and purchase availability for a title within a specific country.
+- Extracting season metadata for a show to prepare for episode-level lookups.
 
 ### Request
 
@@ -74,7 +77,7 @@ After search_titles, or with a pasted justwatch.com URL. For offers in several c
 curl -X POST "https://api.sandbase.ai/v1/api/justwatch/title-detail" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"title_id": "tm92641"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -90,137 +93,122 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "age_certification": "TV-MA",
+  "age_certification": "TV-14",
   "backdrop_urls": [
-    "https://images.justwatch.com/backdrop/272750278/s1920/slow-horses.jpg"
+    "https://images.justwatch.com/backdrop/275196554/s1920/inception.jpg"
   ],
   "clips": [
     {
-      "external_id": "O9ZJChzPn0U",
-      "name": "Slow Horses — Official Trailer | Apple TV",
+      "external_id": "YoHD9XEInc0",
+      "name": "Inception (2010) Official Trailer #1 - Christopher Nolan Movie HD",
       "provider": "YOUTUBE",
-      "url": "https://www.youtube.com/watch?v=O9ZJChzPn0U"
+      "url": "https://www.youtube.com/watch?v=YoHD9XEInc0"
     }
   ],
   "country": "US",
   "credits": [
     {
       "character_name": "",
-      "name": "Adam Randall",
-      "person_id": 248792,
+      "name": "Christopher Nolan",
+      "person_id": 1725,
       "role": "DIRECTOR"
     }
   ],
   "external_ids": {
-    "imdb_id": "tt33097212",
-    "tmdb_id": "95480",
-    "wikidata_id": "Q104880809"
+    "imdb_id": "tt1375666",
+    "tmdb_id": "27205",
+    "wikidata_id": "Q25188"
   },
-  "full_path": "/us/tv-show/slow-horses",
+  "full_path": "/us/movie/inception",
   "genres": [
     {
-      "name": "Crime",
-      "short_name": "crm"
+      "name": "Mystery & Thriller",
+      "short_name": "trl"
     }
   ],
-  "id": "ts131317",
+  "id": "tm92641",
   "language": "en",
-  "max_offer_updated_at": "2026-10-02T21:54:30.254098Z",
-  "object_id": 131317,
-  "object_type": "SHOW",
-  "observed_at_ms": 1790980294315,
-  "offer_count": 8,
+  "max_offer_updated_at": "2026-12-14T14:33:09.430931Z",
+  "object_id": 92641,
+  "object_type": "MOVIE",
+  "observed_at_ms": 1797263010902,
+  "offer_count": 30,
   "offers": [
     {
-      "available_from": "2026-09-30T00:00:00Z",
+      "available_from": null,
       "available_to": null,
       "country": "US",
       "currency": "USD",
-      "date_created": "2026-09-30",
-      "element_count": 6,
-      "id": "b2Z8dHMxMzEzMTc6VVM6YXRwOmZsYXRyYXRlOjRr",
-      "monetization_type": "FLATRATE",
-      "presentation_type": "_4K",
+      "date_created": "2026-12-01",
+      "element_count": 0,
+      "id": "b2Z8dG05MjY0MTpVUzp2aXg6YWRzOmhk",
+      "monetization_type": "ADS",
+      "presentation_type": "HD",
       "provider": {
-        "clear_name": "Apple TV",
-        "icon_url": "https://images.justwatch.com/icon/338367329/s100/appletvplus.jpeg",
-        "package_id": 350,
-        "short_name": "atp",
-        "slug": "apple-tv-plus",
-        "technical_name": "appletvplus"
+        "clear_name": "VIX ",
+        "icon_url": "https://images.justwatch.com/icon/306191612/s100/vixtv.jpeg",
+        "package_id": 457,
+        "short_name": "vix",
+        "slug": "vix",
+        "technical_name": "vixtv"
       },
       "retail_price": null,
       "retail_price_value": null,
-      "url": "https://tv.apple.com/us/episode/failures-contagious/umc.cmc.72legmwolm5ytctyq637r6x0?at=1000l3V2&ct=app_tvplus&itscg=30200&itsct=justwatch_tv&playableId=tvs...."
+      "url": "https://vix.com/es-es/detail/video-4943327"
     }
   ],
-  "original_release_date": "2022-04-01",
-  "original_release_year": 2022,
-  "original_title": "Slow Horses",
-  "poster_url": "https://images.justwatch.com/poster/349310634/s332/slow-horses.jpg",
+  "original_release_date": "2010-07-14",
+  "original_release_year": 2010,
+  "original_title": "Inception",
+  "poster_url": "https://images.justwatch.com/poster/302449148/s332/inception.jpg",
   "production_countries": [
     "GB"
   ],
-  "runtime": 46,
+  "runtime": 148,
   "scoring": {
-    "imdb_score": 8.4,
-    "imdb_votes": 160037,
-    "jw_rating": 0.947973375419,
-    "tmdb_popularity": 211.5623,
-    "tmdb_score": 8,
-    "tomato_meter": 98
+    "imdb_score": 8.8,
+    "imdb_votes": 2897682,
+    "jw_rating": 0.970493539134,
+    "tmdb_popularity": 58.7796,
+    "tmdb_score": 8.373,
+    "tomato_meter": 86
   },
   "season_number": null,
-  "seasons": [
-    {
-      "full_path": "/us/tv-show/slow-horses/season-6",
-      "id": "tss469359",
-      "is_released": true,
-      "offer_count": 4,
-      "season_number": 6,
-      "title": "Season 6",
-      "total_episode_count": 7,
-      "url": "https://www.justwatch.com/us/tv-show/slow-horses/season-6"
-    }
-  ],
-  "short_description": "Follow a dysfunctional team of MI5 agents—and their obnoxious boss, the notorious Jackson Lamb—as they navigate the espionage world's smoke and mirrors to de...",
+  "seasons": [],
+  "short_description": "A thief who steals corporate secrets through the use of dream-sharing technology is given the inverse task of planting an idea into the mind of a CEO, but hi...",
   "show": null,
-  "streaming_chart": {
-    "days_in_top10": 190,
-    "days_in_top100": 1056,
-    "days_in_top1000": 1663,
-    "days_in_top3": 53,
-    "rank": 4,
-    "top_rank": 1,
-    "trend": "DOWN",
-    "trend_difference": -1,
-    "updated_at": "2026-10-02T21:17:29.342Z"
-  },
-  "title": "Slow Horses",
+  "streaming_chart": null,
+  "title": "Inception",
   "total_episode_count": null,
-  "total_season_count": 6,
-  "upcoming_releases": [
-    {
-      "label": "DATE",
-      "provider": {
-        "clear_name": "Apple TV",
-        "package_id": 350,
-        "short_name": "atp"
-      },
-      "release_date": "2026-10-07",
-      "release_type": "DIGITAL"
-    }
-  ],
-  "url": "https://www.justwatch.com/us/tv-show/slow-horses"
+  "total_season_count": null,
+  "upcoming_releases": [],
+  "url": "https://www.justwatch.com/us/movie/inception"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `id` | Unique JustWatch identifier formatted with a prefix indicating content type (`tm` for movie, `ts` for show, `tss` for season) followed by an integer. |
+| `runtime` | Total duration of the title expressed in minutes. |
+| `external_ids.imdb_id` | Standard IMDb title identifier prefixed with `tt`. |
+| `credits[].role` | Production role of the credited person, such as `DIRECTOR` or `ACTOR`. |
+| `scoring.imdb_score` | Average user rating score on IMDb on a 10-point scale. |
+| `offers[].monetization_type` | Access model for the streaming offer, such as `ADS`, `RENT`, `BUY`, `FLATRATE`, or `CINEMA`. |
+| `offers[].retail_price_value` | Numerical price to access the offer in the currency specified by `offers[].currency`. |
+| `clips[].url` | Direct URL to a video clip or trailer hosted on a third-party platform like YouTube. |
+
 ### Notes
 
+- Titles can be queried by `title_id` matching `^(tm|ts|tss)[0-9]{1,12}$` or via a direct JustWatch path using the `url` parameter.
+- The `offers` array only contains purchasing and streaming options for the single country specified in the `country` parameter (defaults to the country encoded in the URL or US).
+- To retrieve availability across multiple regions, use [justwatch/title-offers](/apis/justwatch/title-offers).
+- For series content, individual episode details are not returned here; use season IDs from the `seasons` array with [justwatch/season-episodes](/apis/justwatch/season-episodes).
 - Data comes from JustWatch and is returned as the source publishes it.
 
 ### Pricing

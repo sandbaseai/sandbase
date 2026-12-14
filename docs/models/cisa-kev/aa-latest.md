@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/cisa-kev/aa-latest` with the body abo
 
 ## Details
 
-The newest CISA cybersecurity advisories (AA-, from the advisories RSS feed, about the last 10) or alerts (the alerts feed, about the last 30) with alert code, title, URL, publication time in UTC, executive summary, CVEs, CWEs, ATT&CK technique ids and STIX indicator links read from each item's full text. Not ICS advisories: ICSA-/ICSMA- ids are ics_advisory. What it adds over nvd-nist-gov, osv-dev and KEV: the threat context (actors, TTPs, IOCs, mitigations) CISA and its partners post about exploitation, not vulnerability records.
+This API retrieves the latest CISA cybersecurity advisories and alerts along with extracted threat intelligence context such as CVEs, CWEs, MITRE ATT&CK technique IDs, and STIX indicator file links. It accepts optional filtering parameters to specify the advisory type and the number of records to return. Requests can be sent with an empty body to fetch the default set of recent advisories.
 
-### When to use
+### Use cases
 
-What did CISA post this week or this month: the latest joint advisories or alerts, with their CVEs.
+- Track recently published CISA joint cybersecurity advisories and alerts to assess emerging active threats.
+- Extract associated CVEs and CWEs from new advisories to prioritize patch management across enterprise assets.
+- Collect MITRE ATT&CK techniques linked to current threat campaigns to update detection rules and hunt profiles.
+- Retrieve direct URLs to STIX XML and JSON packages to ingest machine-readable indicators of compromise into security platforms.
 
 ### Request
 
@@ -122,8 +125,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of advisory items returned in the current response. |
+| `kind` | The classification kind of the feed queried, such as cybersecurity_advisory. |
+| `observed_at_ms` | Unix millisecond timestamp recording when the data feed was observed. |
+| `results[].id` | The official CISA advisory or alert identifier, such as AA26-293A. |
+| `results[].published` | The publication date and time formatted as an ISO 8601 UTC timestamp. |
+| `results[].cves[]` | Common Vulnerabilities and Exposures identifiers referenced in the advisory. |
+| `results[].mitre_attack_techniques[]` | MITRE ATT&CK technique identifiers linked to adversary behavior in the advisory. |
+| `results[].stix_files[].url` | The download URL for machine-readable STIX indicator files. |
+| `results[].url` | The web URL to the full published advisory page on the CISA website. |
+| `source_url` | The origin RSS feed URL from which the advisory metadata was ingested. |
+
 ### Notes
 
+- The `kind` parameter defaults to `cybersecurity_advisory`, and `limit` defaults to 5.
+- Fields such as `cves`, `cwes`, and `stix_files` may be empty arrays if the published notice does not reference specific vulnerability IDs or packaged threat files.
+- This endpoint does not include industrial control system alerts; for operational technology notices, use [cisa-kev/ics-latest](/apis/cisa-kev/ics-latest).
+- To retrieve detailed content for a single advisory ID, use [cisa-kev/aa-advisory](/apis/cisa-kev/aa-advisory).
 - Data comes from CISA KEV and is returned as the source publishes it.
 
 ### Pricing

@@ -71,11 +71,14 @@ Same call via the path form: `POST /v1/api/kickstarter/search-projects` with the
 
 ## Details
 
-Search or browse Kickstarter projects through the public discover catalogue (GET /discover/advanced?format=json, or /discover/tags/{tag}?format=json when `tag` is given): free text, category, location (woe_id), state, staff picks, funding and goal buckets, six sorts; 12 project cards per page with funding progress (goal, pledged, percent_funded, backers_count, deadline), creator, category and location. `magic` sort is a seeded shuffle: the first page returns `seed`, pass it (or `next_cursor`) to keep pages consistent. An unknown term yields `total_hits: 0` and an empty `projects` array.
+This endpoint queries and browses the Kickstarter discover catalog, returning lists of project summary cards with funding progress, category, location, and creator details. It accepts search parameters such as free text, numeric category IDs, WOE location IDs, funding states, and target buckets. Results are delivered in pages of 12 items, with support for stable seeded pagination.
 
-### When to use
+### Use cases
 
-Discover projects before fetching one with get_project. Use list_categories for category ids and search_locations for woe_ids.
+- Search for active crowdfunding campaigns using specific keywords and categories.
+- Filter projects by funding progress to locate recently launched or nearly funded campaigns.
+- Browse collections curated by staff picks or specific community tags.
+- Find project IDs and slugs within a specific geographic location before fetching full campaign details.
 
 ### Request
 
@@ -204,8 +207,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `total_hits` | Total number of Kickstarter projects matching the search criteria across all pages. |
+| `next_cursor` | Pagination cursor combining the random shuffle seed and the next page number in seed:page format. |
+| `projects[].id` | Unique numeric identifier for the Kickstarter project. |
+| `projects[].goal` | Funding target amount denominated in the project's native currency. |
+| `projects[].pledged` | Total amount pledged so far in the project's native currency. |
+| `projects[].percent_funded` | Calculated percentage of the funding goal reached, which can exceed 100. |
+| `projects[].backers_count` | Total number of individual backers who have supported the project. |
+| `projects[].deadline` | Unix timestamp in seconds representing when the campaign ends. |
+| `projects[].state` | Current funding state of the project, such as 'live' or 'successful'. |
+| `projects[].creator.name` | Display name of the individual or organization running the campaign. |
+
 ### Notes
 
+- Category IDs can be resolved using [kickstarter/list-categories](/apis/kickstarter/list-categories), and location identifiers require a WOE ID from [kickstarter/search-locations](/apis/kickstarter/search-locations).
+- Each page returns up to 12 projects; requests past roughly page 200 return a 404 response.
+- When sorting by 'magic', use the returned `seed` or `next_cursor` on subsequent requests to keep project ordering consistent.
+- Unknown search terms or queries with no matches return `total_hits: 0` and an empty `projects` array.
 - Data comes from Kickstarter and is returned as the source publishes it.
 
 ### Pricing

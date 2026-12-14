@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "coinbase-exchange/get-ticker", "product_id": "BASE-QUOTE"}'
+  -d '{"model": "coinbase-exchange/get-ticker", "product_id": "BTC-USD"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('coinbase-exchange/get-ticker', {'product_id': 'BASE-QUOTE'})
+result = SandBase().run('coinbase-exchange/get-ticker', {'product_id': 'BTC-USD'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("coinbase-exchange/get-ticker", {
-  "product_id": "BASE-QUOTE"
+  "product_id": "BTC-USD"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "coinbase-exchange/get-ticker", sandbase.Params{
-	"product_id": "BASE-QUOTE",
+	"product_id": "BTC-USD",
 })
 ```
 
@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/coinbase-exchange/get-ticker` with th
 
 ## Details
 
-Market snapshot for one trading pair: last trade price, size, id and time, best bid and ask and 24h volume (`GET /products/{product_id}/ticker`) together with the 24h/30d statistics (`GET /products/{product_id}/stats`: open, high, low, last, volume). Prices and sizes are decimal strings in the pair's quote and base currency.
+This endpoint returns a market snapshot and historical statistics for a single trading pair, including the last executed trade, best bid and ask prices, and rolling 24-hour and 30-day metrics. It requires a `product_id` parameter specifying the trading pair, such as `BTC-USD`.
 
-### When to use
+### Use cases
 
-Current price and 24h range of a pair; poll it instead of the order book when you only need best bid/ask.
+- Checking current best bid and ask quotes without fetching the full order book.
+- Displaying the latest trade price and transaction timestamp on a market ticker UI.
+- Monitoring 24-hour high and low price ranges to track daily market volatility.
+- Tracking 30-day cumulative trading volumes for market liquidity comparisons.
 
 ### Request
 
@@ -75,7 +78,7 @@ Current price and 24h range of a pair; poll it instead of the order book when yo
 curl -X POST "https://api.sandbase.ai/v1/api/coinbase-exchange/get-ticker" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"product_id": "BASE-QUOTE"}'
+  -d '{"product_id": "BTC-USD"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,37 +91,55 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "ask": "84528.11",
-  "bid": "84525.99",
-  "observed_at_ms": 1790268797121,
-  "price": "84525.99",
+  "ask": "47193.42",
+  "bid": "47193.41",
+  "observed_at_ms": 1797263032711,
+  "price": "47193.42",
   "product_id": "BTC-USD",
-  "rfq_volume": "44.427295",
-  "size": "0.00000054",
+  "rfq_volume": "37.730579",
+  "size": "0.00000275",
   "source_url": "https://api.exchange.coinbase.com/products/BTC-USD/ticker",
   "stats": {
-    "high": "84929.78",
-    "last": "84510.6",
-    "low": "82708.96",
-    "open": "84030.1",
-    "rfq_volume_24hour": "44.406101",
-    "rfq_volume_30day": "3072.450663",
-    "volume": "7401.34907045",
-    "volume_30day": "192387.3321936"
+    "high": "48126.32",
+    "last": "47136.25",
+    "low": "46564.96",
+    "open": "47828.94",
+    "rfq_volume_24hour": "37.730579",
+    "rfq_volume_30day": "16253.476144",
+    "volume": "7082.39358221",
+    "volume_30day": "588143.48148288"
   },
   "stats_url": "https://api.exchange.coinbase.com/products/BTC-USD/stats",
-  "time": "2026-09-24T16:53:16.482700292Z",
-  "trade_id": 1097948756,
-  "volume": "7384.66321691"
+  "time": "2026-12-14T15:43:52.133479696Z",
+  "trade_id": 1185704904,
+  "volume": "7093.57678089"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `price` | Price of the latest trade execution represented as a decimal string in the quote currency. |
+| `size` | Quantity executed in the latest trade represented as a decimal string in the base currency. |
+| `bid` | Highest current buy order price on the order book as a decimal string in the quote currency. |
+| `ask` | Lowest current sell order price on the order book as a decimal string in the quote currency. |
+| `time` | Timestamp of the latest executed trade formatted as an ISO 8601 UTC string. |
+| `trade_id` | Unique integer identifier for the latest executed trade. |
+| `stats.high` | Highest price reached during the rolling 24-hour window as a decimal string in the quote currency. |
+| `stats.low` | Lowest price reached during the rolling 24-hour window as a decimal string in the quote currency. |
+| `stats.volume` | Total trading volume executed during the rolling 24-hour window in base currency units. |
+| `stats.volume_30day` | Total trading volume executed over the past 30 days in base currency units. |
+
 ### Notes
 
+- The `product_id` parameter is case-insensitive and requires standard `BASE-QUOTE` notation, matching product IDs available from [coinbase-exchange/list-products](/apis/coinbase-exchange/list-products).
+- All monetary quantities, prices, and volumes are returned as strings to prevent floating-point precision loss.
+- If you need market depth beyond the top bid and ask prices, use [coinbase-exchange/get-order-book](/apis/coinbase-exchange/get-order-book).
 - Data comes from Coinbase Exchange and is returned as the source publishes it.
 
 ### Pricing

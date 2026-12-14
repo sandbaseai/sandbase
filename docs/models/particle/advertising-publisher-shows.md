@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "particle/advertising-publisher-shows", "id": "<id>"}'
+  -d '{"model": "particle/advertising-publisher-shows", "id": "iheartpodcasts"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('particle/advertising-publisher-shows', {'id': '<id>'})
+result = SandBase().run('particle/advertising-publisher-shows', {'id': 'iheartpodcasts'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("particle/advertising-publisher-shows", {
-  "id": "<id>"
+  "id": "iheartpodcasts"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "particle/advertising-publisher-shows", sandbase.Params{
-	"id": "<id>",
+	"id": "iheartpodcasts",
 })
 ```
 
@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/particle/advertising-publisher-shows`
 
 ## Details
 
-The publisher's shows ordered by ad count, with monetisation data rather than audience signals.
+Returns a publisher's podcast catalogue sorted by total ad count, focusing on monetization metrics rather than audience reach. It requires a publisher identifier or slug, with optional parameters for result limits and pagination cursors.
 
-### When to use
+### Use cases
 
-Use for which of a network's shows carry the advertising. For the same catalogue by popularity use podcasts/publisher/shows.
+- Identify which shows within a network carry the largest advertising load.
+- Evaluate the balance of host-read versus pre-recorded ads across a publisher's portfolio.
+- Measure sponsor breadth per show by comparing unique sponsor totals across the network.
+- Determine which network podcasts have the highest ad density per episode.
 
 ### Request
 
@@ -77,7 +80,7 @@ Use for which of a network's shows carry the advertising. For the same catalogue
 curl -X POST "https://api.sandbase.ai/v1/api/particle/advertising-publisher-shows" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"id": "<id>"}'
+  -d '{"id": "iheartpodcasts"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -92,25 +95,54 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
+  "cursor": "r.4gfFCT",
   "data": [
     {
-      "podcast": {},
-      "ad_count": 0,
-      "unique_sponsors": 0,
-      "episodes_with_ads": 0,
-      "avg_ads_per_episode": 0,
-      "read_type_breakdown": {}
+      "ad_count": 77497,
+      "avg_ads_per_episode": 12.35208798214855,
+      "episodes_with_ads": 6274,
+      "podcast": {
+        "id": "26VzWnvKoj3lEMTsRgUNIH",
+        "image_url": "https://cdn.particle.pro/url/media/452ab79e-71ab-5bf3-9ea3-c0ad5cb3ff19/55d5ef51f3676cfaf1bffb9b05a17a1abc226dc11bda791f4a4be6b21908b803",
+        "popularity": 0.997170092344355,
+        "slug": "the-bobby-bones-show",
+        "title": "The Bobby Bones Show"
+      },
+      "read_type_breakdown": {
+        "host_read": 42156,
+        "pre_recorded": 35341
+      },
+      "unique_sponsors": 995
     }
-  ]
+  ],
+  "has_more": true
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `cursor` | An opaque string used to retrieve the next page of results. |
+| `has_more` | A boolean indicating whether additional pages of shows exist. |
+| `data[].ad_count` | The total number of detected advertisements across the podcast's catalog. |
+| `data[].avg_ads_per_episode` | The mean number of advertisements detected per episode. |
+| `data[].episodes_with_ads` | The count of podcast episodes containing at least one advertisement. |
+| `data[].podcast.id` | The unique identifier for the podcast show. |
+| `data[].podcast.popularity` | A normalized popularity score for the podcast between 0 and 1. |
+| `data[].read_type_breakdown.host_read` | The total count of advertisements delivered by the podcast host. |
+| `data[].read_type_breakdown.pre_recorded` | The total count of pre-recorded or dynamically inserted advertisements. |
+| `data[].unique_sponsors` | The number of distinct advertising brands detected on the podcast. |
+
 ### Notes
 
+- The `id` parameter accepts either an alphanumeric publisher ID or a URL-friendly slug (such as `iheartpodcasts`).
+- Pagination is handled via an opaque `cursor` string; when requesting subsequent pages, preserve the original filter parameters.
+- To view the same publisher catalog ordered by listener reach rather than ad volume, use [particle/podcasts-publisher-shows](/apis/particle/podcasts-publisher-shows).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

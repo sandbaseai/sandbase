@@ -67,11 +67,14 @@ Same call via the path form: `POST /v1/api/benzinga/signals-options-activity` wi
 
 ## Details
 
-Unusually large or aggressive options orders, each with the contract, the size and premium, the sentiment Benzinga assigns, and where in the spread it filled. Prices and sizes arrive as strings.
+This endpoint returns unusual or aggressive options trade signals, including contract details, volume, strike price, and assigned sentiment. Requests can be filtered by ticker symbols, specific signal IDs, date ranges, or update timestamps, with optional pagination controls. All queries can run without required parameters or be scoped to up to 50 tickers at once.
 
-### When to use
+### Use cases
 
-Use for positioning: large directional bets before a catalyst. It reports orders, not outcomes, and a sweep filled at or above the ask (execution_estimate) is a stronger signal than one at the midpoint.
+- Monitor institutional positioning and aggressive directional bets ahead of corporate earnings announcements.
+- Screen for unusually high put or call volume across specific equity tickers or market ETFs.
+- Correlate large options sweeps with breaking developments retrieved via [benzinga/news-search](/apis/benzinga/news-search).
+- Poll incremental updates on options flow using the updated timestamp parameter to feed real-time trading dashboards.
 
 ### Request
 
@@ -126,8 +129,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `option_activity[].id` | Unique alphanumeric identifier for the individual options activity record. |
+| `option_activity[].ticker` | Underlying asset ticker symbol (e.g., MU or QQQ). |
+| `option_activity[].option_symbol` | Standard OCC option contract symbol detailing the underlying, expiration date, type, and strike price. |
+| `option_activity[].put_call` | Contract type, specified as either PUT or CALL. |
+| `option_activity[].strike_price` | Strike price of the option contract, returned as a string formatted to two decimal places. |
+| `option_activity[].date_expiration` | Expiration date of the option contract in YYYY-MM-DD format. |
+| `option_activity[].volume` | Number of contracts transacted in the reported trade signal, returned as a numeric string. |
+| `option_activity[].sentiment` | Directional bias assessed for the trade, such as BEARISH or BULLISH. |
+| `option_activity[].option_activity_type` | Classification of the execution type, such as TRADE or SWEEP. |
+| `option_activity[].updated` | Unix epoch timestamp in seconds indicating when the signal record was processed or last modified. |
+
 ### Notes
 
+- Prices and volume quantities are formatted as strings rather than numeric types in the payload.
+- The parameters[tickers] filter accepts up to 50 comma-separated symbols.
+- Pagination is controlled using the zero-indexed page parameter and pagesize, which allows a maximum of 1000 records per call.
 - Data comes from Benzinga and is returned as the source publishes it.
 
 ### Pricing

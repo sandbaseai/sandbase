@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/xe/currency-profile` with the body ab
 
 ## Details
 
-XE's currency encyclopedia entry for one currency: code, slug, name and plural, issuing country and the countries that use it, symbol and minor unit, coins and banknotes in circulation, central bank (name, URL, policy rate), inflation rate, nicknames, XE's top conversion, tradability, the encyclopedia text as HTML, and the popular live rates XE shows on the page. `currency` is a code (EUR) or the page slug (eur-euro).
+This endpoint returns reference facts and encyclopedia metadata for a specific currency, including central bank details, denomination breakdowns, formatting symbols, and baseline rates. Requests require a single currency identifier passed as an ISO code or an encyclopedia slug.
 
-### When to use
+### Use cases
 
-Reference facts about a currency. For rates use convert, live_rates or historical_table.
+- Displaying currency symbols, minor units, and formatting rules in international checkout interfaces.
+- Showing central bank names, official websites, and benchmark policy rates in macroeconomic dashboards.
+- Verifying valid banknote and coin denominations in physical cash handling or point-of-sale applications.
+- Presenting currency background articles and country usage lists in travel and foreign exchange portals.
 
 ### Request
 
@@ -150,8 +153,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `code` | Three-letter ISO currency code, such as JPY. |
+| `central_bank.name` | Full name of the monetary authority or central bank issuing the currency. |
+| `central_bank_rate` | Current benchmark policy interest rate set by the central bank, represented as a decimal fraction. |
+| `inflation_rate` | Most recent reported inflation rate for the issuing country, represented as a decimal fraction. |
+| `banknotes[].value` | Denomination face value for a banknote currently in circulation, expressed as a string. |
+| `coins[].value` | Denomination face value for a coin currently in circulation, expressed as a string. |
+| `minor_unit.label` | Fractional breakdown explaining the relationship between the main currency unit and its sub-unit. |
+| `popular_rates[].rate` | Current exchange rate relative to the base currency specified in the corresponding popular pair. |
+| `is_tradable` | Boolean flag indicating whether the currency can be openly traded in foreign exchange markets. |
+
 ### Notes
 
+- The `currency` parameter accepts either standard 3-letter codes (e.g., JPY) or encyclopedia slugs (e.g., eur-euro), which can be retrieved via [xe/list-currencies](/apis/xe/list-currencies).
+- Percentage and policy figures like `central_bank_rate` and `inflation_rate` are expressed as decimals (e.g., 0.0125 equals 1.25%).
+- This endpoint provides profile reference facts; use [xe/convert](/apis/xe/convert) or [xe/live-rates](/apis/xe/live-rates) for dedicated rate calculations.
 - Data comes from XE Currency and is returned as the source publishes it.
 
 ### Pricing

@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "particle/companies-people", "id": "<id>"}'
+  -d '{"model": "particle/companies-people", "id": "nvidia"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('particle/companies-people', {'id': '<id>'})
+result = SandBase().run('particle/companies-people', {'id': 'nvidia'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("particle/companies-people", {
-  "id": "<id>"
+  "id": "nvidia"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "particle/companies-people", sandbase.Params{
-	"id": "<id>",
+	"id": "nvidia",
 })
 ```
 
@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/particle/companies-people` with the b
 
 ## Details
 
-People associated with the company, current roles first and most recently joined first, each a full person record.
+Returns profile records of individuals affiliated with a specific company, ordered with current roles and most recent joiners first. Requests require a company identifier such as a slug, domain, or ID, with optional filters for current roles, role category, or job title substrings. Results include biographical details, role histories, and social or external reference links.
 
-### When to use
+### Use cases
 
-Use to find executives and role holders at a company, or the marketing, brand and partnerships contacts a sponsorship conversation would go to.
+- Find executive leadership and board members associated with a specific organization.
+- Identify marketing, brand, and partnership contacts to pitch for sponsorships.
+- Retrieve historical and active employee lists using company domain or slug identifiers.
+- Map corporate personnel to external identity profiles like LinkedIn, Wikidata, and Wikipedia.
 
 ### Request
 
@@ -80,7 +83,7 @@ Use to find executives and role holders at a company, or the marketing, brand an
 curl -X POST "https://api.sandbase.ai/v1/api/particle/companies-people" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"id": "<id>"}'
+  -d '{"id": "nvidia"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -98,29 +101,86 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
+  "cursor": "r.4gfFCT",
   "data": [
     {
-      "id": "<id>",
-      "slug": "<slug>",
-      "name": "<name>",
-      "description": "<description>",
-      "detailed_description": "<detailed_description>",
-      "image_url": "<image_url>",
-      "current_role": {},
-      "roles": [],
-      "external_links": [],
-      "knowledge_graph_entity": {}
+      "current_role": {
+        "company": {
+          "description": "Nvidia is a leading developer of graphics processing units. Traditionally, GPUs were used to enhance the experience on computing platforms, most notably in g...",
+          "domain": "nvidia.com",
+          "id": "nvidia.com",
+          "image_url": "https://storage.googleapis.com/uploads.mongoosehq.com/tickers/NVDA_icon.png",
+          "name": "Nvidia"
+        },
+        "is_current": true,
+        "title": "Interim CEO; EVP & CFO"
+      },
+      "description": "American business executive; EVP & CFO of Nvidia since 2013, currently serving as Nvidia's interim CEO.",
+      "detailed_description": "Colette Marie Kress is an American financial analyst and business executive who is the interim chief executive officer of Nvidia, while also serving as the c...",
+      "external_links": [
+        {
+          "identifier": "in/colette-kress-22328346",
+          "platform": {
+            "display_name": "LinkedIn",
+            "name": "linkedin",
+            "type": "social_profile"
+          },
+          "url": "https://www.linkedin.com/in/colette-kress-22328346/"
+        }
+      ],
+      "id": "5hZxew2706rRrUTnno53R6",
+      "image_url": "https://cdn.particle.pro/headshots/3Kbhh6nw3qN9xljX6Gw7Oy5zvm5.jpg",
+      "knowledge_graph_entity": {
+        "id": "J4wDoBF1ElYnRTjW",
+        "slug": "colette-kress",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Colette_Kress"
+      },
+      "name": "Colette Kress",
+      "roles": [
+        {
+          "company": {
+            "description": "Nvidia is a leading developer of graphics processing units. Traditionally, GPUs were used to enhance the experience on computing platforms, most notably in g...",
+            "domain": "nvidia.com",
+            "id": "nvidia.com",
+            "image_url": "https://storage.googleapis.com/uploads.mongoosehq.com/tickers/NVDA_icon.png",
+            "name": "Nvidia"
+          },
+          "is_current": true
+        }
+      ],
+      "slug": "colette-kress"
     }
-  ]
+  ],
+  "has_more": true,
+  "total": 116
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data[].id` | Unique identifier for the person record. |
+| `data[].name` | Full name of the individual. |
+| `data[].current_role.title` | Job title currently held by the person at the company. |
+| `data[].current_role.is_current` | Boolean flag indicating whether the person currently occupies this role. |
+| `data[].roles[].company.domain` | Web domain of the company associated with a past or current role. |
+| `data[].external_links[].url` | URL to an external profile or reference page such as LinkedIn, X, or Wikipedia. |
+| `data[].external_links[].platform.name` | Identifier for the platform hosting the external link, such as linkedin or wikidata. |
+| `data[].knowledge_graph_entity.slug` | Identifier slug representing the person entity within the knowledge graph. |
+| `cursor` | Opaque pagination string to pass into the next request to fetch the subsequent page. |
+| `total` | Total number of people matching the query criteria across all pages. |
+
 ### Notes
 
+- Identify companies using their unique ID, web domain (e.g., nvidia.com), or slug (e.g., nvidia).
+- Pagination uses opaque cursor tokens returned in the `cursor` field; maintain identical filter parameters across paginated requests.
+- Set `current_only` to 'false' as a string parameter if you need to include people who previously worked at the company.
+- To look up companies before fetching staff lists, search using [particle/companies-search](/apis/particle/companies-search), or inspect individual profiles using [particle/people-profile](/apis/particle/people-profile).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

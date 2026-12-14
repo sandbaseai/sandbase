@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "usaspending/awards-award-search", "award_type_codes": ["[\"A\"]"]}'
+  -d '{"model": "usaspending/awards-award-search", "award_type_codes": ["A", "B", "C", "D"]}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('usaspending/awards-award-search', {'award_type_codes': ['["A"]']})
+result = SandBase().run('usaspending/awards-award-search', {'award_type_codes': ['A', 'B', 'C', 'D']})
 print(result["outputs"])
 ```
 
@@ -40,7 +40,10 @@ import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("usaspending/awards-award-search", {
   "award_type_codes": [
-    "[\"A\"]"
+    "A",
+    "B",
+    "C",
+    "D"
   ]
 });
 console.log(result.outputs);
@@ -51,7 +54,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "usaspending/awards-award-search", sandbase.Params{
-	"award_type_codes": []any{"[\"A\"]"},
+	"award_type_codes": []any{"A", "B", "C", "D"},
 })
 ```
 
@@ -77,11 +80,14 @@ Same call via the path form: `POST /v1/api/usaspending/awards-award-search` with
 
 ## Details
 
-Search US federal contract awards and other USAspending prime awards (who won a federal contract, tender or RFP, for how much and from which agency) by keyword, awarding or funding agency, recipient name or UEI, recipient location, action-date window, place of performance, NAICS, PSC and award amount within one award family (contracts, IDVs, grants, loans, direct payments or other). One page (default 20, capped at 25, or at 10 when a time window is longer than 5 years) of summary award records with an opaque cursor for the next page. An omitted time_period is the current federal fiscal year. place_of_performance and recipient_location accept state, state_code, city, zip and county, and default country to USA when a US state, ZIP or city is given. Add `award` for the full record.
+This API retrieves summary records of United States federal prime awards, including contracts, IDVs, grants, loans, and direct payments. Searches require an award family via `award_type_codes` and support filtering by agency, recipient, location, dates, NAICS, PSC, or keyword. It returns one page of summary data along with a cursor to fetch the next set of records.
 
-### When to use
+### Use cases
 
-Search US federal contract awards and other USAspending prime awards (who won a federal contract, tender or RFP, for how much and from which agency) by keyword, awarding or funding agency, recipient name or UEI, recipient location, action-date window, place of performance, NAICS, PSC and award amount within one award family (contracts, IDVs, grants, loans, direct payments or other). One page (default 20, capped at 25, or at 10 when a time window is longer than 5 years) of summary award records with an opaque cursor for the next page. An omitted time_period is the current federal fiscal year. place_of_performance and recipient_location accept state, state_code, city, zip and county, and default country to USA when a US state, ZIP or city is given. Add `award` for the full record.
+- Identify companies winning federal defense or energy contracts within a specific fiscal year.
+- Monitor grant or contract allocations awarded to recipients in a particular state or ZIP code.
+- Screen federal procurement spending by industry classification using 2-, 4-, or 6-digit NAICS codes.
+- Filter large federal awards by obligation amounts to track top prime contractors across agencies.
 
 ### Request
 
@@ -89,7 +95,7 @@ Search US federal contract awards and other USAspending prime awards (who won a 
 curl -X POST "https://api.sandbase.ai/v1/api/usaspending/awards-award-search" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"award_type_codes": ["[\"A\"]"]}'
+  -d '{"award_type_codes": ["A", "B", "C", "D"]}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -114,7 +120,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -123,11 +129,11 @@ Example response published by the data provider, trimmed: lists keep their first
   ],
   "category": "contract",
   "complete": true,
-  "next_cursor": "v1:2:dc75022b9a379b5b",
+  "next_cursor": "v1:2:7d85b611706997b3",
   "page": {
     "max_pages": 500,
     "number": 1,
-    "size": 2
+    "size": 20
   },
   "records": [
     {
@@ -150,38 +156,38 @@ Example response published by the data provider, trimmed: lists keep their first
       "category": "contract",
       "cfda": null,
       "cfda_number": null,
-      "date_signed": "1993-10-15",
+      "date_signed": "2016-12-16",
       "def_codes": [
-        "Q"
+        "AAA"
       ],
-      "description": null,
+      "description": "IGF::CL,CT::IGF CONTRACT AWARD DE-NA0003525 TO THE NATIONAL TECHNOLOGY&ENGINEERING SOLUTIONS OF SANDIA, LLC (NTESS) FOR THE MANAGEMENT AND OPERATION OF THE D...",
       "detail_level": "summary",
       "fain": null,
       "funding_agency": {
         "office": null,
-        "subtier": "Department of Energy",
+        "subtier": "Department of the Air Force",
         "subtier_code": null,
-        "toptier": "Department of Energy",
+        "toptier": "Department of Defense",
         "toptier_code": null
       },
-      "generated_unique_award_id": "CONT_AWD_DEAC0494AL85000_8900_-NONE-_-NONE-",
-      "internal_id": "295476065",
-      "last_modified_date": "2026-07-07 17:57:06",
+      "generated_unique_award_id": "CONT_AWD_DENA0003525_8900_-NONE-_-NONE-",
+      "internal_id": "129074001",
+      "last_modified_date": "2026-12-11 09:29:47",
       "loan_face_value": null,
       "loan_subsidy_cost": null,
       "naics": {
         "code": "561210",
         "description": "FACILITIES SUPPORT SERVICES"
       },
-      "observed_at_ms": 1789444592871,
+      "observed_at_ms": 1797262504271,
       "parent_award": null,
       "period_of_performance": {
-        "current_end": "2017-04-30",
+        "current_end": "2027-04-30",
         "last_date_to_order": null,
         "potential_end": null,
-        "start": "1993-10-15"
+        "start": "2017-01-18"
       },
-      "piid": "DEAC0494AL85000",
+      "piid": "DENA0003525",
       "place_of_performance": {
         "city_code": null,
         "city_name": null,
@@ -192,30 +198,30 @@ Example response published by the data provider, trimmed: lists keep their first
         "zip5": "87185"
       },
       "psc": {
-        "code": "M181",
-        "description": "OPER OF GOVT R&D GOCO FACILITIES"
+        "code": "M1JZ",
+        "description": "OPERATION OF MISCELLANEOUS BUILDINGS"
       },
       "recipient": {
         "business_categories": null,
         "duns": null,
         "location": null,
-        "name": "LOCKHEED MARTIN CORP",
+        "name": "NATIONAL TECHNOLOGY & ENGINEERING SOLUTIONS OF SANDIA, LLC",
         "parent_name": null,
         "parent_recipient_id": null,
         "parent_uei": null,
-        "recipient_id": "6e7a895c-aa57-8600-2a8a-4e237f6213f6-C",
-        "uei": "FYHNA5WC8XD7"
+        "recipient_id": "b52d549e-73f7-a818-8c63-4a75904c9df5-C",
+        "uei": "LUJEPCRRT377"
       },
-      "source_url": "https://www.usaspending.gov/award/CONT_AWD_DEAC0494AL85000_8900_-NONE-_-NONE-",
-      "source_vintage": "2026-09-14",
+      "source_url": "https://www.usaspending.gov/award/CONT_AWD_DENA0003525_8900_-NONE-_-NONE-",
+      "source_vintage": "2026-12-14",
       "subaward_count": null,
-      "total_obligation": "48063737196.35",
-      "total_outlays": "-4166130.71",
+      "total_obligation": "44431535000.68",
+      "total_outlays": "27720797189.94",
       "total_subaward_amount": null,
       "uri": null
     }
   ],
-  "retrieved_at": "2026-09-15T03:56:32Z",
+  "retrieved_at": "2026-12-14T15:35:04Z",
   "schema_version": "1.0.0",
   "sort": "amount_desc",
   "source_request": {
@@ -226,23 +232,20 @@ Example response published by the data provider, trimmed: lists keep their first
       "award_type_codes": [
         "A"
       ],
-      "recipient_search_text": [
-        "LOCKHEED MARTIN"
-      ],
       "time_period": [
         {
-          "end_date": "2025-09-30",
-          "start_date": "2024-10-01"
+          "end_date": "2027-09-30",
+          "start_date": "2026-10-01"
         }
       ]
     },
-    "limit": 2,
+    "limit": 20,
     "order": "desc",
     "page": 1,
     "sort": "Award Amount",
     "subawards": false
   },
-  "source_updated_at": "2026-09-14",
+  "source_updated_at": "2026-12-14",
   "source_url": "https://api.usaspending.gov/api/v2/search/spending_by_award/",
   "units": {
     "basis": "nominal dollars as published by USAspending",
@@ -250,12 +253,33 @@ Example response published by the data provider, trimmed: lists keep their first
     "scale": "1"
   },
   "upstream_requests": 2,
-  "warnings": []
+  "warnings": [
+    "time_period was omitted; searching the current federal fiscal year 2026-10-01 through 2027-09-30. Pass time_period for another window."
+  ]
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `records[].generated_unique_award_id` | The unique federal identifier for the award, used to reference the specific award across USAspending datasets. |
+| `records[].total_obligation` | The cumulative obligated dollar amount for the award to date, reported in nominal USD as a string. |
+| `records[].total_outlays` | The total amount paid out from the obligated funds for the award in nominal USD. |
+| `records[].recipient.name` | The legal business name of the prime recipient entity that received the award. |
+| `records[].recipient.uei` | The 12-character alphanumeric Unique Entity Identifier (SAM.gov UEI) of the recipient. |
+| `records[].awarding_agency.toptier` | The top-tier federal department or agency that authorized and made the award. |
+| `records[].place_of_performance.state_code` | The two-letter US postal state code where the primary work for the award is executed. |
+| `records[].period_of_performance.current_end` | The scheduled completion or expiration date for the active award period in YYYY-MM-DD format. |
+| `records[].naics.code` | The North American Industry Classification System code representing the primary industry of the work. |
+| `next_cursor` | An opaque pagination token passed in subsequent requests to retrieve the next page of records. |
+
 ### Notes
 
+- `award_type_codes` is required and restricts each request to a single award family, such as contracts (`["A", "B", "C", "D"]`), IDVs, or grants.
+- If `time_period` is omitted, the API defaults to the current federal fiscal year (October 1 to September 30), with earliest data available starting 2007-10-01.
+- Page size defaults to 20, caps at 25 normally, and is capped at 10 if the queried time range exceeds 5 years; deep pagination stops at 500 pages.
+- To retrieve the comprehensive detailed profile using `generated_unique_award_id`, query [usaspending/awards-award](/apis/usaspending/awards-award).
 - Data comes from USAspending and is returned as the source publishes it.
 
 ### Pricing

@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/cargurus/get-listing` with the body a
 
 ## Details
 
-Read one CarGurus listing by its listing id, a pasted /details/{id} URL, or as the first organic result of a search near a ZIP: title, VIN, year/make/model/trim, price and base price in USD with CarGurus' expected price, deal rating and score, mileage, description, options, pictures, listing and vehicle history, NHTSA safety ratings, fuel economy, disclosed dealer fees, the site's specification sections and the selling dealer (address, coordinates, phone, website, hours, rating). A listing that has sold or expired is not_found.
+The CarGurus Get Listing API retrieves complete details for a single vehicle listing, including pricing, specifications, dealer contact information, and options. Requests require exactly one lookup parameter: a numeric listing ID, a direct listing URL, or a search query object targeting the first organic match.
 
-### When to use
+### Use cases
 
-After search_listings, to read the full record of one vehicle. Also accepts a pasted https://www.cargurus.com/details/{id} URL.
+- Retrieve comprehensive vehicle specifications and pricing after finding inventory via [cargurus/search-listings](/apis/cargurus/search-listings).
+- Extract dealer contact information, physical location, and operating hours for a specific inventory listing.
+- Check mandatory dealer fees, pricing breakdowns, and CarGurus deal ratings for price comparison workflows.
+- Parse vehicle identification numbers (VINs) and equipment options from pasted CarGurus listing URLs.
 
 ### Request
 
@@ -73,7 +76,7 @@ After search_listings, to read the full record of one vehicle. Also accepts a pa
 curl -X POST "https://api.sandbase.ai/v1/api/cargurus/get-listing" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"listing_id": 465979252}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,7 +91,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -108,7 +111,7 @@ Example response published by the data provider, trimmed: lists keep their first
       "type": "PrimaryDealerFee"
     }
   ],
-  "description": "This 2027 Toyota Camry SE Sedan brings modern efficiency and refined comfort to your daily commute. With its responsive 2.5L I-4 Hybrid engine and eCVT trans...",
+  "description": "This 2027 Toyota Camry SE represents modern sedan excellence with striking blue exterior styling and comfortable boulder interior appointments. The efficient...",
   "doors": "4 doors",
   "drivetrain": "Front-Wheel Drive",
   "engine": "2.5L I4 Hybrid",
@@ -124,8 +127,8 @@ Example response published by the data provider, trimmed: lists keep their first
   "fuel_tank_capacity_gallons": 13,
   "fuel_type": "Hybrid",
   "listing_history": {
-    "days_at_dealer": 6,
-    "days_on_cargurus": 6
+    "days_at_dealer": 10,
+    "days_on_cargurus": 10
   },
   "listing_id": 465979252,
   "make": "Toyota",
@@ -133,7 +136,7 @@ Example response published by the data provider, trimmed: lists keep their first
   "mileage": 0,
   "model": "Camry",
   "model_id": "d292",
-  "observed_at_ms": 1796910000000,
+  "observed_at_ms": 1797262412392,
   "options": [
     "Alloy Wheels"
   ],
@@ -201,8 +204,25 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `listing_id` | The unique numeric identifier for the CarGurus vehicle listing. |
+| `vin` | The standard 17-character vehicle identification number. |
+| `price` | The current asking price for the vehicle in whole USD. |
+| `dealer_fees[].amount` | The monetary amount of an itemized dealer fee in USD. |
+| `mileage` | The recorded odometer reading of the vehicle in miles. |
+| `seller.service_provider_id` | The unique integer ID assigned to the dealership on CarGurus. |
+| `seller.hours[].open` | The dealer opening time for a specific day formatted as standard 12-hour local time. |
+| `specifications[].items[].value` | The textual description or metric value for a specific mechanical or trim specification. |
+| `pictures[]` | Direct URLs pointing to high-resolution vehicle photographs hosted on CarGurus. |
+
 ### Notes
 
+- Requests must include exactly one of 'listing_id', 'url', or 'first_result_of'; combining multiple targeting parameters will result in an error.
+- Listings that have been removed, sold, or expired return a 'not_found' error status.
+- To discover listing IDs across a target region before fetching full records, query [cargurus/search-listings](/apis/cargurus/search-listings).
 - Data comes from CarGurus and is returned as the source publishes it.
 
 ### Pricing

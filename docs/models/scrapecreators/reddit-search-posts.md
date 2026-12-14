@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/scrapecreators/reddit-search-posts` w
 
 ## Details
 
-A list under posts, one row per item. The response also carries success, after. Pass back as after for the next page. Fields are the vendor's own; vendor account fields are omitted.
+This API searches Reddit globally for posts or comments matching a text query. It takes a search string along with optional filters for target content type, sorting order, timeframe, and pagination tokens, returning a list of matching Reddit submissions alongside pagination metadata.
 
-### When to use
+### Use cases
 
-Searches across all of Reddit for posts or comments matching a query. 1 Firecrawl credits when ScrapeCreators charges its 1 credit; a cache hit or an uncharged empty page costs nothing.
+- Track sitewide brand mentions and product feedback across multiple subreddits.
+- Monitor consumer sentiment and discussions regarding trending industry topics.
+- Discover high-engagement community threads based on specific keywords.
+- Identify active communities and subreddits discussing a specialized niche.
 
 ### Request
 
@@ -207,8 +210,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `after` | An opaque pagination cursor string to pass into subsequent requests to retrieve the next page of results. |
+| `success` | A boolean indicating whether the search request completed successfully. |
+| `posts[].id` | The unique base-36 Reddit post identifier string. |
+| `posts[].title` | The text title of the Reddit post. |
+| `posts[].author` | The Reddit username of the account that created the post. |
+| `posts[].subreddit` | The display name of the subreddit where the submission was published. |
+| `posts[].score` | The net number of upvotes the post has received. |
+| `posts[].num_comments` | The total integer count of comments posted on the thread. |
+| `posts[].created_at_iso` | The UTC creation timestamp of the post formatted as an ISO 8601 string. |
+| `posts[].selftext` | The raw markdown body text of text-based submissions, or null for link and media posts. |
+
 ### Notes
 
+- Pagination is handled via cursor tokens: pass the value of the returned 'after' field into the 'after' request parameter on the next call.
+- Sorting by 'new' applies strict chronological ordering across the entire platform, which may yield weakly related matches compared to 'relevance'.
+- Set 'filter' to 'comments' to search individual comments instead of posts, though 'comment_count' sorting is only valid for post searches.
+- To fetch individual comment threads from search results, use the [scrapecreators/reddit-post-comments](/apis/scrapecreators/reddit-post-comments) endpoint, or retrieve subreddit feeds directly with [scrapecreators/reddit-subreddit-posts](/apis/scrapecreators/reddit-subreddit-posts).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

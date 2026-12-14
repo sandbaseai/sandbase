@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "discogs/label", "label_id": "1"}'
+  -d '{"model": "discogs/label", "label_id": 1}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('discogs/label', {'label_id': '1'})
+result = SandBase().run('discogs/label', {'label_id': 1})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("discogs/label", {
-  "label_id": "1"
+  "label_id": 1
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "discogs/label", sandbase.Params{
-	"label_id": "1",
+	"label_id": 1,
 })
 ```
 
@@ -59,7 +59,7 @@ Same call via the path form: `POST /v1/api/discogs/label` with the body above mi
 
 | name | type | required | description |
 |---|---|---|---|
-| `label_id` | string | yes | Discogs label ID from search or a release's labels list, or from a discogs.com/label/<id> URL.  |
+| `label_id` | number | yes | Discogs label ID from search or a release's labels list, or from a discogs.com/label/<id> URL.  |
 
 ## Details
 
@@ -78,7 +78,7 @@ This API retrieves metadata for a single record label from Discogs using its num
 curl -X POST "https://api.sandbase.ai/v1/api/discogs/label" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"label_id": "1"}'
+  -d '{"label_id": 1}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -87,7 +87,7 @@ The result is returned in `outputs[0].data`.
 
 | Name | Type | Required | Description |
 |---|---|---|---|
-| `label_id` | string | Yes | Discogs label ID from search or a release's labels list, or from a discogs.com/label/<id> URL. |
+| `label_id` | number | Yes | Discogs label ID from search or a release's labels list, or from a discogs.com/label/<id> URL. |
 
 ### Example response
 

@@ -67,11 +67,14 @@ Same call via the path form: `POST /v1/api/hyperliquid/account-fills` with the b
 
 ## Details
 
-Fills for an address in a time window, oldest first, up to 2000 per page; each fill that was a liquidation carries the liquidated user, mark price and method.
+This API returns trade execution history and per-event liquidation records for a Hyperliquid account, sub-account, or vault across a designated time window. It requires a 40-hex address (`address_param`) and either a starting Unix millisecond timestamp (`start_time`) or a pagination `cursor`. Results are sorted in chronological order with up to 2,000 fills per page.
 
-### When to use
+### Use cases
 
-Trade and liquidation history for an address. Give start_time (unix ms) and optionally end_time; follow next_cursor as cursor. This is the only per-event liquidation record in the public API.
+- Auditing historical fill prices, quantities, and execution timestamps for an individual account or vault.
+- Tracking liquidation events to extract liquidation mark prices and execution methods for a targeted address.
+- Reconciling filled trade history against balance changes tracked in [hyperliquid/account-ledger](/apis/hyperliquid/account-ledger).
+- Calculating trade volume and realized trading performance over customized historical intervals.
 
 ### Request
 
@@ -79,7 +82,7 @@ Trade and liquidation history for an address. Give start_time (unix ms) and opti
 curl -X POST "https://api.sandbase.ai/v1/api/hyperliquid/account-fills" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"address_param": "0xdfc24b077bc1425ad1dea75bcb6f8158e10df303"}'
+  -d '{"address_param": "0xdfc24b077bc1425ad1dea75bcb6f8158e10df303", "start_time": 1797100000000}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -96,45 +99,39 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "address": "0xab112398e16f586bd2be0bbe490b9c08ca08f86e",
-  "count": 6,
-  "end_time": 1790101150000,
-  "fills": [
-    {
-      "builder_fee": null,
-      "cloid": "0x0000000000000023000001a0ca4e609e",
-      "closed_pnl": "0.3784",
-      "coin": "ETH",
-      "crossed": false,
-      "dir": "Close Long",
-      "fee": "0.070825",
-      "fee_token": "USDC",
-      "hash": "0x20db88b15c78ee2a22550444fa32d70201c40096f77c0cfcc4a434041b7cc814",
-      "liquidation": null,
-      "oid": 553275566228,
-      "px": "2752.5",
-      "side": "A",
-      "start_position": "1.5132",
-      "sz": "0.7568",
-      "tid": 343569771423886,
-      "time": 1790100533456,
-      "twap_id": null,
-      "url": "https://app.hyperliquid.xyz/explorer/tx/0x20db88b15c78ee2a22550444fa32d70201c40096f77c0cfcc4a434041b7cc814"
-    }
-  ],
+  "address": "0xdfc24b077bc1425ad1dea75bcb6f8158e10df303",
+  "count": 0,
+  "end_time": null,
+  "fills": [],
   "liquidation_count": 0,
   "next_cursor": null,
-  "observed_at_ms": 1790118563448,
-  "start_time": 1790100000000
+  "observed_at_ms": 1797263043466,
+  "start_time": 1797100000000
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `address` | The 40-hex account, sub-account, or vault address evaluated in the query, normalized to lowercase. |
+| `count` | The total number of fill records returned in the current response page. |
+| `end_time` | The upper boundary of the query time window in Unix milliseconds, or null if defaulted to the current time. |
+| `liquidation_count` | The number of fills in the current response page that resulted from a liquidation event. |
+| `next_cursor` | The millisecond start timestamp to pass as the cursor parameter for the next page, or null if no further records exist. |
+| `observed_at_ms` | The Unix millisecond timestamp when the query was processed by the server. |
+| `start_time` | The lower boundary of the query time window in Unix milliseconds. |
+
 ### Notes
 
+- Queries require either `start_time` (Unix milliseconds) or `cursor` to define the start of the window; `end_time` is optional and defaults to the present time.
+- To paginate through results, pass the string value from `next_cursor` into the `cursor` parameter on the subsequent request while maintaining the same query parameters.
+- Setting `aggregate_by_time` to true consolidates multiple partial fills for the same order occurring at the exact same millisecond into a single row.
+- To inspect open positions and asset balances rather than historical trade executions, refer to [hyperliquid/account](/apis/hyperliquid/account).
 - Data comes from Hyperliquid and is returned as the source publishes it.
 
 ### Pricing

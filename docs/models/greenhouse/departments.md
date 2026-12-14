@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/greenhouse/departments` with the body
 
 ## Details
 
-The departments of an employer's Greenhouse board from the public Job Board API (GET /v1/boards/<token>/departments): id, name, hierarchy and the number of open posts in each, optionally with the posts themselves.
+Returns the department structure and job counts for an employer's public Greenhouse job board. It requires either a Greenhouse board token or a direct board URL. When requested, it can also return the list of open job posts associated with each department.
 
-### When to use
+### Use cases
 
-To discover department ids for search or to see how openings spread across departments.
+- Discover valid department IDs to filter job listings in search endpoints.
+- Map the organizational hierarchy of an employer by inspecting parent and child department IDs.
+- Track which business units currently have active hiring demand based on open job counts.
+- Retrieve all active job postings grouped directly by department when the include_jobs flag is enabled.
 
 ### Request
 
@@ -73,7 +76,7 @@ To discover department ids for search or to see how openings spread across depar
 curl -X POST "https://api.sandbase.ai/v1/api/greenhouse/departments" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"board_token": "discord"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,7 +91,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -104,14 +107,32 @@ Example response published by the data provider, trimmed: lists keep their first
       "parent_id": 4094262002
     }
   ],
-  "observed_at_ms": 1789866028708,
+  "observed_at_ms": 1797262236007,
   "source": "greenhouse.io",
   "source_url": "https://boards-api.greenhouse.io/v1/boards/discord/departments"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `board_token` | The unique slug identifier representing the employer on Greenhouse. |
+| `board_url` | The direct web address of the employer's hosted Greenhouse job board. |
+| `count` | Total number of department objects returned in the departments list. |
+| `departments[].id` | Greenhouse's internal unique integer identifier for the department. |
+| `departments[].name` | The human-readable name of the department. |
+| `departments[].parent_id` | The integer ID of the parent department, or null if the department is at the root level. |
+| `departments[].child_ids` | An array of integer department IDs that sit directly beneath this department in the hierarchy. |
+| `departments[].job_count` | The number of active job postings assigned to this specific department. |
+| `observed_at_ms` | Unix timestamp in milliseconds recording when this data was fetched from the source. |
+| `source_url` | The upstream Greenhouse API endpoint URL used to retrieve the department data. |
+
 ### Notes
 
+- Requests must supply exactly one identifier: either `board_token` or a supported Greenhouse `url` (including standard and `.eu.greenhouse.io` domains).
+- Set `include_jobs` to true to expand each department entry with its associated job records, or leave it false to keep response payloads small.
+- To retrieve full job listings across the entire board without department grouping, use [greenhouse/jobs](/apis/greenhouse/jobs), or fetch company office locations with [greenhouse/offices](/apis/greenhouse/offices).
 - Data comes from Greenhouse and is returned as the source publishes it.
 
 ### Pricing

@@ -73,11 +73,14 @@ Same call via the path form: `POST /v1/api/courtlistener/dockets-search-dockets`
 
 ## Details
 
-Search federal PACER dockets (RECAP archive) on CourtListener by party name, attorney, case name, docket number, judge, nature of suit, cause, court and filing dates, or look one docket up by docket_id. Keyless: returns the dockets behind the newest 20 matching RECAP documents, each with its docket_id (for docket_entries), case name and court; parties, judges, dates and further pages need a CourtListener API token.
+This API searches federal PACER dockets in the CourtListener RECAP archive and returns matching docket records, including case names, court names, and docket IDs. Searches can be filtered by party name, attorney, docket number, court identifiers, judge, filing date ranges, or queried directly by a specific docket ID. Responses provide up to 20 matching records per request.
 
-### When to use
+### Use cases
 
-Search federal PACER dockets (RECAP archive) on CourtListener by party name, attorney, case name, docket number, judge, nature of suit, cause, court and filing dates, or look one docket up by docket_id. Keyless: returns the dockets behind the newest 20 matching RECAP documents, each with its docket_id (for docket_entries), case name and court; parties, judges, dates and further pages need a CourtListener API token.
+- Look up a specific federal court docket and its metadata using a known docket ID.
+- Find recent federal dockets filed against a specific party or represented by a particular attorney.
+- Locate a case docket using a standard PACER docket number and court identifier.
+- Monitor newly filed court actions within a specified date window and court jurisdiction.
 
 ### Request
 
@@ -85,7 +88,7 @@ Search federal PACER dockets (RECAP archive) on CourtListener by party name, att
 curl -X POST "https://api.sandbase.ai/v1/api/courtlistener/dockets-search-dockets" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"docket_id": 10}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -112,31 +115,31 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "count": 1,
   "count_approximate": true,
   "next_cursor": null,
-  "observed_at_ms": 1793628589000,
+  "observed_at_ms": 1797262494643,
   "previous_cursor": null,
   "results": [
     {
       "assigned_to": null,
       "assigned_to_id": null,
       "attorneys": [],
-      "case_name": "Pierre-Louis v. United States",
+      "case_name": "Turner v. Chipotle Mexican Grill",
       "case_name_full": null,
       "cause": null,
       "chapter": null,
-      "court": "District Court, S.D. New York",
+      "court": "Court of Appeals for the Tenth Circuit",
       "court_citation_string": null,
       "court_id": null,
       "date_argued": null,
       "date_filed": null,
       "date_terminated": null,
-      "docket_id": 17068597,
+      "docket_id": 10,
       "docket_number": null,
       "firms": [],
       "jurisdiction_type": null,
@@ -146,17 +149,34 @@ Example response published by the data provider, trimmed: lists keep their first
       "parties": [],
       "party_ids": [],
       "referred_to": null,
-      "source_url": "https://www.courtlistener.com/docket/17068597/",
+      "source_url": "https://www.courtlistener.com/docket/10/",
       "trustee": null
     }
   ],
   "returned": 1,
-  "source_url": "https://www.courtlistener.com/feed/search/?type=r&docket_number=1%3A20-cv-03010&court=nysd"
+  "source_url": "https://www.courtlistener.com/feed/search/?type=r&q=docket_id%3A10"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The total number of matching docket records found for the search query. |
+| `count_approximate` | A boolean indicating whether the total count value is an estimate. |
+| `observed_at_ms` | The Unix epoch timestamp in milliseconds when the query was executed. |
+| `results[].docket_id` | The unique integer identifier for the docket in CourtListener. |
+| `results[].case_name` | The title or short caption of the legal case. |
+| `results[].court` | The full name of the court where the docket was filed. |
+| `results[].source_url` | The direct CourtListener web URL for viewing the docket. |
+| `returned` | The number of docket records returned in the current response. |
+| `source_url` | The CourtListener search feed URL corresponding to the requested parameters. |
+
 ### Notes
 
+- Court filters require valid CourtListener court identifiers (such as 'ca9' or 'nysd'); invalid IDs or state abbreviations return zero results. Use [courtlistener/courts-courts](/apis/courtlistener/courts-courts) to find valid IDs.
+- Keyless access is limited to the first 20 results; pagination via cursor is unsupported and results cannot be paginated.
+- Use the returned `docket_id` with [courtlistener/dockets-docket-entries](/apis/courtlistener/dockets-docket-entries) to retrieve specific entries and documents for a docket.
 - Data comes from CourtListener and is returned as the source publishes it.
 
 ### Pricing

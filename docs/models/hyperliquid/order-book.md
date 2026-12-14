@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/hyperliquid/order-book` with the body
 
 ## Details
 
-Level-2 order book snapshot for one market: aggregated bid and ask levels with price, size and order count.
+Returns a Level-2 order book snapshot for a specified Hyperliquid market, showing aggregated price levels, order sizes, and order counts for both bids and asks. It requires a market symbol in the request body and optionally accepts a significant-figure rounding parameter.
 
-### When to use
+### Use cases
 
-Current liquidity for a coin from markets. n_sig_figs (2-5) aggregates levels to fewer significant figures.
+- Measuring available liquidity and bid-ask spreads for perpetual contracts or spot pairs.
+- Estimating trade slippage and market impact prior to routing order execution.
+- Aggregating order book depth to lower precision for order book heatmaps and depth charts.
+- Analyzing top-of-book order imbalances between resting buy and sell volumes.
 
 ### Request
 
@@ -116,8 +119,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `coin` | Market symbol for the order book snapshot, such as ETH or a spot pair identifier. |
+| `time` | Exchange matching engine timestamp in Unix epoch milliseconds when the order book state was recorded. |
+| `observed_at_ms` | Unix epoch timestamp in milliseconds when the snapshot was captured. |
+| `ask_count` | Total number of ask price levels included in the asks array. |
+| `asks[].px` | Price level for the ask side represented as a decimal string. |
+| `asks[].sz` | Total aggregate base asset quantity offered at this ask price level. |
+| `asks[].n` | Number of resting individual orders that compose this ask price level. |
+| `bid_count` | Total number of bid price levels included in the bids array. |
+| `bids[].px` | Price level for the bid side represented as a decimal string. |
+| `bids[].sz` | Total aggregate base asset quantity bid at this price level. |
+
 ### Notes
 
+- The coin parameter accepts native perpetuals (e.g., BTC), HIP-3 builder perps (e.g., xyz:TSLA), and spot pairs (e.g., PURR/USDC or @107); available markets can be discovered via [hyperliquid/markets](/apis/hyperliquid/markets).
+- Setting n_sig_figs to an integer between 2 and 5 rounds and aggregates prices to the specified number of significant figures; omitting it returns unaggregated precision.
+- To analyze market activity against executed volume, pair this depth snapshot with [hyperliquid/recent-trades](/apis/hyperliquid/recent-trades).
 - Data comes from Hyperliquid and is returned as the source publishes it.
 
 ### Pricing

@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/oriane/tiktok-profile-lookup` with th
 
 ## Details
 
-Indexed TikTok profiles. Fields depend on projection: basic identity, default adds bio, account counts and location, full adds language, public email and timestamps. Includes profileUrl.
+This API retrieves indexed TikTok profile data using a canonical TikTok profile URL. Depending on the requested projection level, it returns core identity attributes, biography details, engagement statistics, and platform metadata. You must supply a canonical profile URL, with an optional projection level to control field detail.
 
-### When to use
+### Use cases
 
-Pass a canonical TikTok profile URL to look up account details in Oriane's index. Returns profileUrl with each match. Short links and post URLs are unsupported; empty results do not trigger ingestion. Priced per returned row: 2 credits per returned row at basic projection, 21 at default, 42 at full. A lookup returns at most one row, so a default lookup costs up to 21 credits. Empty results cost zero.
+- Verify TikTok creator identity and check for platform verification badges.
+- Track engagement metrics such as total follower count, like count, and published post volume.
+- Extract public contact links and bio descriptions for creator outreach workflows.
+- Map canonical TikTok profile URLs to permanent internal platform identifiers.
 
 ### Request
 
@@ -141,8 +144,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data.aggregations.averageFollowersCount` | The average follower count computed across the returned profiles in the response. |
+| `data.aggregations.totalLikesCount` | The cumulative count of likes across all matching profile results. |
+| `data.results[].bio` | The plain text biographical description displayed on the user's TikTok profile. |
+| `data.results[].bioLink` | The external website URL included in the TikTok account's bio. |
+| `data.results[].followersCount` | The total number of TikTok accounts following this profile. |
+| `data.results[].isVerified` | A boolean indicating whether the account holds verified status on TikTok. |
+| `data.results[].platformId` | The native numerical account identifier assigned by TikTok as a string. |
+| `data.results[].postsCount` | The total number of video posts published by the account. |
+| `metadata.executionTime` | The time taken to process the query, measured in milliseconds. |
+| `metadata.pagination.totalCount` | The total number of matching profiles found in the index for the query. |
+
 ### Notes
 
+- Only canonical profile URLs (e.g., https://www.tiktok.com/@nasa) are supported; short links and video post URLs will not return results.
+- The endpoint returns at most one profile match per request; empty search results do not trigger automatic ingestion.
+- Detail levels can be adjusted using the 'projection' parameter ('basic', 'default', or 'full'), where higher projections include fields like language and public emails.
+- To discover accounts across query filters instead of direct profile URLs, use [oriane/tiktok-profiles-search](/apis/oriane/tiktok-profiles-search).
 - Data comes from Oriane and is returned as the source publishes it.
 
 ### Pricing

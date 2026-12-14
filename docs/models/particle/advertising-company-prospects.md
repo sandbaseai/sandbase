@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "particle/advertising-company-prospects", "id": "<id>"}'
+  -d '{"model": "particle/advertising-company-prospects", "id": "nvidia"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('particle/advertising-company-prospects', {'id': '<id>'})
+result = SandBase().run('particle/advertising-company-prospects', {'id': 'nvidia'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("particle/advertising-company-prospects", {
-  "id": "<id>"
+  "id": "nvidia"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "particle/advertising-company-prospects", sandbase.Params{
-	"id": "<id>",
+	"id": "nvidia",
 })
 ```
 
@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/particle/advertising-company-prospect
 
 ## Details
 
-Shows the company does not advertise on, ranked by relatedness to the shows it does, anchored on its main venues. Empty for a company with no podcast advertising.
+The Particle Advertising Company Prospects API returns recommended podcast shows where a specified company does not currently advertise. It ranks candidate shows by their relatedness to the podcasts where the brand already runs placements. A company identifier such as a slug, domain, or ID is required.
 
-### When to use
+### Use cases
 
-Use as a buy-side prospect list: where an advertiser could go next, with the shows it already buys as the reason.
+- Identify prospective podcast ad buys that match the audience profile of a brand's current campaigns.
+- Help media planners pitch relevant, unpenetrated podcasts to existing podcast advertisers.
+- Benchmark which shows competitors could expand into based on their existing sponsorship footprints.
+- Filter prospective podcast venues by minimum relatedness score and broadcast language.
 
 ### Request
 
@@ -80,7 +83,7 @@ Use as a buy-side prospect list: where an advertiser could go next, with the sho
 curl -X POST "https://api.sandbase.ai/v1/api/particle/advertising-company-prospects" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"id": "<id>"}'
+  -d '{"id": "nvidia"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -98,23 +101,53 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
+  "cursor": "r.4gfFCT",
   "data": [
     {
-      "podcast": {},
-      "score": 0,
-      "band": "<band>",
-      "via": []
+      "band": "strong",
+      "podcast": {
+        "id": "5Q7sjGPXVcknbrhsYbc0aI",
+        "image_url": "https://cdn.particle.pro/url/media/b2215dd3-dd25-574b-bf71-12c13dac9eaa/270e49e33c6e59cc5b818ff5ec620a76707cf2e9d3fe7ff20375dd6ef3047bc1",
+        "popularity": 0.9942337971828589,
+        "publisher": {
+          "id": "15okNnnRAnZjaAGDEdmkR0",
+          "name": "IGN & Geek Media",
+          "slug": "ign-geek-media"
+        },
+        "slug": "game-scoop",
+        "title": "Game Scoop!"
+      },
+      "score": 0.9998323911979613
     }
-  ]
+  ],
+  "has_more": true
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `cursor` | An opaque string used to retrieve the next page of prospect results. |
+| `has_more` | A boolean indicating whether additional prospective shows are available. |
+| `data[].band` | A categorical strength indicator for the recommendation, such as 'strong'. |
+| `data[].score` | A numeric relatedness score indicating how closely the prospect matches the company's current ad venues. |
+| `data[].podcast.id` | The unique identifier of the recommended podcast. |
+| `data[].podcast.title` | The title of the recommended podcast show. |
+| `data[].podcast.slug` | The URL-friendly slug of the recommended podcast show. |
+| `data[].podcast.popularity` | A normalized floating-point number representing the overall popularity of the show. |
+| `data[].podcast.publisher.name` | The name of the publisher or network that produces the recommended show. |
+
 ### Notes
 
+- Accepts a company identifier as an alphanumeric ID, slug (e.g., 'nvidia'), or domain name (e.g., 'nvidia.com').
+- Returns an empty `data` array if the specified company has no recorded podcast advertising activity.
+- Pagination is handled using the opaque `cursor` field; all initial filters must be repeated on subsequent requests.
+- To view podcasts where the brand currently advertises instead of recommendations, query [particle/advertising-company-shows](/apis/particle/advertising-company-shows).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

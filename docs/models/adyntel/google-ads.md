@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "adyntel/google-ads", "company_domain": "tesla"}'
+  -d '{"model": "adyntel/google-ads", "company_domain": "nike.com"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('adyntel/google-ads', {'company_domain': 'tesla'})
+result = SandBase().run('adyntel/google-ads', {'company_domain': 'nike.com'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("adyntel/google-ads", {
-  "company_domain": "tesla"
+  "company_domain": "nike.com"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "adyntel/google-ads", sandbase.Params{
-	"company_domain": "tesla",
+	"company_domain": "nike.com",
 })
 ```
 
@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/adyntel/google-ads` with the body abo
 
 ## Details
 
-Ads in ads. The page also has continuation_token, country_code, and total_ad_count. total_ad_count 0 is an empty page and costs nothing.
+This API retrieves active and historical Google ads associated with a specified company domain. Requests require a company hostname and can optionally filter by media format or request extracted creative text. Each response returns a page of creative assets, run dates, ad metadata, and pagination details.
 
-### When to use
+### Use cases
 
-Read one page of Google search, image, or video ads for a company domain. 5 credits when ads is not empty, or 10 when extract_text is true and ads come back. An empty page, total_ad_count 0, and HTTP 204 cost nothing.
+- Monitor active ad creatives, formats, and copy used by competitors across Google ad networks.
+- Track historical start and last-seen dates for specific marketing campaigns by domain.
+- Collect creative image assets and HTML snippets for competitive visual analysis.
+- Audit an organization's own advertised domains and verified advertiser entities across regions.
 
 ### Request
 
@@ -78,7 +81,7 @@ Read one page of Google search, image, or video ads for a company domain. 5 cred
 curl -X POST "https://api.sandbase.ai/v1/api/adyntel/google-ads" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"company_domain": "tesla"}'
+  -d '{"company_domain": "nike.com"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -94,27 +97,55 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "ads": [
     {
-      "advertiser_id": "<advertiser_id>",
-      "advertiser_name": "<advertiser_name>",
-      "creative_id": "<creative_id>",
-      "format": "<format>",
-      "start": "<start>",
-      "last_seen": "<last_seen>",
-      "original_url": "<original_url>",
-      "variants": []
+      "advertiser_id": "AR18378488041124659201",
+      "advertiser_name": "Nike Retail BV",
+      "creative_id": "CR01112585078728294401",
+      "format": "Text",
+      "last_seen": "2026-12-14",
+      "original_url": "https://adstransparency.google.com/advertiser/AR18378488041124659201/creative/CR01112585078728294401?region=anywhere",
+      "start": "2025-10-22",
+      "variants": [
+        {
+          "content": "<img src=\"https://tpc.googlesyndication.com/archive/simgad/8464388122549984816\" height=\"204\" width=\"348\">",
+          "height": 204,
+          "width": 348
+        }
+      ]
     }
-  ]
+  ],
+  "continuation_token": "CgoAP7zmdck6fXhvEhCwMhFUgMqSQvhPB9MAAAAAGgn8+GHm+JbPA4Y=",
+  "country_code": "anywhere",
+  "total_ad_count": 60000
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `ads` | List of ad records returned for the requested domain. |
+| `ads[].advertiser_id` | Unique Google Ads advertiser identifier string. |
+| `ads[].advertiser_name` | Verified legal or trading name of the advertiser entity. |
+| `ads[].creative_id` | Unique identifier for the specific ad creative. |
+| `ads[].format` | Creative format category, such as Text, image, or video. |
+| `ads[].last_seen` | Most recent date the ad was observed running, formatted as YYYY-MM-DD. |
+| `ads[].original_url` | Direct URL to view the ad on the Google Ads Transparency Center. |
+| `ads[].start` | Earliest date the ad began running, formatted as YYYY-MM-DD. |
+| `ads[].variants[].content` | HTML embed snippet containing the creative asset source and dimensions. |
+| `continuation_token` | Opaque pagination string used to retrieve the subsequent page of results. |
+
 ### Notes
 
+- Paginate through results by passing the returned `continuation_token` alongside the original filter parameters in subsequent requests.
+- Filter formats using the `media_type` parameter with values `text`, `image`, or `video`; omit it to receive all media types.
+- An empty result returns a `total_ad_count` of 0 or an HTTP 204 status code.
+- To inspect ad campaigns across other platforms, see [adyntel/meta-ads-library-advertiser](/apis/adyntel/meta-ads-library-advertiser) or [adyntel/linkedin-company-ads](/apis/adyntel/linkedin-company-ads).
 - Data comes from Adyntel and is returned as the source publishes it.
 
 ### Pricing

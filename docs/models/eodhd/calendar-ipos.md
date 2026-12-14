@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/eodhd/calendar-ipos` with the body ab
 
 ## Details
 
-Records in ipos, not sorted. A deal can appear more than once as it moves from Filed or Expected to Priced. price_from, price_to, offer_price, and shares are 0 when not known yet. An empty list is still billed.
+This API returns IPO calendar events, including initial filings, expected listings, and finalized pricing data across global exchanges. It filters results using optional `from` and `to` date parameters representing the first trading date window.
 
-### When to use
+### Use cases
 
-List IPO filings, expected listings, and priced deals in a date window worldwide, with price range, offer price, shares, and deal status. A successful call costs 10 Firecrawl credits, including an empty list. Use fundamentals/company on the new ticker once it trades.
+- Tracking upcoming stock market listings and their scheduled start dates.
+- Monitoring deal progress as an issuance moves from filed to expected or priced status.
+- Extracting preliminary share counts and price ranges to assess deal size.
+- Flagging newly priced IPOs to prepare automated ticker tracking upon listing.
 
 ### Request
 
@@ -113,8 +116,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `ipos[].code` | Ticker symbol and exchange code assigned to the security, such as TACK.US. |
+| `ipos[].name` | Legal name of the issuing company or entity. |
+| `ipos[].exchange` | Name of the stock exchange where the shares are listing. |
+| `ipos[].deal_type` | Current stage of the offering, such as Expected, Filed, or Priced. |
+| `ipos[].start_date` | Expected or confirmed first day of public trading in YYYY-MM-DD format. |
+| `ipos[].price_from` | Lower bound of the proposed share price range, or 0 if unannounced. |
+| `ipos[].price_to` | Upper bound of the proposed share price range, or 0 if unannounced. |
+| `ipos[].offer_price` | Finalized share offer price, or 0 if the offering has not yet priced. |
+| `ipos[].shares` | Total number of shares offered in the transaction, or 0 if not yet disclosed. |
+
 ### Notes
 
+- Date parameters must use the `YYYY-MM-DD` format; specifying `to` requires `from`, and the window cannot exceed 366 days.
+- The `ipos` array is not pre-sorted, and a single deal can appear multiple times if it has entries across different filing or pricing stages.
+- Numeric metrics like `offer_price`, `price_from`, `price_to`, and `shares` return `0` when values have not yet been determined.
+- After an IPO begins trading, retrieve detailed company data by querying [eodhd/fundamentals-company](/apis/eodhd/fundamentals-company) with the new ticker symbol.
 - Data comes from EODHD and is returned as the source publishes it.
 
 ### Pricing

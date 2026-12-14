@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/particle/advertising-co-occurrence` w
 
 ## Details
 
-Pairs of sponsors that frequently share episodes.
+This API returns pairs of advertisers that frequently appear within the same podcast episodes, along with counts of their shared episodes and shows. It requires either a sponsor identifier or a company identifier (domain, slug, or ID) to define the anchor advertiser. Results support cursor-based pagination.
 
-### When to use
+### Use cases
 
-Use for who a sponsor shares ad breaks with: the advertisers that buy the same inventory.
+- Identify competing advertisers purchasing placement across the same podcast episodes.
+- Discover new podcast inventory by examining where frequent co-sponsors buy ads.
+- Assess ad break adjacency to see which brands commonly share space with a specific sponsor.
+- Map media-buying overlaps between brands targeting the same podcast audience demographics.
 
 ### Request
 
@@ -74,7 +77,7 @@ Use for who a sponsor shares ad breaks with: the advertisers that buy the same i
 curl -X POST "https://api.sandbase.ai/v1/api/particle/advertising-co-occurrence" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"company_id": "betterhelp.com", "limit": 10}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -90,22 +93,63 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
+  "cursor": "r.4gfFCE",
   "data": [
     {
-      "sponsor_a": {},
-      "sponsor_b": {},
-      "shared_episodes": 0
+      "shared_episodes": 3086,
+      "shared_podcasts": 548,
+      "sponsor_a": {
+        "company": {
+          "description": "Company",
+          "domain": "betterhelp.com",
+          "id": "betterhelp.com",
+          "name": "BetterHelp",
+          "slug": "betterhelp"
+        },
+        "id": "5ReBdrccgEVGnFdHLv4gg8",
+        "name": "BetterHelp"
+      },
+      "sponsor_b": {
+        "company": {
+          "description": "Progressive underwrites private and commercial auto insurance and specialty lines; it has almost 24 million personal auto policies in force and is one of the...",
+          "domain": "progressive.com",
+          "id": "progressive.com",
+          "image_url": "https://storage.googleapis.com/uploads.mongoosehq.com/tickers/PGR_icon.png",
+          "name": "Progressive Corporation",
+          "slug": "progressive-corporation"
+        },
+        "id": "6Smqn0RtD1uCxWDbm7h4mj",
+        "name": "Progressive"
+      }
     }
-  ]
+  ],
+  "has_more": true
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `cursor` | An opaque string used to retrieve the next page of results. |
+| `has_more` | A boolean indicating whether more pages of results are available. |
+| `data[].shared_episodes` | The total number of podcast episodes in which both sponsors appeared. |
+| `data[].shared_podcasts` | The total number of unique podcast shows in which both sponsors appeared. |
+| `data[].sponsor_a.id` | The unique identifier of the queried primary sponsor. |
+| `data[].sponsor_a.company.domain` | The website domain of the primary sponsor's parent company. |
+| `data[].sponsor_b.id` | The unique identifier of the co-occurring sponsor. |
+| `data[].sponsor_b.name` | The name of the co-occurring sponsor. |
+| `data[].sponsor_b.company.domain` | The website domain of the co-occurring sponsor's parent company. |
+
 ### Notes
 
+- The `company_id` parameter accepts a domain (such as `betterhelp.com`), an internal entity ID, or an entity slug.
+- Pagination is handled using the opaque `cursor` parameter; pass the returned cursor value along with the original request filters to retrieve the next page.
+- To view the individual podcasts an advertiser sponsors, query [particle/advertising-sponsor-shows](/apis/particle/advertising-sponsor-shows) or [particle/advertising-company-shows](/apis/particle/advertising-company-shows).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

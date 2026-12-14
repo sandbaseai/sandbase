@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/ofac/record` with the body above minu
 
 ## Details
 
-The Sanctions List Search Details page of one OFAC record (Details.aspx?id=): type, list, name (entity name, or last and first name for individuals), title, nationality, citizenship, date and place of birth, programs, remarks, any further labelled field the page shows (vessel and aircraft layouts), the identifications table (type, ID number, country, issue and expire dates; also features such as secondary sanctions risk and directive determinations), the aliases table and the addresses table. Dates are kept as printed ('19 Jan 1960'). Fails with not_found when the site redirects an unknown id to its error page.
+This API retrieves the full details of an individual OFAC sanctions record as rendered on the official Sanctions List Search details page. It requires an OFAC entity ID or details page URL and returns names, aliases, addresses, regulatory programs, identification numbers, and remarks.
 
-### When to use
+### Use cases
 
-You have an entity_id from `search` (or an SLS entity id) and want the human-readable record as OFAC's search tool shows it.
+- Retrieve complete address and identification histories for an entity discovered through [ofac/search](/apis/ofac/search).
+- Verify the specific sanctions programs and executive orders assigned to a restricted entity or individual.
+- Extract alternate names and alias strength categories for customer watchlist screening.
+- Cross-reference official tax IDs, registration numbers, and gazette numbers against onboarding records.
 
 ### Request
 
@@ -140,8 +143,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `entity_id` | The numeric identifier assigned to the record by OFAC. |
+| `name` | The primary entity name, or the full name for individuals. |
+| `type` | The target classification, such as 'Entity', 'Individual', 'Vessel', or 'Aircraft'. |
+| `list` | The sanctions list category the entry belongs to, such as 'SDN' or 'Non-SDN'. |
+| `programs[]` | The sanctions programs or executive orders governing the entry. |
+| `addresses[].address` | Street address or postal box line for the location entry. |
+| `aliases[].name` | Alternative name or spelling recorded for the entity. |
+| `aliases[].category` | The strength categorization of the alias, such as 'strong'. |
+| `identifications[].id_number` | The identification value, such as a Tax ID or registration number. |
+| `identifications[].type` | The document or identification type, such as 'Government Gazette Number' or 'Tax ID No.'. |
+
 ### Notes
 
+- The `entity_id` parameter accepts either a string of digits (e.g., '17250') or a full 'Details.aspx?id=' URL.
+- Requests for invalid or unknown entity IDs return a `not_found` error when OFAC redirects to an error page.
+- Dates in the response retain their source text formatting, such as '11/4/2026 12:33:06 PM' or '19 Jan 1960'.
 - Data comes from OFAC Sanctions and is returned as the source publishes it.
 
 ### Pricing

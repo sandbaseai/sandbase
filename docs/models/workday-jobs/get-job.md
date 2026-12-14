@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/workday-jobs/get-job` with the body a
 
 ## Details
 
-Read one Workday posting through the career site's CXS job API: title, requisition id, full description (text and HTML), primary and additional locations, country, time type, remote type, posting dates, apply URL and hiring entity.
+This API retrieves detailed information for a single Workday job posting, including the job title, full descriptions in plain text and HTML, requisition IDs, locations, and application links. Requests require either a direct Workday posting URL or a combination of a Workday career site URL and an external job path.
 
-### When to use
+### Use cases
 
-With a pasted Workday posting URL, or career_site plus an external_path from search_jobs.
+- Extract full job descriptions and requirement HTML from known Workday job listings.
+- Retrieve application links and requisition IDs to index postings in an applicant tracking system.
+- Verify whether a specific Workday position is still open and accepting applications.
+- Parse structured location, country, and employment type data from a shared job posting URL.
 
 ### Request
 
@@ -73,7 +76,7 @@ With a pasted Workday posting URL, or career_site plus an external_path from sea
 curl -X POST "https://api.sandbase.ai/v1/api/workday-jobs/get-job" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"url": "https://ghr.wd1.myworkdayjobs.com/Lateral-US/job/Mercer-Island/Financial-Solutions-Advisor-Stage-II---Registration-Candidate--Evergreen-_24043384"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,7 +91,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -113,7 +116,7 @@ Example response published by the data provider, trimmed: lists keep their first
   "hiring_organization": "13-5674085 Merrill Lynch, Pierce, Fenner & Smith Inc",
   "job_posting_id": "Financial-Solutions-Advisor-Stage-II---Registration-Candidate--Evergreen-_24043384",
   "location": "Mercer Island",
-  "observed_at_ms": 1791509436610,
+  "observed_at_ms": 1797239541253,
   "posted_date": "2024-10-21",
   "posted_on_text": "Posted 30+ Days Ago",
   "posting_end_date": null,
@@ -126,8 +129,26 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `title` | The official title of the job opening. |
+| `requisition_id` | The unique internal tracking identifier assigned to the posting by the employer. |
+| `apply_url` | The direct URL to access and submit the job application. |
+| `can_apply` | A boolean indicating whether the posting is actively open and accepting new applications. |
+| `description_text` | The complete job posting text with formatting removed. |
+| `description_html` | The full job description preserving original HTML tags and styling. |
+| `posted_date` | The original date the job was published, formatted as YYYY-MM-DD. |
+| `country.alpha2_code` | The two-letter ISO country code for the primary job location. |
+| `time_type` | The employment schedule type, such as 'Full time' or 'Part time'. |
+| `career_site.tenant` | The Workday organization or customer tenant identifier extracted from the career site domain. |
+
 ### Notes
 
+- You can identify the target posting using either the full 'url' parameter or by passing 'career_site' alongside 'external_path'.
+- Accepted career site URLs include standard myworkdayjobs.com and myworkdaysite.com formats across various subdomains and locales.
+- Optional attributes such as 'posting_end_date', 'remote_type', and 'time_left_to_apply' return null if not configured by the employer.
 - Data comes from Workday Jobs and is returned as the source publishes it.
 
 ### Pricing

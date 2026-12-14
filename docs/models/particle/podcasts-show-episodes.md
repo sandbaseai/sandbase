@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "particle/podcasts-show-episodes", "id": "<id>"}'
+  -d '{"model": "particle/podcasts-show-episodes", "id": "the-daily"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('particle/podcasts-show-episodes', {'id': '<id>'})
+result = SandBase().run('particle/podcasts-show-episodes', {'id': 'the-daily'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("particle/podcasts-show-episodes", {
-  "id": "<id>"
+  "id": "the-daily"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "particle/podcasts-show-episodes", sandbase.Params{
-	"id": "<id>",
+	"id": "the-daily",
 })
 ```
 
@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/particle/podcasts-show-episodes` with
 
 ## Details
 
-The show's episodes, newest first, as full episode records.
+This API returns full episode records for a specified podcast, ordered chronologically with the newest episodes first. It requires a show identifier (a Particle ID, a validated podcast slug, or an Apple collection ID) and supports optional filtering by episode title, publication dates, and pagination limits.
 
-### When to use
+### Use cases
 
-Use to get from a show to its episodes and their ids: the latest episode, an episode by title, or the run of episodes in a date range. A podcast slug is never an episode id; this is how you get one.
+- Retrieve the most recent episode and its audio stream URL for a given podcast.
+- Resolve a podcast show slug or ID into specific episode IDs for transcript or segment queries.
+- Filter a show's archive to find episodes published within a specific date range.
+- Find a specific episode by searching for keywords within its title.
 
 ### Request
 
@@ -80,7 +83,7 @@ Use to get from a show to its episodes and their ids: the latest episode, an epi
 curl -X POST "https://api.sandbase.ai/v1/api/particle/podcasts-show-episodes" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"id": "<id>"}'
+  -d '{"id": "the-daily"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -98,42 +101,98 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
+  "cursor": "r.4gfFCT",
   "data": [
     {
-      "id": "<id>",
-      "slug": "<slug>",
-      "title": "<title>",
-      "description": "<description>",
-      "published_at": "<published_at>",
-      "duration_seconds": 0,
+      "audio_url": "https://cdn.particle.pro/url/media/de9f9c51-7459-40f9-9bb9-dd2d33212f08/07ede98d8cc69bbaff7c88cc360cf93cbfce4f942537db7790aa16b80c057544",
+      "clip_count": 12,
+      "description": "At the heart of the scandals swirling around Jensen Huang, the chief executive of Nvidia, is a policy fight over whether China should have access to America’...",
+      "duration_seconds": 2214.452244895,
+      "entity_count": 55,
       "explicit": false,
-      "has_transcript": false,
-      "language": "<language>",
-      "episode_number": 0,
-      "image_url": "<image_url>",
-      "url": "<url>",
-      "audio_url": "<audio_url>",
-      "podcast": {},
-      "speakers": [],
-      "topics": [],
-      "segments": [],
-      "clips": [],
-      "transcript": {},
-      "videos": [],
-      "clip_count": 0,
-      "entity_count": 0,
-      "segment_count": 0
+      "has_transcript": true,
+      "id": "6m5Eo7znG9mGHSNgYxmEOG",
+      "image_url": "https://cdn.particle.pro/url/media/de9f9c51-7459-40f9-9bb9-dd2d33212f08/3a3bea250f6e2d893a1d4bc84b5d2cc204c28f029a6c84c1c21a97df6666268e",
+      "language": "en",
+      "podcast": {
+        "id": "1T88vwYCcGD71j6IkLI3SQ",
+        "image_url": "https://cdn.particle.pro/url/media/304b84f0-07b0-5265-b6b7-da5cf5aeb56e/379b8d1e88f8ce672addc53d842e9bb358aa77187c9613ef47e58803e738d14c",
+        "slug": "the-daily",
+        "title": "The Daily"
+      },
+      "published_at": "2026-12-14T10:45:00Z",
+      "segment_count": 17,
+      "slug": "how-a-tiny-chip-became-americas-biggest-weapon",
+      "speakers": [
+        {
+          "entity": {
+            "description": "Journalist",
+            "id": "1GmOP1C2ptOmpAztoU",
+            "image_url": "https://static01.nyt.com/images/2019/03/01/multimedia/author-natalie-kitroeff/author-natalie-kitroeff-superJumbo.png",
+            "name": "Natalie Kitroeff",
+            "person": {
+              "company": "The New York Times Company",
+              "id": "7JHw484rGF9C5HgyhZb1uc"
+            },
+            "slug": "natalie-kitroeff",
+            "type": {
+              "name": "Person",
+              "slug": "person"
+            }
+          },
+          "name": "Natalie Kitroeff",
+          "person": {
+            "description": "Journalist and co-host of The New York Times' podcast The Daily, formerly the Times' Mexico City bureau chief.",
+            "id": "7JHw484rGF9C5HgyhZb1uc",
+            "name": "Natalie Kitroeff",
+            "slug": "natalie-kitroeff"
+          },
+          "role": "HOST",
+          "speaking_duration_seconds": 535.265999961
+        }
+      ],
+      "title": "How a Tiny Chip Became America’s Biggest Weapon",
+      "topics": [
+        {
+          "ancestry_path": "l7WlH",
+          "id": "4KDS8NM",
+          "name": "Geopolitics",
+          "slug": "geopolitics"
+        }
+      ],
+      "transcript_status": "transcribed",
+      "url": "https://dts.podtrac.com/redirect.mp3/pdst.fm/e/pfx.vpixl.com/6qj4J/pscrb.fm/rss/p/tracking.swap.fm/track/4jdbJYYRKqK96EGqOzQb/nyt.simplecastaudio.com/03d8b49..."
     }
-  ]
+  ],
+  "has_more": true
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `cursor` | Opaque pagination cursor string to pass into subsequent requests to retrieve the next page of episodes. |
+| `data[].id` | Unique Particle identifier for the episode. |
+| `data[].title` | Title of the episode. |
+| `data[].duration_seconds` | Total duration of the audio file in seconds. |
+| `data[].published_at` | Publication date and time of the episode formatted as an ISO 8601 string. |
+| `data[].audio_url` | Direct URL pointing to the hosted audio file. |
+| `data[].has_transcript` | Boolean flag indicating whether a text transcript is available for the episode. |
+| `data[].speakers[].name` | Full name of an identified speaker participating in the episode. |
+| `data[].speakers[].role` | Assigned role of the speaker in the episode, such as HOST or GUEST. |
+| `data[].topics[].name` | Categorical subject or topic tag assigned to the episode. |
+
 ### Notes
 
+- The id parameter accepts a podcast slug, Particle ID, or Apple collection ID, but custom or guessed slugs return 404 errors; only use slugs obtained directly from API responses.
+- The q parameter only performs case-insensitive filtering on episode titles. To search spoken transcript content across an episode, use [particle/podcasts-episodes-search](/apis/particle/podcasts-episodes-search).
+- Pagination is handled via the cursor field; repeat the original query filters while supplying the returned cursor to fetch subsequent pages.
+- Date filters (published_after and published_before) require valid ISO 8601 date or date-time strings.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

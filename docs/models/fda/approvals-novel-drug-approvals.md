@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/fda/approvals-novel-drug-approvals` w
 
 ## Details
 
-List CDER's novel drug approvals (new molecular entities and new therapeutic biologics) for one calendar year, from FDA's yearly Novel Drug Approvals page: drug and active ingredient, approval date, the FDA-approved use on that date, FDA's running number, the Drug Trials Snapshot link when posted, and the application number where FDA links it. Newest approval first.
+This API retrieves FDA Center for Drug Evaluation and Research (CDER) novel drug approvals, covering new molecular entities and new therapeutic biologics for a single calendar year. Results are sorted newest approval first and include drug trade names, active ingredients, approval dates, approved indications, and snapshot links. Requests accept an optional year from 2021 to the current year, a text search query, and pagination parameters.
 
-### When to use
+### Use cases
 
-Launch tracking: which new drugs FDA approved this year or in a past year (2021 on), or when a given new drug was approved. One year per call, default the current year; filter with query. Use drug_applications for any approval including supplements, first_generics for first generic approvals, and cell_gene_therapies for CBER cell and gene therapies.
+- Monitor newly approved molecular entities and therapeutic biologics during the current calendar year.
+- Identify historical approval dates and authorized indications for novel treatments approved since 2021.
+- Search for novel therapies approved to treat specific medical conditions, such as primary central nervous system lymphoma.
+- Track annual counts and sequences of novel therapeutic approvals by FDA's assigned running numbers.
 
 ### Request
 
@@ -120,8 +123,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `approvals[].drug_name` | The commercial brand or trade name of the approved novel drug. |
+| `approvals[].active_ingredient` | The generic or non-proprietary active ingredient name of the drug. |
+| `approvals[].approval_date` | The date the FDA granted novel drug approval, formatted as YYYY-MM-DD. |
+| `approvals[].approved_use` | The medical indication or clinical condition authorized by the FDA on the approval date. |
+| `approvals[].number` | The sequential running number assigned by the FDA to novel drug approvals within that calendar year. |
+| `approvals[].application_number` | The FDA application identifier (NDA or BLA), or null if not linked on the source listing. |
+| `approvals[].trials_snapshot_url` | URL linking to the FDA Drug Trials Snapshot page for the drug, or null if unavailable. |
+| `total_matching` | The total number of novel drug approvals matching the specified filter criteria for the selected year. |
+| `year` | The calendar year for which approvals are reported. |
+
 ### Notes
 
+- Data is retrieved for one calendar year per request (defaults to the current year, with coverage starting from 2021).
+- Pagination uses `limit` and `skip`, with `next_skip` providing the offset for the next page of results.
+- For general application lifecycle events including supplements, refer to [fda/records-drug-applications](/apis/fda/records-drug-applications), or check [fda/approvals-first-generics](/apis/fda/approvals-first-generics) for initial generic drug authorizations.
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

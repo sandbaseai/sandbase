@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/influencers-club/creators-connected-s
 
 ## Details
 
-Complete upstream JSON response; pagination is explicit and optional fields may be absent or null.
+The Influencers.club Creators Connected Socials API discovers linked social media profiles across multiple platforms for a given creator. It accepts a source platform identifier and user handle, returning matched accounts along with baseline audience and profile metrics. The response includes core statistics such as follower counts, engagement rates, verified status, and external links.
 
-### When to use
+### Use cases
 
-Connected Socials. One upstream call, 125 Firecrawl credits per call. Pagination is explicit; no automatic enrichment or follow-up calls. Reference: https://docs.influencers.club/openapi/connected-socials/public_v1_creators_socials_create
+- Map an influencer's multi-platform footprint starting from a single known account.
+- Verify whether a creator owns official accounts across YouTube, Twitter, and Instagram.
+- Extract shared bio links across connected accounts to locate personal websites or storefronts.
+- Aggregate aggregate audience reach across all active social channels for an entity.
 
 ### Request
 
@@ -122,8 +125,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `result` | List of discovered social media profiles linked to the requested creator. |
+| `result[].platform` | The social network of the discovered profile, such as 'instagram', 'youtube', or 'twitter'. |
+| `result[].username` | The account handle or identifier used on the specific platform. |
+| `result[].user_id` | The platform-specific unique identifier or channel ID for the account. |
+| `result[].follower_count` | Total count of followers or subscribers on the target profile. |
+| `result[].engagement_percent` | Average engagement rate for the account expressed as a percentage value. |
+| `result[].is_verified` | Boolean flag indicating whether the profile has a verified badge on the platform. |
+| `result[].links_in_bio` | Array of external URLs found within the account's profile description or bio. |
+| `result[].speaking_language` | Two-letter ISO language code representing the primary language detected for the account. |
+
 ### Notes
 
+- Requires both `platform` (e.g., 'instagram') and `handle` in the request body.
+- Certain profile attributes like `gender` can return null depending on data availability.
+- For in-depth audience demographics on an individual account, use [influencers-club/creators-enrich-full](/apis/influencers-club/creators-enrich-full) or platform-specific enrich endpoints like [influencers-club/instagram-creator-enrich](/apis/influencers-club/instagram-creator-enrich).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

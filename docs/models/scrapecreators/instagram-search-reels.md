@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/scrapecreators/instagram-search-reels
 
 ## Details
 
-A list under reels, one row per item. The response also carries success. Fields are the vendor's own; vendor account fields are omitted.
+This API returns a list of Google-indexed Instagram Reels matching a search keyword or phrase, complete with engagement statistics, media URLs, audio details, and top comments. It accepts a search query string alongside optional date range filters and page numbers.
 
-### When to use
+### Use cases
 
-Use this when you only want Google-indexed Instagram reels matching a keyword or phrase, with optional date filters and pagination. 1 Firecrawl credits when ScrapeCreators charges its 1 credit; a cache hit or an uncharged empty page costs nothing.
+- Monitor Instagram Reels mentioning specific brand names or product categories over the past month.
+- Track engagement metrics like view counts and like counts for trending video topics.
+- Collect audio attribution details and video URLs for social content analysis.
+- Discover user comments and community reactions on high-performing video clips.
 
 ### Request
 
@@ -154,8 +157,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `next_page` | The page number to request for the next set of results, or null if no further pages exist. |
+| `reels[].id` | The unique Instagram numeric identifier for the reel. |
+| `reels[].caption` | The text caption accompanying the reel. |
+| `reels[].taken_at` | The creation timestamp of the reel in ISO 8601 format. |
+| `reels[].video_duration` | The length of the reel video measured in seconds. |
+| `reels[].video_view_count` | The total number of times the reel video has been viewed. |
+| `reels[].like_count` | The total count of likes received by the reel. |
+| `reels[].owner.username` | The Instagram handle of the account that posted the reel. |
+| `reels[].clips_music_attribution_info.song_name` | The title of the audio track or original audio used in the reel. |
+| `reels[].comments[].text` | The plain text content of a comment left on the reel. |
+
 ### Notes
 
+- The `page` parameter supports values from 1 to 11; passing a page number of 12 or greater results in an HTTP 400 error.
+- The `date_posted` parameter only accepts `last-week`, `last-month`, or `last-year`; narrower intervals such as hour or day are not supported.
+- To look up reels from a specific account rather than general keywords, use [scrapecreators/instagram-user-reels](/apis/scrapecreators/instagram-user-reels), or fetch specific comment threads with [scrapecreators/instagram-post-comments](/apis/scrapecreators/instagram-post-comments).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

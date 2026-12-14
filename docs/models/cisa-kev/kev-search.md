@@ -71,11 +71,14 @@ Same call via the path form: `POST /v1/api/cisa-kev/kev-search` with the body ab
 
 ## Details
 
-Search and browse CISA's Known Exploited Vulnerabilities (KEV) catalog, read live from CISA's feed: filter by vendor, product, free text over CVE id, name and description, CWE, known ransomware campaign use, BOD 26-04 forensic triage, date-added range and due-date range; paged, newest additions first. Accepts a pasted cisa.gov/known-exploited-vulnerabilities-catalog URL including its ?search_api_fulltext= and ?field_cve= forms. What it adds over nvd-nist-gov and osv-dev: catalog-wide browsing and vendor or product grouping (all KEVs for Ivanti), ransomware and forensic triage filters and CISA's notes, none of which NVD or OSV can query.
+This API queries and filters CISA's Known Exploited Vulnerabilities (KEV) catalog, returning structured vulnerability records ordered newest first. It accepts optional filters including vendor, product, CWE, full-text queries, BOD 26-04 forensic triage requirements, ransomware campaign usage, date ranges, or full cisa.gov catalog URLs.
 
-### When to use
+### Use cases
 
-You want every known exploited vulnerability for a vendor or product, those used by ransomware, those added or due in a date range, or the catalog page a user pasted.
+- List all known exploited vulnerabilities affecting a specific vendor or software product.
+- Identify vulnerabilities confirmed by CISA to be used in active ransomware campaigns.
+- Filter for vulnerabilities requiring forensic triage under federal directive BOD 26-04.
+- Track newly added catalog entries within a specific date range or remediation deadline window.
 
 ### Request
 
@@ -146,8 +149,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `catalog.catalog_version` | The version identifier assigned to the KEV catalog release, formatted as YYYY.MM.DD. |
+| `catalog.count` | The total number of vulnerabilities published in the upstream CISA catalog. |
+| `total_matches` | The total number of vulnerability entries matching the submitted search criteria. |
+| `next_cursor` | An opaque pagination cursor to retrieve the next page of results, or null when on the last page. |
+| `results[].cve_id` | The standard CVE identifier for the vulnerability. |
+| `results[].cwes[]` | Common Weakness Enumeration identifiers associated with the vulnerability, such as CWE-116. |
+| `results[].date_added` | The date CISA added the vulnerability to the KEV catalog, formatted as YYYY-MM-DD. |
+| `results[].due_date` | The federal action deadline date for remediating the vulnerability, formatted as YYYY-MM-DD. |
+| `results[].forensic_triage` | Indicates whether the entry mandates forensic triage under BOD 26-04 ('Yes' or 'No'). |
+| `results[].known_ransomware_campaign_use` | CISA's confirmation status regarding ransomware campaign use ('Known' or 'Unknown'). |
+
 ### Notes
 
+- Date parameters (`added_from`, `added_to`, `due_from`, `due_to`) require the `YYYY-MM-DD` format.
+- Pagination is controlled using `page_size` and passing the returned `next_cursor` into subsequent requests.
+- Pasting a full `cisa.gov` search or catalog URL into the `url` parameter automatically extracts and applies its embedded search criteria.
+- To quickly inspect a single vulnerability by CVE identifier, use [cisa-kev/kev-lookup](/apis/cisa-kev/kev-lookup).
 - Data comes from CISA KEV and is returned as the source publishes it.
 
 ### Pricing

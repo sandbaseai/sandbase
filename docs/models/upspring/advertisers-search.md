@@ -84,11 +84,14 @@ Same call via the path form: `POST /v1/api/upspring/advertisers-search` with the
 
 ## Details
 
-{data: advertisers, meta: {note, next_cursor}}. name, domain and fb_page match any; the scope filters AND in. Ranked by match strength, else ad volume, unless sort is set. enrichment carries the spend and traffic percentile ranks (for example Top 5% in the industry).
+The Upspring Advertisers Search API queries and lists advertisers using filters such as name, domain, Facebook page, vertical, and country. It returns matching advertiser profiles containing active ad counts, estimated spend and traffic tiers, growth metrics, and creative strategy tags. When no specific target is searched, it defaults to ranking advertisers by relevance or active ad volume.
 
-### When to use
+### Use cases
 
-Use to find a brand's advertiser id by name, website or Facebook page, or to list and rank the advertisers in a vertical, category or country: the top ad spenders in US skincare (vertical=skincare, countries=US, spend_rank=top_5), brands by size tier, landing page type, or ad growth (sort=ad_change). For one brand from its domain with the full brief in one call use advertisers/by-domain.
+- Look up a brand's unique advertiser ID using its domain name or Facebook page URL.
+- Identify the highest-spending US advertisers in a specific vertical such as skincare or apparel.
+- Filter for high-growth brands that have rapidly expanded their active ad counts over the past 30 to 90 days.
+- Screen for advertisers utilizing specific creative archetypes, funnels, or landing page formats.
 
 ### Request
 
@@ -236,8 +239,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data[].id` | The unique numeric identifier for the advertiser. |
+| `data[].name` | The commercial brand or advertiser name. |
+| `data[].domain` | The primary website domain associated with the advertiser. |
+| `data[].active_ads` | The total number of currently running active advertisements detected for this brand. |
+| `data[].active_ads_by_country` | A key-value map showing the count of active ads running in specific ISO two-letter country codes or ALL. |
+| `data[].enrichment.spend.grade` | Estimated advertising spend scale represented as a letter grade ranging from D to A+. |
+| `data[].enrichment.spend_percentile.label` | The brand's spend ranking bracket relative to its peer group, such as Top 1% or Top 5%. |
+| `data[].growth.ad_change.change` | The net difference in active ads added or removed across the monitored time window. |
+| `data[].growth.ad_change.change_pct` | The percentage change in active ad volume across the monitored time window. |
+| `meta.next_cursor` | The opaque pagination token used in the cursor parameter to fetch the next set of results. |
+
 ### Notes
 
+- Identity parameters (name, domain, fb_page) evaluate with OR logic, whereas scope criteria like vertical and countries evaluate with AND logic.
+- Pagination is controlled via limit (1 to 50, default 25) and the cursor string passed to subsequent calls.
+- Vertical and category codes should align with values sourced from [upspring/taxonomy-verticals](/apis/upspring/taxonomy-verticals).
+- To retrieve an advertiser's complete profile and strategy directly from a single website address, use [upspring/advertisers-by-domain](/apis/upspring/advertisers-by-domain).
 - Data comes from Upspring and is returned as the source publishes it.
 
 ### Pricing

@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/ashby/job` with the body above minus 
 
 ## Details
 
-One posting from its server-rendered page on jobs.ashbyhq.com (GET /<board>/<job_id>): title, department, teams, locations, employment and workplace type, the full description as HTML and plain text, compensation summary and tiers, compensation philosophy, application deadline and limits, plus the page's schema.org JobPosting data (date posted, structured base salary, applicant location requirements) and the application URL; with application_form (or a pasted /application URL) also the application form's sections and questions (title, type, required flag, options) from jobs.ashbyhq.com's non-user GraphQL (ApiJobPosting). Read only: nothing is ever submitted.
+This API retrieves detailed data for a single job posting hosted on Ashby, including full descriptions, compensation tiers, and location criteria. It requires either a job's board slug and job ID or a direct jobs.ashbyhq.com posting URL. Optionally, it can extract application form questions by setting a boolean flag.
 
-### When to use
+### Use cases
 
-When you have a posting id from jobs (items[].id) or a pasted jobs.ashbyhq.com posting or /application URL and need the description, compensation details or the questions the application form asks.
+- Extract structured salary tiers and compensation philosophy for market benchmarking.
+- Import clean job descriptions in both plain text and HTML formats into internal applicant tracking tools.
+- Identify geographic constraints and remote eligibility requirements for job board aggregators.
+- Inspect job application questions and required fields before directing candidates to apply.
 
 ### Request
 
@@ -74,7 +77,7 @@ When you have a posting id from jobs (items[].id) or a pasted jobs.ashbyhq.com p
 curl -X POST "https://api.sandbase.ai/v1/api/ashby/job" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"board": "ashby", "job_id": "38281574-0880-473a-a4f1-bfbb7eedfa18"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -90,7 +93,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -105,13 +108,13 @@ Example response published by the data provider, trimmed: lists keep their first
   "board_url": "https://jobs.ashbyhq.com/ashby",
   "compensation": {
     "philosophy_html": "<p style=\"min-height:1.5em\">The posted range represents the typical compensation range for this role. To determine actual compensation we review the market r...",
-    "salary_summary": "$110K - $161K",
+    "salary_summary": "$120K - $172.5K",
     "tier_guide_url": null,
-    "tier_summary": "$110K – $161K • Offers Equity • Multiple Ranges",
+    "tier_summary": "$120K – $172.5K • Offers Equity • Multiple Ranges",
     "tiers": [
       {
         "id": "aa6e92e0-d18a-4169-87f5-29ac2d33ddc1",
-        "tier_summary": "Salary (no variable/bonus) $110K – $140K • Offers Equity",
+        "tier_summary": "Salary (no variable/bonus) $120K – $150K • Offers Equity",
         "title": "US Average"
       }
     ]
@@ -129,7 +132,7 @@ Example response published by the data provider, trimmed: lists keep their first
   "job_url": "https://jobs.ashbyhq.com/ashby/38281574-0880-473a-a4f1-bfbb7eedfa18",
   "location": "Remote - US",
   "location_address": null,
-  "observed_at_ms": 1795969000000,
+  "observed_at_ms": 1797262250676,
   "organization_id": "4ea5f68e-c33e-4ac9-831a-e732bee4a303",
   "organization_name": "Ashby",
   "secondary_locations": [
@@ -145,8 +148,26 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `id` | The unique UUID identifier of the job posting. |
+| `title` | The official job title published for the role. |
+| `description_text` | The full body of the job posting rendered as plain text. |
+| `description_html` | The raw HTML markup of the job description. |
+| `compensation.salary_summary` | A high-level text summary of the overall salary range for the position. |
+| `compensation.tiers[]` | A list of role-specific compensation ranges differentiated by location or level, including equity status. |
+| `applicant_location_requirements[]` | Countries or regions where applicants must reside to be eligible for the role. |
+| `workplace_type` | The working model for the role, such as Remote or On-site. |
+| `apply_url` | The direct web URL where candidates submit their application. |
+| `date_posted` | The publication date of the posting in ISO 8601 (YYYY-MM-DD) format. |
+
 ### Notes
 
+- Supply either a full posting URL via 'url' or both 'board' and 'job_id'; passing an application URL automatically enables form question extraction.
+- Posting IDs can be discovered across an organization using the [ashby/jobs](/apis/ashby/jobs) API.
+- This endpoint is strictly read-only and cannot be used to submit candidate applications.
 - Data comes from Ashby and is returned as the source publishes it.
 
 ### Pricing

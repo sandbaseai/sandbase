@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/influencers-club/content-posts` with 
 
 ## Details
 
-Complete upstream JSON response; pagination is explicit and optional fields may be absent or null.
+This API retrieves published content posts for a given creator profile across supported social platforms. It requires specifying the target platform and creator handle, with optional parameters for result count and pagination tokens. The response provides a list of posts alongside engagement statistics, media URLs, timestamps, and author metadata.
 
-### When to use
+### Use cases
 
-Creator Posts. One upstream call, 10 Firecrawl credits per call. Pagination is explicit; no automatic enrichment or follow-up calls. Reference: https://docs.influencers.club/openapi/creator-posts/public_v1_creators_content_posts_create
+- Track engagement metrics like likes, comments, and views across a creator's recent social posts.
+- Archive post captions, direct URLs, and media assets for specific social media accounts.
+- Monitor publishing frequency and post timestamps for creator performance audits.
+- Fetch historical content feeds page by page using cursor-based pagination tokens.
 
 ### Request
 
@@ -135,8 +138,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `result.items[].caption` | The text caption or description accompanying the published post. |
+| `result.items[].taken_at` | The publication date and time represented as a Unix epoch timestamp in seconds. |
+| `result.items[].engagement.likes` | The total number of likes received by the post. |
+| `result.items[].engagement.comments` | The total number of comments submitted on the post. |
+| `result.items[].engagement.views` | The total view count recorded for the post. |
+| `result.items[].media_url` | The direct URL hosting the post's primary image or video asset. |
+| `result.items[].url` | The permalink pointing to the post on the source platform. |
+| `result.items[].user.username` | The social media handle of the account that authored the post. |
+| `result.more_available` | A boolean indicating whether additional posts are available for retrieval. |
+| `result.next_token` | The pagination cursor string to supply in subsequent requests as pagination_token. |
+
 ### Notes
 
+- Pagination is manual: when result.more_available is true, pass result.next_token into the pagination_token parameter of the next call.
+- Optional fields like image_versions, title, and user.full_name may return null or empty objects depending on the post and platform.
+- To retrieve comprehensive metrics or deeper metadata for a specific post discovered here, query [influencers-club/content-details](/apis/influencers-club/content-details).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

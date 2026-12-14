@@ -71,11 +71,14 @@ Same call via the path form: `POST /v1/api/openstreetmap/geocode` with the body 
 
 ## Details
 
-Geocode a free-text query (`query`) or a structured address (`street`, `city`, `county`, `state`, `country`, `postalcode`) with Nominatim (`GET nominatim.openstreetmap.org/search`, format jsonv2, addressdetails and extratags on). Returns places with their OSM type and id, coordinates, category/type, address breakdown and bounding box; with `polygon: true` also the boundary GeoJSON, so a city or neighbourhood polygon can feed `search_elements`. Continues with `continuation` (Nominatim `exclude_place_ids`). Accepts a pasted Nominatim search URL in `url`. One Nominatim request per call (usage policy: at most 1 request/s, identifying User-Agent, no autocomplete or bulk geocoding); every output carries the ODbL `attribution`.
+This API resolves free-text queries, structured address fields, or existing Nominatim search URLs into OpenStreetMap places. It returns coordinates, bounding boxes, granular address components, OpenStreetMap entity identifiers, and optional GeoJSON geometries. Responses also include extra metadata tags such as population counts and Wikidata IDs.
 
-### When to use
+### Use cases
 
-Start here to turn a place name (city, neighbourhood, street, POI) into OSM ids, coordinates, a bbox or a boundary polygon.
+- Locate a city or neighborhood and retrieve its bounding box to query map features.
+- Resolve a street address into geographic coordinates for mapping or routing workflows.
+- Retrieve the OpenStreetMap relation ID and GeoJSON boundary of an administrative region.
+- Convert user-entered location text into standardized ISO country and state codes.
 
 ### Request
 
@@ -83,7 +86,7 @@ Start here to turn a place name (city, neighbourhood, street, POI) into OSM ids,
 curl -X POST "https://api.sandbase.ai/v1/api/openstreetmap/geocode" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"query": "Porto Alegre"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -108,14 +111,14 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "attribution": "Data © OpenStreetMap contributors, ODbL 1.0. https://www.openstreetmap.org/copyright",
-  "continuation": "422185778,8356226,8372281",
-  "count": 3,
-  "observed_at_ms": 1790759144906,
+  "continuation": null,
+  "count": 4,
+  "observed_at_ms": 1797262624179,
   "query": "Porto Alegre",
   "results": [
     {
@@ -165,13 +168,31 @@ Example response published by the data provider, trimmed: lists keep their first
       "url": "https://www.openstreetmap.org/relation/20676578"
     }
   ],
-  "source_url": "https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&extratags=1&limit=3&q=Porto+Alegre&countrycodes=br",
+  "source_url": "https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&extratags=1&limit=10&q=Porto+Alegre",
   "structured": null
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `attribution` | The Open Database License (ODbL) copyright and attribution string for the data. |
+| `results[].place_id` | An internal integer identifier assigned by Nominatim for the specific place record. |
+| `results[].osm_type` | The OpenStreetMap data primitive type, such as 'node', 'way', or 'relation'. |
+| `results[].osm_id` | The unique numeric ID of the entity in OpenStreetMap, which can be retrieved with [openstreetmap/get-element](/apis/openstreetmap/get-element). |
+| `results[].lat` | The latitude of the place's centroid in decimal degrees. |
+| `results[].lon` | The longitude of the place's centroid in decimal degrees. |
+| `results[].boundingbox` | An object containing the northern, southern, eastern, and western coordinate extents in decimal degrees. |
+| `results[].address` | A key-value breakdown of address components, such as city, state, country, and ISO subdivision codes. |
+| `results[].extratags` | A dictionary of supplementary OpenStreetMap tags, such as admin levels, population, or Wikidata links. |
+| `results[].geojson` | The GeoJSON geometry object for the place boundary, populated when polygon is set to true. |
+
 ### Notes
 
+- Use either the unstructured query parameter or structured parameters (street, city, county, state, postalcode, country); they are mutually exclusive.
+- Result pagination is handled using the continuation parameter, which passes excluded place IDs from previous calls, with page size capped at 40 via limit.
+- To look up the address of a known coordinate pair instead of searching by text, use [openstreetmap/reverse-geocode](/apis/openstreetmap/reverse-geocode).
 - Data comes from OpenStreetMap and is returned as the source publishes it.
 
 ### Pricing

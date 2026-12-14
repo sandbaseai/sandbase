@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "influencers-club/x-connected-socials", "url": "https://www.instagram.com/mkbhd"}'
+  -d '{"model": "influencers-club/x-connected-socials", "url": "https://www.twitter.com/nasa"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('influencers-club/x-connected-socials', {'url': 'https://www.instagram.com/mkbhd'})
+result = SandBase().run('influencers-club/x-connected-socials', {'url': 'https://www.twitter.com/nasa'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("influencers-club/x-connected-socials", {
-  "url": "https://www.instagram.com/mkbhd"
+  "url": "https://www.twitter.com/nasa"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "influencers-club/x-connected-socials", sandbase.Params{
-	"url": "https://www.instagram.com/mkbhd",
+	"url": "https://www.twitter.com/nasa",
 })
 ```
 
@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/influencers-club/x-connected-socials`
 
 ## Details
 
-Complete upstream JSON response; pagination is explicit and optional fields may be absent or null.
+This API retrieves known social media profiles linked to a given X (formerly Twitter) account. It accepts a canonical X profile URL and returns an array of associated cross-platform profiles including Instagram, YouTube, and X itself. Each matched profile includes audience metrics, verification status, and profile metadata.
 
-### When to use
+### Use cases
 
-Connected Socials. One upstream call, 125 Firecrawl credits per call. Pagination is explicit; no automatic enrichment or follow-up calls. Reference: https://docs.influencers.club/openapi/connected-socials/public_v1_creators_socials_create Platform is fixed to X; pass the canonical X profile URL as url.
+- Discovering a creator's presence on platforms like YouTube and Instagram using their X account handle.
+- Aggregating total follower reach across multiple platforms for an X creator.
+- Verifying cross-network identity and official URLs for brand safety and influencer onboarding.
+- Extracting bio external links and engagement metrics associated with connected social accounts.
 
 ### Request
 
@@ -75,7 +78,7 @@ Connected Socials. One upstream call, 125 Firecrawl credits per call. Pagination
 curl -X POST "https://api.sandbase.ai/v1/api/influencers-club/x-connected-socials" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"url": "https://www.instagram.com/mkbhd"}'
+  -d '{"url": "https://www.twitter.com/nasa"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,17 +91,55 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "result": [],
-  "response_meta": {}
+  "result": [
+    {
+      "engagement_percent": 0.14000000059604645,
+      "follower_count": 104226646,
+      "full_name": "NASA",
+      "gender": null,
+      "has_brand_deals": true,
+      "has_link_in_bio": false,
+      "is_business": true,
+      "is_creator": false,
+      "is_verified": true,
+      "links_in_bio": [
+        "https://go.nasa.gov/astro2026"
+      ],
+      "location": "United States",
+      "platform": "instagram",
+      "profile_picture": "https://pictures.influencersclub.workers.dev/img/duuZZzsCM6v95GplbMk8JxaO6dKK0xEASX3-gtyMvxub_NCCMqVW2TVRu1exm46zd7yavqRJrUUwj6i6_HgHv8V50DzpvXnmFhQTkZZz9KJ9...",
+      "speaking_language": "en",
+      "url": "https://www.instagram.com/nasa",
+      "user_id": "528817151",
+      "username": "nasa"
+    }
+  ]
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `result[]` | List of social media accounts associated with the provided X profile. |
+| `result[].platform` | The social media platform name, such as 'instagram', 'youtube', or 'twitter'. |
+| `result[].username` | The account username or handle on the target platform. |
+| `result[].follower_count` | Total number of followers on the specific platform. |
+| `result[].engagement_percent` | Average engagement rate on the target platform expressed as a percentage. |
+| `result[].is_verified` | Boolean indicating whether the profile has a verified badge on that platform. |
+| `result[].links_in_bio` | Array of destination URLs found in the account's public bio. |
+| `result[].profile_picture` | Direct URL pointing to the cached profile avatar image. |
+| `result[].user_id` | The platform-specific unique user identifier. |
+
 ### Notes
 
+- The request requires a canonical X or Twitter profile URL (e.g., 'https://x.com/nasa'); shortened URLs are not supported.
+- Fields such as 'gender' may return empty strings or null depending on platform availability.
+- To retrieve full engagement breakdowns and demographic analytics for the primary account, consider using [influencers-club/x-creator-enrich](/apis/influencers-club/x-creator-enrich).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

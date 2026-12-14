@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "ziprecruiter/company-jobs", "company_slug": "YO-AI-Labs", "location": "Austin, TX"}'
+  -d '{"model": "ziprecruiter/company-jobs", "company_slug": "Walmart", "location": "Austin, TX"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('ziprecruiter/company-jobs', {'company_slug': 'YO-AI-Labs', 'location': 'Austin, TX'})
+result = SandBase().run('ziprecruiter/company-jobs', {'company_slug': 'Walmart', 'location': 'Austin, TX'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("ziprecruiter/company-jobs", {
-  "company_slug": "YO-AI-Labs",
+  "company_slug": "Walmart",
   "location": "Austin, TX"
 });
 console.log(result.outputs);
@@ -50,7 +50,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "ziprecruiter/company-jobs", sandbase.Params{
-	"company_slug": "YO-AI-Labs",
+	"company_slug": "Walmart",
 	"location": "Austin, TX",
 })
 ```
@@ -67,11 +67,14 @@ Same call via the path form: `POST /v1/api/ziprecruiter/company-jobs` with the b
 
 ## Details
 
-Open jobs of one employer on ZipRecruiter near a US city, one page of up to 20 job cards from the public /co/<Company-Slug>/Jobs/-in-<City>,<ST> page (same card shape as search_jobs), with the site's total count for the company.
+The ZipRecruiter Company Jobs API returns a single page of up to 20 open job listings for a specified employer near a target US city, along with the total count of matching listings found on the platform. It requires a company slug and a location string formatted as 'City, ST', with an optional search radius in miles.
 
-### When to use
+### Use cases
 
-After search_jobs, with the company slug from a card's company_url (e.g. YO-AI-Labs from /co/YO-AI-Labs/Jobs) and a city.
+- Retrieve open positions for a target employer within a specific metro area.
+- Monitor localized hiring volume and position availability for specific corporate competitors.
+- Extract compensation ranges and employment types for roles posted by an organization in a region.
+- Fetch direct application links and job IDs for specific company locations.
 
 ### Request
 
@@ -79,7 +82,7 @@ After search_jobs, with the company slug from a card's company_url (e.g. YO-AI-L
 curl -X POST "https://api.sandbase.ai/v1/api/ziprecruiter/company-jobs" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"company_slug": "YO-AI-Labs", "location": "Austin, TX"}'
+  -d '{"company_slug": "Walmart", "location": "Austin, TX"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -94,66 +97,86 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "company": {
-    "name": "Yo Ai Labs",
-    "slug": "YO-AI-Labs",
-    "uuid": "uYYdRDSTxdPeVltN904h8nYLw/o="
+    "name": "Walmart",
+    "slug": "Walmart",
+    "uuid": "Wio4XkVdCOdL/Xhqr3db4wXWOQk="
   },
   "jobs": [
     {
-      "benefits": [],
-      "company": {
-        "hiring_company_id": "5d34adfe",
-        "name": "YO AI Labs",
-        "uuid": "uYYdRDSTxdPeVltN904h8nYLw/o="
-      },
-      "company_url": "https://www.ziprecruiter.com/co/YO-AI-Labs/Jobs",
-      "employment_types": [
-        "full_time"
+      "benefits": [
+        "medical"
       ],
-      "is_new": true,
-      "jid": "d3beefb5d4f1b7ff",
-      "listing_key": "ZZWXaTxKvdxqXhLLWq5Wig",
+      "company": {
+        "hiring_company_id": null,
+        "name": "Walmart",
+        "uuid": "Wio4XkVdCOdL/Xhqr3db4wXWOQk="
+      },
+      "company_url": "https://www.ziprecruiter.com/co/Walmart/Jobs",
+      "employment_types": [
+        "part_time"
+      ],
+      "is_new": false,
+      "jid": "4cb523442d8f78ab",
+      "listing_key": "EG_-eyfQY8txIGG6o1mv1A",
       "location": {
         "city": "Austin",
         "country_code": "US",
-        "display_name": "Austin, TX US",
+        "display_name": "Austin, TX US 78753",
         "state_code": "TX"
       },
       "location_types": [
-        "remote"
+        "in_person"
       ],
       "pay": {
         "currency": "USD",
         "interval": "hour",
-        "max": 17,
-        "max_annual": 34000,
-        "min": 10,
-        "min_annual": 20000,
+        "max": 28,
+        "max_annual": 56000,
+        "min": 15,
+        "min_annual": 30000,
         "source": "provided",
-        "text": "$10 - $17/hr"
+        "text": "$15 - $28/hr"
       },
-      "posted_at_utc": "2026-09-18T09:39:47Z",
-      "short_description": "The collected data will support AI and machine-learning projects. Key Responsibilities * Record first-person video footage of everyday activities using a sma...",
-      "title": "Video Recorder - Remote",
-      "updated_at": "2026-09-19T18:31:40.803690792Z",
-      "url": "https://www.ziprecruiter.com/c/YO-AI-Labs/Job/Video-Recorder-Remote/-in-Austin,TX?jid=d3beefb5d4f1b7ff"
+      "posted_at_utc": "2024-07-25T21:26:50Z",
+      "short_description": "Opening, Morning, Mid-Shift, Closing Location Walmart Supercenter #1185 1030 NORWOOD PARK BLVD, AUSTIN, TX, 78753, US Job Overview Stocking associates are fo...",
+      "title": "Stocking Team Associate",
+      "updated_at": "2026-12-13T20:10:50.975355528Z",
+      "url": "https://www.ziprecruiter.com/c/Walmart/Job/Stocking-Team-Associate/-in-Austin,TX?jid=4cb523442d8f78ab"
     }
   ],
   "location": "Austin, TX",
-  "observed_at_ms": 1789907492010,
+  "observed_at_ms": 1797262577843,
   "radius_miles": 25,
-  "source_url": "https://www.ziprecruiter.com/co/YO-AI-Labs/Jobs/-in-Austin,TX?uuid=&radius=25",
-  "total_listings": 235
+  "source_url": "https://www.ziprecruiter.com/co/Walmart/Jobs/-in-Austin,TX?uuid=&radius=25",
+  "total_listings": 132
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `company.name` | Display name of the employer. |
+| `company.slug` | URL slug identifying the employer on ZipRecruiter. |
+| `total_listings` | Total number of job listings matching the company and location search criteria. |
+| `jobs[].jid` | Unique job identifier string for the listing. |
+| `jobs[].title` | Job title as listed by the employer. |
+| `jobs[].employment_types[]` | Work schedule classification, such as 'full_time' or 'part_time'. |
+| `jobs[].pay.min_annual` | Calculated or stated minimum annual compensation in USD. |
+| `jobs[].location.display_name` | Formatted location string containing the city, state code, country, and postal code. |
+| `jobs[].posted_at_utc` | Timestamp indicating when the job was posted, formatted in ISO 8601 UTC. |
+
 ### Notes
 
+- The `company_slug` must follow the pattern `^[A-Za-z0-9][A-Za-z0-9._()'&,-]*$` and can be retrieved from job cards returned by [ziprecruiter/search-jobs](/apis/ziprecruiter/search-jobs).
+- The `location` parameter must be formatted as 'City, ST' (for example, 'Austin, TX'), and `radius_miles` defaults to 25 if omitted.
+- Responses are capped at a single page containing up to 20 job cards, even when `total_listings` indicates higher matching totals.
+- Full details for individual postings can be queried using the `jobs[].jid` value with [ziprecruiter/job](/apis/ziprecruiter/job).
 - Data comes from ZipRecruiter and is returned as the source publishes it.
 
 ### Pricing

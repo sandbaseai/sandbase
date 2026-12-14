@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/workable/board-job` with the body abo
 
 ## Details
 
-One posting on the public Workable job board by job id (UUID or the short id in the URL) or a pasted jobs.workable.com/view/ URL: full HTML description, requirements and benefits, company, location, department, timestamps and the external application link when the employer uses one.
+This endpoint returns the full details of a single posting from the public Workable job board. Requests require either the job identifier (a UUID or the short alphanumeric slug from the job URL) or the full jobs.workable.com posting URL. The response includes the full HTML description, candidate requirements, benefits, workplace policy, and employer details.
 
-### When to use
+### Use cases
 
-Full text of a posting found with search. For a posting on an employer's own careers page use employer_job.
+- Displaying the full job description and requirements for a role discovered via [workable/search](/apis/workable/search).
+- Extracting structured qualification criteria and benefit lists to analyze industry compensation trends.
+- Checking whether a job directs applicants to an external ATS link via the linkout_url field.
+- Verifying workplace arrangements such as on-site, hybrid, or remote policies for specific postings.
 
 ### Request
 
@@ -72,7 +75,7 @@ Full text of a posting found with search. For a posting on an employer's own car
 curl -X POST "https://api.sandbase.ai/v1/api/workable/board-job" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"id": "7ebead69-4c03-4994-9946-e8d193dda267"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -86,49 +89,67 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "benefits_html": "<p>*Salary: £100,000 Per Annum*</p>",
+  "benefits_html": "<h3>Why join Dawn Aerospace?</h3><ul><li>Help build high-performing teams in one of the world's most ambitious space companies.</li></ul><ul><li>Apply your s...",
   "company": {
-    "id": "4fd749ec-a03c-4b43-bb8d-d72b228d849f",
-    "logo_url": "https://workablehr.s3.amazonaws.com/uploads/account/logo/712929/logo",
-    "name": "Ocean Infinity",
-    "url": "https://jobs.workable.com/company/aRQ2q8yapu851mu6dpxJ42/jobs-at-ocean-infinity",
-    "website": "https://oceaninfinity.com/"
+    "id": "02b8ecbf-46d5-4891-b7d9-cf0860a24171",
+    "logo_url": "https://workablehr.s3.amazonaws.com/uploads/account/logo/509281/logo",
+    "name": "Dawn Aerospace",
+    "url": "https://jobs.workable.com/company/1kuSAhMjBptxb5WVbg9dBB/jobs-at-dawn-aerospace",
+    "website": "http://www.dawnaerospace.com"
   },
-  "created_at": "2026-09-15T12:26:25.299Z",
-  "department": null,
-  "description_html": "<p>At <strong>Ocean Infinity</strong>, we're on a bold mission to subsea data using innovative technology.</p><p>Using cutting-edge robotics, autonomous tech...",
-  "employment_type": null,
-  "id": "57b3663c-8113-4348-a892-bcdbdddace75",
-  "is_featured": false,
+  "created_at": "2026-12-12T22:22:16.814Z",
+  "department": "Shared Services",
+  "description_html": "<h3>Ready for a different challenge?</h3><p>At Dawn Aerospace, we're building high-performing teams to tackle some of the toughest challenges in aerospace. W...",
+  "employment_type": "Full-time",
+  "id": "7ebead69-4c03-4994-9946-e8d193dda267",
+  "is_featured": true,
   "language": "en",
   "linkout_url": null,
   "location": {
-    "city": "London",
-    "country": "United Kingdom",
-    "region": "England"
+    "city": "Christchurch",
+    "country": "New Zealand",
+    "region": "Canterbury Region"
   },
   "locations": [
-    "London, England, United Kingdom"
+    "Christchurch, Canterbury Region, New Zealand"
   ],
-  "observed_at_ms": 1789390000000,
-  "requirements_html": "<p><strong>What you will do! 🚀</strong></p><ul><li>Design and evolve core platform systems, Contribute to architecture &amp; implementation strategy of cloud...",
+  "observed_at_ms": 1797262424795,
+  "requirements_html": "<h3>What we're looking for</h3><p>We're particularly interested in people with qualifications in <strong>Clinical, Industrial or Organisational Psychology</s...",
   "source": "workable.com",
   "state": "published",
-  "summary": "<p>At <strong>Ocean Infinity</strong>, we're on a bold mission to subsea data using innovative technology.</p><p>Using cutting-edge robotics, autonomous tech...",
+  "summary": "<h3>Ready for a different challenge?</h3><p>At Dawn Aerospace, we're building high-performing teams to tackle some of the toughest challenges in aerospace. W...",
   "terms_url": "https://www.workable.com/terms",
-  "title": "Senior Platform Engineer",
-  "updated_at": "2026-09-15T12:26:25.299Z",
-  "url": "https://jobs.workable.com/view/bQ7ZNwnhtou2k8AvXvvHJV/hybrid-senior-platform-engineer-in-london-at-ocean-infinity",
-  "workplace": "hybrid"
+  "title": "Talent Acquisition Specialist",
+  "updated_at": "2026-12-12T22:22:18.979Z",
+  "url": "https://jobs.workable.com/view/gDKWqLabkK73jaBGhxweHH/talent-acquisition-specialist-in-christchurch-at-dawn-aerospace",
+  "workplace": "on_site"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `id` | Unique identifier string for the job posting on the Workable board. |
+| `title` | Job title as published by the employer. |
+| `description_html` | Complete job overview and responsibilities formatted as an HTML string. |
+| `requirements_html` | Candidate qualification and experience requirements formatted as an HTML string. |
+| `benefits_html` | Compensation, perks, and benefits offered for the position formatted as an HTML string. |
+| `company.name` | Display name of the hiring company. |
+| `location.city` | City name where the role is primarily located. |
+| `workplace` | Workplace arrangement type, such as 'on_site', 'remote', or 'hybrid'. |
+| `linkout_url` | External application destination URL when the employer uses an outside ATS, or null if applications are handled on Workable. |
+| `created_at` | Publication timestamp in ISO 8601 UTC format. |
+
 ### Notes
 
+- Provide either `id` (an 8- to 64-character string matching `^[A-Za-z0-9-]{8,64}$`) or a valid `jobs.workable.com/view/` URL.
+- For job postings published on an organization's standalone company careers page rather than the shared public board, use [workable/employer-job](/apis/workable/employer-job).
+- `observed_at_ms` reports the Unix timestamp in milliseconds indicating when the record was observed.
 - Data comes from Workable and is returned as the source publishes it.
 
 ### Pricing

@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "cme-group/contract-specs", "product_id": 10}'
+  -d '{"model": "cme-group/contract-specs", "product_id": 305}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('cme-group/contract-specs', {'product_id': 10})
+result = SandBase().run('cme-group/contract-specs', {'product_id': 305})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("cme-group/contract-specs", {
-  "product_id": 10
+  "product_id": 305
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "cme-group/contract-specs", sandbase.Params{
-	"product_id": 10,
+	"product_id": 305,
 })
 ```
 
@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/cme-group/contract-specs` with the bo
 
 ## Details
 
-Contract specifications for one CME product from CmeWS: codes (Globex, clearing, ClearPort), contract unit, price quotation, minimum price fluctuation, listed contracts, settlement method and procedures, trading hours and termination of trading, as plain text.
+This API retrieves contract specifications for a specific CME Group product, including trading codes, contract units, tick sizes, and settlement terms. It requires a numeric CME product identifier as input. The returned details provide product rules and metadata before requesting price or settlement feeds.
 
-### When to use
+### Use cases
 
-Use to understand a product found with product_search before reading its quotes or settlements.
+- Verify ticker mappings across Globex, ClearPort, and clearing venues for order routing.
+- Check contract unit values and minimum price increments to calculate tick values and contract sizing.
+- Review trading schedules and termination rules to automate rollover workflows ahead of contract expiration.
+- Confirm cash or physical delivery settlement procedures for risk and post-trade processing.
 
 ### Request
 
@@ -75,7 +78,7 @@ Use to understand a product found with product_search before reading its quotes 
 curl -X POST "https://api.sandbase.ai/v1/api/cme-group/contract-specs" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"product_id": 10}'
+  -d '{"product_id": 305}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,7 +91,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -111,7 +114,7 @@ Example response published by the data provider, trimmed: lists keep their first
       "text": "1/2 of one basis point (0.005) = $20.835 Beginning at 5:00 p.m. CT on the Sunday preceding the first business day of the spot month: 1/4 of one basis point (..."
     }
   ],
-  "observed_at_ms": 1790908510938,
+  "observed_at_ms": 1797263073686,
   "price_quotation": "Contract IMM Index = 100 minus R R = arithmetic average of daily effective federal funds rates during contract month. E.g., a price quote of 92.75 signifies ...",
   "product_group": "Interest Rate",
   "product_id": 305,
@@ -136,8 +139,25 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `product_id` | The unique numeric CME product identifier passed in the request. |
+| `codes.globex` | The ticker symbol used to identify and trade the instrument on CME Globex. |
+| `codes.clearing` | The code representing the product for clearing and post-trade reconciliation. |
+| `contract_unit` | The defined notional size or index multiplier underlying one futures or options contract. |
+| `minimum_price_fluctuation[].text` | Text describing the minimum allowable price increment (tick size) and its dollar value. |
+| `settlement_method` | The delivery mechanism applied at contract expiration, such as 'Financially Settled'. |
+| `termination_of_trading[].text` | The rule establishing the exact date and time when trading ceases for an expiring contract month. |
+| `trading_hours[].text` | The schedule of active market hours and maintenance windows for a designated platform. |
+| `observed_at_ms` | The Unix timestamp in milliseconds indicating when the contract specification data was captured. |
+
 ### Notes
 
+- Locate the required numeric `product_id` using [cme-group/product-search](/apis/cme-group/product-search).
+- Most descriptive attributes, such as trading hours, tick rules, and expiration schedules, are returned as plain-text descriptions grouped under structured labels.
+- Combine these specifications with [cme-group/futures-settlements](/apis/cme-group/futures-settlements) or [cme-group/futures-quotes](/apis/cme-group/futures-quotes) to price and evaluate contracts correctly.
 - Data comes from CME Group and is returned as the source publishes it.
 
 ### Pricing

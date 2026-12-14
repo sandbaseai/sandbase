@@ -117,11 +117,7 @@ Real response for the request above, trimmed: lists keep their first item and lo
               "is_write_in": false,
               "name": "Pedro A. Colón",
               "parties": [
-                {
-                  "id": 7,
-                  "name": "Nonpartisan",
-                  "url": "https://ballotpedia.org/Nonpartisan"
-                }
+                "..."
               ],
               "person_id": 84887,
               "running_mate": null,

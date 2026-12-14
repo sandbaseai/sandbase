@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/smartrecruiters/list-company-jobs` wi
 
 ## Details
 
-Every posting of one SmartRecruiters company, with keyword and location filters. A company whose openings all fit in SmartRecruiters search (100 or fewer) comes back in one call with posting dates and structured locations; larger ones are walked through the company's career site group by group (groups are usually locations), up to 8 site pages per call, with a resumable cursor until next_cursor is null.
+This endpoint lists job postings published by a specific company on SmartRecruiters, with optional filters for keywords and locations. It requires either a company identifier or a direct SmartRecruiters company URL to retrieve the listings. Results are returned immediately for small catalogs or traversed through career site groups using cursor pagination for larger employers.
 
-### When to use
+### Use cases
 
-To enumerate a company's openings, e.g. from a pasted careers.smartrecruiters.com/<company> or api.smartrecruiters.com/v1/companies/<company>/postings URL. Pass next_cursor back as cursor until it is null; use get_job for a posting's full text and salary.
+- Enumerate all current job openings for an employer starting from a pasted career page URL.
+- Track new postings and open role volumes for a specific company over time.
+- Filter a target employer's job listings by specific locations or department keywords.
+- Collect job IDs from a company to retrieve detailed descriptions and compensation data using the job detail API.
 
 ### Request
 
@@ -75,7 +78,7 @@ To enumerate a company's openings, e.g. from a pasted careers.smartrecruiters.co
 curl -X POST "https://api.sandbase.ai/v1/api/smartrecruiters/list-company-jobs" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"company": "BoschGroup"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -92,47 +95,67 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "careers_url": "https://jobs.smartrecruiters.com/ServiceNow",
-  "company": "ServiceNow",
-  "count": 128,
+  "careers_url": "https://jobs.smartrecruiters.com/BoschGroup",
+  "company": "BoschGroup",
+  "count": 79,
   "cursor": null,
   "items": [
     {
-      "employment_type": null,
-      "group": "Addison, Texas",
-      "group_size": 6,
-      "id": "744000156841854",
+      "employment_type": "Full-time",
+      "group": "-, Slovakia (Slovak Republic)",
+      "group_size": 1,
+      "id": "744000162752203",
       "location": {
         "city": null,
         "country": null,
         "hybrid": null,
-        "label": "Addison, Texas",
+        "label": "-, Slovakia (Slovak Republic)",
         "region": null,
         "remote": null
       },
-      "reference": "JB0076403",
+      "reference": "REF301121K",
       "released_at": null,
-      "tags": [],
-      "title": "Director, Regional Product Management",
-      "url": "https://jobs.smartrecruiters.com/ServiceNow/744000156841854-director-regional-product-management"
+      "tags": [
+        "Full-time"
+      ],
+      "title": "Servisný technik / Servisná technička - priemyselné kotly BOSCH",
+      "url": "https://jobs.smartrecruiters.com/BoschGroup/744000162752203-servisny-technik-servisna-technicka-priemyselne-kotly-bosch"
     }
   ],
   "listing": "career_site",
   "location": null,
-  "next_cursor": "5",
-  "observed_at_ms": 1792696298457,
+  "next_cursor": "2",
+  "observed_at_ms": 1797262421607,
   "query": null,
   "source": "smartrecruiters.com",
-  "total_found": 700
+  "total_found": 4643
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `company` | The unique SmartRecruiters identifier for the queried company. |
+| `total_found` | The total number of job postings matching the query across the company's entire catalog. |
+| `count` | The number of job posting objects returned in the current response items array. |
+| `next_cursor` | Pagination token to pass as cursor in the subsequent request, or null when the end of the listing is reached. |
+| `items[].id` | Unique numeric string identifier for the individual job posting. |
+| `items[].title` | The advertised job title for the position. |
+| `items[].location.label` | Display text describing the posting's geographic location or group header. |
+| `items[].reference` | Internal reference code assigned to the job requisition, such as a requisition number. |
+| `items[].url` | The direct URL to the public SmartRecruiters job application page. |
+| `items[].employment_type` | The type of employment offered, such as Full-time or Internship. |
+
 ### Notes
 
+- Provide exactly one of `company` (e.g., `BoschGroup`, resolvable via [smartrecruiters/find-companies](/apis/smartrecruiters/find-companies)) or a supported `url` string.
+- When `next_cursor` contains a value, pass it into the `cursor` parameter of the next request to continue iterating through company groups until it returns `null`.
+- To retrieve full job descriptions, qualification lists, and compensation details for individual results, use [smartrecruiters/get-job](/apis/smartrecruiters/get-job) with `items[].id`.
 - Data comes from SmartRecruiters and is returned as the source publishes it.
 
 ### Pricing

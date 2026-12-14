@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/resident-advisor/artist` with the bod
 
 ## Details
 
-A Resident Advisor artist profile by numeric id or RA slug: name, image, status, follower and upcoming-event counts, links, country and home area, biography, and up to 20 upcoming events with venue and area time zone.
+This endpoint returns a Resident Advisor artist profile containing biography text, social links, location metadata, and a schedule of upcoming events. Requests require exactly one identifier: an RA numeric artist ID, an artist URL slug, or a direct RA artist profile URL. You can also specify the maximum number of upcoming events to include.
 
-### When to use
+### Use cases
 
-You have an artist id (from `search` or an event's `artists[].id`), an RA slug, or a pasted `https://ra.co/dj/{slug}` URL and need the profile or upcoming dates.
+- Displaying an artist bio, photo, and home city on a festival lineup or tour roster page.
+- Syncing an artist's upcoming gig dates, venues, and ticket status to a personal website calendar.
+- Extracting official Instagram, SoundCloud, and website links for an artist found via search.
+- Auditing an artist's upcoming tour stops across different cities and timezones.
 
 ### Request
 
@@ -74,7 +77,7 @@ You have an artist id (from `search` or an event's `artists[].id`), an RA slug, 
 curl -X POST "https://api.sandbase.ai/v1/api/resident-advisor/artist" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"artist_id": "107433"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -90,7 +93,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -107,12 +110,12 @@ Example response published by the data provider, trimmed: lists keep their first
     "code": "US",
     "name": "United States of America"
   },
-  "follower_count": 114,
+  "follower_count": 121,
   "id": "107433",
   "image_url": "https://static.ra.co/images/profiles/square/jamesaxon.jpg?dateUpdated=1649162854000",
   "instagram": "https://www.instagram.com/james_axon_",
   "name": "James Axon",
-  "observed_at_ms": 1790018820338,
+  "observed_at_ms": 1797262577163,
   "slug": "jamesaxon",
   "soundcloud": "https://www.soundcloud.com/jamesaxon",
   "source_url": "https://ra.co/dj/jamesaxon",
@@ -121,41 +124,57 @@ Example response published by the data provider, trimmed: lists keep their first
     {
       "artists": [
         {
-          "id": "107433",
-          "name": "James Axon"
+          "id": "11396",
+          "name": "Boris"
         }
       ],
-      "cost_display": "0",
-      "date": "2026-09-21",
-      "end_time": "2026-09-22T04:00:00",
-      "id": "2507323",
-      "is_ticketed": false,
-      "source_url": "https://ra.co/events/2507323",
-      "start_time": "2026-09-21T19:00:00",
-      "timezone": "America/New_York",
-      "title": "TELEPORT: 3 YEARS OF TELEMETRY",
+      "cost_display": "$20 - $50",
+      "date": "2026-12-26",
+      "end_time": "2026-12-27T06:00:00",
+      "id": "2581115",
+      "is_ticketed": true,
+      "source_url": "https://ra.co/events/2581115",
+      "start_time": "2026-12-26T22:00:00",
+      "timezone": "America/Los_Angeles",
+      "title": "SWXCH Year One w/ Boris, Asphodèle, James Axon, Kitty Logic b2b masato",
       "venue": {
         "area": {
           "country_code": "US",
           "currency": "USD",
-          "id": "8",
-          "name": "New York City",
-          "timezone": "America/New_York",
-          "url_name": "newyorkcity"
+          "id": "23",
+          "name": "Los Angeles",
+          "timezone": "America/Los_Angeles",
+          "url_name": "losangeles"
         },
-        "id": "71292",
-        "name": "Bossa Nova Civic Club",
-        "source_url": "https://ra.co/clubs/71292"
+        "id": "277350",
+        "name": "TBA - Los Angeles (Warehouse)",
+        "source_url": null
       }
     }
   ],
-  "upcoming_events_count": 1,
+  "upcoming_events_count": 2,
   "website": null
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `id` | Unique numeric Resident Advisor identifier for the artist as a string. |
+| `slug` | URL path segment for the artist profile on Resident Advisor. |
+| `follower_count` | Total number of Resident Advisor member accounts following the artist. |
+| `biography.content` | Full text biography of the artist. |
+| `country.code` | Two-letter ISO country code of the artist's home country. |
+| `upcoming_events_count` | Total count of future events currently listed on RA for this artist. |
+| `upcoming_events[].start_time` | Event start date and time formatted in local ISO 8601 (YYYY-MM-DDTHH:MM:SS). |
+| `upcoming_events[].venue.name` | Name of the venue hosting the upcoming event. |
+
 ### Notes
 
+- Exactly one of `artist_id`, `slug`, or `url` must be supplied in the request.
+- `events_limit` sets the number of upcoming performances returned in `upcoming_events` (defaults to 20).
+- Artist IDs and slugs can be located using [resident-advisor/search](/apis/resident-advisor/search), and individual event details can be queried via [resident-advisor/event](/apis/resident-advisor/event).
 - Data comes from Resident Advisor and is returned as the source publishes it.
 
 ### Pricing

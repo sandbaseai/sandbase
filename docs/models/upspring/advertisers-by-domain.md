@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/upspring/advertisers-by-domain` with 
 
 ## Details
 
-{data: brief}. status is ready, pending (partial: poll again after refetch_after seconds) or unavailable (minimal {domain, status}, not charged). Fields of a ready brief can still fill in over time. A pending answer is {domain, status, refetch_after}. With include=ads it adds ads and, while pending, retry_after_seconds.
+The Upspring Advertisers by Domain API resolves a company's web domain into an advertiser brief containing spend, traffic scale tiers, percentile ranks, and market grades. It requires a domain name or URL in the request, with optional parameters to restrict lookups to a specific country or include recent ads. Requests return a status of ready, pending, or unavailable instead of returning a 404 error.
 
-### When to use
+### Use cases
 
-Use when all you have is a company's website: resolves it to one advertiser and returns the same brief as advertisers/brief, including its spend and traffic scale tiers, their percentile ranks and grades per country. Add country to match in one market and include=ads for its newest ads. Never 404s; a domain Upspring cannot source answers status unavailable and is not charged.
+- Look up competitive advertising scale tiers and metrics using only a target company's homepage URL.
+- Retrieve an advertiser's newest creative ad assets alongside domain-level performance ratings.
+- Evaluate country-specific advertiser grades and ranks by supplying an ISO country code.
+- Check whether an advertiser profile exists prior to requesting full analytics via [upspring/advertisers-brief](/apis/upspring/advertisers-brief).
 
 ### Request
 
@@ -105,8 +108,20 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data` | The root envelope containing the advertiser brief or resolution status. |
+| `data.domain` | The normalized root domain string associated with the lookup request. |
+| `data.status` | The processing status of the domain profile, taking the value ready, pending, or unavailable. |
+
 ### Notes
 
+- The input `domain` is automatically normalized to the root domain, stripping subdirectories and protocol prefixes.
+- Domains not recognized by the system return a status of `unavailable` rather than a 404 HTTP error.
+- Setting `sync` to `false` causes immediate returns with a `pending` status and a `refetch_after` polling interval instead of waiting for live resolution.
+- Detailed advertiser metrics match the schema provided by [upspring/advertisers-brief](/apis/upspring/advertisers-brief).
 - Data comes from Upspring and is returned as the source publishes it.
 
 ### Pricing

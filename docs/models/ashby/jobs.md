@@ -69,11 +69,14 @@ Same call via the path form: `POST /v1/api/ashby/jobs` with the body above minus
 
 ## Details
 
-Every listed posting on an employer's Ashby board from the public Posting API (GET api.ashbyhq.com/posting-api/job-board/<board>?includeCompensation=true, unpaginated upstream), served in pages of per_page with optional case-insensitive filters (keyword over title, department, team, location, employment_type, workplace_type, remote) applied by this program. Each item carries the primary and secondary locations with their postal-address fragments, post date, job and apply URLs, and the employer's published compensation (tiers with numeric salary components). Descriptions are left to job.
+Returns all active job postings from an employer's Ashby job board, including locations, employment types, application links, and structured compensation tiers. It requires either the employer's board slug or full board URL, with optional client-side filters for keywords, department, team, location, and workplace type. Job descriptions are omitted and must be retrieved separately.
 
-### When to use
+### Use cases
 
-Start here with a board slug to enumerate openings. Pass next_page back as page. Use job for the description, compensation philosophy and deadline of one posting.
+- List all open positions for a target employer to monitor active hiring trends.
+- Filter job openings across departments or teams to find specific roles such as engineering or sales.
+- Extract published salary bands, equity offerings, and bonuses across geographic compensation tiers.
+- Identify fully remote job opportunities and their supported regional and secondary locations.
 
 ### Request
 
@@ -81,7 +84,7 @@ Start here with a board slug to enumerate openings. Pass next_page back as page.
 curl -X POST "https://api.sandbase.ai/v1/api/ashby/jobs" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"board": "ashby"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -104,14 +107,14 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "api_version": "1",
   "board": "ashby",
   "board_url": "https://jobs.ashbyhq.com/ashby",
-  "count": 3,
+  "count": 25,
   "filters": {
     "department": null,
     "employment_type": null,
@@ -129,9 +132,9 @@ Example response published by the data provider, trimmed: lists keep their first
         "postal_code": null,
         "region": null
       },
-      "apply_url": "https://jobs.ashbyhq.com/ashby/7458d4e9-da2e-47bd-98cb-adfda43d42b2/application",
+      "apply_url": "https://jobs.ashbyhq.com/Ashby/7458d4e9-da2e-47bd-98cb-adfda43d42b2/application",
       "compensation": {
-        "salary_summary": "€110K - €185K",
+        "salary_summary": "€150K - €250K",
         "summary_components": [
           {
             "currency": "EUR",
@@ -143,7 +146,7 @@ Example response published by the data provider, trimmed: lists keep their first
             "type": "Bonus"
           }
         ],
-        "tier_summary": "€110K – €185K • Offers Equity • Offers Bonus",
+        "tier_summary": "€150K – €250K • Offers Equity • Offers Bonus",
         "tiers": [
           {
             "additional_information": null,
@@ -159,7 +162,7 @@ Example response published by the data provider, trimmed: lists keep their first
               }
             ],
             "id": "f1284fac-20e9-4ed0-9a10-776d526a636c",
-            "tier_summary": "€110K – €185K • Offers Equity • Offers Bonus",
+            "tier_summary": "€150K – €250K • Offers Equity • Offers Bonus",
             "title": "EU"
           }
         ]
@@ -169,7 +172,7 @@ Example response published by the data provider, trimmed: lists keep their first
       "id": "7458d4e9-da2e-47bd-98cb-adfda43d42b2",
       "is_listed": true,
       "is_remote": true,
-      "job_url": "https://jobs.ashbyhq.com/ashby/7458d4e9-da2e-47bd-98cb-adfda43d42b2",
+      "job_url": "https://jobs.ashbyhq.com/Ashby/7458d4e9-da2e-47bd-98cb-adfda43d42b2",
       "location": "Remote - European Union",
       "published_at": "2024-03-04T14:29:08.532+00:00",
       "secondary_locations": [
@@ -189,20 +192,39 @@ Example response published by the data provider, trimmed: lists keep their first
       "workplace_type": "Remote"
     }
   ],
-  "matched": 66,
+  "matched": 65,
   "next_page": 2,
-  "observed_at_ms": 1790495438635,
+  "observed_at_ms": 1797262249796,
   "page": 1,
-  "per_page": 3,
+  "per_page": 25,
   "source": "ashbyhq.com",
   "source_url": "https://api.ashbyhq.com/posting-api/job-board/ashby?includeCompensation=true",
-  "total": 66,
-  "total_pages": 22
+  "total": 65,
+  "total_pages": 3
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `items[].id` | The unique UUID identifier for the job posting. |
+| `items[].title` | The job title of the posting. |
+| `items[].department` | The department name the role belongs to, such as Engineering or Sales. |
+| `items[].employment_type` | The type of employment contract, such as FullTime or PartTime. |
+| `items[].is_remote` | A boolean indicating whether the job allows remote work. |
+| `items[].location` | The primary display location name for the role. |
+| `items[].secondary_locations[].location` | Additional location names where candidates may be based. |
+| `items[].published_at` | The ISO 8601 UTC timestamp when the job posting was published. |
+| `items[].compensation.salary_summary` | A formatted string summarizing the overall salary range and currency. |
+| `items[].compensation.tiers[].components[].type` | The compensation component category, such as Salary, Bonus, Commission, or EquityPercentage. |
+
 ### Notes
 
+- Supply exactly one of `board` (the board slug) or `url` (the full Ashby board URL).
+- Results are paginated using `page` and `per_page` (supporting up to 1000 items per page), with subsequent requests using the returned `next_page` index.
+- Valid values for `employment_type` include FullTime, PartTime, Intern, Contract, and Temporary, while `workplace_type` accepts Remote, Hybrid, or OnSite.
+- This endpoint omits full role descriptions and candidate deadlines; query [ashby/job](/apis/ashby/job) with a posting ID to fetch detailed job profiles.
 - Data comes from Ashby and is returned as the source publishes it.
 
 ### Pricing

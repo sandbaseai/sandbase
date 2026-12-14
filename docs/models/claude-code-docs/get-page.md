@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/claude-code-docs/get-page` with the b
 
 ## Details
 
-One Claude Code docs page as clean Markdown (GET /docs/{language}/{path}.md, the docs' agent-facing rendering) with title, description, an outline of headings with anchors, and the content. `section` (heading text or anchor, case-insensitive) returns only that heading and its subsections. Accepts a page path or a docs URL; an anchor in the URL selects that section. Unknown pages and sections are `not_found`.
+This API returns the Markdown content, heading outline, and metadata for an individual Claude Code documentation page. Requests require either a page path or a full documentation URL. You can optionally filter by section or limit the character length to read targeted parts of the page.
 
-### When to use
+### Use cases
 
-To read primary Claude Code documentation such as hooks, memory (CLAUDE.md), skills, settings, permissions, headless mode and authentication. Call without `section` (with a small `max_chars`) to see the outline, then fetch the section you need.
+- Read reference guides for Claude Code features like hooks, permissions, and memory.
+- Inspect the heading outline and anchors of a guide before requesting a specific topic.
+- Fetch only a single subsection of a lengthy document using heading text or anchor IDs.
+- Retrieve concise documentation previews into LLM context windows using character limits.
 
 ### Request
 
@@ -75,7 +78,7 @@ To read primary Claude Code documentation such as hooks, memory (CLAUDE.md), ski
 curl -X POST "https://api.sandbase.ai/v1/api/claude-code-docs/get-page" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"path": "hooks"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -92,38 +95,51 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "chars": 3750,
-  "content": "#### PreToolUse decision control\n\n`PreToolUse` hooks can control whether a tool call proceeds. Unlike other hooks that use a top-level `decision` field, PreT...",
+  "chars": 304481,
+  "content": "# Hooks reference\n\n> Reference for Claude Code hook events, configuration schema, JSON input/output formats, exit codes, async hooks, HTTP hooks, prompt hook...",
   "description": "Reference for Claude Code hook events, configuration schema, JSON input/output formats, exit codes, async hooks, HTTP hooks, prompt hooks, and MCP tool hooks.",
   "language": "en",
   "markdown_url": "https://code.claude.com/docs/en/hooks.md",
-  "observed_at_ms": 1792515875889,
+  "observed_at_ms": 1797262543609,
   "outline": [
     {
-      "anchor": "pretooluse-decision-control",
-      "level": 4,
-      "text": "PreToolUse decision control"
+      "anchor": "hook-lifecycle",
+      "level": 2,
+      "text": "Hook lifecycle"
     }
   ],
   "path": "hooks",
-  "section": {
-    "anchor": "pretooluse-decision-control",
-    "level": 4,
-    "text": "PreToolUse decision control",
-    "url": "https://code.claude.com/docs/en/hooks#pretooluse-decision-control"
-  },
+  "section": null,
   "title": "Hooks reference",
-  "truncated": true,
+  "truncated": false,
   "url": "https://code.claude.com/docs/en/hooks"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `title` | The primary title of the documentation page. |
+| `description` | A summary of the topics and scope covered on the page. |
+| `content` | The Markdown body text of the page or requested section. |
+| `chars` | Total character count of the text returned in content. |
+| `truncated` | Boolean flag indicating whether the content was cut off by max_chars. |
+| `outline[].text` | The heading text for a section in the page outline. |
+| `outline[].anchor` | The slug used to link or navigate directly to the heading. |
+| `outline[].level` | The heading hierarchy level as an integer, where 2 represents H2 and 3 represents H3. |
+| `observed_at_ms` | Unix epoch timestamp in milliseconds when the page snapshot was recorded. |
+
 ### Notes
 
+- Supply the section parameter or append an anchor to the URL (e.g., #pretooluse) to isolate a single heading and its subsections.
+- Set max_chars to inspect the page outline and description without returning the full Markdown body.
+- Unknown page paths or nonexistent section anchors return a not_found error.
+- To find valid page paths across the documentation, search or list pages with [claude-code-docs/list-pages](/apis/claude-code-docs/list-pages) or [claude-code-docs/search-docs](/apis/claude-code-docs/search-docs).
 - Data comes from Claude Code Docs and is returned as the source publishes it.
 
 ### Pricing

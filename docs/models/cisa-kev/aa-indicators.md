@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/cisa-kev/aa-indicators` with the body
 
 ## Details
 
-Indicators of compromise of one CISA advisory from the STIX 2.1 JSON file CISA links from its page (by AA- alert code or URL): IP addresses, domains, URLs and file hashes with their STIX patterns, plus malware and tool names, ATT&CK attack patterns with technique ids and CVEs from the bundle. stix is null when the advisory links only a STIX 1 XML file or no indicators (stix_files lists what exists). Not ICS advisories: ICSA-/ICSMA- ids are ics_advisory. What it adds over nvd-nist-gov, osv-dev and KEV: the threat context (actors, TTPs, IOCs, mitigations) CISA and its partners post about exploitation, not vulnerability records.
+This API extracts structured threat indicators, malware names, MITRE ATT&CK techniques, and CVEs from the STIX 2.1 bundle associated with a CISA cybersecurity advisory. It accepts either an advisory alert code (such as AA26-293A) or a direct CISA advisory webpage URL.
 
-### When to use
+### Use cases
 
-You need the IOCs (IPs, hashes, domains) or the malware and techniques of a CISA advisory for detection or enrichment.
+- Ingesting IP addresses and file hashes into SIEM or perimeter blocklists for threat detection.
+- Mapping adversary techniques from CISA advisories to organizational security controls via MITRE ATT&CK IDs.
+- Enriching threat intelligence platform (TIP) feeds with verified campaign malware and vulnerability references.
+- Correlating CISA-reported exploitation campaigns against internal asset telemetry using CVE IDs.
 
 ### Request
 
@@ -72,7 +75,7 @@ You need the IOCs (IPs, hashes, domains) or the malware and techniques of a CISA
 curl -X POST "https://api.sandbase.ai/v1/api/cisa-kev/aa-indicators" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"advisory_id": "AA26-293A"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -86,12 +89,12 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "advisory_id": "AA26-293A",
-  "observed_at_ms": 1793205780155,
+  "observed_at_ms": 1797263124689,
   "source_url": "https://www.cisa.gov/news-events/cybersecurity-advisories/aa26-293a",
   "stix": {
     "attack_patterns": [
@@ -132,8 +135,26 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `advisory_id` | The CISA alert identifier for the advisory, formatted as AA followed by two-digit year, hyphen, three-digit sequence, and an alphabetic suffix. |
+| `observed_at_ms` | Timestamp when the advisory indicators were retrieved and parsed, in milliseconds since Unix epoch. |
+| `stix.indicator_count` | Total count of individual indicators of compromise contained in the parsed STIX bundle. |
+| `stix.indicators[].type` | The indicator type derived from the STIX object, such as ipv4-addr or file-hash-sha256. |
+| `stix.indicators[].value` | The observable value, such as an IP address string or a cryptographic file hash. |
+| `stix.indicators[].pattern` | The formal STIX 2.1 pattern expression defining the observable match criteria. |
+| `stix.attack_patterns[].id` | The MITRE ATT&CK technique or sub-technique identifier, such as T1486 or T1569.002. |
+| `stix.malware[]` | Names of malware strains, ransomware variants, or utilities identified in the threat report. |
+| `stix.vulnerabilities[]` | CVE identifiers associated with the exploitation activity described in the report. |
+| `stix_files[].format` | The file format of an available upstream CISA indicator file, such as json or xml. |
+
 ### Notes
 
+- The stix object is null when an advisory only provides legacy STIX 1 XML files or contains no indicator bundle.
+- Advisory codes must match the AA alert pattern (for example, AA26-293A); for Industrial Control Systems alerts with ICSA or ICSMA prefixes, use [cisa-kev/ics-advisory](/apis/cisa-kev/ics-advisory).
+- To retrieve general advisory text and summaries rather than parsed STIX indicators, use [cisa-kev/aa-advisory](/apis/cisa-kev/aa-advisory).
 - Data comes from CISA KEV and is returned as the source publishes it.
 
 ### Pricing

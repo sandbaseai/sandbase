@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/influencers-club/instagram-creator-po
 
 ## Details
 
-Complete upstream JSON response; pagination is explicit and optional fields may be absent or null.
+The Instagram Creator Posts API retrieves published posts and engagement metrics for a given Instagram profile. It requires a canonical Instagram profile URL and accepts optional parameters for count limits and pagination tokens. Responses return an array of post objects containing direct media URLs, captions, timestamps, and interaction counts.
 
-### When to use
+### Use cases
 
-Creator Posts. One upstream call, 8 Firecrawl credits per call. Pagination is explicit; no automatic enrichment or follow-up calls. Reference: https://docs.influencers.club/openapi/creator-posts/public_v1_creators_content_posts_create Platform is fixed to Instagram; pass the canonical Instagram profile URL as url.
+- Collecting recent post engagement metrics such as likes, comments, and views for influencer performance evaluation.
+- Archiving captions, permalinks, and media assets published by specific Instagram creators.
+- Monitoring brand mentions, hashtags, and promotional disclosures across a creator's recent feed.
+- Sequentially ingesting historical creator posts using cursor-based pagination tokens.
 
 ### Request
 
@@ -131,8 +134,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `result.items[].caption` | The text caption attached to the post. |
+| `result.items[].taken_at` | Unix timestamp in seconds indicating when the post was published. |
+| `result.items[].media_type` | Numeric identifier representing the content format, such as video, image, or carousel. |
+| `result.items[].media_url` | Direct CDN URL to the primary media asset. |
+| `result.items[].url` | Canonical web URL pointing to the post on Instagram. |
+| `result.items[].engagement.likes` | Total count of likes on the post. |
+| `result.items[].engagement.comments` | Total count of comments on the post. |
+| `result.items[].engagement.views` | Total video view count, or 0 for static photo posts. |
+| `result.more_available` | Boolean indicating whether further pages of posts can be retrieved. |
+| `result.next_token` | Pagination token string to pass into subsequent requests to fetch the next page of results. |
+
 ### Notes
 
+- The url parameter requires a canonical profile URL (e.g., https://www.instagram.com/username); short links are unsupported.
+- Pagination is explicit: pass the result.next_token value into pagination_token on your next request when result.more_available is true.
+- To retrieve individual post data directly from a post URL rather than a profile feed, refer to [influencers-club/instagram-post-details](/apis/influencers-club/instagram-post-details).
 - Data comes from Influencers.club and is returned as the source publishes it.
 
 ### Pricing

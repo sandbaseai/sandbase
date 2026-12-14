@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/amazon-br/product` with the body abov
 
 ## Details
 
-Get public Amazon.com.br product details by ASIN or URL: title, brand, BRL price and list price, stock text, buy-box seller and shipper ('Vendido por' / 'Enviado por'), rating summary, images, feature bullets, specifications and variations.
+This API retrieves product information from Amazon Brazil (Amazon.com.br) using either an ASIN or a product URL. It returns product titles, brand metadata, pricing in BRL, availability status, Buy Box merchant and fulfillment details, ratings, specifications, images, and variation matrices.
 
-### When to use
+### Use cases
 
-Get public Amazon.com.br product details by ASIN or URL: title, brand, BRL price and list price, stock text, buy-box seller and shipper ('Vendido por' / 'Enviado por'), rating summary, images, feature bullets, specifications and variations.
+- Monitor active Buy Box prices, discounts, and inventory availability for items listed on Amazon.com.br.
+- Extract product feature bullets, technical specifications, and photo URLs for catalog ingestion.
+- Determine whether products are fulfilled or directly sold by Amazon versus third-party sellers.
+- Discover and map available product variation ASINs across dimensions such as color and configuration.
 
 ### Request
 
@@ -72,7 +75,7 @@ Get public Amazon.com.br product details by ASIN or URL: title, brand, BRL price
 curl -X POST "https://api.sandbase.ai/v1/api/amazon-br/product" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"asin": "B09B8VGCR8"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -86,7 +89,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -101,11 +104,11 @@ Example response published by the data provider, trimmed: lists keep their first
   "fulfilled_by_amazon": true,
   "in_stock": true,
   "list_price": {
-    "amount": null,
-    "currency": null,
-    "display": null
+    "amount": 649,
+    "currency": "BRL",
+    "display": "R$ 649,00"
   },
-  "observed_at_ms": 1792380341074,
+  "observed_at_ms": 1797262591342,
   "photos": [
     {
       "thumbnail_url": "https://m.media-amazon.com/images/I/41FmyNu2sAL._AC_US40_.jpg",
@@ -113,17 +116,17 @@ Example response published by the data provider, trimmed: lists keep their first
     }
   ],
   "price": {
-    "amount": 584.09,
+    "amount": 389,
     "currency": "BRL",
-    "display": "R$ 584,09"
+    "display": "R$ 389,00"
   },
   "review_summary": {
-    "count_text": "(95.186)",
+    "count_text": "(99.990)",
     "rating": 4.8,
-    "rating_count": 95186,
+    "rating_count": 99990,
     "rating_text": "4,8 de 5 estrelas"
   },
-  "savings_percent": null,
+  "savings_percent": 40,
   "seller": "Amazon.com.br",
   "seller_id": null,
   "ships_from": "Amazon.com.br",
@@ -134,7 +137,7 @@ Example response published by the data provider, trimmed: lists keep their first
       "value": "100 mm x 100 mm x 89 mm"
     }
   ],
-  "title": "Echo Dot (Geração mais recente) | Smart speaker com Alexa, som vibrante e potente, Wi-Fi e Bluetooth | Cor Preta, com Acesso Antecipado à Alexa+",
+  "title": "Echo Dot Smart speaker com Alexa, som vibrante e potente, Wi-Fi e Bluetooth | Cor Preta, com Acesso Antecipado à Alexa+",
   "url": "https://www.amazon.com.br/dp/B09B8VGCR8",
   "variations": {
     "dimensions": [
@@ -161,8 +164,25 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `asin` | The 10-character Amazon Standard Identification Number identifying the product. |
+| `price.amount` | Current purchase price in BRL expressed as a numeric value. |
+| `price.display` | Formatted purchase price string including the Brazilian Real currency symbol (R$). |
+| `in_stock` | Boolean flag indicating whether the item is currently available for purchase. |
+| `sold_by_amazon` | Boolean flag indicating whether the Buy Box seller is Amazon.com.br rather than a third party. |
+| `review_summary.rating` | Average product review score on a 5-star scale as a decimal number. |
+| `photos[].url` | Direct HTTPS URL to the full-size product image. |
+| `specifications[].name` | Label for a specific technical attribute or specification row. |
+| `variations.variants[].asin` | The ASIN corresponding to a specific variation combination. |
+
 ### Notes
 
+- Requests require either a valid 10-character 'asin' or a full Amazon.com.br 'url' matching '/dp/ASIN' or '/gp/product/ASIN'.
+- Product values such as 'price', 'list_price', and 'seller_id' can be null if the item is unpriced or currently out of stock.
+- To search for products by keyword before retrieving full item details, use [amazon-br/search](/apis/amazon-br/search).
 - Data comes from Amazon Brazil and is returned as the source publishes it.
 
 ### Pricing

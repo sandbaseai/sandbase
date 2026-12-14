@@ -69,11 +69,14 @@ Same call via the path form: `POST /v1/api/firecrawl/trends-interest-over-time` 
 
 ## Details
 
-Search interest over time for 1-5 terms or topics (Trends Explore 'Interest over time'). Each point has a UTC time, 's label and a 0-100 value per keyword, relative to the highest point across all keywords in the range; values are relative, not absolute search counts (does not post absolute volume). Bucket size (resolution) follows the range: MINUTE/EIGHT_MINUTE for hours, HOUR for 1-7 days, DAY up to ~9 months, WEEK up to 5 years, MONTH beyond. `partial` marks the incomplete latest bucket. aligns buckets to whole days, weeks (Sunday start) or months, so with a custom date range the first or last bucket can cover days outside it; `extends_beyond_range` marks those buckets (values are 's, not clipped). Averages are given only when comparing several keywords. Low-volume queries (niche terms, small countries, short ranges) are not errors: when has too little data, points are empty or carry value 0 with has_data false; `data_status` is insufficient_volume when no keyword has any data, and `warnings` names each keyword without data (insufficient_search_volume) or with gaps (partial_search_volume). Such zeros mean too little data, not zero demand.
+Returns normalized search interest over time for 1 to 5 terms or topic IDs on a relative 0 to 100 scale. Requests require an array of keywords and accept optional parameters for time window, geographic region, category ID, and search property. Results are grouped into time buckets with resolution scaling automatically from minutes to months based on the requested date range.
 
-### When to use
+### Use cases
 
-Trend lines, seasonality, or comparing popularity of terms over a period.
+- Plot longitudinal trend lines to analyze interest shifts for a specific term over months or years.
+- Evaluate recurring seasonal patterns in demand across different times of the year.
+- Directly compare the relative popularity trajectories of up to five competing search terms on a shared scale.
+- Track hourly or daily spikes in interest following breaking news or product announcements.
 
 ### Request
 
@@ -133,8 +136,23 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data_status` | Indicates whether search volume data was sufficient, returning 'ok' or 'insufficient_volume'. |
+| `resolution` | The time granularity of each data bucket, such as 'WEEK', 'DAY', 'HOUR', or 'MINUTE'. |
+| `points[].time` | The starting point of the interval represented as an ISO 8601 UTC timestamp string. |
+| `points[].timestamp` | The start of the bucket interval represented as a Unix epoch timestamp in seconds. |
+| `points[].values[]` | Relative search interest scores from 0 to 100 for each keyword, indexed against the peak point across all compared terms. |
+| `points[].has_data[]` | Boolean flags indicating whether each keyword had sufficient search volume during that specific time interval. |
+| `points[].partial` | Boolean flag indicating if the bucket represents an ongoing, incomplete time interval. |
+| `points[].extends_beyond_range` | Boolean flag indicating whether the bucket aligns to standard calendar boundaries that fall partially outside the requested date range. |
+
 ### Notes
 
+- Values represent relative search interest on a 0 to 100 scale rather than absolute search volume counts; a zero value paired with `has_data: false` signals volume too low to measure rather than zero demand.
+- The `time` parameter accepts preset periods (e.g., `now 1-H`, `today 12-m`, `today 5-y`) or a custom date span formatted as `YYYY-MM-DD YYYY-MM-DD` starting from 2004-01-01.
 - Data comes from Firecrawl Trends and is returned as the source publishes it.
 
 ### Pricing

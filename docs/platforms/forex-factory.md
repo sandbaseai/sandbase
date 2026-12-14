@@ -15,7 +15,7 @@ Call 5 Forex Factory endpoints through SandBase with one API key: no separate ac
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "forexfactory/event-detail", "event_id": 10}'
+  -d '{"model": "forexfactory/event-detail", "event_id": 149362}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/sunbiz/fictitious-names-by-owner` wit
 
 ## Details
 
-List every Florida fictitious name (DBA) registered to an owner, by the owner's Florida entity document number (from search/entity) or by the owner's FEI/EIN. Exactly one identifier. Fails with not_found when the registry lists no fictitious names for it (the source does not distinguish an unknown identifier from an owner without DBAs).
+This API lists all Florida fictitious names (DBAs) registered to a specific business entity. It requires either the owner's Florida entity document number or the owner's federal FEI/EIN identifier.
 
-### When to use
+### Use cases
 
-Reverse lookup: from a Florida entity (document number or FEI/EIN) to the trade names it operates under.
+- Identify all trade names or DBAs operated by a specific Florida corporation or LLC.
+- Verify whether a business entity actively maintains registrations for secondary brand names.
+- Map corporate entity structures by linking known EINs to operating trade names.
+- Audit an organization's Florida fictitious name portfolio for expired or active registrations.
 
 ### Request
 
@@ -73,7 +76,7 @@ Reverse lookup: from a Florida entity (document number or FEI/EIN) to the trade 
 curl -X POST "https://api.sandbase.ai/v1/api/sunbiz/fictitious-names-by-owner" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"document_number": "P18000024094"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,13 +91,13 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "list_title": "Fictitious Name Owner Document Number List",
   "next_cursor": null,
-  "observed_at_ms": 1792257025616,
+  "observed_at_ms": 1797262520130,
   "owner_document_number": "P18000024094",
   "owner_fei_ein": null,
   "previous_cursor": null,
@@ -115,8 +118,26 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `list_title` | Title describing the source registry listing type. |
+| `observed_at_ms` | Unix timestamp in milliseconds indicating when the record was retrieved. |
+| `owner_document_number` | The Florida Department of State document number of the owning entity, if queried by document number. |
+| `records[].name` | The registered fictitious name or DBA associated with the owner. |
+| `records[].registration_number` | The Florida registration number assigned to the fictitious name record. |
+| `records[].status` | Status code for the fictitious name registration, such as 'A' for active or 'E' for expired. |
+| `records[].county` | Florida county where the fictitious name registration is filed. |
+| `records[].source_url` | Direct URL to the official Florida Sunbiz detail page for the fictitious name registration. |
+| `next_cursor` | Opaque cursor string used to fetch the next page of results, or null if no further pages exist. |
+
 ### Notes
 
+- Provide exactly one lookup identifier: either `document_number` (1 to 12 alphanumeric characters) or `fei_ein` (9 digits, with or without a hyphen).
+- Returns a `not_found` error if the registry has no fictitious names listed for the identifier; the source does not differentiate between an invalid identifier and an entity with zero registered DBAs.
+- Use the `cursor` parameter with the exact string from `next_cursor` to retrieve subsequent pages for entities with large numbers of DBAs.
+- To obtain detailed corporate data for the owning entity before querying DBAs, use [sunbiz/entity](/apis/sunbiz/entity).
 - Data comes from Florida Sunbiz and is returned as the source publishes it.
 
 ### Pricing

@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/github/file` with the body above minu
 
 ## Details
 
-The text of one file in a public GitHub repository at a branch, tag or commit, given as a raw.githubusercontent.com URL, a github.com blob URL, or repo plus path (ref defaults to HEAD, the default branch). One ranged GET to raw.githubusercontent.com, which does not use the REST API's 60/hour quota. Returns at most the first 1 MiB: size_bytes is the full size and truncated marks a cut file, reported as partial. A binary or non-UTF-8 file fails with invalid_input (not_text); a missing file, ref or repository is not_found.
+This API retrieves the text content and size metadata for a single file in a public GitHub repository. Requests require either a direct GitHub file or raw URL, or a repository identifier paired with a relative file path. If no branch, tag, or commit reference is specified, it defaults to HEAD.
 
-### When to use
+### Use cases
 
-The text of one file in a public GitHub repository at a branch, tag or commit, given as a raw.githubusercontent.com URL, a github.com blob URL, or repo plus path (ref defaults to HEAD, the default branch). One ranged GET to raw.githubusercontent.com, which does not use the REST API's 60/hour quota. Returns at most the first 1 MiB: size_bytes is the full size and truncated marks a cut file, reported as partial. A binary or non-UTF-8 file fails with invalid_input (not_text); a missing file, ref or repository is not_found.
+- Fetching repository documentation such as README.md or LICENSE files for display in external tools.
+- Reading project manifests like package.json, Cargo.toml, or requirements.txt without cloning the repository.
+- Inspecting source code files at a specific pinned commit SHA for audit and review workflows.
+- Checking workflow configurations or CI definitions across public projects discovered via [github/search-repos](/apis/github/search-repos).
 
 ### Request
 
@@ -75,7 +78,7 @@ The text of one file in a public GitHub repository at a branch, tag or commit, g
 curl -X POST "https://api.sandbase.ai/v1/api/github/file" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"path": "README.md", "repo": "avelino/awesome-go"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -92,27 +95,45 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "content": ".DS_Store\n/node_modules/\n/dist/\n.env\n*.csv\ndump.rdb\n/mongo-data\napps/js-sdk/node_modules/\n\napps/api/.env.local\n\napps/test-suite/node_modules/\n\n\napps/test-sui...",
+  "content": "# Awesome Go\n\n<a href=\"https://awesome-go.com/\"><img align=\"right\" src=\"https://github.com/avelino/awesome-go/raw/main/tmpl/assets/logo.png\" alt=\"awesome-go\"...",
   "content_type": "text/plain; charset=utf-8",
-  "observed_at_ms": 1792172213215,
-  "path": ".gitignore",
-  "ref": "386330419c6924cc5d733e59abca9b857241acc4",
-  "repo": "firecrawl/firecrawl",
-  "returned_bytes": 982,
-  "size_bytes": 982,
-  "source_url": "https://github.com/firecrawl/firecrawl/blob/386330419c6924cc5d733e59abca9b857241acc4/.gitignore",
+  "observed_at_ms": 1797262175191,
+  "path": "README.md",
+  "ref": "HEAD",
+  "repo": "avelino/awesome-go",
+  "returned_bytes": 436551,
+  "size_bytes": 436551,
+  "source_url": "https://github.com/avelino/awesome-go/blob/HEAD/README.md",
   "truncated": false,
   "upstream_requests": 1,
-  "url": "https://raw.githubusercontent.com/firecrawl/firecrawl/386330419c6924cc5d733e59abca9b857241acc4/.gitignore"
+  "url": "https://raw.githubusercontent.com/avelino/awesome-go/HEAD/README.md"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `content` | The text content of the file, limited to the first 1 MiB. |
+| `content_type` | The MIME type and character encoding header returned for the file. |
+| `observed_at_ms` | Unix timestamp in milliseconds recording when the file was fetched. |
+| `path` | The relative file path inside the repository. |
+| `ref` | The git branch, tag, commit SHA, or default HEAD reference requested. |
+| `repo` | The target repository formatted as owner/name. |
+| `returned_bytes` | The number of bytes included in the content field. |
+| `size_bytes` | The total size of the file in bytes. |
+| `truncated` | True if the file exceeded the 1 MiB limit and only partial content was returned. |
+| `url` | The raw file URL on raw.githubusercontent.com. |
+
 ### Notes
 
+- Supply either url or repo with path; providing both or neither will result in a validation error.
+- Files are capped at 1 MiB; when truncated is true, returned_bytes will be less than size_bytes.
+- Binary files or non-UTF-8 text files cannot be read and return an invalid_input error.
 - Data comes from GitHub and is returned as the source publishes it.
 
 ### Pricing

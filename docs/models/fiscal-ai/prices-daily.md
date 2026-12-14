@@ -69,11 +69,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/prices-daily` with the body
 
 ## Details
 
-Daily bars for one listing, most recent first.
+The Fiscal.ai Prices Daily API returns historical end-of-day price bars for a single security listing, ordered with the most recent date first. It requires a security identifier such as a ticker and exchange, companyKey, or CIK, and optionally accepts an ISO 8601 date range or a flag for only the latest bar. All returned pricing data is split-adjusted per listing.
 
-### When to use
+### Use cases
 
-Call for a daily close series. Prices are split-adjusted already, so no correction against prices/splits is needed; the series is per listing, so a cross-listed company answers in whichever listing the identifier denoted.
+- Plotting split-adjusted historical close price charts for a company listing over a custom date range.
+- Fetching the single most recent closing price and trading volume to update security watchlist metrics.
+- Calculating historical daily returns and moving averages for algorithmic trading models.
+- Analyzing historical trading volume shifts around corporate announcements or earnings dates.
 
 ### Request
 
@@ -81,7 +84,7 @@ Call for a daily close series. Prices are split-adjusted already, so no correcti
 curl -X POST "https://api.sandbase.ai/v1/api/fiscal-ai/prices-daily" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"companyKey": "NASDAQ_AAPL"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -104,23 +107,49 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "listingFiscalIdentifier": "<listingFiscalIdentifier>",
-  "ticker": "<ticker>",
-  "exchangeCode": "<exchangeCode>",
-  "tradingCurrency": "<tradingCurrency>",
-  "tradingStatus": "<tradingStatus>",
-  "segmentMic": "<segmentMic>",
-  "operatingMic": "<operatingMic>",
-  "prices": []
+  "exchangeCode": "NASDAQ",
+  "listingFiscalIdentifier": "FSCLL2EQZ5FXT551",
+  "operatingMic": "XNAS",
+  "prices": [
+    {
+      "closePrice": 340.08,
+      "date": "2026-12-14",
+      "openPrice": 338.65,
+      "volume": 1
+    }
+  ],
+  "segmentMic": "XNGS",
+  "ticker": "AAPL",
+  "tradingCurrency": "USD",
+  "tradingStatus": "active"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `exchangeCode` | Code of the exchange where the security is listed, such as NASDAQ. |
+| `listingFiscalIdentifier` | Fiscal.ai unique identifier assigned to this specific listing. |
+| `operatingMic` | Market Identifier Code (ISO 10383) of the operating exchange, such as XNAS. |
+| `segmentMic` | Market Identifier Code (ISO 10383) of the specific market segment, such as XNGS. |
+| `ticker` | Ticker symbol of the listing within the identified exchange. |
+| `tradingCurrency` | Three-letter ISO 4217 currency code used for trading prices, such as USD. |
+| `tradingStatus` | Current trading state of the security listing, such as active. |
+| `prices[].date` | Trading day for the price bar formatted as an ISO 8601 date (YYYY-MM-DD). |
+| `prices[].openPrice` | Split-adjusted opening price for the day in the listing trading currency. |
+| `prices[].closePrice` | Split-adjusted closing price for the day in the listing trading currency. |
+
 ### Notes
 
+- Prices are already split-adjusted; use [fiscal-ai/prices-splits](/apis/fiscal-ai/prices-splits) if you require the raw historical split events and adjustment factors.
+- Setting `latest` to true ignores `startDate` and `endDate` and returns only the single most recent daily price bar.
+- Pass `exchange` alongside `ticker` to resolve ambiguous ticker symbols, or use `fscl` to track companies across ticker changes and relistings.
+- For minute-by-minute or same-day price movement, use [fiscal-ai/prices-intraday](/apis/fiscal-ai/prices-intraday).
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

@@ -67,11 +67,14 @@ Same call via the path form: `POST /v1/api/xe/historical-table` with the body ab
 
 ## Details
 
-XE's historical rate table for a base currency as of a past date (UTC close, the page's `timestamp` says when): one row per currency with the rate (units per 1 `base`), its inverse and the currency's encyclopedia slug, plus the central-bank policy rates XE lists beside the table. An unknown currency or a date outside XE's series is `not_found`. `quotes` restricts the rows.
+This API retrieves XE's historical exchange rate table and associated central bank policy rates for a specified base currency on a given past date. It requires a 3-letter base currency code and a calendar date formatted as YYYY-MM-DD, with an optional filter for specific quote currencies.
 
-### When to use
+### Use cases
 
-What a rate was on a given day, or a whole day's table. For a time series of one pair use rate_history.
+- Look up closing cross-currency exchange rates on a specific historical date for tax or financial reporting.
+- Retrieve central bank interest rate benchmarks that were active on a target calendar day.
+- Extract exchange rates for a customized basket of quote currencies against a fixed base currency on a past date.
+- Audit historical accounting entries against officially recorded daily close exchange rates.
 
 ### Request
 
@@ -122,8 +125,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `base` | The 3-letter currency code used as the base reference for all rates. |
+| `date` | The target date for the historical rates in YYYY-MM-DD format. |
+| `rate_timestamp` | The ISO 8601 UTC timestamp representing the exact market close time for the table. |
+| `count` | The total number of currency exchange rate pairs returned in the rates array. |
+| `rates[].currency` | The 3-letter currency code of the target quote currency. |
+| `rates[].rate` | The exchange rate expressed as the number of quote currency units per 1 unit of the base currency. |
+| `rates[].inverse` | The inverse rate expressed as the number of base currency units per 1 unit of the quote currency. |
+| `rates[].slug` | The encyclopedia URL slug identifying the currency on XE. |
+| `central_bank_rates[].rate_percent` | The official policy interest rate set by the corresponding central bank, expressed as a percentage. |
+
 ### Notes
 
+- The date parameter must strictly match the YYYY-MM-DD regular expression format.
+- Use the optional quotes array parameter to restrict returned rows to a subset of currency codes.
+- If an unknown currency is requested or the date falls outside the available historical dataset, the API returns a not_found error.
+- For tracking historical rate movements of a single currency pair over a continuous date range, use [xe/rate-history](/apis/xe/rate-history) instead.
 - Data comes from XE Currency and is returned as the source publishes it.
 
 ### Pricing

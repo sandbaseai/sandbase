@@ -68,11 +68,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/company-segments-and-kpis` 
 
 ## Details
 
-The breakdowns beneath the statements: reported segments and the operating KPIs a company discloses.
+Returns operational KPIs and segment-level financial breakdowns disclosed by a company, including product lines, geographic revenue, and non-financial metrics. The endpoint requires at least one company identifier, such as `companyKey`, `ticker` combined with `exchange`, or the persistent identifier `fscl`.
 
-### When to use
+### Use cases
 
-Call for the numbers a business is actually run on - segment revenue, units, subscribers - which never reach the three statements. Coverage is narrower than for financials, and varies by company.
+- Track product-line revenue splits, such as iPhone versus Mac sales, across reporting years.
+- Analyze geographical revenue exposure across regions like the Americas, Europe, and Greater China.
+- Evaluate segment-level gross profitability alongside corporate-level earnings.
+- Extract operational metrics and unit volumes not presented on primary financial statements.
 
 ### Request
 
@@ -80,7 +83,7 @@ Call for the numbers a business is actually run on - segment revenue, units, sub
 curl -X POST "https://api.sandbase.ai/v1/api/fiscal-ai/company-segments-and-kpis" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"companyKey": "NASDAQ_AAPL"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -102,20 +105,98 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "reportingCurrency": "<reportingCurrency>",
-  "currency": "<currency>",
-  "metrics": [],
-  "segmentGroups": [],
-  "data": []
+  "currency": "USD",
+  "data": [
+    {
+      "calendarQuarter": 3,
+      "calendarYear": 2026,
+      "fiscalQuarter": 4,
+      "fiscalYear": 2026,
+      "metricsValues": {
+        "1_KPIS_10971": 18386000000,
+        "1_KPIS_17548": 127604000000,
+        "1_KPIS_32332": 30908000000,
+        "1_KPIS_33538": 355533000000,
+        "1_KPIS_37776": 27929000000,
+        "1_KPIS_41386": 35326000000,
+        "1_KPIS_47194": 198083000000,
+        "1_KPIS_57869": 58098000000,
+        "1_KPIS_63603": 254098000000,
+        "1_KPIS_67297": 82378000000,
+        "1_KPIS_68950": 93943000000,
+        "1_KPIS_70459": 139659000000,
+        "1_KPIS_75561": 123301000000,
+        "1_KPIS_76957": 37929000000,
+        "1_KPIS_77230": 86008000000,
+        "1_KPIS_80296": 39861000000,
+        "1_KPIS_89488": 35577000000,
+        "1_KPIS_89945": 14650000000
+      },
+      "periodDuration": "12 Months",
+      "periodId": "1_Annual_2026-09-26",
+      "periodType": "Annual",
+      "reportDate": "2026-09-26"
+    }
+  ],
+  "metrics": [
+    {
+      "isCurrency": true,
+      "isDiscontinued": {
+        "Annual": false,
+        "LTM": false,
+        "Quarterly": false,
+        "Semi-Annual": true
+      },
+      "isImportant": true,
+      "metricFormat": "number",
+      "metricId": "1_KPIS_63603",
+      "metricName": "iPhone Revenue",
+      "metricType": "Segment"
+    }
+  ],
+  "reportingCurrency": "USD",
+  "segmentGroups": [
+    {
+      "metrics": [
+        {
+          "isRollup": false,
+          "metricId": "1_KPIS_63603",
+          "metricName": "iPhone Revenue",
+          "rollupMetrics": []
+        }
+      ],
+      "title": "Revenue"
+    }
+  ],
+  "updatedAt": "2026-11-03T15:57:35.155Z"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `currency` | The ISO 4217 currency code applied to the financial values in the response. |
+| `data[].fiscalYear` | The four-digit fiscal year corresponding to the reporting period. |
+| `data[].reportDate` | The end date of the reporting period formatted as YYYY-MM-DD. |
+| `data[].metricsValues` | A key-value map linking internal metric IDs to their numeric values for the period. |
+| `metrics[].metricId` | The unique identifier for a metric, corresponding to the keys in `data[].metricsValues`. |
+| `metrics[].metricName` | The plain-text label describing the segment or KPI, such as 'iPhone Revenue'. |
+| `metrics[].isDiscontinued` | A map of reporting period frequencies indicating whether the metric is no longer reported. |
+| `segmentGroups[].title` | The category name grouping related segment metrics together, such as 'Revenue by Geography'. |
+| `segmentGroups[].metrics[].metricId` | The metric identifier assigned to a specific segment group. |
+| `updatedAt` | The ISO 8601 timestamp indicating when the segment and KPI dataset was last updated. |
+
 ### Notes
 
+- Identifier support includes `companyKey` (exchange and ticker formatted as `NASDAQ_AAPL`), `fscl`, CIK, or standard security codes like ISIN, FIGI, and CUSIP.
+- Metric values in `data[].metricsValues` are indexed by internal IDs that map to names and metadata defined in the `metrics` and `segmentGroups` arrays.
+- Data coverage is narrower than standard financial statements and varies depending on individual corporate disclosure practices.
+- To retrieve core statement-level line items instead of segment breakdowns, use [fiscal-ai/financials-income-statement](/apis/fiscal-ai/financials-income-statement).
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

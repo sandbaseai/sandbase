@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/openstreetmap/map-bbox` with the body
 
 ## Details
 
-Download every element in a small bounding box from the OSM API v0.6 (`GET /api/0.6/map.json?bbox=`): all nodes inside, the ways that reference them (with their nodes) and the relations that reference those. Source limits: area at most 0.25 square degrees and at most 50 000 nodes, otherwise the source rejects the request (`invalid_input`). `include_untagged: false` drops nodes without tags from the output (way geometry nodes) to keep it small. Give `bbox`, or a pasted map URL in `url`. The output carries the ODbL `attribution`.
+This API downloads all OpenStreetMap elements within a specified bounding box, including nodes, ways, and relations. It requires either a bounding box string formatted as `min_lon,min_lat,max_lon,max_lat` in WGS84 coordinates or a direct OSM map URL. Use it to extract complete map geometry and metadata for small geographic areas.
 
-### When to use
+### Use cases
 
-A complete dump of a block or plaza for a local database; for category queries over a larger area use `search_elements`.
+- Populate a local database with full street, building, and node data for a single city block.
+- Render custom vector geometries and pedestrian pathways for a public plaza or park.
+- Inspect all physical features and metadata within a specific property parcel.
+- Extract raw node and way structures to calculate detailed walkability or indoor-outdoor transitions for a venue.
 
 ### Request
 
@@ -73,7 +76,7 @@ A complete dump of a block or plaza for a local database; for category queries o
 curl -X POST "https://api.sandbase.ai/v1/api/openstreetmap/map-bbox" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"bbox": "-51.2306,-30.0333,-51.2301,-30.0329"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,7 +91,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -99,37 +102,53 @@ Example response published by the data provider, trimmed: lists keep their first
     "min_lat": -30.0333,
     "min_lon": -51.2306
   },
-  "count": 10,
+  "count": 69,
   "elements": [
     {
-      "changeset": 40770387,
-      "id": 4305250709,
-      "lat": -30.0330436,
-      "lon": -51.2304791,
+      "changeset": 30076635,
+      "id": 2280321855,
+      "lat": -30.0330707,
+      "lon": -51.2303404,
       "members": null,
       "nodes": null,
-      "tags": {
-        "natural": "tree"
-      },
-      "timestamp": "2016-07-15T23:05:16Z",
+      "tags": {},
+      "timestamp": "2015-04-08T23:01:24Z",
       "type": "node",
       "uid": 1852029,
-      "url": "https://www.openstreetmap.org/node/4305250709",
+      "url": "https://www.openstreetmap.org/node/2280321855",
       "user": "smaprs",
-      "version": 1,
+      "version": 10,
       "visible": true
     }
   ],
   "node_count": 61,
-  "observed_at_ms": 1790759267160,
+  "observed_at_ms": 1797262628923,
   "relation_count": 0,
   "source_url": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-51.2306%2C-30.0333%2C-51.2301%2C-30.0329",
   "way_count": 8
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `attribution` | The Open Database License (ODbL) copyright and attribution notice for the returned map data. |
+| `bounds.min_lat` | The southern boundary latitude of the requested area in WGS84 decimal degrees. |
+| `count` | The total number of OpenStreetMap elements returned in the `elements` array. |
+| `elements[].id` | The unique numeric OpenStreetMap identifier for the node, way, or relation. |
+| `elements[].type` | The OpenStreetMap element type, such as 'node', 'way', or 'relation'. |
+| `elements[].lat` | The latitude coordinate of a node in WGS84 decimal degrees. |
+| `elements[].tags` | A key-value dictionary containing the descriptive OpenStreetMap tags assigned to the element. |
+| `elements[].timestamp` | The ISO 8601 UTC timestamp indicating when this element version was last edited. |
+| `node_count` | The total count of nodes included in the response. |
+| `way_count` | The total count of ways included in the response. |
+
 ### Notes
 
+- The bounding box query must span at most 0.25 square degrees and contain no more than 50,000 nodes, or the request fails with an `invalid_input` error.
+- Set `include_untagged` to `false` to omit intermediate geometry nodes without tags from the `elements` array.
+- To inspect full edit histories or individual components rather than bounding boxes, use [openstreetmap/element-history](/apis/openstreetmap/element-history) or [openstreetmap/get-element](/apis/openstreetmap/get-element).
 - Data comes from OpenStreetMap and is returned as the source publishes it.
 
 ### Pricing

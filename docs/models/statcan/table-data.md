@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/statcan/table-data` with the body abo
 
 ## Details
 
-Values of one or more series of a Statistics Canada table, chosen by member names instead of raw coordinates. members is an object mapping a dimension (its English or French name, or its position) to one member or a list of members, or an array or string of member names (`Canada`, `Geography=Edmonton, Alberta`); `member` is an alias. Unknown options are rejected by name. Every combination is fetched, up to 50 series. Dimensions left out use their first member (usually Canada or the total). A table-viewer URL's pickMembers selection is honoured when members is omitted; coordinates (e.g. 2.2.0.0.0.0.0.0.0.0) are accepted instead. Returns the latest_n periods (default 12) or a start_period/end_period range per series, each with its vector id, title, unit, scale, decimals, member names and data points (reference period, value, preliminary/revised symbol, status and confidentiality flags, release time). Series the table does not hold are listed in missing; when none exist the call is not_found. Requests over 20,000 data points are refused; narrow the range. WDS getCubeMetadata, getSeriesInfoFromCubePidCoord and getDataFromVectorsAndLatestNPeriods / getDataFromVectorByReferencePeriodRange; full-table CSV downloads are never fetched.
+Returns time-series observations from a Statistics Canada table identified by table ID or viewer URL. Users specify data series using human-readable member names, dimension mappings, or raw coordinate strings. The response includes data points with reference dates, values, quality flags, and series metadata.
 
-### When to use
+### Use cases
 
-To get numbers from a table: CPI for Edmonton, Alberta population, labour force by province, farm cash receipts. Use table_metadata first when member names are unknown.
+- Tracking Consumer Price Index (CPI) trends for a specific metropolitan area over recent months.
+- Fetching quarterly interprovincial migration figures for economic modeling.
+- Extracting recent provincial employment and unemployment rates for labor market analysis.
+- Monitoring monthly farm cash receipts and commodity prices across provinces.
 
 ### Request
 
@@ -78,7 +81,7 @@ To get numbers from a table: CPI for Edmonton, Alberta population, labour force 
 curl -X POST "https://api.sandbase.ai/v1/api/statcan/table-data" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"latest_n": 3, "table": "18100004"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -98,7 +101,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -125,10 +128,10 @@ Example response published by the data provider, trimmed: lists keep their first
     }
   },
   "missing": [],
-  "observed_at_ms": 1792968985914,
+  "observed_at_ms": 1797263100341,
   "selection": [
     {
-      "defaulted": false,
+      "defaulted": true,
       "dimension": "Geography",
       "members": [
         {
@@ -157,12 +160,12 @@ Example response published by the data provider, trimmed: lists keep their first
       "points": [
         {
           "confidential": false,
-          "ref_period": "2026-07-01",
+          "ref_period": "2026-09-01",
           "ref_period_end": null,
-          "release_time": "2026-08-17T08:30",
+          "release_time": "2026-10-19T08:30",
           "status": null,
           "symbol": null,
-          "value": 169.9
+          "value": 170
         }
       ],
       "product_id": 18100004,
@@ -176,14 +179,14 @@ Example response published by the data provider, trimmed: lists keep their first
       "vector_id": 41690973
     }
   ],
-  "series_count": 2,
+  "series_count": 1,
   "source_url": "https://www150.statcan.gc.ca/t1/wds/rest/getDataFromVectorsAndLatestNPeriods",
   "start_period": null,
   "table": {
     "archived": false,
     "frequency": "Monthly",
     "product_id": 18100004,
-    "release_time": "2026-10-19T08:30",
+    "release_time": "2026-12-14T08:30",
     "table_id": "18-10-0004-01",
     "title_en": "Consumer Price Index, monthly, not seasonally adjusted",
     "title_fr": "Indice des prix à la consommation mensuel, non désaisonnalisé",
@@ -192,8 +195,26 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `series[].vector` | The unique Statistics Canada vector identifier assigned to the time series, prefixed with 'v'. |
+| `series[].title_en` | The English descriptive title of the series composed of its dimension member names. |
+| `series[].unit` | The measurement unit or index base applied to values in the series, such as '2002=100'. |
+| `series[].points[].ref_period` | The reference date for the observation formatted as YYYY-MM-DD. |
+| `series[].points[].value` | The numeric measurement for the reference period, or null if suppressed or unavailable. |
+| `series[].points[].status` | A single- or multi-character data quality or status code defined in the response legend. |
+| `series[].points[].symbol` | Indicates revision status, such as 'p' for preliminary or 'r' for revised. |
+| `selection[].defaulted` | Boolean indicating whether a dimension defaulted to its first member because it was omitted from the request. |
+| `missing` | An array of requested series coordinates or member combinations that do not exist in the table. |
+
 ### Notes
 
+- Requests can retrieve either the latest N periods (default 12) via `latest_n` or a bounded date range using `start_period` and `end_period`.
+- Queries are limited to fetching a maximum of 50 series and 20,000 total data points per call.
+- Dimensions left unspecified automatically default to their first member (often Canada or an all-items total); inspect dimension names in advance with [statcan/table-metadata](/apis/statcan/table-metadata).
+- Individual series can also be queried directly by vector code using [statcan/vector-data](/apis/statcan/vector-data).
 - Data comes from Statistics Canada and is returned as the source publishes it.
 
 ### Pricing

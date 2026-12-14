@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "particle/podcasts-transcript-preview", "id": "<id>"}'
+  -d '{"model": "particle/podcasts-transcript-preview", "id": "3YghED6frj1YbGrSP9GfGl"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('particle/podcasts-transcript-preview', {'id': '<id>'})
+result = SandBase().run('particle/podcasts-transcript-preview', {'id': '3YghED6frj1YbGrSP9GfGl'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("particle/podcasts-transcript-preview", {
-  "id": "<id>"
+  "id": "3YghED6frj1YbGrSP9GfGl"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "particle/podcasts-transcript-preview", sandbase.Params{
-	"id": "<id>",
+	"id": "3YghED6frj1YbGrSP9GfGl",
 })
 ```
 
@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/particle/podcasts-transcript-preview`
 
 ## Details
 
-In the dialogue format: one segment's lines, with excerpt true and segment_id, segment_start_seconds and segment_end_seconds beside them saying what was actually returned. The text and srt formats answer with that format's body instead.
+The Particle Podcasts Transcript Preview API returns a single dialogue segment from a podcast episode transcript at a designated timestamp or from the episode opening. It requires an episode identifier and accepts an optional timestamp in seconds and an output format parameter. For complete episode transcripts, query [particle/podcasts-transcript](/apis/particle/podcasts-transcript).
 
-### When to use
+### Use cases
 
-Use to read what was being said at a timestamp, or the opening of an episode, at a fifth of the full transcript's price. For a whole episode use podcasts/transcript.
+- Displaying the opening lines of an episode as a text preview in a podcast directory.
+- Showing the active speaker and dialogue spoken at a listener's current audio playback position.
+- Checking whether an ad read or sponsor disclosure occurs within a specific time segment.
+- Exporting a short subtitle snippet around a timestamp using the srt format.
 
 ### Request
 
@@ -77,7 +80,7 @@ Use to read what was being said at a timestamp, or the opening of an episode, at
 curl -X POST "https://api.sandbase.ai/v1/api/particle/podcasts-transcript-preview" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"id": "<id>"}'
+  -d '{"id": "3YghED6frj1YbGrSP9GfGl"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -92,25 +95,50 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
+  "duration_seconds": 1211.924897958,
+  "episode_id": "3YghED6frj1YbGrSP9GfGl",
+  "excerpt": true,
+  "language": "en",
   "lines": [
     {
-      "number": 0,
-      "speaker": "<speaker>",
-      "role": "<role>",
-      "text": "<text>",
-      "start_seconds": 0,
-      "end_seconds": 0
+      "end_seconds": 3.714,
+      "number": 1,
+      "role": "ADVERTISER",
+      "speaker": "speaker_0",
+      "start_seconds": 0.091,
+      "text": "Before the season even kicks off, soccer fans are already making predictions."
     }
-  ]
+  ],
+  "segment_end_seconds": 38.001,
+  "segment_id": "5F0m5Yl7vJq3sOKr2ohYAa",
+  "segment_start_seconds": 0.091
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `duration_seconds` | Total duration of the complete podcast episode in seconds. |
+| `episode_id` | Unique identifier of the episode. |
+| `excerpt` | Boolean indicator that is true when the response contains only a segment excerpt rather than the full transcript. |
+| `language` | Two-letter ISO language code of the transcription. |
+| `segment_id` | Unique identifier of the returned episode segment. |
+| `segment_start_seconds` | Timestamp in seconds marking the beginning of the returned segment. |
+| `segment_end_seconds` | Timestamp in seconds marking the end of the returned segment. |
+| `lines[].speaker` | Identifier or label assigned to the speaker for this line. |
+| `lines[].role` | Categorical role assigned to the speaker, such as ADVERTISER. |
+| `lines[].text` | The transcribed spoken text for the individual dialogue entry. |
+
 ### Notes
 
+- If the `at` parameter is omitted, the API returns the opening segment; passing a timestamp outside episode boundaries clamps to the first or last segment.
+- Supported `format` options are `dialogue` (speaker-attributed JSON lines), `text` (plain text speaker lines), and `srt` (SubRip format).
+- Episode identifiers should come from episode searches or lists; podcast show slugs are not valid episode IDs.
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/nike/product` with the body above min
 
 ## Details
 
-Product details, prices, labeled sizes and stock by style/color or Nike URL; optionally include family variants.
+This API retrieves detailed product data for a single Nike item, including pricing, size-level stock availability, images, and descriptions. Requests require either a style-color identifier or a direct Nike product URL, with optional parameters for country, language, and family variants.
 
-### When to use
+### Use cases
 
-One known style/color or a nike.com/t/ product URL. Use search for discovery, availability for stock only.
+- Populating e-commerce catalog pages with product titles, high-resolution images, and HTML descriptions.
+- Tracking price drops and discount statuses for specific footwear and apparel items.
+- Checking size-specific availability, GTIN codes, and stock levels before initiating orders.
+- Retrieving localized size charts and product metadata for international regional storefronts.
 
 ### Request
 
@@ -75,7 +78,7 @@ One known style/color or a nike.com/t/ product URL. Use search for discovery, av
 curl -X POST "https://api.sandbase.ai/v1/api/nike/product" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"style_color": "DR9747-404"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -92,13 +95,13 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "available": true,
   "brand": "Jordan",
-  "color": "Obsidian/Grey Fog/Pink Foam/Obsidian",
+  "color": "Midnight Navy/White/University Blue",
   "colors": [
     {
       "hex": "1F4090",
@@ -107,81 +110,67 @@ Example response published by the data provider, trimmed: lists keep their first
     }
   ],
   "country": "US",
-  "description_html": "<div class=\"pi-tier3\"><div class=\"pi-pdpmainbody\"><p><b>&nbsp;</b></p><br><p>Inspired by the original that debuted in 1985, the Air Jordan 1 Low offers a cle...",
-  "family": {
-    "colorway_images": [
-      {
-        "alt": "Jordan 1 Low Alt Baby/Toddler Shoes",
-        "portrait": "https://static.nike.com/a/images/t_default/u_126ab356-44d8-4a06-89b4-fcdcc8df0245,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/09d89ff9-a8ff-466f-8d8d-7514...",
-        "square": "https://static.nike.com/a/images/t_default/u_126ab356-44d8-4a06-89b4-fcdcc8df0245,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/8c78a3ae-49fc-4d2e-a7e8-0558...",
-        "style_color": "DR9747-404"
-      }
-    ],
-    "group_key": "w9HO9jOz",
-    "groups": [
-      {
-        "label": "Baby/Toddler",
-        "variants": [
-          {
-            "color": "Black/White/Pink Gaze",
-            "group_key": "w9HO9jOz",
-            "price": {
-              "currency": "USD",
-              "current": 40.97,
-              "full": 60
-            },
-            "style_color": "DR9747-025",
-            "subtitle": "Baby/Toddler Shoes",
-            "title": "Jordan 1 Low Alt",
-            "url": "https://www.nike.com/t/jordan-1-low-alt-baby-toddler-shoes-w9HO9jOz/DR9747-025"
-          }
-        ]
-      }
-    ]
-  },
+  "description_html": "<div class=\"pi-tier3\"><div class=\"pi-pdpmainbody\"><p><b>&nbsp;</b></p><br><p>You got five seconds? Then you've got time to get your kiddo into these Jordans....",
+  "family": null,
   "genders": [
-    "MEN"
+    "BOYS"
   ],
-  "global_pid": "1015957780",
+  "global_pid": "1015882102",
   "group_key": "w9HO9jOz",
   "images": [
-    "https://secure-images.nike.com/is/image/DotCom/IV6045_451"
+    "https://secure-images.nike.com/is/image/DotCom/DR9747_404"
   ],
   "language": "en",
-  "merch_product_id": "d2599a51-096f-5cf7-b207-5be9cdf2165b",
-  "observed_at_ms": 1757300000000,
+  "merch_product_id": "453e6697-c919-5166-a3bc-f931d73d2c09",
+  "observed_at_ms": 1797262601844,
   "price": {
     "currency": "USD",
-    "current": 120,
-    "discounted": false,
-    "full": 120
+    "current": 51.97,
+    "discounted": true,
+    "full": 60
   },
   "product_type": "FOOTWEAR",
   "purchase_limit": 10,
-  "size_chart_url": "https://www.nike.com/size-fit/mens-footwear",
+  "size_chart_url": "https://www.nike.com/size-fit/kids-footwear",
   "sizes": [
     {
       "available": false,
       "group_label": null,
-      "gtin": "00198963076740",
-      "label": "4",
-      "localized_label": "M 4 / W 5.5",
-      "sku_id": "38dfcbab-c9c8-54df-89a0-5083dafc5a13",
+      "gtin": "00198730769479",
+      "label": "2C",
+      "localized_label": "2C",
+      "sku_id": "547e62cf-60ef-5e7a-a31f-db71e6a3a24a",
       "stock_level": "OOS",
-      "style_color": "IV6045-451"
+      "style_color": "DR9747-404"
     }
   ],
   "specifications": "",
-  "style_code": "IV6045",
-  "style_color": "IV6045-451",
-  "subtitle": "Men's Shoes",
-  "title": "Air Jordan 1 Low",
-  "url": "https://www.nike.com/t/air-jordan-1-low-mens-shoes-w9HO9jOz/IV6045-451"
+  "style_code": "DR9747",
+  "style_color": "DR9747-404",
+  "subtitle": "Baby/Toddler Shoes",
+  "title": "Jordan 1 Low Alt",
+  "url": "https://www.nike.com/t/jordan-1-low-alt-baby-toddler-shoes-w9HO9jOz/DR9747-404"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `price.current` | Current selling price as a numeric value in the currency specified by price.currency. |
+| `price.discounted` | Boolean flag indicating whether the item is discounted below its full retail price. |
+| `sizes[].gtin` | Global Trade Item Number associated with the individual size SKU. |
+| `sizes[].stock_level` | Inventory status code for the size, such as 'OOS' (out of stock) or 'LOW'. |
+| `sizes[].available` | Boolean flag indicating whether the specific size is in stock and purchasable. |
+| `colors[].hex` | Six-character hexadecimal color code for a component color of the product. |
+| `images[]` | Array of URLs pointing to product images. |
+| `observed_at_ms` | Unix timestamp in milliseconds recording when the product data was captured. |
+
 ### Notes
 
+- Requests must supply either a valid style-color code matching the pattern ^[A-Z0-9]{6,12}-[0-9]{3}$ (such as DR9747-404) or a full Nike product URL.
+- Set include_family to true to receive linked variant styles; otherwise, the family field returns null.
+- For product discovery across search terms, use [nike/search](/apis/nike/search), or use [nike/availability](/apis/nike/availability) when only stock checks are needed.
 - Data comes from Nike and is returned as the source publishes it.
 
 ### Pricing

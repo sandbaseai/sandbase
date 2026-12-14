@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/greenhouse/search` with the body abov
 
 ## Details
 
-One page (50 posts) of an employer's Greenhouse board filtered server-side by keyword, department and office through the job-boards.greenhouse.io board loader, with the board's department and office filter options. Boards configured to redirect job-boards.greenhouse.io to the employer's own site (e.g. figma, stripe) are served through the board's embed loader; their posts' absolute_url is the employer's job page as the board posts it.
+Returns a paginated list of up to 50 job postings from an employer's Greenhouse job board, along with available department and office filter options. It requires either a company board token or a Greenhouse board URL, and accepts optional filters for keywords, department IDs, and office IDs.
 
-### When to use
+### Use cases
 
-When you need Greenhouse's own keyword search or a department/office filter, or the department of each post. Ids for department_id and office_id come from this function's departments/offices lists or from the departments and offices functions.
+- Search an employer's open roles by title or keyword using Greenhouse's server-side search.
+- Filter a company's job listings down to specific office locations or department IDs.
+- Retrieve the department metadata and organizational path for each active job posting.
+- Extract available department and office taxonomy lists directly from a target job board.
 
 ### Request
 
@@ -76,7 +79,7 @@ When you need Greenhouse's own keyword search or a department/office filter, or 
 curl -X POST "https://api.sandbase.ai/v1/api/greenhouse/search" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"board_token": "discord"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -94,14 +97,14 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "board_name": "Discord",
   "board_token": "discord",
   "board_url": "https://job-boards.greenhouse.io/discord",
-  "count": 29,
+  "count": 28,
   "department_id": null,
   "departments": [
     {
@@ -111,45 +114,63 @@ Example response published by the data provider, trimmed: lists keep their first
   ],
   "items": [
     {
-      "absolute_url": "https://job-boards.greenhouse.io/discord/jobs/8694476002",
+      "absolute_url": "https://job-boards.greenhouse.io/discord/jobs/8942144002",
       "department": {
-        "id": 4074059002,
-        "name": "Core Tech Engineering",
+        "id": 4022531002,
+        "name": "Data Science & Engineering",
         "path": [
           "D3"
         ]
       },
-      "id": 8694476002,
-      "internal_job_id": 6473939002,
+      "id": 8942144002,
+      "internal_job_id": 6583240002,
       "is_featured": false,
       "location": "San Francisco Bay Area",
-      "published_at": "2026-08-12T16:01:52-04:00",
-      "requisition_id": "R-107369",
-      "title": "Senior Software Engineer, Data Platform",
-      "updated_at": "2026-09-19T18:28:09-04:00"
+      "published_at": "2026-11-25T20:13:44-05:00",
+      "requisition_id": "R-107497",
+      "title": "Data Engineer",
+      "updated_at": "2026-12-13T23:18:21-05:00"
     }
   ],
-  "keyword": "engineer",
+  "keyword": null,
   "next_page": null,
-  "observed_at_ms": 1789866020188,
+  "observed_at_ms": 1797262243012,
   "office_id": null,
   "offices": [
     {
-      "id": 4105189002,
-      "name": "Los Angeles Metro Area",
+      "id": 4145856002,
+      "name": "International (Entity)",
       "parent_id": null
     }
   ],
   "page": 1,
   "source": "greenhouse.io",
-  "source_url": "https://job-boards.greenhouse.io/discord?keyword=engineer&_data=routes%2F%24url_token",
-  "total": 29,
+  "source_url": "https://job-boards.greenhouse.io/discord?_data=routes%2F%24url_token",
+  "total": 28,
   "total_pages": 1
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of job postings returned in the current response page. |
+| `departments[]` | List of available department filter options containing their numeric ID and display name. |
+| `offices[]` | List of available office location filter options including their ID, name, and optional parent ID. |
+| `items[].id` | The unique numeric identifier for the job posting on Greenhouse. |
+| `items[].title` | The official job title for the posting. |
+| `items[].absolute_url` | The direct URL to view or apply to the job posting. |
+| `items[].department.name` | The name of the department assigned to the job posting. |
+| `items[].location` | The location string assigned to the role, such as a city or metropolitan area. |
+| `items[].published_at` | The ISO 8601 timestamp with timezone offset indicating when the posting was published. |
+| `next_page` | The integer page number to pass in subsequent requests for the next 50 items, or null if on the last page. |
+
 ### Notes
 
+- Provide exactly one of `board_token` or `url` to identify the target employer board.
+- Pagination delivers up to 50 results per page; pass the returned `next_page` value into `page` to advance.
+- Filter IDs for `department_id` and `office_id` can be retrieved from this endpoint's returned filter lists or from [greenhouse/departments](/apis/greenhouse/departments) and [greenhouse/offices](/apis/greenhouse/offices).
 - Data comes from Greenhouse and is returned as the source publishes it.
 
 ### Pricing

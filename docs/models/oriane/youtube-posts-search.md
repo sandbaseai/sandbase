@@ -10,7 +10,7 @@ Search Oriane's indexed YouTube posts, captions and engagement.
 
 - Depends on parameters (`params.limit`).
 
-Formula: `output.data?.alexandria != nil ? 0.0 : (0.042 * Math.max(1.0, Math.min(200.0, (params.limit ?? 10) * 1.0)))`
+Formula: `output.data?.alexandria != nil ? 0.0 : (0.042 * Math.max(1.0, Math.min(200.0, (output.data?.data?.results != nil ? len(output.data.data.results) : (params.limit ?? 10)) * 1.0)))`
 
 ## Call it
 
@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/oriane/youtube-posts-search` with the
 
 ## Details
 
-Indexed YouTube posts/videos. Fields depend on projection: basic identity, default adds engagement rates and audience fields, full adds transcript and richer content fields. Includes profileUrl and postUrl when available.
+This API queries an indexed catalog of YouTube videos and posts by channel handle, caption keyword, or media format. It returns a list of matching post records with associated channel metadata, engagement statistics, and aggregate summary metrics. Requests require at least one search parameter, such as a handle or caption text.
 
-### When to use
+### Use cases
 
-Search Oriane's indexed YouTube posts, captions and engagement. Platform is fixed to YouTube. Coverage and freshness depend on the existing index; this is not a complete live feed. Results include profileUrl; an empty result does not trigger ingestion. Priced per returned row: 2 credits per returned row at basic projection, 21 at default, 42 at full. Limit is at most 100 and defaults to 10; a default search (10 rows, default projection) costs up to 210 credits. Empty results cost zero.
+- Retrieve historical video uploads and engagement metrics for a specific YouTube channel handle.
+- Search for YouTube videos discussing specific topics by matching keywords in video captions.
+- Filter a channel's published content by format to differentiate standard videos from live broadcasts.
+- Calculate average view counts and interaction rates across a creator's indexed post catalog.
 
 ### Request
 
@@ -78,7 +81,7 @@ Search Oriane's indexed YouTube posts, captions and engagement. Platform is fixe
 curl -X POST "https://api.sandbase.ai/v1/api/oriane/youtube-posts-search" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"handle": "nasa"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -98,121 +101,135 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "data": {
     "aggregations": {
-      "totalViewsCount": 1356582,
-      "averageViewsCount": 123325.63636363637,
-      "totalLikesCount": 24530,
-      "averageLikesCount": 2044.1666666666667,
-      "totalInteractionsCount": 26849,
-      "averageInteractionsCount": 2237.4166666666665,
-      "averageEngagementRatePerViews": 1.7786274401188529,
-      "averageEngagementRatePerFollowers": 0.8693084575850508,
-      "averageViewsRatePerFollowers": 55.358696715168996
+      "averageEngagementRatePerFollowers": 0.052770933014354066,
+      "averageEngagementRatePerViews": 1.802181580889515,
+      "averageInteractionsCount": 8021.181818181818,
+      "averageLikesCount": 8014.727272727273,
+      "averageViewsCount": 443428.8181818182,
+      "averageViewsRatePerFollowers": 2.9172948564593297,
+      "totalInteractionsCount": 88233,
+      "totalLikesCount": 88162,
+      "totalViewsCount": 4877717
     },
     "results": [
       {
-        "id": "cnt_cdb0b29d2cabda52d60e675979bd",
-        "matchedQueries": [],
-        "platform": "youtube",
-        "profileId": "prf_2a71b9e2c078dcad8ffd6f4b39e2",
-        "profileHandle": "christitustech",
-        "profileDisplayName": "Chris Titus Tech",
-        "format": "video",
-        "platformType": "video",
-        "title": "Linux Got EAC V2, and It's Nothing Like Windows",
-        "caption": "Fortnite on Linux? Hell has frozen over. EAC V2 is here, and its Linux implementation surprised me.\n\nI still dislike kernel-level anti-cheat, but in this vid...",
-        "thumbnailMediaId": "med_d7820d497d492ef7c2820ff883a6",
-        "thumbnailMediaUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/youtube/dSduh2JvqYE/thumbnail.webp",
-        "publishedAt": "2026-12-07T12:15:34.000Z",
-        "viewsCount": 181106,
-        "likesCount": 2941,
-        "sharesCount": null,
-        "commentsCount": 443,
-        "interactionsCount": 3384,
-        "profileFollowersCount": 782000,
-        "mediaCount": 1,
-        "hashtags": [
-          "#linuxgaming"
-        ],
-        "mentions": [],
-        "platformId": "dSduh2JvqYE",
-        "profilePlatformId": "UCg6gPGh8HU2U01vaFCAsvmQ",
-        "profilePictureUrl": "https://social-catalog-static.oriane.xyz/oriane-handles/youtube/christitustech/pfp.webp",
-        "media": [
-          {
-            "type": "video",
-            "duration": 1195,
-            "caption": null,
-            "onScreenText": [
-              "· 21 min read"
-            ],
-            "transcript": "It's finally happened. Hell has frozen over. EAC v2 has come to Linux and it is weird. Like, I got to straight-up say it is not how it's implemented in Windo...",
-            "transcriptSentimentPolarity": 0.16526615619659424,
-            "transcriptSentimentPolarityConfidence": 0.7866191267967224,
-            "tags": []
-          }
-        ],
-        "profileEmails": [],
-        "engagementRatePerViews": 1.8685189888794407,
-        "engagementRatePerFollowers": 0.4327365728900256,
-        "viewsRatePerFollowers": 23.15933503836317,
-        "profileFollowingCount": null,
-        "profilePostsCount": 734,
-        "coAuthors": [],
-        "profileBio": "Linux, Windows, open source, and software development. I build tools, break things, fix them, and show you what I learned.\n",
-        "profileVerified": true,
-        "locationPlatformId": null,
-        "locationName": null,
-        "locationAddress": null,
-        "locationCity": null,
-        "locationCitySource": null,
-        "locationCityConfidence": null,
-        "locationProvince": null,
-        "locationProvinceSource": null,
-        "locationProvinceConfidence": null,
-        "locationCountry": null,
-        "locationCountryCode": null,
-        "locationCountrySource": null,
-        "locationCountryConfidence": null,
-        "locationCompleteAddress": null,
-        "locationCoordinates": null,
-        "locationCoordinatesSource": null,
-        "locationCoordinatesConfidence": null,
-        "profileLocationPlatformId": null,
-        "profileLocationCompleteAddress": "United States",
-        "profileLocationLatitude": null,
-        "profileLocationLongitude": null,
+        "audioAuthor": null,
+        "audioCopyrighted": null,
         "audioPlatformId": null,
         "audioTitle": null,
-        "audioAuthor": null,
         "audioType": null,
-        "audioCopyrighted": null,
-        "commentsGlobalSentimentPolarity": 0.001803890658573928,
-        "commentsGlobalSentimentPolarityConfidence": 0.6914874440786845,
-        "profileUrl": "https://www.youtube.com/@christitustech",
-        "postUrl": "https://www.youtube.com/watch?v=dSduh2JvqYE"
+        "caption": "We're sharing the first images from our newest space telescope. Come watch with us.\n\nNASA's Nancy Grace Roman Space Telescope lifted off on Aug. 30, 2026, to...",
+        "coAuthors": [],
+        "commentsCount": 0,
+        "commentsGlobalSentimentPolarity": 0,
+        "commentsGlobalSentimentPolarityConfidence": 0,
+        "engagementRatePerFollowers": 0.1576578947368421,
+        "engagementRatePerViews": 2.64191005996223,
+        "format": "video",
+        "hashtags": [],
+        "id": "cnt_f96b363a2a027f8c1ade93c4ec57",
+        "interactionsCount": 23964,
+        "likesCount": 23964,
+        "locationAddress": null,
+        "locationCity": null,
+        "locationCityConfidence": null,
+        "locationCitySource": null,
+        "locationCompleteAddress": null,
+        "locationCoordinates": null,
+        "locationCoordinatesConfidence": null,
+        "locationCoordinatesSource": null,
+        "locationCountry": null,
+        "locationCountryCode": null,
+        "locationCountryConfidence": null,
+        "locationCountrySource": null,
+        "locationName": null,
+        "locationPlatformId": null,
+        "locationProvince": null,
+        "locationProvinceConfidence": null,
+        "locationProvinceSource": null,
+        "matchedQueries": [],
+        "media": [
+          {
+            "caption": null,
+            "duration": 2902,
+            "onScreenText": null,
+            "tags": [],
+            "transcript": null,
+            "transcriptSentimentPolarity": null,
+            "transcriptSentimentPolarityConfidence": null,
+            "type": "video"
+          }
+        ],
+        "mediaCount": 1,
+        "mentions": [],
+        "platform": "youtube",
+        "platformId": "sdqmf-ZuWJ4",
+        "platformType": "live",
+        "postUrl": "https://www.youtube.com/watch?v=sdqmf-ZuWJ4",
+        "profileBio": "NASA's mission is to pioneer the future in space exploration, scientific discovery, and aeronautics research.\r\n\r\nTo do that, we have worked around the world—...",
+        "profileDisplayName": "NASA",
+        "profileEmails": [],
+        "profileFollowersCount": 15200000,
+        "profileFollowingCount": null,
+        "profileHandle": "nasa",
+        "profileId": "prf_8f60c2e1c94819faa0a9340baed1",
+        "profileLocationCompleteAddress": null,
+        "profileLocationLatitude": null,
+        "profileLocationLongitude": null,
+        "profileLocationPlatformId": null,
+        "profilePictureUrl": "https://social-catalog-static.oriane.xyz/oriane-handles/youtube/nasa/pfp.webp",
+        "profilePlatformId": "UCLA_DiR1FfKNvjuUpBHmylQ",
+        "profilePostsCount": 6213,
+        "profileUrl": "https://www.youtube.com/@nasa",
+        "profileVerified": true,
+        "publishedAt": "2026-12-07T00:00:00.000Z",
+        "sharesCount": null,
+        "thumbnailMediaId": "med_98239999064f4fff023d7a82c5c6",
+        "thumbnailMediaUrl": "https://social-catalog-static.oriane.xyz/oriane-contents/youtube/sdqmf-ZuWJ4/thumbnail.webp",
+        "title": "First Images from NASA's Nancy Grace Roman Space Telescope (Official NASA Broadcast)",
+        "viewsCount": 907071,
+        "viewsRatePerFollowers": 5.967572368421052
       }
     ]
   },
   "metadata": {
+    "executionTime": 96,
     "pagination": {
+      "limit": 10,
       "offset": 0,
-      "limit": 5,
-      "totalCount": 12
+      "totalCount": 11
     },
-    "executionTime": 186,
-    "timestamp": 1796942102954
+    "timestamp": 1797263171603
   }
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `data.aggregations.totalViewsCount` | The cumulative number of views across all matching posts returned in the search. |
+| `data.results[].caption` | The full description or caption text published with the YouTube video. |
+| `data.results[].postUrl` | The direct web URL to watch the video on YouTube. |
+| `data.results[].viewsCount` | The total view count recorded for the specific video. |
+| `data.results[].engagementRatePerViews` | The percentage of viewers who interacted with the post relative to total views. |
+| `data.results[].platformType` | The category of the YouTube upload, such as 'video' or 'live'. |
+| `data.results[].publishedAt` | The publication date and time of the video in ISO 8601 UTC format. |
+| `data.results[].media[].duration` | The runtime of the video asset measured in seconds. |
+| `data.results[].profileFollowersCount` | The subscriber count of the publishing channel at the time the data was indexed. |
+
 ### Notes
 
+- Queries require at least one filtering field, such as handle or caption; supplying multiple fields filters results to match all conditions simultaneously.
+- Results are paginated using the limit parameter (1 to 100, default 10) and offset parameter (default 0).
+- Searches query an existing catalog rather than a live YouTube feed; unmatched queries return empty results without triggering an ingestion run.
+- For direct channel data or single-item retrieval, use [oriane/youtube-profiles-search](/apis/oriane/youtube-profiles-search) or [oriane/youtube-video-lookup](/apis/oriane/youtube-video-lookup).
 - Data comes from Oriane and is returned as the source publishes it.
 
 ### Pricing

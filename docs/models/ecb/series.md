@@ -70,11 +70,14 @@ Same call via the path form: `POST /v1/api/ecb/series` with the body above minus
 
 ## Details
 
-Fetch any ECB Data Portal time series by dataflow and SDMX key (wildcards and '+' alternatives allowed): per series the full key, title, unit, unit multiplier, frequency, decimals, decoded dimensions and attributes, and observations normalised to {date, value, status} with null values preserved. Filter by start/end period or take the last N observations.
+The ECB Series API retrieves official macroeconomic and financial time series directly from the European Central Bank. Requests require an ECB dataflow identifier and an SDMX series key, with optional filters for date ranges or observation counts. Responses include normalized time series observations alongside decoded dimensions, measurement units, and metadata attributes.
 
-### When to use
+### Use cases
 
-Euro area statistics from the ECB: €STR (EST B.EU000A2X2A25.WT), key ECB interest rates (FM B.U2.EUR.4F.KR.MRR_FR.LEV, DFR, MLFR), HICP inflation (ICP M.U2.N.000000.4.ANR), M3 (BSI M.U2.Y.V.M30.X.1.U2.2300.Z01.E), bank lending rates (MIR), yield curves (YC), or any other ECB series key.
+- Track historical changes in ECB key policy interest rates such as the main refinancing or deposit facility rates.
+- Monitor official euro short-term rate (€STR) benchmarks and daily money market fixings.
+- Analyze euro area macroeconomic indicators including Harmonised Index of Consumer Prices (HICP) inflation and M3 monetary aggregates.
+- Extract sovereign yield curves and financial market benchmark time series for quantitative risk modeling.
 
 ### Request
 
@@ -165,8 +168,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `flow` | The ECB dataflow identifier queried, such as 'FM' for financial market data. |
+| `series[].series_key` | The full dot-delimited SDMX key identifying the specific time series. |
+| `series[].title` | The human-readable description of the time series. |
+| `series[].unit.name` | The unit of measurement for the observations, such as 'Percent per annum'. |
+| `series[].dimensions[].label` | The decoded label for an individual series dimension, such as reference area or currency. |
+| `series[].observations[].date` | The observation timestamp formatted as an SDMX date string (for example, YYYY-MM-DD). |
+| `series[].observations[].value` | The recorded numeric value for the period, which may be null if missing. |
+| `series[].observations[].status` | The observation status flag, such as 'A' for normal, verified values. |
+| `truncated` | A boolean indicating if the returned series list was capped by the max_series limit. |
+
 ### Notes
 
+- Series keys use dot-separated dimension codes where positions can be left blank as wildcards or joined with '+' for alternatives; valid codes can be discovered using [ecb/search-dataflows](/apis/ecb/search-dataflows).
+- Date range parameters `start_period` and `end_period` accept SDMX periods including years (2025), months (2025-03), days (2025-03-31), quarters (2025-Q1), half-years (2025-S1), or weeks (2025-W09).
+- When querying wildcards that match multiple series, use `max_series` to cap results and check `truncated` and `total_series` to detect partial responses.
+- For dedicated euro currency conversions without building custom SDMX keys, consider using [ecb/fx-rates](/apis/ecb/fx-rates).
 - Data comes from ECB and is returned as the source publishes it.
 
 ### Pricing

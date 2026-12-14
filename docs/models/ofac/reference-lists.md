@@ -53,11 +53,14 @@ Same call via the path form: `POST /v1/api/ofac/reference-lists` with the body a
 
 ## Details
 
-The Sanctions List Service reference vocabularies: every sanctions program code (GET /sanctions-programs) and every sanctions list name (GET /sanctions-lists), as the service returns them. Program codes are the values `search.programs` accepts (the search form offers a subset) and the codes printed in results and records.
+This API returns the complete set of reference vocabularies used in OFAC sanctions data, including all active sanctions program codes and official list names. It requires no query parameters or request body. Use it to discover valid filter values before querying or to interpret code abbreviations returned in sanctions records.
 
-### When to use
+### Use cases
 
-Before filtering by program, or to map a program code or list name seen in a record.
+- Populating user interface dropdowns for filtering sanctions searches by specific programs.
+- Validating program code inputs before submitting requests to sanctions search endpoints.
+- Decoding sanctions program abbreviations displayed on entity detail views.
+- Checking whether a specific list name or program code is currently recognized by OFAC.
 
 ### Request
 
@@ -87,8 +90,22 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `lists` | List of all official OFAC sanctions list names. |
+| `lists[]` | An individual sanctions list name, such as "SDN List" or "FSE List". |
+| `observed_at_ms` | Unix epoch timestamp in milliseconds when the reference data was recorded. |
+| `programs` | List of all active sanctions program code identifiers. |
+| `programs[]` | An individual sanctions program code string, such as "CUBA" or "FTO". |
+| `source_url` | The official source URL where OFAC publishes the sanctions programs reference list. |
+
 ### Notes
 
+- This endpoint accepts no request parameters and returns the entire reference vocabulary in a single payload without pagination.
+- The values in `programs` can be passed to the filter parameters of [ofac/search](/apis/ofac/search) or matched against program codes returned by [ofac/record](/apis/ofac/record).
+- Both `lists` and `programs` contain distinct string identifiers and are not sorted in a guaranteed order.
 - Data comes from OFAC Sanctions and is returned as the source publishes it.
 
 ### Pricing

@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/delaware-corps/entity` with the body 
 
 ## Details
 
-Free Delaware entity details for one file number (the ICIS 'Entity Details' page reached through the search postback): entity name, incorporation/formation date (M/D/YYYY as the site prints it), entity kind and type, residency, state, and the registered agent's name, address, city, county, state, postal code and phone. The site's paid status, franchise tax and filing history are not fetched. Fails with not_found when the registry reports 'No Records Found.' for the file number.
+This API retrieves public entity details and registered agent information for a Delaware business using its state file number. It returns the legal name, formation date, entity classification, residency, and the registered agent's address and phone number. It requires a single numeric Delaware file number.
 
-### When to use
+### Use cases
 
-You have a Delaware file number (from `search` or a filing) and need the registration record and registered agent.
+- Look up a Delaware registered agent's service-of-process address and phone number.
+- Verify the legal name, entity kind, and formation date during onboarding or KYC checks.
+- Fetch full company profile details after finding a file number via search.
+- Confirm whether a Delaware business is registered as a domestic or foreign entity.
 
 ### Request
 
@@ -115,8 +118,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `file_number` | The numeric Delaware state registration file number. |
+| `incorporation_date` | The date the entity was incorporated or formed, formatted as M/D/YYYY. |
+| `kind` | The broad statutory classification of the entity, such as Corporation. |
+| `type` | The sub-type classification under the entity kind, such as General. |
+| `name` | The official legal name of the entity as recorded with Delaware. |
+| `residency` | The jurisdictional classification of the entity, such as Domestic or Foreign. |
+| `registered_agent.name` | The legal name of the appointed registered agent. |
+| `registered_agent.address` | The street address for the registered agent's office. |
+| `registered_agent.phone` | The contact phone number for the registered agent. |
+| `status_included` | A boolean indicating whether paid franchise tax and good-standing status fields are included in the response. |
+
 ### Notes
 
+- The `file_number` parameter must be numeric digits only, matching the pattern `^[0-9]{1,10}$`.
+- If no matching registration is found for the given file number, the request fails with a `not_found` error.
+- This endpoint returns public entity and agent details only; it does not include franchise tax records or certified filing histories.
+- If you do not know the file number, look up the entity by name using [delaware-corps/search](/apis/delaware-corps/search).
 - Data comes from Delaware Corporations and is returned as the source publishes it.
 
 ### Pricing

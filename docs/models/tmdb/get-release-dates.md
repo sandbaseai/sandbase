@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/tmdb/get-release-dates` with the body
 
 ## Details
 
-A movie's release dates by country from its TMDB releases page: ISO date, certification, release type (Premiere, Theatrical, Theatrical (limited), Digital, Physical, TV), language and note for every row, grouped as the page groups them.
+This API retrieves movie release dates, distribution types, and country-specific content ratings from TMDB. It requires either a numeric TMDB movie identifier (`tmdb_id`) or a full TMDB movie release URL (`url`).
 
-### When to use
+### Use cases
 
-Is a film out yet, where and when it was or will be released, and with which rating.
+- Checking whether a movie has launched in theaters or digitally in a specific country.
+- Auditing regional age certifications and rating classifications across global territories.
+- Tracking physical media release dates, such as DVD and Blu-ray availability.
+- Cataloging premiere and film festival screening dates before a wider commercial release.
 
 ### Request
 
@@ -72,7 +75,7 @@ Is a film out yet, where and when it was or will be released, and with which rat
 curl -X POST "https://api.sandbase.ai/v1/api/tmdb/get-release-dates" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"url": "https://www.themoviedb.org/movie/27205"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -86,33 +89,49 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "media_type": "movie",
-  "observed_at_ms": 1791923486171,
+  "observed_at_ms": 1797263136891,
   "releases": [
     {
-      "certification": "R",
+      "certification": null,
       "country": "United States",
       "country_code": "US",
-      "date": "2026-09-29",
+      "date": "2010-07-13",
       "language": null,
-      "note": "AMC Lincoln Square 13 (New York City, New York)",
+      "note": "Hollywood, California",
       "type": "Premiere"
     }
   ],
-  "title": "Verity",
-  "tmdb_id": 1283515,
-  "total": 56,
-  "url": "https://www.themoviedb.org/movie/1283515-verity/releases",
-  "year": 2026
+  "title": "Inception",
+  "tmdb_id": 27205,
+  "total": 113,
+  "url": "https://www.themoviedb.org/movie/27205-inception/releases",
+  "year": 2010
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `releases[].date` | Release date in ISO 8601 calendar format (YYYY-MM-DD). |
+| `releases[].country_code` | Two-letter ISO country code representing the release territory. |
+| `releases[].type` | Distribution medium or release category, such as Premiere, Theatrical, Physical, or Digital. |
+| `releases[].certification` | Content rating or age classification issued in that country, or null if unrated. |
+| `releases[].note` | Additional contextual details regarding the release, such as screening venue or disc format. |
+| `total` | Total number of recorded release events across all countries. |
+| `observed_at_ms` | Unix timestamp in milliseconds representing when the data was retrieved. |
+| `tmdb_id` | Unique integer identifier for the movie on TMDB. |
+
 ### Notes
 
+- Requests accept either `tmdb_id` or `url`; only one parameter is needed to fetch release information.
+- Fields such as `certification`, `language`, and `note` may return `null` when not documented.
+- If you only have a title or want broader movie details before querying releases, use [tmdb/search](/apis/tmdb/search) or [tmdb/get-title](/apis/tmdb/get-title).
 - Data comes from TMDB and is returned as the source publishes it.
 
 ### Pricing

@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/fca-register/get-individual` with the
 
 ## Details
 
-Read one individual's register record (ShPo_LEX_Reg_IndividualDetailsController.initMethod) by register id or from a pasted /s/individual?id= URL: IRN, names, status and the register's status copy, role type, current and previous controlled functions with firm ids, disciplinary history and the principal addresses of the firms involved.
+This API retrieves an individual's complete record from the Financial Conduct Authority (FCA) register. It returns their Individual Reference Number (IRN), regulatory status, current and historical controlled functions, disciplinary history, and associated firm contact information. Requests require either an FCA register `individual_id` or a direct register profile `url`.
 
-### When to use
+### Use cases
 
-You have an individual_id (from search_individuals, a firm's individuals or a register URL) and need the full record.
+- Verify whether a financial professional currently holds active regulatory approval in the UK.
+- Review an individual's historical Senior Management Functions (SMF) and Controlled Functions across past employers.
+- Screen candidates for past FCA or PRA disciplinary actions during due diligence.
+- Retrieve structured data for an individual profile discovered via an FCA register URL.
 
 ### Request
 
@@ -72,7 +75,7 @@ You have an individual_id (from search_individuals, a firm's individuals or a re
 curl -X POST "https://api.sandbase.ai/v1/api/fca-register/get-individual" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"individual_id": "003b000000ioTrTAAU"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -86,7 +89,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -130,7 +133,7 @@ Example response published by the data provider, trimmed: lists keep their first
   "irn": "JXS03010",
   "last_name": "Smith",
   "name": "John Smith",
-  "observed_at_ms": 1791167088294,
+  "observed_at_ms": 1797263118801,
   "previous_names": null,
   "role_type": "Approved Person",
   "source_url": "https://register.fca.org.uk/s/individual?id=003b000000ioTrTAAU",
@@ -140,8 +143,27 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `individual_id` | The 15- or 18-character alphanumeric identifier for the individual record in the FCA register. |
+| `irn` | The Individual Reference Number assigned by the regulator (for example, JXS03010). |
+| `status` | The current regulatory approval status of the individual, such as 'Regulatory approval no longer required'. |
+| `role_type` | The regulatory designation of the individual, such as 'Approved Person'. |
+| `controlled_functions[].function` | The specific controlled function or Senior Management Function held by the individual. |
+| `controlled_functions[].effective_date` | The date the controlled function started, formatted as YYYY-MM-DD. |
+| `controlled_functions[].end_date` | The date the controlled function ended, formatted as YYYY-MM-DD. |
+| `controlled_functions[].firm_frn` | The Firm Reference Number of the entity where the function was held. |
+| `disciplinary_headline` | A summary string indicating whether the individual has any recorded regulatory disciplinary action. |
+| `observed_at_ms` | Unix timestamp in milliseconds representing when the profile data was captured. |
+
 ### Notes
 
+- To look up an individual ID by name or IRN, use [fca-register/search-individuals](/apis/fca-register/search-individuals).
+- Firm details returned in `controlled_functions[].firm_id` can be queried using [fca-register/get-firm](/apis/fca-register/get-firm).
+- You can provide either an `individual_id` matching the pattern `^[A-Za-z0-9]{15}([A-Za-z0-9]{3})?$` or a full `url` starting with `https://register.fca.org.uk/s/individual?id=`.
+- Dates across functions and history are returned in standard ISO YYYY-MM-DD format.
 - Data comes from FCA Register and is returned as the source publishes it.
 
 ### Pricing

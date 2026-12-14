@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/fca-register/list-register` with the 
 
 ## Details
 
-List one of the register's pre-set lists: firms registered under the Money Laundering Regulations for cryptoasset activities (getCAResults, /s/search?predefined=CA) or the FCA's list of unregistered cryptoasset businesses (getUResults, /s/search?predefined=U). The register returns the whole list; `page`/`page_size` slice it (default 20 rows).
+This API retrieves pre-set lists of cryptoasset entities tracked by the UK Financial Conduct Authority (FCA). It requires the `register` parameter to select either registered entities (`cryptoasset_registered`) or warned unregistered businesses (`cryptoasset_unregistered`). It accepts optional `page` and `page_size` parameters to paginate through the full list.
 
-### When to use
+### Use cases
 
-You need the complete list of registered cryptoasset firms or of unregistered cryptoasset businesses the FCA warns about.
+- Screening cryptoasset vendors or counter-parties against the FCA list of registered firms.
+- Checking incoming transactions or partners against the FCA warning list of unregistered crypto businesses.
+- Auditing client onboarding workflows for compliance with UK Money Laundering Regulations.
+- Extracting FCA Firm Reference Numbers (FRNs) to fetch full firm profiles for compliance records.
 
 ### Request
 
@@ -122,8 +125,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `register` | The register name requested, either cryptoasset_registered or cryptoasset_unregistered. |
+| `total` | The total number of records available in the selected register. |
+| `next_page` | The 1-based index of the next page of results, or null if no further pages exist. |
+| `observed_at_ms` | The timestamp indicating when the register data was collected, in milliseconds since the Unix epoch. |
+| `results[].firm_id` | The internal FCA identifier for the firm record. |
+| `results[].frn` | The FCA Firm Reference Number assigned to the entity. |
+| `results[].mld_status` | The firm's Money Laundering Regulations registration status. |
+| `results[].mld_status_effective_date` | The date when the entity's current Money Laundering Regulations status took effect, formatted as YYYY-MM-DD. |
+| `results[].source_url` | The direct URL to the firm's entry on the public FCA Register website. |
+
 ### Notes
 
+- The `register` parameter must be set to either `cryptoasset_registered` or `cryptoasset_unregistered`.
+- Pagination is 1-based; default page size is 20 rows.
+- You can use the `firm_id` from the results to look up comprehensive firm records via [fca-register/get-firm](/apis/fca-register/get-firm).
 - Data comes from FCA Register and is returned as the source publishes it.
 
 ### Pricing

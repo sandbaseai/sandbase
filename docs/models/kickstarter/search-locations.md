@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/kickstarter/search-locations` with th
 
 ## Details
 
-Location autocomplete behind the discover location filter (GET /locations/search?searchable=true&term=): up to 20 places with their WOE id (`woe_id` for search_projects), slug (/discover/places/{slug}), display names, country, state and type.
+This API searches Kickstarter's geographic database to return matching places with their unique identifiers, display names, and regional classifications. It requires a single string input parameter named term representing a place name prefix. The resulting IDs can be used to filter location-based project queries.
 
-### When to use
+### Use cases
 
-Turn a city or region name into a `woe_id` before filtering search_projects by location.
+- Look up a town or city's numeric location ID to filter campaigns in search queries.
+- Power location autocomplete input fields in project discovery interfaces.
+- Map user-entered place strings to standardized Kickstarter discovery URLs and slugs.
+- Determine the geographic classification of a location, such as Town or Suburb.
 
 ### Request
 
@@ -115,8 +118,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of location records returned in the current response, up to a maximum of 20. |
+| `locations[].id` | The unique numerical identifier (WOE ID) for the place, used for filtering project searches. |
+| `locations[].name` | The primary name of the place without state or country qualifications. |
+| `locations[].displayable_name` | The formatted full display name including town and state or country qualifiers. |
+| `locations[].country` | The two-letter ISO country code where the location resides. |
+| `locations[].state` | The state or regional administrative code where the place is located. |
+| `locations[].slug` | The URL slug used by Kickstarter for regional discovery pages. |
+| `locations[].type` | The geographic entity type, such as Town or Suburb. |
+| `total_hits` | The total number of matching locations found across the database for the given search term. |
+
 ### Notes
 
+- The API accepts a prefix string in the term parameter and caps results to 20 items per request.
+- Use the returned locations[].id value as the location filter in [kickstarter/search-projects](/apis/kickstarter/search-projects).
+- When no places match the queried term, locations returns an empty array and total_hits is 0.
 - Data comes from Kickstarter and is returned as the source publishes it.
 
 ### Pricing

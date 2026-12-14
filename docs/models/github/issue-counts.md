@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/github/issue-counts` with the body ab
 
 ## Details
 
-Exact issue counts for a repository (pull requests excluded, unlike the repository's open_issues_count): the total for the given state plus one count per requested label, from GitHub's issue search. Makes 1 + labels.length search requests; at most 5 labels per call because GitHub allows 10 keyless searches per minute per IP.
+The GitHub Issue Counts API returns exact counts of repository issues, explicitly excluding pull requests. It provides the total count for a given issue state, along with individual counts for specified labels. Callers must identify the target repository using either a repository string, an owner and repository pair, or a GitHub URL.
 
-### When to use
+### Use cases
 
-Exact issue counts for a repository (pull requests excluded, unlike the repository's open_issues_count): the total for the given state plus one count per requested label, from GitHub's issue search. Makes 1 + labels.length search requests; at most 5 labels per call because GitHub allows 10 keyless searches per minute per IP.
+- Audit the backlog size of a project without skewing metrics with active pull requests.
+- Track the distribution of critical bug reports by querying specific bug labels.
+- Display real-time issue statistics on public project status dashboards.
+- Monitor issue resolution progress across sprints by comparing open and closed issue states.
 
 ### Request
 
@@ -75,7 +78,7 @@ Exact issue counts for a repository (pull requests excluded, unlike the reposito
 curl -X POST "https://api.sandbase.ai/v1/api/github/issue-counts" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"repo": "avelino/awesome-go"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -92,23 +95,39 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "by_label": [],
-  "observed_at_ms": 1789441358757,
-  "repo": "firecrawl/firecrawl",
-  "source_url": "https://github.com/firecrawl/firecrawl/issues?q=is%3Aissue+is%3Aopen",
+  "observed_at_ms": 1797262174523,
+  "repo": "avelino/awesome-go",
+  "source_url": "https://github.com/avelino/awesome-go/issues?q=is%3Aissue+is%3Aopen",
   "state": "open",
-  "total": 81,
+  "total": 5,
   "total_incomplete_results": false,
   "upstream_requests": 1
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `by_label` | An array containing issue counts grouped by each requested label. |
+| `observed_at_ms` | The Unix timestamp in milliseconds when the count was recorded. |
+| `repo` | The GitHub repository identifier in 'owner/name' format. |
+| `source_url` | The web URL to the GitHub search query used to calculate the counts. |
+| `state` | The issue lifecycle state evaluated in the search, such as 'open'. |
+| `total` | The total number of issues matching the specified state, excluding pull requests. |
+| `total_incomplete_results` | A boolean indicating whether the upstream search timed out or returned partial results. |
+| `upstream_requests` | The number of search requests executed against GitHub to generate the response. |
+
 ### Notes
 
+- Provide either `repo` (optionally combined with `owner`) or a full GitHub `url`, but not both.
+- You can supply up to 5 labels in the `labels` array per request; to discover valid label names first, consult [github/labels](/apis/github/labels).
+- Each call makes 1 base search plus 1 additional search per requested label, which increments `upstream_requests`.
 - Data comes from GitHub and is returned as the source publishes it.
 
 ### Pricing

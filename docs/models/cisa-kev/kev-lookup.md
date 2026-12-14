@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "cisa-kev/kev-lookup", "cve_ids": ["[]"]}'
+  -d '{"model": "cisa-kev/kev-lookup", "cve_ids": ["CVE-2026-140097"]}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('cisa-kev/kev-lookup', {'cve_ids': ['[]']})
+result = SandBase().run('cisa-kev/kev-lookup', {'cve_ids': ['CVE-2026-140097']})
 print(result["outputs"])
 ```
 
@@ -40,7 +40,7 @@ import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("cisa-kev/kev-lookup", {
   "cve_ids": [
-    "[]"
+    "CVE-2026-140097"
   ]
 });
 console.log(result.outputs);
@@ -51,7 +51,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "cisa-kev/kev-lookup", sandbase.Params{
-	"cve_ids": []any{"[]"},
+	"cve_ids": []any{"CVE-2026-140097"},
 })
 ```
 
@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/cisa-kev/kev-lookup` with the body ab
 
 ## Details
 
-Check up to 100 CVE ids against CISA's Known Exploited Vulnerabilities (KEV) catalog, read live from CISA's feed: for each id, in_kev and the full KEV entry (vendor and product, vulnerability name, date added, federal due date and required action, known ransomware campaign use, BOD 26-04 forensic triage flag, CISA's notes with vendor advisory links, CWEs), plus the catalog version and release time. What it adds over nvd-nist-gov and osv-dev: NVD carries only an in_kev flag with date added, due date and required action, and lags CISA by hours to days; it has no ransomware use, forensic triage, notes or catalog version. OSV has no KEV data.
+The CISA KEV Lookup API checks a batch of CVE IDs against CISA's Known Exploited Vulnerabilities catalog. It accepts an array of CVE strings and returns exploitation status along with full catalog entries, including remediation deadlines, known ransomware links, and vendor notes. It also provides catalog metadata such as current version and release timestamps.
 
-### When to use
+### Use cases
 
-You have CVE ids and need to know whether they are known exploited, whether ransomware uses them, and what CISA requires and by when.
+- Verify whether newly identified CVEs in your environment are listed as actively exploited by CISA.
+- Extract mandatory federal due dates and required remediation actions for compliance reporting.
+- Assess whether specific vulnerabilities are linked to active ransomware campaigns.
+- Retrieve vendor mitigation advisories and BOD 26-04 triage flags for prioritized patch management.
 
 ### Request
 
@@ -77,7 +80,7 @@ You have CVE ids and need to know whether they are known exploited, whether rans
 curl -X POST "https://api.sandbase.ai/v1/api/cisa-kev/kev-lookup" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"cve_ids": ["[]"]}'
+  -d '{"cve_ids": ["CVE-2026-140097"]}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -90,40 +93,40 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "catalog": {
-    "catalog_version": "2026.10.23",
-    "count": 1756,
-    "date_released": "2026-10-23T19:30:18.9209Z",
+    "catalog_version": "2026.12.11",
+    "count": 1826,
+    "date_released": "2026-12-11T20:18:40.5654Z",
     "title": "CISA Catalog of Known Exploited Vulnerabilities"
   },
   "in_kev_count": 1,
-  "observed_at_ms": 1792790027238,
+  "observed_at_ms": 1797263126116,
   "requested": 1,
   "results": [
     {
-      "cve_id": "CVE-2021-44228",
+      "cve_id": "CVE-2026-140097",
       "entry": {
-        "cve_id": "CVE-2021-44228",
+        "cve_id": "CVE-2026-140097",
         "cwes": [
-          "CWE-20"
+          "CWE-116"
         ],
-        "date_added": "2021-12-10",
-        "due_date": "2021-12-24",
-        "forensic_triage": "No",
-        "known_ransomware_campaign_use": "Known",
+        "date_added": "2026-12-11",
+        "due_date": "2026-12-14",
+        "forensic_triage": "Yes",
+        "known_ransomware_campaign_use": "Unknown",
         "note_urls": [
-          "https://nvd.nist.gov/vuln/detail/CVE-2021-44228"
+          "https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7"
         ],
-        "notes": "https://nvd.nist.gov/vuln/detail/CVE-2021-44228",
-        "product": "Log4j2",
-        "required_action": "For all affected software assets for which updates exist, the only acceptable remediation actions are: 1) Apply updates; OR 2) remove affected assets from ag...",
-        "short_description": "Apache Log4j2 contains a vulnerability where JNDI features do not protect against attacker-controlled JNDI-related endpoints, allowing for remote code execut...",
-        "vendor_project": "Apache",
-        "vulnerability_name": "Apache Log4j2 Remote Code Execution Vulnerability"
+        "notes": "This vulnerability could affect an open-source component, third-party library, protocol, or proprietary implementation that could be used by different produc...",
+        "product": "Vite",
+        "required_action": "Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in N...",
+        "short_description": "Vite contains an improper encoding or escaping of output vulnerability that allows an unauthenticated remote attacker to inject code through crafted module i...",
+        "vendor_project": "Vite",
+        "vulnerability_name": "Vite Improper Encoding or Escaping of Output Vulnerability"
       },
       "in_kev": true
     }
@@ -132,8 +135,26 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `catalog.catalog_version` | The version string of the CISA KEV catalog release, formatted as YYYY.MM.DD. |
+| `catalog.count` | Total number of vulnerabilities currently cataloged in the CISA KEV database. |
+| `in_kev_count` | The number of CVE IDs from the request that were found in the KEV catalog. |
+| `results[].cve_id` | The CVE identifier queried in the request. |
+| `results[].in_kev` | Boolean flag indicating whether the vulnerability is present in the CISA KEV catalog. |
+| `results[].entry.due_date` | The deadline for federal agencies to apply mitigations, in YYYY-MM-DD format. |
+| `results[].entry.known_ransomware_campaign_use` | Indicates whether the vulnerability is known to be leveraged in ransomware campaigns (e.g., 'Known' or 'Unknown'). |
+| `results[].entry.forensic_triage` | Status flag indicating whether the vulnerability requires forensic triage under BOD 26-04. |
+| `results[].entry.note_urls` | List of URLs linking to vendor security advisories and CISA implementation directives. |
+| `results[].entry.cwes` | List of Common Weakness Enumeration identifiers associated with the vulnerability. |
+
 ### Notes
 
+- Accepts up to 100 CVE IDs per request in the `cve_ids` array; inputs are case-insensitive and duplicate entries are evaluated once.
+- When a queried CVE is not listed in KEV, `in_kev` returns `false` and the `entry` field is omitted or null.
+- To look up newly published entries across the entire catalog rather than specific CVEs, use [cisa-kev/kev-recent](/apis/cisa-kev/kev-recent) or search with [cisa-kev/kev-search](/apis/cisa-kev/kev-search).
 - Data comes from CISA KEV and is returned as the source publishes it.
 
 ### Pricing

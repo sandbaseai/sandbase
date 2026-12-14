@@ -60,11 +60,14 @@ Same call via the path form: `POST /v1/api/fca-register/get-fund` with the body 
 
 ## Details
 
-Read one fund's register record (ShPo_LEX_Reg_ProductDetailsController.initMethod) by register id or from a pasted /s/product?id= URL: PRN, names, status and status copy, scheme/product type, legislative reference, dates, operator, the firms involved (operator, depositary/trustee, UK representative) with addresses, and the sub-funds of an umbrella.
+The FCA Register Get Fund API retrieves the full regulatory record of a specific fund registered with the Financial Conduct Authority. It provides metadata including the Product Reference Number (PRN), regulatory status, scheme and product types, operators, involved firms, and associated sub-funds. Requests accept either an FCA fund identifier or a direct register product URL.
 
-### When to use
+### Use cases
 
-You have a fund_id (from search_funds, a sub-fund list or a register URL) and need the full record.
+- Verify the authorization status and legislative framework under which an overseas or domestic fund operates.
+- Identify the operational entities associated with a fund, such as its operator, depositary, and UK representative.
+- Map the constituent sub-funds belonging to an umbrella fund structure using their PRNs and fund IDs.
+- Retrieve contact and physical address details for facilities provided by involved firms in the UK and overseas.
 
 ### Request
 
@@ -72,7 +75,7 @@ You have a fund_id (from search_funds, a sub-fund list or a register URL) and ne
 curl -X POST "https://api.sandbase.ai/v1/api/fca-register/get-fund" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"fund_id": "a3hSk000000N8sxIAC"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -86,7 +89,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -127,7 +130,7 @@ Example response published by the data provider, trimmed: lists keep their first
   "legislative_reference": "Section 271A Recognition of a CIS (Overseas Funds Regime)",
   "long_name": "Vanguard Funds PLC",
   "name": "Vanguard Funds PLC",
-  "observed_at_ms": 1791167121573,
+  "observed_at_ms": 1797263118952,
   "operator": {
     "firm_id": "001b000000MfHKFAA3",
     "frn": "186393",
@@ -141,7 +144,7 @@ Example response published by the data provider, trimmed: lists keep their first
   "status": "Recognised",
   "status_description": "This is a fund set up in another country that can be marketed to investors in the UK and is available for investment.",
   "status_effective_date": "2026-07-02",
-  "sub_fund_count": 52,
+  "sub_fund_count": 53,
   "sub_funds": [
     {
       "fund_id": "a3hSk000000N8tTIAS",
@@ -155,8 +158,26 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `fund_id` | The unique 15-character or 18-character alphanumeric identifier assigned to the fund in the FCA register. |
+| `prn` | The Product Reference Number issued to the fund by the FCA, represented as a string. |
+| `status` | The current authorization or recognition status of the fund (for example, 'Recognised'). |
+| `status_effective_date` | The date when the current regulatory status took effect, formatted as YYYY-MM-DD. |
+| `legislative_reference` | The legal rule or statutory section governing the fund's authorization or recognition. |
+| `operator.frn` | The Firm Reference Number of the entity acting as the fund's operator. |
+| `involved_firms[].role` | The designated function of the affiliated entity, such as 'CIS Trustee/Depositary' or 'CIS UK Representative'. |
+| `involved_firms[].uk_facilities_address.postcode` | The postal code for the firm's UK facilities office. |
+| `sub_fund_count` | The total number of sub-funds associated with this umbrella fund record. |
+| `sub_funds[].fund_id` | The register fund identifier for an individual sub-fund. |
+
 ### Notes
 
+- Provide either `fund_id` (matching `^[A-Za-z0-9]{15}([A-Za-z0-9]{3})?$`) or a full register product `url` starting with `https://register.fca.org.uk/s/product?id=`.
+- Sub-fund IDs returned in the `sub_funds` array can be passed back into this endpoint to inspect individual sub-fund records.
+- To look up valid fund identifiers from a name or product reference number, use [fca-register/search-funds](/apis/fca-register/search-funds).
 - Data comes from FCA Register and is returned as the source publishes it.
 
 ### Pricing

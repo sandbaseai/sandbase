@@ -71,11 +71,14 @@ Same call via the path form: `POST /v1/api/wipo/search-trademarks` with the body
 
 ## Details
 
-Search trademark records in the WIPO Global Brand Database (POST /search). Combine a brand name (embedded, fuzzy, phonetic, stemming or exact-phrase match), an owner name, an application or registration number, goods and services text, Nice classes, IP offices, designated territories and statuses; all given criteria are ANDed. Pages of up to 60 hits with offset pagination; `include_facets` adds the aggregate counts the site's Explore view shows (owner, country, class, status...).
+Searches trademark records indexed across national and international intellectual property registers in the WIPO Global Brand Database. Accepts criteria including brand names, owner names, registration numbers, Nice classifications, offices, and statuses, combining all provided fields with AND logic. Returns paginated summary records containing unique ST.13 identifiers, key filing dates, classes, and status information.
 
-### When to use
+### Use cases
 
-Start here to find trademark records and their st13 identifiers; pass an st13 to get_trademark for the full record.
+- Locate the unique ST.13 identifier for a trademark to fetch its complete record via wipo/get-trademark.
+- Monitor active trademark registrations and pending applications filed by specific corporate competitors.
+- Screen proposed brand names across designated territories and Nice classes using fuzzy or phonetic matching.
+- Retrieve aggregate filing distributions across trademark offices, Nice classes, and status types using facets.
 
 ### Request
 
@@ -83,7 +86,7 @@ Start here to find trademark records and their st13 identifiers; pass an st13 to
 curl -X POST "https://api.sandbase.ai/v1/api/wipo/search-trademarks" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"owner": "applicant"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -108,74 +111,87 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 2,
+  "count": 30,
   "facets": null,
-  "next_cursor": "2",
-  "observed_at_ms": 1791012835600,
+  "next_cursor": "30",
+  "observed_at_ms": 1797239604119,
   "query": {
     "criteria": [
       {
-        "key": "brandName",
+        "key": "applicant",
         "strategy": "Simple",
-        "value": "nike"
+        "value": "applicant"
       }
     ],
-    "rows": 2,
+    "rows": 30,
     "sort": "score desc"
   },
   "results": [
     {
-      "applicant_country_codes": [
-        "US"
-      ],
+      "applicant_country_codes": [],
       "applicants": [
-        "نايك إنوفيت سي . في"
+        "applicant missing"
       ],
-      "application_date": "2018-01-01",
-      "application_number": "QA/T/1/119782",
+      "application_date": "1986-10-09",
+      "application_number": "1374641",
       "brand_names": [
-        "NIKE"
+        "Le GRATIN du RAPE"
       ],
-      "collection": "qatm",
+      "collection": "frtm",
       "designations": [
-        "QA"
+        "FR"
       ],
-      "expiry_date": "2028-01-01",
+      "expiry_date": "1996-10-09",
       "kind": [
         "Individual"
       ],
-      "logo_ids": [
-        "EED9DD50"
-      ],
-      "mark_feature": "Combined",
+      "logo_ids": [],
+      "mark_feature": "Word",
       "nice_classes": [
-        35
+        29
       ],
-      "office": "QA",
-      "record_url": "https://branddb.wipo.int/en/similarname/brand/QA502018000119782",
-      "registration_date": "2018-10-18",
-      "registration_number": "119782",
-      "score": 18.1302,
-      "st13": "QA502018000119782",
-      "status": "Registered",
+      "office": "FR",
+      "record_url": "https://branddb.wipo.int/en/similarname/brand/FR501986001374641",
+      "registration_date": "1987-03-20",
+      "registration_number": "1374641",
+      "score": 5.9097505,
+      "st13": "FR501986001374641",
+      "status": "Expired",
       "termination_date": null,
-      "thumbnail_urls": [
-        "https://images.branddb.wipo.int/brands/qatm/QA502018000119782/EED9DD50-th.jpg"
-      ],
+      "thumbnail_urls": [],
       "type": "TRADEMARK"
     }
   ],
   "start": 0,
-  "total": 14
+  "total": 3066
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `count` | The number of trademark records returned in the current page. |
+| `total` | The total number of trademark records matching the search criteria across all pages. |
+| `next_cursor` | The offset token to pass in the next request's cursor parameter to fetch subsequent results, or null when at the end. |
+| `results[].st13` | The unique WIPO standard ST.13 identifier for the trademark record. |
+| `results[].brand_names[]` | The textual brand name or mark string associated with the record. |
+| `results[].office` | The two-letter ISO country code or regional IP office identifier (e.g., FR, EM, WO) that registered or received the application. |
+| `results[].status` | The current legal status of the trademark, such as Registered, Expired, or Pending. |
+| `results[].nice_classes[]` | Integer classifications representing the Nice Classification categories assigned to the trademark's goods and services. |
+| `results[].application_date` | The initial filing date for the application in YYYY-MM-DD format. |
+| `results[].score` | The relevance ranking score calculated by the search engine for the result. |
+
 ### Notes
 
+- Pagination is offset-based via the `cursor` parameter; pass the string returned in `next_cursor` to retrieve the next page, up to a maximum `rows` limit of 60 per request.
+- Full details of an individual mark can be retrieved by passing `results[].st13` to [wipo/get-trademark](/apis/wipo/get-trademark).
+- Setting `include_facets` to true calculates aggregate counts across owners, offices, and statuses for the entire query, but adds roughly 400 KB to the payload and should not be used on every page request.
+- Offices accept two-letter ISO country codes as well as regional authorities like EM (EUIPO) or WO (Madrid System); query [wipo/get-coverage](/apis/wipo/get-coverage) to inspect supported registers.
 - Data comes from WIPO Brand Database and is returned as the source publishes it.
 
 ### Pricing

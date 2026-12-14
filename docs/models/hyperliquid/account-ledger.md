@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/hyperliquid/account-ledger` with the 
 
 ## Details
 
-Non-funding ledger entries for an address in a time window, oldest first: deposits, withdrawals, transfers, vault flows and liquidation ledger entries, each with the API's full delta.
+The Hyperliquid Account Ledger API retrieves chronological, non-funding ledger entries for a specified address within a time window. It records deposits, withdrawals, transfers, vault flows, and liquidation events alongside their raw state deltas. Requests require a 40-hex address and either a start timestamp or a pagination cursor.
 
-### When to use
+### Use cases
 
-Money movements and liquidation ledger entries for an address. Give start_time and optionally end_time; follow next_cursor as cursor.
+- Auditing historical deposits and withdrawals for tax reporting and balance reconciliation.
+- Monitoring vault participation flows including user deposits and redemptions.
+- Detecting liquidation events and analyzing the balance adjustments applied to an account.
+- Tracking internal transfers and capital movements between sub-accounts.
 
 ### Request
 
@@ -78,7 +81,7 @@ Money movements and liquidation ledger entries for an address. Give start_time a
 curl -X POST "https://api.sandbase.ai/v1/api/hyperliquid/account-ledger" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"address_param": "0xdfc24b077bc1425ad1dea75bcb6f8158e10df303"}'
+  -d '{"address_param": "0xdfc24b077bc1425ad1dea75bcb6f8158e10df303", "start_time": 1797100000000}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -94,43 +97,56 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "address": "0xab112398e16f586bd2be0bbe490b9c08ca08f86e",
-  "count": 4,
-  "end_time": 1789913000000,
+  "address": "0xdfc24b077bc1425ad1dea75bcb6f8158e10df303",
+  "count": 128,
+  "end_time": null,
   "next_cursor": null,
-  "observed_at_ms": 1790118570945,
+  "observed_at_ms": 1797263059937,
   "rows": [
     {
       "delta": {
-        "amount": "5.79",
-        "destination": "0xab112398e16f586bd2be0bbe490b9c08ca08f86e",
-        "destinationDex": "",
-        "fee": "0.0",
-        "feeToken": "",
-        "nativeTokenFee": "0.0",
-        "nonce": 1789902107149,
-        "sourceDex": "",
-        "token": "USDC",
-        "type": "send",
-        "usdcValue": "5.79",
-        "user": "0xc48d982ebb61fcdf5a5f95f91f9a285532c17d57"
+        "basis": "4.995653",
+        "closingCost": "0.0",
+        "commission": "0.0",
+        "netWithdrawnUsd": "5.0",
+        "requestedUsd": "5.0",
+        "type": "vaultWithdraw",
+        "user": "0xbef88898af766bb1e48c9105756681990a2b5c16",
+        "vault": "0xdfc24b077bc1425ad1dea75bcb6f8158e10df303"
       },
-      "hash": "0x8557437891799d4186d00444cfdc2e0202a1005e2c7cbc13291feecb507d772c",
-      "time": 1789902107660,
-      "type": "send",
-      "url": "https://app.hyperliquid.xyz/explorer/tx/0x8557437891799d4186d00444cfdc2e0202a1005e2c7cbc13291feecb507d772c"
+      "hash": "0x08b992fb8da83ac10a33044ad2058502016900e128ab5993ac823e4e4cac14ab",
+      "time": 1797102149866,
+      "type": "vaultWithdraw",
+      "url": "https://app.hyperliquid.xyz/explorer/tx/0x08b992fb8da83ac10a33044ad2058502016900e128ab5993ac823e4e4cac14ab"
     }
   ],
-  "start_time": 1789900000000
+  "start_time": 1797100000000
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `address` | The queried account or vault address, normalized to lowercase. |
+| `count` | The total number of ledger entries returned in the current response. |
+| `next_cursor` | The millisecond timestamp string to supply as the cursor parameter for the next page, or null if no further pages exist. |
+| `observed_at_ms` | The unix timestamp in milliseconds when the response snapshot was generated. |
+| `rows[].time` | The unix timestamp in milliseconds when the ledger transaction was processed. |
+| `rows[].type` | The transaction category, such as vaultDeposit or vaultWithdraw. |
+| `rows[].hash` | The unique transaction hash associated with the action. |
+| `rows[].url` | A direct URL to inspect the transaction details on the Hyperliquid block explorer. |
+| `rows[].delta` | An object describing the exact financial adjustments, participant addresses, and token values involved in the transaction. |
+
 ### Notes
 
+- To paginate, pass the value of next_cursor into the cursor parameter on the subsequent request instead of start_time.
+- Timestamps (start_time, end_time, and cursor) must be provided in unix milliseconds.
+- This endpoint excludes periodic funding fees; use [hyperliquid/account-funding](/apis/hyperliquid/account-funding) to track funding cash flows.
 - Data comes from Hyperliquid and is returned as the source publishes it.
 
 ### Pricing

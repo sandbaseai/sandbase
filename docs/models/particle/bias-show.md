@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "particle/bias-show", "id": "<id>"}'
+  -d '{"model": "particle/bias-show", "id": "the-daily"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('particle/bias-show', {'id': '<id>'})
+result = SandBase().run('particle/bias-show', {'id': 'the-daily'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("particle/bias-show", {
-  "id": "<id>"
+  "id": "the-daily"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "particle/bias-show", sandbase.Params{
-	"id": "<id>",
+	"id": "the-daily",
 })
 ```
 
@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/particle/bias-show` with the body abo
 
 ## Details
 
-The show's most recent political bias analysis, returned directly: the result bucket, confidence, the political framework, the reasoning, the transcript and web evidence, and the sample episodes. 404 when not yet analysed.
+The Particle Bias Show API returns the latest political bias assessment for a podcast, including its classification bucket, confidence score, qualitative reasoning, and supporting evidence. It accepts an identifier specifying the show via a verified slug, Particle ID, or Apple collection ID. If the podcast has not yet been evaluated, the endpoint returns a 404 status.
 
-### When to use
+### Use cases
 
-Use for where a show sits politically and why, with the evidence to quote. The bucket alone rides on every show record as bias.
+- Verify the political leaning of a podcast before approving it for brand advertising campaigns.
+- Display detailed bias breakdowns and corroborating quotes in media analysis dashboards.
+- Audit podcast transcripts and third-party media ratings used as evidence for bias classifications.
+- Retrieve sample episode IDs from analyzed shows to conduct deeper episode-level text reviews.
 
 ### Request
 
@@ -75,7 +78,7 @@ Use for where a show sits politically and why, with the evidence to quote. The b
 curl -X POST "https://api.sandbase.ai/v1/api/particle/bias-show" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"id": "<id>"}'
+  -d '{"id": "the-daily"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,25 +91,43 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "result": "<result>",
-  "confidence": "<confidence>",
-  "political_context": "<political_context>",
-  "political_context_detail": "<political_context_detail>",
-  "reasoning": "<reasoning>",
-  "transcript_evidence": "<transcript_evidence>",
-  "web_research_evidence": "<web_research_evidence>",
-  "sample_episode_ids": [],
-  "episodes_analyzed": 0,
-  "evaluated_at": "<evaluated_at>"
+  "confidence": "HIGH",
+  "episodes_analyzed": 15,
+  "evaluated_at": "2026-10-08T09:53:56.435092Z",
+  "political_context": "US",
+  "reasoning": "The Daily is the New York Times' flagship daily news podcast, heavily political (~62% political episodes), featuring exclusively NYT journalists as guests. C...",
+  "result": "LEANS_LEFT",
+  "sample_episode_ids": [
+    "tFyBqcgulDzEt7xcLxsCO"
+  ],
+  "transcript_evidence": "Episode descriptions and transcripts consistently use liberal-coded framing: \"In its efforts to deport as many undocumented immigrants as possible\" and frami...",
+  "web_research_evidence": "AllSides rates The Daily (NYT podcast) as Lean Left and the New York Times news section as Lean Left with high confidence (confirmed by August 2020 Blind Bia..."
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `confidence` | Confidence rating of the bias evaluation, such as HIGH. |
+| `episodes_analyzed` | Integer count of episodes examined during the bias evaluation process. |
+| `evaluated_at` | ISO 8601 UTC timestamp recording when the bias analysis was performed. |
+| `political_context` | Regional or national political framework applied during analysis, such as US. |
+| `reasoning` | Text explanation detailing the justification and factors contributing to the bias score. |
+| `result` | Categorical bias rating assigned to the show, such as LEANS_LEFT. |
+| `sample_episode_ids[]` | Unique identifier string for an individual episode sampled in the analysis. |
+| `transcript_evidence` | Excerpts and framing patterns extracted directly from episode transcripts. |
+| `web_research_evidence` | External third-party media ratings and research used to corroborate the finding. |
+
 ### Notes
 
+- The `id` parameter accepts a Particle ID, a numeric Apple collection ID, or a system-generated slug; manually constructed slugs return a 404.
+- Requests for shows that have not yet undergone political analysis return a 404 status code.
+- For basic show metadata alongside the bias bucket, use [particle/podcasts-show](/apis/particle/podcasts-show), or check publisher-level political classifications using [particle/bias-publisher](/apis/particle/bias-publisher).
 - Data comes from Particle and is returned as the source publishes it.
 
 ### Pricing

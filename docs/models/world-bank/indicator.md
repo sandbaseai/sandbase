@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/world-bank/indicator` with the body a
 
 ## Details
 
-One indicator's metadata: name, unit, source, source note (definition), source organization and topics. Pass `source_id` when the code exists in several databases (SP.POP.TOTL is in 2 and 40).
+Returns comprehensive metadata for a specific World Bank indicator code, including its title, official definition, measurement unit, topics, and source organization. It requires a valid indicator code and optionally accepts a source database ID to resolve indicators present across multiple databases.
 
-### When to use
+### Use cases
 
-You have an indicator id and need its definition or its source before calling `data`.
+- Look up the methodology and definition of an indicator before querying time-series data.
+- Verify the measurement unit and reporting agency associated with a specific metric.
+- Disambiguate indicators that share codes across different databases like World Development Indicators and Population projections.
+- Categorize indicators into macroeconomic or development topics for display in user interfaces.
 
 ### Request
 
@@ -115,8 +118,26 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `indicator.indicator_id` | The unique indicator code requested, such as NY.GDP.MKTP.CD. |
+| `indicator.name` | The full descriptive name of the indicator. |
+| `indicator.source_id` | The numeric ID of the source database as a string, such as 2 for World Development Indicators. |
+| `indicator.source_name` | The plain text name of the source database. |
+| `indicator.source_note` | The detailed textual definition and methodological note for the indicator. |
+| `indicator.source_organization` | The reporting organizations or statistical agencies providing the underlying data. |
+| `indicator.topics[].name` | The name of the broad subject category assigned to the indicator. |
+| `indicator.topics[].topic_id` | The numeric identifier for the topic category as a string. |
+| `indicator.unit` | The specific unit of measurement, or null if unassigned or embedded in the indicator name. |
+| `observed_at_ms` | The Unix epoch timestamp in milliseconds when the metadata record was retrieved. |
+
 ### Notes
 
+- The indicator_id must match the pattern ^[A-Za-z0-9._-]+$, such as NY.GDP.MKTP.CD.
+- When an indicator exists in multiple databases (e.g., SP.POP.TOTL), provide source_id matching ^[0-9]{1,5}$ to retrieve the correct database metadata.
+- Once the metadata is confirmed, fetch the actual metric values using the [world-bank/data](/apis/world-bank/data) endpoint.
 - Data comes from World Bank and is returned as the source publishes it.
 
 ### Pricing

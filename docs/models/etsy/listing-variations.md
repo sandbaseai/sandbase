@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "etsy/listing-variations", "listing_id": 10}'
+  -d '{"model": "etsy/listing-variations", "listing_id": 1442569696}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('etsy/listing-variations', {'listing_id': 10})
+result = SandBase().run('etsy/listing-variations', {'listing_id': 1442569696})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("etsy/listing-variations", {
-  "listing_id": 10
+  "listing_id": 1442569696
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "etsy/listing-variations", sandbase.Params{
-	"listing_id": 10,
+	"listing_id": 1442569696,
 })
 ```
 
@@ -64,11 +64,14 @@ Same call via the path form: `POST /v1/api/etsy/listing-variations` with the bod
 
 ## Details
 
-Variation properties of a listing (for example size or finish) with each value's availability and its price and price difference in the requested currency. Values carry undiscounted list prices; during a sale apply the listing's discount. has_variation_pricing is derived from the prices themselves, and prices_exact is false when Etsy marks the listing variation-priced but posts the same base price for every option. An empty properties list means the listing has no variations.
+This API returns the selectable variation options, availability, and tier-specific pricing for an Etsy listing in the requested currency. It requires a numeric Etsy listing ID and accepts an optional currency code. If the specified listing does not configure multiple options, the API returns an empty property list.
 
-### When to use
+### Use cases
 
-A listing shows has_variation_pricing or you need the option values a buyer can pick. Needs a listing id from listing or similar_listings.
+- Retrieve all selectable product options such as size, color, or material for an item.
+- Compare price differences between different tiers or finishes of a single listing.
+- Verify whether an item uses flat pricing or varies by selected attribute.
+- Sync real-time variation availability and attribute types into an inventory catalog.
 
 ### Request
 
@@ -76,7 +79,7 @@ A listing shows has_variation_pricing or you need the option values a buyer can 
 curl -X POST "https://api.sandbase.ai/v1/api/etsy/listing-variations" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"listing_id": 10}'
+  -d '{"listing_id": 1442569696}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -90,50 +93,39 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "currency": "USD",
-  "has_variation_pricing": true,
-  "listing_id": 1582028184,
-  "observed_at_ms": 1789767410794,
+  "has_variation_pricing": false,
+  "listing_id": 1442569696,
+  "observed_at_ms": 1797239609333,
   "prices_exact": true,
-  "properties": [
-    {
-      "name": "Lid type finish",
-      "property_id": 513,
-      "type": "ListingMetadata_Variation_Custom1",
-      "values": [
-        {
-          "image_id": null,
-          "is_available": true,
-          "listing_variation_id": 3986098762,
-          "price": {
-            "amount": "27.00",
-            "amount_minor": 2700,
-            "currency": "USD",
-            "formatted": "$27.00"
-          },
-          "price_diff": {
-            "amount": "4.00",
-            "amount_minor": 400,
-            "currency": "USD",
-            "formatted": "$4.00"
-          },
-          "value": "W/rhinestones",
-          "value_id": 117815404815
-        }
-      ]
-    }
-  ],
-  "property_count": 1,
-  "url": "https://www.etsy.com/listing/1582028184/"
+  "properties": [],
+  "property_count": 0,
+  "url": "https://www.etsy.com/listing/1442569696/"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `currency` | The three-letter currency code used for the variation prices. |
+| `has_variation_pricing` | Indicates whether the price varies across different option selections. |
+| `listing_id` | The unique numeric identifier of the Etsy listing. |
+| `observed_at_ms` | Unix timestamp in milliseconds recording when the listing data was checked. |
+| `prices_exact` | False if Etsy flagged variation pricing but output uniform base prices across options; otherwise true. |
+| `properties` | List of variation attribute groups and their respective option values. |
+| `property_count` | The total number of variation property groups configured on the listing. |
+| `url` | The canonical web URL of the Etsy listing. |
+
 ### Notes
 
+- Input listing identifiers can be retrieved using [etsy/listing](/apis/etsy/listing) or [etsy/similar-listings](/apis/etsy/similar-listings).
+- An empty properties list and a property_count of 0 indicate the listing has no selectable buyer options.
+- Variation prices reflect undiscounted list prices; listing-level sale discounts must be applied manually.
 - Data comes from Etsy and is returned as the source publishes it.
 
 ### Pricing

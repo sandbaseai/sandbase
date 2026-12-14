@@ -21,7 +21,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "pypi/provenance", "filename": "files[].filename", "project": "-", "version": "2.32.3"}'
+  -d '{"model": "pypi/provenance", "filename": "requests-2.34.2.tar.gz", "project": "requests", "version": "2.34.2"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('pypi/provenance', {'filename': 'files[].filename', 'project': '-', 'version': '2.32.3'})
+result = SandBase().run('pypi/provenance', {'filename': 'requests-2.34.2.tar.gz', 'project': 'requests', 'version': '2.34.2'})
 print(result["outputs"])
 ```
 
@@ -39,9 +39,9 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("pypi/provenance", {
-  "filename": "files[].filename",
-  "project": "-",
-  "version": "2.32.3"
+  "filename": "requests-2.34.2.tar.gz",
+  "project": "requests",
+  "version": "2.34.2"
 });
 console.log(result.outputs);
 ```
@@ -51,9 +51,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "pypi/provenance", sandbase.Params{
-	"filename": "files[].filename",
-	"project": "-",
-	"version": "2.32.3",
+	"filename": "requests-2.34.2.tar.gz",
+	"project": "requests",
+	"version": "2.34.2",
 })
 ```
 
@@ -69,11 +69,14 @@ Same call via the path form: `POST /v1/api/pypi/provenance` with the body above 
 
 ## Details
 
-PEP 740 provenance for one distribution file from the integrity API (`/integrity/{project}/{version}/{filename}/provenance`): Trusted Publisher identity (kind, repository, workflow, environment) and each attestation's in-toto subjects and predicate type. A file without attestations returns `has_provenance: false`.
+This API retrieves PEP 740 provenance metadata and cryptographic attestations for a specific PyPI distribution file. It requires the PyPI project name, release version, and exact file name. The response reports whether provenance exists along with details about the Trusted Publisher identity and in-toto attestation statements.
 
-### When to use
+### Use cases
 
-Verify where a specific wheel or sdist was built and published from (GitHub/GitLab Trusted Publishing) before trusting it.
+- Verify that a wheel or source distribution originated from an expected source code repository and workflow before installation.
+- Validate the SHA-256 checksums contained in signing attestations against local package artifacts.
+- Audit Python dependencies across an organization to detect packages published without PEP 740 provenance.
+- Inspect the exact CI/CD deployment environment and workflow file used to publish a package version.
 
 ### Request
 
@@ -81,7 +84,7 @@ Verify where a specific wheel or sdist was built and published from (GitHub/GitL
 curl -X POST "https://api.sandbase.ai/v1/api/pypi/provenance" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"filename": "files[].filename", "project": "-", "version": "2.32.3"}'
+  -d '{"filename": "requests-2.34.2.tar.gz", "project": "requests", "version": "2.34.2"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -96,7 +99,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -130,15 +133,31 @@ Example response published by the data provider, trimmed: lists keep their first
   ],
   "filename": "requests-2.34.2.tar.gz",
   "has_provenance": true,
-  "observed_at_ms": 1790032669077,
+  "observed_at_ms": 1797262530087,
   "project": "requests",
   "source_url": "https://pypi.org/integrity/requests/2.34.2/requests-2.34.2.tar.gz/provenance",
   "version": "2.34.2"
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `has_provenance` | Boolean flag indicating whether PEP 740 provenance attestations exist for the specified distribution file. |
+| `bundles[].publisher.kind` | The hosting platform of the Trusted Publisher, such as GitHub. |
+| `bundles[].publisher.repository` | The source repository identifier (for example, owner/repo) that published the file. |
+| `bundles[].publisher.workflow` | The file name of the CI/CD workflow that executed the build and publishing process. |
+| `bundles[].publisher.environment` | The deployment environment name declared in the publishing workflow. |
+| `bundles[].attestations[].predicate_type` | The URI defining the schema of the attestation predicate. |
+| `bundles[].attestations[].subjects[].sha256` | The 64-character hexadecimal SHA-256 hash of the artifact recorded in the attestation subject. |
+| `observed_at_ms` | Unix epoch timestamp in milliseconds recording when the provenance data was captured. |
+
 ### Notes
 
+- Input project names are automatically normalized according to PEP 503 rules (case-insensitive, treating hyphens, periods, and underscores as identical).
+- Exact file names and release versions required for this endpoint can be queried using [pypi/files](/apis/pypi/files) or [pypi/release](/apis/pypi/release).
+- If a distribution was uploaded without Trusted Publishing or signed attestations, the endpoint returns `has_provenance: false`.
 - Data comes from PyPI and is returned as the source publishes it.
 
 ### Pricing

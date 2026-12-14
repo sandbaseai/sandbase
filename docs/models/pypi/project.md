@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/pypi/project` with the body above min
 
 ## Details
 
-One project from the JSON API (`/pypi/{project}/json`): identity, latest-release metadata (summary, license, author, `requires_python`, `requires_dist` dependencies with extras markers, classifiers, project URLs), every release version with file count, first upload time and yanked state, the latest release's files with sizes and hashes, and known vulnerabilities for the latest release.
+This API retrieves metadata, release history, and security advisory details for a Python package on PyPI. It accepts a package name or a full pypi.org URL, with an optional flag to include the project's README description.
 
-### When to use
+### Use cases
 
-Look up a Python package by name or pasted pypi.org URL: what it is, who posts it, which Python versions and dependencies it needs, which versions exist, and whether the current release has advisories.
+- Verify Python version constraints and runtime dependencies before adding a library to a project.
+- Check whether the current release has reported vulnerabilities or has been yanked.
+- Inspect downloadable artifact hashes and file sizes for secure dependency verification.
+- Audit release history to track version cadence and upload dates across past versions.
 
 ### Request
 
@@ -73,7 +76,7 @@ Look up a Python package by name or pasted pypi.org URL: what it is, who posts i
 curl -X POST "https://api.sandbase.ai/v1/api/pypi/project" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"project": "requests"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,7 +91,7 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
@@ -126,7 +129,7 @@ Example response published by the data provider, trimmed: lists keep their first
   "maintainer_email": "Ian Stapleton Cordasco <graffatcolmingov@gmail.com>, Nate Prewitt <nate.prewitt@gmail.com>",
   "name": "requests",
   "normalized_name": "requests",
-  "observed_at_ms": 1790032625490,
+  "observed_at_ms": 1797262563003,
   "project_url": "https://pypi.org/project/requests/",
   "project_urls": [
     {
@@ -160,8 +163,26 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `name` | The PyPI project name as registered. |
+| `version` | The latest published version string of the package. |
+| `requires_python` | The Python version specification required to run the package, such as '>=3.10'. |
+| `requires_dist[]` | Package dependency specification strings for installation, including version bounds and environment markers. |
+| `files[].sha256` | SHA-256 cryptographic digest of the downloadable distribution file. |
+| `files[].size` | Size of the downloadable distribution file in bytes. |
+| `versions[].version` | Historical release version string for the package. |
+| `versions[].file_count` | Number of downloadable distribution files associated with the historical release. |
+| `yanked` | Boolean indicating whether the latest release has been yanked by maintainers. |
+
 ### Notes
 
+- Project names are normalized according to PEP 503 rules, treating dashes, underscores, and dots as equivalent without case sensitivity.
+- Pass either 'project' or 'url'; input URLs accept standard project pages like 'https://pypi.org/project/{name}/' or JSON endpoint URLs.
+- Setting 'include_description' to true includes the full raw README content, which significantly increases payload size.
+- To look up distribution files or metadata for a specific non-latest version, use [pypi/release](/apis/pypi/release) or [pypi/files](/apis/pypi/files).
 - Data comes from PyPI and is returned as the source publishes it.
 
 ### Pricing

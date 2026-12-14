@@ -75,11 +75,14 @@ Same call via the path form: `POST /v1/api/nvd/search` with the body above minus
 
 ## Details
 
-Search NIST NVD CVE records by keyword, exact CPE name (optionally only where it is vulnerable), CPE prefix match (vendor, product, version), CWE id, CVSS v3 or v4 severity, CISA Known Exploited Vulnerabilities membership, and publication or last-modified date ranges (up to 120 days each). Returns one page (up to 50) of CVE records with CVSS scores, CWEs, the first 25 CPE matches, the KEV flag and dates, and the reference count, oldest publication first, with the total and a cursor. Rejected CVEs are excluded unless asked for. Carries NVD's required notice.
+The NVD Search API queries NIST National Vulnerability Database (NVD) CVE records by keyword, CPE criteria, CWE identifier, CVSS severity, CISA KEV status, or publication and modification date ranges. It returns paginated vulnerability entries ordered by publication date, containing CVSS metrics, associated CWEs, up to 25 CPE matches, and exploitation flags. All search parameters are optional, but date ranges require both start and end parameters and cannot span more than 120 days.
 
-### When to use
+### Use cases
 
-Find CVEs affecting a product or version (cpe_match cpe:2.3:a:apache:log4j:2.14.1), with a weakness (CWE-79), that are actively exploited (in_kev), or matching words. Use `cve` for a known id and its full CPE list and references.
+- Find all reported vulnerabilities affecting a specific software version using a CPE prefix match.
+- Monitor newly disclosed CVEs tagged with a particular weakness such as CWE-79 or CWE-917.
+- Retrieve high- or critical-severity vulnerabilities currently cataloged in CISA Known Exploited Vulnerabilities.
+- Track vulnerability modifications within a designated 120-day timeframe for an asset inventory.
 
 ### Request
 
@@ -87,7 +90,7 @@ Find CVEs affecting a product or version (cpe_match cpe:2.3:a:apache:log4j:2.14.
 curl -X POST "https://api.sandbase.ai/v1/api/nvd/search" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"cwe_id": "CWE-917"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -116,15 +119,15 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "count": 3,
-  "next_cursor": "3",
+  "count": 10,
+  "next_cursor": "10",
   "notice": "This product uses the NVD API but is not endorsed or certified by the NVD.",
-  "nvd_timestamp": "2026-10-08T01:27:28.206",
-  "observed_at_ms": 1791423210643,
+  "nvd_timestamp": "2026-12-14T15:45:33.148",
+  "observed_at_ms": 1797263133214,
   "results": [
     {
       "cpe_match_count": 6,
@@ -189,14 +192,33 @@ Example response published by the data provider, trimmed: lists keep their first
       "status": "Analyzed"
     }
   ],
-  "source_url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cweId=CWE-917&hasKev&noRejected&resultsPerPage=3&startIndex=0",
+  "source_url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cweId=CWE-917&noRejected&resultsPerPage=10&startIndex=0",
   "start_index": 0,
-  "total_results": 8
+  "total_results": 160
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `total_results` | The total number of CVE records matching the search criteria across all pages. |
+| `next_cursor` | The cursor string to pass in subsequent requests to fetch the next page of results. |
+| `results[].cve_id` | The official CVE identifier in CVE-YYYY-NNNN format. |
+| `results[].cvss.base_score` | The primary CVSS numerical base score ranging from 0.0 to 10.0. |
+| `results[].cvss.vector` | The CVSS vector string detailing metric ratings and attack characteristics. |
+| `results[].cwes[].cwe_id` | The identifier for the categorized weakness, such as CWE-917 or NVD-CWE-noinfo. |
+| `results[].cpe_matches[].criteria` | The CPE 2.3 formatted string defining affected platforms or software packages. |
+| `results[].cpe_matches[].vulnerable` | Boolean flag indicating whether the specific CPE configuration itself contains the vulnerability. |
+| `results[].in_kev` | Boolean flag indicating whether the vulnerability is listed in CISA's Known Exploited Vulnerabilities catalog. |
+| `results[].kev.action_due` | The remediation deadline in YYYY-MM-DD format defined by CISA for KEV entries, or null if not in KEV. |
+
 ### Notes
 
+- Date range filters (published_from/published_to and modified_from/modified_to) require YYYY-MM-DD format, must include both start and end days, and cannot span more than 120 days.
+- cpe_match and cpe_name are mutually exclusive parameters; results truncate the embedded CPE list to a maximum of 25 records per vulnerability.
+- Pass next_cursor from the response to cursor in the next request to paginate results sequentially.
+- To look up the complete CPE list and reference links for a specific identifier, use [nvd/cve](/apis/nvd/cve).
 - Data comes from NVD and is returned as the source publishes it.
 
 ### Pricing

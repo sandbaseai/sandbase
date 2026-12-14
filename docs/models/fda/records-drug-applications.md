@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/fda/records-drug-applications` with t
 
 ## Details
 
-Search Drugs@FDA applications and submission histories, or resolve an application_number. Inspect submission statuses: a returned record alone is not proof of current approval or availability.
+This API retrieves FDA drug application and submission histories from the Drugs@FDA database, including active ingredients, dosage forms, marketing status, and submission review outcomes. It accepts either a plain search query expression, an exact record identifier, or pagination controls to browse records. The returned records represent historical and current filings; a record's presence does not guarantee current market approval or product availability.
 
-### When to use
+### Use cases
 
-Search Drugs@FDA applications and submission histories, or resolve an application_number. Inspect submission statuses: a returned record alone is not proof of current approval or availability.
+- Look up regulatory submission histories and approval dates for a known application number like ANDA076259.
+- Verify product formulation details including active ingredient strengths, dosage forms, and administration routes.
+- Check historical marketing status changes such as whether a specific product version is prescription or discontinued.
+- Monitor supplemental review submissions and labeling changes filed by pharmaceutical sponsors.
 
 ### Request
 
@@ -141,8 +144,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `records[].record_id` | The unique application identifier used by the source dataset, matching the FDA application number. |
+| `records[].data.application_number` | The FDA application identifier, such as an ANDA or NDA prefix followed by a numeric string. |
+| `records[].data.sponsor_name` | The name of the company or organization sponsoring the drug application. |
+| `records[].data.products[].brand_name` | The proprietary or trade name of the specific drug product. |
+| `records[].data.products[].dosage_form` | The physical form of the drug product, such as TABLET, CAPSULE, or INJECTABLE. |
+| `records[].data.products[].marketing_status` | The commercial availability status of the product, such as Prescription or Discontinued. |
+| `records[].data.products[].active_ingredients[].name` | The chemical or non-proprietary name of an active ingredient in the product. |
+| `records[].data.submissions[].submission_type` | The classification of the filing, such as ORIG for original applications or SUPPL for supplements. |
+| `records[].data.submissions[].submission_status` | The FDA status code for the submission, such as AP for approved. |
+| `records[].data.submissions[].submission_status_date` | The date of the submission action in YYYYMMDD format. |
+
 ### Notes
 
+- The query and record_id parameters are mutually exclusive; pass neither parameter to page through the default order.
+- Search expressions must not be URL-encoded, must use literal spaces around boolean operators (AND, OR, TO), and do not use '+' as a space.
+- Paging is handled via the skip and limit parameters, with the next starting index returned in next_skip.
+- To access related application approval packages and review letters, use [fda/records-drug-application-documents](/apis/fda/records-drug-application-documents) or [fda/records-complete-response-letters](/apis/fda/records-complete-response-letters).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

@@ -61,11 +61,14 @@ Same call via the path form: `POST /v1/api/github/latest-release` with the body 
 
 ## Details
 
-The latest published, non-prerelease, non-draft release of a repository with its release notes (Markdown body), tag, post date, author and downloadable assets. found=false with release=null when the repository exists but has no published release.
+This API retrieves the latest published, non-prerelease, non-draft release for a specified GitHub repository. It returns details such as release notes, tag names, author profiles, and asset links. Repositories can be specified using a full GitHub URL or repository owner and name parameters.
 
-### When to use
+### Use cases
 
-The latest published, non-prerelease, non-draft release of a repository with its release notes (Markdown body), tag, post date, author and downloadable assets. found=false with release=null when the repository exists but has no published release.
+- Check whether a software project has a new stable version available for automated updates.
+- Fetch release notes and changelog markdown to display in developer dashboards.
+- Retrieve downloadable source archive links (tarball or zipball) for build pipelines.
+- Verify if a repository has ever published an official, non-draft release.
 
 ### Request
 
@@ -73,7 +76,7 @@ The latest published, non-prerelease, non-draft release of a repository with its
 curl -X POST "https://api.sandbase.ai/v1/api/github/latest-release" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{"repo": "firecrawl/firecrawl"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -88,12 +91,12 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
   "found": true,
-  "observed_at_ms": 1789441357342,
+  "observed_at_ms": 1797262173957,
   "release": {
     "assets": [],
     "assets_count": 0,
@@ -123,8 +126,26 @@ Example response published by the data provider, trimmed: lists keep their first
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `found` | Indicates whether an official, non-draft release was found for the repository. |
+| `observed_at_ms` | Unix timestamp in milliseconds when the release data was retrieved. |
+| `release.tag_name` | Git tag assigned to this release. |
+| `release.name` | The title or display name of the release. |
+| `release.body` | Markdown-formatted text containing the release notes and changelog description. |
+| `release.author.login` | GitHub username of the user who published the release. |
+| `release.published_at` | ISO 8601 UTC timestamp indicating when the release was published. |
+| `release.assets` | Array of downloadable binary assets attached to the release. |
+| `release.tarball_url` | URL to download a tarball archive of the repository source code at this release tag. |
+| `repo` | The normalized repository identifier in `owner/name` format. |
+
 ### Notes
 
+- Specify the target repository by providing either `url` or `repo` (optionally combined with `owner`).
+- If the repository exists but contains no non-draft, non-prerelease releases, `found` returns `false` and `release` is `null`.
+- To retrieve full historical release lists rather than just the single latest version, use [github/releases](/apis/github/releases).
 - Data comes from GitHub and is returned as the source publishes it.
 
 ### Pricing

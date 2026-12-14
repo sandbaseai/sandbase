@@ -65,11 +65,14 @@ Same call via the path form: `POST /v1/api/fda/devices-device-classifications` w
 
 ## Details
 
-Look up FDA's medical device product classification database through openFDA: product code, device name, device class (1, 2, 3, U unclassified, N not classified, F HDE), 21 CFR regulation number and definition, medical specialty and review panel, the premarket path the code needs (510(k), PMA, 510(k) exempt or Contact ODE), and implant, life-sustaining, GMP-exempt, third-party review and summary malfunction reporting flags.
+This API queries the FDA medical device product classification database to return device definitions, regulatory classes, medical specialties, and premarket submission pathways. Users can filter by three-letter product codes, 21 CFR regulation numbers, device classes, device names, or medical specialties.
 
-### When to use
+### Use cases
 
-What a product code means and how it is regulated, which product codes a regulation covers, or the class III codes for a device type. Product codes join device_events, device_clearances, pma_approvals and device_udi.
+- Identify whether a medical device requires a 510(k), PMA, or is exempt from premarket notification.
+- Lookup all FDA product codes governed under a specific 21 CFR regulation number.
+- Filter for high-risk Class 3 medical devices within a designated medical specialty.
+- Determine regulatory flags including implant status, life-sustaining designation, and GMP exemption for a product code.
 
 ### Request
 
@@ -135,8 +138,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `classifications[].product_code` | The three-letter FDA product code assigned to the medical device category. |
+| `classifications[].device_name` | The generic name designated by the FDA for the device classification. |
+| `classifications[].device_class` | The regulatory class assigned to the device, such as '1', '2', '3', 'U' (unclassified), 'N' (not classified), or 'F' (HDE). |
+| `classifications[].regulation_number` | The corresponding Title 21 Code of Federal Regulations (CFR) citation number, formatted like '868.1120'. |
+| `classifications[].submission_type` | The standard premarket submission pathway required, such as '510(k)' or 'PMA'. |
+| `classifications[].medical_specialty` | The clinical medical specialty area overseeing the device, such as 'Anesthesiology' or 'Dental'. |
+| `classifications[].review_panel` | The two-letter code for the FDA advisory review panel handling the device category. |
+| `classifications[].third_party_review` | Boolean flag indicating whether the device type is eligible for review by accredited third-party organizations. |
+| `total_matching` | The total count of device classifications matching the query criteria. |
+
 ### Notes
 
+- Product codes must be exactly three letters (e.g., 'QBJ'), and regulation numbers must match the standard 21 CFR decimal format (e.g., '862.1355').
+- Pagination is controlled using the 'limit' and 'skip' parameters, with 'next_skip' indicating the offset for subsequent pages.
+- The returned 'product_code' can be used as a join key across [fda/records-device-clearances](/apis/fda/records-device-clearances) and [fda/devices-pma-approvals](/apis/fda/devices-pma-approvals).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

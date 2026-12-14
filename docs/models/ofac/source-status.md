@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/ofac/source-status` with the body abo
 
 ## Details
 
-Cheap version check of one OFAC list for collectors: the latest publication (GET /changes/history/{year}: publicationID and datePublished), the export catalogue (POST /api/PublicationPreview/SdnList or /ConsolidatedList: every file with size, lastUpdated and OFAC's posted SHA-256 / SHA-384 / SHA-512, the hashes shown under 'File Signatures' on sanctionslist.ofac.treas.gov), the legacy XML header read with a 2 KB Range request (publshInformation Publish_Date and Record_Count) and the Enhanced XML object's S3 metadata read with a 4 KB Range request (x-amz-meta-publication-id, ETag, byte size, dataAsOf). `bulk_file` is the hand-off for the SDN list (110 MB, above the 32 MiB fetch cap): URL, size, posted SHA-256, publication id; `fits_single_fetch` says whether one fetch can read it. Four requests, no file download.
+This API checks the current status, publication metadata, and checksums for an OFAC sanctions list without downloading the full data file. It accepts a list identifier and returns details such as publication IDs, file sizes, record counts, and cryptographic hashes for both full bulk files and specific export formats.
 
-### When to use
+### Use cases
 
-Before `records_list` or `records_changes`, to decide whether the list moved (compare publication_id / sha256 with the last run) and to hand the SDN bulk file to a downloader.
+- Detect whether the SDN or Consolidated list has changed before invoking records extraction endpoints.
+- Retrieve direct download links, file sizes, and checksums for full bulk XML or ZIP archives.
+- Verify data integrity against official SHA-256, SHA-384, or SHA-512 publication signatures.
+- Check whether a file's byte size fits within single-fetch processing limits before scheduling retrieval tasks.
 
 ### Request
 
@@ -136,8 +139,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `list` | The list code requested, such as `sdn` or `consolidated`. |
+| `publication_id` | The integer identifier assigned to this specific publication release by OFAC. |
+| `record_count` | The total number of sanction records contained in the published list. |
+| `content_hash` | The primary cryptographic hash prefixed by algorithm type, such as `sha256:<hash>`. |
+| `bulk_file.fits_single_fetch` | A boolean indicating whether the bulk XML export file is small enough to be retrieved in a single standard fetch. |
+| `bulk_file.size` | The size of the uncompressed bulk XML file in bytes. |
+| `bulk_file.url` | The direct HTTPS download URL for the primary bulk XML file. |
+| `files[].file_name` | The filename of an available export artifact, such as a ZIP archive, XSD schema, or PDF. |
+| `files[].size` | The file size in bytes for a specific export artifact, or 0 if external/unmeasured. |
+
 ### Notes
 
+- The `list` parameter must be set to either `sdn` for the Specially Designated Nationals list or `consolidated` for the Consolidated non-SDN list.
+- Use this endpoint to verify that `publication_id` or `content_hash` has changed before running synchronization routines against [ofac/records-changes](/apis/ofac/records-changes) or [ofac/records-list](/apis/ofac/records-list).
+- When `bulk_file.fits_single_fetch` is false, downstream ingest workflows must handle the file using chunked or streaming downloads.
 - Data comes from OFAC Sanctions and is returned as the source publishes it.
 
 ### Pricing

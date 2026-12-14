@@ -62,11 +62,14 @@ Same call via the path form: `POST /v1/api/fda/records-device-recalls` with the 
 
 ## Details
 
-Search medical device enforcement recall records and resolve a recall_number. Preserve recall reason, status and classification; this is not the separate device recall classification dataset.
+This API retrieves medical device enforcement recall records from the FDA. Users can search records using openFDA query syntax, look up a specific record by its recall identifier, or paginate through the default dataset using limit and skip parameters. Each result includes the recall reason, enforcement status, risk classification, affected product details, and recalling firm information.
 
-### When to use
+### Use cases
 
-Search medical device enforcement recall records and resolve a recall_number. Preserve recall reason, status and classification; this is not the separate device recall classification dataset.
+- Look up the enforcement status and termination date of a specific recall using its recall number.
+- Identify medical device recalls categorized as Class I high-risk actions within a target date range.
+- Audit a medical device manufacturer's recall history and common failure reasons.
+- Track affected product lots, model numbers, and global distribution patterns for recalled equipment.
 
 ### Request
 
@@ -138,8 +141,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `total_matching` | The total number of enforcement recall records matching the search criteria. |
+| `records[].record_id` | The unique source identifier for the recall action, matching the recall_number (e.g., Z-2372-2023). |
+| `records[].data.recall_number` | The FDA-assigned recall number formatted as an alphanumeric string. |
+| `records[].data.classification` | The FDA risk classification level assigned to the recall, such as Class I or Class II. |
+| `records[].data.status` | The current status of the recall action, such as Ongoing or Terminated. |
+| `records[].data.reason_for_recall` | The manufacturer or FDA explanation detailing why the device was recalled. |
+| `records[].data.product_description` | The trade name, model details, sizes, and catalog references for the recalled device. |
+| `records[].data.code_info` | Identification codes for affected inventory, including lot numbers, serial numbers, and GTIN or UDI values. |
+| `records[].data.recall_initiation_date` | The date the recalling firm first initiated the recall action, formatted as YYYYMMDD. |
+| `records[].data.recalling_firm` | The name of the company or facility responsible for initiating the recall. |
+
 ### Notes
 
+- The query and record_id parameters are mutually exclusive; omit both to browse default records sorted by the source.
+- Query expressions use openFDA syntax without URL encoding, requiring literal spaces around operators like AND, OR, and TO (e.g., report_date:[20250101 TO 20251231]).
+- Pagination is managed through skip and limit, with next_skip indicating the offset for the following page.
+- This endpoint covers enforcement recalls; for pre-market classifications and safety alerts, refer to [fda/devices-device-classifications](/apis/fda/devices-device-classifications) or [fda/adverse-events-device-events](/apis/fda/adverse-events-device-events).
 - Data comes from FDA and is returned as the source publishes it.
 
 ### Pricing

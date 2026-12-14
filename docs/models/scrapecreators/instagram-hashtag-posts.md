@@ -66,11 +66,14 @@ Same call via the path form: `POST /v1/api/scrapecreators/instagram-hashtag-post
 
 ## Details
 
-A list under posts, one row per item. The response also carries success, hashtag, media_type, cursor. Pass back as cursor for the next page. Fields are the vendor's own; vendor account fields are omitted.
+This API retrieves a list of public, Google-indexed Instagram posts and reels associated with a specific hashtag. It requires a target hashtag and supports optional parameters to filter by publication timeframe, limit media types to reels, or paginate through results.
 
-### When to use
+### Use cases
 
-Use this when you know the exact hashtag and want Google-indexed public Instagram posts or reels, optional date filters, and pagination. 1 Firecrawl credits when ScrapeCreators charges its 1 credit; a cache hit or an uncharged empty page costs nothing.
+- Track real-time engagement and view counts for trending campaign hashtags.
+- Discover creator content and video reels centered around specific topic tags.
+- Analyze top comments and audience reactions on hashtagged community posts.
+- Filter and aggregate recent Instagram media posted within specific time windows.
 
 ### Request
 
@@ -158,8 +161,25 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `cursor` | The pagination token representing the next page number to query in subsequent requests. |
+| `posts[].id` | The unique numeric identifier of the Instagram post as a string. |
+| `posts[].caption` | The text caption included with the post, containing text, emojis, and hashtags. |
+| `posts[].taken_at` | The publication timestamp of the post in ISO 8601 UTC format. |
+| `posts[].like_count` | The total number of likes received by the post. |
+| `posts[].comment_count` | The total count of comments submitted on the post. |
+| `posts[].video_view_count` | The total number of video views, present for video posts and reels. |
+| `posts[].owner.username` | The Instagram handle of the account that authored the post. |
+| `posts[].comments[].text` | The string content of a comment left on the post. |
+
 ### Notes
 
+- The hashtag input parameter accepts values with or without the leading '#' symbol.
+- Pagination uses the returned cursor value as the page number, with an upper limit of 11; submitting a cursor of 12 or greater results in an HTTP 400 error.
+- Use media_type set to 'reels' to restrict results to video clips, or inspect [Instagram Search Reels](/apis/scrapecreators/instagram-search-reels) for broader reel discovery.
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing

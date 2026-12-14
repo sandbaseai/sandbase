@@ -71,11 +71,14 @@ Same call via the path form: `POST /v1/api/fiscal-ai/events-transcript` with the
 
 ## Details
 
-The structured transcript of one earnings call.
+Returns structured transcripts of corporate earnings calls with speaker attribution, section boundaries, and sentence-level timestamps. It requires an event identifier alongside a company identifier such as a ticker and exchange, CIK, or Fiscal identifier.
 
-### When to use
+### Use cases
 
-Call for what was said on the call, attributed and timed. The speaker mapping is what makes it worth more than the raw text: management's prepared remarks and an analyst's question can be told apart, and the Q&A boundary is given rather than guessed.
+- Separate prepared remarks by corporate executives from analyst questions and answers during earnings calls.
+- Align audio or video recordings with transcript text using sentence-level start and end timestamps.
+- Extract statements made specifically by company leadership roles such as the CEO or CFO.
+- Analyze call sentiment and word count statistics specifically within the Q&A section.
 
 ### Request
 
@@ -83,7 +86,7 @@ Call for what was said on the call, attributed and timed. The speaker mapping is
 curl -X POST "https://api.sandbase.ai/v1/api/fiscal-ai/events-transcript" \
   -H "Authorization: Bearer $SANDBASE_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"eventKey": "q3-2026"}'
+  -d '{"companyKey": "NASDAQ_AAPL", "eventKey": "q3-2026"}'
 ```
 
 The result is returned in `outputs[0].data`.
@@ -104,20 +107,82 @@ The result is returned in `outputs[0].data`.
 
 ### Example response
 
-Example response published by the data provider, trimmed: lists keep their first item and long strings are cut.
+Real response for the request above, trimmed: lists keep their first item and long strings are cut.
 
 ```json
 {
-  "event": {},
-  "speakers": [],
-  "transcript": {},
-  "sections": {},
-  "stats": {}
+  "event": {
+    "eventDate": "2026-07-30",
+    "eventKey": "q3-2026",
+    "fiscalQuarter": 3,
+    "fiscalYear": 2026
+  },
+  "sections": [
+    {
+      "end": 3613.12,
+      "sectionType": "qa",
+      "start": 1740.42
+    }
+  ],
+  "speakers": [
+    {
+      "company": "Apple Inc.",
+      "label": "Suhasini Chandramouli",
+      "name": "Suhasini Chandramouli",
+      "role": "Director of Investor Relations",
+      "speaker": 1,
+      "speakerType": "company_management"
+    }
+  ],
+  "stats": {
+    "paragraphCount": 108,
+    "sentenceCount": 509,
+    "speakerCount": 12
+  },
+  "transcript": {
+    "paragraphs": [
+      {
+        "end": 62.68,
+        "id": "p-0",
+        "sentences": [
+          {
+            "end": 5.949,
+            "id": "s-0",
+            "speaker": 1,
+            "start": 0.272,
+            "text": "Good afternoon and welcome to the Apple Q3 fiscal year 2026 earnings conference call."
+          }
+        ],
+        "speaker": 1,
+        "start": 0.272,
+        "text": "Good afternoon and welcome to the Apple Q3 fiscal year 2026 earnings conference call. My name is Suhasini Chandramouli, Director of Investor Relations. Today..."
+      }
+    ],
+    "text": "[0.27s] Suhasini Chandramouli: Good afternoon and welcome to the Apple Q3 fiscal year 2026 earnings conference call. My name is Suhasini Chandramouli, Direct..."
+  }
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `event.eventKey` | The quarter and year identifier of the call event, formatted as q{quarter}-{year}. |
+| `sections[].sectionType` | The category of the call segment, such as "qa" for question-and-answer periods. |
+| `sections[].start` | The start time of the section measured in seconds from the beginning of the recording. |
+| `speakers[].speaker` | An integer identifier assigned to a specific participant on the call. |
+| `speakers[].role` | The corporate title or role of the participant, such as CEO, CFO, or Director of Investor Relations. |
+| `stats.paragraphCount` | The total number of spoken paragraphs contained in the call transcript. |
+| `transcript.paragraphs[].sentences[].start` | The start timestamp of an individual sentence in seconds. |
+| `transcript.paragraphs[].sentences[].speaker` | The integer ID mapping the sentence to an entry in the speakers list. |
+| `transcript.paragraphs[].sentences[].text` | The transcribed text of an individual sentence. |
+| `transcript.text` | The full unsegmented transcript text with prepended timestamps and speaker names. |
+
 ### Notes
 
+- To retrieve valid event keys like `q3-2026`, query [fiscal-ai/events-ir-events](/apis/fiscal-ai/events-ir-events).
+- Identify companies using `fscl` for continuity across corporate actions, or pair a `ticker` with its corresponding `exchange`.
+- Timestamps (`start` and `end`) across sections, paragraphs, and sentences are expressed as floating-point seconds from call start.
 - Data comes from Fiscal.ai and is returned as the source publishes it.
 
 ### Pricing

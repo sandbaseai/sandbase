@@ -63,11 +63,14 @@ Same call via the path form: `POST /v1/api/scrapecreators/youtube-channel-videos
 
 ## Details
 
-A list under videos, one row per item. The response also carries success, continuationToken. Pass back as continuationToken for the next page. Fields are the vendor's own; vendor account fields are omitted.
+Returns a paginated list of public videos uploaded by a specified YouTube channel. It requires either a channel handle or channel ID, and accepts parameters for sorting and pagination tokens. Each video entry includes core metadata such as title, URL, view count, upload timestamps, and duration.
 
-### When to use
+### Use cases
 
-Fetches a paginated list of videos uploaded by a YouTube channel, including each video's title, URL, thumbnail, view count (views), post date, duration, and description. 1 Firecrawl credits when ScrapeCreators charges its 1 credit; a cache hit or an uncharged empty page costs nothing.
+- Tracking new video uploads from specific YouTube creators over time.
+- Auditing a channel's catalog to identify top-performing videos by view count.
+- Extracting video durations and descriptions for media archiving and indexing.
+- Fetching sequential pages of channel videos using pagination tokens for bulk catalog analysis.
 
 ### Request
 
@@ -136,8 +139,27 @@ Real response for the request above, trimmed: lists keep their first item and lo
 }
 ```
 
+### Response fields
+
+| Field | Meaning |
+|---|---|
+| `success` | Boolean flag indicating whether the API request executed successfully. |
+| `continuationToken` | Pagination token used in subsequent requests to retrieve the next page of videos. |
+| `videos[].id` | Unique YouTube video identifier string. |
+| `videos[].title` | Title of the uploaded video. |
+| `videos[].url` | Full web URL to watch the video on YouTube. |
+| `videos[].viewCountInt` | Total number of views the video has received as an integer. |
+| `videos[].lengthSeconds` | Total length of the video in seconds. |
+| `videos[].publishDate` | Upload timestamp formatted as an ISO 8601 string with timezone offset. |
+| `videos[].channel.handle` | Handle of the YouTube channel that uploaded the video. |
+| `videos[].thumbnail` | Direct URL to the primary preview image thumbnail for the video. |
+
 ### Notes
 
+- Specify the target channel using either `channelId` or `handle` (for example, 'nasa').
+- Paginate through results by taking the `continuationToken` from the response and passing it in the next request's `continuationToken` parameter.
+- Results can be ordered using the `sort` parameter, which accepts 'latest' or 'popular'.
+- To retrieve complete metadata, transcripts, or comment threads for an individual video, query [scrapecreators/youtube-video](/apis/scrapecreators/youtube-video) or [scrapecreators/youtube-video-comments](/apis/scrapecreators/youtube-video-comments).
 - Data comes from ScrapeCreators and is returned as the source publishes it.
 
 ### Pricing
