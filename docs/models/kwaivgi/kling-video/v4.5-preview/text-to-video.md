@@ -36,7 +36,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "kwaivgi/kling-video/v4.5-preview/text-to-video", "prompt": "A detective in a black trench coat stands on a rooftop in the rain, looking through a telescope at the street below."}'
+  -d '{"model": "kwaivgi/kling-video/v4.5-preview/text-to-video", "aspect_ratio": "16:9", "prompt": "A red vintage convertible races along a cliffside coastal road at golden hour; the camera starts low beside the front wheel, rises into a sweeping aerial shot, then orbits the car as waves crash against the rocks below."}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -44,7 +44,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('kwaivgi/kling-video/v4.5-preview/text-to-video', {'prompt': 'A detective in a black trench coat stands on a rooftop in the rain, looking through a telescope at the street below.'})
+result = SandBase().run('kwaivgi/kling-video/v4.5-preview/text-to-video', {'aspect_ratio': '16:9', 'prompt': 'A red vintage convertible races along a cliffside coastal road at golden hour; the camera starts low beside the front wheel, rises into a sweeping aerial shot, then orbits the car as waves crash against the rocks below.'})
 print(result["outputs"])
 ```
 
@@ -54,7 +54,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("kwaivgi/kling-video/v4.5-preview/text-to-video", {
-  "prompt": "A detective in a black trench coat stands on a rooftop in the rain, looking through a telescope at the street below."
+  "aspect_ratio": "16:9",
+  "prompt": "A red vintage convertible races along a cliffside coastal road at golden hour; the camera starts low beside the front wheel, rises into a sweeping aerial shot, then orbits the car as waves crash against the rocks below."
 });
 console.log(result.outputs);
 ```
@@ -64,7 +65,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "kwaivgi/kling-video/v4.5-preview/text-to-video", sandbase.Params{
-	"prompt": "A detective in a black trench coat stands on a rooftop in the rain, looking through a telescope at the street below.",
+	"aspect_ratio": "16:9",
+	"prompt": "A red vintage convertible races along a cliffside coastal road at golden hour; the camera starts low beside the front wheel, rises into a sweeping aerial shot, then orbits the car as waves crash against the rocks below.",
 })
 ```
 

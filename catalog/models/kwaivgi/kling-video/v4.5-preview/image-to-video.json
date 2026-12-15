@@ -237,7 +237,34 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "end_image": "https://static.sandbase.ai/examples/433ffeb5-6a4c-46a6-85df-35ed5b509f42/input/8c8f164a-955c-43dd-8db1-9a4462d0b3eb.png",
+        "image": "https://static.sandbase.ai/examples/433ffeb5-6a4c-46a6-85df-35ed5b509f42/input/8da93304-2f1a-42d8-8bf6-27cca941af46.png",
+        "prompt": "Time-lapse of the seasons changing around a lone oak: the snow melts away, the meadow turns green and fills with wildflowers, and the bare branches burst into pink blossom. The camera holds a steady wide shot."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/433ffeb5-6a4c-46a6-85df-35ed5b509f42/output/639a828c-dddb-458d-8306-7572cbfc3fdb.mp4"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/e07aaff3-8c3a-4aba-b187-d9ec483ef8e6/input/5f528f38-f6dd-4b34-b5a2-36fd32c404c1.png",
+        "prompt": "Light snow drifts down around the bare oak as the camera slowly orbits the tree, low winter sunlight sweeping across the snowy field."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/e07aaff3-8c3a-4aba-b187-d9ec483ef8e6/output/7f0f7ae5-7fe7-4f9e-b76a-4752c412f619.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# Kling 4.5 Preview Image to Video\nKling 4.5 Preview image-to-video animates a start image, optionally toward an end image, into a 3–45 second clip at 480p or 1080p.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 2,500 characters. |\n| `image` | image file or URL, required | — | First frame. Min 300×300 px, aspect ratio 0.4–2.5, up to 30 MB. |\n| `end_image` | image file or URL | — | Optional last frame. |\n| `resolution` | `480p` / `1080p` | `1080p` | Output resolution. |\n| `dynamic_range` | `sdr` / `hdr` | `sdr` | `hdr` outputs 10-bit HDR video. 1080p only. |\n| `duration` | 3–45 | 5 | Output length in seconds. |\n## Billing\nBilled per output second: $0.157 at 480p, $0.235 at 1080p. HDR adds $0.047 per output second at 1080p.\n| Output | Price |\n|---|---|\n| 5s, 1080p (default) | $1.175 |\n| 5s, 480p | $0.785 |\n| 5s, 1080p, HDR | $1.41 |\n| 10s, 1080p | $2.35 |\n| 45s, 1080p | $10.575 |\nFailed runs are not charged.\n## Prompting\n- Describe what moves and how the camera moves; the image sets the look.\n## Limits\n- Kling 4.5 is in early access (preview). Output and availability may change when the final release ships.\n- Clips are 3–45 seconds. Resolution is 480p or 1080p (no 720p or 4K).\n## Also on SandBase\nKling 4.5 Preview: `kwaivgi/kling-video/v4.5-preview/text-to-video`, `kwaivgi/kling-video/v4.5-preview/image-to-video`. Kling 4.0: `kwaivgi/kling-video/v4/text-to-video`, `kwaivgi/kling-video/v4/image-to-video`, `kwaivgi/kling-video/v4/reference-to-video`, `kwaivgi/kling-video/v4/video-edit`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/kwaivgi/kling-video/v4.5-preview/image-to-video/cover-60e4eda7619c.webp",
   "page_url": "https://www.sandbase.ai/model/kwaivgi/kling-video/v4.5-preview/image-to-video",
   "published_at": "2026-12-15T00:00:00Z",
   "created_at": "2026-12-14T16:35:33.341Z"

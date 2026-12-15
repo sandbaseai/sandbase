@@ -36,7 +36,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "kwaivgi/kling-video/v4.5-preview/image-to-video", "prompt": "A detective in a black trench coat stands on a rooftop in the rain, looking through a telescope at the street below.", "image": "<image>"}'
+  -d '{"model": "kwaivgi/kling-video/v4.5-preview/image-to-video", "end_image": "https://static.sandbase.ai/examples/433ffeb5-6a4c-46a6-85df-35ed5b509f42/input/8c8f164a-955c-43dd-8db1-9a4462d0b3eb.png", "image": "https://static.sandbase.ai/examples/433ffeb5-6a4c-46a6-85df-35ed5b509f42/input/8da93304-2f1a-42d8-8bf6-27cca941af46.png", "prompt": "Time-lapse of the seasons changing around a lone oak: the snow melts away, the meadow turns green and fills with wildflowers, and the bare branches burst into pink blossom. The camera holds a steady wide shot."}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -44,7 +44,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('kwaivgi/kling-video/v4.5-preview/image-to-video', {'prompt': 'A detective in a black trench coat stands on a rooftop in the rain, looking through a telescope at the street below.', 'image': '<image>'})
+result = SandBase().run('kwaivgi/kling-video/v4.5-preview/image-to-video', {'end_image': 'https://static.sandbase.ai/examples/433ffeb5-6a4c-46a6-85df-35ed5b509f42/input/8c8f164a-955c-43dd-8db1-9a4462d0b3eb.png', 'image': 'https://static.sandbase.ai/examples/433ffeb5-6a4c-46a6-85df-35ed5b509f42/input/8da93304-2f1a-42d8-8bf6-27cca941af46.png', 'prompt': 'Time-lapse of the seasons changing around a lone oak: the snow melts away, the meadow turns green and fills with wildflowers, and the bare branches burst into pink blossom. The camera holds a steady wide shot.'})
 print(result["outputs"])
 ```
 
@@ -54,8 +54,9 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("kwaivgi/kling-video/v4.5-preview/image-to-video", {
-  "prompt": "A detective in a black trench coat stands on a rooftop in the rain, looking through a telescope at the street below.",
-  "image": "<image>"
+  "end_image": "https://static.sandbase.ai/examples/433ffeb5-6a4c-46a6-85df-35ed5b509f42/input/8c8f164a-955c-43dd-8db1-9a4462d0b3eb.png",
+  "image": "https://static.sandbase.ai/examples/433ffeb5-6a4c-46a6-85df-35ed5b509f42/input/8da93304-2f1a-42d8-8bf6-27cca941af46.png",
+  "prompt": "Time-lapse of the seasons changing around a lone oak: the snow melts away, the meadow turns green and fills with wildflowers, and the bare branches burst into pink blossom. The camera holds a steady wide shot."
 });
 console.log(result.outputs);
 ```
@@ -65,8 +66,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "kwaivgi/kling-video/v4.5-preview/image-to-video", sandbase.Params{
-	"prompt": "A detective in a black trench coat stands on a rooftop in the rain, looking through a telescope at the street below.",
-	"image": "<image>",
+	"end_image": "https://static.sandbase.ai/examples/433ffeb5-6a4c-46a6-85df-35ed5b509f42/input/8c8f164a-955c-43dd-8db1-9a4462d0b3eb.png",
+	"image": "https://static.sandbase.ai/examples/433ffeb5-6a4c-46a6-85df-35ed5b509f42/input/8da93304-2f1a-42d8-8bf6-27cca941af46.png",
+	"prompt": "Time-lapse of the seasons changing around a lone oak: the snow melts away, the meadow turns green and fills with wildflowers, and the bare branches burst into pink blossom. The camera holds a steady wide shot.",
 })
 ```
 
