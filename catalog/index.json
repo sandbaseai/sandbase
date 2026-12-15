@@ -1,12 +1,12 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-15T04:28:44Z",
+ "generated_at": "2026-12-15T08:31:51Z",
  "base_url": "https://api.sandbase.ai",
- "count": 3916,
+ "count": 3934,
  "counts_by_type": {
   "api": 3079,
-  "video": 279,
-  "image": 253,
+  "video": 294,
+  "image": 256,
   "audio": 165,
   "llm": 138,
   "embedding": 2
@@ -72615,6 +72615,66 @@
    "record": "catalog/models/tripo3d/tripo/texture.json"
   },
   {
+   "name": "vidu/2.0/reference-to-image",
+   "display_name": "Vidu 2.0 Reference to Image",
+   "type": "image",
+   "vendor": "Vidu",
+   "description": "Vidu 2.0 reference-to-image generates an image that keeps the subjects of one or more reference images, guided by a text prompt.",
+   "tags": [
+    "image-to-image"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.1,
+    "usd_to": 0.1
+   },
+   "record": "catalog/models/vidu/2.0/reference-to-image.json"
+  },
+  {
+   "name": "vidu/q2/reference-to-image",
+   "display_name": "Vidu Q2 Reference to Image",
+   "type": "image",
+   "vendor": "Vidu",
+   "description": "Vidu Q2 reference-to-image generates an image that keeps the subjects of one or more reference images, guided by a text prompt.",
+   "tags": [
+    "image-to-image"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.1,
+    "usd_to": 0.1
+   },
+   "record": "catalog/models/vidu/q2/reference-to-image.json"
+  },
+  {
+   "name": "vidu/q2/text-to-image",
+   "display_name": "Vidu Q2 Text to Image",
+   "type": "image",
+   "vendor": "Vidu",
+   "description": "Vidu Q2 text-to-image generates an image from a text prompt in 16:9, 9:16 or 1:1.",
+   "tags": [
+    "text-to-image"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.1,
+    "usd_to": 0.1
+   },
+   "record": "catalog/models/vidu/q2/text-to-image.json"
+  },
+  {
    "name": "x-ai/grok-imagine-image",
    "display_name": "Grok Imagine Image",
    "type": "image",
@@ -81306,6 +81366,46 @@
    "record": "catalog/models/pixverse/v6/transition.json"
   },
   {
+   "name": "pixverse/v7/image-to-video",
+   "display_name": "PixVerse V7 Image to Video",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse V7 image-to-video animates a first-frame image into a 3 to 60 second clip guided by a text prompt at 480p, 720p, 1080p, or 2K and optional generated audio at no extra charge.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.10656,
+    "usd_to": 15.984
+   },
+   "record": "catalog/models/pixverse/v7/image-to-video.json"
+  },
+  {
+   "name": "pixverse/v7/text-to-video",
+   "display_name": "PixVerse V7 Text to Video",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse V7 text-to-video generates a 3 to 60 second clip from a text prompt at 480p, 720p, 1080p, or 2K, with 8 aspect ratios and optional generated audio at no extra charge.",
+   "tags": [
+    "text-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.10656,
+    "usd_to": 15.984
+   },
+   "record": "catalog/models/pixverse/v7/text-to-video.json"
+  },
+  {
    "name": "sandai/magi-2",
    "display_name": "MAGI-2",
    "type": "video",
@@ -81505,6 +81605,266 @@
     "usd_reference": 0.375
    },
    "record": "catalog/models/veed/lipsync/2.0.json"
+  },
+  {
+   "name": "vidu/2.0/image-to-video",
+   "display_name": "Vidu 2.0 Image to Video",
+   "type": "video",
+   "vendor": "Vidu",
+   "description": "Vidu 2.0 image-to-video animates a first-frame image into a 4 second clip from a text prompt, with adjustable motion strength.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.3,
+    "usd_to": 0.3
+   },
+   "record": "catalog/models/vidu/2.0/image-to-video.json"
+  },
+  {
+   "name": "vidu/2.0/reference-to-video",
+   "display_name": "Vidu 2.0 Reference to Video",
+   "type": "video",
+   "vendor": "Vidu",
+   "description": "Vidu 2.0 reference-to-video generates a 4 second clip that keeps the subjects of one or more reference images, guided by a text prompt.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.4,
+    "usd_to": 0.4
+   },
+   "record": "catalog/models/vidu/2.0/reference-to-video.json"
+  },
+  {
+   "name": "vidu/2.0/start-end-to-video",
+   "display_name": "Vidu 2.0 Start-End to Video",
+   "type": "video",
+   "vendor": "Vidu",
+   "description": "Vidu 2.0 start-end-to-video generates a 4 second clip that moves from a start frame to an end frame, guided by a text prompt.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.2,
+    "usd_to": 0.2
+   },
+   "record": "catalog/models/vidu/2.0/start-end-to-video.json"
+  },
+  {
+   "name": "vidu/2.0/template-to-video",
+   "display_name": "Vidu 2.0 Template to Video",
+   "type": "video",
+   "vendor": "Vidu",
+   "description": "Vidu 2.0 template-to-video turns one or more photos into a short clip using one of 181 effect templates such as hug, kiss or dreamy wedding.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.3,
+    "usd_to": 0.3
+   },
+   "record": "catalog/models/vidu/2.0/template-to-video.json"
+  },
+  {
+   "name": "vidu/q1/image-to-video",
+   "display_name": "Vidu Q1 Image to Video",
+   "type": "video",
+   "vendor": "Vidu",
+   "description": "Vidu Q1 image-to-video animates a first-frame image into a 5 second 1080p clip from a text prompt, with adjustable motion strength.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.4,
+    "usd_to": 0.4
+   },
+   "record": "catalog/models/vidu/q1/image-to-video.json"
+  },
+  {
+   "name": "vidu/q1/reference-to-video",
+   "display_name": "Vidu Q1 Reference to Video",
+   "type": "video",
+   "vendor": "Vidu",
+   "description": "Vidu Q1 reference-to-video generates a 5 second clip that keeps the subjects of up to 7 reference images, with optional background music.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.4,
+    "usd_to": 0.4
+   },
+   "record": "catalog/models/vidu/q1/reference-to-video.json"
+  },
+  {
+   "name": "vidu/q1/start-end-to-video",
+   "display_name": "Vidu Q1 Start-End to Video",
+   "type": "video",
+   "vendor": "Vidu",
+   "description": "Vidu Q1 start-end-to-video generates a clip that moves from a start frame to an end frame, guided by a text prompt.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.4,
+    "usd_to": 0.4
+   },
+   "record": "catalog/models/vidu/q1/start-end-to-video.json"
+  },
+  {
+   "name": "vidu/q1/text-to-video",
+   "display_name": "Vidu Q1 Text to Video",
+   "type": "video",
+   "vendor": "Vidu",
+   "description": "Vidu Q1 text-to-video generates a 5 second 1080p clip from a text prompt, in general or anime style.",
+   "tags": [
+    "text-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.4,
+    "usd_to": 0.4
+   },
+   "record": "catalog/models/vidu/q1/text-to-video.json"
+  },
+  {
+   "name": "vidu/q2/image-to-video/pro",
+   "display_name": "Vidu Q2 Image to Video Pro",
+   "type": "video",
+   "vendor": "Vidu",
+   "description": "Vidu Q2 Pro image-to-video animates a first-frame image, optionally toward an end frame, into a 2 to 8 second clip at 720p or 1080p, with optional background music.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.2,
+    "usd_to": 1
+   },
+   "record": "catalog/models/vidu/q2/image-to-video/pro.json"
+  },
+  {
+   "name": "vidu/q2/image-to-video/turbo",
+   "display_name": "Vidu Q2 Image to Video Turbo",
+   "type": "video",
+   "vendor": "Vidu",
+   "description": "Vidu Q2 Turbo image-to-video is the faster, lower-cost Q2 tier: animate a first-frame image, optionally toward an end frame, into a 2 to 8 second clip at 720p or 1080p.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.1,
+    "usd_to": 0.55
+   },
+   "record": "catalog/models/vidu/q2/image-to-video/turbo.json"
+  },
+  {
+   "name": "vidu/q2/reference-to-video/pro",
+   "display_name": "Vidu Q2 Reference to Video Pro",
+   "type": "video",
+   "vendor": "Vidu",
+   "description": "Vidu Q2 Pro reference-to-video generates a 1 to 8 second clip from reference images and reference videos at 540p to 1080p, with optional background music.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.2,
+    "usd_to": 1
+   },
+   "record": "catalog/models/vidu/q2/reference-to-video/pro.json"
+  },
+  {
+   "name": "vidu/q2/text-to-video",
+   "display_name": "Vidu Q2 Text to Video",
+   "type": "video",
+   "vendor": "Vidu",
+   "description": "Vidu Q2 text-to-video generates a 2 to 8 second clip from a text prompt at 360p to 1080p, with optional background music.",
+   "tags": [
+    "text-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.1,
+    "usd_to": 0.9
+   },
+   "record": "catalog/models/vidu/q2/text-to-video.json"
+  },
+  {
+   "name": "vidu/q2/video-extension/pro",
+   "display_name": "Vidu Q2 Video Extension Pro",
+   "type": "video",
+   "vendor": "Vidu",
+   "description": "Vidu Q2 Pro video extension continues an existing video for 2 to 7 seconds at 720p or 1080p, optionally guided by a text prompt.",
+   "tags": [
+    "video-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.15,
+    "usd_to": 0.805
+   },
+   "record": "catalog/models/vidu/q2/video-extension/pro.json"
   },
   {
    "name": "vidu/q3/image-to-video",

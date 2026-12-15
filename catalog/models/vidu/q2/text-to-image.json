@@ -1,0 +1,127 @@
+{
+  "name": "vidu/q2/text-to-image",
+  "display_name": "Vidu Q2 Text to Image",
+  "type": "image",
+  "vendor": "Vidu",
+  "vendor_slug": "vidu",
+  "description": "Vidu Q2 text-to-image generates an image from a text prompt in 16:9, 9:16 or 1:1.",
+  "tags": [
+    "text-to-image"
+  ],
+  "capabilities": [
+    "text-to-image"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt"
+    ],
+    "properties": {
+      "seed": {
+        "type": "integer",
+        "title": "Seed",
+        "description": "Random seed for generation"
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "A majestic dragon perches on the mountaintop, its eyes fixed intently on a small baby dragon."
+        ],
+        "maxLength": 1500,
+        "description": "Text prompt for video generation, max 1500 characters"
+      },
+      "aspect_ratio": {
+        "enum": [
+          "16:9",
+          "1:1",
+          "9:16"
+        ],
+        "type": "string",
+        "title": "Aspect Ratio",
+        "default": "16:9",
+        "description": "The aspect ratio of the generated image."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "0.10",
+    "formula_variables": [],
+    "reference_price": 0.1,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.1
+      }
+    ]
+  },
+  "readme": "# Vidu Q2 Text to Image\nVidu Q2 text-to-image generates an image from a text prompt in 16:9, 9:16 or 1:1.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `aspect_ratio` | `16:9` / `1:1` / `9:16` | `16:9` | Output frame shape. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n## Billing\nYou pay a flat price per image:\n| Output | Price |\n|---|---|\n| 1 image | $0.10 |\nFailed runs are not charged.\n## Prompting\n- Describe subject, setting, lighting and style in one or two sentences.\n## Also on SandBase\nRelated: `vidu/q2/image-to-video/pro`, `vidu/q2/image-to-video/turbo`, `vidu/q2/reference-to-image`, `vidu/q4/image-to-video`, `vidu/q3/text-to-video`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/vidu/q2/text-to-image/cover-75617aee067d.webp",
+  "page_url": "https://www.sandbase.ai/model/vidu/q2/text-to-image",
+  "published_at": "2025-12-02T15:12:08.03Z",
+  "created_at": "2026-06-01T14:42:47.126Z"
+}

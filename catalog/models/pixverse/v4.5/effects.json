@@ -289,8 +289,33 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "effect": "Holy Wings",
+        "image": "https://static.sandbase.ai/examples/b4375f18-59ac-489a-a18d-83f595fa296d/input/279ff73a-9f1f-439f-aae6-44c98ff4c8e4.jpg"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/b4375f18-59ac-489a-a18d-83f595fa296d/output/269778a6-f015-40fb-ac68-7b4ba4ed58e0.mp4"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "effect": "Liquid Metal",
+        "image": "https://static.sandbase.ai/examples/543bf85f-0df9-4a82-b5fe-56bcbb546572/input/c43b31dd-d1c5-4c67-929d-1f19157a41bb.jpg"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/543bf85f-0df9-4a82-b5fe-56bcbb546572/output/edce3f8a-b481-4e5c-9396-ad57893e2a73.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# PixVerse V4.5 Effects\nPixVerse V4.5 effects turns a photo into a 5 or 8 second clip using one of 99 preset effect templates, at 360p to 1080p.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Photo of the subject. JPEG, PNG, or WebP URL. |\n| `effect` | string, 99 options, required | — | Effect template name. |\n| `resolution` | `360p` / `540p` / `720p` / `1080p` | `720p` | Sets the price tier. |\n| `duration` | `5` / `8` | 5 | Output length in seconds. |\n## Billing\nYou pay per clip; the price depends on resolution and duration:\n| Output | 360p | 540p | 720p | 1080p |\n|---|---|---|---|---|\n| 5s (default) | $0.15 | $0.15 | $0.20 | $0.40 |\n| 8s | $0.30 | $0.30 | $0.40 | $0.80 |\nFailed runs are not charged.\n## Prompting\n- Use a clear, front-facing photo of the subject; the effect template drives the motion.\n## Also on SandBase\nRelated: `pixverse/v4.5/image-to-video`, `pixverse/v4.5/image-to-video/fast`, `pixverse/v4.5/text-to-video`, `pixverse/v4.5/text-to-video/fast`, `pixverse/v6/image-to-video`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/kwaivgi/kling-video/v2.6/pro/image-to-video/cover-v5.jpg",
+  "cover_url": "https://static.sandbase.ai/covers/pixverse/v4.5/effects/cover-06bcb7f49421.webp",
   "page_url": "https://www.sandbase.ai/model/pixverse/v4.5/effects",
   "published_at": "2025-05-15T15:44:19.595Z",
   "created_at": "2026-05-15T10:56:22.609Z"

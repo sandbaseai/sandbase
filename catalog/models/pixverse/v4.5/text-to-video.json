@@ -211,8 +211,33 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "prompt": "A red fox trots through fresh snow at sunrise, breath steaming in the cold air, low tracking shot"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/e83bbfcb-1566-45d2-be14-efa870ff853f/output/03cf87c1-b293-4c5c-8d31-ed8037c64b75.mp4"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "prompt": "A lighthouse keeper climbs a spiral staircase holding a lantern while a storm hits the windows, slow upward crane shot"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/490161bc-376a-4f10-9e36-36ff788f7ee1/output/f173cdf3-759e-475b-9251-dc886825a731.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# PixVerse V4.5 Text to Video\nPixVerse V4.5 text-to-video generates a 5 or 8 second clip from a text prompt at 360p to 1080p, with aspect ratio and style presets.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `resolution` | `360p` / `540p` / `720p` / `1080p` | `720p` | Sets the price tier. |\n| `duration` | `5` / `8` | 5 | Output length in seconds. |\n| `aspect_ratio` | `16:9` / `4:3` / `1:1` / `3:4` / `9:16` | `16:9` | Output frame shape. |\n| `style` | `anime` / `3d_animation` / `clay` / `comic` / `cyberpunk` | — | Optional style preset. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n## Billing\nYou pay per clip; the price depends on resolution and duration:\n| Output | 360p | 540p | 720p | 1080p |\n|---|---|---|---|---|\n| 5s (default) | $0.25 | $0.25 | $0.35 | $0.70 |\n| 8s | $0.50 | $0.50 | $0.70 | $1.40 |\nFailed runs are not charged.\n## Prompting\n- Describe subject, action, setting and camera in one or two sentences.\n## Also on SandBase\nRelated: `pixverse/v4.5/effects`, `pixverse/v4.5/image-to-video`, `pixverse/v4.5/image-to-video/fast`, `pixverse/v4.5/text-to-video/fast`, `pixverse/v6/image-to-video`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/kwaivgi/kling-video/o3/4k/text-to-video/cover-v5.jpg",
+  "cover_url": "https://static.sandbase.ai/covers/pixverse/v4.5/text-to-video/cover-15e7f9aed2ae.webp",
   "page_url": "https://www.sandbase.ai/model/pixverse/v4.5/text-to-video",
   "published_at": "2025-05-15T15:48:45.845Z",
   "created_at": "2026-06-01T14:21:11.134Z"

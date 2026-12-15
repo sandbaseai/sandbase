@@ -48,7 +48,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "pixverse/v5.6/transition", "prompt": "Scene slowly transition into cat swimming under water", "first_image": "https://static.sandbase.ai/examples/pixverse/v5.6/transition/input_first_image_url_1.jpg", "end_image": "https://static.sandbase.ai/examples/pixverse/v5.6/transition/input_end_image_0.jpg"}'
+  -d '{"model": "pixverse/v5.6/transition", "aspect_ratio": "16:9", "end_image": "https://static.sandbase.ai/examples/a465c2bc-5129-4b55-9d03-b855a10dddde/input/641503d8-d55f-4d70-b1d6-ffae49685424.jpg", "first_image": "https://static.sandbase.ai/examples/a465c2bc-5129-4b55-9d03-b855a10dddde/input/8ea51e2b-807b-459b-9ef6-90911e7d89a0.jpg", "prompt": "The camera dives below the calm sea surface and a cat swims toward the lens through the bubbles"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -56,7 +56,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('pixverse/v5.6/transition', {'prompt': 'Scene slowly transition into cat swimming under water', 'first_image': 'https://static.sandbase.ai/examples/pixverse/v5.6/transition/input_first_image_url_1.jpg', 'end_image': 'https://static.sandbase.ai/examples/pixverse/v5.6/transition/input_end_image_0.jpg'})
+result = SandBase().run('pixverse/v5.6/transition', {'aspect_ratio': '16:9', 'end_image': 'https://static.sandbase.ai/examples/a465c2bc-5129-4b55-9d03-b855a10dddde/input/641503d8-d55f-4d70-b1d6-ffae49685424.jpg', 'first_image': 'https://static.sandbase.ai/examples/a465c2bc-5129-4b55-9d03-b855a10dddde/input/8ea51e2b-807b-459b-9ef6-90911e7d89a0.jpg', 'prompt': 'The camera dives below the calm sea surface and a cat swims toward the lens through the bubbles'})
 print(result["outputs"])
 ```
 
@@ -66,9 +66,10 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("pixverse/v5.6/transition", {
-  "prompt": "Scene slowly transition into cat swimming under water",
-  "first_image": "https://static.sandbase.ai/examples/pixverse/v5.6/transition/input_first_image_url_1.jpg",
-  "end_image": "https://static.sandbase.ai/examples/pixverse/v5.6/transition/input_end_image_0.jpg"
+  "aspect_ratio": "16:9",
+  "end_image": "https://static.sandbase.ai/examples/a465c2bc-5129-4b55-9d03-b855a10dddde/input/641503d8-d55f-4d70-b1d6-ffae49685424.jpg",
+  "first_image": "https://static.sandbase.ai/examples/a465c2bc-5129-4b55-9d03-b855a10dddde/input/8ea51e2b-807b-459b-9ef6-90911e7d89a0.jpg",
+  "prompt": "The camera dives below the calm sea surface and a cat swims toward the lens through the bubbles"
 });
 console.log(result.outputs);
 ```
@@ -78,9 +79,10 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "pixverse/v5.6/transition", sandbase.Params{
-	"prompt": "Scene slowly transition into cat swimming under water",
-	"first_image": "https://static.sandbase.ai/examples/pixverse/v5.6/transition/input_first_image_url_1.jpg",
-	"end_image": "https://static.sandbase.ai/examples/pixverse/v5.6/transition/input_end_image_0.jpg",
+	"aspect_ratio": "16:9",
+	"end_image": "https://static.sandbase.ai/examples/a465c2bc-5129-4b55-9d03-b855a10dddde/input/641503d8-d55f-4d70-b1d6-ffae49685424.jpg",
+	"first_image": "https://static.sandbase.ai/examples/a465c2bc-5129-4b55-9d03-b855a10dddde/input/8ea51e2b-807b-459b-9ef6-90911e7d89a0.jpg",
+	"prompt": "The camera dives below the calm sea surface and a cat swims toward the lens through the bubbles",
 })
 ```
 

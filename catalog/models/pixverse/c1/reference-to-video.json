@@ -383,8 +383,53 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "image_references": [
+          {
+            "image_url": "https://static.sandbase.ai/examples/pixverse/v6/image-to-video/output_url_0.png",
+            "ref_name": "warrior",
+            "type": "subject"
+          }
+        ],
+        "prompt": "@warrior walks out of a blizzard onto a frozen lake, cape whipping in the wind, wide shot"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/98dd78d1-5873-462b-b98e-b93dd5a8fed3/output/157eacaf-4bc5-4b5c-b9a9-048df12549ed.mp4"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "generate_audio_switch": true,
+        "image_references": [
+          {
+            "image_url": "https://static.sandbase.ai/examples/pixverse/swap/input_image_0.jpg",
+            "ref_name": "woman",
+            "type": "subject"
+          },
+          {
+            "image_url": "https://static.sandbase.ai/examples/pixverse/v3.5/image-to-video/input_image_0.jpeg",
+            "ref_name": "street",
+            "type": "background"
+          }
+        ],
+        "prompt": "@woman walks through @street at night holding a clear umbrella, slow dolly shot"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/544fe2e3-4a87-4e53-bba5-db3ac182b897/output/3a473e2c-bdc2-4f86-8417-4b9e622cd4fc.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# PixVerse C1 Reference to Video\nPixVerse C1 reference-to-video generates a 1 to 15 second clip from up to 7 named reference images that you cite in the prompt with @name, at 360p to 1080p, with optional generated audio.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `image_references` | array, required | — | 1–7 objects `{image_url, ref_name, type}`; cite each as `@ref_name` in the prompt. |\n| `resolution` | `360p` / `540p` / `720p` / `1080p` | `720p` | Sets the price tier. |\n| `duration` | integer 1–15 | 5 | Output length in seconds. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `1:1` / `3:4` / `2:3` / `9:16` | `16:9` | Output frame shape. |\n| `generate_audio_switch` | boolean | false | Generate audio with the video. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n## Billing\nYou pay per output second; the rate depends on resolution and whether audio is on:\n| Output | 360p | 540p | 720p | 1080p |\n|---|---|---|---|---|\n| 5s (default) | $0.15 | $0.20 | $0.25 | $0.475 |\n| 10s | $0.30 | $0.40 | $0.50 | $0.95 |\n| 5s with audio | $0.20 | $0.25 | $0.325 | $0.60 |\nFailed runs are not charged.\n## Prompting\n- Give each reference a short `ref_name` and cite it in the prompt, e.g. `@dog runs across @room`.\n## Also on SandBase\nRelated: `pixverse/c1/image-to-video`, `pixverse/c1/text-to-video`, `pixverse/c1/transition`, `pixverse/v6/image-to-video`, `pixverse/v6/text-to-video`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/alibaba/wan/2.7/reference-to-video/cover-v5.jpg",
+  "cover_url": "https://static.sandbase.ai/covers/pixverse/c1/reference-to-video/cover-4c53e83bf883.webp",
   "page_url": "https://www.sandbase.ai/model/pixverse/c1/reference-to-video",
   "published_at": "2026-04-09T23:44:36.305Z",
   "created_at": "2026-05-15T10:56:15.42Z"

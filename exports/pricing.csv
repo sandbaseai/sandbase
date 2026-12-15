@@ -2592,6 +2592,8 @@ pixverse/v6/max/image-to-video,video,PixVerse,formula,,,,0.054,3.78,,async,POST 
 pixverse/v6/max/text-to-video,video,PixVerse,formula,,,,0.054,3.78,,async,POST /v1/run
 pixverse/v6/text-to-video,video,PixVerse,formula,,,,0.025,1.725,,async,POST /v1/run
 pixverse/v6/transition,video,PixVerse,formula,,,,0.025,1.725,,async,POST /v1/run
+pixverse/v7/image-to-video,video,PixVerse,formula,,,,0.10656,15.984,,async,POST /v1/run
+pixverse/v7/text-to-video,video,PixVerse,formula,,,,0.10656,15.984,,async,POST /v1/run
 polymarket/activity,api,Polymarket,per_call,0.012,,,,,,sync,POST /v1/run
 polymarket/book,api,Polymarket,per_call,0.012,,,,,,sync,POST /v1/run
 polymarket/builders-leaderboard,api,Polymarket,per_call,0.012,,,,,,sync,POST /v1/run
@@ -3437,6 +3439,22 @@ velabreakout/company,api,Vela Breakout,per_call,0.01,,,,,,async,POST /v1/run
 velabreakout/groups,api,Vela Breakout,formula,,,,0,0,,async,POST /v1/run
 velabreakout/ideas,api,Vela Breakout,per_call,0.02,,,,,,async,POST /v1/run
 velabreakout/rising-companies,api,Vela Breakout,per_call,0.02,,,,,,async,POST /v1/run
+vidu/2.0/image-to-video,video,Vidu,formula,,,,0.3,0.3,,async,POST /v1/run
+vidu/2.0/reference-to-image,image,Vidu,formula,,,,0.1,0.1,,async,POST /v1/run
+vidu/2.0/reference-to-video,video,Vidu,formula,,,,0.4,0.4,,async,POST /v1/run
+vidu/2.0/start-end-to-video,video,Vidu,formula,,,,0.2,0.2,,async,POST /v1/run
+vidu/2.0/template-to-video,video,Vidu,formula,,,,0.3,0.3,,async,POST /v1/run
+vidu/q1/image-to-video,video,Vidu,formula,,,,0.4,0.4,,async,POST /v1/run
+vidu/q1/reference-to-video,video,Vidu,formula,,,,0.4,0.4,,async,POST /v1/run
+vidu/q1/start-end-to-video,video,Vidu,formula,,,,0.4,0.4,,async,POST /v1/run
+vidu/q1/text-to-video,video,Vidu,formula,,,,0.4,0.4,,async,POST /v1/run
+vidu/q2/image-to-video/pro,video,Vidu,formula,,,,0.2,1,,async,POST /v1/run
+vidu/q2/image-to-video/turbo,video,Vidu,formula,,,,0.1,0.55,,async,POST /v1/run
+vidu/q2/reference-to-image,image,Vidu,formula,,,,0.1,0.1,,async,POST /v1/run
+vidu/q2/reference-to-video/pro,video,Vidu,formula,,,,0.2,1,,async,POST /v1/run
+vidu/q2/text-to-image,image,Vidu,formula,,,,0.1,0.1,,async,POST /v1/run
+vidu/q2/text-to-video,video,Vidu,formula,,,,0.1,0.9,,async,POST /v1/run
+vidu/q2/video-extension/pro,video,Vidu,formula,,,,0.15,0.805,,async,POST /v1/run
 vidu/q3/image-to-video,video,Vidu,formula,,,,0.07,2.56,,async,POST /v1/run
 vidu/q3/image-to-video/turbo,video,Vidu,formula,,,,0.04,1.28,,async,POST /v1/run
 vidu/q3/reference-to-video/mix,video,Vidu,formula,,,,0.07,2.464,,async,POST /v1/run

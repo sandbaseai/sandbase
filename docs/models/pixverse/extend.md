@@ -32,7 +32,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "pixverse/extend", "prompt": "A kid is talking into camera", "video": "https://static.sandbase.ai/examples/pixverse/extend/output_url_0.mp4"}'
+  -d '{"model": "pixverse/extend", "prompt": "The fox stops, lifts its head and howls as the sun rises higher", "video": "https://static.sandbase.ai/examples/a1f39ed7-c7c9-49b6-a65b-bad46f5ad57c/input/826b4d6e-b29c-43ab-af2d-dd0da4773a3b.mp4"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -40,7 +40,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('pixverse/extend', {'prompt': 'A kid is talking into camera', 'video': 'https://static.sandbase.ai/examples/pixverse/extend/output_url_0.mp4'})
+result = SandBase().run('pixverse/extend', {'prompt': 'The fox stops, lifts its head and howls as the sun rises higher', 'video': 'https://static.sandbase.ai/examples/a1f39ed7-c7c9-49b6-a65b-bad46f5ad57c/input/826b4d6e-b29c-43ab-af2d-dd0da4773a3b.mp4'})
 print(result["outputs"])
 ```
 
@@ -50,8 +50,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("pixverse/extend", {
-  "prompt": "A kid is talking into camera",
-  "video": "https://static.sandbase.ai/examples/pixverse/extend/output_url_0.mp4"
+  "prompt": "The fox stops, lifts its head and howls as the sun rises higher",
+  "video": "https://static.sandbase.ai/examples/a1f39ed7-c7c9-49b6-a65b-bad46f5ad57c/input/826b4d6e-b29c-43ab-af2d-dd0da4773a3b.mp4"
 });
 console.log(result.outputs);
 ```
@@ -61,8 +61,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "pixverse/extend", sandbase.Params{
-	"prompt": "A kid is talking into camera",
-	"video": "https://static.sandbase.ai/examples/pixverse/extend/output_url_0.mp4",
+	"prompt": "The fox stops, lifts its head and howls as the sun rises higher",
+	"video": "https://static.sandbase.ai/examples/a1f39ed7-c7c9-49b6-a65b-bad46f5ad57c/input/826b4d6e-b29c-43ab-af2d-dd0da4773a3b.mp4",
 })
 ```
 
@@ -77,12 +77,12 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 | name | type | required | description |
 |---|---|---|---|
 | `seed` | integer |  | Random seed for generation  |
-| `model` | string |  | The model version to use for generation one of: `v3.5`, `v4`, `v4.5`, `v5`, `v5.5`, `v5.6`, `v6`; default `"v4.5"` |
 | `style` | string |  | The style of the extended video one of: `anime`, `3d_animation`, `clay`, `comic`, `cyberpunk` |
 | `video` | string | yes | URL of the input video to extend  |
 | `prompt` | string | yes | Prompt describing how to extend the video  |
 | `duration` | integer |  | The duration of the generated video in seconds. 1080p videos are limited to 5 seconds one of: `5`, `8`; default `5` |
 | `resolution` | string |  | The resolution of the generated video one of: `360p`, `540p`, `720p`, `1080p`; default `"720p"` |
+| `model_version` | string |  | PixVerse model version used for the extension. Generated audio requires v6. one of: `v3.5`, `v4`, `v4.5`, `v5`, `v5.5`, `v5.6`, `v6`; default `"v4.5"` |
 | `generate_audio_switch` | boolean |  | Enable audio generation (BGM, SFX, dialogue). Supported in v5.6+ models. default `false` |
 
 ## Details
@@ -93,12 +93,12 @@ PixVerse Extend continues an existing video from its last frame, following a tex
 |---|---|---|---|
 | `prompt` | string, required | — | Text instruction. |
 | `video` | video URL, required | — | Input video URL. |
-| `model` | `v3.5` / `v4` / `v4.5` / `v5` / `v5.5` / `v5.6` / `v6` | `v4.5` | PixVerse model version used for the extension. |
 | `resolution` | `360p` / `540p` / `720p` / `1080p` | `720p` | Sets the price tier. |
 | `duration` | `5` / `8` | 5 | Output length in seconds. |
 | `style` | `anime` / `3d_animation` / `clay` / `comic` / `cyberpunk` | — | Optional style preset. |
-| `generate_audio_switch` | boolean | false | Generate audio with the video. |
+| `generate_audio_switch` | boolean | false | Generate audio with the video. Requires `model_version` `v6`. |
 | `seed` | integer | random | Fix it to compare prompt changes. |
+| `model_version` | `v3.5` / `v4` / `v4.5` / `v5` / `v5.5` / `v5.6` / `v6` | `v4.5` | PixVerse version used for the extension. |
 ### Billing
 You pay per clip; the price depends on resolution and duration:
 | Output | 360p | 540p | 720p | 1080p |

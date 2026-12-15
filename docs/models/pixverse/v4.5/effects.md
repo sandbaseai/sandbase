@@ -32,7 +32,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "pixverse/v4.5/effects", "image": "https://static.sandbase.ai/examples/pixverse/v4.5/effects/input_image_0.webp", "effect": "Kiss Me AI"}'
+  -d '{"model": "pixverse/v4.5/effects", "effect": "Holy Wings", "image": "https://static.sandbase.ai/examples/b4375f18-59ac-489a-a18d-83f595fa296d/input/279ff73a-9f1f-439f-aae6-44c98ff4c8e4.jpg"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -40,7 +40,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('pixverse/v4.5/effects', {'image': 'https://static.sandbase.ai/examples/pixverse/v4.5/effects/input_image_0.webp', 'effect': 'Kiss Me AI'})
+result = SandBase().run('pixverse/v4.5/effects', {'effect': 'Holy Wings', 'image': 'https://static.sandbase.ai/examples/b4375f18-59ac-489a-a18d-83f595fa296d/input/279ff73a-9f1f-439f-aae6-44c98ff4c8e4.jpg'})
 print(result["outputs"])
 ```
 
@@ -50,8 +50,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("pixverse/v4.5/effects", {
-  "image": "https://static.sandbase.ai/examples/pixverse/v4.5/effects/input_image_0.webp",
-  "effect": "Kiss Me AI"
+  "effect": "Holy Wings",
+  "image": "https://static.sandbase.ai/examples/b4375f18-59ac-489a-a18d-83f595fa296d/input/279ff73a-9f1f-439f-aae6-44c98ff4c8e4.jpg"
 });
 console.log(result.outputs);
 ```
@@ -61,8 +61,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "pixverse/v4.5/effects", sandbase.Params{
-	"image": "https://static.sandbase.ai/examples/pixverse/v4.5/effects/input_image_0.webp",
-	"effect": "Kiss Me AI",
+	"effect": "Holy Wings",
+	"image": "https://static.sandbase.ai/examples/b4375f18-59ac-489a-a18d-83f595fa296d/input/279ff73a-9f1f-439f-aae6-44c98ff4c8e4.jpg",
 })
 ```
 

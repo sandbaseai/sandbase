@@ -119,8 +119,33 @@
     ],
     "reference_price": 0.6
   },
+  "examples": [
+    {
+      "input": {
+        "prompt": "crunching snow footsteps, cold wind, distant birds",
+        "video": "https://static.sandbase.ai/examples/2bb57ec8-8bdf-42e9-8661-a0024b4ff009/input/fb0fc437-be90-49ba-9e26-261206822d82.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/2bb57ec8-8bdf-42e9-8661-a0024b4ff009/output/87e1af5b-6182-4e6c-a60a-463daea83dcf.mp4"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "prompt": "heavy rain, thunder, wind howling against glass",
+        "video": "https://static.sandbase.ai/examples/fbf0a454-8b7b-4df2-8677-0c0168eb27e2/input/b723f9ea-381e-46de-bc78-0bddaa905362.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/fbf0a454-8b7b-4df2-8677-0c0168eb27e2/output/9cdf5ee6-3c88-4729-8451-bc02bb528b32.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# PixVerse Sound Effects\nPixVerse Sound Effects generates a soundtrack of effects and ambience for a silent or existing video, optionally guided by a text prompt and mixed with the original audio.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string | — | Text instruction. |\n| `video` | video URL, required | — | Input video URL. |\n| `original_sound_switch` | boolean | false | Keep the input video's original audio. |\n## Billing\nYou pay $0.10 per started 5 seconds of input video:\n| Video length | Price |\n|---|---|\n| 5s | $0.10 |\n| 10s | $0.20 |\n| 30s | $0.60 |\nFailed runs are not charged.\n## Prompting\n- Name the sounds you want (\"rain on a tin roof, distant thunder\"); leave `prompt` empty to let the model choose.\n## Also on SandBase\nRelated: `pixverse/v6/image-to-video`, `pixverse/v6/text-to-video`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/kwaivgi/kling-video/o3/pro/text-to-video/cover-v5.png",
+  "cover_url": "https://static.sandbase.ai/covers/pixverse/sound-effects/cover-7af2fa449f0b.webp",
   "page_url": "https://www.sandbase.ai/model/pixverse/sound-effects",
   "published_at": "2025-07-07T20:56:55.765Z",
   "created_at": "2026-06-01T14:19:44.725Z"

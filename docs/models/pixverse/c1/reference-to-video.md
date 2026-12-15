@@ -48,7 +48,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "pixverse/c1/reference-to-video", "prompt": "A @character walks through a magical forest", "image_references": ["<image_references>"]}'
+  -d '{"model": "pixverse/c1/reference-to-video", "aspect_ratio": "16:9", "image_references": [{"image_url": "https://static.sandbase.ai/examples/pixverse/v6/image-to-video/output_url_0.png", "ref_name": "warrior", "type": "subject"}], "prompt": "@warrior walks out of a blizzard onto a frozen lake, cape whipping in the wind, wide shot"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -56,7 +56,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('pixverse/c1/reference-to-video', {'prompt': 'A @character walks through a magical forest', 'image_references': ['<image_references>']})
+result = SandBase().run('pixverse/c1/reference-to-video', {'aspect_ratio': '16:9', 'image_references': [{'image_url': 'https://static.sandbase.ai/examples/pixverse/v6/image-to-video/output_url_0.png', 'ref_name': 'warrior', 'type': 'subject'}], 'prompt': '@warrior walks out of a blizzard onto a frozen lake, cape whipping in the wind, wide shot'})
 print(result["outputs"])
 ```
 
@@ -66,10 +66,15 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("pixverse/c1/reference-to-video", {
-  "prompt": "A @character walks through a magical forest",
+  "aspect_ratio": "16:9",
   "image_references": [
-    "<image_references>"
-  ]
+    {
+      "image_url": "https://static.sandbase.ai/examples/pixverse/v6/image-to-video/output_url_0.png",
+      "ref_name": "warrior",
+      "type": "subject"
+    }
+  ],
+  "prompt": "@warrior walks out of a blizzard onto a frozen lake, cape whipping in the wind, wide shot"
 });
 console.log(result.outputs);
 ```
@@ -79,8 +84,13 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "pixverse/c1/reference-to-video", sandbase.Params{
-	"prompt": "A @character walks through a magical forest",
-	"image_references": []any{"<image_references>"},
+	"aspect_ratio": "16:9",
+	"image_references": []any{map[string]any{
+		"image_url": "https://static.sandbase.ai/examples/pixverse/v6/image-to-video/output_url_0.png",
+		"ref_name": "warrior",
+		"type": "subject",
+	}},
+	"prompt": "@warrior walks out of a blizzard onto a frozen lake, cape whipping in the wind, wide shot",
 })
 ```
 

@@ -1,6 +1,6 @@
-# PixVerse models API: 44 endpoints with pricing and code examples
+# PixVerse models API: 46 endpoints with pricing and code examples
 
-Call 44 PixVerse models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 46 PixVerse models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -48,6 +48,8 @@ Call 44 PixVerse models through SandBase with one API key: no separate account, 
 | [`pixverse/v6/max/text-to-video`](../models/pixverse/v6/max/text-to-video.md) | PixVerse V6 Max text-to-video generates a 1 to 15 second clip from a text prompt at 360p to 1080p, with aspect ratio and style presets and… | from $0.054 to $3.78 per run, depending on parameters |
 | [`pixverse/v6/text-to-video`](../models/pixverse/v6/text-to-video.md) | PixVerse V6 text-to-video generates a 1 to 15 second clip from a text prompt at 360p to 1080p, with aspect ratio and style presets and… | from $0.025 to $1.725 per run, depending on parameters |
 | [`pixverse/v6/transition`](../models/pixverse/v6/transition.md) | PixVerse V6 transition generates a 1 to 15 second clip that moves from a first-frame image to an end-frame image, guided by a text prompt,… | from $0.025 to $1.725 per run, depending on parameters |
+| [`pixverse/v7/image-to-video`](../models/pixverse/v7/image-to-video.md) | PixVerse V7 image-to-video animates a first-frame image into a 3 to 60 second clip guided by a text prompt at 480p, 720p, 1080p, or 2K and… | from $0.10656 to $15.984 per run, depending on parameters |
+| [`pixverse/v7/text-to-video`](../models/pixverse/v7/text-to-video.md) | PixVerse V7 text-to-video generates a 3 to 60 second clip from a text prompt at 480p, 720p, 1080p, or 2K, with 8 aspect ratios and… | from $0.10656 to $15.984 per run, depending on parameters |
 
 ## Quick start
 

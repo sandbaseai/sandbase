@@ -351,8 +351,34 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/086dccdd-6e2c-48bf-9066-8274795bc5c2/input/7556a180-80cb-423f-b4f0-63858b2e8550.png",
+        "prompt": "The warrior strides forward through the snowstorm as the glacier wolf walks beside her, slow tracking shot"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/086dccdd-6e2c-48bf-9066-8274795bc5c2/output/c3bcdda9-4ba4-418e-b397-04a72462040c.mp4"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "generate_audio_switch": true,
+        "image": "https://static.sandbase.ai/examples/38582b54-dcf3-4c70-b084-4aeaf1eda27d/input/44417013-8820-4ac4-84ed-8c846587dfea.jpeg",
+        "prompt": "She walks toward the camera through the rainy neon street, reflections ripple in the puddles, handheld follow shot"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/38582b54-dcf3-4c70-b084-4aeaf1eda27d/output/846b7138-62c4-46ef-9163-c1ca25769eed.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# PixVerse V5.6 Image to Video\nPixVerse V5.6 image-to-video animates a first-frame image into a 5, 8 or 10 second clip from a text prompt at 360p to 1080p, with style presets and optional generated audio.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `resolution` | `360p` / `540p` / `720p` / `1080p` | `720p` | Sets the price tier. |\n| `duration` | `5` / `8` / `10` | 5 | Output length in seconds. |\n| `style` | `anime` / `3d_animation` / `clay` / `comic` / `cyberpunk` | — | Optional style preset. |\n| `generate_audio_switch` | boolean | false | Generate audio with the video. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n## Billing\nYou pay per clip; the price depends on resolution and duration, plus an add-on when audio is on:\n| Output | 360p | 540p | 720p | 1080p |\n|---|---|---|---|---|\n| 5s (default) | $0.35 | $0.35 | $0.45 | $0.75 |\n| 8s | $0.70 | $0.70 | $0.90 | $1.50 |\n| 10s | $0.77 | $0.77 | $0.99 | — |\n| 5s with audio | $0.80 | $0.80 | $0.90 | $1.50 |\n1080p supports up to 8 seconds.\nFailed runs are not charged.\n## Prompting\n- Describe the motion and camera in one or two sentences.\n## Also on SandBase\nRelated: `pixverse/v5.6/text-to-video`, `pixverse/v5.6/transition`, `pixverse/v6/image-to-video`, `pixverse/v6/text-to-video`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/bytedance/seedance/2.0/image-to-video/cover-v3.jpg",
+  "cover_url": "https://static.sandbase.ai/covers/pixverse/v5.6/image-to-video/cover-9851ae935ddf.webp",
   "page_url": "https://www.sandbase.ai/model/pixverse/v5.6/image-to-video",
   "published_at": "2026-01-26T17:16:21.492Z",
   "created_at": "2026-06-01T14:23:16.454Z"

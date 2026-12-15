@@ -1,0 +1,354 @@
+{
+  "name": "vidu/2.0/template-to-video",
+  "display_name": "Vidu 2.0 Template to Video",
+  "type": "video",
+  "vendor": "Vidu",
+  "vendor_slug": "vidu",
+  "description": "Vidu 2.0 template-to-video turns one or more photos into a short clip using one of 181 effect templates such as hug, kiss or dreamy wedding.",
+  "tags": [
+    "image-to-video"
+  ],
+  "capabilities": [
+    "image-to-video"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "input_image_urls"
+    ],
+    "properties": {
+      "seed": {
+        "type": "integer",
+        "title": "Seed",
+        "description": "Random seed for generation"
+      },
+      "template": {
+        "enum": [
+          "dreamy_wedding",
+          "romantic_lift",
+          "sweet_proposal",
+          "couple_arrival",
+          "cupid_arrow",
+          "pet_lovers",
+          "lunar_newyear",
+          "hug",
+          "kiss",
+          "dynasty_dress",
+          "wish_sender",
+          "love_pose",
+          "hair_swap",
+          "youth_rewind",
+          "morphlab",
+          "live_photo",
+          "emotionlab",
+          "live_memory",
+          "interaction",
+          "christmas",
+          "pet_finger",
+          "eat_mushrooms",
+          "beast_chase_library",
+          "beast_chase_supermarket",
+          "petal_scattered",
+          "emoji_figure",
+          "hair_color_change",
+          "multiple_people_kissing",
+          "beast_chase_amazon",
+          "beast_chase_mountain",
+          "balloonman_explodes_pro",
+          "get_thinner",
+          "jump2pool",
+          "bodyshake",
+          "jiggle_up",
+          "shake_it_dance",
+          "subject_3",
+          "pubg_winner_hit",
+          "shake_it_down",
+          "blueprint_supreme",
+          "hip_twist",
+          "motor_dance",
+          "rat_dance",
+          "kwok_dance",
+          "leg_sweep_dance",
+          "heeseung_march",
+          "shake_to_max",
+          "dame_un_grrr",
+          "i_know",
+          "lit_bounce",
+          "wave_dance",
+          "chill_dance",
+          "hip_flicking",
+          "sakura_season",
+          "zongzi_wrap",
+          "zongzi_drop",
+          "dragonboat_shot",
+          "rain_kiss",
+          "child_memory",
+          "couple_drop",
+          "couple_walk",
+          "flower_receive",
+          "love_drop",
+          "cheek_kiss",
+          "carry_me",
+          "blow_kiss",
+          "love_fall",
+          "french_kiss_8s",
+          "workday_feels",
+          "love_story",
+          "bloom_magic",
+          "ghibli",
+          "minecraft",
+          "box_me",
+          "claw_me",
+          "clayshot",
+          "manga_meme",
+          "quad_meme",
+          "pixel_me",
+          "clayshot_duo",
+          "irasutoya",
+          "american_comic",
+          "simpsons_comic",
+          "yayoi_kusama_style",
+          "pop_art",
+          "jojo_style",
+          "slice_therapy",
+          "balloon_flyaway",
+          "flying",
+          "paperman",
+          "pinch",
+          "bloom_doorobear",
+          "gender_swap",
+          "nap_me",
+          "sexy_me",
+          "spin360",
+          "smooth_shift",
+          "paper_fall",
+          "jump_to_cloud",
+          "pilot",
+          "sweet_dreams",
+          "soul_depart",
+          "punch_hit",
+          "watermelon_hit",
+          "split_stance_pet",
+          "make_face",
+          "break_glass",
+          "split_stance_human",
+          "covered_liquid_metal",
+          "fluffy_plunge",
+          "pet_belly_dance",
+          "water_float",
+          "relax_cut",
+          "head_to_balloon",
+          "cloning",
+          "across_the_universe_jungle",
+          "clothes_spinning_remnant",
+          "across_the_universe_jurassic",
+          "across_the_universe_moon",
+          "fisheye_pet",
+          "hitchcock_zoom",
+          "cute_bangs",
+          "earth_zoom_out",
+          "fisheye_human",
+          "drive_yacht",
+          "virtual_singer",
+          "earth_zoom_in",
+          "aliens_coming",
+          "drive_ferrari",
+          "bjd_style",
+          "virtual_fitting",
+          "orbit",
+          "zoom_in",
+          "ai_outfit",
+          "spin180",
+          "orbit_dolly",
+          "orbit_dolly_fast",
+          "auto_spin",
+          "walk_forward",
+          "outfit_show",
+          "zoom_in_fast",
+          "zoom_out_image",
+          "zoom_out_startend",
+          "muscling",
+          "captain_america",
+          "hulk",
+          "cap_walk",
+          "hulk_dive",
+          "exotic_princess",
+          "beast_companion",
+          "cartoon_doll",
+          "golden_epoch",
+          "oscar_gala",
+          "fashion_stride",
+          "star_carpet",
+          "flame_carpet",
+          "frost_carpet",
+          "mecha_x",
+          "style_me",
+          "tap_me",
+          "saber_warrior",
+          "pet2human",
+          "graduation",
+          "fishermen",
+          "happy_birthday",
+          "fairy_me",
+          "ladudu_me",
+          "ladudu_me_random",
+          "squid_game",
+          "superman",
+          "grow_wings",
+          "clevage",
+          "fly_with_doraemon",
+          "creatice_product_down",
+          "pole_dance",
+          "hug_from_behind",
+          "creatice_product_up_cybercity",
+          "creatice_product_up_bluecircuit",
+          "creatice_product_up",
+          "run_fast",
+          "background_explosion"
+        ],
+        "type": "string",
+        "title": "Template",
+        "default": "hug",
+        "description": "AI video template to use. Pricing varies by template: Standard templates (hug, kiss, love_pose, etc.) cost 4 credits ($0.20), Premium templates (lunar_newyear, dynasty_dress, dreamy_wedding, etc.) cost 6 credits ($0.30), and Advanced templates (live_photo) cost 10 credits ($0.50)."
+      },
+      "aspect_ratio": {
+        "enum": [
+          "16:9",
+          "9:16"
+        ],
+        "type": "string",
+        "title": "Aspect Ratio",
+        "default": "16:9",
+        "description": "The aspect ratio of the generated image."
+      },
+      "input_image_urls": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "title": "Input Image Urls",
+        "examples": [
+          "https://static.sandbase.ai/examples/shengshu/vidu/2.0/template-to-video/input_input_image_urls_0.PNG"
+        ],
+        "description": "URLs of the images to use with the template. Number of images required varies by template: 'dynasty_dress' and 'shop_frame' accept 1-2 images, 'wish_sender' requires exactly 3 images, all other templates accept only 1 image."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "examples": [
+                "https://static.sandbase.ai/examples/shengshu/vidu/2.0/template-to-video/output_url_1.mp4"
+              ],
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(params.template ?? \"hug\") == \"live_photo\" ? 0.50 : (params.template ?? \"hug\") in [\"hug\", \"kiss\", \"love_pose\"] ? 0.20 : 0.30",
+    "formula_variables": [
+      "params.template"
+    ],
+    "reference_price": 0.2,
+    "price_examples": [
+      {
+        "params": {
+          "template": "dreamy_wedding"
+        },
+        "usd": 0.3
+      },
+      {
+        "params": {
+          "template": "romantic_lift"
+        },
+        "usd": 0.3
+      },
+      {
+        "params": {
+          "template": "sweet_proposal"
+        },
+        "usd": 0.3
+      },
+      {
+        "params": {
+          "template": "couple_arrival"
+        },
+        "usd": 0.3
+      },
+      {
+        "params": {
+          "template": "cupid_arrow"
+        },
+        "usd": 0.3
+      },
+      {
+        "params": {
+          "template": "pet_lovers"
+        },
+        "usd": 0.3
+      }
+    ]
+  },
+  "readme": "# Vidu 2.0 Template to Video\nVidu 2.0 template-to-video turns one or more photos into a short clip using one of 181 effect templates such as hug, kiss or dreamy wedding.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `aspect_ratio` | `16:9` / `9:16` | `16:9` | Output frame shape. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n| `template` | string, 181 options | `hug` | Effect template. Most cost $0.30; `hug`, `kiss`, `love_pose` $0.20; `live_photo` $0.50. |\n| `input_image_urls` | array, required | — | Photo URLs used by the template (some templates take two people). |\n## Billing\nYou pay per clip, by template tier:\n| Template | Price |\n|---|---|\n| `hug`, `kiss`, `love_pose` | $0.20 |\n| other templates | $0.30 |\n| `live_photo` | $0.50 |\nFailed runs are not charged.\n## Prompting\n- Use clear, front-facing photos; the template drives the motion.\n## Also on SandBase\nRelated: `vidu/2.0/image-to-video`, `vidu/2.0/reference-to-image`, `vidu/2.0/reference-to-video`, `vidu/q4/image-to-video`, `vidu/q3/text-to-video`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/vidu/2.0/template-to-video/cover-d56619b1671a.webp",
+  "page_url": "https://www.sandbase.ai/model/vidu/2.0/template-to-video",
+  "published_at": "2025-03-12T00:00:00Z",
+  "created_at": "2026-06-01T14:41:23.473Z"
+}

@@ -1,0 +1,232 @@
+{
+  "name": "vidu/q2/video-extension/pro",
+  "display_name": "Vidu Q2 Video Extension Pro",
+  "type": "video",
+  "vendor": "Vidu",
+  "vendor_slug": "vidu",
+  "description": "Vidu Q2 Pro video extension continues an existing video for 2 to 7 seconds at 720p or 1080p, optionally guided by a text prompt.",
+  "tags": [
+    "video-to-video"
+  ],
+  "capabilities": [
+    "video-to-video"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt",
+      "video"
+    ],
+    "properties": {
+      "seed": {
+        "type": "integer",
+        "title": "Seed",
+        "description": "Random seed for reproducibility. If None, a random seed is chosen."
+      },
+      "video": {
+        "type": "string",
+        "title": "Video Url",
+        "examples": [
+          "https://static.sandbase.ai/examples/shengshu/vidu/q2/video-extension/pro/output_url_0.mp4"
+        ],
+        "description": "URL of the video to extend"
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "maxLength": 3000,
+        "description": "text prompt to guide the video extension"
+      },
+      "duration": {
+        "enum": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "type": "integer",
+        "title": "Duration",
+        "default": 4,
+        "description": "Duration of the extension in seconds"
+      },
+      "resolution": {
+        "enum": [
+          "720p",
+          "1080p"
+        ],
+        "type": "string",
+        "title": "Resolution",
+        "default": "720p",
+        "description": "Output video resolution"
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "examples": [
+                "https://static.sandbase.ai/examples/shengshu/vidu/q2/video-extension/pro/output_url_1.mp4"
+              ],
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(params.resolution ?? \"720p\") == \"1080p\" ? 0.28 + (params.duration ?? 4) * 0.075 : (params.duration ?? 4) * 0.075",
+    "formula_variables": [
+      "params.duration",
+      "params.resolution"
+    ],
+    "reference_price": 0.3,
+    "price_examples": [
+      {
+        "params": {
+          "duration": 2,
+          "resolution": "720p"
+        },
+        "usd": 0.15
+      },
+      {
+        "params": {
+          "duration": 2,
+          "resolution": "1080p"
+        },
+        "usd": 0.43
+      },
+      {
+        "params": {
+          "duration": 3,
+          "resolution": "720p"
+        },
+        "usd": 0.225
+      },
+      {
+        "params": {
+          "duration": 3,
+          "resolution": "1080p"
+        },
+        "usd": 0.505
+      },
+      {
+        "params": {
+          "duration": 4,
+          "resolution": "720p"
+        },
+        "usd": 0.3
+      },
+      {
+        "params": {
+          "duration": 4,
+          "resolution": "1080p"
+        },
+        "usd": 0.58
+      },
+      {
+        "params": {
+          "duration": 5,
+          "resolution": "720p"
+        },
+        "usd": 0.375
+      },
+      {
+        "params": {
+          "duration": 5,
+          "resolution": "1080p"
+        },
+        "usd": 0.655
+      },
+      {
+        "params": {
+          "duration": 6,
+          "resolution": "720p"
+        },
+        "usd": 0.45
+      },
+      {
+        "params": {
+          "duration": 6,
+          "resolution": "1080p"
+        },
+        "usd": 0.73
+      },
+      {
+        "params": {
+          "duration": 7,
+          "resolution": "720p"
+        },
+        "usd": 0.525
+      },
+      {
+        "params": {
+          "duration": 7,
+          "resolution": "1080p"
+        },
+        "usd": 0.805
+      }
+    ]
+  },
+  "readme": "# Vidu Q2 Video Extension Pro\nVidu Q2 Pro video extension continues an existing video for 2 to 7 seconds at 720p or 1080p, optionally guided by a text prompt.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `video` | video URL, required | — | Input video URL. |\n| `resolution` | `720p` / `1080p` | `720p` | Sets the price tier. |\n| `duration` | `2` / `3` / `4` / `5` / `6` / `7` | 4 | Output length in seconds. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n## Billing\nYou pay per clip; the price depends on resolution and duration:\n| Duration | 720p | 1080p |\n|---|---|---|\n| 2s | $0.15 | $0.43 |\n| 4s (default) | $0.30 | $0.58 |\n| 7s | $0.525 | $0.805 |\nFailed runs are not charged.\n## Prompting\n- Describe what happens next, not the whole video again.\n## Also on SandBase\nRelated: `vidu/q2/image-to-video/pro`, `vidu/q2/image-to-video/turbo`, `vidu/q2/reference-to-image`, `vidu/q4/image-to-video`, `vidu/q3/text-to-video`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/vidu/q2/video-extension/pro/cover-b7e402b42cfa.webp",
+  "page_url": "https://www.sandbase.ai/model/vidu/q2/video-extension/pro",
+  "published_at": "2025-10-24T10:03:48.146Z",
+  "created_at": "2026-06-01T14:43:23.33Z"
+}

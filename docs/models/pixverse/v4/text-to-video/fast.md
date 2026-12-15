@@ -27,7 +27,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "pixverse/v4/text-to-video/fast", "prompt": "Epic low-cut camera capture of a girl clad in ultraviolet threads, Peter Max art style depiction, luminous diamond skin glistening under a vast moon'\''s radiance, embodied in a superhuman flight among mystical ruins, symbolizing a deity'\''s ritual ascent, hyper-detailed"}'
+  -d '{"model": "pixverse/v4/text-to-video/fast", "aspect_ratio": "16:9", "prompt": "A red fox trots through fresh snow at sunrise, breath steaming in the cold air, low tracking shot"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -35,7 +35,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('pixverse/v4/text-to-video/fast', {'prompt': "Epic low-cut camera capture of a girl clad in ultraviolet threads, Peter Max art style depiction, luminous diamond skin glistening under a vast moon's radiance, embodied in a superhuman flight among mystical ruins, symbolizing a deity's ritual ascent, hyper-detailed"})
+result = SandBase().run('pixverse/v4/text-to-video/fast', {'aspect_ratio': '16:9', 'prompt': 'A red fox trots through fresh snow at sunrise, breath steaming in the cold air, low tracking shot'})
 print(result["outputs"])
 ```
 
@@ -45,7 +45,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("pixverse/v4/text-to-video/fast", {
-  "prompt": "Epic low-cut camera capture of a girl clad in ultraviolet threads, Peter Max art style depiction, luminous diamond skin glistening under a vast moon's radiance, embodied in a superhuman flight among mystical ruins, symbolizing a deity's ritual ascent, hyper-detailed"
+  "aspect_ratio": "16:9",
+  "prompt": "A red fox trots through fresh snow at sunrise, breath steaming in the cold air, low tracking shot"
 });
 console.log(result.outputs);
 ```
@@ -55,7 +56,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "pixverse/v4/text-to-video/fast", sandbase.Params{
-	"prompt": "Epic low-cut camera capture of a girl clad in ultraviolet threads, Peter Max art style depiction, luminous diamond skin glistening under a vast moon's radiance, embodied in a superhuman flight among mystical ruins, symbolizing a deity's ritual ascent, hyper-detailed",
+	"aspect_ratio": "16:9",
+	"prompt": "A red fox trots through fresh snow at sunrise, breath steaming in the cold air, low tracking shot",
 })
 ```
 

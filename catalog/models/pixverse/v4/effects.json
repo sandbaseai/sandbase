@@ -289,8 +289,33 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "effect": "Holy Wings",
+        "image": "https://static.sandbase.ai/examples/4cf06e82-e201-4d56-b15a-178adddf9e61/input/b1badadb-1344-4da9-83d8-007c8bae5778.jpg"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/4cf06e82-e201-4d56-b15a-178adddf9e61/output/56635416-796f-46af-8952-31694022de20.mp4"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "effect": "Liquid Metal",
+        "image": "https://static.sandbase.ai/examples/45f487aa-1835-48e1-a723-7dd9c4135fe8/input/8423debc-f8fa-425b-adfd-570d16d8c80e.jpg"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/45f487aa-1835-48e1-a723-7dd9c4135fe8/output/2dd54dd3-812b-4886-8bc4-879229c8f34a.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# PixVerse V4 Effects\nPixVerse V4 effects turns a photo into a 5 or 8 second clip using one of 99 preset effect templates, at 360p to 1080p.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Photo of the subject. JPEG, PNG, or WebP URL. |\n| `effect` | string, 99 options, required | — | Effect template name. |\n| `resolution` | `360p` / `540p` / `720p` / `1080p` | `720p` | Sets the price tier. |\n| `duration` | `5` / `8` | 5 | Output length in seconds. |\n## Billing\nYou pay per clip; the price depends on resolution and duration:\n| Output | 360p | 540p | 720p | 1080p |\n|---|---|---|---|---|\n| 5s (default) | $0.15 | $0.15 | $0.20 | $0.40 |\n| 8s | $0.30 | $0.30 | $0.40 | $0.80 |\nFailed runs are not charged.\n## Prompting\n- Use a clear, front-facing photo of the subject; the effect template drives the motion.\n## Also on SandBase\nRelated: `pixverse/v4/image-to-video`, `pixverse/v4/image-to-video/fast`, `pixverse/v4/text-to-video`, `pixverse/v4/text-to-video/fast`, `pixverse/v6/image-to-video`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/alibaba/wan-animate/cover-v5.jpg",
+  "cover_url": "https://static.sandbase.ai/covers/pixverse/v4/effects/cover-42d13ecff92e.webp",
   "page_url": "https://www.sandbase.ai/model/pixverse/v4/effects",
   "published_at": "2025-04-23T17:11:05.284Z",
   "created_at": "2026-06-01T14:21:48.274Z"

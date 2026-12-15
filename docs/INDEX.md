@@ -1,13 +1,13 @@
 # SandBase capability index
 
-3916 capabilities · generated 2026-12-15T04:28:44Z
+3934 capabilities · generated 2026-12-15T08:31:51Z
 
 - [api](#api) (3079)
 - [audio](#audio) (165)
 - [embedding](#embedding) (2)
-- [image](#image) (253)
+- [image](#image) (256)
 - [llm](#llm) (138)
-- [video](#video) (279)
+- [video](#video) (294)
 
 ## api
 
@@ -3519,6 +3519,9 @@
 | [`tripo3d/tripo/smart-segment`](models/tripo3d/tripo/smart-segment.md) | 0.55–0.85 | async | Tripo Smart Segment splits an image or a 3D model into named semantic parts, returning a segmented 3D model and a part… |
 | [`tripo3d/tripo/smart-uv`](models/tripo3d/tripo/smart-uv.md) | 0.2 / call | async | Tripo Smart UV unwraps an existing 3D model into a clean UV layout, optionally baking the textures onto it. |
 | [`tripo3d/tripo/texture`](models/tripo3d/tripo/texture.md) | 0.1–0.3 | async | Tripo Texture paints new textures on an existing 3D model from a text prompt, one image or multiple views. |
+| [`vidu/2.0/reference-to-image`](models/vidu/2.0/reference-to-image.md) | 0.1 | async | Vidu 2.0 reference-to-image generates an image that keeps the subjects of one or more reference images, guided by a… |
+| [`vidu/q2/reference-to-image`](models/vidu/q2/reference-to-image.md) | 0.1 | async | Vidu Q2 reference-to-image generates an image that keeps the subjects of one or more reference images, guided by a… |
+| [`vidu/q2/text-to-image`](models/vidu/q2/text-to-image.md) | 0.1 | async | Vidu Q2 text-to-image generates an image from a text prompt in 16:9, 9:16 or 1:1. |
 | [`x-ai/grok-imagine-image`](models/x-ai/grok-imagine-image.md) | ~0.017 | sync, async | Grok Imagine Image by xAI generates images from a prompt or edits up to 5 input images, at $0.02 per image. Call it… |
 | [`x-ai/grok-imagine-image-2.0`](models/x-ai/grok-imagine-image-2.0.md) | ~0.034 | sync, async | Grok Imagine Image 2.0 by xAI generates images from a prompt or edits up to 5 input images at 1K, 1.5K or 2K. Call it… |
 | [`x-ai/grok-imagine-image/2.0/edit`](models/x-ai/grok-imagine-image/2.0/edit.md) | ~0.0595 | async | Grok Imagine Image 2.0 Edit is xAI's intelligent image editing model. Transform, retouch, and reimagine existing… |
@@ -3924,6 +3927,8 @@
 | [`pixverse/v6/max/text-to-video`](models/pixverse/v6/max/text-to-video.md) | 0.054–3.78 | async | PixVerse V6 Max text-to-video generates a 1 to 15 second clip from a text prompt at 360p to 1080p, with aspect ratio… |
 | [`pixverse/v6/text-to-video`](models/pixverse/v6/text-to-video.md) | 0.025–1.725 | async | PixVerse V6 text-to-video generates a 1 to 15 second clip from a text prompt at 360p to 1080p, with aspect ratio and… |
 | [`pixverse/v6/transition`](models/pixverse/v6/transition.md) | 0.025–1.725 | async | PixVerse V6 transition generates a 1 to 15 second clip that moves from a first-frame image to an end-frame image,… |
+| [`pixverse/v7/image-to-video`](models/pixverse/v7/image-to-video.md) | 0.10656–15.984 | async | PixVerse V7 image-to-video animates a first-frame image into a 3 to 60 second clip guided by a text prompt at 480p,… |
+| [`pixverse/v7/text-to-video`](models/pixverse/v7/text-to-video.md) | 0.10656–15.984 | async | PixVerse V7 text-to-video generates a 3 to 60 second clip from a text prompt at 480p, 720p, 1080p, or 2K, with 8… |
 | [`sandai/magi-2`](models/sandai/magi-2.md) | 0.32–2.4 | async | MAGI-2 by Sand AI turns text, a first and last frame, or reference images, videos and audio into a 1080p video of 4 to… |
 | [`sandai/magi-2/image-to-video`](models/sandai/magi-2/image-to-video.md) | 0.32–2.4 | async | MAGI-2 by Sand AI animates a first frame, or a first and last frame, into a 1080p video of 4 to 30 seconds with native… |
 | [`sandai/magi-2/reference-to-video`](models/sandai/magi-2/reference-to-video.md) | 0.32–2.4 | async | MAGI-2 by Sand AI creates a 1080p video of 4 to 30 seconds with native audio, guided by up to 10 reference images, 5… |
@@ -3934,6 +3939,19 @@
 | [`tencent/hunyuan-video/1.5/text-to-video`](models/tencent/hunyuan-video/1.5/text-to-video.md) | ~0.375 | async | Hunyuan Video 1.5 Text to Video by Tencent, an open video model, generates a 5 second 720p clip from a text prompt in… |
 | [`topaz/upscale/video`](models/topaz/upscale/video.md) | ~0.1 | async | Topaz Video Upscale enlarges a video 1× to 4× and cleans it up with adjustable noise, halo and compression-artifact… |
 | [`veed/lipsync/2.0`](models/veed/lipsync/2.0.md) | ~0.375 | async | VEED Lipsync 2.0 makes the person in a video articulate a new audio track. |
+| [`vidu/2.0/image-to-video`](models/vidu/2.0/image-to-video.md) | 0.3 | async | Vidu 2.0 image-to-video animates a first-frame image into a 4 second clip from a text prompt, with adjustable motion… |
+| [`vidu/2.0/reference-to-video`](models/vidu/2.0/reference-to-video.md) | 0.4 | async | Vidu 2.0 reference-to-video generates a 4 second clip that keeps the subjects of one or more reference images, guided… |
+| [`vidu/2.0/start-end-to-video`](models/vidu/2.0/start-end-to-video.md) | 0.2 | async | Vidu 2.0 start-end-to-video generates a 4 second clip that moves from a start frame to an end frame, guided by a text… |
+| [`vidu/2.0/template-to-video`](models/vidu/2.0/template-to-video.md) | 0.3 | async | Vidu 2.0 template-to-video turns one or more photos into a short clip using one of 181 effect templates such as hug,… |
+| [`vidu/q1/image-to-video`](models/vidu/q1/image-to-video.md) | 0.4 | async | Vidu Q1 image-to-video animates a first-frame image into a 5 second 1080p clip from a text prompt, with adjustable… |
+| [`vidu/q1/reference-to-video`](models/vidu/q1/reference-to-video.md) | 0.4 | async | Vidu Q1 reference-to-video generates a 5 second clip that keeps the subjects of up to 7 reference images, with… |
+| [`vidu/q1/start-end-to-video`](models/vidu/q1/start-end-to-video.md) | 0.4 | async | Vidu Q1 start-end-to-video generates a clip that moves from a start frame to an end frame, guided by a text prompt. |
+| [`vidu/q1/text-to-video`](models/vidu/q1/text-to-video.md) | 0.4 | async | Vidu Q1 text-to-video generates a 5 second 1080p clip from a text prompt, in general or anime style. |
+| [`vidu/q2/image-to-video/pro`](models/vidu/q2/image-to-video/pro.md) | 0.2–1 | async | Vidu Q2 Pro image-to-video animates a first-frame image, optionally toward an end frame, into a 2 to 8 second clip at… |
+| [`vidu/q2/image-to-video/turbo`](models/vidu/q2/image-to-video/turbo.md) | 0.1–0.55 | async | Vidu Q2 Turbo image-to-video is the faster, lower-cost Q2 tier: animate a first-frame image, optionally toward an end… |
+| [`vidu/q2/reference-to-video/pro`](models/vidu/q2/reference-to-video/pro.md) | 0.2–1 | async | Vidu Q2 Pro reference-to-video generates a 1 to 8 second clip from reference images and reference videos at 540p to… |
+| [`vidu/q2/text-to-video`](models/vidu/q2/text-to-video.md) | 0.1–0.9 | async | Vidu Q2 text-to-video generates a 2 to 8 second clip from a text prompt at 360p to 1080p, with optional background… |
+| [`vidu/q2/video-extension/pro`](models/vidu/q2/video-extension/pro.md) | 0.15–0.805 | async | Vidu Q2 Pro video extension continues an existing video for 2 to 7 seconds at 720p or 1080p, optionally guided by a… |
 | [`vidu/q3/image-to-video`](models/vidu/q3/image-to-video.md) | 0.07–2.56 | async | Vidu Q3 by Shengshu - animate still images into dynamic videos with AI. Transform photos into cinematic clips with… |
 | [`vidu/q3/image-to-video/turbo`](models/vidu/q3/image-to-video/turbo.md) | 0.04–1.28 | async | Vidu Q3 Turbo by Shengshu - animate still images into dynamic videos with AI. Transform photos into cinematic clips… |
 | [`vidu/q3/reference-to-video/mix`](models/vidu/q3/reference-to-video/mix.md) | 0.07–2.464 | async | Vidu Q3 Mix by Shengshu - animate still images into dynamic videos with AI. Transform photos into cinematic clips with… |

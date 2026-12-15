@@ -48,7 +48,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "pixverse/v6/extend", "prompt": "A kid is talking into camera", "video": "https://static.sandbase.ai/examples/pixverse/v6/extend/output_url_0.mp4"}'
+  -d '{"model": "pixverse/v6/extend", "prompt": "The fox stops, lifts its head and howls as the sun rises higher", "video": "https://static.sandbase.ai/examples/b91744e1-08f8-4415-8811-c154fb0fc577/input/455465c6-3a0e-419d-9c2c-1c4c5511fdf1.mp4"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -56,7 +56,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('pixverse/v6/extend', {'prompt': 'A kid is talking into camera', 'video': 'https://static.sandbase.ai/examples/pixverse/v6/extend/output_url_0.mp4'})
+result = SandBase().run('pixverse/v6/extend', {'prompt': 'The fox stops, lifts its head and howls as the sun rises higher', 'video': 'https://static.sandbase.ai/examples/b91744e1-08f8-4415-8811-c154fb0fc577/input/455465c6-3a0e-419d-9c2c-1c4c5511fdf1.mp4'})
 print(result["outputs"])
 ```
 
@@ -66,8 +66,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("pixverse/v6/extend", {
-  "prompt": "A kid is talking into camera",
-  "video": "https://static.sandbase.ai/examples/pixverse/v6/extend/output_url_0.mp4"
+  "prompt": "The fox stops, lifts its head and howls as the sun rises higher",
+  "video": "https://static.sandbase.ai/examples/b91744e1-08f8-4415-8811-c154fb0fc577/input/455465c6-3a0e-419d-9c2c-1c4c5511fdf1.mp4"
 });
 console.log(result.outputs);
 ```
@@ -77,8 +77,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "pixverse/v6/extend", sandbase.Params{
-	"prompt": "A kid is talking into camera",
-	"video": "https://static.sandbase.ai/examples/pixverse/v6/extend/output_url_0.mp4",
+	"prompt": "The fox stops, lifts its head and howls as the sun rises higher",
+	"video": "https://static.sandbase.ai/examples/b91744e1-08f8-4415-8811-c154fb0fc577/input/455465c6-3a0e-419d-9c2c-1c4c5511fdf1.mp4",
 })
 ```
 

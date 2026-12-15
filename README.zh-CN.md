@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <!-- counts:zh --><b>3,900+ 个模型和 API</b> · 800+ 个 AI 模型 · 3,000+ 个数据 API，来自 250+ 个平台<br><b>每天 100 次免费 API 调用</b> · <b>沙箱免费</b> · <b>Agent 免费</b><!-- /counts:zh -->
+  <!-- counts:zh --><b>3,900+ 个模型和 API</b> · 850+ 个 AI 模型 · 3,000+ 个数据 API，来自 250+ 个平台<br><b>每天 100 次免费 API 调用</b> · <b>沙箱免费</b> · <b>Agent 免费</b><!-- /counts:zh -->
 </p>
 
 <p align="center">
@@ -113,7 +113,7 @@ TypeScript 和 Go 的用法一样，见 [`sdk/typescript`](sdk/typescript) 和 [
 <!-- inside:zh -->
 | | 数量 | 包括 |
 |---|---|---|
-| **AI 模型** | 800+ | LLM 100+、视频 250+、图像 250+、音频 150+：Alibaba, Google, Kling, OpenAI, PixVerse, Meshy, ByteDance, MiniMax 等 |
+| **AI 模型** | 850+ | LLM 100+、视频 250+、图像 250+、音频 150+：Alibaba, Google, Kling, OpenAI, PixVerse, Meshy, ByteDance, MiniMax 等 |
 | 社媒与内容 | 1,200+ | Douyin, TikTok, Instagram, Xiaohongshu, Weibo, YouTube, Zhihu, Bilibili, Kuaishou, LinkedIn 等 |
 | 搜索、SEO 与网页数据 | 350+ | DataForSEO, Ahrefs, Google, Similarweb, Semrush, Firecrawl, Baidu, Brave, Bing, DuckDuckGo 等 |
 | 电商、应用与点评 | 250+ | 1688, Amazon, Best Buy, Epic Games Store, H&M, Channel3, GetApp, Temu, Etsy, Taobao 等 |

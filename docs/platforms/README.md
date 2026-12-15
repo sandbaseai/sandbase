@@ -19,7 +19,7 @@
 | [YouTube](youtube.md) | 54 | data API |
 | [Zhihu](zhihu.md) | 51 | data API |
 | [Bilibili](bilibili.md) | 46 | data API |
-| [PixVerse](pixverse.md) | 44 | video generation model |
+| [PixVerse](pixverse.md) | 46 | video generation model |
 | [Meshy](meshy.md) | 43 | image generation model |
 | [Kuaishou](kuaishou.md) | 40 | data API |
 | [Bytedance](bytedance.md) | 39 | LLM, audio model, image generation model, video generation model |
@@ -45,6 +45,7 @@
 | [Midjourney](midjourney.md) | 25 | image generation model |
 | [Mureka](mureka.md) | 25 | audio model, video generation model |
 | [Financial Datasets](financial-datasets.md) | 24 | data API |
+| [Vidu](vidu.md) | 23 | image generation model, video generation model |
 | [CoinGecko](coingecko.md) | 22 | data API |
 | [ESPN](espn.md) | 22 | data API |
 | [WeChat Channels](wechat-channels.md) | 22 | data API |
@@ -131,7 +132,6 @@
 | [Telegram](telegram.md) | 7 | data API |
 | [TMDB](tmdb.md) | 7 | data API |
 | [USAspending](usaspending.md) | 7 | data API |
-| [Vidu](vidu.md) | 7 | video generation model |
 | [X-Rates](x-rates.md) | 7 | data API |
 | [Ximalaya](ximalaya.md) | 7 | data API |
 | [Yellow Pages](yellow-pages.md) | 7 | data API |

@@ -5,7 +5,7 @@
 <h3 align="center">One API Key. Build Your Personal Agent.</h3>
 
 <p align="center">
-  <!-- counts:en --><b>3,900+ models &amp; APIs</b> · 800+ AI models · 3,000+ data APIs from 250+ platforms<br><b>100 free API calls / day</b> · <b>Free sandboxes</b> · <b>Free agents</b><!-- /counts:en -->
+  <!-- counts:en --><b>3,900+ models &amp; APIs</b> · 850+ AI models · 3,000+ data APIs from 250+ platforms<br><b>100 free API calls / day</b> · <b>Free sandboxes</b> · <b>Free agents</b><!-- /counts:en -->
 </p>
 
 <p align="center">
@@ -196,7 +196,7 @@ Open [`examples/http/sandbase.http`](examples/http/sandbase.http) and click *Sen
 <!-- inside:en -->
 | | Count | Includes |
 |---|---|---|
-| **AI models** | 800+ | 100+ LLMs, 250+ video, 250+ image, 150+ audio: Alibaba, Google, Kling, OpenAI, PixVerse, Meshy, ByteDance, MiniMax, … |
+| **AI models** | 850+ | 100+ LLMs, 250+ video, 250+ image, 150+ audio: Alibaba, Google, Kling, OpenAI, PixVerse, Meshy, ByteDance, MiniMax, … |
 | Social & content | 1,200+ | Douyin, TikTok, Instagram, Xiaohongshu, Weibo, YouTube, Zhihu, Bilibili, Kuaishou, LinkedIn, … |
 | Search, SEO & web data | 350+ | DataForSEO, Ahrefs, Google, Similarweb, Semrush, Firecrawl, Baidu, Brave, Bing, DuckDuckGo, … |
 | E-commerce, apps & reviews | 250+ | 1688, Amazon, Best Buy, Epic Games Store, H&M, Channel3, GetApp, Temu, Etsy, Taobao, … |

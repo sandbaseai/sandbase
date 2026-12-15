@@ -1,0 +1,260 @@
+{
+  "name": "vidu/q2/reference-to-video/pro",
+  "display_name": "Vidu Q2 Reference to Video Pro",
+  "type": "video",
+  "vendor": "Vidu",
+  "vendor_slug": "vidu",
+  "description": "Vidu Q2 Pro reference-to-video generates a 1 to 8 second clip from reference images and reference videos at 540p to 1080p, with optional background music.",
+  "tags": [
+    "image-to-video"
+  ],
+  "capabilities": [
+    "image-to-video"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt"
+    ],
+    "properties": {
+      "bgm": {
+        "type": "boolean",
+        "title": "Bgm",
+        "default": false,
+        "description": "Whether to add background music to the generated video"
+      },
+      "seed": {
+        "type": "integer",
+        "title": "Seed",
+        "description": "Random seed for reproducibility. If None, a random seed is chosen."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "@Figure 1 Character Reference@Refer to the special effects, movements, and camera work of Video 1."
+        ],
+        "maxLength": 2000,
+        "description": "Text prompt for video generation, max 2000 characters"
+      },
+      "duration": {
+        "type": "integer",
+        "title": "Duration",
+        "default": 4,
+        "maximum": 8,
+        "minimum": 1,
+        "description": "Duration of the video in seconds (0 for automatic duration)"
+      },
+      "resolution": {
+        "enum": [
+          "540p",
+          "720p",
+          "1080p"
+        ],
+        "type": "string",
+        "title": "Resolution",
+        "default": "720p",
+        "description": "Output video resolution"
+      },
+      "aspect_ratio": {
+        "enum": [
+          "21:9",
+          "16:9",
+          "3:2",
+          "4:3",
+          "5:4",
+          "1:1",
+          "4:5",
+          "3:4",
+          "2:3",
+          "9:16"
+        ],
+        "type": "string",
+        "title": "Aspect Ratio",
+        "default": "16:9",
+        "description": "The aspect ratio of the generated image."
+      },
+      "movement_amplitude": {
+        "enum": [
+          "auto",
+          "small",
+          "medium",
+          "large"
+        ],
+        "type": "string",
+        "title": "Movement Amplitude",
+        "default": "auto",
+        "description": "The movement amplitude of objects in the frame"
+      },
+      "reference_image_urls": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "title": "Reference Image Urls",
+        "examples": [
+          "https://static.sandbase.ai/examples/shengshu/vidu/q2/reference-to-video/pro/input_reference_image_urls_0.png"
+        ],
+        "maxItems": 7,
+        "description": "URLs of the reference images for subject appearance. If videos are provided, up to 4 images are allowed; otherwise up to 7 images."
+      },
+      "reference_video_urls": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "title": "Reference Video Urls",
+        "examples": [
+          "https://static.sandbase.ai/examples/shengshu/vidu/q2/reference-to-video/pro/input_reference_video_urls_1.mp4"
+        ],
+        "maxItems": 2,
+        "description": "URLs of the reference videos for video editing or motion reference. Supports up to 2 videos."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "examples": [
+                "https://static.sandbase.ai/examples/shengshu/vidu/q2/reference-to-video/pro/output_url_2.mp4"
+              ],
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(params.resolution ?? \"720p\") == \"1080p\" ? 0.20 + (params.duration ?? 4) * 0.10 : (params.resolution ?? \"720p\") == \"720p\" ? 0.30 : Math.max(0.20, 0.05 + (params.duration ?? 4) * 0.025)",
+    "formula_variables": [
+      "params.duration",
+      "params.resolution"
+    ],
+    "reference_price": 0.3,
+    "price_examples": [
+      {
+        "params": {
+          "duration": 1,
+          "resolution": "540p"
+        },
+        "usd": 0.2
+      },
+      {
+        "params": {
+          "duration": 1,
+          "resolution": "720p"
+        },
+        "usd": 0.3
+      },
+      {
+        "params": {
+          "duration": 1,
+          "resolution": "1080p"
+        },
+        "usd": 0.3
+      },
+      {
+        "params": {
+          "duration": 4,
+          "resolution": "540p"
+        },
+        "usd": 0.2
+      },
+      {
+        "params": {
+          "duration": 4,
+          "resolution": "720p"
+        },
+        "usd": 0.3
+      },
+      {
+        "params": {
+          "duration": 4,
+          "resolution": "1080p"
+        },
+        "usd": 0.6
+      },
+      {
+        "params": {
+          "duration": 8,
+          "resolution": "540p"
+        },
+        "usd": 0.25
+      },
+      {
+        "params": {
+          "duration": 8,
+          "resolution": "720p"
+        },
+        "usd": 0.3
+      },
+      {
+        "params": {
+          "duration": 8,
+          "resolution": "1080p"
+        },
+        "usd": 1
+      }
+    ]
+  },
+  "readme": "# Vidu Q2 Reference to Video Pro\nVidu Q2 Pro reference-to-video generates a 1 to 8 second clip from reference images and reference videos at 540p to 1080p, with optional background music.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `resolution` | `540p` / `720p` / `1080p` | `720p` | Sets the price tier. |\n| `duration` | integer 1–8 | 4 | Output length in seconds. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | `16:9` | Output frame shape. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n| `bgm` | boolean | false | Add background music. |\n| `movement_amplitude` | `auto` / `small` / `medium` / `large` | `auto` | How much the subject and camera move. |\n| `reference_image_urls` | array | — | Reference image URLs; the subjects are kept in the output (up to 7; 4 when videos are given). |\n| `reference_video_urls` | array | — | Up to 2 reference video URLs for motion or editing. |\n## Billing\nYou pay per clip; the price depends on resolution and duration:\n| Duration | 540p | 720p | 1080p |\n|---|---|---|---|\n| 1s | $0.20 | $0.30 | $0.30 |\n| 4s (default) | $0.20 | $0.30 | $0.60 |\n| 8s | $0.25 | $0.30 | $1.00 |\nFailed runs are not charged.\n## Prompting\n- Use clean reference images of each subject and describe how they interact.\n## Also on SandBase\nRelated: `vidu/q2/image-to-video/pro`, `vidu/q2/image-to-video/turbo`, `vidu/q2/reference-to-image`, `vidu/q4/image-to-video`, `vidu/q3/text-to-video`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/vidu/q2/reference-to-video/pro/cover-7d6ab80417a8.webp",
+  "page_url": "https://www.sandbase.ai/model/vidu/q2/reference-to-video/pro",
+  "published_at": "2026-01-19T19:49:20.023Z",
+  "created_at": "2026-06-01T14:42:36.228Z"
+}

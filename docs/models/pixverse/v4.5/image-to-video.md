@@ -32,7 +32,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "pixverse/v4.5/image-to-video", "prompt": "A woman warrior with her hammer walking with his glacier wolf.", "image": "https://static.sandbase.ai/examples/pixverse/v4.5/image-to-video/output_url_0.png"}'
+  -d '{"model": "pixverse/v4.5/image-to-video", "image": "https://static.sandbase.ai/examples/5caa6930-e6eb-41eb-b3b7-eed1820e4fd9/input/090e9ecc-87f0-47b7-b98d-e9aac65df273.png", "prompt": "The warrior strides forward through the snowstorm as the glacier wolf walks beside her, slow tracking shot"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -40,7 +40,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('pixverse/v4.5/image-to-video', {'prompt': 'A woman warrior with her hammer walking with his glacier wolf.', 'image': 'https://static.sandbase.ai/examples/pixverse/v4.5/image-to-video/output_url_0.png'})
+result = SandBase().run('pixverse/v4.5/image-to-video', {'image': 'https://static.sandbase.ai/examples/5caa6930-e6eb-41eb-b3b7-eed1820e4fd9/input/090e9ecc-87f0-47b7-b98d-e9aac65df273.png', 'prompt': 'The warrior strides forward through the snowstorm as the glacier wolf walks beside her, slow tracking shot'})
 print(result["outputs"])
 ```
 
@@ -50,8 +50,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("pixverse/v4.5/image-to-video", {
-  "prompt": "A woman warrior with her hammer walking with his glacier wolf.",
-  "image": "https://static.sandbase.ai/examples/pixverse/v4.5/image-to-video/output_url_0.png"
+  "image": "https://static.sandbase.ai/examples/5caa6930-e6eb-41eb-b3b7-eed1820e4fd9/input/090e9ecc-87f0-47b7-b98d-e9aac65df273.png",
+  "prompt": "The warrior strides forward through the snowstorm as the glacier wolf walks beside her, slow tracking shot"
 });
 console.log(result.outputs);
 ```
@@ -61,8 +61,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "pixverse/v4.5/image-to-video", sandbase.Params{
-	"prompt": "A woman warrior with her hammer walking with his glacier wolf.",
-	"image": "https://static.sandbase.ai/examples/pixverse/v4.5/image-to-video/output_url_0.png",
+	"image": "https://static.sandbase.ai/examples/5caa6930-e6eb-41eb-b3b7-eed1820e4fd9/input/090e9ecc-87f0-47b7-b98d-e9aac65df273.png",
+	"prompt": "The warrior strides forward through the snowstorm as the glacier wolf walks beside her, slow tracking shot",
 })
 ```
 

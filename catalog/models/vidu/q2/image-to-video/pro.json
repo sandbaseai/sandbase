@@ -1,0 +1,259 @@
+{
+  "name": "vidu/q2/image-to-video/pro",
+  "display_name": "Vidu Q2 Image to Video Pro",
+  "type": "video",
+  "vendor": "Vidu",
+  "vendor_slug": "vidu",
+  "description": "Vidu Q2 Pro image-to-video animates a first-frame image, optionally toward an end frame, into a 2 to 8 second clip at 720p or 1080p, with optional background music.",
+  "tags": [
+    "image-to-video"
+  ],
+  "capabilities": [
+    "image-to-video"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt",
+      "image"
+    ],
+    "properties": {
+      "bgm": {
+        "type": "boolean",
+        "title": "Bgm",
+        "default": false,
+        "description": "Whether to add background music to the video (only for 4-second videos)"
+      },
+      "seed": {
+        "type": "integer",
+        "title": "Seed",
+        "description": "Random seed for reproducibility. If None, a random seed is chosen."
+      },
+      "image": {
+        "type": "string",
+        "title": "Image Url",
+        "examples": [
+          "https://static.sandbase.ai/examples/shengshu/vidu/q2/image-to-video/pro/input_image_0.webp"
+        ],
+        "description": "URL of the image to use as the starting frame"
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "A woman walking through a vibrant city street at night, neon lights reflecting off wet pavement."
+        ],
+        "maxLength": 3000,
+        "description": "Text prompt for video generation, max 3000 characters"
+      },
+      "duration": {
+        "enum": [
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "type": "integer",
+        "title": "Duration",
+        "default": 4,
+        "description": "Duration of the video in seconds"
+      },
+      "end_image": {
+        "type": "string",
+        "title": "End Image",
+        "description": "URL of the image to use as the ending frame. When provided, generates a transition video between start and end frames."
+      },
+      "resolution": {
+        "enum": [
+          "720p",
+          "1080p"
+        ],
+        "type": "string",
+        "title": "Resolution",
+        "default": "720p",
+        "description": "Output video resolution"
+      },
+      "movement_amplitude": {
+        "enum": [
+          "auto",
+          "small",
+          "medium",
+          "large"
+        ],
+        "type": "string",
+        "title": "Movement Amplitude",
+        "default": "auto",
+        "description": "The movement amplitude of objects in the frame"
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "examples": [
+                "https://static.sandbase.ai/examples/shengshu/vidu/q2/image-to-video/pro/output_url_1.mp4"
+              ],
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(params.resolution ?? \"720p\") == \"1080p\" ? 0.30 + (params.duration ?? 4) * 0.10 : 0.10 + (params.duration ?? 4) * 0.05",
+    "formula_variables": [
+      "params.duration",
+      "params.resolution"
+    ],
+    "reference_price": 0.3,
+    "price_examples": [
+      {
+        "params": {
+          "duration": 2,
+          "resolution": "720p"
+        },
+        "usd": 0.2
+      },
+      {
+        "params": {
+          "duration": 2,
+          "resolution": "1080p"
+        },
+        "usd": 0.5
+      },
+      {
+        "params": {
+          "duration": 3,
+          "resolution": "720p"
+        },
+        "usd": 0.25
+      },
+      {
+        "params": {
+          "duration": 3,
+          "resolution": "1080p"
+        },
+        "usd": 0.6
+      },
+      {
+        "params": {
+          "duration": 4,
+          "resolution": "720p"
+        },
+        "usd": 0.3
+      },
+      {
+        "params": {
+          "duration": 4,
+          "resolution": "1080p"
+        },
+        "usd": 0.7
+      },
+      {
+        "params": {
+          "duration": 5,
+          "resolution": "720p"
+        },
+        "usd": 0.35
+      },
+      {
+        "params": {
+          "duration": 5,
+          "resolution": "1080p"
+        },
+        "usd": 0.8
+      },
+      {
+        "params": {
+          "duration": 6,
+          "resolution": "720p"
+        },
+        "usd": 0.4
+      },
+      {
+        "params": {
+          "duration": 6,
+          "resolution": "1080p"
+        },
+        "usd": 0.9
+      },
+      {
+        "params": {
+          "duration": 7,
+          "resolution": "720p"
+        },
+        "usd": 0.45
+      },
+      {
+        "params": {
+          "duration": 7,
+          "resolution": "1080p"
+        },
+        "usd": 1
+      }
+    ]
+  },
+  "readme": "# Vidu Q2 Image to Video Pro\nVidu Q2 Pro image-to-video animates a first-frame image, optionally toward an end frame, into a 2 to 8 second clip at 720p or 1080p, with optional background music.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `end_image` | image URL | — | End frame image URL. |\n| `resolution` | `720p` / `1080p` | `720p` | Sets the price tier. |\n| `duration` | `2` / `3` / `4` / `5` / `6` / `7` / `8` | 4 | Output length in seconds. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n| `bgm` | boolean | false | Add background music. |\n| `movement_amplitude` | `auto` / `small` / `medium` / `large` | `auto` | How much the subject and camera move. |\n## Billing\nYou pay per clip; the price depends on resolution and duration:\n| Duration | 720p | 1080p |\n|---|---|---|\n| 2s | $0.20 | $0.50 |\n| 4s (default) | $0.30 | $0.70 |\n| 8s | $0.50 | $1.10 |\nFailed runs are not charged.\n## Prompting\n- Describe the motion and camera in one or two sentences.\n## Also on SandBase\nRelated: `vidu/q2/image-to-video/turbo`, `vidu/q2/reference-to-image`, `vidu/q2/reference-to-video/pro`, `vidu/q4/image-to-video`, `vidu/q3/text-to-video`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/vidu/q2/image-to-video/pro/cover-70ea0e7e9590.webp",
+  "page_url": "https://www.sandbase.ai/model/vidu/q2/image-to-video/pro",
+  "published_at": "2025-10-24T09:11:00.692Z",
+  "created_at": "2026-06-01T14:42:07.09Z"
+}

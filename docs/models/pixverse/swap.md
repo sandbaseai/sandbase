@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "pixverse/swap", "image": "https://static.sandbase.ai/examples/pixverse/swap/input_image_0.jpg", "video": "https://static.sandbase.ai/examples/pixverse/swap/output_url_1.mp4"}'
+  -d '{"model": "pixverse/swap", "image": "https://static.sandbase.ai/examples/9b7dc390-f70a-456a-8f7e-7cfe841da6ea/input/819c4f97-b814-45ba-9519-195727ae9510.jpg", "swap_mode": "person", "video": "https://static.sandbase.ai/examples/9b7dc390-f70a-456a-8f7e-7cfe841da6ea/input/f2e4d986-59a5-4d5a-89a1-64210d44afcf.mp4"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('pixverse/swap', {'image': 'https://static.sandbase.ai/examples/pixverse/swap/input_image_0.jpg', 'video': 'https://static.sandbase.ai/examples/pixverse/swap/output_url_1.mp4'})
+result = SandBase().run('pixverse/swap', {'image': 'https://static.sandbase.ai/examples/9b7dc390-f70a-456a-8f7e-7cfe841da6ea/input/819c4f97-b814-45ba-9519-195727ae9510.jpg', 'swap_mode': 'person', 'video': 'https://static.sandbase.ai/examples/9b7dc390-f70a-456a-8f7e-7cfe841da6ea/input/f2e4d986-59a5-4d5a-89a1-64210d44afcf.mp4'})
 print(result["outputs"])
 ```
 
@@ -39,8 +39,9 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("pixverse/swap", {
-  "image": "https://static.sandbase.ai/examples/pixverse/swap/input_image_0.jpg",
-  "video": "https://static.sandbase.ai/examples/pixverse/swap/output_url_1.mp4"
+  "image": "https://static.sandbase.ai/examples/9b7dc390-f70a-456a-8f7e-7cfe841da6ea/input/819c4f97-b814-45ba-9519-195727ae9510.jpg",
+  "swap_mode": "person",
+  "video": "https://static.sandbase.ai/examples/9b7dc390-f70a-456a-8f7e-7cfe841da6ea/input/f2e4d986-59a5-4d5a-89a1-64210d44afcf.mp4"
 });
 console.log(result.outputs);
 ```
@@ -50,8 +51,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "pixverse/swap", sandbase.Params{
-	"image": "https://static.sandbase.ai/examples/pixverse/swap/input_image_0.jpg",
-	"video": "https://static.sandbase.ai/examples/pixverse/swap/output_url_1.mp4",
+	"image": "https://static.sandbase.ai/examples/9b7dc390-f70a-456a-8f7e-7cfe841da6ea/input/819c4f97-b814-45ba-9519-195727ae9510.jpg",
+	"swap_mode": "person",
+	"video": "https://static.sandbase.ai/examples/9b7dc390-f70a-456a-8f7e-7cfe841da6ea/input/f2e4d986-59a5-4d5a-89a1-64210d44afcf.mp4",
 })
 ```
 

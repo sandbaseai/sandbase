@@ -36,7 +36,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "pixverse/v5.5/effects", "image": "https://static.sandbase.ai/examples/pixverse/v5.5/effects/input_image_0.webp", "effect": "Kiss Me AI"}'
+  -d '{"model": "pixverse/v5.5/effects", "effect": "Holy Wings", "image": "https://static.sandbase.ai/examples/80234111-5a50-4267-89f6-022ecedd13a2/input/a538a3b9-35f5-4066-bacc-896c1a6ae197.jpg"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -44,7 +44,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('pixverse/v5.5/effects', {'image': 'https://static.sandbase.ai/examples/pixverse/v5.5/effects/input_image_0.webp', 'effect': 'Kiss Me AI'})
+result = SandBase().run('pixverse/v5.5/effects', {'effect': 'Holy Wings', 'image': 'https://static.sandbase.ai/examples/80234111-5a50-4267-89f6-022ecedd13a2/input/a538a3b9-35f5-4066-bacc-896c1a6ae197.jpg'})
 print(result["outputs"])
 ```
 
@@ -54,8 +54,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("pixverse/v5.5/effects", {
-  "image": "https://static.sandbase.ai/examples/pixverse/v5.5/effects/input_image_0.webp",
-  "effect": "Kiss Me AI"
+  "effect": "Holy Wings",
+  "image": "https://static.sandbase.ai/examples/80234111-5a50-4267-89f6-022ecedd13a2/input/a538a3b9-35f5-4066-bacc-896c1a6ae197.jpg"
 });
 console.log(result.outputs);
 ```
@@ -65,8 +65,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "pixverse/v5.5/effects", sandbase.Params{
-	"image": "https://static.sandbase.ai/examples/pixverse/v5.5/effects/input_image_0.webp",
-	"effect": "Kiss Me AI",
+	"effect": "Holy Wings",
+	"image": "https://static.sandbase.ai/examples/80234111-5a50-4267-89f6-022ecedd13a2/input/a538a3b9-35f5-4066-bacc-896c1a6ae197.jpg",
 })
 ```
 

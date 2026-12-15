@@ -1,0 +1,152 @@
+{
+  "name": "vidu/q1/text-to-video",
+  "display_name": "Vidu Q1 Text to Video",
+  "type": "video",
+  "vendor": "Vidu",
+  "vendor_slug": "vidu",
+  "description": "Vidu Q1 text-to-video generates a 5 second 1080p clip from a text prompt, in general or anime style.",
+  "tags": [
+    "text-to-video"
+  ],
+  "capabilities": [
+    "text-to-video"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt"
+    ],
+    "properties": {
+      "seed": {
+        "type": "integer",
+        "title": "Seed",
+        "description": "Seed for the random number generator"
+      },
+      "style": {
+        "enum": [
+          "general",
+          "anime"
+        ],
+        "type": "string",
+        "title": "Style",
+        "default": "general",
+        "description": "The style of output video"
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "In an ultra-realistic fashion photography style featuring light blue and pale amber tones, an astronaut in a spacesuit walks through the fog. The background consists of enchanting white and golden lights, creating a minimalist still life and an impressive panoramic scene."
+        ],
+        "maxLength": 1500,
+        "description": "Text prompt for video generation, max 1500 characters"
+      },
+      "aspect_ratio": {
+        "enum": [
+          "16:9",
+          "1:1",
+          "9:16"
+        ],
+        "type": "string",
+        "title": "Aspect Ratio",
+        "default": "16:9",
+        "description": "The aspect ratio of the generated image."
+      },
+      "movement_amplitude": {
+        "enum": [
+          "auto",
+          "small",
+          "medium",
+          "large"
+        ],
+        "type": "string",
+        "title": "Movement Amplitude",
+        "default": "auto",
+        "description": "The movement amplitude of objects in the frame"
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "examples": [
+                "https://static.sandbase.ai/examples/shengshu/vidu/q1/text-to-video/output_url_0.mp4"
+              ],
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "0.40",
+    "formula_variables": [],
+    "reference_price": 0.4,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.4
+      }
+    ]
+  },
+  "readme": "# Vidu Q1 Text to Video\nVidu Q1 text-to-video generates a 5 second 1080p clip from a text prompt, in general or anime style.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `aspect_ratio` | `16:9` / `1:1` / `9:16` | `16:9` | Output frame shape. |\n| `style` | `general` / `anime` | `general` | `general` or `anime`. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n| `movement_amplitude` | `auto` / `small` / `medium` / `large` | `auto` | How much the subject and camera move. |\n## Billing\nYou pay a flat price per clip:\n| Output | Price |\n|---|---|\n| 1 clip | $0.40 |\nFailed runs are not charged.\n## Prompting\n- Describe subject, action, setting and camera in one or two sentences.\n## Also on SandBase\nRelated: `vidu/q1/image-to-video`, `vidu/q1/reference-to-video`, `vidu/q1/start-end-to-video`, `vidu/q4/image-to-video`, `vidu/q3/text-to-video`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/vidu/q1/text-to-video/cover-8f2adebe7624.webp",
+  "page_url": "https://www.sandbase.ai/model/vidu/q1/text-to-video",
+  "published_at": "2025-05-09T03:10:36.806Z",
+  "created_at": "2026-06-01T14:41:58.318Z"
+}

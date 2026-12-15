@@ -157,8 +157,33 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/6005c278-9529-449e-88b5-f78e821675ff/input/98e01a26-1e28-47d4-ab81-12c62b85cca5.png",
+        "prompt": "The warrior strides forward through the snowstorm as the glacier wolf walks beside her, slow tracking shot"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/6005c278-9529-449e-88b5-f78e821675ff/output/4b1e47a7-da2c-4fab-923f-0091700f6069.mp4"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/9de6fabf-8c2e-4090-8f51-395ee1eeafee/input/c4689342-111f-4f35-be1a-cf8099e939f9.jpeg",
+        "prompt": "She walks toward the camera through the rainy neon street, reflections ripple in the puddles, handheld follow shot"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/9de6fabf-8c2e-4090-8f51-395ee1eeafee/output/ed680311-ebfa-4d78-8e76-f50777698402.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# PixVerse V4 Image to Video Fast\nPixVerse V4 image-to-video animates a first-frame image into a 5 second clip from a text prompt at 360p to 720p, with style presets. Fast tier: quicker turnaround at a higher price.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `resolution` | `360p` / `540p` / `720p` | `720p` | Sets the price tier. |\n| `style` | `anime` / `3d_animation` / `clay` / `comic` / `cyberpunk` | — | Optional style preset. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n## Billing\nYou pay per 5-second clip; the price depends on resolution:\n| Output | 360p | 540p | 720p |\n|---|---|---|---|\n| 5s (default) | $0.30 | $0.30 | $0.40 |\nFailed runs are not charged.\n## Prompting\n- Describe the motion and camera in one or two sentences.\n## Also on SandBase\nRelated: `pixverse/v4/effects`, `pixverse/v4/image-to-video`, `pixverse/v4/text-to-video`, `pixverse/v4/text-to-video/fast`, `pixverse/v6/image-to-video`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/kwaivgi/kling-video/o3/4k/reference-to-video/cover-v5.png",
+  "cover_url": "https://static.sandbase.ai/covers/pixverse/v4/image-to-video/fast/cover-2a5ffeb3b68f.webp",
   "page_url": "https://www.sandbase.ai/model/pixverse/v4/image-to-video/fast",
   "published_at": "2025-04-01T02:56:53.842Z",
   "created_at": "2026-06-01T14:22:30.493Z"

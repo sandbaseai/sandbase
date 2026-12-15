@@ -349,8 +349,34 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "prompt": "The fox stops, lifts its head and howls as the sun rises higher",
+        "video": "https://static.sandbase.ai/examples/b91744e1-08f8-4415-8811-c154fb0fc577/input/455465c6-3a0e-419d-9c2c-1c4c5511fdf1.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/b91744e1-08f8-4415-8811-c154fb0fc577/output/2bd09e49-dd97-4263-b08c-42db7a94e0e0.mp4"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "generate_audio_switch": true,
+        "prompt": "She stops under a neon sign, turns and smiles at the camera",
+        "video": "https://static.sandbase.ai/examples/9e6d9f4e-6919-4747-ab67-ae71478ffe76/input/b0467e06-faf6-4305-8071-744a04f89f4a.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/9e6d9f4e-6919-4747-ab67-ae71478ffe76/output/e70e8f59-004b-47f9-a579-a64571afdde4.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# PixVerse V6 Extend\nPixVerse V6 extend continues an existing video from its last frame for 1 to 15 seconds, guided by a text prompt, at 360p to 1080p, with optional generated audio.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `video` | video URL, required | — | Input video URL. |\n| `resolution` | `360p` / `540p` / `720p` / `1080p` | `720p` | Sets the price tier. |\n| `duration` | integer 1–15 | 5 | Output length in seconds. |\n| `style` | `anime` / `3d_animation` / `clay` / `comic` / `cyberpunk` | — | Optional style preset. |\n| `generate_audio_switch` | boolean | false | Generate audio with the video. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n## Billing\nYou pay per output second; the rate depends on resolution and whether audio is on:\n| Output | 360p | 540p | 720p | 1080p |\n|---|---|---|---|---|\n| 5s (default) | $0.125 | $0.175 | $0.225 | $0.45 |\n| 10s | $0.25 | $0.35 | $0.45 | $0.90 |\n| 5s with audio | $0.175 | $0.225 | $0.30 | $0.575 |\nFailed runs are not charged.\n## Prompting\n- Describe what happens next, not the whole video again.\n## Also on SandBase\nRelated: `pixverse/v6/image-to-video`, `pixverse/v6/max/image-to-video`, `pixverse/v6/max/text-to-video`, `pixverse/v6/text-to-video`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/bytedance/seedream/5.0/pro/cover-v5.png",
+  "cover_url": "https://static.sandbase.ai/covers/pixverse/v6/extend/cover-05d79b3bb938.webp",
   "page_url": "https://www.sandbase.ai/model/pixverse/v6/extend",
   "published_at": "2026-03-29T11:11:49.66Z",
   "created_at": "2026-05-15T10:56:30.131Z"

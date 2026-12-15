@@ -152,8 +152,35 @@
     ],
     "reference_price": 3.62
   },
+  "examples": [
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/9b7dc390-f70a-456a-8f7e-7cfe841da6ea/input/819c4f97-b814-45ba-9519-195727ae9510.jpg",
+        "swap_mode": "person",
+        "video": "https://static.sandbase.ai/examples/9b7dc390-f70a-456a-8f7e-7cfe841da6ea/input/f2e4d986-59a5-4d5a-89a1-64210d44afcf.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/9b7dc390-f70a-456a-8f7e-7cfe841da6ea/output/04684dd3-131a-4c8e-aadb-a3c75d0c6318.mp4"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/700ca84f-59e2-4f48-b8ed-465cc2e0d9fe/input/9e645448-644f-4030-af6a-bc5f9451b613.jpg",
+        "swap_mode": "background",
+        "video": "https://static.sandbase.ai/examples/700ca84f-59e2-4f48-b8ed-465cc2e0d9fe/input/20d7facd-fa2f-4fa7-99e8-3bd3af880b1f.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/700ca84f-59e2-4f48-b8ed-465cc2e0d9fe/output/fa4f0bbf-f99e-402a-bd41-07e571eed139.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# PixVerse Swap\nPixVerse Swap replaces a person, object, or background in a video with the subject of a reference image, at 360p, 540p, or 720p, keeping the original motion and optionally the original sound.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Reference image with the new subject. |\n| `video` | video URL, required | — | Input video URL. |\n| `swap_mode` | `person` / `object` / `background` | `person` | What to replace: `person`, `object`, or `background`. |\n| `resolution` | `360p` / `540p` / `720p` | `720p` | Sets the price tier. |\n| `original_sound_switch` | boolean | true | Keep the input video's original audio. |\n| `keyframe_id` | integer | 1 | Frame (1-based) used to locate the subject in the video. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n## Billing\nYou pay by input video length; the rate depends on resolution:\n| Video length | 360p | 540p | 720p |\n|---|---|---|---|\n| 5s | $0.47 | $0.47 | $0.62 |\n| 10s | $0.92 | $0.92 | $1.22 |\n| 30s | $2.72 | $2.72 | $3.62 |\nFailed runs are not charged.\n## Prompting\n- Pick a `keyframe_id` where the subject to replace is clearly visible.\n- Use a reference image with the new subject on a plain background.\n## Also on SandBase\nRelated: `pixverse/v6/image-to-video`, `pixverse/v6/text-to-video`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/bfl/flux-2/virtual-tryon/cover-v5.jpg",
+  "cover_url": "https://static.sandbase.ai/covers/pixverse/swap/cover-ac749226d172.webp",
   "page_url": "https://www.sandbase.ai/model/pixverse/swap",
   "published_at": "2025-11-10T14:14:52.148Z",
   "created_at": "2026-05-15T10:56:18.361Z"

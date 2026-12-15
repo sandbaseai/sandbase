@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "pixverse/lipsync", "video": "https://static.sandbase.ai/examples/pixverse/lipsync/output_url_0.mp4"}'
+  -d '{"model": "pixverse/lipsync", "audio": "https://static.sandbase.ai/examples/4d3423a2-7770-4911-b6f1-2268b7ab727f/input/52602103-2723-4ed8-8f2d-89873e4879fa.mp3", "video": "https://static.sandbase.ai/examples/4d3423a2-7770-4911-b6f1-2268b7ab727f/input/3d8e724f-c8fb-470b-a1ea-a6ad768c0cee.mp4"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('pixverse/lipsync', {'video': 'https://static.sandbase.ai/examples/pixverse/lipsync/output_url_0.mp4'})
+result = SandBase().run('pixverse/lipsync', {'audio': 'https://static.sandbase.ai/examples/4d3423a2-7770-4911-b6f1-2268b7ab727f/input/52602103-2723-4ed8-8f2d-89873e4879fa.mp3', 'video': 'https://static.sandbase.ai/examples/4d3423a2-7770-4911-b6f1-2268b7ab727f/input/3d8e724f-c8fb-470b-a1ea-a6ad768c0cee.mp4'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("pixverse/lipsync", {
-  "video": "https://static.sandbase.ai/examples/pixverse/lipsync/output_url_0.mp4"
+  "audio": "https://static.sandbase.ai/examples/4d3423a2-7770-4911-b6f1-2268b7ab727f/input/52602103-2723-4ed8-8f2d-89873e4879fa.mp3",
+  "video": "https://static.sandbase.ai/examples/4d3423a2-7770-4911-b6f1-2268b7ab727f/input/3d8e724f-c8fb-470b-a1ea-a6ad768c0cee.mp4"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +50,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "pixverse/lipsync", sandbase.Params{
-	"video": "https://static.sandbase.ai/examples/pixverse/lipsync/output_url_0.mp4",
+	"audio": "https://static.sandbase.ai/examples/4d3423a2-7770-4911-b6f1-2268b7ab727f/input/52602103-2723-4ed8-8f2d-89873e4879fa.mp3",
+	"video": "https://static.sandbase.ai/examples/4d3423a2-7770-4911-b6f1-2268b7ab727f/input/3d8e724f-c8fb-470b-a1ea-a6ad768c0cee.mp4",
 })
 ```
 

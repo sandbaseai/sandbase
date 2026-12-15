@@ -31,21 +31,6 @@
         "title": "Seed",
         "description": "Random seed for generation"
       },
-      "model": {
-        "enum": [
-          "v3.5",
-          "v4",
-          "v4.5",
-          "v5",
-          "v5.5",
-          "v5.6",
-          "v6"
-        ],
-        "type": "string",
-        "title": "Model",
-        "default": "v4.5",
-        "description": "The model version to use for generation"
-      },
       "style": {
         "enum": [
           "anime",
@@ -95,6 +80,21 @@
         "title": "Resolution",
         "default": "720p",
         "description": "The resolution of the generated video"
+      },
+      "model_version": {
+        "enum": [
+          "v3.5",
+          "v4",
+          "v4.5",
+          "v5",
+          "v5.5",
+          "v5.6",
+          "v6"
+        ],
+        "type": "string",
+        "title": "Model Version",
+        "default": "v4.5",
+        "description": "PixVerse model version used for the extension. Generated audio requires v6."
       },
       "generate_audio_switch": {
         "type": "boolean",
@@ -229,8 +229,35 @@
       }
     ]
   },
-  "readme": "# PixVerse Extend\nPixVerse Extend continues an existing video from its last frame, following a text prompt, using a selectable PixVerse model version at 360p to 1080p.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `video` | video URL, required | — | Input video URL. |\n| `model` | `v3.5` / `v4` / `v4.5` / `v5` / `v5.5` / `v5.6` / `v6` | `v4.5` | PixVerse model version used for the extension. |\n| `resolution` | `360p` / `540p` / `720p` / `1080p` | `720p` | Sets the price tier. |\n| `duration` | `5` / `8` | 5 | Output length in seconds. |\n| `style` | `anime` / `3d_animation` / `clay` / `comic` / `cyberpunk` | — | Optional style preset. |\n| `generate_audio_switch` | boolean | false | Generate audio with the video. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n## Billing\nYou pay per clip; the price depends on resolution and duration:\n| Output | 360p | 540p | 720p | 1080p |\n|---|---|---|---|---|\n| 5s (default) | $0.15 | $0.15 | $0.20 | $0.40 |\n| 8s | $0.30 | $0.30 | $0.40 | $0.80 |\nFailed runs are not charged.\n## Prompting\n- Describe what happens next, not the whole video again.\n## Also on SandBase\nRelated: `pixverse/v6/image-to-video`, `pixverse/v6/text-to-video`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/bytedance/seedance/2.0/fast/text-to-video/cover-v3.jpg",
+  "examples": [
+    {
+      "input": {
+        "prompt": "The fox stops, lifts its head and howls as the sun rises higher",
+        "video": "https://static.sandbase.ai/examples/a1f39ed7-c7c9-49b6-a65b-bad46f5ad57c/input/826b4d6e-b29c-43ab-af2d-dd0da4773a3b.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/a1f39ed7-c7c9-49b6-a65b-bad46f5ad57c/output/c6c68dad-be5d-4a42-91e8-5e034c2f081d.mp4"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "generate_audio_switch": true,
+        "model_version": "v6",
+        "prompt": "She stops under a neon sign, turns and smiles at the camera",
+        "video": "https://static.sandbase.ai/examples/31a8b3db-48de-4295-abf7-f7d920a7073b/input/507734f4-d871-44d4-8659-32571f4a7df2.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/31a8b3db-48de-4295-abf7-f7d920a7073b/output/b87b6faf-30f1-4555-b112-00a11d0b2433.mp4"
+        }
+      ]
+    }
+  ],
+  "readme": "# PixVerse Extend\nPixVerse Extend continues an existing video from its last frame, following a text prompt, using a selectable PixVerse model version at 360p to 1080p.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `video` | video URL, required | — | Input video URL. |\n| `resolution` | `360p` / `540p` / `720p` / `1080p` | `720p` | Sets the price tier. |\n| `duration` | `5` / `8` | 5 | Output length in seconds. |\n| `style` | `anime` / `3d_animation` / `clay` / `comic` / `cyberpunk` | — | Optional style preset. |\n| `generate_audio_switch` | boolean | false | Generate audio with the video. Requires `model_version` `v6`. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n| `model_version` | `v3.5` / `v4` / `v4.5` / `v5` / `v5.5` / `v5.6` / `v6` | `v4.5` | PixVerse version used for the extension. |\n## Billing\nYou pay per clip; the price depends on resolution and duration:\n| Output | 360p | 540p | 720p | 1080p |\n|---|---|---|---|---|\n| 5s (default) | $0.15 | $0.15 | $0.20 | $0.40 |\n| 8s | $0.30 | $0.30 | $0.40 | $0.80 |\nFailed runs are not charged.\n## Prompting\n- Describe what happens next, not the whole video again.\n## Also on SandBase\nRelated: `pixverse/v6/image-to-video`, `pixverse/v6/text-to-video`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/pixverse/extend/cover-fa8d92990459.webp",
   "page_url": "https://www.sandbase.ai/model/pixverse/extend",
   "published_at": "2025-06-30T20:57:59.382Z",
   "created_at": "2026-06-01T14:19:25.019Z"

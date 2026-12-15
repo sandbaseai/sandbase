@@ -143,8 +143,34 @@
     ],
     "reference_price": 1.2
   },
+  "examples": [
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/4d3423a2-7770-4911-b6f1-2268b7ab727f/input/52602103-2723-4ed8-8f2d-89873e4879fa.mp3",
+        "video": "https://static.sandbase.ai/examples/4d3423a2-7770-4911-b6f1-2268b7ab727f/input/3d8e724f-c8fb-470b-a1ea-a6ad768c0cee.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/4d3423a2-7770-4911-b6f1-2268b7ab727f/output/0095f4bc-0a5b-49a6-b7ab-e678918820e3.mp4"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "text": "Welcome to SandBase. Today we are trying PixVerse lipsync.",
+        "video": "https://static.sandbase.ai/examples/a065aa85-fde9-4e88-8a2b-915b17a59c06/input/009963b3-c5ba-494d-9bcd-15f8803e76c9.mp4",
+        "voice_id": "Emily"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/a065aa85-fde9-4e88-8a2b-915b17a59c06/output/93ce77e3-3163-4660-9f31-0860248d5716.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# PixVerse Lipsync\nPixVerse Lipsync re-times the mouth movement in a video to match an audio track, or to speech generated from text with one of 14 preset voices.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `video` | video URL, required | — | Input video URL. |\n| `audio` | audio URL | — | Audio URL to lip-sync to. Leave empty to use `text`. |\n| `text` | string | — | Script spoken with `voice_id` when no audio is given. |\n| `voice_id` | string, 15 options | `Auto` | Preset voice for `text`. |\n## Billing\nYou pay $0.04 per output second (minimum $0.12). Without `audio`, text-to-speech adds $0.24 per 100 characters of `text`:\n| Audio length | Price |\n|---|---|\n| 3s | $0.12 |\n| 5s | $0.20 |\n| 10s | $0.40 |\n| 30s | $1.20 |\n| 60s | $2.40 |\nFailed runs are not charged.\n## Prompting\n- Use a video with a clearly visible, mostly frontal face.\n## Also on SandBase\nRelated: `pixverse/v6/image-to-video`, `pixverse/v6/text-to-video`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/alibaba/wan/2.1/text-to-video/cover-v5.png",
+  "cover_url": "https://static.sandbase.ai/covers/pixverse/lipsync/cover-584f5bbd18a5.webp",
   "page_url": "https://www.sandbase.ai/model/pixverse/lipsync",
   "published_at": "2025-06-30T20:57:46.375Z",
   "created_at": "2026-05-15T10:56:17.565Z"

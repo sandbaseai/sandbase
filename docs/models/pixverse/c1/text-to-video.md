@@ -48,7 +48,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "pixverse/c1/text-to-video", "prompt": "Epic low-cut camera capture of a girl clad in ultraviolet threads, luminous diamond skin glistening under a vast moon'\''s radiance, hyper-detailed"}'
+  -d '{"model": "pixverse/c1/text-to-video", "aspect_ratio": "16:9", "prompt": "A red fox trots through fresh snow at sunrise, breath steaming in the cold air, low tracking shot"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -56,7 +56,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('pixverse/c1/text-to-video', {'prompt': "Epic low-cut camera capture of a girl clad in ultraviolet threads, luminous diamond skin glistening under a vast moon's radiance, hyper-detailed"})
+result = SandBase().run('pixverse/c1/text-to-video', {'aspect_ratio': '16:9', 'prompt': 'A red fox trots through fresh snow at sunrise, breath steaming in the cold air, low tracking shot'})
 print(result["outputs"])
 ```
 
@@ -66,7 +66,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("pixverse/c1/text-to-video", {
-  "prompt": "Epic low-cut camera capture of a girl clad in ultraviolet threads, luminous diamond skin glistening under a vast moon's radiance, hyper-detailed"
+  "aspect_ratio": "16:9",
+  "prompt": "A red fox trots through fresh snow at sunrise, breath steaming in the cold air, low tracking shot"
 });
 console.log(result.outputs);
 ```
@@ -76,7 +77,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "pixverse/c1/text-to-video", sandbase.Params{
-	"prompt": "Epic low-cut camera capture of a girl clad in ultraviolet threads, luminous diamond skin glistening under a vast moon's radiance, hyper-detailed",
+	"aspect_ratio": "16:9",
+	"prompt": "A red fox trots through fresh snow at sunrise, breath steaming in the cold air, low tracking shot",
 })
 ```
 

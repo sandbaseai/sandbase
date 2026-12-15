@@ -207,8 +207,33 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/0b146c84-d004-4b23-aa59-4210dc525ae5/input/bdd3b7f5-dd4f-4e1f-98da-405d9cbb07f9.png",
+        "prompt": "The warrior strides forward through the snowstorm as the glacier wolf walks beside her, slow tracking shot"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/0b146c84-d004-4b23-aa59-4210dc525ae5/output/a718e4e1-56cb-4f9d-a6e8-02697044e4e0.mp4"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/2b03a11a-0d6a-4b68-a50e-3098934883bb/input/c18893ac-c2ac-4e0a-8536-c09d5f152bfb.jpeg",
+        "prompt": "She walks toward the camera through the rainy neon street, reflections ripple in the puddles, handheld follow shot"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/2b03a11a-0d6a-4b68-a50e-3098934883bb/output/bb3276ba-3130-42db-8540-0491f8e2af0e.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# PixVerse V5 Image to Video\nPixVerse V5 image-to-video animates a first-frame image into a 5 or 8 second clip from a text prompt at 360p to 1080p, with style presets.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `resolution` | `360p` / `540p` / `720p` / `1080p` | `720p` | Sets the price tier. |\n| `duration` | `5` / `8` | 5 | Output length in seconds. |\n| `style` | `anime` / `3d_animation` / `clay` / `comic` / `cyberpunk` | — | Optional style preset. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n## Billing\nYou pay per clip; the price depends on resolution and duration:\n| Output | 360p | 540p | 720p | 1080p |\n|---|---|---|---|---|\n| 5s (default) | $0.225 | $0.225 | $0.30 | $0.60 |\n| 8s | $0.45 | $0.45 | $0.60 | $1.20 |\nFailed runs are not charged.\n## Prompting\n- Describe the motion and camera in one or two sentences.\n## Also on SandBase\nRelated: `pixverse/v5/effects`, `pixverse/v5/text-to-video`, `pixverse/v5/transition`, `pixverse/v6/image-to-video`, `pixverse/v6/text-to-video`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/alibaba/wan/2.5/image-to-video/cover-v5.png",
+  "cover_url": "https://static.sandbase.ai/covers/pixverse/v5/image-to-video/cover-cb645ffa7559.webp",
   "page_url": "https://www.sandbase.ai/model/pixverse/v5/image-to-video",
   "published_at": "2025-08-23T10:53:29.956Z",
   "created_at": "2026-05-15T10:56:26.186Z"
