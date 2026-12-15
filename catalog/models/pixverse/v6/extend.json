@@ -376,7 +376,7 @@
     }
   ],
   "readme": "# PixVerse V6 Extend\nPixVerse V6 extend continues an existing video from its last frame for 1 to 15 seconds, guided by a text prompt, at 360p to 1080p, with optional generated audio.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `video` | video URL, required | — | Input video URL. |\n| `resolution` | `360p` / `540p` / `720p` / `1080p` | `720p` | Sets the price tier. |\n| `duration` | integer 1–15 | 5 | Output length in seconds. |\n| `style` | `anime` / `3d_animation` / `clay` / `comic` / `cyberpunk` | — | Optional style preset. |\n| `generate_audio_switch` | boolean | false | Generate audio with the video. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n## Billing\nYou pay per output second; the rate depends on resolution and whether audio is on:\n| Output | 360p | 540p | 720p | 1080p |\n|---|---|---|---|---|\n| 5s (default) | $0.125 | $0.175 | $0.225 | $0.45 |\n| 10s | $0.25 | $0.35 | $0.45 | $0.90 |\n| 5s with audio | $0.175 | $0.225 | $0.30 | $0.575 |\nFailed runs are not charged.\n## Prompting\n- Describe what happens next, not the whole video again.\n## Also on SandBase\nRelated: `pixverse/v6/image-to-video`, `pixverse/v6/max/image-to-video`, `pixverse/v6/max/text-to-video`, `pixverse/v6/text-to-video`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/pixverse/v6/extend/cover-05d79b3bb938.webp",
+  "cover_url": "https://static.sandbase.ai/covers/pixverse/v6/extend/cover-v9-5c95aa1bbd.jpg",
   "page_url": "https://www.sandbase.ai/model/pixverse/v6/extend",
   "published_at": "2026-03-29T11:11:49.66Z",
   "created_at": "2026-05-15T10:56:30.131Z"

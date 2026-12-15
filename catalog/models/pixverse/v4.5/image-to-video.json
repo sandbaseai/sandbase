@@ -233,7 +233,7 @@
     }
   ],
   "readme": "# PixVerse V4.5 Image to Video\nPixVerse V4.5 image-to-video animates a first-frame image into a 5 or 8 second clip from a text prompt at 360p to 1080p, with style presets.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `resolution` | `360p` / `540p` / `720p` / `1080p` | `720p` | Sets the price tier. |\n| `duration` | `5` / `8` | 5 | Output length in seconds. |\n| `style` | `anime` / `3d_animation` / `clay` / `comic` / `cyberpunk` | — | Optional style preset. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n## Billing\nYou pay per clip; the price depends on resolution and duration:\n| Output | 360p | 540p | 720p | 1080p |\n|---|---|---|---|---|\n| 5s (default) | $0.25 | $0.25 | $0.35 | $0.70 |\n| 8s | $0.50 | $0.50 | $0.70 | $1.40 |\nFailed runs are not charged.\n## Prompting\n- Describe the motion and camera in one or two sentences.\n## Also on SandBase\nRelated: `pixverse/v4.5/effects`, `pixverse/v4.5/image-to-video/fast`, `pixverse/v4.5/text-to-video`, `pixverse/v4.5/text-to-video/fast`, `pixverse/v6/image-to-video`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/pixverse/v4.5/image-to-video/cover-e9904f45409f.webp",
+  "cover_url": "https://static.sandbase.ai/covers/pixverse/v4.5/image-to-video/cover-v9-abf90c08fa.jpg",
   "page_url": "https://www.sandbase.ai/model/pixverse/v4.5/image-to-video",
   "published_at": "2025-05-15T15:53:06.944Z",
   "created_at": "2026-05-15T10:56:22.943Z"

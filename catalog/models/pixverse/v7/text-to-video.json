@@ -261,7 +261,7 @@
     }
   ],
   "readme": "# PixVerse V7 Text to Video\nPixVerse V7 text-to-video generates a 3 to 60 second clip from a text prompt at 480p, 720p, 1080p, or 2K, with 8 aspect ratios and optional generated audio at no extra charge.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `resolution` | `480p` / `720p` / `1080p` / `2k` | `720p` | Sets the price tier. |\n| `duration` | integer 3–60 | 5 | Output length in seconds. |\n| `aspect_ratio` | `16:9` / `4:3` / `3:2` / `21:9` / `1:1` / `9:16` / `3:4` / `2:3` | `16:9` | Output frame shape. |\n| `generate_audio_switch` | boolean | false | Generate audio with the video. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n## Billing\nYou pay per output second; the rate depends on resolution:\n| Output | 480p | 720p | 1080p | 2k |\n|---|---|---|---|---|\n| 5s (default) | $0.1776 | $0.3552 | $0.7104 | $1.332 |\n| 10s | $0.3552 | $0.7104 | $1.4208 | $2.664 |\nGenerated audio is included at no extra charge. Failed runs are not charged.\n## Prompting\n- Describe subject, action, setting and camera in one or two sentences.\n## Also on SandBase\nRelated: `pixverse/v7/image-to-video`, `pixverse/v6/max/text-to-video`, `pixverse/v6/text-to-video`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/pixverse/v7/text-to-video/cover-f86f5020f657.webp",
+  "cover_url": "https://static.sandbase.ai/collections/2026/12/e6baad8a-a02c-460b-af26-bd209079e2ba.jpg",
   "page_url": "https://www.sandbase.ai/model/pixverse/v7/text-to-video",
   "published_at": "2026-12-14T15:48:25.306Z",
   "created_at": "2026-12-15T05:25:50.403Z"

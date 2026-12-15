@@ -145,7 +145,7 @@
     }
   ],
   "readme": "# PixVerse Sound Effects\nPixVerse Sound Effects generates a soundtrack of effects and ambience for a silent or existing video, optionally guided by a text prompt and mixed with the original audio.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string | — | Text instruction. |\n| `video` | video URL, required | — | Input video URL. |\n| `original_sound_switch` | boolean | false | Keep the input video's original audio. |\n## Billing\nYou pay $0.10 per started 5 seconds of input video:\n| Video length | Price |\n|---|---|\n| 5s | $0.10 |\n| 10s | $0.20 |\n| 30s | $0.60 |\nFailed runs are not charged.\n## Prompting\n- Name the sounds you want (\"rain on a tin roof, distant thunder\"); leave `prompt` empty to let the model choose.\n## Also on SandBase\nRelated: `pixverse/v6/image-to-video`, `pixverse/v6/text-to-video`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/pixverse/sound-effects/cover-7af2fa449f0b.webp",
+  "cover_url": "https://static.sandbase.ai/collections/2026/12/d7ad9db1-cad6-45cf-806b-4d151f54c919.jpg",
   "page_url": "https://www.sandbase.ai/model/pixverse/sound-effects",
   "published_at": "2025-07-07T20:56:55.765Z",
   "created_at": "2026-06-01T14:19:44.725Z"

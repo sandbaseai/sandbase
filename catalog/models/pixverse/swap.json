@@ -180,7 +180,7 @@
     }
   ],
   "readme": "# PixVerse Swap\nPixVerse Swap replaces a person, object, or background in a video with the subject of a reference image, at 360p, 540p, or 720p, keeping the original motion and optionally the original sound.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Reference image with the new subject. |\n| `video` | video URL, required | — | Input video URL. |\n| `swap_mode` | `person` / `object` / `background` | `person` | What to replace: `person`, `object`, or `background`. |\n| `resolution` | `360p` / `540p` / `720p` | `720p` | Sets the price tier. |\n| `original_sound_switch` | boolean | true | Keep the input video's original audio. |\n| `keyframe_id` | integer | 1 | Frame (1-based) used to locate the subject in the video. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n## Billing\nYou pay by input video length; the rate depends on resolution:\n| Video length | 360p | 540p | 720p |\n|---|---|---|---|\n| 5s | $0.47 | $0.47 | $0.62 |\n| 10s | $0.92 | $0.92 | $1.22 |\n| 30s | $2.72 | $2.72 | $3.62 |\nFailed runs are not charged.\n## Prompting\n- Pick a `keyframe_id` where the subject to replace is clearly visible.\n- Use a reference image with the new subject on a plain background.\n## Also on SandBase\nRelated: `pixverse/v6/image-to-video`, `pixverse/v6/text-to-video`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/pixverse/swap/cover-ac749226d172.webp",
+  "cover_url": "https://static.sandbase.ai/collections/2026/12/4a419083-91c3-41d2-8937-1b00f275cafd.jpg",
   "page_url": "https://www.sandbase.ai/model/pixverse/swap",
   "published_at": "2025-11-10T14:14:52.148Z",
   "created_at": "2026-05-15T10:56:18.361Z"

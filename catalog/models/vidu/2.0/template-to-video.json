@@ -347,7 +347,7 @@
     ]
   },
   "readme": "# Vidu 2.0 Template to Video\nVidu 2.0 template-to-video turns one or more photos into a short clip using one of 181 effect templates such as hug, kiss or dreamy wedding.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `aspect_ratio` | `16:9` / `9:16` | `16:9` | Output frame shape. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n| `template` | string, 181 options | `hug` | Effect template. Most cost $0.30; `hug`, `kiss`, `love_pose` $0.20; `live_photo` $0.50. |\n| `input_image_urls` | array, required | — | Photo URLs used by the template (some templates take two people). |\n## Billing\nYou pay per clip, by template tier:\n| Template | Price |\n|---|---|\n| `hug`, `kiss`, `love_pose` | $0.20 |\n| other templates | $0.30 |\n| `live_photo` | $0.50 |\nFailed runs are not charged.\n## Prompting\n- Use clear, front-facing photos; the template drives the motion.\n## Also on SandBase\nRelated: `vidu/2.0/image-to-video`, `vidu/2.0/reference-to-image`, `vidu/2.0/reference-to-video`, `vidu/q4/image-to-video`, `vidu/q3/text-to-video`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/vidu/2.0/template-to-video/cover-d56619b1671a.webp",
+  "cover_url": "https://static.sandbase.ai/covers/vidu/2.0/template-to-video/cover-v9-99b6d9c157.jpg",
   "page_url": "https://www.sandbase.ai/model/vidu/2.0/template-to-video",
   "published_at": "2025-03-12T00:00:00Z",
   "created_at": "2026-06-01T14:41:23.473Z"

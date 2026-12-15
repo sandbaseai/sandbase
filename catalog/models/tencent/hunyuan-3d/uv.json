@@ -111,7 +111,7 @@
     }
   ],
   "readme": "# Hunyuan 3D UV\nHunyuan 3D UV by Tencent unwraps an existing FBX, OBJ or GLB model into a clean UV layout with well-placed seams.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `model_url` | string, required | — | File or URL of the 3D model to unwrap (FBX, OBJ or GLB, up to 60 MB, about 30,000 faces and at most 100 parts). |\n## Output\n- `url`: UV-unwrapped model (OBJ and FBX) and a preview image.\n## Billing\n$0.20 per run (10 Tencent Hy3D credits). Failed runs are not charged.\n",
-  "cover_url": "https://static.sandbase.ai/covers/tencent/hunyuan-3d/uv/cover-bb4d5f203bae.webp",
+  "cover_url": "https://static.sandbase.ai/covers/tencent/hunyuan-3d/uv/cover-v9-060355d621.jpg",
   "page_url": "https://www.sandbase.ai/model/tencent/hunyuan-3d/uv",
   "created_at": "2026-12-02T10:05:32.887Z"
 }

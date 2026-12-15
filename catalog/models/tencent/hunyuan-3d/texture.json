@@ -154,7 +154,7 @@
     }
   ],
   "readme": "# Hunyuan 3D Texture\nHunyuan 3D Texture by Tencent paints new texture maps onto an existing OBJ or GLB model, guided by one reference image, with optional PBR materials.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `model_url` | string, required | — | File or URL of the 3D model to texture (OBJ or GLB). |\n| `image` | string, required | — | Reference image file or URL for the texture. JPG or PNG, each side 128-4096px. |\n| `enable_pbr` | boolean | `false` | Also generate PBR material maps. |\n| `keep_uv` | boolean | `false` | Keep the model's existing topology and UV layout. |\n| `texture_size` | integer 720-4096 | `4096` | Square texture resolution in pixels, 720 to 4096. |\n## Output\n- `url`: Textured model files (GLB, OBJ with MTL) and the texture image.\n## Billing\n$0.60 per run (30 Tencent Hy3D credits). Failed runs are not charged.\n",
-  "cover_url": "https://static.sandbase.ai/covers/tencent/hunyuan-3d/texture/cover-e5833b6bca8d.webp",
+  "cover_url": "https://static.sandbase.ai/covers/tencent/hunyuan-3d/texture/cover-v9-3700b8854f.jpg",
   "page_url": "https://www.sandbase.ai/model/tencent/hunyuan-3d/texture",
   "created_at": "2026-12-02T10:04:00.38Z"
 }

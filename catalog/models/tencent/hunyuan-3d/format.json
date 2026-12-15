@@ -139,7 +139,7 @@
     }
   ],
   "readme": "# Hunyuan 3D Format\nHunyuan 3D Format by Tencent converts an FBX or GLB model, or a zipped OBJ, to STL, USDZ, FBX, OBJ or GLB, or renders it as an MP4 or GIF turntable.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `model_url` | string, required | — | File or URL of the 3D model (FBX, GLB, or a ZIP containing an OBJ with its MTL and textures; up to 60 MB). |\n| `format` | `STL` / `USDZ` / `FBX` / `OBJ` / `GLB` / `MP4` / `GIF`, required | — | Target format. MP4 and GIF render a preview animation. |\n## Output\n- `url`: Converted file.\n## Billing\n$0.10 per run (5 Tencent Hy3D credits). Failed runs are not charged.\n",
-  "cover_url": "https://static.sandbase.ai/covers/tencent/hunyuan-3d/format/cover-7c9a13092b55.webp",
+  "cover_url": "https://static.sandbase.ai/covers/tencent/hunyuan-3d/format/cover-v9-81709a135b.jpg",
   "page_url": "https://www.sandbase.ai/model/tencent/hunyuan-3d/format",
   "created_at": "2026-12-02T10:07:16.501Z"
 }

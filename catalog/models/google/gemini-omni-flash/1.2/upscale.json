@@ -106,6 +106,7 @@
     "reference_price": 0.4095
   },
   "readme": "# Gemini Omni Flash 1.2 Upscale\nGemini Omni Flash 1.2 upscale: raise an existing clip of up to 15 seconds to 720p, 1080p, or 4K.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `video` | video URL | — | Source clip, up to 15 seconds. |\n| `resolution` | `720p` / `1080p` / `4k` | `1080p` | Target resolution. Must be higher than the source resolution. Sets the per-second rate. |\n## Billing\nBilling is per second of video: $0.041 at 720p, $0.0819 at 1080p, $0.1638 at 4K. The quote before submission assumes a 5-second clip when the length is not known.\n| Video length | 720p | 1080p | 4k |\n|---|---|---|---|\n| 5s video | $0.205 | $0.4095 | $0.819 |\n| 10s video | $0.41 | $0.819 | $1.638 |\n| 15s video | $0.615 | $1.2285 | $2.457 |\n## Also on SandBase\nOther Gemini Omni Flash 1.2 endpoints: `google/gemini-omni-flash/1.2/text-to-video`, `google/gemini-omni-flash/1.2/image-to-video`, `google/gemini-omni-flash/1.2/reference-to-video`, `google/gemini-omni-flash/1.2/edit`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/google/gemini-omni-flash/1.2/upscale/cover-v9-5a6857afb5.jpg",
   "page_url": "https://www.sandbase.ai/model/google/gemini-omni-flash/1.2/upscale",
   "created_at": "2026-11-23T23:08:12.181Z"
 }

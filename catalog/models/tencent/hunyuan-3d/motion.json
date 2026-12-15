@@ -164,7 +164,7 @@
     }
   ],
   "readme": "# Hunyuan 3D Motion\nHunyuan 3D Motion by Tencent generates a 3D human animation from a text prompt and returns it as an FBX on a built-in humanoid rig, 1 to 12 seconds long.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Motion description, up to 128 characters. |\n| `duration` | integer 1-12 | `5` | Length of the motion in seconds, 1 to 12. |\n| `enable_duration_est` | boolean | `false` | Let the model choose a duration that fits the prompt. |\n| `enable_rewrite` | boolean | `false` | Expand the prompt before generating. |\n| `enable_mesh` | boolean | `true` | Include the skinned character mesh in the FBX; false returns the skeleton animation only. |\n## Output\n- `url`: Animated FBX.\n## Billing\n$0.20 per run (10 Tencent Hy3D credits). Failed runs are not charged.\n",
-  "cover_url": "https://static.sandbase.ai/covers/tencent/hunyuan-3d/motion/cover-f84c7ed0ab93.webp",
+  "cover_url": "https://static.sandbase.ai/covers/tencent/hunyuan-3d/motion/cover-v9-99318ee724.jpg",
   "page_url": "https://www.sandbase.ai/model/tencent/hunyuan-3d/motion",
   "created_at": "2026-12-02T10:10:21.746Z"
 }

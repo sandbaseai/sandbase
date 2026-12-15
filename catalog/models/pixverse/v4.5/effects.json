@@ -315,7 +315,7 @@
     }
   ],
   "readme": "# PixVerse V4.5 Effects\nPixVerse V4.5 effects turns a photo into a 5 or 8 second clip using one of 99 preset effect templates, at 360p to 1080p.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Photo of the subject. JPEG, PNG, or WebP URL. |\n| `effect` | string, 99 options, required | — | Effect template name. |\n| `resolution` | `360p` / `540p` / `720p` / `1080p` | `720p` | Sets the price tier. |\n| `duration` | `5` / `8` | 5 | Output length in seconds. |\n## Billing\nYou pay per clip; the price depends on resolution and duration:\n| Output | 360p | 540p | 720p | 1080p |\n|---|---|---|---|---|\n| 5s (default) | $0.15 | $0.15 | $0.20 | $0.40 |\n| 8s | $0.30 | $0.30 | $0.40 | $0.80 |\nFailed runs are not charged.\n## Prompting\n- Use a clear, front-facing photo of the subject; the effect template drives the motion.\n## Also on SandBase\nRelated: `pixverse/v4.5/image-to-video`, `pixverse/v4.5/image-to-video/fast`, `pixverse/v4.5/text-to-video`, `pixverse/v4.5/text-to-video/fast`, `pixverse/v6/image-to-video`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/pixverse/v4.5/effects/cover-06bcb7f49421.webp",
+  "cover_url": "https://static.sandbase.ai/covers/pixverse/v4.5/effects/cover-v9-9263816a1d.jpg",
   "page_url": "https://www.sandbase.ai/model/pixverse/v4.5/effects",
   "published_at": "2025-05-15T15:44:19.595Z",
   "created_at": "2026-05-15T10:56:22.609Z"

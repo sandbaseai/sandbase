@@ -114,6 +114,7 @@
     "reference_price": 0.001667
   },
   "readme": "# MAI Transcribe 2.5\nMAI Transcribe 2.5 is Microsoft's multilingual speech-to-text model. It transcribes 65 languages, detects the language automatically, handles speech that switches between languages, and can label speakers.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `audio` | audio URL, required | — | WAV, MP3, FLAC, or OGG. Up to 25 MB. |\n| `language` | string | — | ISO-639-1 code such as `en` or `zh`. Omit to detect. |\n| `diarize` | boolean | false | Label who is speaking. |\n## Billing\n$0.001667 per started minute of audio ($0.10 per hour), minimum 1 minute. The final charge uses the measured audio length.\n| Audio | Price |\n|---|---|\n| 1 min | $0.001667 |\n| 10 min | $0.01667 |\n| 60 min | $0.10 |\nFailed runs are not charged.\n## Also on SandBase\nRelated: `elevenlabs/scribe-v2`, `microsoft/mai-image-2.7`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/microsoft/mai-transcribe-2.5/cover-v9-6a5504addb.jpg",
   "page_url": "https://www.sandbase.ai/model/microsoft/mai-transcribe-2.5",
   "created_at": "2026-12-13T07:10:32.402Z"
 }

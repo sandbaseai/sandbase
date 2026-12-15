@@ -170,7 +170,7 @@
     }
   ],
   "readme": "# PixVerse Lipsync\nPixVerse Lipsync re-times the mouth movement in a video to match an audio track, or to speech generated from text with one of 14 preset voices.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `video` | video URL, required | — | Input video URL. |\n| `audio` | audio URL | — | Audio URL to lip-sync to. Leave empty to use `text`. |\n| `text` | string | — | Script spoken with `voice_id` when no audio is given. |\n| `voice_id` | string, 15 options | `Auto` | Preset voice for `text`. |\n## Billing\nYou pay $0.04 per output second (minimum $0.12). Without `audio`, text-to-speech adds $0.24 per 100 characters of `text`:\n| Audio length | Price |\n|---|---|\n| 3s | $0.12 |\n| 5s | $0.20 |\n| 10s | $0.40 |\n| 30s | $1.20 |\n| 60s | $2.40 |\nFailed runs are not charged.\n## Prompting\n- Use a video with a clearly visible, mostly frontal face.\n## Also on SandBase\nRelated: `pixverse/v6/image-to-video`, `pixverse/v6/text-to-video`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/pixverse/lipsync/cover-584f5bbd18a5.webp",
+  "cover_url": "https://static.sandbase.ai/collections/2026/12/5eb98cd6-3166-435e-9de7-c3756cad0abd.jpg",
   "page_url": "https://www.sandbase.ai/model/pixverse/lipsync",
   "published_at": "2025-06-30T20:57:46.375Z",
   "created_at": "2026-05-15T10:56:17.565Z"

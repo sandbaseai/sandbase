@@ -252,7 +252,7 @@
     ]
   },
   "readme": "# Vidu Q2 Image to Video Pro\nVidu Q2 Pro image-to-video animates a first-frame image, optionally toward an end frame, into a 2 to 8 second clip at 720p or 1080p, with optional background music.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `end_image` | image URL | — | End frame image URL. |\n| `resolution` | `720p` / `1080p` | `720p` | Sets the price tier. |\n| `duration` | `2` / `3` / `4` / `5` / `6` / `7` / `8` | 4 | Output length in seconds. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n| `bgm` | boolean | false | Add background music. |\n| `movement_amplitude` | `auto` / `small` / `medium` / `large` | `auto` | How much the subject and camera move. |\n## Billing\nYou pay per clip; the price depends on resolution and duration:\n| Duration | 720p | 1080p |\n|---|---|---|\n| 2s | $0.20 | $0.50 |\n| 4s (default) | $0.30 | $0.70 |\n| 8s | $0.50 | $1.10 |\nFailed runs are not charged.\n## Prompting\n- Describe the motion and camera in one or two sentences.\n## Also on SandBase\nRelated: `vidu/q2/image-to-video/turbo`, `vidu/q2/reference-to-image`, `vidu/q2/reference-to-video/pro`, `vidu/q4/image-to-video`, `vidu/q3/text-to-video`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/vidu/q2/image-to-video/pro/cover-70ea0e7e9590.webp",
+  "cover_url": "https://static.sandbase.ai/covers/vidu/q2/image-to-video/pro/cover-v9-5b0b0707f8.jpg",
   "page_url": "https://www.sandbase.ai/model/vidu/q2/image-to-video/pro",
   "published_at": "2025-10-24T09:11:00.692Z",
   "created_at": "2026-06-01T14:42:07.09Z"

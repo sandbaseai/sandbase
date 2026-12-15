@@ -149,7 +149,7 @@
     ]
   },
   "readme": "# Vidu 2.0 Reference to Video\nVidu 2.0 reference-to-video generates a 4 second clip that keeps the subjects of one or more reference images, guided by a text prompt.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `aspect_ratio` | `16:9` / `1:1` / `9:16` | `16:9` | Output frame shape. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n| `movement_amplitude` | `auto` / `small` / `medium` / `large` | `auto` | How much the subject and camera move. |\n| `reference_image_urls` | array, required | — | Reference image URLs; the subjects are kept in the output (up to 7; 4 when videos are given). |\n## Billing\nYou pay a flat price per clip:\n| Output | Price |\n|---|---|\n| 1 clip | $0.40 |\nFailed runs are not charged.\n## Prompting\n- Use clean reference images of each subject and describe how they interact.\n## Also on SandBase\nRelated: `vidu/2.0/image-to-video`, `vidu/2.0/reference-to-image`, `vidu/2.0/start-end-to-video`, `vidu/q4/image-to-video`, `vidu/q3/text-to-video`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/vidu/2.0/reference-to-video/cover-d75332890ae5.webp",
+  "cover_url": "https://static.sandbase.ai/covers/vidu/2.0/reference-to-video/cover-v9-2e57f7e4c6.jpg",
   "page_url": "https://www.sandbase.ai/model/vidu/2.0/reference-to-video",
   "published_at": "2025-03-12T00:00:00Z",
   "created_at": "2026-06-01T14:41:07.633Z"

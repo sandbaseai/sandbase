@@ -142,7 +142,7 @@
     ]
   },
   "readme": "# Vidu 2.0 Start-End to Video\nVidu 2.0 start-end-to-video generates a 4 second clip that moves from a start frame to an end frame, guided by a text prompt.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `end_image` | image URL, required | — | End frame image URL. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n| `movement_amplitude` | `auto` / `small` / `medium` / `large` | `auto` | How much the subject and camera move. |\n## Billing\nYou pay a flat price per clip:\n| Output | Price |\n|---|---|\n| 1 clip | $0.20 |\nFailed runs are not charged.\n## Prompting\n- Use two frames with similar framing and describe how the scene changes between them.\n## Also on SandBase\nRelated: `vidu/2.0/image-to-video`, `vidu/2.0/reference-to-image`, `vidu/2.0/reference-to-video`, `vidu/q4/image-to-video`, `vidu/q3/text-to-video`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/vidu/2.0/start-end-to-video/cover-b148d791f516.webp",
+  "cover_url": "https://static.sandbase.ai/covers/vidu/2.0/start-end-to-video/cover-v9-e5f2d0a1db.jpg",
   "page_url": "https://www.sandbase.ai/model/vidu/2.0/start-end-to-video",
   "published_at": "2025-03-12T00:00:00Z",
   "created_at": "2026-06-01T14:41:13.772Z"

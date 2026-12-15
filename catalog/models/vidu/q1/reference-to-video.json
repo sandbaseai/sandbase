@@ -155,7 +155,7 @@
     ]
   },
   "readme": "# Vidu Q1 Reference to Video\nVidu Q1 reference-to-video generates a 5 second clip that keeps the subjects of up to 7 reference images, with optional background music.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `aspect_ratio` | `16:9` / `1:1` / `9:16` | `16:9` | Output frame shape. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n| `bgm` | boolean | false | Add background music. |\n| `movement_amplitude` | `auto` / `small` / `medium` / `large` | `auto` | How much the subject and camera move. |\n| `reference_image_urls` | array, required | — | Reference image URLs; the subjects are kept in the output (up to 7; 4 when videos are given). |\n## Billing\nYou pay a flat price per clip:\n| Output | Price |\n|---|---|\n| 1 clip | $0.40 |\nFailed runs are not charged.\n## Prompting\n- Use clean reference images of each subject and describe how they interact.\n## Also on SandBase\nRelated: `vidu/q1/image-to-video`, `vidu/q1/start-end-to-video`, `vidu/q1/text-to-video`, `vidu/q4/image-to-video`, `vidu/q3/text-to-video`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/vidu/q1/reference-to-video/cover-b5475bc15c5a.webp",
+  "cover_url": "https://static.sandbase.ai/covers/vidu/q1/reference-to-video/cover-v9-20996770e9.jpg",
   "page_url": "https://www.sandbase.ai/model/vidu/q1/reference-to-video",
   "published_at": "2025-07-08T11:41:46.993Z",
   "created_at": "2026-06-01T14:41:39.73Z"

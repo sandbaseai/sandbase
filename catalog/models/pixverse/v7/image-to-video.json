@@ -254,7 +254,7 @@
     }
   ],
   "readme": "# PixVerse V7 Image to Video\nPixVerse V7 image-to-video animates a first-frame image into a 3 to 60 second clip guided by a text prompt at 480p, 720p, 1080p, or 2K and optional generated audio at no extra charge.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `image` | image URL, required | — | First frame. JPEG, PNG, or WebP URL. |\n| `resolution` | `480p` / `720p` / `1080p` / `2k` | `720p` | Sets the price tier. |\n| `duration` | integer 3–60 | 5 | Output length in seconds. |\n| `generate_audio_switch` | boolean | false | Generate audio with the video. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n## Billing\nYou pay per output second; the rate depends on resolution:\n| Output | 480p | 720p | 1080p | 2k |\n|---|---|---|---|---|\n| 5s (default) | $0.1776 | $0.3552 | $0.7104 | $1.332 |\n| 10s | $0.3552 | $0.7104 | $1.4208 | $2.664 |\nGenerated audio is included at no extra charge. Failed runs are not charged.\n## Prompting\n- Describe the motion and camera in one or two sentences.\n## Also on SandBase\nRelated: `pixverse/v7/text-to-video`, `pixverse/v6/max/image-to-video`, `pixverse/v6/image-to-video`.\n",
-  "cover_url": "https://static.sandbase.ai/covers/pixverse/v7/image-to-video/cover-0e90276a0553.webp",
+  "cover_url": "https://static.sandbase.ai/collections/2026/12/2a3fa489-2c54-4aca-aecd-7c43e6532524.jpg",
   "page_url": "https://www.sandbase.ai/model/pixverse/v7/image-to-video",
   "published_at": "2026-12-14T15:50:59.744Z",
   "created_at": "2026-12-15T05:29:27.175Z"
