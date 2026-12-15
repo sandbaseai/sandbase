@@ -2,30 +2,24 @@
 
 `kwaivgi/kling-video/v4.5-preview/text-to-video` · video generation model · KwaiVGI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.471 to $12.69 per run, depending on parameters · **Modes:** async
+**Price:** from $0.147 to $8.865 per run, depending on parameters · **Modes:** async
 
 Kling 4.5 Preview Text to Video by Kuaishou turns a text prompt into a 3-45 second video at 480p or 1080p. It is an early-access preview of Kling 4.5 with stronger motion, camera control and prompt adherence than Kling 4.0.
 
 ## Pricing
 
-- Depends on parameters (`params.duration`, `params.dynamic_range`, `params.resolution`).
+- Depends on parameters (`params.duration`, `params.resolution`).
 
 | parameters | USD |
 |---|---|
-| duration=3, dynamic_range="sdr", resolution="480p" | 0.471 |
-| duration=3, dynamic_range="sdr", resolution="1080p" | 0.705 |
-| duration=3, dynamic_range="hdr", resolution="480p" | 0.471 |
-| duration=3, dynamic_range="hdr", resolution="1080p" | 0.846 |
-| duration=5, dynamic_range="sdr", resolution="480p" | 0.785 |
-| duration=5, dynamic_range="sdr", resolution="1080p" | 1.175 |
-| duration=5, dynamic_range="hdr", resolution="480p" | 0.785 |
-| duration=5, dynamic_range="hdr", resolution="1080p" | 1.41 |
-| duration=45, dynamic_range="sdr", resolution="480p" | 7.065 |
-| duration=45, dynamic_range="sdr", resolution="1080p" | 10.575 |
-| duration=45, dynamic_range="hdr", resolution="480p" | 7.065 |
-| duration=45, dynamic_range="hdr", resolution="1080p" | 12.69 |
+| duration=3, resolution="480p" | 0.147 |
+| duration=3, resolution="1080p" | 0.591 |
+| duration=10, resolution="480p" | 0.49 |
+| duration=10, resolution="1080p" | 1.97 |
+| duration=45, resolution="480p" | 2.205 |
+| duration=45, resolution="1080p" | 8.865 |
 
-Formula: `(params.duration ?? 5) * (((params.resolution ?? "1080p") == "480p" ? 0.157 : 0.235) + ((params.dynamic_range ?? "sdr") == "hdr" ? ((params.resolution ?? "1080p") == "1080p" ? 0.047 : 0.0) : 0.0))`
+Formula: `(params.duration ?? 10) * ((params.resolution ?? "1080p") == "480p" ? 0.049 : 0.197)`
 
 ## Call it
 
@@ -81,10 +75,9 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 | name | type | required | description |
 |---|---|---|---|
 | `prompt` | string | yes | Describe subject, action, camera and light.  |
-| `duration` | integer |  | Output length in seconds (3-45). default `5`; range 3–45 |
-| `resolution` | string |  | Output resolution. one of: `480p`, `1080p`; default `"1080p"` |
+| `duration` | integer |  | Output length in seconds (3-45). default `10`; range 3–45 |
+| `resolution` | string |  | Output resolution. 480p is the lower-cost draft tier. one of: `480p`, `1080p`; default `"1080p"` |
 | `aspect_ratio` | string |  | Output frame shape. one of: `16:9`, `9:16`, `1:1`, `21:9`, `4:3`, `3:4`; default `"16:9"` |
-| `dynamic_range` | string |  | hdr outputs 10-bit HDR video; 1080p and 4k only. one of: `sdr`, `hdr`; default `"sdr"` |
 
 ## Details
 
@@ -94,18 +87,16 @@ Kling 4.5 Preview text-to-video: write a scene and get back a 3–45 second clip
 |---|---|---|---|
 | `prompt` | string, required | — | Up to 2,500 characters. |
 | `aspect_ratio` | `16:9` / `9:16` / `1:1` / `21:9` / `4:3` / `3:4` | `16:9` | Output frame shape. |
-| `resolution` | `480p` / `1080p` | `1080p` | Output resolution. |
-| `dynamic_range` | `sdr` / `hdr` | `sdr` | `hdr` outputs 10-bit HDR video. 1080p only. |
-| `duration` | 3–45 | 5 | Output length in seconds. |
+| `resolution` | `480p` / `1080p` | `1080p` | Output resolution. 480p is the lower-cost draft tier. |
+| `duration` | 3–45 | 10 | Output length in seconds. |
 ### Billing
-Billed per output second: $0.157 at 480p, $0.235 at 1080p. HDR adds $0.047 per output second at 1080p.
+Billed per output second: $0.049 at 480p (draft tier), $0.197 at 1080p.
 | Output | Price |
 |---|---|
-| 5s, 1080p (default) | $1.175 |
-| 5s, 480p | $0.785 |
-| 5s, 1080p, HDR | $1.41 |
-| 10s, 1080p | $2.35 |
-| 45s, 1080p | $10.575 |
+| 10s, 1080p (default) | $1.97 |
+| 10s, 480p | $0.49 |
+| 5s, 1080p | $0.985 |
+| 45s, 1080p | $8.865 |
 Failed runs are not charged.
 ### Prompting
 - Describe subject, action, camera move and light in order. Long clips can follow a shot-by-shot outline.

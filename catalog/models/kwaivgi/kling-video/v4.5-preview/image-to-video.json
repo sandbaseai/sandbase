@@ -42,7 +42,7 @@
       "duration": {
         "type": "integer",
         "title": "Duration",
-        "default": 5,
+        "default": 10,
         "maximum": 45,
         "minimum": 3,
         "description": "Output length in seconds (3-45)."
@@ -60,17 +60,7 @@
         "type": "string",
         "title": "Resolution",
         "default": "1080p",
-        "description": "Output resolution."
-      },
-      "dynamic_range": {
-        "enum": [
-          "sdr",
-          "hdr"
-        ],
-        "type": "string",
-        "title": "Dynamic Range",
-        "default": "sdr",
-        "description": "hdr outputs 10-bit HDR video; 1080p and 4k only."
+        "description": "Output resolution. 480p is the lower-cost draft tier."
       }
     }
   },
@@ -131,109 +121,54 @@
   "pricing": {
     "currency": "USD",
     "model": "formula",
-    "formula": "(params.duration ?? 5) * (((params.resolution ?? \"1080p\") == \"480p\" ? 0.157 : 0.235) + ((params.dynamic_range ?? \"sdr\") == \"hdr\" ? ((params.resolution ?? \"1080p\") == \"1080p\" ? 0.047 : 0.0) : 0.0))",
+    "formula": "(params.duration ?? 10) * ((params.resolution ?? \"1080p\") == \"480p\" ? 0.049 : 0.197)",
     "formula_variables": [
       "params.duration",
-      "params.dynamic_range",
       "params.resolution"
     ],
-    "reference_price": 1.175,
+    "reference_price": 1.97,
     "price_examples": [
       {
         "params": {
           "duration": 3,
-          "dynamic_range": "sdr",
           "resolution": "480p"
         },
-        "usd": 0.471
+        "usd": 0.147
       },
       {
         "params": {
           "duration": 3,
-          "dynamic_range": "sdr",
           "resolution": "1080p"
         },
-        "usd": 0.705
+        "usd": 0.591
       },
       {
         "params": {
-          "duration": 3,
-          "dynamic_range": "hdr",
+          "duration": 10,
           "resolution": "480p"
         },
-        "usd": 0.471
+        "usd": 0.49
       },
       {
         "params": {
-          "duration": 3,
-          "dynamic_range": "hdr",
+          "duration": 10,
           "resolution": "1080p"
         },
-        "usd": 0.846
-      },
-      {
-        "params": {
-          "duration": 5,
-          "dynamic_range": "sdr",
-          "resolution": "480p"
-        },
-        "usd": 0.785
-      },
-      {
-        "params": {
-          "duration": 5,
-          "dynamic_range": "sdr",
-          "resolution": "1080p"
-        },
-        "usd": 1.175
-      },
-      {
-        "params": {
-          "duration": 5,
-          "dynamic_range": "hdr",
-          "resolution": "480p"
-        },
-        "usd": 0.785
-      },
-      {
-        "params": {
-          "duration": 5,
-          "dynamic_range": "hdr",
-          "resolution": "1080p"
-        },
-        "usd": 1.41
+        "usd": 1.97
       },
       {
         "params": {
           "duration": 45,
-          "dynamic_range": "sdr",
           "resolution": "480p"
         },
-        "usd": 7.065
+        "usd": 2.205
       },
       {
         "params": {
           "duration": 45,
-          "dynamic_range": "sdr",
           "resolution": "1080p"
         },
-        "usd": 10.575
-      },
-      {
-        "params": {
-          "duration": 45,
-          "dynamic_range": "hdr",
-          "resolution": "480p"
-        },
-        "usd": 7.065
-      },
-      {
-        "params": {
-          "duration": 45,
-          "dynamic_range": "hdr",
-          "resolution": "1080p"
-        },
-        "usd": 12.69
+        "usd": 8.865
       }
     ]
   },
@@ -263,7 +198,7 @@
       ]
     }
   ],
-  "readme": "# Kling 4.5 Preview Image to Video\nKling 4.5 Preview image-to-video animates a start image, optionally toward an end image, into a 3–45 second clip at 480p or 1080p.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 2,500 characters. |\n| `image` | image file or URL, required | — | First frame. Min 300×300 px, aspect ratio 0.4–2.5, up to 30 MB. |\n| `end_image` | image file or URL | — | Optional last frame. |\n| `resolution` | `480p` / `1080p` | `1080p` | Output resolution. |\n| `dynamic_range` | `sdr` / `hdr` | `sdr` | `hdr` outputs 10-bit HDR video. 1080p only. |\n| `duration` | 3–45 | 5 | Output length in seconds. |\n## Billing\nBilled per output second: $0.157 at 480p, $0.235 at 1080p. HDR adds $0.047 per output second at 1080p.\n| Output | Price |\n|---|---|\n| 5s, 1080p (default) | $1.175 |\n| 5s, 480p | $0.785 |\n| 5s, 1080p, HDR | $1.41 |\n| 10s, 1080p | $2.35 |\n| 45s, 1080p | $10.575 |\nFailed runs are not charged.\n## Prompting\n- Describe what moves and how the camera moves; the image sets the look.\n## Limits\n- Kling 4.5 is in early access (preview). Output and availability may change when the final release ships.\n- Clips are 3–45 seconds. Resolution is 480p or 1080p (no 720p or 4K).\n## Also on SandBase\nKling 4.5 Preview: `kwaivgi/kling-video/v4.5-preview/text-to-video`, `kwaivgi/kling-video/v4.5-preview/image-to-video`. Kling 4.0: `kwaivgi/kling-video/v4/text-to-video`, `kwaivgi/kling-video/v4/image-to-video`, `kwaivgi/kling-video/v4/reference-to-video`, `kwaivgi/kling-video/v4/video-edit`.\n",
+  "readme": "# Kling 4.5 Preview Image to Video\nKling 4.5 Preview image-to-video animates a start image, optionally toward an end image, into a 3–45 second clip at 480p or 1080p.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 2,500 characters. |\n| `image` | image file or URL, required | — | First frame. Min 300×300 px, aspect ratio 0.4–2.5, up to 30 MB. |\n| `end_image` | image file or URL | — | Optional last frame. |\n| `resolution` | `480p` / `1080p` | `1080p` | Output resolution. 480p is the lower-cost draft tier. |\n| `duration` | 3–45 | 10 | Output length in seconds. |\n## Billing\nBilled per output second: $0.049 at 480p (draft tier), $0.197 at 1080p.\n| Output | Price |\n|---|---|\n| 10s, 1080p (default) | $1.97 |\n| 10s, 480p | $0.49 |\n| 5s, 1080p | $0.985 |\n| 45s, 1080p | $8.865 |\nFailed runs are not charged.\n## Prompting\n- Describe what moves and how the camera moves; the image sets the look.\n## Limits\n- Kling 4.5 is in early access (preview). Output and availability may change when the final release ships.\n- Clips are 3–45 seconds. Resolution is 480p or 1080p (no 720p or 4K).\n## Also on SandBase\nKling 4.5 Preview: `kwaivgi/kling-video/v4.5-preview/text-to-video`, `kwaivgi/kling-video/v4.5-preview/image-to-video`. Kling 4.0: `kwaivgi/kling-video/v4/text-to-video`, `kwaivgi/kling-video/v4/image-to-video`, `kwaivgi/kling-video/v4/reference-to-video`, `kwaivgi/kling-video/v4/video-edit`.\n",
   "cover_url": "https://static.sandbase.ai/covers/kwaivgi/kling-video/v4.5-preview/image-to-video/cover-v9-016a6b64b1.jpg",
   "page_url": "https://www.sandbase.ai/model/kwaivgi/kling-video/v4.5-preview/image-to-video",
   "published_at": "2026-12-15T00:00:00Z",

@@ -1,6 +1,6 @@
 # SandBase capability index
 
-3934 capabilities · generated 2026-12-15T12:33:07Z
+3934 capabilities · generated 2026-12-15T20:25:24Z
 
 - [api](#api) (3079)
 - [audio](#audio) (165)
@@ -3841,8 +3841,8 @@
 | [`kwaivgi/kling-video/v3/standard/motion-control`](models/kwaivgi/kling-video/v3/standard/motion-control.md) | ~0.63 | async | Kling V3 Standard Motion Control by Kuaishou transfers the motion, expressions, and camera movement of a reference… |
 | [`kwaivgi/kling-video/v3/standard/text-to-video`](models/kwaivgi/kling-video/v3/standard/text-to-video.md) | 0.252–1.008 | async | Kling V3 Standard Text to Video by Kuaishou turns a text prompt into a 3-15 second 720p video with optional native… |
 | [`kwaivgi/kling-video/v4`](models/kwaivgi/kling-video/v4.md) | ~1.175 | async | Kling V4 by KwaiVGI in one endpoint: generate 3-30 second videos with native audio from text, start and end frames,… |
-| [`kwaivgi/kling-video/v4.5-preview/image-to-video`](models/kwaivgi/kling-video/v4.5-preview/image-to-video.md) | 0.471–12.69 | async | Kling 4.5 Preview Image to Video by Kuaishou animates a start image, optionally toward an end image, into a 3-45… |
-| [`kwaivgi/kling-video/v4.5-preview/text-to-video`](models/kwaivgi/kling-video/v4.5-preview/text-to-video.md) | 0.471–12.69 | async | Kling 4.5 Preview Text to Video by Kuaishou turns a text prompt into a 3-45 second video at 480p or 1080p. It is an… |
+| [`kwaivgi/kling-video/v4.5-preview/image-to-video`](models/kwaivgi/kling-video/v4.5-preview/image-to-video.md) | 0.147–8.865 | async | Kling 4.5 Preview Image to Video by Kuaishou animates a start image, optionally toward an end image, into a 3-45… |
+| [`kwaivgi/kling-video/v4.5-preview/text-to-video`](models/kwaivgi/kling-video/v4.5-preview/text-to-video.md) | 0.147–8.865 | async | Kling 4.5 Preview Text to Video by Kuaishou turns a text prompt into a 3-45 second video at 480p or 1080p. It is an… |
 | [`kwaivgi/kling-video/v4/flash/image-to-video`](models/kwaivgi/kling-video/v4/flash/image-to-video.md) | 0.282–1.88 | async | Kling V4 Flash Image to Video by Kuaishou animates a start image into a 3-20 second 720p video at a lower price than… |
 | [`kwaivgi/kling-video/v4/flash/reference-to-video`](models/kwaivgi/kling-video/v4/flash/reference-to-video.md) | ~0.47 | async | Kling V4 Flash Reference to Video by Kuaishou generates a 3-20 second 720p video that keeps characters, objects and… |
 | [`kwaivgi/kling-video/v4/flash/text-to-video`](models/kwaivgi/kling-video/v4/flash/text-to-video.md) | 0.282–1.88 | async | Kling V4 Flash Text to Video by Kuaishou turns a text prompt into a 3-20 second 720p video at a lower price than Kling… |

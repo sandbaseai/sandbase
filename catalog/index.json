@@ -1,6 +1,6 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-15T12:33:07Z",
+ "generated_at": "2026-12-15T20:25:24Z",
  "base_url": "https://api.sandbase.ai",
  "count": 3934,
  "counts_by_type": {
@@ -79668,8 +79668,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.471,
-    "usd_to": 12.69
+    "usd_from": 0.147,
+    "usd_to": 8.865
    },
    "record": "catalog/models/kwaivgi/kling-video/v4.5-preview/image-to-video.json"
   },
@@ -79688,8 +79688,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.471,
-    "usd_to": 12.69
+    "usd_from": 0.147,
+    "usd_to": 8.865
    },
    "record": "catalog/models/kwaivgi/kling-video/v4.5-preview/text-to-video.json"
   },
