@@ -1,0 +1,107 @@
+# PixVerse Extend Fast API: pricing, parameters and code examples
+
+`pixverse/extend/fast` · video generation model · PixVerse · callable with one SandBase API key from curl, Python, TypeScript and Go.
+
+**Price:** from $0.3 to $0.4 per run, depending on parameters · **Modes:** async
+
+PixVerse Extend continues an existing video from its last frame, following a text prompt, using a selectable PixVerse model version at 360p to 720p. Fast tier: quicker turnaround at a higher price.
+
+## Pricing
+
+- Depends on parameters (`params.resolution`).
+
+| parameters | USD |
+|---|---|
+| resolution="360p" | 0.3 |
+| resolution="540p" | 0.3 |
+| resolution="720p" | 0.4 |
+
+Formula: `(params.resolution ?? "720p") == "720p" ? 0.40 : 0.30`
+
+## Call it
+
+Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
+
+**curl**
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "pixverse/extend/fast", "prompt": "A kid is talking into camera", "video": "https://static.sandbase.ai/examples/pixverse/extend/fast/output_url_0.mp4"}'
+```
+
+**Python** ([sdk/python](../../../../sdk/python))
+
+```python
+from sandbase import SandBase
+
+result = SandBase().run('pixverse/extend/fast', {'prompt': 'A kid is talking into camera', 'video': 'https://static.sandbase.ai/examples/pixverse/extend/fast/output_url_0.mp4'})
+print(result["outputs"])
+```
+
+**TypeScript** ([sdk/typescript](../../../../sdk/typescript))
+
+```ts
+import { SandBase } from "@sandbaseai/sdk";
+
+const result = await new SandBase().run("pixverse/extend/fast", {
+  "prompt": "A kid is talking into camera",
+  "video": "https://static.sandbase.ai/examples/pixverse/extend/fast/output_url_0.mp4"
+});
+console.log(result.outputs);
+```
+
+**Go** ([sdk/go](../../../../sdk/go))
+
+```go
+c, _ := sandbase.NewClient("")
+run, err := c.Run(ctx, "pixverse/extend/fast", sandbase.Params{
+	"prompt": "A kid is talking into camera",
+	"video": "https://static.sandbase.ai/examples/pixverse/extend/fast/output_url_0.mp4",
+})
+```
+
+With plain HTTP, async runs return `{"id", "status": "pending"}`. Poll until `completed` or `failed`:
+
+```bash
+curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_API_KEY"
+```
+
+## Parameters
+
+| name | type | required | description |
+|---|---|---|---|
+| `seed` | integer |  | Random seed for generation  |
+| `model` | string |  | The model version to use for generation one of: `v3.5`, `v4`, `v4.5`, `v5`, `v5.5`, `v5.6`, `v6`; default `"v4.5"` |
+| `style` | string |  | The style of the extended video one of: `anime`, `3d_animation`, `clay`, `comic`, `cyberpunk` |
+| `video` | string | yes | URL of the input video to extend  |
+| `prompt` | string | yes | Prompt describing how to extend the video  |
+| `resolution` | string |  | The resolution of the generated video. Fast mode doesn't support 1080p one of: `360p`, `540p`, `720p`; default `"720p"` |
+| `generate_audio_switch` | boolean |  | Enable audio generation (BGM, SFX, dialogue). Supported in v5.6+ models. default `false` |
+
+## Details
+
+PixVerse Extend continues an existing video from its last frame, following a text prompt, using a selectable PixVerse model version at 360p to 720p. Fast tier: quicker turnaround at a higher price.
+### Fields
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| `prompt` | string, required | — | Text instruction. |
+| `video` | video URL, required | — | Input video URL. |
+| `model` | `v3.5` / `v4` / `v4.5` / `v5` / `v5.5` / `v5.6` / `v6` | `v4.5` | PixVerse model version used for the extension. |
+| `resolution` | `360p` / `540p` / `720p` | `720p` | Sets the price tier. |
+| `style` | `anime` / `3d_animation` / `clay` / `comic` / `cyberpunk` | — | Optional style preset. |
+| `generate_audio_switch` | boolean | false | Generate audio with the video. |
+| `seed` | integer | random | Fix it to compare prompt changes. |
+### Billing
+You pay per 5-second clip; the price depends on resolution:
+| Output | 360p | 540p | 720p |
+|---|---|---|---|
+| 5s (default) | $0.30 | $0.30 | $0.40 |
+Failed runs are not charged.
+### Prompting
+- Describe what happens next, not the whole video again.
+### Also on SandBase
+Related: `pixverse/v6/image-to-video`, `pixverse/v6/text-to-video`.
+
+---
+Machine-readable: [`catalog/models/pixverse/extend/fast.json`](../../../../catalog/models/pixverse/extend/fast.json) · Store page: https://www.sandbase.ai/model/pixverse/extend/fast

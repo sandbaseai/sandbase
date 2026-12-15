@@ -1,0 +1,151 @@
+{
+  "name": "pixverse/lipsync",
+  "display_name": "PixVerse Lipsync",
+  "type": "video",
+  "vendor": "PixVerse",
+  "vendor_slug": "pixverse",
+  "description": "PixVerse Lipsync re-times the mouth movement in a video to match an audio track, or to speech generated from text with one of 14 preset voices.",
+  "tags": [
+    "video-to-video"
+  ],
+  "capabilities": [
+    "video-to-video"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "video"
+    ],
+    "properties": {
+      "text": {
+        "type": "string",
+        "title": "Text",
+        "examples": [
+          "Hello, this is a test message."
+        ],
+        "description": "Text content for TTS when audio_url is not provided"
+      },
+      "audio": {
+        "type": "string",
+        "title": "Audio Url",
+        "examples": [
+          "https://static.sandbase.ai/examples/pixverse/lipsync/input_audio_1.mp3"
+        ],
+        "description": "URL of the input audio. If not provided, TTS will be used."
+      },
+      "video": {
+        "type": "string",
+        "title": "Video Url",
+        "examples": [
+          "https://static.sandbase.ai/examples/pixverse/lipsync/output_url_0.mp4"
+        ],
+        "description": "URL of the input video"
+      },
+      "voice_id": {
+        "enum": [
+          "Emily",
+          "James",
+          "Isabella",
+          "Liam",
+          "Chloe",
+          "Adrian",
+          "Harper",
+          "Ava",
+          "Sophia",
+          "Julia",
+          "Mason",
+          "Jack",
+          "Oliver",
+          "Ethan",
+          "Auto"
+        ],
+        "type": "string",
+        "title": "Voice Id",
+        "default": "Auto",
+        "description": "Voice to use for TTS when audio_url is not provided"
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "examples": [
+                "https://static.sandbase.ai/examples/pixverse/lipsync/output_url_2.mp4"
+              ],
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "Math.max(0.12, (usage.duration ?? media_duration(params.audio) ?? media_duration(params.video) ?? 30.0) * 0.04) + ((params.audio ?? \"\") == \"\" ? Math.ceil(len(params.text ?? \"\") / 100.0) * 0.24 : 0.0)",
+    "formula_variables": [
+      "params.audio",
+      "params.text",
+      "params.video",
+      "usage.duration"
+    ],
+    "reference_price": 1.2
+  },
+  "readme": "# PixVerse Lipsync\nPixVerse Lipsync re-times the mouth movement in a video to match an audio track, or to speech generated from text with one of 14 preset voices.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `video` | video URL, required | — | Input video URL. |\n| `audio` | audio URL | — | Audio URL to lip-sync to. Leave empty to use `text`. |\n| `text` | string | — | Script spoken with `voice_id` when no audio is given. |\n| `voice_id` | string, 15 options | `Auto` | Preset voice for `text`. |\n## Billing\nYou pay $0.04 per output second (minimum $0.12). Without `audio`, text-to-speech adds $0.24 per 100 characters of `text`:\n| Audio length | Price |\n|---|---|\n| 3s | $0.12 |\n| 5s | $0.20 |\n| 10s | $0.40 |\n| 30s | $1.20 |\n| 60s | $2.40 |\nFailed runs are not charged.\n## Prompting\n- Use a video with a clearly visible, mostly frontal face.\n## Also on SandBase\nRelated: `pixverse/v6/image-to-video`, `pixverse/v6/text-to-video`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/alibaba/wan/2.1/text-to-video/cover-v5.png",
+  "page_url": "https://www.sandbase.ai/model/pixverse/lipsync",
+  "published_at": "2025-06-30T20:57:46.375Z",
+  "created_at": "2026-05-15T10:56:17.565Z"
+}

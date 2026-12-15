@@ -1,0 +1,130 @@
+# PixVerse V5.5 Text to Video API: pricing, parameters and code examples
+
+`pixverse/v5.5/text-to-video` · video generation model · PixVerse · callable with one SandBase API key from curl, Python, TypeScript and Go.
+
+**Price:** from $0.45 to $2.74 per run, depending on parameters · **Modes:** async
+
+PixVerse V5.5 text-to-video generates a 5, 8 or 10 second clip from a text prompt at 360p to 1080p, with aspect ratio and style presets and optional generated audio.
+
+## Pricing
+
+- Depends on parameters (`params.duration`, `params.generate_audio_switch`, `params.resolution`).
+
+| parameters | USD |
+|---|---|
+| duration=5, generate_audio_switch=false, resolution="360p" | 0.45 |
+| duration=5, generate_audio_switch=false, resolution="540p" | 0.45 |
+| duration=5, generate_audio_switch=false, resolution="720p" | 0.6 |
+| duration=5, generate_audio_switch=false, resolution="1080p" | 1.2 |
+| duration=5, generate_audio_switch=true, resolution="360p" | 0.55 |
+| duration=5, generate_audio_switch=true, resolution="540p" | 0.55 |
+| duration=5, generate_audio_switch=true, resolution="720p" | 0.7 |
+| duration=5, generate_audio_switch=true, resolution="1080p" | 1.3 |
+| duration=8, generate_audio_switch=false, resolution="360p" | 0.9 |
+| duration=8, generate_audio_switch=false, resolution="540p" | 0.9 |
+| duration=8, generate_audio_switch=false, resolution="720p" | 1.2 |
+| duration=8, generate_audio_switch=false, resolution="1080p" | 2.4 |
+| duration=8, generate_audio_switch=true, resolution="360p" | 1 |
+| duration=8, generate_audio_switch=true, resolution="540p" | 1 |
+| duration=8, generate_audio_switch=true, resolution="720p" | 1.3 |
+| duration=8, generate_audio_switch=true, resolution="1080p" | 2.5 |
+| duration=10, generate_audio_switch=false, resolution="360p" | 0.99 |
+| duration=10, generate_audio_switch=false, resolution="540p" | 0.99 |
+| duration=10, generate_audio_switch=false, resolution="720p" | 1.32 |
+| duration=10, generate_audio_switch=false, resolution="1080p" | 2.64 |
+| duration=10, generate_audio_switch=true, resolution="360p" | 1.09 |
+| duration=10, generate_audio_switch=true, resolution="540p" | 1.09 |
+| duration=10, generate_audio_switch=true, resolution="720p" | 1.42 |
+| duration=10, generate_audio_switch=true, resolution="1080p" | 2.74 |
+
+Formula: `((params.resolution ?? "720p") == "1080p" ? 1.20 : (params.resolution ?? "720p") == "720p" ? 0.60 : 0.45) * ((params.duration ?? 5) == 10 ? 2.2 : (params.duration ?? 5) == 8 ? 2.0 : 1.0) + ((params.generate_audio_switch ?? false) ? 0.10 : 0.0)`
+
+## Call it
+
+Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
+
+**curl**
+
+```bash
+curl https://api.sandbase.ai/v1/run \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
+  -d '{"model": "pixverse/v5.5/text-to-video", "prompt": "Epic low-cut camera capture of a girl clad in ultraviolet threads, Peter Max art style depiction, luminous diamond skin glistening under a vast moon'\''s radiance, embodied in a superhuman flight among mystical ruins, symbolizing a deity'\''s ritual ascent, hyper-detailed"}'
+```
+
+**Python** ([sdk/python](../../../../sdk/python))
+
+```python
+from sandbase import SandBase
+
+result = SandBase().run('pixverse/v5.5/text-to-video', {'prompt': "Epic low-cut camera capture of a girl clad in ultraviolet threads, Peter Max art style depiction, luminous diamond skin glistening under a vast moon's radiance, embodied in a superhuman flight among mystical ruins, symbolizing a deity's ritual ascent, hyper-detailed"})
+print(result["outputs"])
+```
+
+**TypeScript** ([sdk/typescript](../../../../sdk/typescript))
+
+```ts
+import { SandBase } from "@sandbaseai/sdk";
+
+const result = await new SandBase().run("pixverse/v5.5/text-to-video", {
+  "prompt": "Epic low-cut camera capture of a girl clad in ultraviolet threads, Peter Max art style depiction, luminous diamond skin glistening under a vast moon's radiance, embodied in a superhuman flight among mystical ruins, symbolizing a deity's ritual ascent, hyper-detailed"
+});
+console.log(result.outputs);
+```
+
+**Go** ([sdk/go](../../../../sdk/go))
+
+```go
+c, _ := sandbase.NewClient("")
+run, err := c.Run(ctx, "pixverse/v5.5/text-to-video", sandbase.Params{
+	"prompt": "Epic low-cut camera capture of a girl clad in ultraviolet threads, Peter Max art style depiction, luminous diamond skin glistening under a vast moon's radiance, embodied in a superhuman flight among mystical ruins, symbolizing a deity's ritual ascent, hyper-detailed",
+})
+```
+
+With plain HTTP, async runs return `{"id", "status": "pending"}`. Poll until `completed` or `failed`:
+
+```bash
+curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_API_KEY"
+```
+
+## Parameters
+
+| name | type | required | description |
+|---|---|---|---|
+| `seed` | integer |  | The same seed and the same prompt given to the same version of the model will output the same video every time.  |
+| `style` | string |  | The style of the generated video one of: `anime`, `3d_animation`, `clay`, `comic`, `cyberpunk` |
+| `prompt` | string | yes | Prompt  |
+| `duration` | integer |  | The duration of the generated video in seconds. Longer durations cost more. 1080p videos are limited to 5 or 8 seconds one of: `5`, `8`, `10`; default `5` |
+| `resolution` | string |  | The resolution of the generated video one of: `360p`, `540p`, `720p`, `1080p`; default `"720p"` |
+| `aspect_ratio` | string |  | The aspect ratio of the generated image. one of: `16:9`, `4:3`, `1:1`, `3:4`, `9:16`; default `"16:9"` |
+| `generate_audio_switch` | boolean |  | Enable audio generation (BGM, SFX, dialogue) default `false` |
+
+## Details
+
+PixVerse V5.5 text-to-video generates a 5, 8 or 10 second clip from a text prompt at 360p to 1080p, with aspect ratio and style presets and optional generated audio.
+### Fields
+| Field | Type | Default | Notes |
+|---|---|---|---|
+| `prompt` | string, required | — | Text instruction. |
+| `resolution` | `360p` / `540p` / `720p` / `1080p` | `720p` | Sets the price tier. |
+| `duration` | `5` / `8` / `10` | 5 | Output length in seconds. |
+| `aspect_ratio` | `16:9` / `4:3` / `1:1` / `3:4` / `9:16` | `16:9` | Output frame shape. |
+| `style` | `anime` / `3d_animation` / `clay` / `comic` / `cyberpunk` | — | Optional style preset. |
+| `generate_audio_switch` | boolean | false | Generate audio with the video. |
+| `seed` | integer | random | Fix it to compare prompt changes. |
+### Billing
+You pay per clip; the price depends on resolution and duration, plus an add-on when audio is on:
+| Output | 360p | 540p | 720p | 1080p |
+|---|---|---|---|---|
+| 5s (default) | $0.45 | $0.45 | $0.60 | $1.20 |
+| 8s | $0.90 | $0.90 | $1.20 | $2.40 |
+| 10s | $0.99 | $0.99 | $1.32 | — |
+| 5s with audio | $0.55 | $0.55 | $0.70 | $1.30 |
+1080p supports up to 8 seconds.
+Failed runs are not charged.
+### Prompting
+- Describe subject, action, setting and camera in one or two sentences.
+### Also on SandBase
+Related: `pixverse/v5.5/effects`, `pixverse/v5.5/image-to-video`, `pixverse/v5.5/transition`, `pixverse/v6/image-to-video`, `pixverse/v6/text-to-video`.
+
+---
+Machine-readable: [`catalog/models/pixverse/v5.5/text-to-video.json`](../../../../catalog/models/pixverse/v5.5/text-to-video.json) · Store page: https://www.sandbase.ai/model/pixverse/v5.5/text-to-video

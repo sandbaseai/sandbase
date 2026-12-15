@@ -1,13 +1,13 @@
 # SandBase capability index
 
-3875 capabilities · generated 2026-12-15T00:47:38Z
+3916 capabilities · generated 2026-12-15T04:28:44Z
 
 - [api](#api) (3079)
 - [audio](#audio) (165)
 - [embedding](#embedding) (2)
 - [image](#image) (253)
 - [llm](#llm) (138)
-- [video](#video) (238)
+- [video](#video) (279)
 
 ## api
 
@@ -3881,8 +3881,49 @@
 | [`mureka/lyrics-video`](models/mureka/lyrics-video.md) | 0.1 | async | Mureka Lyrics Video turns a Mureka song or uploaded audio into a lyrics video with selectable layout, aspect ratio,… |
 | [`openimaginglab/flashvsr-plus`](models/openimaginglab/flashvsr-plus.md) | ~0.156 | async | FlashVSR+ by OpenImagingLab upscales a video 1× to 4× (capped at about 4K) with turbo, base or v1 weights, optional… |
 | [`pixverse/c1/image-to-video`](models/pixverse/c1/image-to-video.md) | 0.03–1.8 | async | PixVerse C1 Image to Video animates a first-frame image into a 1 to 15 second clip from a text prompt at 360p, 540p,… |
+| [`pixverse/c1/reference-to-video`](models/pixverse/c1/reference-to-video.md) | 0.03–1.8 | async | PixVerse C1 reference-to-video generates a 1 to 15 second clip from up to 7 named reference images that you cite in… |
+| [`pixverse/c1/text-to-video`](models/pixverse/c1/text-to-video.md) | 0.03–1.8 | async | PixVerse C1 text-to-video generates a 1 to 15 second clip from a text prompt at 360p to 1080p, with aspect ratio and… |
+| [`pixverse/c1/transition`](models/pixverse/c1/transition.md) | 0.1–6 | async | PixVerse C1 transition generates a 1 to 15 second clip that moves from a first-frame image to an end-frame image,… |
+| [`pixverse/extend`](models/pixverse/extend.md) | 0.15–0.8 | async | PixVerse Extend continues an existing video from its last frame, following a text prompt, using a selectable PixVerse… |
+| [`pixverse/extend/fast`](models/pixverse/extend/fast.md) | 0.3–0.4 | async | PixVerse Extend continues an existing video from its last frame, following a text prompt, using a selectable PixVerse… |
+| [`pixverse/lipsync`](models/pixverse/lipsync.md) | ~1.2 | async | PixVerse Lipsync re-times the mouth movement in a video to match an audio track, or to speech generated from text with… |
 | [`pixverse/music-video`](models/pixverse/music-video.md) | ~21.6 | async | PixVerse Music Video (VibeMV) turns a 10 second to 6 minute song into a music video in one of 16 visual styles, with… |
+| [`pixverse/sound-effects`](models/pixverse/sound-effects.md) | ~0.6 | async | PixVerse Sound Effects generates a soundtrack of effects and ambience for a silent or existing video, optionally… |
+| [`pixverse/swap`](models/pixverse/swap.md) | ~3.62 | async | PixVerse Swap replaces a person, object, or background in a video with the subject of a reference image, at 360p,… |
+| [`pixverse/v3.5/effects`](models/pixverse/v3.5/effects.md) | 0.15–0.8 | async | PixVerse V3.5 effects turns a photo into a 5 or 8 second clip using one of 99 preset effect templates, at 360p to 1080p. |
+| [`pixverse/v3.5/image-to-video`](models/pixverse/v3.5/image-to-video.md) | 0.15–0.8 | async | PixVerse V3.5 image-to-video animates a first-frame image into a 5 or 8 second clip from a text prompt at 360p to… |
+| [`pixverse/v3.5/image-to-video/fast`](models/pixverse/v3.5/image-to-video/fast.md) | 0.3–0.4 | async | PixVerse V3.5 image-to-video animates a first-frame image into a 5 second clip from a text prompt at 360p to 720p,… |
+| [`pixverse/v3.5/text-to-video`](models/pixverse/v3.5/text-to-video.md) | 0.15–0.8 | async | PixVerse V3.5 text-to-video generates a 5 or 8 second clip from a text prompt at 360p to 1080p, with aspect ratio and… |
+| [`pixverse/v3.5/text-to-video/fast`](models/pixverse/v3.5/text-to-video/fast.md) | 0.3–0.4 | async | PixVerse V3.5 text-to-video generates a 5 second clip from a text prompt at 360p to 720p, with aspect ratio and style… |
+| [`pixverse/v3.5/transition`](models/pixverse/v3.5/transition.md) | 0.15–0.8 | async | PixVerse V3.5 transition generates a 5 or 8 second clip that moves from a first-frame image to an end-frame image,… |
+| [`pixverse/v4.5/effects`](models/pixverse/v4.5/effects.md) | 0.15–0.8 | async | PixVerse V4.5 effects turns a photo into a 5 or 8 second clip using one of 99 preset effect templates, at 360p to 1080p. |
+| [`pixverse/v4.5/image-to-video`](models/pixverse/v4.5/image-to-video.md) | 0.25–1.4 | async | PixVerse V4.5 image-to-video animates a first-frame image into a 5 or 8 second clip from a text prompt at 360p to… |
+| [`pixverse/v4.5/image-to-video/fast`](models/pixverse/v4.5/image-to-video/fast.md) | 0.5–0.7 | async | PixVerse V4.5 image-to-video animates a first-frame image into a 5 second clip from a text prompt at 360p to 720p,… |
+| [`pixverse/v4.5/text-to-video`](models/pixverse/v4.5/text-to-video.md) | 0.25–1.4 | async | PixVerse V4.5 text-to-video generates a 5 or 8 second clip from a text prompt at 360p to 1080p, with aspect ratio and… |
+| [`pixverse/v4.5/text-to-video/fast`](models/pixverse/v4.5/text-to-video/fast.md) | 0.5–0.7 | async | PixVerse V4.5 text-to-video generates a 5 second clip from a text prompt at 360p to 720p, with aspect ratio and style… |
+| [`pixverse/v4.5/transition`](models/pixverse/v4.5/transition.md) | 0.15–0.8 | async | PixVerse V4.5 transition generates a 5 or 8 second clip that moves from a first-frame image to an end-frame image,… |
+| [`pixverse/v4/effects`](models/pixverse/v4/effects.md) | 0.15–0.8 | async | PixVerse V4 effects turns a photo into a 5 or 8 second clip using one of 99 preset effect templates, at 360p to 1080p. |
+| [`pixverse/v4/image-to-video`](models/pixverse/v4/image-to-video.md) | 0.15–0.8 | async | PixVerse V4 image-to-video animates a first-frame image into a 5 or 8 second clip from a text prompt at 360p to 1080p,… |
+| [`pixverse/v4/image-to-video/fast`](models/pixverse/v4/image-to-video/fast.md) | 0.3–0.4 | async | PixVerse V4 image-to-video animates a first-frame image into a 5 second clip from a text prompt at 360p to 720p, with… |
+| [`pixverse/v4/text-to-video`](models/pixverse/v4/text-to-video.md) | 0.15–0.8 | async | PixVerse V4 text-to-video generates a 5 or 8 second clip from a text prompt at 360p to 1080p, with aspect ratio and… |
+| [`pixverse/v4/text-to-video/fast`](models/pixverse/v4/text-to-video/fast.md) | 0.3–0.4 | async | PixVerse V4 text-to-video generates a 5 second clip from a text prompt at 360p to 720p, with aspect ratio and style… |
+| [`pixverse/v5.5/effects`](models/pixverse/v5.5/effects.md) | 0.2–1.1726 | async | PixVerse V5.5 effects turns a photo into a 5, 8 or 10 second clip using one of 99 preset effect templates, at 360p to… |
+| [`pixverse/v5.5/image-to-video`](models/pixverse/v5.5/image-to-video.md) | 0.45–2.74 | async | PixVerse V5.5 image-to-video animates a first-frame image into a 5, 8 or 10 second clip from a text prompt at 360p to… |
+| [`pixverse/v5.5/text-to-video`](models/pixverse/v5.5/text-to-video.md) | 0.45–2.74 | async | PixVerse V5.5 text-to-video generates a 5, 8 or 10 second clip from a text prompt at 360p to 1080p, with aspect ratio… |
+| [`pixverse/v5.5/transition`](models/pixverse/v5.5/transition.md) | 0.45–2.74 | async | PixVerse V5.5 transition generates a 5, 8 or 10 second clip that moves from a first-frame image to an end-frame image,… |
+| [`pixverse/v5.6/image-to-video`](models/pixverse/v5.6/image-to-video.md) | 0.35–2.4 | async | PixVerse V5.6 image-to-video animates a first-frame image into a 5, 8 or 10 second clip from a text prompt at 360p to… |
+| [`pixverse/v5.6/text-to-video`](models/pixverse/v5.6/text-to-video.md) | 0.35–2.4 | async | PixVerse V5.6 text-to-video generates a 5, 8 or 10 second clip from a text prompt at 360p to 1080p, with aspect ratio… |
+| [`pixverse/v5.6/transition`](models/pixverse/v5.6/transition.md) | 0.35–2.4 | async | PixVerse V5.6 transition generates a 5, 8 or 10 second clip that moves from a first-frame image to an end-frame image,… |
+| [`pixverse/v5/effects`](models/pixverse/v5/effects.md) | 0.225–1.2 | async | PixVerse V5 effects turns a photo into a 5 or 8 second clip using one of 99 preset effect templates, at 360p to 1080p. |
+| [`pixverse/v5/image-to-video`](models/pixverse/v5/image-to-video.md) | 0.225–1.2 | async | PixVerse V5 image-to-video animates a first-frame image into a 5 or 8 second clip from a text prompt at 360p to 1080p,… |
+| [`pixverse/v5/text-to-video`](models/pixverse/v5/text-to-video.md) | 0.225–1.2 | async | PixVerse V5 text-to-video generates a 5 or 8 second clip from a text prompt at 360p to 1080p, with aspect ratio and… |
+| [`pixverse/v5/transition`](models/pixverse/v5/transition.md) | 0.225–1.2 | async | PixVerse V5 transition generates a 5 or 8 second clip that moves from a first-frame image to an end-frame image,… |
+| [`pixverse/v6/extend`](models/pixverse/v6/extend.md) | 0.025–1.725 | async | PixVerse V6 extend continues an existing video from its last frame for 1 to 15 seconds, guided by a text prompt, at… |
 | [`pixverse/v6/image-to-video`](models/pixverse/v6/image-to-video.md) | 0.025–1.725 | async | PixVerse V6 Image to Video animates a first-frame image into a 1 to 15 second clip from a text prompt at 360p to… |
+| [`pixverse/v6/max/image-to-video`](models/pixverse/v6/max/image-to-video.md) | 0.054–3.78 | async | PixVerse V6 Max image-to-video animates a first-frame image into a 1 to 15 second clip from a text prompt at 360p to… |
+| [`pixverse/v6/max/text-to-video`](models/pixverse/v6/max/text-to-video.md) | 0.054–3.78 | async | PixVerse V6 Max text-to-video generates a 1 to 15 second clip from a text prompt at 360p to 1080p, with aspect ratio… |
+| [`pixverse/v6/text-to-video`](models/pixverse/v6/text-to-video.md) | 0.025–1.725 | async | PixVerse V6 text-to-video generates a 1 to 15 second clip from a text prompt at 360p to 1080p, with aspect ratio and… |
+| [`pixverse/v6/transition`](models/pixverse/v6/transition.md) | 0.025–1.725 | async | PixVerse V6 transition generates a 1 to 15 second clip that moves from a first-frame image to an end-frame image,… |
 | [`sandai/magi-2`](models/sandai/magi-2.md) | 0.32–2.4 | async | MAGI-2 by Sand AI turns text, a first and last frame, or reference images, videos and audio into a 1080p video of 4 to… |
 | [`sandai/magi-2/image-to-video`](models/sandai/magi-2/image-to-video.md) | 0.32–2.4 | async | MAGI-2 by Sand AI animates a first frame, or a first and last frame, into a 1080p video of 4 to 30 seconds with native… |
 | [`sandai/magi-2/reference-to-video`](models/sandai/magi-2/reference-to-video.md) | 0.32–2.4 | async | MAGI-2 by Sand AI creates a 1080p video of 4 to 30 seconds with native audio, guided by up to 10 reference images, 5… |

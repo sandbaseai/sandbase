@@ -1,0 +1,160 @@
+{
+  "name": "pixverse/swap",
+  "display_name": "PixVerse Swap",
+  "type": "video",
+  "vendor": "PixVerse",
+  "vendor_slug": "pixverse",
+  "description": "PixVerse Swap replaces a person, object, or background in a video with the subject of a reference image, at 360p, 540p, or 720p, keeping the original motion and optionally the original sound.",
+  "tags": [
+    "image-to-video"
+  ],
+  "capabilities": [
+    "image-to-video"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "image",
+      "video"
+    ],
+    "properties": {
+      "seed": {
+        "type": "integer",
+        "title": "Seed",
+        "description": "Random seed for generation"
+      },
+      "image": {
+        "type": "string",
+        "title": "Image Url",
+        "examples": [
+          "https://static.sandbase.ai/examples/pixverse/swap/input_image_0.jpg"
+        ],
+        "description": "URL of the target image for swapping"
+      },
+      "video": {
+        "type": "string",
+        "title": "Video Url",
+        "examples": [
+          "https://static.sandbase.ai/examples/pixverse/swap/output_url_1.mp4"
+        ],
+        "description": "URL of the external video to swap"
+      },
+      "swap_mode": {
+        "enum": [
+          "person",
+          "object",
+          "background"
+        ],
+        "type": "string",
+        "title": "Swap Mode",
+        "default": "person",
+        "description": "The swap mode to use"
+      },
+      "resolution": {
+        "enum": [
+          "360p",
+          "540p",
+          "720p"
+        ],
+        "type": "string",
+        "title": "Resolution",
+        "default": "720p",
+        "description": "The output resolution (1080p not supported)"
+      },
+      "keyframe_id": {
+        "type": "integer",
+        "title": "Keyframe Id",
+        "default": 1,
+        "minimum": 1,
+        "description": "The keyframe ID to use for face/object mapping. The input video is normalized to 24 FPS before processing, so keyframe 1 = first frame, keyframe 24 = 1 second in, etc. Valid range: 1 to (duration_seconds * 24)."
+      },
+      "original_sound_switch": {
+        "type": "boolean",
+        "title": "Original Sound Switch",
+        "default": true,
+        "description": "Whether to keep the original audio"
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "examples": [
+                "https://static.sandbase.ai/examples/pixverse/swap/output_url_2.mp4"
+              ],
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "0.02 + ((params.resolution ?? \"720p\") == \"720p\" ? 0.12 : 0.09) * (usage.duration ?? media_duration(params.video) ?? 30.0)",
+    "formula_variables": [
+      "params.resolution",
+      "params.video",
+      "usage.duration"
+    ],
+    "reference_price": 3.62
+  },
+  "readme": "# PixVerse Swap\nPixVerse Swap replaces a person, object, or background in a video with the subject of a reference image, at 360p, 540p, or 720p, keeping the original motion and optionally the original sound.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Reference image with the new subject. |\n| `video` | video URL, required | — | Input video URL. |\n| `swap_mode` | `person` / `object` / `background` | `person` | What to replace: `person`, `object`, or `background`. |\n| `resolution` | `360p` / `540p` / `720p` | `720p` | Sets the price tier. |\n| `original_sound_switch` | boolean | true | Keep the input video's original audio. |\n| `keyframe_id` | integer | 1 | Frame (1-based) used to locate the subject in the video. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n## Billing\nYou pay by input video length; the rate depends on resolution:\n| Video length | 360p | 540p | 720p |\n|---|---|---|---|\n| 5s | $0.47 | $0.47 | $0.62 |\n| 10s | $0.92 | $0.92 | $1.22 |\n| 30s | $2.72 | $2.72 | $3.62 |\nFailed runs are not charged.\n## Prompting\n- Pick a `keyframe_id` where the subject to replace is clearly visible.\n- Use a reference image with the new subject on a plain background.\n## Also on SandBase\nRelated: `pixverse/v6/image-to-video`, `pixverse/v6/text-to-video`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/bfl/flux-2/virtual-tryon/cover-v5.jpg",
+  "page_url": "https://www.sandbase.ai/model/pixverse/swap",
+  "published_at": "2025-11-10T14:14:52.148Z",
+  "created_at": "2026-05-15T10:56:18.361Z"
+}

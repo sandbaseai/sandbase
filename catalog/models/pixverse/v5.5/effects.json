@@ -1,0 +1,326 @@
+{
+  "name": "pixverse/v5.5/effects",
+  "display_name": "PixVerse V5.5 Effects",
+  "type": "video",
+  "vendor": "PixVerse",
+  "vendor_slug": "pixverse",
+  "description": "PixVerse V5.5 effects turns a photo into a 5, 8 or 10 second clip using one of 99 preset effect templates, at 360p to 1080p.",
+  "tags": [
+    "image-to-video"
+  ],
+  "capabilities": [
+    "image-to-video"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "image",
+      "effect"
+    ],
+    "properties": {
+      "image": {
+        "type": "string",
+        "title": "Image Url",
+        "examples": [
+          "https://static.sandbase.ai/examples/pixverse/v5.5/effects/input_image_0.webp"
+        ],
+        "description": "Optional URL of the image to use as the first frame. If not provided, generates from text"
+      },
+      "effect": {
+        "enum": [
+          "Kiss Me AI",
+          "Kiss",
+          "Muscle Surge",
+          "Warmth of Jesus",
+          "Anything, Robot",
+          "The Tiger Touch",
+          "Hug",
+          "Holy Wings",
+          "Microwave",
+          "Zombie Mode",
+          "Squid Game",
+          "Baby Face",
+          "Black Myth: Wukong",
+          "Long Hair Magic",
+          "Leggy Run",
+          "Fin-tastic Mermaid",
+          "Punch Face",
+          "Creepy Devil Smile",
+          "Thunder God",
+          "Eye Zoom Challenge",
+          "Who's Arrested?",
+          "Baby Arrived",
+          "Werewolf Rage",
+          "Bald Swipe",
+          "BOOM DROP",
+          "Huge Cutie",
+          "Liquid Metal",
+          "Sharksnap!",
+          "Dust Me Away",
+          "3D Figurine Factor",
+          "Bikini Up",
+          "My Girlfriends",
+          "My Boyfriends",
+          "Subject 3 Fever",
+          "Earth Zoom",
+          "Pole Dance",
+          "Vroom Dance",
+          "GhostFace Terror",
+          "Dragon Evoker",
+          "Skeletal Bae",
+          "Summoning succubus",
+          "Halloween Voodoo Doll",
+          "3D Naked-Eye AD",
+          "Package Explosion",
+          "Dishes Served",
+          "Ocean ad",
+          "Supermarket AD",
+          "Tree doll",
+          "Come Feel My Abs",
+          "The Bicep Flex",
+          "London Elite Vibe",
+          "Flora Nymph Gown",
+          "Christmas Costume",
+          "It's Snowy",
+          "Reindeer Cruiser",
+          "Snow Globe Maker",
+          "Pet Christmas Outfit",
+          "Adopt a Polar Pal",
+          "Cat Christmas Box",
+          "Starlight Gift Box",
+          "Xmas Poster",
+          "Pet Christmas Tree",
+          "City Santa Hat",
+          "Stocking Sweetie",
+          "Christmas Night",
+          "Xmas Front Page Karma",
+          "Grinch's Xmas Hijack",
+          "Giant Product",
+          "Truck Fashion Shoot",
+          "Beach AD",
+          "Shoal Surround",
+          "Mechanical Assembly",
+          "Lighting AD",
+          "Billboard AD",
+          "Product close-up",
+          "Parachute Delivery",
+          "Dreamlike Cloud",
+          "Macaron Machine",
+          "Poster AD",
+          "Truck AD",
+          "Graffiti AD",
+          "3D Figurine Factory",
+          "The Exclusive First Class",
+          "Art Zoom Challenge",
+          "I Quit",
+          "Hitchcock Dolly Zoom",
+          "Smell the Lens",
+          "I believe I can fly",
+          "Strikout Dance",
+          "Courtside Cam",
+          "Pit Crew Moment",
+          "K-Baseball Sprint",
+          "Pixel World",
+          "Mint in Box",
+          "Hands up, Hand",
+          "Flora Nymph Go",
+          "Somber Embrace",
+          "Beam me up",
+          "Suit Swagger"
+        ],
+        "type": "string",
+        "title": "Effect",
+        "description": "The effect to apply to the video"
+      },
+      "duration": {
+        "enum": [
+          5,
+          8,
+          10
+        ],
+        "type": "integer",
+        "title": "Duration",
+        "default": 5,
+        "description": "The duration of the generated video in seconds"
+      },
+      "resolution": {
+        "enum": [
+          "360p",
+          "540p",
+          "720p",
+          "1080p"
+        ],
+        "type": "string",
+        "title": "Resolution",
+        "default": "720p",
+        "description": "The resolution of the generated video."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "examples": [
+                "https://static.sandbase.ai/examples/pixverse/v5.5/effects/output_url_1.mp4"
+              ],
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "((params.resolution ?? \"720p\") == \"1080p\" ? 0.533 : (params.resolution ?? \"720p\") == \"720p\" ? 0.267 : 0.20) * ((params.duration ?? 5) == 10 ? 2.2 : (params.duration ?? 5) == 8 ? 2.0 : 1.0)",
+    "formula_variables": [
+      "params.duration",
+      "params.resolution"
+    ],
+    "reference_price": 0.267,
+    "price_examples": [
+      {
+        "params": {
+          "duration": 5,
+          "resolution": "360p"
+        },
+        "usd": 0.2
+      },
+      {
+        "params": {
+          "duration": 5,
+          "resolution": "540p"
+        },
+        "usd": 0.2
+      },
+      {
+        "params": {
+          "duration": 5,
+          "resolution": "720p"
+        },
+        "usd": 0.267
+      },
+      {
+        "params": {
+          "duration": 5,
+          "resolution": "1080p"
+        },
+        "usd": 0.533
+      },
+      {
+        "params": {
+          "duration": 8,
+          "resolution": "360p"
+        },
+        "usd": 0.4
+      },
+      {
+        "params": {
+          "duration": 8,
+          "resolution": "540p"
+        },
+        "usd": 0.4
+      },
+      {
+        "params": {
+          "duration": 8,
+          "resolution": "720p"
+        },
+        "usd": 0.534
+      },
+      {
+        "params": {
+          "duration": 8,
+          "resolution": "1080p"
+        },
+        "usd": 1.066
+      },
+      {
+        "params": {
+          "duration": 10,
+          "resolution": "360p"
+        },
+        "usd": 0.44
+      },
+      {
+        "params": {
+          "duration": 10,
+          "resolution": "540p"
+        },
+        "usd": 0.44
+      },
+      {
+        "params": {
+          "duration": 10,
+          "resolution": "720p"
+        },
+        "usd": 0.5874
+      },
+      {
+        "params": {
+          "duration": 10,
+          "resolution": "1080p"
+        },
+        "usd": 1.1726
+      }
+    ]
+  },
+  "readme": "# PixVerse V5.5 Effects\nPixVerse V5.5 effects turns a photo into a 5, 8 or 10 second clip using one of 99 preset effect templates, at 360p to 1080p.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Photo of the subject. JPEG, PNG, or WebP URL. |\n| `effect` | string, 99 options, required | — | Effect template name. |\n| `resolution` | `360p` / `540p` / `720p` / `1080p` | `720p` | Sets the price tier. |\n| `duration` | `5` / `8` / `10` | 5 | Output length in seconds. |\n## Billing\nYou pay per clip; the price depends on resolution and duration:\n| Output | 360p | 540p | 720p | 1080p |\n|---|---|---|---|---|\n| 5s (default) | $0.20 | $0.20 | $0.267 | $0.533 |\n| 8s | $0.40 | $0.40 | $0.534 | $1.066 |\n| 10s | $0.44 | $0.44 | $0.587 | — |\n1080p supports up to 8 seconds.\nFailed runs are not charged.\n## Prompting\n- Use a clear, front-facing photo of the subject; the effect template drives the motion.\n## Also on SandBase\nRelated: `pixverse/v5.5/image-to-video`, `pixverse/v5.5/text-to-video`, `pixverse/v5.5/transition`, `pixverse/v6/image-to-video`, `pixverse/v6/text-to-video`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/xai/grok-imagine-video/image-to-video/cover-v5.jpg",
+  "page_url": "https://www.sandbase.ai/model/pixverse/v5.5/effects",
+  "published_at": "2025-12-02T08:44:21.318Z",
+  "created_at": "2026-05-15T10:56:27.28Z"
+}

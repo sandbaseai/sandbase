@@ -1,12 +1,12 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-15T00:47:38Z",
+ "generated_at": "2026-12-15T04:28:44Z",
  "base_url": "https://api.sandbase.ai",
- "count": 3875,
+ "count": 3916,
  "counts_by_type": {
   "api": 3079,
+  "video": 279,
   "image": 253,
-  "video": 238,
   "audio": 165,
   "llm": 138,
   "embedding": 2
@@ -80449,6 +80449,125 @@
    "record": "catalog/models/pixverse/c1/image-to-video.json"
   },
   {
+   "name": "pixverse/c1/reference-to-video",
+   "display_name": "PixVerse C1 Reference to Video",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse C1 reference-to-video generates a 1 to 15 second clip from up to 7 named reference images that you cite in the prompt with @name, at 360p to 1080p, with optional generated audio.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.03,
+    "usd_to": 1.8
+   },
+   "record": "catalog/models/pixverse/c1/reference-to-video.json"
+  },
+  {
+   "name": "pixverse/c1/text-to-video",
+   "display_name": "PixVerse C1 Text to Video",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse C1 text-to-video generates a 1 to 15 second clip from a text prompt at 360p to 1080p, with aspect ratio and style presets and optional generated audio.",
+   "tags": [
+    "text-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.03,
+    "usd_to": 1.8
+   },
+   "record": "catalog/models/pixverse/c1/text-to-video.json"
+  },
+  {
+   "name": "pixverse/c1/transition",
+   "display_name": "PixVerse C1 Transition",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse C1 transition generates a 1 to 15 second clip that moves from a first-frame image to an end-frame image, guided by a text prompt, at 360p to 1080p, with optional generated audio.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.1,
+    "usd_to": 6
+   },
+   "record": "catalog/models/pixverse/c1/transition.json"
+  },
+  {
+   "name": "pixverse/extend",
+   "display_name": "PixVerse Extend",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse Extend continues an existing video from its last frame, following a text prompt, using a selectable PixVerse model version at 360p to 1080p.",
+   "tags": [
+    "video-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.15,
+    "usd_to": 0.8
+   },
+   "record": "catalog/models/pixverse/extend.json"
+  },
+  {
+   "name": "pixverse/extend/fast",
+   "display_name": "PixVerse Extend Fast",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse Extend continues an existing video from its last frame, following a text prompt, using a selectable PixVerse model version at 360p to 720p. Fast tier: quicker turnaround at a higher price.",
+   "tags": [
+    "video-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.3,
+    "usd_to": 0.4
+   },
+   "record": "catalog/models/pixverse/extend/fast.json"
+  },
+  {
+   "name": "pixverse/lipsync",
+   "display_name": "PixVerse Lipsync",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse Lipsync re-times the mouth movement in a video to match an audio track, or to speech generated from text with one of 14 preset voices.",
+   "tags": [
+    "video-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 1.2
+   },
+   "record": "catalog/models/pixverse/lipsync.json"
+  },
+  {
    "name": "pixverse/music-video",
    "display_name": "PixVerse Music Video",
    "type": "video",
@@ -80469,6 +80588,624 @@
    "record": "catalog/models/pixverse/music-video.json"
   },
   {
+   "name": "pixverse/sound-effects",
+   "display_name": "PixVerse Sound Effects",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse Sound Effects generates a soundtrack of effects and ambience for a silent or existing video, optionally guided by a text prompt and mixed with the original audio.",
+   "tags": [
+    "video-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.6
+   },
+   "record": "catalog/models/pixverse/sound-effects.json"
+  },
+  {
+   "name": "pixverse/swap",
+   "display_name": "PixVerse Swap",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse Swap replaces a person, object, or background in a video with the subject of a reference image, at 360p, 540p, or 720p, keeping the original motion and optionally the original sound.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 3.62
+   },
+   "record": "catalog/models/pixverse/swap.json"
+  },
+  {
+   "name": "pixverse/v3.5/effects",
+   "display_name": "PixVerse V3.5 Effects",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse V3.5 effects turns a photo into a 5 or 8 second clip using one of 99 preset effect templates, at 360p to 1080p.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.15,
+    "usd_to": 0.8
+   },
+   "record": "catalog/models/pixverse/v3.5/effects.json"
+  },
+  {
+   "name": "pixverse/v3.5/image-to-video",
+   "display_name": "PixVerse V3.5 Image to Video",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse V3.5 image-to-video animates a first-frame image into a 5 or 8 second clip from a text prompt at 360p to 1080p, with style presets.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.15,
+    "usd_to": 0.8
+   },
+   "record": "catalog/models/pixverse/v3.5/image-to-video.json"
+  },
+  {
+   "name": "pixverse/v3.5/image-to-video/fast",
+   "display_name": "PixVerse V3.5 Image to Video Fast",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse V3.5 image-to-video animates a first-frame image into a 5 second clip from a text prompt at 360p to 720p, with style presets. Fast tier: quicker turnaround at a higher price.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.3,
+    "usd_to": 0.4
+   },
+   "record": "catalog/models/pixverse/v3.5/image-to-video/fast.json"
+  },
+  {
+   "name": "pixverse/v3.5/text-to-video",
+   "display_name": "PixVerse V3.5 Text to Video",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse V3.5 text-to-video generates a 5 or 8 second clip from a text prompt at 360p to 1080p, with aspect ratio and style presets.",
+   "tags": [
+    "text-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.15,
+    "usd_to": 0.8
+   },
+   "record": "catalog/models/pixverse/v3.5/text-to-video.json"
+  },
+  {
+   "name": "pixverse/v3.5/text-to-video/fast",
+   "display_name": "PixVerse V3.5 Text to Video Fast",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse V3.5 text-to-video generates a 5 second clip from a text prompt at 360p to 720p, with aspect ratio and style presets. Fast tier: quicker turnaround at a higher price.",
+   "tags": [
+    "text-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.3,
+    "usd_to": 0.4
+   },
+   "record": "catalog/models/pixverse/v3.5/text-to-video/fast.json"
+  },
+  {
+   "name": "pixverse/v3.5/transition",
+   "display_name": "PixVerse V3.5 Transition",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse V3.5 transition generates a 5 or 8 second clip that moves from a first-frame image to an end-frame image, guided by a text prompt, at 360p to 1080p.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.15,
+    "usd_to": 0.8
+   },
+   "record": "catalog/models/pixverse/v3.5/transition.json"
+  },
+  {
+   "name": "pixverse/v4.5/effects",
+   "display_name": "PixVerse V4.5 Effects",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse V4.5 effects turns a photo into a 5 or 8 second clip using one of 99 preset effect templates, at 360p to 1080p.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.15,
+    "usd_to": 0.8
+   },
+   "record": "catalog/models/pixverse/v4.5/effects.json"
+  },
+  {
+   "name": "pixverse/v4.5/image-to-video",
+   "display_name": "PixVerse V4.5 Image to Video",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse V4.5 image-to-video animates a first-frame image into a 5 or 8 second clip from a text prompt at 360p to 1080p, with style presets.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.25,
+    "usd_to": 1.4
+   },
+   "record": "catalog/models/pixverse/v4.5/image-to-video.json"
+  },
+  {
+   "name": "pixverse/v4.5/image-to-video/fast",
+   "display_name": "PixVerse V4.5 Image to Video Fast",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse V4.5 image-to-video animates a first-frame image into a 5 second clip from a text prompt at 360p to 720p, with style presets. Fast tier: quicker turnaround at a higher price.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.5,
+    "usd_to": 0.7
+   },
+   "record": "catalog/models/pixverse/v4.5/image-to-video/fast.json"
+  },
+  {
+   "name": "pixverse/v4.5/text-to-video",
+   "display_name": "PixVerse V4.5 Text to Video",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse V4.5 text-to-video generates a 5 or 8 second clip from a text prompt at 360p to 1080p, with aspect ratio and style presets.",
+   "tags": [
+    "text-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.25,
+    "usd_to": 1.4
+   },
+   "record": "catalog/models/pixverse/v4.5/text-to-video.json"
+  },
+  {
+   "name": "pixverse/v4.5/text-to-video/fast",
+   "display_name": "PixVerse V4.5 Text to Video Fast",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse V4.5 text-to-video generates a 5 second clip from a text prompt at 360p to 720p, with aspect ratio and style presets. Fast tier: quicker turnaround at a higher price.",
+   "tags": [
+    "text-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.5,
+    "usd_to": 0.7
+   },
+   "record": "catalog/models/pixverse/v4.5/text-to-video/fast.json"
+  },
+  {
+   "name": "pixverse/v4.5/transition",
+   "display_name": "PixVerse V4.5 Transition",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse V4.5 transition generates a 5 or 8 second clip that moves from a first-frame image to an end-frame image, guided by a text prompt, at 360p to 1080p.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.15,
+    "usd_to": 0.8
+   },
+   "record": "catalog/models/pixverse/v4.5/transition.json"
+  },
+  {
+   "name": "pixverse/v4/effects",
+   "display_name": "PixVerse V4 Effects",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse V4 effects turns a photo into a 5 or 8 second clip using one of 99 preset effect templates, at 360p to 1080p.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.15,
+    "usd_to": 0.8
+   },
+   "record": "catalog/models/pixverse/v4/effects.json"
+  },
+  {
+   "name": "pixverse/v4/image-to-video",
+   "display_name": "PixVerse V4 Image to Video",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse V4 image-to-video animates a first-frame image into a 5 or 8 second clip from a text prompt at 360p to 1080p, with style presets.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.15,
+    "usd_to": 0.8
+   },
+   "record": "catalog/models/pixverse/v4/image-to-video.json"
+  },
+  {
+   "name": "pixverse/v4/image-to-video/fast",
+   "display_name": "PixVerse V4 Image to Video Fast",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse V4 image-to-video animates a first-frame image into a 5 second clip from a text prompt at 360p to 720p, with style presets. Fast tier: quicker turnaround at a higher price.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.3,
+    "usd_to": 0.4
+   },
+   "record": "catalog/models/pixverse/v4/image-to-video/fast.json"
+  },
+  {
+   "name": "pixverse/v4/text-to-video",
+   "display_name": "PixVerse V4 Text to Video",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse V4 text-to-video generates a 5 or 8 second clip from a text prompt at 360p to 1080p, with aspect ratio and style presets.",
+   "tags": [
+    "text-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.15,
+    "usd_to": 0.8
+   },
+   "record": "catalog/models/pixverse/v4/text-to-video.json"
+  },
+  {
+   "name": "pixverse/v4/text-to-video/fast",
+   "display_name": "PixVerse V4 Text to Video Fast",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse V4 text-to-video generates a 5 second clip from a text prompt at 360p to 720p, with aspect ratio and style presets. Fast tier: quicker turnaround at a higher price.",
+   "tags": [
+    "text-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.3,
+    "usd_to": 0.4
+   },
+   "record": "catalog/models/pixverse/v4/text-to-video/fast.json"
+  },
+  {
+   "name": "pixverse/v5.5/effects",
+   "display_name": "PixVerse V5.5 Effects",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse V5.5 effects turns a photo into a 5, 8 or 10 second clip using one of 99 preset effect templates, at 360p to 1080p.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.2,
+    "usd_to": 1.1726
+   },
+   "record": "catalog/models/pixverse/v5.5/effects.json"
+  },
+  {
+   "name": "pixverse/v5.5/image-to-video",
+   "display_name": "PixVerse V5.5 Image to Video",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse V5.5 image-to-video animates a first-frame image into a 5, 8 or 10 second clip from a text prompt at 360p to 1080p, with style presets and optional generated audio.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.45,
+    "usd_to": 2.74
+   },
+   "record": "catalog/models/pixverse/v5.5/image-to-video.json"
+  },
+  {
+   "name": "pixverse/v5.5/text-to-video",
+   "display_name": "PixVerse V5.5 Text to Video",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse V5.5 text-to-video generates a 5, 8 or 10 second clip from a text prompt at 360p to 1080p, with aspect ratio and style presets and optional generated audio.",
+   "tags": [
+    "text-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.45,
+    "usd_to": 2.74
+   },
+   "record": "catalog/models/pixverse/v5.5/text-to-video.json"
+  },
+  {
+   "name": "pixverse/v5.5/transition",
+   "display_name": "PixVerse V5.5 Transition",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse V5.5 transition generates a 5, 8 or 10 second clip that moves from a first-frame image to an end-frame image, guided by a text prompt, at 360p to 1080p, with optional generated audio.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.45,
+    "usd_to": 2.74
+   },
+   "record": "catalog/models/pixverse/v5.5/transition.json"
+  },
+  {
+   "name": "pixverse/v5.6/image-to-video",
+   "display_name": "PixVerse V5.6 Image to Video",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse V5.6 image-to-video animates a first-frame image into a 5, 8 or 10 second clip from a text prompt at 360p to 1080p, with style presets and optional generated audio.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.35,
+    "usd_to": 2.4
+   },
+   "record": "catalog/models/pixverse/v5.6/image-to-video.json"
+  },
+  {
+   "name": "pixverse/v5.6/text-to-video",
+   "display_name": "PixVerse V5.6 Text to Video",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse V5.6 text-to-video generates a 5, 8 or 10 second clip from a text prompt at 360p to 1080p, with aspect ratio and style presets and optional generated audio.",
+   "tags": [
+    "text-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.35,
+    "usd_to": 2.4
+   },
+   "record": "catalog/models/pixverse/v5.6/text-to-video.json"
+  },
+  {
+   "name": "pixverse/v5.6/transition",
+   "display_name": "PixVerse V5.6 Transition",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse V5.6 transition generates a 5, 8 or 10 second clip that moves from a first-frame image to an end-frame image, guided by a text prompt, at 360p to 1080p, with optional generated audio.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.35,
+    "usd_to": 2.4
+   },
+   "record": "catalog/models/pixverse/v5.6/transition.json"
+  },
+  {
+   "name": "pixverse/v5/effects",
+   "display_name": "PixVerse V5 Effects",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse V5 effects turns a photo into a 5 or 8 second clip using one of 99 preset effect templates, at 360p to 1080p.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.225,
+    "usd_to": 1.2
+   },
+   "record": "catalog/models/pixverse/v5/effects.json"
+  },
+  {
+   "name": "pixverse/v5/image-to-video",
+   "display_name": "PixVerse V5 Image to Video",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse V5 image-to-video animates a first-frame image into a 5 or 8 second clip from a text prompt at 360p to 1080p, with style presets.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.225,
+    "usd_to": 1.2
+   },
+   "record": "catalog/models/pixverse/v5/image-to-video.json"
+  },
+  {
+   "name": "pixverse/v5/text-to-video",
+   "display_name": "PixVerse V5 Text to Video",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse V5 text-to-video generates a 5 or 8 second clip from a text prompt at 360p to 1080p, with aspect ratio and style presets.",
+   "tags": [
+    "text-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.225,
+    "usd_to": 1.2
+   },
+   "record": "catalog/models/pixverse/v5/text-to-video.json"
+  },
+  {
+   "name": "pixverse/v5/transition",
+   "display_name": "PixVerse V5 Transition",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse V5 transition generates a 5 or 8 second clip that moves from a first-frame image to an end-frame image, guided by a text prompt, at 360p to 1080p.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.225,
+    "usd_to": 1.2
+   },
+   "record": "catalog/models/pixverse/v5/transition.json"
+  },
+  {
+   "name": "pixverse/v6/extend",
+   "display_name": "PixVerse V6 Extend",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse V6 extend continues an existing video from its last frame for 1 to 15 seconds, guided by a text prompt, at 360p to 1080p, with optional generated audio.",
+   "tags": [
+    "video-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.025,
+    "usd_to": 1.725
+   },
+   "record": "catalog/models/pixverse/v6/extend.json"
+  },
+  {
    "name": "pixverse/v6/image-to-video",
    "display_name": "PixVerse V6 Image to Video",
    "type": "video",
@@ -80487,6 +81224,86 @@
     "usd_to": 1.725
    },
    "record": "catalog/models/pixverse/v6/image-to-video.json"
+  },
+  {
+   "name": "pixverse/v6/max/image-to-video",
+   "display_name": "PixVerse V6 Max Image to Video",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse V6 Max image-to-video animates a first-frame image into a 1 to 15 second clip from a text prompt at 360p to 1080p, with style presets and optional generated audio.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.054,
+    "usd_to": 3.78
+   },
+   "record": "catalog/models/pixverse/v6/max/image-to-video.json"
+  },
+  {
+   "name": "pixverse/v6/max/text-to-video",
+   "display_name": "PixVerse V6 Max Text to Video",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse V6 Max text-to-video generates a 1 to 15 second clip from a text prompt at 360p to 1080p, with aspect ratio and style presets and optional generated audio.",
+   "tags": [
+    "text-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.054,
+    "usd_to": 3.78
+   },
+   "record": "catalog/models/pixverse/v6/max/text-to-video.json"
+  },
+  {
+   "name": "pixverse/v6/text-to-video",
+   "display_name": "PixVerse V6 Text to Video",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse V6 text-to-video generates a 1 to 15 second clip from a text prompt at 360p to 1080p, with aspect ratio and style presets and optional generated audio.",
+   "tags": [
+    "text-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.025,
+    "usd_to": 1.725
+   },
+   "record": "catalog/models/pixverse/v6/text-to-video.json"
+  },
+  {
+   "name": "pixverse/v6/transition",
+   "display_name": "PixVerse V6 Transition",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse V6 transition generates a 1 to 15 second clip that moves from a first-frame image to an end-frame image, guided by a text prompt, at 360p to 1080p, with optional generated audio.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.025,
+    "usd_to": 1.725
+   },
+   "record": "catalog/models/pixverse/v6/transition.json"
   },
   {
    "name": "sandai/magi-2",

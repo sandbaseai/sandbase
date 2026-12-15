@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <!-- counts:zh --><b>3,800+ 个模型和 API</b> · 750+ 个 AI 模型 · 3,000+ 个数据 API，来自 250+ 个平台<br><b>每天 100 次免费 API 调用</b> · <b>沙箱免费</b> · <b>Agent 免费</b><!-- /counts:zh -->
+  <!-- counts:zh --><b>3,900+ 个模型和 API</b> · 800+ 个 AI 模型 · 3,000+ 个数据 API，来自 250+ 个平台<br><b>每天 100 次免费 API 调用</b> · <b>沙箱免费</b> · <b>Agent 免费</b><!-- /counts:zh -->
 </p>
 
 <p align="center">
@@ -32,7 +32,7 @@
 
 ## 一次调用，拥有你的个人 Agent
 
-创建一个 Agent，交给它任务，拿到结果。每个 Agent 都能自己找到并调用 SandBase 上的 <!-- n:total -->3,800+<!-- /n:total --> 模型和 API，在自己的沙箱里干活。Agent 和沙箱免费，只为 Agent 用到的模型和 API 付费。
+创建一个 Agent，交给它任务，拿到结果。每个 Agent 都能自己找到并调用 SandBase 上的 <!-- n:total -->3,900+<!-- /n:total --> 模型和 API，在自己的沙箱里干活。Agent 和沙箱免费，只为 Agent 用到的模型和 API 付费。
 
 ```python
 # pip install "git+https://github.com/sandbaseai/sandbase#subdirectory=sdk/python"
@@ -57,7 +57,7 @@ Agent 可以发现 X API、读取输入 Schema 和价格，并调用它来生成
 
 | | 你的 Agent 得到什么 | 价格 |
 |---|---|---|
-| 🧰 **工具箱** | <!-- n:total -->3,800+<!-- /n:total --> 模型和 API：LLM、图像、视频、音频，以及 <!-- n:platforms -->250+<!-- /n:platforms --> 平台的社媒、搜索、SEO、电商、金融数据 | 按量付费 · **每天 100 次免费 API 调用** |
+| 🧰 **工具箱** | <!-- n:total -->3,900+<!-- /n:total --> 模型和 API：LLM、图像、视频、音频，以及 <!-- n:platforms -->250+<!-- /n:platforms --> 平台的社媒、搜索、SEO、电商、金融数据 | 按量付费 · **每天 100 次免费 API 调用** |
 | 📦 **工作环境** | 隔离沙箱，可以运行代码、执行命令、读写文件，兼容 E2B SDK | **免费** |
 | 🤖 **任务** | 基于 OpenAgentCore 运行时的 Session、HTTP Service、定时任务，通过 OpenAI Agents API 调用 | **免费** |
 
@@ -113,7 +113,7 @@ TypeScript 和 Go 的用法一样，见 [`sdk/typescript`](sdk/typescript) 和 [
 <!-- inside:zh -->
 | | 数量 | 包括 |
 |---|---|---|
-| **AI 模型** | 750+ | LLM 100+、视频 200+、图像 250+、音频 150+：Alibaba, Google, Kling, OpenAI, Meshy, ByteDance, MiniMax, Tripo3D 等 |
+| **AI 模型** | 800+ | LLM 100+、视频 250+、图像 250+、音频 150+：Alibaba, Google, Kling, OpenAI, PixVerse, Meshy, ByteDance, MiniMax 等 |
 | 社媒与内容 | 1,200+ | Douyin, TikTok, Instagram, Xiaohongshu, Weibo, YouTube, Zhihu, Bilibili, Kuaishou, LinkedIn 等 |
 | 搜索、SEO 与网页数据 | 350+ | DataForSEO, Ahrefs, Google, Similarweb, Semrush, Firecrawl, Baidu, Brave, Bing, DuckDuckGo 等 |
 | 电商、应用与点评 | 250+ | 1688, Amazon, Best Buy, Epic Games Store, H&M, Channel3, GetApp, Temu, Etsy, Taobao 等 |

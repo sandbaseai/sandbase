@@ -19,6 +19,7 @@
 | [YouTube](youtube.md) | 54 | data API |
 | [Zhihu](zhihu.md) | 51 | data API |
 | [Bilibili](bilibili.md) | 46 | data API |
+| [PixVerse](pixverse.md) | 44 | video generation model |
 | [Meshy](meshy.md) | 43 | image generation model |
 | [Kuaishou](kuaishou.md) | 40 | data API |
 | [Bytedance](bytedance.md) | 39 | LLM, audio model, image generation model, video generation model |
@@ -233,7 +234,6 @@
 | [MeiGen-AI](meigen-ai.md) | 3 | video generation model |
 | [Mercari](mercari.md) | 3 | data API |
 | [NIST NVD](nist-nvd.md) | 3 | data API |
-| [PixVerse](pixverse.md) | 3 | video generation model |
 | [Recherche d'entreprises](recherche-d-entreprises.md) | 3 | data API |
 | [sandbase-ai](sandbase-ai.md) | 3 | audio model, image generation model |
 | [Scholar](scholar.md) | 3 | data API |

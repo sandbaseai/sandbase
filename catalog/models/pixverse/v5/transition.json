@@ -1,0 +1,238 @@
+{
+  "name": "pixverse/v5/transition",
+  "display_name": "PixVerse V5 Transition",
+  "type": "video",
+  "vendor": "PixVerse",
+  "vendor_slug": "pixverse",
+  "description": "PixVerse V5 transition generates a 5 or 8 second clip that moves from a first-frame image to an end-frame image, guided by a text prompt, at 360p to 1080p.",
+  "tags": [
+    "image-to-video"
+  ],
+  "capabilities": [
+    "image-to-video"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt",
+      "first_image",
+      "end_image"
+    ],
+    "properties": {
+      "seed": {
+        "type": "integer",
+        "title": "Seed",
+        "description": "\n            The same seed and the same prompt given to the same version of the model\n            will output the same video every time.\n        "
+      },
+      "style": {
+        "enum": [
+          "anime",
+          "3d_animation",
+          "clay",
+          "comic",
+          "cyberpunk"
+        ],
+        "type": "string",
+        "title": "Style",
+        "description": "The style of the generated video"
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "Scene slowly transition into cat swimming under water"
+        ],
+        "description": "The prompt for the transition"
+      },
+      "duration": {
+        "enum": [
+          5,
+          8
+        ],
+        "type": "integer",
+        "title": "Duration",
+        "default": 5,
+        "description": "The duration of the generated video in seconds"
+      },
+      "end_image": {
+        "type": "string",
+        "title": "End Image",
+        "examples": [
+          "https://static.sandbase.ai/examples/pixverse/v5/transition/input_end_image_1.jpg"
+        ],
+        "description": "URL of the image to use as the last frame"
+      },
+      "resolution": {
+        "enum": [
+          "360p",
+          "540p",
+          "720p",
+          "1080p"
+        ],
+        "type": "string",
+        "title": "Resolution",
+        "default": "720p",
+        "description": "The resolution of the generated video"
+      },
+      "first_image": {
+        "type": "string",
+        "title": "First Image",
+        "examples": [
+          "https://static.sandbase.ai/examples/pixverse/v5/transition/input_first_image_url_0.jpg"
+        ],
+        "description": "URL of the image to use as the first frame"
+      },
+      "aspect_ratio": {
+        "enum": [
+          "16:9",
+          "4:3",
+          "1:1",
+          "3:4",
+          "9:16"
+        ],
+        "type": "string",
+        "title": "Aspect Ratio",
+        "default": "16:9",
+        "description": "The aspect ratio of the generated image."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "examples": [
+                "https://static.sandbase.ai/examples/pixverse/v5/transition/output_url_2.mp4"
+              ],
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "((params.resolution ?? \"720p\") == \"1080p\" ? 0.60 : (params.resolution ?? \"720p\") == \"720p\" ? 0.30 : 0.225) * ((params.duration ?? 5) == 8 ? 2.0 : 1.0)",
+    "formula_variables": [
+      "params.duration",
+      "params.resolution"
+    ],
+    "reference_price": 0.3,
+    "price_examples": [
+      {
+        "params": {
+          "duration": 5,
+          "resolution": "360p"
+        },
+        "usd": 0.225
+      },
+      {
+        "params": {
+          "duration": 5,
+          "resolution": "540p"
+        },
+        "usd": 0.225
+      },
+      {
+        "params": {
+          "duration": 5,
+          "resolution": "720p"
+        },
+        "usd": 0.3
+      },
+      {
+        "params": {
+          "duration": 5,
+          "resolution": "1080p"
+        },
+        "usd": 0.6
+      },
+      {
+        "params": {
+          "duration": 8,
+          "resolution": "360p"
+        },
+        "usd": 0.45
+      },
+      {
+        "params": {
+          "duration": 8,
+          "resolution": "540p"
+        },
+        "usd": 0.45
+      },
+      {
+        "params": {
+          "duration": 8,
+          "resolution": "720p"
+        },
+        "usd": 0.6
+      },
+      {
+        "params": {
+          "duration": 8,
+          "resolution": "1080p"
+        },
+        "usd": 1.2
+      }
+    ]
+  },
+  "readme": "# PixVerse V5 Transition\nPixVerse V5 transition generates a 5 or 8 second clip that moves from a first-frame image to an end-frame image, guided by a text prompt, at 360p to 1080p.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `first_image` | image URL, required | — | Start frame image URL. |\n| `end_image` | image URL, required | — | End frame image URL. |\n| `resolution` | `360p` / `540p` / `720p` / `1080p` | `720p` | Sets the price tier. |\n| `duration` | `5` / `8` | 5 | Output length in seconds. |\n| `aspect_ratio` | `16:9` / `4:3` / `1:1` / `3:4` / `9:16` | `16:9` | Output frame shape. |\n| `style` | `anime` / `3d_animation` / `clay` / `comic` / `cyberpunk` | — | Optional style preset. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n## Billing\nYou pay per clip; the price depends on resolution and duration:\n| Output | 360p | 540p | 720p | 1080p |\n|---|---|---|---|---|\n| 5s (default) | $0.225 | $0.225 | $0.30 | $0.60 |\n| 8s | $0.45 | $0.45 | $0.60 | $1.20 |\nFailed runs are not charged.\n## Prompting\n- Use two frames with similar framing and describe how the scene changes between them.\n## Also on SandBase\nRelated: `pixverse/v5/effects`, `pixverse/v5/image-to-video`, `pixverse/v5/text-to-video`, `pixverse/v6/image-to-video`, `pixverse/v6/text-to-video`.\n",
+  "cover_url": "https://static.sandbase.ai/covers/google/veo3.1/image-to-video/cover-v5.jpg",
+  "page_url": "https://www.sandbase.ai/model/pixverse/v5/transition",
+  "published_at": "2025-08-23T10:56:18.163Z",
+  "created_at": "2026-05-15T10:56:26.946Z"
+}
