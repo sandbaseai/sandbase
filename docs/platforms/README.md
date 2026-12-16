@@ -10,19 +10,19 @@
 | [Instagram](instagram.md) | 107 | data API |
 | [Alibaba](alibaba.md) | 105 | LLM, audio model, data API, embedding model, image generation model, video generation model |
 | [Particle](particle.md) | 101 | data API |
-| [Google](google.md) | 95 | LLM, audio model, data API, image generation model, video generation model |
+| [Google](google.md) | 98 | LLM, audio model, data API, image generation model, video generation model |
 | [Xiaohongshu](xiaohongshu.md) | 68 | data API |
 | [Weibo](weibo.md) | 63 | data API |
 | [Polymarket](polymarket.md) | 59 | data API |
-| [KwaiVGI](kwaivgi.md) | 56 | audio model, image generation model, video generation model |
+| [KwaiVGI](kwaivgi.md) | 57 | audio model, image generation model, video generation model |
 | [OpenAI](openai.md) | 56 | LLM, audio model, embedding model, image generation model |
 | [YouTube](youtube.md) | 54 | data API |
 | [Zhihu](zhihu.md) | 51 | data API |
 | [Bilibili](bilibili.md) | 46 | data API |
 | [PixVerse](pixverse.md) | 46 | video generation model |
+| [Bytedance](bytedance.md) | 43 | LLM, audio model, image generation model, video generation model |
 | [Meshy](meshy.md) | 43 | image generation model |
 | [Kuaishou](kuaishou.md) | 40 | data API |
-| [Bytedance](bytedance.md) | 39 | LLM, audio model, image generation model, video generation model |
 | [Ahrefs](ahrefs.md) | 38 | data API |
 | [LinkedIn](linkedin.md) | 38 | data API |
 | [Influencers.club](influencers-club.md) | 37 | data API |
@@ -244,6 +244,7 @@
 | [Tripadvisor](tripadvisor.md) | 3 | data API |
 | [Truth Social](truth-social.md) | 3 | data API |
 | [Twitch](twitch.md) | 3 | data API |
+| [VEED](veed.md) | 3 | audio model, video generation model |
 | [Waveinflu](waveinflu.md) | 3 | data API |
 | [Yandex](yandex.md) | 3 | data API |
 | [Yelp](yelp.md) | 3 | data API |
@@ -276,7 +277,6 @@
 | [Trader Joe's](trader-joe-s.md) | 2 | data API |
 | [TypeSafe](typesafe.md) | 2 | LLM |
 | [US Census](us-census.md) | 2 | data API |
-| [VEED](veed.md) | 2 | audio model, video generation model |
 | [Vrbo](vrbo.md) | 2 | data API |
 | [Whole Foods Market](whole-foods-market.md) | 2 | data API |
 | [Xianyu](xianyu.md) | 2 | data API |

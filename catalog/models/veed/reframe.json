@@ -1,0 +1,123 @@
+{
+  "name": "veed/reframe",
+  "display_name": "VEED Reframe",
+  "type": "video",
+  "vendor": "VEED",
+  "vendor_slug": "veed",
+  "description": "VEED Reframe turns a landscape, square or 4:5 talking video into a 9:16 vertical video that follows the active speaker by voice, with optional burned-in word-timed captions. Up to 10 minutes of input, output up to 1080x1920 with the original audio.",
+  "tags": [
+    "video-to-video"
+  ],
+  "capabilities": [
+    "video-to-video"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "video"
+    ],
+    "properties": {
+      "video": {
+        "type": "string",
+        "title": "Video",
+        "format": "uri",
+        "description": "Video to reframe to 9:16, wider than 9:16 (landscape, square or 4:5), up to 10 minutes. It needs an audio track: the active speaker is found by voice."
+      },
+      "captions": {
+        "enum": [
+          "none",
+          "clean",
+          "boxed",
+          "highlight",
+          "pill"
+        ],
+        "type": "string",
+        "title": "Captions",
+        "default": "none",
+        "description": "Burn word-timed captions into the output, placed where the layout leaves room for them: clean (white text with an outline), boxed (black text on a white box), highlight (the spoken word in colour), pill (the spoken word on a coloured pill). none: no captions."
+      },
+      "accent_color": {
+        "type": "string",
+        "title": "Accent Color",
+        "pattern": "^#[0-9a-fA-F]{6}$",
+        "description": "#rrggbb for the spoken word: its text in the highlight captions (yellow #ffd43b by default), its pill in the pill captions (violet #7b61ff by default). The other styles do not mark the spoken word and ignore it."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "Math.max(1.0, Math.ceil((usage.duration ?? media_duration(params.video) ?? 600.0) / 60.0)) * 0.50",
+    "formula_variables": [
+      "params.video",
+      "usage.duration"
+    ],
+    "reference_price": 5
+  },
+  "readme": "# VEED Reframe\nVEED Reframe turns a landscape, square or 4:5 talking video into a 9:16 vertical video. It finds the active speaker by voice and keeps them in frame, and can burn in word-timed captions.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `video` | video URL, required | — | Wider than 9:16 (landscape, square or 4:5), with an audio track, up to 10 minutes. mp4, mov, mkv, webm and similar. |\n| `captions` | `none` / `clean` / `boxed` / `highlight` / `pill` | `none` | `clean`: white text with outline. `boxed`: black text on a white box. `highlight`: spoken word in colour. `pill`: spoken word on a coloured pill. |\n| `accent_color` | `#rrggbb` | — | Colour for the spoken word in `highlight` (default yellow #ffd43b) and `pill` (default violet #7b61ff). Other styles ignore it. |\n## Billing\n$0.50 per minute of video, rounded up to whole minutes, 1-minute minimum. Captions do not change the price.\n| Video length | Price |\n|---|---|\n| Up to 1 min | $0.50 |\n| 3 min | $1.50 |\n| 10 min (max) | $5.00 |\nThe balance check before a run assumes 10 minutes when the video length cannot be read. The final charge uses the actual length. Failed runs are not charged.\n## Prompting\n- Use footage where the speaker is clearly audible; reframing follows the voice.\n## Limits\n- Input must be wider than 9:16 and include audio.\n- Output is 9:16 H.264 MP4 at the source height, at most 1080x1920, with the source audio.\n## Also on SandBase\n- `veed/subtitles`: add styled subtitles without reframing.\n- `veed/fabric-1.0/image-to-video`: talking video from an image and audio.\n",
+  "page_url": "https://www.sandbase.ai/model/veed/reframe",
+  "published_at": "2026-12-02T13:27:14.733Z",
+  "created_at": "2026-12-16T09:19:24.35Z"
+}

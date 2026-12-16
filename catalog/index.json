@@ -1,12 +1,12 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-15T20:25:24Z",
+ "generated_at": "2026-12-16T12:26:02Z",
  "base_url": "https://api.sandbase.ai",
- "count": 3934,
+ "count": 3943,
  "counts_by_type": {
   "api": 3079,
-  "video": 294,
-  "image": 256,
+  "video": 298,
+  "image": 261,
   "audio": 165,
   "llm": 138,
   "embedding": 2
@@ -68445,6 +68445,46 @@
    "record": "catalog/models/bfl/flux-3/text-to-image.json"
   },
   {
+   "name": "bytedance/seed3d/3.0/image-to-3d",
+   "display_name": "Seed3D 3.0 Image to 3D",
+   "type": "image",
+   "vendor": "Bytedance",
+   "description": "Seed3D 3.0 by ByteDance turns one front image, plus up to five optional extra views, into a 3D model with PBR textures. Five geometry tiers from about 300K to 2.5M faces, 4K or 8K textures, and GLB, OBJ, FBX, USD, USDZ, 3MF or STL output.",
+   "tags": [
+    "image-to-3d"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.41,
+    "usd_to": 4.05
+   },
+   "record": "catalog/models/bytedance/seed3d/3.0/image-to-3d.json"
+  },
+  {
+   "name": "bytedance/seed3d/3.0/texture",
+   "display_name": "Seed3D 3.0 Texture",
+   "type": "image",
+   "vendor": "Bytedance",
+   "description": "Seed3D 3.0 Texture by ByteDance paints PBR textures onto an existing untextured mesh from a front image and up to five optional extra views, at 4K or 8K, with the option to keep the mesh's UV layout.",
+   "tags": [
+    "3d-to-3d"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.288,
+    "usd_to": 0.432
+   },
+   "record": "catalog/models/bytedance/seed3d/3.0/texture.json"
+  },
+  {
    "name": "bytedance/seedream/4.5",
    "display_name": "Seedream 4.5 Text to Image",
    "type": "image",
@@ -68836,6 +68876,26 @@
    "record": "catalog/models/google/nano-banana-3.json"
   },
   {
+   "name": "google/nano-banana-3/dense-perception",
+   "display_name": "Nano Banana 3 Dense Perception",
+   "type": "image",
+   "vendor": "Google",
+   "description": "Nano Banana 3 Dense Perception turns an image into a pixel-aligned instance segmentation map, depth map or surface normal map with Google's Nano Banana 3.",
+   "tags": [
+    "image-to-image"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.0336,
+    "usd_to": 0.3402
+   },
+   "record": "catalog/models/google/nano-banana-3/dense-perception.json"
+  },
+  {
    "name": "google/nano-banana-3/edit",
    "display_name": "Nano Banana 3 Edit",
    "type": "image",
@@ -68855,6 +68915,46 @@
     "usd_to": 0.3542
    },
    "record": "catalog/models/google/nano-banana-3/edit.json"
+  },
+  {
+   "name": "google/nano-banana-3/segment",
+   "display_name": "Nano Banana 3 Segment",
+   "type": "image",
+   "vendor": "Google",
+   "description": "Nano Banana 3 Segment cuts a described object out of an image onto a transparent background with Google's Nano Banana 3, keeping it at its original position on the full canvas for recompositing.",
+   "tags": [
+    "image-to-image"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.0336,
+    "usd_to": 0.3402
+   },
+   "record": "catalog/models/google/nano-banana-3/segment.json"
+  },
+  {
+   "name": "google/nano-banana-3/upscale",
+   "display_name": "Nano Banana 3 Upscale",
+   "type": "image",
+   "vendor": "Google",
+   "description": "Nano Banana 3 Upscale re-renders an image at 2K, 4K or 8K with Google's Nano Banana 3, keeping the composition, colors and text while adding sharpness and fine detail.",
+   "tags": [
+    "image-to-image"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.05,
+    "usd_to": 0.35
+   },
+   "record": "catalog/models/google/nano-banana-3/upscale.json"
   },
   {
    "name": "google/nano-banana-pro",
@@ -78006,6 +78106,52 @@
    "record": "catalog/models/bytedance/seedance/2.5/text-to-video.json"
   },
   {
+   "name": "bytedance/seedance/2.6",
+   "display_name": "Seedance 2.6",
+   "type": "video",
+   "vendor": "Bytedance",
+   "description": "Seedance 2.6 is ByteDance's next Seedance video model, following Seedance 2.5, with stronger high-motion action and instruction following. It is announced with text-to-video, first/last-frame image-to-video, reference-to-video, video edit and video extend at 720p, 1080p and 4K…",
+   "tags": [
+    "text-to-video",
+    "image-to-video",
+    "reference-to-video",
+    "video-to-video",
+    "coming-soon"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "unknown"
+   },
+   "status": "coming_soon",
+   "record": "catalog/models/bytedance/seedance/2.6.json"
+  },
+  {
+   "name": "bytedance/seedance/2.6/flash",
+   "display_name": "Seedance 2.6 Flash",
+   "type": "video",
+   "vendor": "Bytedance",
+   "description": "Seedance 2.6 Flash is the faster, lower-cost tier of ByteDance's Seedance 2.6 video model. It is announced with text-to-video, first/last-frame image-to-video, reference-to-video, video edit and video extend at 720p and 1080p for 4-30 second clips. The public API and pricing…",
+   "tags": [
+    "text-to-video",
+    "image-to-video",
+    "reference-to-video",
+    "video-to-video",
+    "coming-soon"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "unknown"
+   },
+   "status": "coming_soon",
+   "record": "catalog/models/bytedance/seedance/2.6/flash.json"
+  },
+  {
    "name": "bytedance/seedvr/upscale/video",
    "display_name": "SeedVR2 Video Upscale",
    "type": "video",
@@ -79652,6 +79798,25 @@
     "usd_reference": 1.175
    },
    "record": "catalog/models/kwaivgi/kling-video/v4.json"
+  },
+  {
+   "name": "kwaivgi/kling-video/v4.5-preview/draft-to-video",
+   "display_name": "Kling 4.5 Preview Draft to Video",
+   "type": "video",
+   "vendor": "KwaiVGI",
+   "description": "Kling 4.5 Preview Draft to Video re-renders a 480p Kling 4.5 Preview draft at 1080p, keeping its shot, duration and aspect ratio, so you can iterate cheaply at 480p and pay full price only for the takes you keep.",
+   "tags": [
+    "video-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 8.865
+   },
+   "record": "catalog/models/kwaivgi/kling-video/v4.5-preview/draft-to-video.json"
   },
   {
    "name": "kwaivgi/kling-video/v4.5-preview/image-to-video",
@@ -81605,6 +81770,25 @@
     "usd_reference": 0.375
    },
    "record": "catalog/models/veed/lipsync/2.0.json"
+  },
+  {
+   "name": "veed/reframe",
+   "display_name": "VEED Reframe",
+   "type": "video",
+   "vendor": "VEED",
+   "description": "VEED Reframe turns a landscape, square or 4:5 talking video into a 9:16 vertical video that follows the active speaker by voice, with optional burned-in word-timed captions. Up to 10 minutes of input, output up to 1080x1920 with the original audio.",
+   "tags": [
+    "video-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 5
+   },
+   "record": "catalog/models/veed/reframe.json"
   },
   {
    "name": "vidu/2.0/image-to-video",

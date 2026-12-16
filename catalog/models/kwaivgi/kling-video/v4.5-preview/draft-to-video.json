@@ -1,0 +1,102 @@
+{
+  "name": "kwaivgi/kling-video/v4.5-preview/draft-to-video",
+  "display_name": "Kling 4.5 Preview Draft to Video",
+  "type": "video",
+  "vendor": "KwaiVGI",
+  "vendor_slug": "kwaivgi",
+  "description": "Kling 4.5 Preview Draft to Video re-renders a 480p Kling 4.5 Preview draft at 1080p, keeping its shot, duration and aspect ratio, so you can iterate cheaply at 480p and pay full price only for the takes you keep.",
+  "tags": [
+    "video-to-video"
+  ],
+  "capabilities": [
+    "video-to-video"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "draft_id"
+    ],
+    "properties": {
+      "draft_id": {
+        "type": "string",
+        "title": "Draft ID",
+        "minLength": 1,
+        "description": "The `outputs[0].draft_id` of a succeeded 480p run of kwaivgi/kling-video/v4.5-preview/text-to-video or image-to-video, from the last 14 days. The 1080p result keeps the draft's prompt, frames, duration and aspect ratio."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "Math.round(usage.duration ?? 45.0) * 0.197",
+    "formula_variables": [
+      "usage.duration"
+    ],
+    "reference_price": 8.865
+  },
+  "readme": "# Kling 4.5 Preview Draft to Video\nRe-render a 480p Kling 4.5 Preview draft at 1080p. The shot, duration and aspect ratio come from the draft, so you can try ideas at the 480p rate and finish only the takes you keep.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `draft_id` | string, required | — | `outputs[0].draft_id` of a succeeded 480p run of Kling 4.5 Preview Text to Video or Image to Video, within 14 days. |\n## Billing\n$0.197 per output second at 1080p. The output length equals the draft length.\n| Draft length | Price |\n|---|---|\n| 5s | $0.985 |\n| 10s | $1.97 |\n| 45s (max) | $8.865 |\nThe balance check before a run assumes 45 seconds; the final charge uses the actual output length. Failed runs are not charged.\n## Draft mode\n1. Run `kwaivgi/kling-video/v4.5-preview/text-to-video` or `image-to-video` with `\"resolution\": \"480p\"`.\n2. Send `{\"draft_id\": \"<outputs[0].draft_id>\"}` to this model.\n```json\n{\"draft_id\": \"<outputs[0].draft_id from the 480p run>\"}\n```\n## Limits\n- Only 480p drafts from Kling 4.5 Preview on SandBase can be finished, within 14 days of the draft.\n- Kling 4.5 is in early access (preview). Output and availability may change when the final release ships.\n## Also on SandBase\nKling 4.5 Preview: `kwaivgi/kling-video/v4.5-preview/text-to-video`, `kwaivgi/kling-video/v4.5-preview/image-to-video`.\n",
+  "page_url": "https://www.sandbase.ai/model/kwaivgi/kling-video/v4.5-preview/draft-to-video",
+  "created_at": "2026-12-16T09:24:57.616Z"
+}

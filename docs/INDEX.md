@@ -1,13 +1,13 @@
 # SandBase capability index
 
-3934 capabilities · generated 2026-12-15T20:25:24Z
+3943 capabilities · generated 2026-12-16T12:26:02Z
 
 - [api](#api) (3079)
 - [audio](#audio) (165)
 - [embedding](#embedding) (2)
-- [image](#image) (256)
+- [image](#image) (261)
 - [llm](#llm) (138)
-- [video](#video) (294)
+- [video](#video) (298)
 
 ## api
 
@@ -3314,6 +3314,8 @@
 | [`bfl/flux-3.1/text-to-image`](models/bfl/flux-3.1/text-to-image.md) | 0.03–0.28 | async | FLUX 3.1 by Black Forest Labs generates images from a text prompt, with optional bounding boxes for layout control, at… |
 | [`bfl/flux-3/edit`](models/bfl/flux-3/edit.md) | 0.041–0.607 | async | FLUX 3 by Black Forest Labs edits up to 10 reference images from a text instruction, with strong prompt adherence and… |
 | [`bfl/flux-3/text-to-image`](models/bfl/flux-3/text-to-image.md) | 0.041–0.607 | async | FLUX 3 by Black Forest Labs generates images from a text prompt, with strong prompt adherence and typography at 512px… |
+| [`bytedance/seed3d/3.0/image-to-3d`](models/bytedance/seed3d/3.0/image-to-3d.md) | 0.41–4.05 | async | Seed3D 3.0 by ByteDance turns one front image, plus up to five optional extra views, into a 3D model with PBR… |
+| [`bytedance/seed3d/3.0/texture`](models/bytedance/seed3d/3.0/texture.md) | 0.288–0.432 | async | Seed3D 3.0 Texture by ByteDance paints PBR textures onto an existing untextured mesh from a front image and up to five… |
 | [`bytedance/seedream/4.5`](models/bytedance/seedream/4.5.md) | 0.04 / call | async | A new-generation image creation model from ByteDance, Seedream 4.5 integrates text-to-image generation and image… |
 | [`bytedance/seedream/4.5/edit`](models/bytedance/seedream/4.5/edit.md) | 0.04 / call | async | A new-generation image creation model from ByteDance, Seedream 4.5 integrates text-to-image generation and image… |
 | [`bytedance/seedream/5.0/flash`](models/bytedance/seedream/5.0/flash.md) | 0.018 / call | async | Seedream 5.0 Flash is ByteDance's fast, low-cost Seedream 5.0 tier for high-volume text-to-image generation, with… |
@@ -3333,7 +3335,10 @@
 | [`google/nano-banana-2.1/edit`](models/google/nano-banana-2.1/edit.md) | 0.044–0.153 | async | Nano Banana 2.1 Edit is Google's latest fast image editing model, fusing up to 14 reference images with stronger… |
 | [`google/nano-banana-2/edit`](models/google/nano-banana-2/edit.md) | 0.045–0.165 | async | Nano Banana 2 is Google's new state-of-the-art image generation and editing model |
 | [`google/nano-banana-3`](models/google/nano-banana-3.md) | 0.0336–0.3542 | async | Nano Banana 3 is Google's most precise fast image generation model, with native 1K to 8K output, extreme aspect ratios… |
+| [`google/nano-banana-3/dense-perception`](models/google/nano-banana-3/dense-perception.md) | 0.0336–0.3402 | async | Nano Banana 3 Dense Perception turns an image into a pixel-aligned instance segmentation map, depth map or surface… |
 | [`google/nano-banana-3/edit`](models/google/nano-banana-3/edit.md) | 0.0336–0.3542 | async | Nano Banana 3 Edit is Google's most precise image editing model, merging multiple reference images with strong subject… |
+| [`google/nano-banana-3/segment`](models/google/nano-banana-3/segment.md) | 0.0336–0.3402 | async | Nano Banana 3 Segment cuts a described object out of an image onto a transparent background with Google's Nano Banana… |
+| [`google/nano-banana-3/upscale`](models/google/nano-banana-3/upscale.md) | 0.05–0.35 | async | Nano Banana 3 Upscale re-renders an image at 2K, 4K or 8K with Google's Nano Banana 3, keeping the composition, colors… |
 | [`google/nano-banana-pro`](models/google/nano-banana-pro.md) | 0.134–0.24 | async | Nano Banana Pro is Google's new state-of-the-art image generation and editing model |
 | [`google/nano-banana-pro/edit`](models/google/nano-banana-pro/edit.md) | 0.1362–0.2422 | async | Nano Banana Pro is Google's new state-of-the-art image generation and editing model |
 | [`hidream-ai/hidream-o1/dev`](models/hidream-ai/hidream-o1/dev.md) | 0.02 / call | async | Hidream O1 Dev by hidream-ai - generate stunning images from text prompts with state-of-the-art AI. Supports multiple… |
@@ -3759,6 +3764,8 @@
 | [`bytedance/seedance/2.5/image-to-video`](models/bytedance/seedance/2.5/image-to-video.md) | 0.72–7.2 | async | ByteDance's next-generation image-to-video model, animating a single still into a native clip up to 30 seconds at 720p… |
 | [`bytedance/seedance/2.5/reference-to-video`](models/bytedance/seedance/2.5/reference-to-video.md) | ~1.8 | async | ByteDance's next-generation reference-to-video model, generating video from multimodal references (images, videos,… |
 | [`bytedance/seedance/2.5/text-to-video`](models/bytedance/seedance/2.5/text-to-video.md) | 0.72–7.2 | async | ByteDance's next-generation text-to-video model, generating native single-shot clips up to 30 seconds at 720p with… |
+| [`bytedance/seedance/2.6`](models/bytedance/seedance/2.6.md) | unknown | async | Seedance 2.6 is ByteDance's next Seedance video model, following Seedance 2.5, with stronger high-motion action and… |
+| [`bytedance/seedance/2.6/flash`](models/bytedance/seedance/2.6/flash.md) | unknown | async | Seedance 2.6 Flash is the faster, lower-cost tier of ByteDance's Seedance 2.6 video model. It is announced with… |
 | [`bytedance/seedvr/upscale/video`](models/bytedance/seedvr/upscale/video.md) | ~0.31104 | async | SeedVR2 Video Upscale by ByteDance restores and enlarges a video by a factor (1× to 10×, default 2×) or to a target… |
 | [`bytedance/upscaler/video`](models/bytedance/upscaler/video.md) | ~0.036 | async | Bytedance Video Upscaler upscales videos to 4K resolution with AI-powered enhancement. Supports multiple quality tiers… |
 | [`clarityai/crystal-video-upscaler`](models/clarityai/crystal-video-upscaler.md) | ~1.037 | async | Crystal Video Upscaler by ClarityAI enlarges an input video by a chosen scale factor (default 2×), as long as the… |
@@ -3841,6 +3848,7 @@
 | [`kwaivgi/kling-video/v3/standard/motion-control`](models/kwaivgi/kling-video/v3/standard/motion-control.md) | ~0.63 | async | Kling V3 Standard Motion Control by Kuaishou transfers the motion, expressions, and camera movement of a reference… |
 | [`kwaivgi/kling-video/v3/standard/text-to-video`](models/kwaivgi/kling-video/v3/standard/text-to-video.md) | 0.252–1.008 | async | Kling V3 Standard Text to Video by Kuaishou turns a text prompt into a 3-15 second 720p video with optional native… |
 | [`kwaivgi/kling-video/v4`](models/kwaivgi/kling-video/v4.md) | ~1.175 | async | Kling V4 by KwaiVGI in one endpoint: generate 3-30 second videos with native audio from text, start and end frames,… |
+| [`kwaivgi/kling-video/v4.5-preview/draft-to-video`](models/kwaivgi/kling-video/v4.5-preview/draft-to-video.md) | ~8.865 | async | Kling 4.5 Preview Draft to Video re-renders a 480p Kling 4.5 Preview draft at 1080p, keeping its shot, duration and… |
 | [`kwaivgi/kling-video/v4.5-preview/image-to-video`](models/kwaivgi/kling-video/v4.5-preview/image-to-video.md) | 0.147–8.865 | async | Kling 4.5 Preview Image to Video by Kuaishou animates a start image, optionally toward an end image, into a 3-45… |
 | [`kwaivgi/kling-video/v4.5-preview/text-to-video`](models/kwaivgi/kling-video/v4.5-preview/text-to-video.md) | 0.147–8.865 | async | Kling 4.5 Preview Text to Video by Kuaishou turns a text prompt into a 3-45 second video at 480p or 1080p. It is an… |
 | [`kwaivgi/kling-video/v4/flash/image-to-video`](models/kwaivgi/kling-video/v4/flash/image-to-video.md) | 0.282–1.88 | async | Kling V4 Flash Image to Video by Kuaishou animates a start image into a 3-20 second 720p video at a lower price than… |
@@ -3939,6 +3947,7 @@
 | [`tencent/hunyuan-video/1.5/text-to-video`](models/tencent/hunyuan-video/1.5/text-to-video.md) | ~0.375 | async | Hunyuan Video 1.5 Text to Video by Tencent, an open video model, generates a 5 second 720p clip from a text prompt in… |
 | [`topaz/upscale/video`](models/topaz/upscale/video.md) | ~0.1 | async | Topaz Video Upscale enlarges a video 1× to 4× and cleans it up with adjustable noise, halo and compression-artifact… |
 | [`veed/lipsync/2.0`](models/veed/lipsync/2.0.md) | ~0.375 | async | VEED Lipsync 2.0 makes the person in a video articulate a new audio track. |
+| [`veed/reframe`](models/veed/reframe.md) | ~5 | async | VEED Reframe turns a landscape, square or 4:5 talking video into a 9:16 vertical video that follows the active speaker… |
 | [`vidu/2.0/image-to-video`](models/vidu/2.0/image-to-video.md) | 0.3 | async | Vidu 2.0 image-to-video animates a first-frame image into a 4 second clip from a text prompt, with adjustable motion… |
 | [`vidu/2.0/reference-to-video`](models/vidu/2.0/reference-to-video.md) | 0.4 | async | Vidu 2.0 reference-to-video generates a 4 second clip that keeps the subjects of one or more reference images, guided… |
 | [`vidu/2.0/start-end-to-video`](models/vidu/2.0/start-end-to-video.md) | 0.2 | async | Vidu 2.0 start-end-to-video generates a 4 second clip that moves from a start frame to an end frame, guided by a text… |

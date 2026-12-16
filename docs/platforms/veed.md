@@ -1,11 +1,12 @@
-# VEED models API: 2 endpoints with pricing and code examples
+# VEED models API: 3 endpoints with pricing and code examples
 
-Call 2 VEED models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 3 VEED models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`veed/clean-audio`](../models/veed/clean-audio.md) | VEED Clean Audio turns noisy speech recordings of up to 30 minutes into studio-quality 48 kHz voice with loudness normalization. It… | about $0.0125 per call |
 | [`veed/lipsync/2.0`](../models/veed/lipsync/2.0.md) | VEED Lipsync 2.0 makes the person in a video articulate a new audio track. | about $0.375 per call |
+| [`veed/reframe`](../models/veed/reframe.md) | VEED Reframe turns a landscape, square or 4:5 talking video into a 9:16 vertical video that follows the active speaker by voice, with… | about $5 per call |
 
 ## Quick start
 

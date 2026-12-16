@@ -1,0 +1,154 @@
+{
+  "name": "google/nano-banana-3/segment",
+  "display_name": "Nano Banana 3 Segment",
+  "type": "image",
+  "vendor": "Google",
+  "vendor_slug": "google",
+  "description": "Nano Banana 3 Segment cuts a described object out of an image onto a transparent background with Google's Nano Banana 3, keeping it at its original position on the full canvas for recompositing.",
+  "tags": [
+    "image-to-image"
+  ],
+  "capabilities": [
+    "image-to-image"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "image",
+      "prompt"
+    ],
+    "properties": {
+      "image": {
+        "type": "string",
+        "title": "Image",
+        "format": "uri",
+        "examples": [
+          "https://static.sandbase.ai/examples/tencent/hunyuan-3d/3.1/pro/image-to-3d/input_image_0.png"
+        ],
+        "description": "URL of the input image."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "bronze mask"
+        ],
+        "maxLength": 300,
+        "minLength": 1,
+        "description": "What to extract, for example \"red car\" or \"the woman on the left\". Only the object description is needed; the extraction instructions are added for you."
+      },
+      "resolution": {
+        "enum": [
+          "1K",
+          "2K",
+          "4K",
+          "8K"
+        ],
+        "type": "string",
+        "title": "Resolution",
+        "default": "2K",
+        "description": "Output resolution tier. Tiers are by pixel area; the output keeps the input aspect ratio."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "((params.resolution ?? \"2K\") == \"8K\" ? 0.3402 : (params.resolution ?? \"2K\") == \"4K\" ? 0.113 : (params.resolution ?? \"2K\") == \"1K\" ? 0.0336 : 0.0504)",
+    "formula_variables": [
+      "params.resolution"
+    ],
+    "reference_price": 0.0504,
+    "price_examples": [
+      {
+        "params": {
+          "resolution": "1K"
+        },
+        "usd": 0.0336
+      },
+      {
+        "params": {
+          "resolution": "2K"
+        },
+        "usd": 0.0504
+      },
+      {
+        "params": {
+          "resolution": "4K"
+        },
+        "usd": 0.113
+      },
+      {
+        "params": {
+          "resolution": "8K"
+        },
+        "usd": 0.3402
+      }
+    ]
+  },
+  "readme": "# Nano Banana 3 Segment\nCut one described object out of an image onto a transparent background with Nano Banana 3. The cutout stays at its original position on the full canvas, so it can be laid back over the source.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Source image. |\n| `prompt` | string, required | — | What to extract, for example `red car` or `the woman on the left`. Up to 300 characters. |\n| `resolution` | `1K` / `2K` / `4K` / `8K` | `2K` | Output tier by pixel area. The output keeps the input aspect ratio. |\n## Billing\n| Resolution | Price |\n|---|---|\n| 1K | $0.0336 |\n| 2K (default) | $0.0504 |\n| 4K | $0.113 |\n| 8K | $0.3402 |\nFailed runs are not charged.\n## Prompting\n- Name the object the way you would point it out to a person; add position or color when the scene has several similar objects.\n## Limits\n- One object per request. Run again for each additional object.\n- The cutout is generated, not a pixel mask: check edges and fine details such as hair.\n## Also on SandBase\n- `google/nano-banana-3/edit`, `google/nano-banana-3/upscale`, `google/nano-banana-3/dense-perception`.\n",
+  "page_url": "https://www.sandbase.ai/model/google/nano-banana-3/segment",
+  "created_at": "2026-12-16T09:22:26.91Z"
+}

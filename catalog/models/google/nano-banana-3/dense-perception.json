@@ -1,0 +1,157 @@
+{
+  "name": "google/nano-banana-3/dense-perception",
+  "display_name": "Nano Banana 3 Dense Perception",
+  "type": "image",
+  "vendor": "Google",
+  "vendor_slug": "google",
+  "description": "Nano Banana 3 Dense Perception turns an image into a pixel-aligned instance segmentation map, depth map or surface normal map with Google's Nano Banana 3.",
+  "tags": [
+    "image-to-image"
+  ],
+  "capabilities": [
+    "image-to-image"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "image",
+      "prompt"
+    ],
+    "properties": {
+      "image": {
+        "type": "string",
+        "title": "Image",
+        "format": "uri",
+        "examples": [
+          "https://static.sandbase.ai/examples/tencent/hunyuan-3d/3.1/pro/image-to-3d/input_image_0.png"
+        ],
+        "description": "URL of the input image."
+      },
+      "prompt": {
+        "enum": [
+          "instance_segmentation",
+          "metric_depth",
+          "surface_normals"
+        ],
+        "type": "string",
+        "title": "Task",
+        "examples": [
+          "metric_depth"
+        ],
+        "description": "Which map to produce. instance_segmentation: flat-color mask per object on black. metric_depth: rainbow gradient from near (red) to far (violet). surface_normals: camera-space RGB normal map."
+      },
+      "resolution": {
+        "enum": [
+          "1K",
+          "2K",
+          "4K",
+          "8K"
+        ],
+        "type": "string",
+        "title": "Resolution",
+        "default": "2K",
+        "description": "Output resolution tier. Tiers are by pixel area; the output keeps the input aspect ratio."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "((params.resolution ?? \"2K\") == \"8K\" ? 0.3402 : (params.resolution ?? \"2K\") == \"4K\" ? 0.113 : (params.resolution ?? \"2K\") == \"1K\" ? 0.0336 : 0.0504)",
+    "formula_variables": [
+      "params.resolution"
+    ],
+    "reference_price": 0.0504,
+    "price_examples": [
+      {
+        "params": {
+          "resolution": "1K"
+        },
+        "usd": 0.0336
+      },
+      {
+        "params": {
+          "resolution": "2K"
+        },
+        "usd": 0.0504
+      },
+      {
+        "params": {
+          "resolution": "4K"
+        },
+        "usd": 0.113
+      },
+      {
+        "params": {
+          "resolution": "8K"
+        },
+        "usd": 0.3402
+      }
+    ]
+  },
+  "readme": "# Nano Banana 3 Dense Perception\nTurn an image into a pixel-aligned perception map with Nano Banana 3: per-object instance masks, a depth map, or a surface normal map.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Source image. |\n| `prompt` | `instance_segmentation` / `metric_depth` / `surface_normals`, required | — | `instance_segmentation`: each object in its own flat color on black. `metric_depth`: rainbow gradient, red nearest to violet farthest. `surface_normals`: camera-space RGB normals. |\n| `resolution` | `1K` / `2K` / `4K` / `8K` | `2K` | Output tier by pixel area. The output keeps the input aspect ratio. |\n## Billing\n| Resolution | Price |\n|---|---|\n| 1K | $0.0336 |\n| 2K (default) | $0.0504 |\n| 4K | $0.113 |\n| 8K | $0.3402 |\nFailed runs are not charged.\n## Limits\n- Maps are generated images, not measured values: depth is relative and colors are approximate. Use them for previews, compositing and creative work, not metrology.\n## Also on SandBase\n- `google/nano-banana-3/segment`, `google/nano-banana-3/upscale`, `google/nano-banana-3/edit`.\n",
+  "page_url": "https://www.sandbase.ai/model/google/nano-banana-3/dense-perception",
+  "created_at": "2026-12-16T09:23:27.152Z"
+}

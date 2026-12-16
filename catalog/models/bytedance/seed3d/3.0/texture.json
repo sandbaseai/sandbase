@@ -1,0 +1,183 @@
+{
+  "name": "bytedance/seed3d/3.0/texture",
+  "display_name": "Seed3D 3.0 Texture",
+  "type": "image",
+  "vendor": "Bytedance",
+  "vendor_slug": "bytedance",
+  "description": "Seed3D 3.0 Texture by ByteDance paints PBR textures onto an existing untextured mesh from a front image and up to five optional extra views, at 4K or 8K, with the option to keep the mesh's UV layout.",
+  "tags": [
+    "3d-to-3d"
+  ],
+  "capabilities": [
+    "3d-to-3d"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "mesh",
+      "image"
+    ],
+    "properties": {
+      "mesh": {
+        "type": "string",
+        "title": "Mesh",
+        "examples": [
+          "https://storage.googleapis.com/falserverless/model_tests/video_models/mesh.glb"
+        ],
+        "description": "Untextured GLB model of the object to texture, for example a texture=false result from bytedance/seed3d/3.0/image-to-3d. Under 100 MB."
+      },
+      "image": {
+        "type": "string",
+        "title": "Front Image",
+        "examples": [
+          "https://storage.googleapis.com/falserverless/model_tests/video_models/front.png"
+        ],
+        "description": "Front view of the object used as the texture reference. JPEG, PNG, WEBP, BMP, TIFF or GIF, 300-6000 px per side, aspect ratio 0.4-2.5, under 30 MB."
+      },
+      "top_image": {
+        "type": "string",
+        "title": "Top Image",
+        "description": "Optional top view of the same object."
+      },
+      "back_image": {
+        "type": "string",
+        "title": "Back Image",
+        "description": "Optional back view of the same object."
+      },
+      "left_image": {
+        "type": "string",
+        "title": "Left Image",
+        "description": "Optional left view of the same object."
+      },
+      "preserve_uv": {
+        "type": "boolean",
+        "title": "Preserve Uv",
+        "default": false,
+        "description": "Reuse the model's existing UV layout. A new layout is generated when this is false or the model has no valid UVs."
+      },
+      "right_image": {
+        "type": "string",
+        "title": "Right Image",
+        "description": "Optional right view of the same object."
+      },
+      "bottom_image": {
+        "type": "string",
+        "title": "Bottom Image",
+        "description": "Optional bottom view of the same object."
+      },
+      "output_format": {
+        "enum": [
+          "glb",
+          "obj",
+          "fbx",
+          "usd",
+          "usdz",
+          "3mf"
+        ],
+        "type": "string",
+        "title": "Output Format",
+        "default": "glb",
+        "description": "Output format. glb, usdz and 3mf are single files; obj, fbx and usd are returned as a zip with their textures."
+      },
+      "texture_resolution": {
+        "enum": [
+          "4k",
+          "8k"
+        ],
+        "type": "string",
+        "title": "Texture Resolution",
+        "default": "4k",
+        "description": "Resolution of the PBR texture maps."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(params.texture_resolution ?? \"4k\") == \"8k\" ? 0.432 : 0.288",
+    "formula_variables": [
+      "params.texture_resolution"
+    ],
+    "reference_price": 0.288,
+    "price_examples": [
+      {
+        "params": {
+          "texture_resolution": "4k"
+        },
+        "usd": 0.288
+      },
+      {
+        "params": {
+          "texture_resolution": "8k"
+        },
+        "usd": 0.432
+      }
+    ]
+  },
+  "readme": "# Seed3D 3.0 Texture\nSeed3D 3.0 Texture by ByteDance paints PBR textures onto an existing untextured mesh, using a front image of the object and up to five optional extra views.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `mesh` | GLB URL, required | — | Untextured GLB model, under 100 MB. A `texture: false` result from Seed3D 3.0 Image to 3D works. |\n| `image` | image URL, required | — | Front view of the object. 300–6000 px per side, aspect ratio 0.4–2.5, under 30 MB. |\n| `back_image` | image URL | — | Optional back view. |\n| `left_image` | image URL | — | Optional left view. |\n| `right_image` | image URL | — | Optional right view. |\n| `top_image` | image URL | — | Optional top view. |\n| `bottom_image` | image URL | — | Optional bottom view. |\n| `texture_resolution` | `4k` / `8k` | `4k` | PBR texture map size. |\n| `preserve_uv` | boolean | `false` | Keep the mesh's existing UV layout. A new layout is generated when false or when the mesh has no valid UVs. |\n| `output_format` | `glb` / `obj` / `fbx` / `usd` / `usdz` / `3mf` | `glb` | obj, fbx and usd come back as a zip with their textures. |\n## Billing\n| Texture resolution | Price |\n|---|---|\n| 4K (default) | $0.288 |\n| 8K | $0.432 |\nFailed runs are not charged.\n## Prompting\n- Use reference images of the same object the mesh represents, evenly lit, on a plain background.\n- Put each extra view in the field for the side it shows.\n## Limits\n- Mesh input must be GLB and under 100 MB.\n## Also on SandBase\n- `bytedance/seed3d/3.0/image-to-3d`: generate the mesh from images first.\n",
+  "page_url": "https://www.sandbase.ai/model/bytedance/seed3d/3.0/texture",
+  "published_at": "2026-12-16T05:31:44.005Z",
+  "created_at": "2026-12-16T09:18:49.061Z"
+}

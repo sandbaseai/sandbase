@@ -1,0 +1,338 @@
+{
+  "name": "bytedance/seed3d/3.0/image-to-3d",
+  "display_name": "Seed3D 3.0 Image to 3D",
+  "type": "image",
+  "vendor": "Bytedance",
+  "vendor_slug": "bytedance",
+  "description": "Seed3D 3.0 by ByteDance turns one front image, plus up to five optional extra views, into a 3D model with PBR textures. Five geometry tiers from about 300K to 2.5M faces, 4K or 8K textures, and GLB, OBJ, FBX, USD, USDZ, 3MF or STL output.",
+  "tags": [
+    "image-to-3d"
+  ],
+  "capabilities": [
+    "image-to-3d"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "image"
+    ],
+    "properties": {
+      "image": {
+        "type": "string",
+        "title": "Front Image",
+        "examples": [
+          "https://storage.googleapis.com/falserverless/model_tests/video_models/front.png"
+        ],
+        "description": "Front view of the object. JPEG, PNG, WEBP, BMP, TIFF or GIF, 300-6000 px per side, aspect ratio 0.4-2.5, under 30 MB. One main object on a plain background works best."
+      },
+      "texture": {
+        "type": "boolean",
+        "title": "Texture",
+        "default": true,
+        "description": "Generate PBR textures (base color, metallic, roughness). Set false for an untextured mesh, which you can texture later with bytedance/seed3d/3.0/texture."
+      },
+      "top_image": {
+        "type": "string",
+        "title": "Top Image",
+        "description": "Optional top view of the same object."
+      },
+      "back_image": {
+        "type": "string",
+        "title": "Back Image",
+        "description": "Optional back view of the same object."
+      },
+      "left_image": {
+        "type": "string",
+        "title": "Left Image",
+        "description": "Optional left view of the same object."
+      },
+      "right_image": {
+        "type": "string",
+        "title": "Right Image",
+        "description": "Optional right view of the same object."
+      },
+      "bottom_image": {
+        "type": "string",
+        "title": "Bottom Image",
+        "description": "Optional bottom view of the same object."
+      },
+      "output_format": {
+        "enum": [
+          "glb",
+          "obj",
+          "fbx",
+          "usd",
+          "usdz",
+          "3mf",
+          "stl"
+        ],
+        "type": "string",
+        "title": "Output Format",
+        "default": "glb",
+        "description": "glb, usdz, 3mf and stl are single files; obj, fbx and usd are returned as a zip. stl requires texture false."
+      },
+      "geometry_quality": {
+        "enum": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "ultra"
+        ],
+        "type": "string",
+        "title": "Geometry Quality",
+        "default": "medium",
+        "description": "Mesh detail: low (about 300K faces), medium (500K), high (1.5M), xhigh (2M) or ultra (2.5M)."
+      },
+      "texture_resolution": {
+        "enum": [
+          "4k",
+          "8k"
+        ],
+        "type": "string",
+        "title": "Texture Resolution",
+        "default": "4k",
+        "description": "Resolution of the PBR texture maps. Ignored when texture is false."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "((params.geometry_quality ?? \"medium\") == \"low\" ? 0.70 : (params.geometry_quality ?? \"medium\") == \"high\" ? 1.10 : (params.geometry_quality ?? \"medium\") == \"xhigh\" ? 1.20 : (params.geometry_quality ?? \"medium\") == \"ultra\" ? 3.80 : 0.80) + ((params.texture ?? true) ? ((params.texture_resolution ?? \"4k\") == \"8k\" ? 0.25 : 0.0) : -0.29)",
+    "formula_variables": [
+      "params.geometry_quality",
+      "params.texture",
+      "params.texture_resolution"
+    ],
+    "reference_price": 0.8,
+    "price_examples": [
+      {
+        "params": {
+          "geometry_quality": "low",
+          "texture": false,
+          "texture_resolution": "4k"
+        },
+        "usd": 0.41
+      },
+      {
+        "params": {
+          "geometry_quality": "low",
+          "texture": false,
+          "texture_resolution": "8k"
+        },
+        "usd": 0.41
+      },
+      {
+        "params": {
+          "geometry_quality": "low",
+          "texture": true,
+          "texture_resolution": "4k"
+        },
+        "usd": 0.7
+      },
+      {
+        "params": {
+          "geometry_quality": "low",
+          "texture": true,
+          "texture_resolution": "8k"
+        },
+        "usd": 0.95
+      },
+      {
+        "params": {
+          "geometry_quality": "medium",
+          "texture": false,
+          "texture_resolution": "4k"
+        },
+        "usd": 0.51
+      },
+      {
+        "params": {
+          "geometry_quality": "medium",
+          "texture": false,
+          "texture_resolution": "8k"
+        },
+        "usd": 0.51
+      },
+      {
+        "params": {
+          "geometry_quality": "medium",
+          "texture": true,
+          "texture_resolution": "4k"
+        },
+        "usd": 0.8
+      },
+      {
+        "params": {
+          "geometry_quality": "medium",
+          "texture": true,
+          "texture_resolution": "8k"
+        },
+        "usd": 1.05
+      },
+      {
+        "params": {
+          "geometry_quality": "high",
+          "texture": false,
+          "texture_resolution": "4k"
+        },
+        "usd": 0.81
+      },
+      {
+        "params": {
+          "geometry_quality": "high",
+          "texture": false,
+          "texture_resolution": "8k"
+        },
+        "usd": 0.81
+      },
+      {
+        "params": {
+          "geometry_quality": "high",
+          "texture": true,
+          "texture_resolution": "4k"
+        },
+        "usd": 1.1
+      },
+      {
+        "params": {
+          "geometry_quality": "high",
+          "texture": true,
+          "texture_resolution": "8k"
+        },
+        "usd": 1.35
+      },
+      {
+        "params": {
+          "geometry_quality": "xhigh",
+          "texture": false,
+          "texture_resolution": "4k"
+        },
+        "usd": 0.91
+      },
+      {
+        "params": {
+          "geometry_quality": "xhigh",
+          "texture": false,
+          "texture_resolution": "8k"
+        },
+        "usd": 0.91
+      },
+      {
+        "params": {
+          "geometry_quality": "xhigh",
+          "texture": true,
+          "texture_resolution": "4k"
+        },
+        "usd": 1.2
+      },
+      {
+        "params": {
+          "geometry_quality": "xhigh",
+          "texture": true,
+          "texture_resolution": "8k"
+        },
+        "usd": 1.45
+      },
+      {
+        "params": {
+          "geometry_quality": "ultra",
+          "texture": false,
+          "texture_resolution": "4k"
+        },
+        "usd": 3.51
+      },
+      {
+        "params": {
+          "geometry_quality": "ultra",
+          "texture": false,
+          "texture_resolution": "8k"
+        },
+        "usd": 3.51
+      },
+      {
+        "params": {
+          "geometry_quality": "ultra",
+          "texture": true,
+          "texture_resolution": "4k"
+        },
+        "usd": 3.8
+      },
+      {
+        "params": {
+          "geometry_quality": "ultra",
+          "texture": true,
+          "texture_resolution": "8k"
+        },
+        "usd": 4.05
+      }
+    ]
+  },
+  "readme": "# Seed3D 3.0 Image to 3D\nSeed3D 3.0 by ByteDance turns a front-view image of an object, plus up to five optional extra views, into a 3D model with PBR textures.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Front view. JPEG, PNG, WEBP, BMP, TIFF or GIF, 300–6000 px per side, aspect ratio 0.4–2.5, under 30 MB. |\n| `back_image` | image URL | — | Optional back view of the same object. |\n| `left_image` | image URL | — | Optional left view. |\n| `right_image` | image URL | — | Optional right view. |\n| `top_image` | image URL | — | Optional top view. |\n| `bottom_image` | image URL | — | Optional bottom view. |\n| `geometry_quality` | `low` / `medium` / `high` / `xhigh` / `ultra` | `medium` | About 300K, 500K, 1.5M, 2M and 2.5M faces. |\n| `texture` | boolean | `true` | `false` returns an untextured mesh. |\n| `texture_resolution` | `4k` / `8k` | `4k` | PBR texture map size. Ignored when `texture` is false. |\n| `output_format` | `glb` / `obj` / `fbx` / `usd` / `usdz` / `3mf` / `stl` | `glb` | obj, fbx and usd come back as a zip. stl needs `texture: false`. |\n## Billing\nPriced per generation by geometry quality and texture. Extra views and output format do not change the price.\n| Geometry quality | 4K textures | 8K textures | No texture |\n|---|---|---|---|\n| low | $0.70 | $0.95 | $0.41 |\n| medium (default) | $0.80 | $1.05 | $0.51 |\n| high | $1.10 | $1.35 | $0.81 |\n| xhigh | $1.20 | $1.45 | $0.91 |\n| ultra | $3.80 | $4.05 | $3.51 |\nFailed runs are not charged.\n## Prompting\n- Use a clean photo of one object, evenly lit, on a plain background.\n- When adding extra views, keep the same object, scale and lighting, and put each image in the field for the side it shows.\n- Start at `medium` to check the shape before paying for `high` or `ultra`.\n## Limits\n- Each input image must be 300–6000 px per side with an aspect ratio between 0.4 and 2.5.\n- Generation can take several minutes, longer at `ultra`.\n- Unseen surfaces are inferred and may need cleanup.\n## Also on SandBase\n- `bytedance/seed3d/3.0/texture`: texture an existing mesh, such as a `texture: false` result from this model.\n- Other image-to-3D models: `tencent/hunyuan-3d/3.1/pro/image-to-3d`.\n",
+  "page_url": "https://www.sandbase.ai/model/bytedance/seed3d/3.0/image-to-3d",
+  "published_at": "2026-12-16T05:31:20.534Z",
+  "created_at": "2026-12-16T09:18:14.316Z"
+}

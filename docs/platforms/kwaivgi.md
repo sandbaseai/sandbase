@@ -1,6 +1,6 @@
-# KwaiVGI models API: 56 endpoints with pricing and code examples
+# KwaiVGI models API: 57 endpoints with pricing and code examples
 
-Call 56 KwaiVGI models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 57 KwaiVGI models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -49,6 +49,7 @@ Call 56 KwaiVGI models through SandBase with one API key: no separate account, o
 | [`kwaivgi/kling-video/v3/standard/motion-control`](../models/kwaivgi/kling-video/v3/standard/motion-control.md) | Kling V3 Standard Motion Control by Kuaishou transfers the motion, expressions, and camera movement of a reference video onto the… | about $0.63 per call |
 | [`kwaivgi/kling-video/v3/standard/text-to-video`](../models/kwaivgi/kling-video/v3/standard/text-to-video.md) | Kling V3 Standard Text to Video by Kuaishou turns a text prompt into a 3-15 second 720p video with optional native audio. | from $0.252 to $1.008 per run, depending on parameters |
 | [`kwaivgi/kling-video/v4`](../models/kwaivgi/kling-video/v4.md) | Kling V4 by KwaiVGI in one endpoint: generate 3-30 second videos with native audio from text, start and end frames, reference images and… | about $1.175 per call |
+| [`kwaivgi/kling-video/v4.5-preview/draft-to-video`](../models/kwaivgi/kling-video/v4.5-preview/draft-to-video.md) | Kling 4.5 Preview Draft to Video re-renders a 480p Kling 4.5 Preview draft at 1080p, keeping its shot, duration and aspect ratio, so you… | about $8.865 per call |
 | [`kwaivgi/kling-video/v4.5-preview/image-to-video`](../models/kwaivgi/kling-video/v4.5-preview/image-to-video.md) | Kling 4.5 Preview Image to Video by Kuaishou animates a start image, optionally toward an end image, into a 3-45 second video at 480p or… | from $0.147 to $8.865 per run, depending on parameters |
 | [`kwaivgi/kling-video/v4.5-preview/text-to-video`](../models/kwaivgi/kling-video/v4.5-preview/text-to-video.md) | Kling 4.5 Preview Text to Video by Kuaishou turns a text prompt into a 3-45 second video at 480p or 1080p. It is an early-access preview… | from $0.147 to $8.865 per run, depending on parameters |
 | [`kwaivgi/kling-video/v4/flash/image-to-video`](../models/kwaivgi/kling-video/v4/flash/image-to-video.md) | Kling V4 Flash Image to Video by Kuaishou animates a start image into a 3-20 second 720p video at a lower price than Kling V4. | from $0.282 to $1.88 per run, depending on parameters |

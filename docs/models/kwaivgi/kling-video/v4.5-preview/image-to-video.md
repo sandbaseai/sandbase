@@ -80,7 +80,7 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 | `prompt` | string | yes | Describe subject, action, camera and light.  |
 | `duration` | integer |  | Output length in seconds (3-45). default `10`; range 3–45 |
 | `end_image` | string |  | Optional last frame, as an image file or URL.  |
-| `resolution` | string |  | Output resolution. 480p is the lower-cost draft tier. one of: `480p`, `1080p`; default `"1080p"` |
+| `resolution` | string |  | Output resolution. 480p is the lower-cost draft tier; a 480p result can be finished at 1080p with kwaivgi/kling-video/v4.5-preview/draft-to-video. one of: `480p`, `1080p`; default `"1080p"` |
 
 ## Details
 
@@ -107,8 +107,11 @@ Failed runs are not charged.
 ### Limits
 - Kling 4.5 is in early access (preview). Output and availability may change when the final release ships.
 - Clips are 3–45 seconds. Resolution is 480p or 1080p (no 720p or 4K).
+### Draft mode
+1. Run this model at `480p` ($0.049/s). Each result carries `outputs[0].draft_id`.
+2. Send `{"draft_id": "<outputs[0].draft_id>"}` to `kwaivgi/kling-video/v4.5-preview/draft-to-video` within 14 days. It renders the same shot at 1080p with the same duration and aspect ratio, billed at $0.197 per output second.
 ### Also on SandBase
-Kling 4.5 Preview: `kwaivgi/kling-video/v4.5-preview/text-to-video`, `kwaivgi/kling-video/v4.5-preview/image-to-video`. Kling 4.0: `kwaivgi/kling-video/v4/text-to-video`, `kwaivgi/kling-video/v4/image-to-video`, `kwaivgi/kling-video/v4/reference-to-video`, `kwaivgi/kling-video/v4/video-edit`.
+Kling 4.5 Preview: `kwaivgi/kling-video/v4.5-preview/text-to-video`, `kwaivgi/kling-video/v4.5-preview/image-to-video`, `kwaivgi/kling-video/v4.5-preview/draft-to-video`. Kling 4.0: `kwaivgi/kling-video/v4/text-to-video`, `kwaivgi/kling-video/v4/image-to-video`, `kwaivgi/kling-video/v4/reference-to-video`, `kwaivgi/kling-video/v4/video-edit`.
 
 ---
 Machine-readable: [`catalog/models/kwaivgi/kling-video/v4.5-preview/image-to-video.json`](../../../../../catalog/models/kwaivgi/kling-video/v4.5-preview/image-to-video.json) · Store page: https://www.sandbase.ai/model/kwaivgi/kling-video/v4.5-preview/image-to-video

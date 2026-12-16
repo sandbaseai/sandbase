@@ -1,6 +1,6 @@
-# Bytedance models API: 39 endpoints with pricing and code examples
+# Bytedance models API: 43 endpoints with pricing and code examples
 
-Call 39 Bytedance models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 43 Bytedance models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -15,6 +15,8 @@ Call 39 Bytedance models through SandBase with one API key: no separate account,
 | [`bytedance/seed-audio/1.5/video-translation`](../models/bytedance/seed-audio/1.5/video-translation.md) | Seed Audio 1.5 Video Translation by ByteDance translates Chinese or English speech in a video into one of 30 languages and returns the… | about $0.9 per call |
 | [`bytedance/seed-speech/tts/2.0`](../models/bytedance/seed-speech/tts/2.0.md) | Seed Speech Tts 2.0 is Bytedance's text-to-speech AI model. Generate human-like voiceovers with expressive intonation, multilingual… | from $0.06 per run, depending on parameters |
 | [`bytedance/seed-tts/3.0`](../models/bytedance/seed-tts/3.0.md) | Seed TTS 3.0 by ByteDance turns text into natural multilingual speech with 500+ preset voices, Chinese dialect accents, and a free-text… | from $0.0011 per run, depending on parameters |
+| [`bytedance/seed3d/3.0/image-to-3d`](../models/bytedance/seed3d/3.0/image-to-3d.md) | Seed3D 3.0 by ByteDance turns one front image, plus up to five optional extra views, into a 3D model with PBR textures. Five geometry… | from $0.41 to $4.05 per run, depending on parameters |
+| [`bytedance/seed3d/3.0/texture`](../models/bytedance/seed3d/3.0/texture.md) | Seed3D 3.0 Texture by ByteDance paints PBR textures onto an existing untextured mesh from a front image and up to five optional extra… | from $0.288 to $0.432 per run, depending on parameters |
 | [`bytedance/seedance/2.0/fast/image-to-video`](../models/bytedance/seedance/2.0/fast/image-to-video.md) | ByteDance's most advanced image-to-video model in its fast tier delivering lower latency and cost without compromising on cinematic… | from $0.4 to $1.6 per run, depending on parameters |
 | [`bytedance/seedance/2.0/fast/reference-to-video`](../models/bytedance/seedance/2.0/fast/reference-to-video.md) | ByteDance's most advanced reference-to-video model in its fast tier delivering lower latency and cost without compromising on cinematic… | about $1 per call |
 | [`bytedance/seedance/2.0/fast/text-to-video`](../models/bytedance/seedance/2.0/fast/text-to-video.md) | ByteDance's most advanced text-to-video model in its fast tier delivering lower latency and cost without compromising on cinematic output,… | from $0.4 to $1.6 per run, depending on parameters |
@@ -30,6 +32,8 @@ Call 39 Bytedance models through SandBase with one API key: no separate account,
 | [`bytedance/seedance/2.5/image-to-video`](../models/bytedance/seedance/2.5/image-to-video.md) | ByteDance's next-generation image-to-video model, animating a single still into a native clip up to 30 seconds at 720p with continuous,… | from $0.72 to $7.2 per run, depending on parameters |
 | [`bytedance/seedance/2.5/reference-to-video`](../models/bytedance/seedance/2.5/reference-to-video.md) | ByteDance's next-generation reference-to-video model, generating video from multimodal references (images, videos, audio) and locking a… | about $1.8 per call |
 | [`bytedance/seedance/2.5/text-to-video`](../models/bytedance/seedance/2.5/text-to-video.md) | ByteDance's next-generation text-to-video model, generating native single-shot clips up to 30 seconds at 720p with coherent motion, native… | from $0.72 to $7.2 per run, depending on parameters |
+| [`bytedance/seedance/2.6`](../models/bytedance/seedance/2.6.md) | Seedance 2.6 is ByteDance's next Seedance video model, following Seedance 2.5, with stronger high-motion action and instruction following.… |  |
+| [`bytedance/seedance/2.6/flash`](../models/bytedance/seedance/2.6/flash.md) | Seedance 2.6 Flash is the faster, lower-cost tier of ByteDance's Seedance 2.6 video model. It is announced with text-to-video,… |  |
 | [`bytedance/seedream/4.5`](../models/bytedance/seedream/4.5.md) | A new-generation image creation model from ByteDance, Seedream 4.5 integrates text-to-image generation and image editing into a single… | $0.04 per call |
 | [`bytedance/seedream/4.5/edit`](../models/bytedance/seedream/4.5/edit.md) | A new-generation image creation model from ByteDance, Seedream 4.5 integrates text-to-image generation and image editing into a single… | $0.04 per call |
 | [`bytedance/seedream/5.0/flash`](../models/bytedance/seedream/5.0/flash.md) | Seedream 5.0 Flash is ByteDance's fast, low-cost Seedream 5.0 tier for high-volume text-to-image generation, with roughly 15–20 second… | $0.018 per call |

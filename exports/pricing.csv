@@ -428,6 +428,8 @@ bytedance/seed-audio/1.5/video-dubbing,audio,Bytedance,formula,,,,0.6,0.6,,async
 bytedance/seed-audio/1.5/video-translation,video,Bytedance,formula,,,,0.9,0.9,,async,POST /v1/run
 bytedance/seed-speech/tts/2.0,audio,Bytedance,formula,,,,0.06,0.06,,async,POST /v1/run
 bytedance/seed-tts/3.0,audio,Bytedance,formula,,,,0.0011,0.0011,,async,POST /v1/run
+bytedance/seed3d/3.0/image-to-3d,image,Bytedance,formula,,,,0.41,4.05,,async,POST /v1/run
+bytedance/seed3d/3.0/texture,image,Bytedance,formula,,,,0.288,0.432,,async,POST /v1/run
 bytedance/seedance/2.0/fast/image-to-video,video,Bytedance,formula,,,,0.4,1.6,,async,POST /v1/run
 bytedance/seedance/2.0/fast/reference-to-video,video,Bytedance,formula,,,,1,1,,async,POST /v1/run
 bytedance/seedance/2.0/fast/text-to-video,video,Bytedance,formula,,,,0.4,1.6,,async,POST /v1/run
@@ -1578,7 +1580,10 @@ google/nano-banana-2.1,image,Google,formula,,,,0.04,0.149,,async,POST /v1/run
 google/nano-banana-2.1/edit,image,Google,formula,,,,0.044,0.153,,async,POST /v1/run
 google/nano-banana-2/edit,image,Google,formula,,,,0.045,0.165,,async,POST /v1/run
 google/nano-banana-3,image,Google,formula,,,,0.0336,0.3542,,async,POST /v1/run
+google/nano-banana-3/dense-perception,image,Google,formula,,,,0.0336,0.3402,,async,POST /v1/run
 google/nano-banana-3/edit,image,Google,formula,,,,0.0336,0.3542,,async,POST /v1/run
+google/nano-banana-3/segment,image,Google,formula,,,,0.0336,0.3402,,async,POST /v1/run
+google/nano-banana-3/upscale,image,Google,formula,,,,0.05,0.35,,async,POST /v1/run
 google/nano-banana-pro,image,Google,formula,,,,0.134,0.24,,async,POST /v1/run
 google/nano-banana-pro/edit,image,Google,formula,,,,0.1362,0.2422,,async,POST /v1/run
 google/news,api,Google,per_call,0.01,,,,,,sync,POST /v1/run
@@ -1995,6 +2000,7 @@ kwaivgi/kling-video/v3/standard/image-to-video,video,KwaiVGI,formula,,,,0.252,1.
 kwaivgi/kling-video/v3/standard/motion-control,video,KwaiVGI,formula,,,,0.63,0.63,,async,POST /v1/run
 kwaivgi/kling-video/v3/standard/text-to-video,video,KwaiVGI,formula,,,,0.252,1.008,,async,POST /v1/run
 kwaivgi/kling-video/v4,video,KwaiVGI,formula,,,,1.175,1.175,,async,POST /v1/run
+kwaivgi/kling-video/v4.5-preview/draft-to-video,video,KwaiVGI,formula,,,,8.865,8.865,,async,POST /v1/run
 kwaivgi/kling-video/v4.5-preview/image-to-video,video,KwaiVGI,formula,,,,0.147,8.865,,async,POST /v1/run
 kwaivgi/kling-video/v4.5-preview/text-to-video,video,KwaiVGI,formula,,,,0.147,8.865,,async,POST /v1/run
 kwaivgi/kling-video/v4/flash/image-to-video,video,KwaiVGI,formula,,,,0.282,1.88,,async,POST /v1/run
@@ -3434,6 +3440,7 @@ vaquill/divisions,api,Vaquill,per_call,0.01,,,,,,async,POST /v1/run
 vaquill/resolve,api,Vaquill,usage_based,,,,0.02,0.02,,async,POST /v1/run
 veed/clean-audio,audio,VEED,formula,,,,0.0125,0.0125,,async,POST /v1/run
 veed/lipsync/2.0,video,VEED,formula,,,,0.375,0.375,,async,POST /v1/run
+veed/reframe,video,VEED,formula,,,,5,5,,async,POST /v1/run
 velabreakout/breakouts,api,Vela Breakout,per_call,0.02,,,,,,async,POST /v1/run
 velabreakout/company,api,Vela Breakout,per_call,0.01,,,,,,async,POST /v1/run
 velabreakout/groups,api,Vela Breakout,formula,,,,0,0,,async,POST /v1/run

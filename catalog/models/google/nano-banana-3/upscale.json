@@ -1,0 +1,147 @@
+{
+  "name": "google/nano-banana-3/upscale",
+  "display_name": "Nano Banana 3 Upscale",
+  "type": "image",
+  "vendor": "Google",
+  "vendor_slug": "google",
+  "description": "Nano Banana 3 Upscale re-renders an image at 2K, 4K or 8K with Google's Nano Banana 3, keeping the composition, colors and text while adding sharpness and fine detail.",
+  "tags": [
+    "image-to-image"
+  ],
+  "capabilities": [
+    "image-to-image"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "image",
+      "prompt"
+    ],
+    "properties": {
+      "image": {
+        "type": "string",
+        "title": "Image",
+        "format": "uri",
+        "examples": [
+          "https://static.sandbase.ai/examples/tencent/hunyuan-3d/3.1/pro/image-to-3d/input_image_0.png"
+        ],
+        "description": "URL of the input image."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Image Description",
+        "examples": [
+          "bronze ritual mask on a plain background"
+        ],
+        "maxLength": 500,
+        "minLength": 1,
+        "description": "One short line describing what the image shows, for example \"product photo of a white sneaker\". It guides detail reconstruction; the upscaling instructions are added for you."
+      },
+      "resolution": {
+        "enum": [
+          "2K",
+          "4K",
+          "8K"
+        ],
+        "type": "string",
+        "title": "Resolution",
+        "default": "2K",
+        "description": "Output resolution tier. Tiers are by pixel area; the output keeps the input aspect ratio."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "((params.resolution ?? \"2K\") == \"8K\" ? 0.35 : (params.resolution ?? \"2K\") == \"4K\" ? 0.12 : 0.05)",
+    "formula_variables": [
+      "params.resolution"
+    ],
+    "reference_price": 0.05,
+    "price_examples": [
+      {
+        "params": {
+          "resolution": "2K"
+        },
+        "usd": 0.05
+      },
+      {
+        "params": {
+          "resolution": "4K"
+        },
+        "usd": 0.12
+      },
+      {
+        "params": {
+          "resolution": "8K"
+        },
+        "usd": 0.35
+      }
+    ]
+  },
+  "readme": "# Nano Banana 3 Upscale\nRe-render an image at a higher resolution with Nano Banana 3. The composition, colors and text are kept; sharpness and fine detail are added.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Image to upscale. |\n| `prompt` | string, required | — | One short line describing what the image shows, for example `product photo of a white sneaker`. Up to 500 characters. |\n| `resolution` | `2K` / `4K` / `8K` | `2K` | Target tier by pixel area. The output keeps the input aspect ratio. |\n## Billing\n| Resolution | Price |\n|---|---|\n| 2K (default) | $0.05 |\n| 4K | $0.12 |\n| 8K | $0.35 |\nFailed runs are not charged.\n## Prompting\n- `prompt` only describes the image; the upscaling instructions are added for you.\n- Start from the cleanest source image you have.\n## Limits\n- This is generative upscaling: fine textures and small text can change. Check the result before final use.\n- One image per request.\n## Also on SandBase\n- `google/nano-banana-3/edit`: edit or combine images with an instruction.\n- `google/nano-banana-3/segment`, `google/nano-banana-3/dense-perception`.\n",
+  "page_url": "https://www.sandbase.ai/model/google/nano-banana-3/upscale",
+  "created_at": "2026-12-16T09:21:35.092Z"
+}
