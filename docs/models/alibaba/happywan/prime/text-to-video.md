@@ -30,7 +30,7 @@ HappyWan Prime turns a text prompt into a video of up to 45 seconds at 24fps, wi
 
 \* estimate: assumes output duration equals requested duration.
 
-Formula: `((params.duration ?? 5) == "auto" ? Math.round(usage.duration ?? 45.0) : (params.duration ?? 5)) * ((params.resolution ?? "720p") == "1080p" ? 0.28 : (params.resolution ?? "720p") == "480p" ? 0.068 : 0.14)`
+Formula: `Math.round(usage.duration ?? ((params.duration ?? 5) == "auto" ? 45.0 : (params.duration ?? 5))) * ((params.resolution ?? "720p") == "1080p" ? 0.28 : (params.resolution ?? "720p") == "480p" ? 0.068 : 0.14)`
 
 ## Call it
 

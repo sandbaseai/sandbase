@@ -30,7 +30,7 @@ HappyWan - animate still images into dynamic videos with AI. Transform photos in
 
 \* estimate: assumes output duration equals requested duration.
 
-Formula: `((params.duration ?? 5) == "auto" ? Math.round(usage.duration ?? 45.0) : (params.duration ?? 5)) * ((params.resolution ?? "720p") == "1080p" ? 0.2 : (params.resolution ?? "720p") == "480p" ? 0.05 : 0.1)`
+Formula: `Math.round(usage.duration ?? ((params.duration ?? 5) == "auto" ? 45.0 : (params.duration ?? 5))) * ((params.resolution ?? "720p") == "1080p" ? 0.2 : (params.resolution ?? "720p") == "480p" ? 0.05 : 0.1)`
 
 ## Call it
 

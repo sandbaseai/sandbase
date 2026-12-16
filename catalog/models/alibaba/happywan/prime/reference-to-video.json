@@ -234,7 +234,7 @@
   "pricing": {
     "currency": "USD",
     "model": "formula",
-    "formula": "((params.duration ?? 5) == \"auto\" ? Math.round(usage.duration ?? 45.0) : (params.duration ?? 5)) * ((params.resolution ?? \"720p\") == \"1080p\" ? 0.28 : (params.resolution ?? \"720p\") == \"480p\" ? 0.068 : 0.14) + (len(params.videos ?? []) > 0 ? Math.ceil(Math.min(media_duration(params.videos) ?? 15.0, 45.0)) : 0.0) * ((params.resolution ?? \"720p\") == \"1080p\" ? 0.168 : (params.resolution ?? \"720p\") == \"480p\" ? 0.0408 : 0.084)",
+    "formula": "Math.round(usage.duration ?? ((params.duration ?? 5) == \"auto\" ? 45.0 : (params.duration ?? 5))) * ((params.resolution ?? \"720p\") == \"1080p\" ? 0.28 : (params.resolution ?? \"720p\") == \"480p\" ? 0.068 : 0.14) + (len(params.videos ?? []) > 0 ? Math.ceil(Math.min(media_duration(params.videos) ?? 15.0, 45.0)) : 0.0) * ((params.resolution ?? \"720p\") == \"1080p\" ? 0.168 : (params.resolution ?? \"720p\") == \"480p\" ? 0.0408 : 0.084)",
     "formula_variables": [
       "params.duration",
       "params.resolution",

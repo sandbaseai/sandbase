@@ -177,7 +177,7 @@
   "pricing": {
     "currency": "USD",
     "model": "formula",
-    "formula": "((params.duration ?? 5) == \"auto\" ? Math.round(usage.duration ?? 45.0) : (params.duration ?? 5)) * ((params.resolution ?? \"720p\") == \"1080p\" ? 0.28 : (params.resolution ?? \"720p\") == \"480p\" ? 0.068 : 0.14)",
+    "formula": "Math.round(usage.duration ?? ((params.duration ?? 5) == \"auto\" ? 45.0 : (params.duration ?? 5))) * ((params.resolution ?? \"720p\") == \"1080p\" ? 0.28 : (params.resolution ?? \"720p\") == \"480p\" ? 0.068 : 0.14)",
     "formula_variables": [
       "params.duration",
       "params.resolution",

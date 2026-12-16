@@ -10,7 +10,7 @@ HappyWan Prime Video Extend continues an input video forward from a text instruc
 
 - Depends on parameters (`params.duration`, `params.resolution`, `params.video`, `usage.duration`).
 
-Formula: `((params.duration ?? 5) == "auto" ? Math.round(usage.duration ?? 45.0) : (params.duration ?? 5)) * ((params.resolution ?? "720p") == "1080p" ? 0.28 : (params.resolution ?? "720p") == "480p" ? 0.068 : 0.14) + Math.ceil(Math.min(media_duration(params.video) ?? 15.0, 45.0)) * ((params.resolution ?? "720p") == "1080p" ? 0.168 : (params.resolution ?? "720p") == "480p" ? 0.0408 : 0.084)`
+Formula: `Math.round(usage.duration ?? ((params.duration ?? 5) == "auto" ? 45.0 : (params.duration ?? 5))) * ((params.resolution ?? "720p") == "1080p" ? 0.28 : (params.resolution ?? "720p") == "480p" ? 0.068 : 0.14) + Math.ceil(Math.min(media_duration(params.video) ?? 15.0, 45.0)) * ((params.resolution ?? "720p") == "1080p" ? 0.168 : (params.resolution ?? "720p") == "480p" ? 0.0408 : 0.084)`
 
 ## Call it
 

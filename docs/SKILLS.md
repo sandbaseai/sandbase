@@ -1,6 +1,6 @@
 # Skills
 
-88 public Skills · generated 2026-12-16T16:22:35Z. Attach them to an Agent with `skills: [{"skill_id": "skl_…"}]`.
+88 public Skills · generated 2026-12-16T20:22:18Z. Attach them to an Agent with `skills: [{"skill_id": "skl_…"}]`.
 
 | Skill | Description |
 |---|---|

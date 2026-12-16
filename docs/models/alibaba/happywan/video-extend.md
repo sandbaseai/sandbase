@@ -10,7 +10,7 @@ Wan 3.0 Video Extend continues an input video forward from a text instruction, o
 
 - Depends on parameters (`params.duration`, `params.resolution`, `params.video`, `usage.duration`).
 
-Formula: `((params.duration ?? 5) == "auto" ? Math.round(usage.duration ?? 45.0) : (params.duration ?? 5)) * ((params.resolution ?? "720p") == "1080p" ? 0.2 : (params.resolution ?? "720p") == "480p" ? 0.05 : 0.1) + Math.ceil(Math.min(media_duration(params.video) ?? 15.0, 45.0)) * ((params.resolution ?? "720p") == "1080p" ? 0.2 : (params.resolution ?? "720p") == "480p" ? 0.05 : 0.1)`
+Formula: `Math.round(usage.duration ?? ((params.duration ?? 5) == "auto" ? 45.0 : (params.duration ?? 5))) * ((params.resolution ?? "720p") == "1080p" ? 0.2 : (params.resolution ?? "720p") == "480p" ? 0.05 : 0.1) + Math.ceil(Math.min(media_duration(params.video) ?? 15.0, 45.0)) * ((params.resolution ?? "720p") == "1080p" ? 0.2 : (params.resolution ?? "720p") == "480p" ? 0.05 : 0.1)`
 
 ## Call it
 
