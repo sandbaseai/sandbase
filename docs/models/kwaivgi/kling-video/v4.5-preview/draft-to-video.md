@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "kwaivgi/kling-video/v4.5-preview/draft-to-video", "draft_id": "<draft_id>"}'
+  -d '{"model": "kwaivgi/kling-video/v4.5-preview/draft-to-video", "draft_id": "962168728413276400"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('kwaivgi/kling-video/v4.5-preview/draft-to-video', {'draft_id': '<draft_id>'})
+result = SandBase().run('kwaivgi/kling-video/v4.5-preview/draft-to-video', {'draft_id': '962168728413276400'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("kwaivgi/kling-video/v4.5-preview/draft-to-video", {
-  "draft_id": "<draft_id>"
+  "draft_id": "962168728413276400"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "kwaivgi/kling-video/v4.5-preview/draft-to-video", sandbase.Params{
-	"draft_id": "<draft_id>",
+	"draft_id": "962168728413276400",
 })
 ```
 

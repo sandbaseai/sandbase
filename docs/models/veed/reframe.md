@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "veed/reframe", "video": "<video>"}'
+  -d '{"model": "veed/reframe", "captions": "highlight", "video": "https://static.sandbase.ai/examples/3d0a89b9-8669-49ec-ba69-48e61a8cccad/input/2213e457-d87d-41d5-9ee6-f2f824f7ed07.mp4"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('veed/reframe', {'video': '<video>'})
+result = SandBase().run('veed/reframe', {'captions': 'highlight', 'video': 'https://static.sandbase.ai/examples/3d0a89b9-8669-49ec-ba69-48e61a8cccad/input/2213e457-d87d-41d5-9ee6-f2f824f7ed07.mp4'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("veed/reframe", {
-  "video": "<video>"
+  "captions": "highlight",
+  "video": "https://static.sandbase.ai/examples/3d0a89b9-8669-49ec-ba69-48e61a8cccad/input/2213e457-d87d-41d5-9ee6-f2f824f7ed07.mp4"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +50,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "veed/reframe", sandbase.Params{
-	"video": "<video>",
+	"captions": "highlight",
+	"video": "https://static.sandbase.ai/examples/3d0a89b9-8669-49ec-ba69-48e61a8cccad/input/2213e457-d87d-41d5-9ee6-f2f824f7ed07.mp4",
 })
 ```
 

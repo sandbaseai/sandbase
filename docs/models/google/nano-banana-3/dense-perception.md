@@ -28,7 +28,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "google/nano-banana-3/dense-perception", "image": "https://static.sandbase.ai/examples/tencent/hunyuan-3d/3.1/pro/image-to-3d/input_image_0.png", "prompt": "metric_depth"}'
+  -d '{"model": "google/nano-banana-3/dense-perception", "image": "https://static.sandbase.ai/examples/9ac3aa1a-90d3-40a8-8b5f-ae6a9f058bf4/input/42fe769a-0b1f-4912-91fe-858f150dda66.jpg", "prompt": "metric_depth"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -36,7 +36,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('google/nano-banana-3/dense-perception', {'image': 'https://static.sandbase.ai/examples/tencent/hunyuan-3d/3.1/pro/image-to-3d/input_image_0.png', 'prompt': 'metric_depth'})
+result = SandBase().run('google/nano-banana-3/dense-perception', {'image': 'https://static.sandbase.ai/examples/9ac3aa1a-90d3-40a8-8b5f-ae6a9f058bf4/input/42fe769a-0b1f-4912-91fe-858f150dda66.jpg', 'prompt': 'metric_depth'})
 print(result["outputs"])
 ```
 
@@ -46,7 +46,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("google/nano-banana-3/dense-perception", {
-  "image": "https://static.sandbase.ai/examples/tencent/hunyuan-3d/3.1/pro/image-to-3d/input_image_0.png",
+  "image": "https://static.sandbase.ai/examples/9ac3aa1a-90d3-40a8-8b5f-ae6a9f058bf4/input/42fe769a-0b1f-4912-91fe-858f150dda66.jpg",
   "prompt": "metric_depth"
 });
 console.log(result.outputs);
@@ -57,7 +57,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "google/nano-banana-3/dense-perception", sandbase.Params{
-	"image": "https://static.sandbase.ai/examples/tencent/hunyuan-3d/3.1/pro/image-to-3d/input_image_0.png",
+	"image": "https://static.sandbase.ai/examples/9ac3aa1a-90d3-40a8-8b5f-ae6a9f058bf4/input/42fe769a-0b1f-4912-91fe-858f150dda66.jpg",
 	"prompt": "metric_depth",
 })
 ```

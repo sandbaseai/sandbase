@@ -331,7 +331,32 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/7a695f74-68d8-4441-874f-c33ef05b965d/input/bad1c319-8e40-4fee-bb85-e1b52429f365.png"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/7a695f74-68d8-4441-874f-c33ef05b965d/output/f17ae99d-316a-4788-8be9-0561aa357b1b.glb"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/f54c9b16-d539-4c3e-a885-78520a14067d/input/fc2fd1f9-3eb4-433f-a21b-7c8eddbc0cee.png",
+        "texture": false
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/f54c9b16-d539-4c3e-a885-78520a14067d/output/38957006-2321-4321-aec7-23a0ad6f0cfb.glb"
+        }
+      ]
+    }
+  ],
   "readme": "# Seed3D 3.0 Image to 3D\nSeed3D 3.0 by ByteDance turns a front-view image of an object, plus up to five optional extra views, into a 3D model with PBR textures.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Front view. JPEG, PNG, WEBP, BMP, TIFF or GIF, 300–6000 px per side, aspect ratio 0.4–2.5, under 30 MB. |\n| `back_image` | image URL | — | Optional back view of the same object. |\n| `left_image` | image URL | — | Optional left view. |\n| `right_image` | image URL | — | Optional right view. |\n| `top_image` | image URL | — | Optional top view. |\n| `bottom_image` | image URL | — | Optional bottom view. |\n| `geometry_quality` | `low` / `medium` / `high` / `xhigh` / `ultra` | `medium` | About 300K, 500K, 1.5M, 2M and 2.5M faces. |\n| `texture` | boolean | `true` | `false` returns an untextured mesh. |\n| `texture_resolution` | `4k` / `8k` | `4k` | PBR texture map size. Ignored when `texture` is false. |\n| `output_format` | `glb` / `obj` / `fbx` / `usd` / `usdz` / `3mf` / `stl` | `glb` | obj, fbx and usd come back as a zip. stl needs `texture: false`. |\n## Billing\nPriced per generation by geometry quality and texture. Extra views and output format do not change the price.\n| Geometry quality | 4K textures | 8K textures | No texture |\n|---|---|---|---|\n| low | $0.70 | $0.95 | $0.41 |\n| medium (default) | $0.80 | $1.05 | $0.51 |\n| high | $1.10 | $1.35 | $0.81 |\n| xhigh | $1.20 | $1.45 | $0.91 |\n| ultra | $3.80 | $4.05 | $3.51 |\nFailed runs are not charged.\n## Prompting\n- Use a clean photo of one object, evenly lit, on a plain background.\n- When adding extra views, keep the same object, scale and lighting, and put each image in the field for the side it shows.\n- Start at `medium` to check the shape before paying for `high` or `ultra`.\n## Limits\n- Each input image must be 300–6000 px per side with an aspect ratio between 0.4 and 2.5.\n- Generation can take several minutes, longer at `ultra`.\n- Unseen surfaces are inferred and may need cleanup.\n## Also on SandBase\n- `bytedance/seed3d/3.0/texture`: texture an existing mesh, such as a `texture: false` result from this model.\n- Other image-to-3D models: `tencent/hunyuan-3d/3.1/pro/image-to-3d`.\n",
+  "cover_url": "https://static.sandbase.ai/collections/2026/12/933de690-1b75-4eab-8d72-7d8b7b102948.jpg",
   "page_url": "https://www.sandbase.ai/model/bytedance/seed3d/3.0/image-to-3d",
   "published_at": "2026-12-16T05:31:20.534Z",
   "created_at": "2026-12-16T09:18:14.316Z"

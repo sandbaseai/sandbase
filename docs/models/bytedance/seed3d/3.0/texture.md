@@ -26,7 +26,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "bytedance/seed3d/3.0/texture", "mesh": "https://storage.googleapis.com/falserverless/model_tests/video_models/mesh.glb", "image": "https://storage.googleapis.com/falserverless/model_tests/video_models/front.png"}'
+  -d '{"model": "bytedance/seed3d/3.0/texture", "image": "https://static.sandbase.ai/examples/77534e90-a7d6-4102-a882-0a522f0c5590/input/8a8d5da7-3437-4a92-ae0f-455dd36b7d29.png", "mesh": "https://static.sandbase.ai/examples/77534e90-a7d6-4102-a882-0a522f0c5590/input/b1cdb2d7-fc8b-4db9-ac30-0c5c97e7e86b.glb"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -34,7 +34,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('bytedance/seed3d/3.0/texture', {'mesh': 'https://storage.googleapis.com/falserverless/model_tests/video_models/mesh.glb', 'image': 'https://storage.googleapis.com/falserverless/model_tests/video_models/front.png'})
+result = SandBase().run('bytedance/seed3d/3.0/texture', {'image': 'https://static.sandbase.ai/examples/77534e90-a7d6-4102-a882-0a522f0c5590/input/8a8d5da7-3437-4a92-ae0f-455dd36b7d29.png', 'mesh': 'https://static.sandbase.ai/examples/77534e90-a7d6-4102-a882-0a522f0c5590/input/b1cdb2d7-fc8b-4db9-ac30-0c5c97e7e86b.glb'})
 print(result["outputs"])
 ```
 
@@ -44,8 +44,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("bytedance/seed3d/3.0/texture", {
-  "mesh": "https://storage.googleapis.com/falserverless/model_tests/video_models/mesh.glb",
-  "image": "https://storage.googleapis.com/falserverless/model_tests/video_models/front.png"
+  "image": "https://static.sandbase.ai/examples/77534e90-a7d6-4102-a882-0a522f0c5590/input/8a8d5da7-3437-4a92-ae0f-455dd36b7d29.png",
+  "mesh": "https://static.sandbase.ai/examples/77534e90-a7d6-4102-a882-0a522f0c5590/input/b1cdb2d7-fc8b-4db9-ac30-0c5c97e7e86b.glb"
 });
 console.log(result.outputs);
 ```
@@ -55,8 +55,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "bytedance/seed3d/3.0/texture", sandbase.Params{
-	"mesh": "https://storage.googleapis.com/falserverless/model_tests/video_models/mesh.glb",
-	"image": "https://storage.googleapis.com/falserverless/model_tests/video_models/front.png",
+	"image": "https://static.sandbase.ai/examples/77534e90-a7d6-4102-a882-0a522f0c5590/input/8a8d5da7-3437-4a92-ae0f-455dd36b7d29.png",
+	"mesh": "https://static.sandbase.ai/examples/77534e90-a7d6-4102-a882-0a522f0c5590/input/b1cdb2d7-fc8b-4db9-ac30-0c5c97e7e86b.glb",
 })
 ```
 

@@ -176,7 +176,33 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/77534e90-a7d6-4102-a882-0a522f0c5590/input/8a8d5da7-3437-4a92-ae0f-455dd36b7d29.png",
+        "mesh": "https://static.sandbase.ai/examples/77534e90-a7d6-4102-a882-0a522f0c5590/input/b1cdb2d7-fc8b-4db9-ac30-0c5c97e7e86b.glb"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/77534e90-a7d6-4102-a882-0a522f0c5590/output/1c1f8d71-0339-4bc8-9a9a-742d38cacd64.glb"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/47b8efab-4198-4413-8f54-2a37543bac1c/input/a3521343-8126-408a-b012-c04711388d58.png",
+        "mesh": "https://static.sandbase.ai/examples/47b8efab-4198-4413-8f54-2a37543bac1c/input/a8e0213d-f48e-413c-8548-404c32550f01.glb"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/47b8efab-4198-4413-8f54-2a37543bac1c/output/0e4f490f-e714-4553-a7d2-2d3f5a516ec3.glb"
+        }
+      ]
+    }
+  ],
   "readme": "# Seed3D 3.0 Texture\nSeed3D 3.0 Texture by ByteDance paints PBR textures onto an existing untextured mesh, using a front image of the object and up to five optional extra views.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `mesh` | GLB URL, required | — | Untextured GLB model, under 100 MB. A `texture: false` result from Seed3D 3.0 Image to 3D works. |\n| `image` | image URL, required | — | Front view of the object. 300–6000 px per side, aspect ratio 0.4–2.5, under 30 MB. |\n| `back_image` | image URL | — | Optional back view. |\n| `left_image` | image URL | — | Optional left view. |\n| `right_image` | image URL | — | Optional right view. |\n| `top_image` | image URL | — | Optional top view. |\n| `bottom_image` | image URL | — | Optional bottom view. |\n| `texture_resolution` | `4k` / `8k` | `4k` | PBR texture map size. |\n| `preserve_uv` | boolean | `false` | Keep the mesh's existing UV layout. A new layout is generated when false or when the mesh has no valid UVs. |\n| `output_format` | `glb` / `obj` / `fbx` / `usd` / `usdz` / `3mf` | `glb` | obj, fbx and usd come back as a zip with their textures. |\n## Billing\n| Texture resolution | Price |\n|---|---|\n| 4K (default) | $0.288 |\n| 8K | $0.432 |\nFailed runs are not charged.\n## Prompting\n- Use reference images of the same object the mesh represents, evenly lit, on a plain background.\n- Put each extra view in the field for the side it shows.\n## Limits\n- Mesh input must be GLB and under 100 MB.\n## Also on SandBase\n- `bytedance/seed3d/3.0/image-to-3d`: generate the mesh from images first.\n",
+  "cover_url": "https://static.sandbase.ai/collections/2026/12/bc3e8a5b-f8c3-4627-8663-ad0400d657db.jpg",
   "page_url": "https://www.sandbase.ai/model/bytedance/seed3d/3.0/texture",
   "published_at": "2026-12-16T05:31:44.005Z",
   "created_at": "2026-12-16T09:18:49.061Z"

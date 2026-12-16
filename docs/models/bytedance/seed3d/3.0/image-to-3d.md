@@ -44,7 +44,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "bytedance/seed3d/3.0/image-to-3d", "image": "https://storage.googleapis.com/falserverless/model_tests/video_models/front.png"}'
+  -d '{"model": "bytedance/seed3d/3.0/image-to-3d", "image": "https://static.sandbase.ai/examples/7a695f74-68d8-4441-874f-c33ef05b965d/input/bad1c319-8e40-4fee-bb85-e1b52429f365.png"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -52,7 +52,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('bytedance/seed3d/3.0/image-to-3d', {'image': 'https://storage.googleapis.com/falserverless/model_tests/video_models/front.png'})
+result = SandBase().run('bytedance/seed3d/3.0/image-to-3d', {'image': 'https://static.sandbase.ai/examples/7a695f74-68d8-4441-874f-c33ef05b965d/input/bad1c319-8e40-4fee-bb85-e1b52429f365.png'})
 print(result["outputs"])
 ```
 
@@ -62,7 +62,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("bytedance/seed3d/3.0/image-to-3d", {
-  "image": "https://storage.googleapis.com/falserverless/model_tests/video_models/front.png"
+  "image": "https://static.sandbase.ai/examples/7a695f74-68d8-4441-874f-c33ef05b965d/input/bad1c319-8e40-4fee-bb85-e1b52429f365.png"
 });
 console.log(result.outputs);
 ```
@@ -72,7 +72,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "bytedance/seed3d/3.0/image-to-3d", sandbase.Params{
-	"image": "https://storage.googleapis.com/falserverless/model_tests/video_models/front.png",
+	"image": "https://static.sandbase.ai/examples/7a695f74-68d8-4441-874f-c33ef05b965d/input/bad1c319-8e40-4fee-bb85-e1b52429f365.png",
 })
 ```
 

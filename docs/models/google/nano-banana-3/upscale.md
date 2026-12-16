@@ -27,7 +27,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "google/nano-banana-3/upscale", "image": "https://static.sandbase.ai/examples/tencent/hunyuan-3d/3.1/pro/image-to-3d/input_image_0.png", "prompt": "bronze ritual mask on a plain background"}'
+  -d '{"model": "google/nano-banana-3/upscale", "image": "https://static.sandbase.ai/examples/482ea04d-91ab-4276-946b-93c2d3d70686/input/7010fa15-9e3f-490e-a7d9-adc9a80ca8f4.jpg", "prompt": "detailed painting of a butterfly resting on a flower"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -35,7 +35,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('google/nano-banana-3/upscale', {'image': 'https://static.sandbase.ai/examples/tencent/hunyuan-3d/3.1/pro/image-to-3d/input_image_0.png', 'prompt': 'bronze ritual mask on a plain background'})
+result = SandBase().run('google/nano-banana-3/upscale', {'image': 'https://static.sandbase.ai/examples/482ea04d-91ab-4276-946b-93c2d3d70686/input/7010fa15-9e3f-490e-a7d9-adc9a80ca8f4.jpg', 'prompt': 'detailed painting of a butterfly resting on a flower'})
 print(result["outputs"])
 ```
 
@@ -45,8 +45,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("google/nano-banana-3/upscale", {
-  "image": "https://static.sandbase.ai/examples/tencent/hunyuan-3d/3.1/pro/image-to-3d/input_image_0.png",
-  "prompt": "bronze ritual mask on a plain background"
+  "image": "https://static.sandbase.ai/examples/482ea04d-91ab-4276-946b-93c2d3d70686/input/7010fa15-9e3f-490e-a7d9-adc9a80ca8f4.jpg",
+  "prompt": "detailed painting of a butterfly resting on a flower"
 });
 console.log(result.outputs);
 ```
@@ -56,8 +56,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "google/nano-banana-3/upscale", sandbase.Params{
-	"image": "https://static.sandbase.ai/examples/tencent/hunyuan-3d/3.1/pro/image-to-3d/input_image_0.png",
-	"prompt": "bronze ritual mask on a plain background",
+	"image": "https://static.sandbase.ai/examples/482ea04d-91ab-4276-946b-93c2d3d70686/input/7010fa15-9e3f-490e-a7d9-adc9a80ca8f4.jpg",
+	"prompt": "detailed painting of a butterfly resting on a flower",
 })
 ```
 

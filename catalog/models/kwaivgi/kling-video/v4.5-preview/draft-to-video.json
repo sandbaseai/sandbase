@@ -96,7 +96,31 @@
     ],
     "reference_price": 8.865
   },
+  "examples": [
+    {
+      "input": {
+        "draft_id": "962168728413276400"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/47523fa1-cfa9-4146-ae8e-f44ccb07d644/output/461d3680-89fd-4140-b28e-e62197f3d271.mp4"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "draft_id": "962109775859943134"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/fe6b9962-0144-4706-98fe-dbb9f34ccfe0/output/ebf2dda8-8fc2-4e6c-a833-d94afb49e7ce.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# Kling 4.5 Preview Draft to Video\nRe-render a 480p Kling 4.5 Preview draft at 1080p. The shot, duration and aspect ratio come from the draft, so you can try ideas at the 480p rate and finish only the takes you keep.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `draft_id` | string, required | — | `outputs[0].draft_id` of a succeeded 480p run of Kling 4.5 Preview Text to Video or Image to Video, within 14 days. |\n## Billing\n$0.197 per output second at 1080p. The output length equals the draft length.\n| Draft length | Price |\n|---|---|\n| 5s | $0.985 |\n| 10s | $1.97 |\n| 45s (max) | $8.865 |\nThe balance check before a run assumes 45 seconds; the final charge uses the actual output length. Failed runs are not charged.\n## Draft mode\n1. Run `kwaivgi/kling-video/v4.5-preview/text-to-video` or `image-to-video` with `\"resolution\": \"480p\"`.\n2. Send `{\"draft_id\": \"<outputs[0].draft_id>\"}` to this model.\n```json\n{\"draft_id\": \"<outputs[0].draft_id from the 480p run>\"}\n```\n## Limits\n- Only 480p drafts from Kling 4.5 Preview on SandBase can be finished, within 14 days of the draft.\n- Kling 4.5 is in early access (preview). Output and availability may change when the final release ships.\n## Also on SandBase\nKling 4.5 Preview: `kwaivgi/kling-video/v4.5-preview/text-to-video`, `kwaivgi/kling-video/v4.5-preview/image-to-video`.\n",
+  "cover_url": "https://static.sandbase.ai/collections/2026/12/1b922548-24e7-47bb-9567-b2a96daa6f60.jpg",
   "page_url": "https://www.sandbase.ai/model/kwaivgi/kling-video/v4.5-preview/draft-to-video",
   "created_at": "2026-12-16T09:24:57.616Z"
 }

@@ -28,7 +28,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "google/nano-banana-3/segment", "image": "https://static.sandbase.ai/examples/tencent/hunyuan-3d/3.1/pro/image-to-3d/input_image_0.png", "prompt": "bronze mask"}'
+  -d '{"model": "google/nano-banana-3/segment", "image": "https://static.sandbase.ai/examples/1955d4cd-bdd5-478c-a820-dcbbce8cf291/input/89a28468-778c-4651-ba71-0da5966893bd.jpg", "prompt": "the butterfly"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -36,7 +36,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('google/nano-banana-3/segment', {'image': 'https://static.sandbase.ai/examples/tencent/hunyuan-3d/3.1/pro/image-to-3d/input_image_0.png', 'prompt': 'bronze mask'})
+result = SandBase().run('google/nano-banana-3/segment', {'image': 'https://static.sandbase.ai/examples/1955d4cd-bdd5-478c-a820-dcbbce8cf291/input/89a28468-778c-4651-ba71-0da5966893bd.jpg', 'prompt': 'the butterfly'})
 print(result["outputs"])
 ```
 
@@ -46,8 +46,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("google/nano-banana-3/segment", {
-  "image": "https://static.sandbase.ai/examples/tencent/hunyuan-3d/3.1/pro/image-to-3d/input_image_0.png",
-  "prompt": "bronze mask"
+  "image": "https://static.sandbase.ai/examples/1955d4cd-bdd5-478c-a820-dcbbce8cf291/input/89a28468-778c-4651-ba71-0da5966893bd.jpg",
+  "prompt": "the butterfly"
 });
 console.log(result.outputs);
 ```
@@ -57,8 +57,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "google/nano-banana-3/segment", sandbase.Params{
-	"image": "https://static.sandbase.ai/examples/tencent/hunyuan-3d/3.1/pro/image-to-3d/input_image_0.png",
-	"prompt": "bronze mask",
+	"image": "https://static.sandbase.ai/examples/1955d4cd-bdd5-478c-a820-dcbbce8cf291/input/89a28468-778c-4651-ba71-0da5966893bd.jpg",
+	"prompt": "the butterfly",
 })
 ```
 

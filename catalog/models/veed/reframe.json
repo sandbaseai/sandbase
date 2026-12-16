@@ -116,7 +116,32 @@
     ],
     "reference_price": 5
   },
+  "examples": [
+    {
+      "input": {
+        "captions": "highlight",
+        "video": "https://static.sandbase.ai/examples/3d0a89b9-8669-49ec-ba69-48e61a8cccad/input/2213e457-d87d-41d5-9ee6-f2f824f7ed07.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/3d0a89b9-8669-49ec-ba69-48e61a8cccad/output/37427564-ef3a-440c-9151-1f229bc8a18a.mp4"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "video": "https://static.sandbase.ai/examples/ecd2a86f-9e73-45c8-a479-77437dce8608/input/c89aaad9-4e1d-4d7e-b6dd-4c692cd55948.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/ecd2a86f-9e73-45c8-a479-77437dce8608/output/fbd5af8e-9f62-4631-960e-c16703cbe81b.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# VEED Reframe\nVEED Reframe turns a landscape, square or 4:5 talking video into a 9:16 vertical video. It finds the active speaker by voice and keeps them in frame, and can burn in word-timed captions.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `video` | video URL, required | — | Wider than 9:16 (landscape, square or 4:5), with an audio track, up to 10 minutes. mp4, mov, mkv, webm and similar. |\n| `captions` | `none` / `clean` / `boxed` / `highlight` / `pill` | `none` | `clean`: white text with outline. `boxed`: black text on a white box. `highlight`: spoken word in colour. `pill`: spoken word on a coloured pill. |\n| `accent_color` | `#rrggbb` | — | Colour for the spoken word in `highlight` (default yellow #ffd43b) and `pill` (default violet #7b61ff). Other styles ignore it. |\n## Billing\n$0.50 per minute of video, rounded up to whole minutes, 1-minute minimum. Captions do not change the price.\n| Video length | Price |\n|---|---|\n| Up to 1 min | $0.50 |\n| 3 min | $1.50 |\n| 10 min (max) | $5.00 |\nThe balance check before a run assumes 10 minutes when the video length cannot be read. The final charge uses the actual length. Failed runs are not charged.\n## Prompting\n- Use footage where the speaker is clearly audible; reframing follows the voice.\n## Limits\n- Input must be wider than 9:16 and include audio.\n- Output is 9:16 H.264 MP4 at the source height, at most 1080x1920, with the source audio.\n## Also on SandBase\n- `veed/subtitles`: add styled subtitles without reframing.\n- `veed/fabric-1.0/image-to-video`: talking video from an image and audio.\n",
+  "cover_url": "https://static.sandbase.ai/collections/2026/12/d7206c23-5d6f-4a6d-8e5a-a86376d5f65a.jpg",
   "page_url": "https://www.sandbase.ai/model/veed/reframe",
   "published_at": "2026-12-02T13:27:14.733Z",
   "created_at": "2026-12-16T09:19:24.35Z"

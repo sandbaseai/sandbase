@@ -151,7 +151,44 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/9ac3aa1a-90d3-40a8-8b5f-ae6a9f058bf4/input/42fe769a-0b1f-4912-91fe-858f150dda66.jpg",
+        "prompt": "metric_depth"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/9ac3aa1a-90d3-40a8-8b5f-ae6a9f058bf4/output/ae61f7f1-0ff4-45b8-9831-ba18446916cd.jpg"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/d71f0863-20b8-4111-99f8-34c0a2d8ba9f/input/609ea01e-d08e-4141-88d3-358fc8ae58cf.jpg",
+        "prompt": "surface_normals"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/d71f0863-20b8-4111-99f8-34c0a2d8ba9f/output/c2569fae-164d-4475-836f-049ad1d83afa.jpg"
+        }
+      ]
+    },
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/8f5be49b-ef23-42ee-9ee8-82a2e0d4a286/input/d3a1cccc-860e-4e43-b4a6-4ce61127ece9.jpg",
+        "prompt": "instance_segmentation"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/8f5be49b-ef23-42ee-9ee8-82a2e0d4a286/output/aa21ff5d-9564-4874-aaea-baf672b87c19.jpg"
+        }
+      ]
+    }
+  ],
   "readme": "# Nano Banana 3 Dense Perception\nTurn an image into a pixel-aligned perception map with Nano Banana 3: per-object instance masks, a depth map, or a surface normal map.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Source image. |\n| `prompt` | `instance_segmentation` / `metric_depth` / `surface_normals`, required | — | `instance_segmentation`: each object in its own flat color on black. `metric_depth`: rainbow gradient, red nearest to violet farthest. `surface_normals`: camera-space RGB normals. |\n| `resolution` | `1K` / `2K` / `4K` / `8K` | `2K` | Output tier by pixel area. The output keeps the input aspect ratio. |\n## Billing\n| Resolution | Price |\n|---|---|\n| 1K | $0.0336 |\n| 2K (default) | $0.0504 |\n| 4K | $0.113 |\n| 8K | $0.3402 |\nFailed runs are not charged.\n## Limits\n- Maps are generated images, not measured values: depth is relative and colors are approximate. Use them for previews, compositing and creative work, not metrology.\n## Also on SandBase\n- `google/nano-banana-3/segment`, `google/nano-banana-3/upscale`, `google/nano-banana-3/edit`.\n",
+  "cover_url": "https://static.sandbase.ai/collections/2026/12/7a4ed14b-c1f8-4271-9ac7-f3f09fa940c8.jpg",
   "page_url": "https://www.sandbase.ai/model/google/nano-banana-3/dense-perception",
   "created_at": "2026-12-16T09:23:27.152Z"
 }
