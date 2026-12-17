@@ -1,11 +1,11 @@
 # SandBase capability index
 
-3948 capabilities · generated 2026-12-17T08:24:34Z
+3950 capabilities · generated 2026-12-17T12:25:19Z
 
 - [api](#api) (3079)
 - [audio](#audio) (165)
 - [embedding](#embedding) (2)
-- [image](#image) (261)
+- [image](#image) (263)
 - [llm](#llm) (138)
 - [video](#video) (303)
 
@@ -3408,6 +3408,8 @@
 | [`meshy/t2/text-to-3d`](models/meshy/t2/text-to-3d.md) | 0.2–1.12 | async | Meshy T2 generates a clean Smart Topology triangle mesh (up to 15,000 triangles) from a text prompt, untextured in… |
 | [`meshy/text-to-motion`](models/meshy/text-to-motion.md) | 0.12–0.4 | async | Meshy Text to Motion generates a standalone character motion clip from a text prompt, as FBX (prime) or BVH (swift). |
 | [`meshy/uv-unwrap`](models/meshy/uv-unwrap.md) | 0.2 / call | async | Meshy UV Unwrap creates a clean UV layout for an existing 3D model before texturing. |
+| [`meta/muse-image-2/edit`](models/meta/muse-image-2/edit.md) | 0.01–0.1 | async | Edit or combine up to 10 reference images with a text prompt using Meta Muse Image 2. |
+| [`meta/muse-image-2/text-to-image`](models/meta/muse-image-2/text-to-image.md) | 0.01–0.1 | async | Generate images from text prompts with Meta Muse Image 2, Meta's latest image model with strong prompt following and… |
 | [`meta/sam-3/3d-align`](models/meta/sam-3/3d-align.md) | 0.024 / call | async | SAM 3D Align by Meta places a SAM 3D Body mesh into the scene of its source image, optionally combining it with a SAM… |
 | [`meta/sam-3/3d-body`](models/meta/sam-3/3d-body.md) | 0.024 / call | async | SAM 3D Body by Meta reconstructs the 3D shape and pose of the people in a single image and returns them as a GLB mesh. |
 | [`meta/sam-3/3d-objects`](models/meta/sam-3/3d-objects.md) | 0.024 | async | Sam 3 3d Objects by Meta - convert 2D images into 3D models with AI. Generate textured 3D assets from single photos… |

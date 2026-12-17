@@ -1,12 +1,14 @@
-# Meta models API: 15 endpoints with pricing and code examples
+# Meta models API: 17 endpoints with pricing and code examples
 
-Call 15 Meta models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 17 Meta models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`meta/demucs`](../models/meta/demucs.md) | Demucs by Meta separates a song into vocals, drums, bass, and other stems, plus guitar and piano with the 6-stem htdemucs_6s model, and… | about $0.042 per call |
 | [`meta/llama-3.3-70b-instruct`](../models/meta/llama-3.3-70b-instruct.md) | Llama 3.3 70B Instruct is Meta's instruction-tuned, text-only multilingual model released on December 6, 2024, built on an optimized… | $0.1 input / $0.32 output per 1M tokens |
 | [`meta/llama-guard-4-12b`](../models/meta/llama-guard-4-12b.md) | Llama Guard 4 is a Llama 4 Scout-derived multimodal pretrained model, fine-tuned for content safety classification. Similar to previous… | $0.18 input / $0.18 output per 1M tokens |
+| [`meta/muse-image-2/edit`](../models/meta/muse-image-2/edit.md) | Edit or combine up to 10 reference images with a text prompt using Meta Muse Image 2. | from $0.01 to $0.1 per run, depending on parameters |
+| [`meta/muse-image-2/text-to-image`](../models/meta/muse-image-2/text-to-image.md) | Generate images from text prompts with Meta Muse Image 2, Meta's latest image model with strong prompt following and legible in-image text. | from $0.01 to $0.1 per run, depending on parameters |
 | [`meta/muse-video-2/continue-video`](../models/meta/muse-video-2/continue-video.md) | Continue an existing clip with a new 4-30 second 720p shot with native audio that picks up from its last frame, using Meta Muse Video 2. | about $2.8 per call |
 | [`meta/muse-video-2/image-to-video`](../models/meta/muse-video-2/image-to-video.md) | Animate an image into a 4-30 second 720p video with synchronized native audio using Meta Muse Video 2. | from $0.32 to $2.4 per run, depending on parameters |
 | [`meta/muse-video-2/reference-to-video`](../models/meta/muse-video-2/reference-to-video.md) | Generate 4-30 second 720p videos with native audio that keep characters, products, places, and voices consistent with up to 20 reference… | from $0.32 to $2.4 per run, depending on parameters |

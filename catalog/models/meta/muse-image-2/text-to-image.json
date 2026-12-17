@@ -1,0 +1,183 @@
+{
+  "name": "meta/muse-image-2/text-to-image",
+  "display_name": "Meta Muse Image 2 Text to Image",
+  "type": "image",
+  "vendor": "Meta",
+  "vendor_slug": "meta",
+  "description": "Generate images from text prompts with Meta Muse Image 2, Meta's latest image model with strong prompt following and legible in-image text.",
+  "tags": [
+    "text-to-image"
+  ],
+  "capabilities": [
+    "text-to-image"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt"
+    ],
+    "properties": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "A cozy bookstore café on a rainy evening, warm lamplight spilling onto wet cobblestones, a hand-painted sign reading \"Muse Books\" above the door"
+        ],
+        "maxLength": 10000,
+        "minLength": 1,
+        "description": "Text prompt describing the image to generate."
+      },
+      "num_images": {
+        "type": "integer",
+        "title": "Number of Images",
+        "default": 1,
+        "maximum": 10,
+        "minimum": 1,
+        "description": "Number of images to generate (1-10). Billed per image."
+      },
+      "aspect_ratio": {
+        "enum": [
+          "21:9",
+          "16:9",
+          "3:2",
+          "4:3",
+          "5:4",
+          "1:1",
+          "4:5",
+          "3:4",
+          "2:3",
+          "9:16"
+        ],
+        "type": "string",
+        "title": "Aspect Ratio",
+        "description": "Aspect ratio of the output image. Omit to let the model choose (edit follows the first input image)."
+      },
+      "output_format": {
+        "enum": [
+          "webp",
+          "jpeg",
+          "png"
+        ],
+        "type": "string",
+        "title": "Output Format",
+        "default": "webp",
+        "description": "File format of the output image."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(params.num_images ?? 1) * 0.01",
+    "formula_variables": [
+      "params.num_images"
+    ],
+    "reference_price": 0.01,
+    "price_examples": [
+      {
+        "params": {
+          "num_images": 1
+        },
+        "usd": 0.01
+      },
+      {
+        "params": {
+          "num_images": 10
+        },
+        "usd": 0.1
+      }
+    ]
+  },
+  "examples": [
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "prompt": "A cozy bookstore café on a rainy evening, warm lamplight spilling onto wet cobblestones, a hand-painted sign reading \"Muse Books\" above the door"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/be9b4b65-de97-4488-802d-3f62b57cc543/output/20630bd6-916c-48cf-b621-f4971f56d9e8.webp"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "prompt": "Product photo of a matte ceramic coffee mug on a pale oak table, soft morning side light, minimalist Scandinavian kitchen in the background"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/9a81867d-9104-4bae-ac63-a8ebba7bf42a/output/50ba16ae-1d1b-414a-bc68-2d067051bb1a.webp"
+        }
+      ]
+    }
+  ],
+  "readme": "# Meta Muse Image 2 Text to Image\nMeta Muse Image 2 generates images from a text prompt, with strong prompt following and readable in-image text.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Describe the subject, style, lighting, and any text to render. |\n| `aspect_ratio` | `21:9` … `9:16` (10 options) | — | Omit to let the model choose. |\n| `num_images` | integer 1–10 | 1 | Billed per image. |\n| `output_format` | `webp` / `jpeg` / `png` | `webp` | Output file format. |\n## Billing\n$0.01 per generated image.\n| Request | Price |\n|---|---:|\n| 1 image (default) | $0.01 |\n| 4 images | $0.04 |\n| 10 images | $0.10 |\nFailed runs are not charged.\n## Also on SandBase\n`meta/muse-image-2/edit` for editing and combining images.\n",
+  "cover_url": "https://static.sandbase.ai/covers/meta/muse-image-2/text-to-image/cover-v9-0754d8966e.jpg",
+  "page_url": "https://www.sandbase.ai/model/meta/muse-image-2/text-to-image",
+  "published_at": "2026-12-16T22:06:50.126Z",
+  "created_at": "2026-12-17T11:51:07.442Z"
+}

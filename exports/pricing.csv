@@ -2155,6 +2155,8 @@ meshy/uv-unwrap,image,Meshy,per_call,0.2,,,,,,async,POST /v1/run
 meta/demucs,audio,Meta,formula,,,,0.042,0.042,,async,POST /v1/run
 meta/llama-3.3-70b-instruct,llm,Meta,per_token,,0.1,0.32,,,,sync,POST /v1/chat/completions
 meta/llama-guard-4-12b,llm,Meta,per_token,,0.18,0.18,,,,sync,POST /v1/chat/completions
+meta/muse-image-2/edit,image,Meta,formula,,,,0.01,0.1,,async,POST /v1/run
+meta/muse-image-2/text-to-image,image,Meta,formula,,,,0.01,0.1,,async,POST /v1/run
 meta/muse-video-2/continue-video,video,Meta,formula,,,,2.8,2.8,,async,POST /v1/run
 meta/muse-video-2/image-to-video,video,Meta,formula,,,,0.32,2.4,,async,POST /v1/run
 meta/muse-video-2/reference-to-video,video,Meta,formula,,,,0.32,2.4,,async,POST /v1/run

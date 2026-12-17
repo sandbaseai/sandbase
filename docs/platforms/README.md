@@ -56,13 +56,13 @@
 | [Companies House](companies-house.md) | 17 | data API |
 | [ElevenLabs](elevenlabs.md) | 17 | audio model, video generation model |
 | [IMDb](imdb.md) | 17 | data API |
+| [Meta](meta.md) | 17 | LLM, audio model, image generation model, video generation model |
 | [Nasdaq](nasdaq.md) | 17 | data API |
 | [Pipixia](pipixia.md) | 17 | data API |
 | [SandBase AI](sandbase-ai.md) | 17 | audio model, video generation model |
 | [Anthropic](anthropic.md) | 16 | LLM |
 | [Lemon8](lemon8.md) | 16 | data API |
 | [1688](1688.md) | 15 | data API |
-| [Meta](meta.md) | 15 | LLM, audio model, image generation model, video generation model |
 | [Amazon](amazon.md) | 14 | data API |
 | [Firecrawl](firecrawl.md) | 14 | data API |
 | [Upspring](upspring.md) | 14 | data API |

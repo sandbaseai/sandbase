@@ -1,12 +1,12 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-17T08:24:34Z",
+ "generated_at": "2026-12-17T12:25:19Z",
  "base_url": "https://api.sandbase.ai",
- "count": 3948,
+ "count": 3950,
  "counts_by_type": {
   "api": 3079,
   "video": 303,
-  "image": 261,
+  "image": 263,
   "audio": 165,
   "llm": 138,
   "embedding": 2
@@ -70341,6 +70341,46 @@
     "usd_per_call": 0.2
    },
    "record": "catalog/models/meshy/uv-unwrap.json"
+  },
+  {
+   "name": "meta/muse-image-2/edit",
+   "display_name": "Meta Muse Image 2 Edit",
+   "type": "image",
+   "vendor": "Meta",
+   "description": "Edit or combine up to 10 reference images with a text prompt using Meta Muse Image 2.",
+   "tags": [
+    "image-to-image"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.01,
+    "usd_to": 0.1
+   },
+   "record": "catalog/models/meta/muse-image-2/edit.json"
+  },
+  {
+   "name": "meta/muse-image-2/text-to-image",
+   "display_name": "Meta Muse Image 2 Text to Image",
+   "type": "image",
+   "vendor": "Meta",
+   "description": "Generate images from text prompts with Meta Muse Image 2, Meta's latest image model with strong prompt following and legible in-image text.",
+   "tags": [
+    "text-to-image"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.01,
+    "usd_to": 0.1
+   },
+   "record": "catalog/models/meta/muse-image-2/text-to-image.json"
   },
   {
    "name": "meta/sam-3/3d-align",

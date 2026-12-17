@@ -1,0 +1,206 @@
+{
+  "name": "meta/muse-image-2/edit",
+  "display_name": "Meta Muse Image 2 Edit",
+  "type": "image",
+  "vendor": "Meta",
+  "vendor_slug": "meta",
+  "description": "Edit or combine up to 10 reference images with a text prompt using Meta Muse Image 2.",
+  "tags": [
+    "image-to-image"
+  ],
+  "capabilities": [
+    "image-to-image"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt",
+      "images"
+    ],
+    "properties": {
+      "images": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "title": "Images",
+        "examples": [
+          [
+            "https://storage.googleapis.com/falserverless/example_inputs/kontext_example_input.webp"
+          ]
+        ],
+        "maxItems": 10,
+        "minItems": 1,
+        "description": "Reference images to edit or combine (1-10)."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "Turn this into a watercolor painting while keeping the composition and the person's expression"
+        ],
+        "maxLength": 10000,
+        "minLength": 1,
+        "description": "Describe the edit to apply to the input images."
+      },
+      "num_images": {
+        "type": "integer",
+        "title": "Number of Images",
+        "default": 1,
+        "maximum": 10,
+        "minimum": 1,
+        "description": "Number of images to generate (1-10). Billed per image."
+      },
+      "aspect_ratio": {
+        "enum": [
+          "21:9",
+          "16:9",
+          "3:2",
+          "4:3",
+          "5:4",
+          "1:1",
+          "4:5",
+          "3:4",
+          "2:3",
+          "9:16"
+        ],
+        "type": "string",
+        "title": "Aspect Ratio",
+        "description": "Aspect ratio of the output image. Omit to let the model choose (edit follows the first input image)."
+      },
+      "output_format": {
+        "enum": [
+          "webp",
+          "jpeg",
+          "png"
+        ],
+        "type": "string",
+        "title": "Output Format",
+        "default": "webp",
+        "description": "File format of the output image."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(params.num_images ?? 1) * 0.01",
+    "formula_variables": [
+      "params.num_images"
+    ],
+    "reference_price": 0.01,
+    "price_examples": [
+      {
+        "params": {
+          "num_images": 1
+        },
+        "usd": 0.01
+      },
+      {
+        "params": {
+          "num_images": 10
+        },
+        "usd": 0.1
+      }
+    ]
+  },
+  "examples": [
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "images": [
+          "https://static.sandbase.ai/examples/0b3c5a95-fc21-4877-9bc9-94d77db84855/input/a58a60bb-49f3-4517-bee1-a02eb5378097.webp"
+        ],
+        "prompt": "Turn this into a watercolor painting while keeping the composition and the person's expression"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/0b3c5a95-fc21-4877-9bc9-94d77db84855/output/99976dc5-db3a-4b01-aa36-cf1bba492f6d.webp"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "images": [
+          "https://static.sandbase.ai/examples/70566e3b-be11-49c6-9e76-fcc8918e8891/input/73983d1c-ba0c-40b6-8a8c-13fb22a2e281.png",
+          "https://static.sandbase.ai/examples/70566e3b-be11-49c6-9e76-fcc8918e8891/input/7c301be6-f0d0-47de-a372-7c1251954469.webp"
+        ],
+        "prompt": "Place the dog from the first image sitting in the scene of the second image, matching its painterly style and lighting"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/70566e3b-be11-49c6-9e76-fcc8918e8891/output/270122fe-75c7-4715-bb56-7febae938fae.webp"
+        }
+      ]
+    }
+  ],
+  "readme": "# Meta Muse Image 2 Edit\nMeta Muse Image 2 edits or combines up to 10 reference images following a text prompt.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Describe the change to make. |\n| `images` | image URL[] (1–10), required | — | Images to edit or combine. |\n| `aspect_ratio` | `21:9` … `9:16` (10 options) | — | Omit to follow the first input image. |\n| `num_images` | integer 1–10 | 1 | Billed per image. |\n| `output_format` | `webp` / `jpeg` / `png` | `webp` | Output file format. |\n## Billing\n$0.01 per generated image. Input images are not billed.\n| Request | Price |\n|---|---:|\n| 1 image (default) | $0.01 |\n| 4 images | $0.04 |\n| 10 images | $0.10 |\nFailed runs are not charged.\n## Also on SandBase\n`meta/muse-image-2/text-to-image` for generating images from text.\n",
+  "cover_url": "https://static.sandbase.ai/covers/meta/muse-image-2/edit/cover-v9-ac6108d0b2.jpg",
+  "page_url": "https://www.sandbase.ai/model/meta/muse-image-2/edit",
+  "published_at": "2026-12-16T22:07:15.227Z",
+  "created_at": "2026-12-17T11:51:26.78Z"
+}
