@@ -1,0 +1,206 @@
+{
+  "name": "meta/muse-video-2/video-to-video",
+  "display_name": "Meta Muse Video 2 Video to Video",
+  "type": "video",
+  "vendor": "Meta",
+  "vendor_slug": "meta",
+  "description": "Edit or restyle up to 5 input videos with a text prompt, adding, removing, or replacing objects and characters or changing the camera, using Meta Muse Video 2.",
+  "tags": [
+    "video-edit",
+    "video-to-video"
+  ],
+  "capabilities": [
+    "video-edit",
+    "video-to-video"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt",
+      "videos"
+    ],
+    "properties": {
+      "audios": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "title": "Reference Audios",
+        "maxItems": 5,
+        "description": "Up to 5 voice or music clips, referred to as @Audio1, @Audio2, ... in the prompt. Only the first 30 seconds of each clip are used."
+      },
+      "images": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "title": "Reference Images",
+        "maxItems": 20,
+        "description": "Up to 20 reference images (characters, products, places, first frames), referred to as @Image1, @Image2, ... in the prompt."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "Turn @Video1 into a snowy winter night, keeping the camera move."
+        ],
+        "maxLength": 10000,
+        "minLength": 1,
+        "description": "What to change in @Video1: restyle it, add, remove or replace an object or character, add effects, or change the camera or motion. Refer to inputs as @Video1, @Image1, @Audio1, ..."
+      },
+      "videos": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "title": "Videos",
+        "examples": [
+          [
+            "https://storage.googleapis.com/falserverless/example_inputs/flux-3-red-panda.mp4"
+          ]
+        ],
+        "maxItems": 5,
+        "minItems": 1,
+        "description": "Up to 5 videos to edit or reference, referred to as @Video1, @Video2, ... Each must be at least 4 seconds and all together at most 30 seconds."
+      },
+      "duration": {
+        "type": "integer",
+        "title": "Duration",
+        "default": 5,
+        "maximum": 30,
+        "minimum": 4,
+        "description": "Length of the generated video in seconds (4-30)."
+      },
+      "resolution": {
+        "enum": [
+          "720p"
+        ],
+        "type": "string",
+        "title": "Resolution",
+        "default": "720p",
+        "description": "Resolution of the generated video."
+      },
+      "aspect_ratio": {
+        "enum": [
+          "21:9",
+          "16:9",
+          "4:3",
+          "1:1",
+          "3:4",
+          "9:16"
+        ],
+        "type": "string",
+        "title": "Aspect Ratio",
+        "description": "Aspect ratio of the generated video. Omit to use the supported ratio closest to the input."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(Math.min((media_duration(params.videos) ?? 30.0), 30.0) + (params.duration ?? 5)) * 0.08",
+    "formula_variables": [
+      "params.duration",
+      "params.videos"
+    ],
+    "reference_price": 2.8
+  },
+  "examples": [
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "prompt": "Turn @Video1 into a snowy winter night, keeping the camera move.",
+        "videos": [
+          "https://static.sandbase.ai/examples/648a686b-c04f-4216-aa23-7486ad57988f/input/a581d1f5-f774-4aed-bf58-a4fae1ffbdaf.mp4"
+        ]
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/648a686b-c04f-4216-aa23-7486ad57988f/output/8a7ac220-d44e-42b1-a1bc-73f051f52f0b.mp4"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "prompt": "Turn @Video1 into a snowy winter night, keeping the camera move.",
+        "videos": [
+          "https://static.sandbase.ai/examples/2e64ef89-e652-4126-98e3-07f46a782308/input/9789b2d0-cf9a-49f4-8f3e-a8fcd076246d.mp4"
+        ]
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/2e64ef89-e652-4126-98e3-07f46a782308/output/370b300a-93be-47ec-bdee-2fe7431277e0.mp4"
+        }
+      ]
+    }
+  ],
+  "readme": "# Meta Muse Video 2 Video to Video\nMeta Muse Video 2 edits input videos with a text prompt: restyle, add, remove, or replace objects and characters, add effects, or change the camera and motion.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | What to change in @Video1. Refer to inputs as @Video1, @Image1, @Audio1, … |\n| `videos` | video URL[] (1–5), required | — | Each at least 4 seconds, at most 30 seconds in total. |\n| `images` | image URL[] (≤20) | — | Reference images, @Image1, @Image2, … |\n| `audios` | audio URL[] (≤5) | — | Voice or music clips, @Audio1, … |\n| `aspect_ratio` | `21:9` / `16:9` / `4:3` / `1:1` / `3:4` / `9:16` | — | Omit to use the ratio closest to the first video. |\n| `duration` | integer 4–30 | 5 | Output length in seconds. |\n| `resolution` | `720p` | `720p` | Only 720p is available. |\n## Billing\n$0.08 per second of input video processed (all `videos` combined) plus $0.08 per second of generated video.\n| Input + output | Price |\n|---|---:|\n| 5s + 5s | $0.80 |\n| 10s + 10s | $1.60 |\n| 30s + 30s | $4.80 |\nIf the input duration cannot be read, it is billed as 30 seconds. Failed runs are not charged.\n## Also on SandBase\nOther Muse Video 2 endpoints: `meta/muse-video-2/text-to-video`, `meta/muse-video-2/image-to-video`, `meta/muse-video-2/reference-to-video`, `meta/muse-video-2/continue-video`.\n",
+  "cover_url": "https://static.sandbase.ai/collections/2026/12/8f286508-d11a-46ff-a62d-addd641a6d83.jpg",
+  "page_url": "https://www.sandbase.ai/model/meta/muse-video-2/video-to-video",
+  "published_at": "2026-12-16T22:32:04.779Z",
+  "created_at": "2026-12-17T06:29:36.989Z"
+}

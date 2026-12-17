@@ -111,7 +111,7 @@ alibaba/happy-horse/video-edit,video,Alibaba,formula,,,,1.4,1.4,,async,POST /v1/
 alibaba/happywan/image-to-video,video,Alibaba,formula,,,,0.1,1.2,,async,POST /v1/run
 alibaba/happywan/prime/image-to-video,video,Alibaba,formula,,,,0.136,1.68,,async,POST /v1/run
 alibaba/happywan/prime/reference-to-video,video,Alibaba,formula,,,,0.7,0.7,,async,POST /v1/run
-alibaba/happywan/prime/text-to-video,video,Alibaba,formula,,,,0.136,1.68,,async,POST /v1/run
+alibaba/happywan/prime/text-to-video,video,Alibaba,formula,,,,0.28,2.33199,,async,POST /v1/run
 alibaba/happywan/prime/video,video,Alibaba,formula,,,,0.7,0.7,,async,POST /v1/run
 alibaba/happywan/prime/video-edit,video,Alibaba,formula,,,,1.12,1.12,,async,POST /v1/run
 alibaba/happywan/prime/video-extend,video,Alibaba,formula,,,,1.96,1.96,,async,POST /v1/run
@@ -2155,6 +2155,11 @@ meshy/uv-unwrap,image,Meshy,per_call,0.2,,,,,,async,POST /v1/run
 meta/demucs,audio,Meta,formula,,,,0.042,0.042,,async,POST /v1/run
 meta/llama-3.3-70b-instruct,llm,Meta,per_token,,0.1,0.32,,,,sync,POST /v1/chat/completions
 meta/llama-guard-4-12b,llm,Meta,per_token,,0.18,0.18,,,,sync,POST /v1/chat/completions
+meta/muse-video-2/continue-video,video,Meta,formula,,,,2.8,2.8,,async,POST /v1/run
+meta/muse-video-2/image-to-video,video,Meta,formula,,,,0.32,2.4,,async,POST /v1/run
+meta/muse-video-2/reference-to-video,video,Meta,formula,,,,0.32,2.4,,async,POST /v1/run
+meta/muse-video-2/text-to-video,video,Meta,formula,,,,0.32,2.4,,async,POST /v1/run
+meta/muse-video-2/video-to-video,video,Meta,formula,,,,2.8,2.8,,async,POST /v1/run
 meta/sam-3/3d-align,image,Meta,per_call,0.024,,,,,,async,POST /v1/run
 meta/sam-3/3d-body,image,Meta,per_call,0.024,,,,,,async,POST /v1/run
 meta/sam-3/3d-objects,image,Meta,formula,,,,0.024,0.024,,async,POST /v1/run

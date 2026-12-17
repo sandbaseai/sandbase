@@ -62,6 +62,7 @@
 | [Anthropic](anthropic.md) | 16 | LLM |
 | [Lemon8](lemon8.md) | 16 | data API |
 | [1688](1688.md) | 15 | data API |
+| [Meta](meta.md) | 15 | LLM, audio model, image generation model, video generation model |
 | [Amazon](amazon.md) | 14 | data API |
 | [Firecrawl](firecrawl.md) | 14 | data API |
 | [Upspring](upspring.md) | 14 | data API |
@@ -88,7 +89,6 @@
 | [Coinbase Exchange](coinbase-exchange.md) | 10 | data API |
 | [GetApp](getapp.md) | 10 | data API |
 | [Lightricks](lightricks.md) | 10 | video generation model |
-| [Meta](meta.md) | 10 | LLM, audio model, image generation model |
 | [Oriane](oriane.md) | 10 | data API |
 | [Temu](temu.md) | 10 | data API |
 | [EODHD](eodhd.md) | 9 | data API |

@@ -8,9 +8,9 @@ HappyWan Prime Video Edit restyles or modifies an input video from a text instru
 
 ## Pricing
 
-- Depends on parameters (`params.resolution`, `params.video`, `usage.duration`).
+- Depends on parameters (`params.dynamic_range`, `params.resolution`, `params.video`, `usage.duration`).
 
-Formula: `Math.round(usage.duration ?? media_duration(params.video) ?? 5.0) * (((params.resolution ?? "720p") == "1080p" ? 0.28 : (params.resolution ?? "720p") == "480p" ? 0.068 : 0.14) + ((params.resolution ?? "720p") == "1080p" ? 0.168 : (params.resolution ?? "720p") == "480p" ? 0.0408 : 0.084))`
+Formula: see the JSON record.
 
 ## Call it
 
@@ -69,7 +69,8 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 | `audios` | array |  | Up to 10 optional reference audio URLs or Base64 data URIs (WAV or MP3; 2-45s each, 45s total, under 15MB each).  |
 | `images` | array |  | Up to 50 optional reference image URLs or Base64 data URIs (JPEG, PNG, BMP, WebP, HEIC, HEIF, TIFF, or GIF; up to 30MB each). Refer to them in the prompt as Image 1, Image 2, and so on.  |
 | `prompt` | string | yes | Text instruction describing the editing. Refer to the input video as Video 1 and to reference images or audio as Image 1, Audio 1, and so on.  |
-| `resolution` | string |  | Output video resolution tier. one of: `480p`, `720p`, `1080p`; default `"720p"` |
+| `resolution` | string |  | Output video resolution tier. one of: `480p`, `720p`, `1080p`, `4k`; default `"720p"` |
+| `dynamic_range` | string |  | 4K only. Omit or use default for SDR. Select hdr for HDR. 4K supports MP4 output only. one of: `sdr`, `hdr`, `default` |
 | `generate_audio` | boolean |  | Generate a synchronized audio track. Pricing is the same either way. default `true` |
 
 ## Details
@@ -86,12 +87,17 @@ Prime is the faster HappyWan tier: the same inputs and output quality as standar
 | `video` | video URL, required | — | Source clip, Video 1 in the prompt. MP4/MOV, 2–45s, 24–60fps, 240–4096px per side, ≤200MB. |
 | `images` | image URL[] (≤50) | — | Referenced as Image 1, Image 2, … |
 | `audios` | audio URL[] (≤10) | — | WAV/MP3, 2–45s each, 45s total, ≤15MB. Referenced as Audio 1, … |
-| `resolution` | `480p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |
+| `resolution` | `480p` / `720p` / `1080p` / `4k` | `720p` | Sets the per-second rate. |
+| `dynamic_range` | `sdr` / `hdr` | — | Optional for `4k`. Omit or pass `default` for SDR. Omit at other resolutions. |
 | `generate_audio` | boolean | true | Native dialogue, music, and effects. Same price on or off. |
 
 There is no `duration` field; the output is as long as the source.
 
 ### Billing
+
+For 4K output through `/v1/run`, set `"resolution": "4k"`. SDR is the default. Add `"dynamic_range": "hdr"` for HDR. Output is MP4.
+
+4K output costs $0.466398 per second for SDR and $0.537065 per second for HDR. Video input costs $0.279839 per second for either 4K mode.
 
 Billing counts the source clip as input and the edited output, which has the same length. Each source second bills $0.1088 at 480p, $0.224 at 720p, $0.448 at 1080p (output rate plus the 60% input rate). References are not metered.
 

@@ -8,7 +8,7 @@ HappyWan Prime Video generates videos up to 45 seconds with native audio from te
 
 ## Pricing
 
-- Depends on parameters (`params.duration`, `params.resolution`, `params.videos`, `usage.duration`).
+- Depends on parameters (`params.duration`, `params.dynamic_range`, `params.resolution`, `params.videos`, `usage.duration`).
 
 Formula: see the JSON record.
 
@@ -76,8 +76,9 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 | `videos` | array |  | Up to 10 reference video URLs (MP4 or MOV; 2-45s each, 45s total, 24-60 fps, under 200MB each). Cannot be combined with `image` or `end_image`.  |
 | `duration` | enum |  | Output duration in seconds (2-45), or `auto` to let the model pick a length from the prompt and inputs. `auto` is pre-authorized at 45 seconds and billed on the actual output length. one of: `auto`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10`, `11`, `12` …; default `5` |
 | `end_image` | string |  | URL of the image used as the last frame (JPEG, PNG, BMP, WebP, HEIC, HEIF, TIFF, or GIF; up to 30MB; Base64 data URIs accepted). Cannot be combined with `images`, `videos`, or `audios`.  |
-| `resolution` | string |  | Output video resolution. one of: `480p`, `720p`, `1080p`; default `"720p"` |
+| `resolution` | string |  | Output video resolution. one of: `480p`, `720p`, `1080p`, `4k`; default `"720p"` |
 | `aspect_ratio` | string |  | Output aspect ratio. Omit to let the model choose: 16:9 for text-only requests, otherwise matching the input image. one of: `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16` |
+| `dynamic_range` | string |  | 4K only. Omit or use default for SDR. Select hdr for HDR. 4K supports MP4 output only. one of: `sdr`, `hdr`, `default` |
 | `output_format` | string |  | Container of the generated video. one of: `mp4`, `mov`; default `"mp4"` |
 | `generate_audio` | boolean |  | Generate a synchronized audio track. Pricing is the same either way. default `true` |
 | `return_last_frame` | boolean |  | Also return the last frame of the video as an image (`last_frame_url`), for chaining clips. default `false` |
@@ -112,7 +113,8 @@ Mixing frames and references is rejected with a 400 before anything is billed. A
 | `videos` | video URL[] (≤10) | — | MP4/MOV, 2–45s each, 45s total, 24–60fps, ≤200MB. Referenced as Video 1, … |
 | `audios` | audio URL[] (≤10) | — | WAV/MP3, 2–45s each, 45s total, ≤15MB. Referenced as Audio 1, … |
 | `duration` | 2–45 or `auto` | 5 | `auto` lets the model pick the length. |
-| `resolution` | `480p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |
+| `resolution` | `480p` / `720p` / `1080p` / `4k` | `720p` | Sets the per-second rate. |
+| `dynamic_range` | `sdr` / `hdr` | — | Optional for `4k`. Omit or pass `default` for SDR. Omit at other resolutions. |
 | `aspect_ratio` | `adaptive` / `21:9` / `16:9` / `4:3` / `1:1` / `3:4` / `9:16` | `adaptive` | `adaptive` follows the prompt and inputs. |
 | `generate_audio` | boolean | true | Native dialogue, music, and effects. Same price on or off. |
 
@@ -164,6 +166,10 @@ The response is `{"request_id": "...", "output": {"task_id": "...", "task_status
 DashScope calls bill exactly like `alibaba/happywan/prime/video` on `/v1/run`, at the rates and discounts shown on this page; `duration: -1` is settled on the length actually generated, and failed tasks are not charged.
 
 ### Billing
+
+For 4K output through `/v1/run`, set `"resolution": "4k"`. SDR is the default. Add `"dynamic_range": "hdr"` for HDR. Output is MP4. Omit `image` and `end_image` for 4K. The DashScope-compatible endpoint supports up to 1080P.
+
+4K output costs $0.466398 per second for SDR and $0.537065 per second for HDR. Video input costs $0.279839 per second for either 4K mode.
 
 Output seconds bill at $0.068 at 480p, $0.14 at 720p, $0.28 at 1080p. Reference `videos` bill at the lower input rate, $0.0408 at 480p, $0.084 at 720p, $0.168 at 1080p, on their total length (rounded up, counted up to 45s). Input images and audio are not metered. If the reference video length cannot be read, 15s is assumed.
 

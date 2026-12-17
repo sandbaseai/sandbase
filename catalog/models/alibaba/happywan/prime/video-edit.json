@@ -23,6 +23,27 @@
   },
   "input_schema": {
     "type": "object",
+    "allOf": [
+      {
+        "if": {
+          "required": [
+            "resolution"
+          ],
+          "properties": {
+            "resolution": {
+              "const": "4k"
+            }
+          }
+        },
+        "else": {
+          "not": {
+            "required": [
+              "dynamic_range"
+            ]
+          }
+        }
+      }
+    ],
     "required": [
       "prompt",
       "video"
@@ -67,12 +88,23 @@
         "enum": [
           "480p",
           "720p",
-          "1080p"
+          "1080p",
+          "4k"
         ],
         "type": "string",
         "title": "Resolution",
         "default": "720p",
         "description": "Output video resolution tier."
+      },
+      "dynamic_range": {
+        "enum": [
+          "sdr",
+          "hdr",
+          "default"
+        ],
+        "type": "string",
+        "title": "Dynamic range",
+        "description": "4K only. Omit or use default for SDR. Select hdr for HDR. 4K supports MP4 output only."
       },
       "generate_audio": {
         "type": "boolean",
@@ -139,8 +171,9 @@
   "pricing": {
     "currency": "USD",
     "model": "formula",
-    "formula": "Math.round(usage.duration ?? media_duration(params.video) ?? 5.0) * (((params.resolution ?? \"720p\") == \"1080p\" ? 0.28 : (params.resolution ?? \"720p\") == \"480p\" ? 0.068 : 0.14) + ((params.resolution ?? \"720p\") == \"1080p\" ? 0.168 : (params.resolution ?? \"720p\") == \"480p\" ? 0.0408 : 0.084))",
+    "formula": "Math.round(usage.duration ?? media_duration(params.video) ?? 5.0) * (((params.resolution ?? \"720p\") == \"4k\" ? ((params.dynamic_range ?? \"sdr\") == \"hdr\" ? 0.537065 : 0.466398) : (params.resolution ?? \"720p\") == \"1080p\" ? 0.28 : (params.resolution ?? \"720p\") == \"480p\" ? 0.068 : 0.14) + ((params.resolution ?? \"720p\") == \"4k\" ? 0.279839 : (params.resolution ?? \"720p\") == \"1080p\" ? 0.168 : (params.resolution ?? \"720p\") == \"480p\" ? 0.0408 : 0.084))",
     "formula_variables": [
+      "params.dynamic_range",
       "params.resolution",
       "params.video",
       "usage.duration"
@@ -172,7 +205,7 @@
       ]
     }
   ],
-  "readme": "# HappyWan Prime Video Edit\n\nChange an existing clip with a sentence: restyle it, swap a subject or prop, or rework the setting. Optional reference images and audio guide the change. The result keeps the length and framing of the source.\n\nPrime is the faster HappyWan tier: the same inputs and output quality as standard HappyWan, with significantly shorter end-to-end generation time and a higher per-second rate. Use standard HappyWan for batch or background jobs where turnaround does not matter.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 25,000 characters; longer prompts are truncated. |\n| `video` | video URL, required | — | Source clip, Video 1 in the prompt. MP4/MOV, 2–45s, 24–60fps, 240–4096px per side, ≤200MB. |\n| `images` | image URL[] (≤50) | — | Referenced as Image 1, Image 2, … |\n| `audios` | audio URL[] (≤10) | — | WAV/MP3, 2–45s each, 45s total, ≤15MB. Referenced as Audio 1, … |\n| `resolution` | `480p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |\n| `generate_audio` | boolean | true | Native dialogue, music, and effects. Same price on or off. |\n\nThere is no `duration` field; the output is as long as the source.\n\n## Billing\n\nBilling counts the source clip as input and the edited output, which has the same length. Each source second bills $0.1088 at 480p, $0.224 at 720p, $0.448 at 1080p (output rate plus the 60% input rate). References are not metered.\n\n| Source clip | 480p | 720p | 1080p |\n|---|---|---|---|\n| 2s | $0.2176 | $0.448 | $0.896 |\n| 5s | $0.544 | $1.12 | $2.24 |\n| 10s | $1.088 | $2.24 | $4.48 |\n| 15s | $1.632 | $3.36 | $6.72 |\n\nThe quote shown before submission assumes a 5-second source ($1.12 at 720p); the final charge uses the measured length. Failed runs are not charged. Output files are copied to SandBase storage and the returned URL stays valid for 7 days; download anything you need to keep.\n\n## Prompting\n\n- Lead with the change and state what must stay: “turn the scene into clay animation; keep her face and the camera motion”.\n- Refer to the source as Video 1 and to references as Image 1 or Audio 1.\n- Draft at 480p; edits cost twice the source length.\n\n## Limits\n\n- The output aspect ratio follows the source video.\n- To add new footage after the clip, use video-extend.\n\n## Also on SandBase\n\nOther HappyWan Prime endpoints: `alibaba/happywan/prime/video` (all modes in one schema), `alibaba/happywan/prime/text-to-video`, `alibaba/happywan/prime/image-to-video`, `alibaba/happywan/prime/reference-to-video`, `alibaba/happywan/prime/video-extend`. Standard tier: `alibaba/wan/3.0/video-edit`.",
+  "readme": "# HappyWan Prime Video Edit\n\nChange an existing clip with a sentence: restyle it, swap a subject or prop, or rework the setting. Optional reference images and audio guide the change. The result keeps the length and framing of the source.\n\nPrime is the faster HappyWan tier: the same inputs and output quality as standard HappyWan, with significantly shorter end-to-end generation time and a higher per-second rate. Use standard HappyWan for batch or background jobs where turnaround does not matter.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 25,000 characters; longer prompts are truncated. |\n| `video` | video URL, required | — | Source clip, Video 1 in the prompt. MP4/MOV, 2–45s, 24–60fps, 240–4096px per side, ≤200MB. |\n| `images` | image URL[] (≤50) | — | Referenced as Image 1, Image 2, … |\n| `audios` | audio URL[] (≤10) | — | WAV/MP3, 2–45s each, 45s total, ≤15MB. Referenced as Audio 1, … |\n| `resolution` | `480p` / `720p` / `1080p` / `4k` | `720p` | Sets the per-second rate. |\n| `dynamic_range` | `sdr` / `hdr` | — | Optional for `4k`. Omit or pass `default` for SDR. Omit at other resolutions. |\n| `generate_audio` | boolean | true | Native dialogue, music, and effects. Same price on or off. |\n\nThere is no `duration` field; the output is as long as the source.\n\n## Billing\n\nFor 4K output through `/v1/run`, set `\"resolution\": \"4k\"`. SDR is the default. Add `\"dynamic_range\": \"hdr\"` for HDR. Output is MP4.\n\n4K output costs $0.466398 per second for SDR and $0.537065 per second for HDR. Video input costs $0.279839 per second for either 4K mode.\n\nBilling counts the source clip as input and the edited output, which has the same length. Each source second bills $0.1088 at 480p, $0.224 at 720p, $0.448 at 1080p (output rate plus the 60% input rate). References are not metered.\n\n| Source clip | 480p | 720p | 1080p |\n|---|---|---|---|\n| 2s | $0.2176 | $0.448 | $0.896 |\n| 5s | $0.544 | $1.12 | $2.24 |\n| 10s | $1.088 | $2.24 | $4.48 |\n| 15s | $1.632 | $3.36 | $6.72 |\n\nThe quote shown before submission assumes a 5-second source ($1.12 at 720p); the final charge uses the measured length. Failed runs are not charged. Output files are copied to SandBase storage and the returned URL stays valid for 7 days; download anything you need to keep.\n\n## Prompting\n\n- Lead with the change and state what must stay: “turn the scene into clay animation; keep her face and the camera motion”.\n- Refer to the source as Video 1 and to references as Image 1 or Audio 1.\n- Draft at 480p; edits cost twice the source length.\n\n## Limits\n\n- The output aspect ratio follows the source video.\n- To add new footage after the clip, use video-extend.\n\n## Also on SandBase\n\nOther HappyWan Prime endpoints: `alibaba/happywan/prime/video` (all modes in one schema), `alibaba/happywan/prime/text-to-video`, `alibaba/happywan/prime/image-to-video`, `alibaba/happywan/prime/reference-to-video`, `alibaba/happywan/prime/video-extend`. Standard tier: `alibaba/wan/3.0/video-edit`.",
   "cover_url": "https://static.sandbase.ai/covers/alibaba/happywan/prime/video-edit/cover-v9-8abcfc320c.jpg",
   "page_url": "https://www.sandbase.ai/model/alibaba/happywan/prime/video-edit",
   "published_at": "2026-12-07T00:00:00Z",

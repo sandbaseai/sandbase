@@ -1,0 +1,195 @@
+{
+  "name": "meta/muse-video-2/continue-video",
+  "display_name": "Meta Muse Video 2 Continue Video",
+  "type": "video",
+  "vendor": "Meta",
+  "vendor_slug": "meta",
+  "description": "Continue an existing clip with a new 4-30 second 720p shot with native audio that picks up from its last frame, using Meta Muse Video 2.",
+  "tags": [
+    "video-extend",
+    "video-to-video"
+  ],
+  "capabilities": [
+    "video-extend",
+    "video-to-video"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt",
+      "video"
+    ],
+    "properties": {
+      "video": {
+        "type": "string",
+        "title": "Video",
+        "examples": [
+          "https://storage.googleapis.com/falserverless/example_inputs/flux-3-red-panda.mp4"
+        ],
+        "description": "The clip to continue, at least 4 seconds long. Only its last 30 seconds are used. The output contains only the new clip."
+      },
+      "audios": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "title": "Reference Audios",
+        "maxItems": 5,
+        "description": "Up to 5 voice or music clips, referred to as @Audio1, @Audio2, ... in the prompt. Only the first 30 seconds of each clip are used."
+      },
+      "images": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "title": "Reference Images",
+        "maxItems": 20,
+        "description": "Up to 20 reference images (characters, products, places, first frames), referred to as @Image1, @Image2, ... in the prompt."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "The red panda climbs down the branch and sniffs a falling leaf."
+        ],
+        "maxLength": 10000,
+        "minLength": 1,
+        "description": "Only what happens next; the new clip picks up from the last frame of the video. Say \"Hard cut to\" and a new place for a clean break. Refer to inputs as @Image1, ... and @Audio1, ..."
+      },
+      "duration": {
+        "type": "integer",
+        "title": "Duration",
+        "default": 5,
+        "maximum": 30,
+        "minimum": 4,
+        "description": "Length of the generated video in seconds (4-30)."
+      },
+      "resolution": {
+        "enum": [
+          "720p"
+        ],
+        "type": "string",
+        "title": "Resolution",
+        "default": "720p",
+        "description": "Resolution of the generated video."
+      },
+      "aspect_ratio": {
+        "enum": [
+          "21:9",
+          "16:9",
+          "4:3",
+          "1:1",
+          "3:4",
+          "9:16"
+        ],
+        "type": "string",
+        "title": "Aspect Ratio",
+        "description": "Aspect ratio of the generated video. Omit to use the supported ratio closest to the input."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(Math.min((media_duration(params.video) ?? 30.0), 30.0) + (params.duration ?? 5)) * 0.08",
+    "formula_variables": [
+      "params.duration",
+      "params.video"
+    ],
+    "reference_price": 2.8
+  },
+  "examples": [
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "prompt": "The red panda climbs down the branch and sniffs a falling leaf.",
+        "video": "https://static.sandbase.ai/examples/564a8dfa-3ead-41d6-8504-46f0974604f9/input/e91853d1-83ec-4f2b-8adc-472bcc3aba9c.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/564a8dfa-3ead-41d6-8504-46f0974604f9/output/1231af54-509e-4cb3-a06c-3025cab31dbc.mp4"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "prompt": "The apple rolls off the edge of the table and lands softly in a woven basket of oranges.",
+        "video": "https://static.sandbase.ai/examples/9c74d939-7a0e-4547-ba80-9c46e5a341a8/input/97cfb8f7-1f04-448c-b902-fd360db31d66.mp4"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/9c74d939-7a0e-4547-ba80-9c46e5a341a8/output/ff5b6fa2-b69f-49da-9ff6-bfc154cce1b8.mp4"
+        }
+      ]
+    }
+  ],
+  "readme": "# Meta Muse Video 2 Continue Video\nMeta Muse Video 2 continues an existing clip: the new 4-30 second 720p shot with native audio picks up from the last frame. The output contains only the new clip.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Only what happens next. Say \"Hard cut to\" and a new place for a clean break. |\n| `video` | video URL, required | — | At least 4 seconds. Only the last 30 seconds are used. |\n| `images` | image URL[] (≤20) | — | Reference images, @Image1, @Image2, … |\n| `audios` | audio URL[] (≤5) | — | Voice or music clips, @Audio1, … |\n| `aspect_ratio` | `21:9` / `16:9` / `4:3` / `1:1` / `3:4` / `9:16` | — | Omit to use the ratio closest to the input video. |\n| `duration` | integer 4–30 | 5 | Length of the new clip in seconds. |\n| `resolution` | `720p` | `720p` | Only 720p is available. |\n## Billing\n$0.08 per second of input video processed (up to the last 30 seconds) plus $0.08 per second of new video.\n| Input + new clip | Price |\n|---|---:|\n| 5s + 5s | $0.80 |\n| 10s + 5s | $1.20 |\n| 30s + 30s | $4.80 |\nIf the input duration cannot be read, it is billed as 30 seconds. Failed runs are not charged.\n## Also on SandBase\nOther Muse Video 2 endpoints: `meta/muse-video-2/text-to-video`, `meta/muse-video-2/image-to-video`, `meta/muse-video-2/reference-to-video`, `meta/muse-video-2/video-to-video`.\n",
+  "cover_url": "https://static.sandbase.ai/collections/2026/12/0b7b4341-23f9-41be-afd7-82d6a38609c2.jpg",
+  "page_url": "https://www.sandbase.ai/model/meta/muse-video-2/continue-video",
+  "published_at": "2026-12-16T22:31:53.366Z",
+  "created_at": "2026-12-17T06:29:17.476Z"
+}

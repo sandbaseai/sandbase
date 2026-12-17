@@ -8,9 +8,9 @@ HappyWan Prime Video Extend continues an input video forward from a text instruc
 
 ## Pricing
 
-- Depends on parameters (`params.duration`, `params.resolution`, `params.video`, `usage.duration`).
+- Depends on parameters (`params.duration`, `params.dynamic_range`, `params.resolution`, `params.video`, `usage.duration`).
 
-Formula: `Math.round(usage.duration ?? ((params.duration ?? 5) == "auto" ? 45.0 : (params.duration ?? 5))) * ((params.resolution ?? "720p") == "1080p" ? 0.28 : (params.resolution ?? "720p") == "480p" ? 0.068 : 0.14) + Math.ceil(Math.min(media_duration(params.video) ?? 15.0, 45.0)) * ((params.resolution ?? "720p") == "1080p" ? 0.168 : (params.resolution ?? "720p") == "480p" ? 0.0408 : 0.084)`
+Formula: see the JSON record.
 
 ## Call it
 
@@ -72,7 +72,8 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 | `images` | array |  | Up to 50 optional reference image URLs or Base64 data URIs (JPEG, PNG, BMP, WebP, HEIC, HEIF, TIFF, or GIF; up to 30MB each). Refer to them in the prompt as Image 1, Image 2, and so on.  |
 | `prompt` | string | yes | Text instruction describing the extension. Refer to the input video as Video 1 and to reference images or audio as Image 1, Audio 1, and so on.  |
 | `duration` | enum |  | Duration of the extension in seconds (2-45), or `auto` to let the model choose. The input video length plus this duration must not exceed 45 seconds. `auto` is pre-authorized at 45 seconds and billed on the actual… one of: `auto`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10`, `11`, `12` …; default `5` |
-| `resolution` | string |  | Output video resolution tier. one of: `480p`, `720p`, `1080p`; default `"720p"` |
+| `resolution` | string |  | Output video resolution tier. one of: `480p`, `720p`, `1080p`, `4k`; default `"720p"` |
+| `dynamic_range` | string |  | 4K only. Omit or use default for SDR. Select hdr for HDR. 4K supports MP4 output only. one of: `sdr`, `hdr`, `default` |
 | `generate_audio` | boolean |  | Generate a synchronized audio track. Pricing is the same either way. default `true` |
 
 ## Details
@@ -90,12 +91,17 @@ Prime is the faster HappyWan tier: the same inputs and output quality as standar
 | `images` | image URL[] (≤50) | — | Referenced as Image 1, Image 2, … |
 | `audios` | audio URL[] (≤10) | — | WAV/MP3, 2–45s each, 45s total, ≤15MB. Referenced as Audio 1, … |
 | `duration` | 2–45 or `auto` | 5 | Length of the new segment. Source + duration ≤ 45s. |
-| `resolution` | `480p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |
+| `resolution` | `480p` / `720p` / `1080p` / `4k` | `720p` | Sets the per-second rate. |
+| `dynamic_range` | `sdr` / `hdr` | — | Optional for `4k`. Omit or pass `default` for SDR. Omit at other resolutions. |
 | `generate_audio` | boolean | true | Native dialogue, music, and effects. Same price on or off. |
 
 The aspect ratio always follows the source, so there is no `aspect_ratio` field.
 
 ### Billing
+
+For 4K output through `/v1/run`, set `"resolution": "4k"`. SDR is the default. Add `"dynamic_range": "hdr"` for HDR. Output is MP4.
+
+4K output costs $0.466398 per second for SDR and $0.537065 per second for HDR. Video input costs $0.279839 per second for either 4K mode.
 
 The new segment bills at $0.068 at 480p, $0.14 at 720p, $0.28 at 1080p per second; the source clip (rounded up) bills at the lower input rate, $0.0408 at 480p, $0.084 at 720p, $0.168 at 1080p. References are not metered. If the source length cannot be read, 15s is assumed, which is also what the listed starting price uses.
 

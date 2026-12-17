@@ -1,11 +1,11 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-16T20:22:18Z",
+ "generated_at": "2026-12-17T08:24:34Z",
  "base_url": "https://api.sandbase.ai",
- "count": 3943,
+ "count": 3948,
  "counts_by_type": {
   "api": 3079,
-  "video": 298,
+  "video": 303,
   "image": 261,
   "audio": 165,
   "llm": 138,
@@ -76713,8 +76713,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.136,
-    "usd_to": 1.68
+    "usd_from": 0.28,
+    "usd_to": 2.33199
    },
    "record": "catalog/models/alibaba/happywan/prime/text-to-video.json"
   },
@@ -80314,6 +80314,107 @@
     "usd_reference": 3.48
    },
    "record": "catalog/models/meigen/infinitetalk/video-to-video.json"
+  },
+  {
+   "name": "meta/muse-video-2/continue-video",
+   "display_name": "Meta Muse Video 2 Continue Video",
+   "type": "video",
+   "vendor": "Meta",
+   "description": "Continue an existing clip with a new 4-30 second 720p shot with native audio that picks up from its last frame, using Meta Muse Video 2.",
+   "tags": [
+    "video-extend",
+    "video-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 2.8
+   },
+   "record": "catalog/models/meta/muse-video-2/continue-video.json"
+  },
+  {
+   "name": "meta/muse-video-2/image-to-video",
+   "display_name": "Meta Muse Video 2 Image to Video",
+   "type": "video",
+   "vendor": "Meta",
+   "description": "Animate an image into a 4-30 second 720p video with synchronized native audio using Meta Muse Video 2.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.32,
+    "usd_to": 2.4
+   },
+   "record": "catalog/models/meta/muse-video-2/image-to-video.json"
+  },
+  {
+   "name": "meta/muse-video-2/reference-to-video",
+   "display_name": "Meta Muse Video 2 Reference to Video",
+   "type": "video",
+   "vendor": "Meta",
+   "description": "Generate 4-30 second 720p videos with native audio that keep characters, products, places, and voices consistent with up to 20 reference images and 5 audio clips, using Meta Muse Video 2.",
+   "tags": [
+    "reference-to-video",
+    "audio-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.32,
+    "usd_to": 2.4
+   },
+   "record": "catalog/models/meta/muse-video-2/reference-to-video.json"
+  },
+  {
+   "name": "meta/muse-video-2/text-to-video",
+   "display_name": "Meta Muse Video 2 Text to Video",
+   "type": "video",
+   "vendor": "Meta",
+   "description": "Generate 4-30 second 720p videos with synchronized native audio from a text prompt using Meta Muse Video 2.",
+   "tags": [
+    "text-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.32,
+    "usd_to": 2.4
+   },
+   "record": "catalog/models/meta/muse-video-2/text-to-video.json"
+  },
+  {
+   "name": "meta/muse-video-2/video-to-video",
+   "display_name": "Meta Muse Video 2 Video to Video",
+   "type": "video",
+   "vendor": "Meta",
+   "description": "Edit or restyle up to 5 input videos with a text prompt, adding, removing, or replacing objects and characters or changing the camera, using Meta Muse Video 2.",
+   "tags": [
+    "video-edit",
+    "video-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 2.8
+   },
+   "record": "catalog/models/meta/muse-video-2/video-to-video.json"
   },
   {
    "name": "minimax/h3-max-turbo/image-to-video",

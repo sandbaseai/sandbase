@@ -1,0 +1,194 @@
+{
+  "name": "meta/muse-video-2/image-to-video",
+  "display_name": "Meta Muse Video 2 Image to Video",
+  "type": "video",
+  "vendor": "Meta",
+  "vendor_slug": "meta",
+  "description": "Animate an image into a 4-30 second 720p video with synchronized native audio using Meta Muse Video 2.",
+  "tags": [
+    "image-to-video"
+  ],
+  "capabilities": [
+    "image-to-video"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt",
+      "image"
+    ],
+    "properties": {
+      "image": {
+        "type": "string",
+        "title": "Image",
+        "examples": [
+          "https://storage.googleapis.com/falserverless/example_inputs/kontext_example_input.webp"
+        ],
+        "description": "Image used as the first frame of the video."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "The person in the painting slowly turns their head and smiles"
+        ],
+        "maxLength": 10000,
+        "minLength": 1,
+        "description": "Text prompt describing the motion, sound, and camera movement."
+      },
+      "duration": {
+        "type": "integer",
+        "title": "Duration",
+        "default": 5,
+        "maximum": 30,
+        "minimum": 4,
+        "description": "Length of the generated video in seconds (4-30)."
+      },
+      "resolution": {
+        "enum": [
+          "720p"
+        ],
+        "type": "string",
+        "title": "Resolution",
+        "default": "720p",
+        "description": "Resolution of the generated video."
+      },
+      "aspect_ratio": {
+        "enum": [
+          "21:9",
+          "16:9",
+          "4:3",
+          "1:1",
+          "3:4",
+          "9:16"
+        ],
+        "type": "string",
+        "title": "Aspect Ratio",
+        "description": "Aspect ratio of the generated video. Omit to use the supported ratio closest to the input."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(params.duration ?? 5) * 0.08",
+    "formula_variables": [
+      "params.duration"
+    ],
+    "reference_price": 0.4,
+    "price_examples": [
+      {
+        "params": {
+          "duration": 4
+        },
+        "usd": 0.32
+      },
+      {
+        "params": {
+          "duration": 5
+        },
+        "usd": 0.4
+      },
+      {
+        "params": {
+          "duration": 30
+        },
+        "usd": 2.4
+      }
+    ]
+  },
+  "examples": [
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "image": "https://static.sandbase.ai/examples/3adaab9a-55c5-4734-9158-7dbae249f26d/input/281ed0a6-2522-4ae8-84e7-a212f9d2b165.webp",
+        "prompt": "The person in the painting slowly turns their head and smiles"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/3adaab9a-55c5-4734-9158-7dbae249f26d/output/c97aeda9-561b-4780-ba74-9af0e5762ca9.mp4"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "image": "https://static.sandbase.ai/examples/90f286f3-7dd8-4a7f-b5e1-ff5d503170c5/input/e2dfc887-16ce-4e45-94c2-420a257633d9.png",
+        "prompt": "The dog tilts its head, perks up its ears, then barks happily and wags its tail."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/90f286f3-7dd8-4a7f-b5e1-ff5d503170c5/output/23c4244e-7b14-4311-bcfc-36c49745ae7b.mp4"
+        }
+      ]
+    }
+  ],
+  "readme": "# Meta Muse Video 2 Image to Video\nMeta Muse Video 2 animates an image (used as the first frame) into a 4-30 second 720p clip with synchronized native audio.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Describe the motion, sound, and camera. |\n| `image` | image URL, required | — | First frame of the video. |\n| `aspect_ratio` | `21:9` / `16:9` / `4:3` / `1:1` / `3:4` / `9:16` | — | Omit to use the ratio closest to the image. |\n| `duration` | integer 4–30 | 5 | Output length in seconds. |\n| `resolution` | `720p` | `720p` | Only 720p is available. |\n## Billing\n$0.08 per second of generated video. Audio is included.\n| Output | Price |\n|---|---:|\n| 5s (default) | $0.40 |\n| 10s | $0.80 |\n| 30s | $2.40 |\nFailed runs are not charged.\n## Also on SandBase\nOther Muse Video 2 endpoints: `meta/muse-video-2/text-to-video`, `meta/muse-video-2/reference-to-video`, `meta/muse-video-2/continue-video`, `meta/muse-video-2/video-to-video`.\n",
+  "cover_url": "https://static.sandbase.ai/collections/2026/12/32f1ade8-e358-4733-a90d-e357520db13f.jpg",
+  "page_url": "https://www.sandbase.ai/model/meta/muse-video-2/image-to-video",
+  "published_at": "2026-12-16T22:31:30.072Z",
+  "created_at": "2026-12-17T06:28:34.14Z"
+}

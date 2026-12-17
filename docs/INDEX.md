@@ -1,13 +1,13 @@
 # SandBase capability index
 
-3943 capabilities · generated 2026-12-16T20:22:18Z
+3948 capabilities · generated 2026-12-17T08:24:34Z
 
 - [api](#api) (3079)
 - [audio](#audio) (165)
 - [embedding](#embedding) (2)
 - [image](#image) (261)
 - [llm](#llm) (138)
-- [video](#video) (298)
+- [video](#video) (303)
 
 ## api
 
@@ -3694,7 +3694,7 @@
 | [`alibaba/happywan/image-to-video`](models/alibaba/happywan/image-to-video.md) | 0.1–1.2 | async | HappyWan - animate still images into dynamic videos with AI. Transform photos into cinematic clips with natural… |
 | [`alibaba/happywan/prime/image-to-video`](models/alibaba/happywan/prime/image-to-video.md) | 0.136–1.68 | async | HappyWan Prime - animate still images into dynamic videos with AI. Transform photos into cinematic clips with natural… |
 | [`alibaba/happywan/prime/reference-to-video`](models/alibaba/happywan/prime/reference-to-video.md) | ~0.7 | async | HappyWan Prime generates up to 45-second videos with native audio from reference images, videos, and audio, keeping… |
-| [`alibaba/happywan/prime/text-to-video`](models/alibaba/happywan/prime/text-to-video.md) | 0.136–1.68 | async | HappyWan Prime turns a text prompt into a video of up to 45 seconds at 24fps, with native dialogue, music, and sound… |
+| [`alibaba/happywan/prime/text-to-video`](models/alibaba/happywan/prime/text-to-video.md) | 0.28–2.33199 | async | HappyWan Prime turns a text prompt into a video of up to 45 seconds at 24fps, with native dialogue, music, and sound… |
 | [`alibaba/happywan/prime/video`](models/alibaba/happywan/prime/video.md) | ~0.7 | async | HappyWan Prime Video generates videos up to 45 seconds with native audio from text, a first/last frame, or reference… |
 | [`alibaba/happywan/prime/video-edit`](models/alibaba/happywan/prime/video-edit.md) | ~1.12 | async | HappyWan Prime Video Edit restyles or modifies an input video from a text instruction, optionally guided by reference… |
 | [`alibaba/happywan/prime/video-extend`](models/alibaba/happywan/prime/video-extend.md) | ~1.96 | async | HappyWan Prime Video Extend continues an input video forward from a text instruction, optionally guided by reference… |
@@ -3874,6 +3874,11 @@
 | [`meigen/infinitetalk/image-to-video`](models/meigen/infinitetalk/image-to-video.md) | ~2.32 | async | InfiniteTalk turns a portrait image and speech audio into a long-form talking video with natural lip sync, head and… |
 | [`meigen/infinitetalk/text-to-video`](models/meigen/infinitetalk/text-to-video.md) | ~2.32 | async | InfiniteTalk speaks the given text with a chosen voice and animates the portrait into a talking video. |
 | [`meigen/infinitetalk/video-to-video`](models/meigen/infinitetalk/video-to-video.md) | ~3.48 | async | InfiniteTalk dubs an existing video: it re-animates lips, face and body to match new speech audio. |
+| [`meta/muse-video-2/continue-video`](models/meta/muse-video-2/continue-video.md) | ~2.8 | async | Continue an existing clip with a new 4-30 second 720p shot with native audio that picks up from its last frame, using… |
+| [`meta/muse-video-2/image-to-video`](models/meta/muse-video-2/image-to-video.md) | 0.32–2.4 | async | Animate an image into a 4-30 second 720p video with synchronized native audio using Meta Muse Video 2. |
+| [`meta/muse-video-2/reference-to-video`](models/meta/muse-video-2/reference-to-video.md) | 0.32–2.4 | async | Generate 4-30 second 720p videos with native audio that keep characters, products, places, and voices consistent with… |
+| [`meta/muse-video-2/text-to-video`](models/meta/muse-video-2/text-to-video.md) | 0.32–2.4 | async | Generate 4-30 second 720p videos with synchronized native audio from a text prompt using Meta Muse Video 2. |
+| [`meta/muse-video-2/video-to-video`](models/meta/muse-video-2/video-to-video.md) | ~2.8 | async | Edit or restyle up to 5 input videos with a text prompt, adding, removing, or replacing objects and characters or… |
 | [`minimax/h3-max-turbo/image-to-video`](models/minimax/h3-max-turbo/image-to-video.md) | 0.125–1.2 | async | MiniMax H3 Max Turbo, the fastest tier of the H3 family, animates a first frame (and optional last frame) into a 5-15… |
 | [`minimax/h3-max-turbo/text-to-video`](models/minimax/h3-max-turbo/text-to-video.md) | 0.125–1.2 | async | MiniMax H3 Max Turbo, the fastest tier of the H3 family, turns a text prompt into a 5-15 second video with native audio. |
 | [`minimax/h3-max-turbo/video-extend`](models/minimax/h3-max-turbo/video-extend.md) | 0.025–2.4 | async | MiniMax H3 Max Turbo, the fastest tier of the H3 family, continues an existing video with 1-15 seconds of new footage… |
