@@ -115,6 +115,7 @@
 | [TikTok Shop](tiktok-shop.md) | 8 | data API |
 | [Toutiao](toutiao.md) | 8 | data API |
 | [UN Comtrade](un-comtrade.md) | 8 | data API |
+| [Z-Ai](z-ai.md) | 8 | LLM |
 | [Adyntel](adyntel.md) | 7 | data API |
 | [Discogs](discogs.md) | 7 | data API |
 | [DOI](doi.md) | 7 | data API |
@@ -135,7 +136,6 @@
 | [X-Rates](x-rates.md) | 7 | data API |
 | [Ximalaya](ximalaya.md) | 7 | data API |
 | [Yellow Pages](yellow-pages.md) | 7 | data API |
-| [Z-Ai](z-ai.md) | 7 | LLM |
 | [Agoda](agoda.md) | 6 | data API |
 | [Ballotpedia](ballotpedia.md) | 6 | data API |
 | [Bing](bing.md) | 6 | data API |

@@ -1,14 +1,14 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-17T12:25:19Z",
+ "generated_at": "2026-12-18T04:23:12Z",
  "base_url": "https://api.sandbase.ai",
- "count": 3950,
+ "count": 3951,
  "counts_by_type": {
   "api": 3079,
   "video": 303,
   "image": 263,
   "audio": 165,
-  "llm": 138,
+  "llm": 139,
   "embedding": 2
  },
  "models": [
@@ -76443,6 +76443,32 @@
     }
    },
    "record": "catalog/models/z-ai/glm-5.3-flash.json"
+  },
+  {
+   "name": "z-ai/glm-5.3-flash:free",
+   "display_name": "Z.ai: GLM 5.3 Flash (free)",
+   "type": "llm",
+   "vendor": "Z-Ai",
+   "description": "GLM-5.3-Flash is the first native multimodal model in Z.ai's GLM-5 series, a 320B-parameter mixture-of-experts model with 18B active parameters that combines sparse and linear attention to cut long-context compute and KV cache. Vision is built into its coding loop, letting it…",
+   "tags": [
+    "chat",
+    "vision",
+    "reasoning",
+    "structured_output",
+    "function_calling"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/chat/completions",
+   "price": {
+    "model": "per_token",
+    "usd_per_million_tokens": {
+     "input": 0,
+     "output": 0
+    }
+   },
+   "record": "catalog/models/z-ai/glm-5.3-flash:free.json"
   },
   {
    "name": "z-ai/glm-5.3-flashx",

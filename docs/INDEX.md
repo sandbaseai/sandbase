@@ -1,12 +1,12 @@
 # SandBase capability index
 
-3950 capabilities · generated 2026-12-17T12:25:19Z
+3951 capabilities · generated 2026-12-18T04:23:12Z
 
 - [api](#api) (3079)
 - [audio](#audio) (165)
 - [embedding](#embedding) (2)
 - [image](#image) (263)
-- [llm](#llm) (138)
+- [llm](#llm) (139)
 - [video](#video) (303)
 
 ## api
@@ -3677,6 +3677,7 @@
 | [`z-ai/glm-5.2`](models/z-ai/glm-5.2.md) | 1.4 / 4.4 per 1M tok | sync | GLM-5.2 is Z.ai's open-weight flagship text model released in June 2026 for long-horizon tasks, and the first GLM… |
 | [`z-ai/glm-5.3`](models/z-ai/glm-5.3.md) | 1.4 / 4.4 per 1M tok | sync | GLM-5.3 is Z.ai's flagship text model for complex software engineering and long-horizon agent work, built on the same… |
 | [`z-ai/glm-5.3-flash`](models/z-ai/glm-5.3-flash.md) | 0.15 / 0.5 per 1M tok | sync | GLM-5.3-Flash is the first native multimodal model in Z.ai's GLM-5 series, a 320B-parameter mixture-of-experts model… |
+| [`z-ai/glm-5.3-flash:free`](models/z-ai/glm-5.3-flash:free.md) | 0 / 0 per 1M tok | sync | GLM-5.3-Flash is the first native multimodal model in Z.ai's GLM-5 series, a 320B-parameter mixture-of-experts model… |
 | [`z-ai/glm-5.3-flashx`](models/z-ai/glm-5.3-flashx.md) | 0.37 / 1.25 per 1M tok | sync | GLM-5.3-FlashX is the high-speed tier of Z.ai's GLM-5.3-Flash, documented together with Flash and delivering inference… |
 | [`z-ai/glm-5.4`](models/z-ai/glm-5.4.md) | 1.4 / 4.4 per 1M tok | sync | GLM-5.4 is Z.ai's flagship model for complex software engineering, long-horizon agent work and code-driven tasks such… |
 | [`z-ai/glm-5.5`](models/z-ai/glm-5.5.md) | unknown | sync | GLM 5.5 is listed on SandBase as an upcoming model in Z.ai's GLM series and is not yet available on SandBase. As of… |

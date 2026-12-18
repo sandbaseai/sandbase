@@ -3874,6 +3874,7 @@ z-ai/glm-4.5-air,llm,Z-Ai,per_token,,0.2,1.1,,,,sync,POST /v1/chat/completions
 z-ai/glm-5.2,llm,Z-Ai,per_token,,1.4,4.4,,,,sync,POST /v1/chat/completions
 z-ai/glm-5.3,llm,Z-Ai,per_token,,1.4,4.4,,,,sync,POST /v1/chat/completions
 z-ai/glm-5.3-flash,llm,Z-Ai,per_token,,0.15,0.5,,,,sync,POST /v1/chat/completions
+z-ai/glm-5.3-flash:free,llm,Z-Ai,per_token,,0,0,,,,sync,POST /v1/chat/completions
 z-ai/glm-5.3-flashx,llm,Z-Ai,per_token,,0.37,1.25,,,,sync,POST /v1/chat/completions
 z-ai/glm-5.4,llm,Z-Ai,per_token,,1.4,4.4,,,,sync,POST /v1/chat/completions
 z-image/turbo,image,Z-Image,per_call,0.015,,,,,,async,POST /v1/run

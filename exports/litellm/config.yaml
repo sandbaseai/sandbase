@@ -1090,6 +1090,14 @@ model_list:
     model_info:
       input_cost_per_token: 1.5e-07
       output_cost_per_token: 5e-07
+  - model_name: z-ai/glm-5.3-flash:free
+    litellm_params:
+      model: openai/z-ai/glm-5.3-flash:free
+      api_base: https://api.sandbase.ai/v1
+      api_key: os.environ/SANDBASE_API_KEY
+    model_info:
+      input_cost_per_token: 0
+      output_cost_per_token: 0
   - model_name: z-ai/glm-5.3-flashx
     litellm_params:
       model: openai/z-ai/glm-5.3-flashx
