@@ -10,7 +10,7 @@ MAI Transcribe 2.5 is Microsoft's multilingual speech-to-text model. It transcri
 
 - Depends on parameters (`params.audio`, `usage.duration`).
 
-Formula: `Math.ceil(usage.duration ?? media_duration(params.audio) ?? 60.0) * 0.10 / 3600.0`
+Formula: `Math.ceil(usage.duration ?? ((output.duration_ms ?? -1.0) >= 0.0 ? output.duration_ms / 1000.0 : (media_duration(params.audio) ?? 60.0))) * 0.10 / 3600.0`
 
 ## Call it
 

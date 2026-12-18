@@ -147,7 +147,7 @@
   "pricing": {
     "currency": "USD",
     "model": "formula",
-    "formula": "Math.ceil(usage.duration ?? media_duration(params.audio) ?? 60.0) * 0.10 / 3600.0",
+    "formula": "Math.ceil(usage.duration ?? ((output.duration_ms ?? -1.0) >= 0.0 ? output.duration_ms / 1000.0 : (media_duration(params.audio) ?? 60.0))) * 0.10 / 3600.0",
     "formula_variables": [
       "params.audio",
       "usage.duration"
