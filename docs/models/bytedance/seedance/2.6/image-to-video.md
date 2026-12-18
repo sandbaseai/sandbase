@@ -2,7 +2,7 @@
 
 `bytedance/seedance/2.6/image-to-video` · video generation model · Bytedance · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $1.52 to $7.6 per run, depending on parameters · **Modes:** async
+**Price:** from $1.52 to $12.16 per run, depending on parameters · **Modes:** async
 
 ByteDance's Seedance 2.6 image-to-video model animates a first frame, with an optional last frame, into a native clip of 4 to 30 seconds at 720p, 1080p, or 4K with native audio.
 
@@ -14,14 +14,19 @@ ByteDance's Seedance 2.6 image-to-video model animates a first frame, with an op
 |---|---|
 | duration=4, resolution="720p" | 1.52 * |
 | duration=4, resolution="1080p" | 3.8 * |
+| duration=4, resolution="4k" | 6.08 * |
 | duration=5, resolution="720p" | 1.9 * |
 | duration=5, resolution="1080p" | 4.75 * |
+| duration=5, resolution="4k" | 7.6 * |
 | duration=6, resolution="720p" | 2.28 * |
 | duration=6, resolution="1080p" | 5.7 * |
+| duration=6, resolution="4k" | 9.12 * |
 | duration=7, resolution="720p" | 2.66 * |
 | duration=7, resolution="1080p" | 6.65 * |
+| duration=7, resolution="4k" | 10.64 * |
 | duration=8, resolution="720p" | 3.04 * |
 | duration=8, resolution="1080p" | 7.6 * |
+| duration=8, resolution="4k" | 12.16 * |
 
 \* estimate: assumes output duration equals requested duration.
 
@@ -93,7 +98,7 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 | `prompt` | string | yes | The text prompt to generate a video from. default `"Create a 360-degree orbiting camera shot based on this photo."` |
 | `duration` | enum |  | Output duration in seconds (4-30), or `auto` to let the model pick a length from the prompt and inputs. `auto` is pre-authorized at 30 seconds and billed on the actual output length. one of: `auto`, `4`, `5`, `6`, `7`, `8`, `9`, `10`, `11`, `12`, `13`, `14` …; default `5` |
 | `end_image` | string |  | Optional ending image (last frame), as a file or URL.  |
-| `resolution` | string |  | The resolution of the video to generate. 4K renders more slowly and has a lower concurrency limit. one of: `720p`, `1080p`; default `"720p"` |
+| `resolution` | string |  | The resolution of the video to generate. 4K renders more slowly and has a lower concurrency limit. one of: `720p`, `1080p`, `4k`; default `"720p"` |
 | `generate_audio` | boolean |  | Whether to generate synchronized audio (voice, SFX, BGM) for the video. default `true` |
 
 ## Details

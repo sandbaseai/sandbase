@@ -126,7 +126,8 @@
       "resolution": {
         "enum": [
           "720p",
-          "1080p"
+          "1080p",
+          "4k"
         ],
         "type": "string",
         "title": "Resolution",

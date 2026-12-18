@@ -18,7 +18,7 @@ Base URL: https://api.sandbase.ai. Auth: `Authorization: Bearer $SANDBASE_API_KE
 - [Agents with the OpenAI SDK](https://raw.githubusercontent.com/sandbaseai/sandbase/main/examples/agents/python/openai_agents.py)
 
 ## Top platforms
-- Douyin, TikTok, DataForSEO, Instagram, Alibaba, Particle, Google, Xiaohongshu, Weibo, Polymarket, KwaiVGI, OpenAI, YouTube, Zhihu, Bytedance, Bilibili, PixVerse, Meshy, Kuaishou, Ahrefs, LinkedIn, Influencers.club, ScrapeCreators, FRED, Reddit, MiniMax, Fiscal.ai, X (Twitter), Tripo3D, Facebook, FDA, GitHub, SEC EDGAR, Similarweb, Stability AI, xAI, BFL, Tencent, Mureka, Midjourney
+- Douyin, TikTok, DataForSEO, Instagram, Alibaba, Particle, Google, Xiaohongshu, Weibo, Polymarket, KwaiVGI, OpenAI, YouTube, Zhihu, Bilibili, PixVerse, Bytedance, Meshy, Kuaishou, Ahrefs, LinkedIn, Influencers.club, ScrapeCreators, FRED, Reddit, MiniMax, Fiscal.ai, X (Twitter), Tripo3D, Facebook, FDA, GitHub, SEC EDGAR, Similarweb, Stability AI, xAI, BFL, Tencent, Mureka, Midjourney
 
 ## Optional
 - [SandBase CLI / MCP for coding agents](https://github.com/sandbaseai/cli)

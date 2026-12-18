@@ -18,9 +18,9 @@
 | [OpenAI](openai.md) | 56 | LLM, audio model, embedding model, image generation model |
 | [YouTube](youtube.md) | 54 | data API |
 | [Zhihu](zhihu.md) | 51 | data API |
-| [Bytedance](bytedance.md) | 47 | LLM, audio model, image generation model, video generation model |
 | [Bilibili](bilibili.md) | 46 | data API |
 | [PixVerse](pixverse.md) | 46 | video generation model |
+| [Bytedance](bytedance.md) | 44 | LLM, audio model, image generation model, video generation model |
 | [Meshy](meshy.md) | 43 | image generation model |
 | [Kuaishou](kuaishou.md) | 40 | data API |
 | [Ahrefs](ahrefs.md) | 38 | data API |

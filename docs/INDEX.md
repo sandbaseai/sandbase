@@ -1,13 +1,13 @@
 # SandBase capability index
 
-3956 capabilities · generated 2026-12-18T12:26:13Z
+3953 capabilities · generated 2026-12-18T16:22:26Z
 
 - [api](#api) (3079)
 - [audio](#audio) (165)
 - [embedding](#embedding) (2)
 - [image](#image) (263)
 - [llm](#llm) (140)
-- [video](#video) (307)
+- [video](#video) (304)
 
 ## api
 
@@ -3768,12 +3768,9 @@
 | [`bytedance/seedance/2.5/image-to-video`](models/bytedance/seedance/2.5/image-to-video.md) | 0.72–11.52 | async | ByteDance's next-generation image-to-video model, animating a single still into a native clip up to 30 seconds at 720p… |
 | [`bytedance/seedance/2.5/reference-to-video`](models/bytedance/seedance/2.5/reference-to-video.md) | ~1.8 | async | ByteDance's next-generation reference-to-video model, generating video from multimodal references (images, videos,… |
 | [`bytedance/seedance/2.5/text-to-video`](models/bytedance/seedance/2.5/text-to-video.md) | 0.72–11.52 | async | ByteDance's next-generation text-to-video model, generating native single-shot clips up to 30 seconds at 720p with… |
-| [`bytedance/seedance/2.6/flash/image-to-video`](models/bytedance/seedance/2.6/flash/image-to-video.md) | 1–2 | async | ByteDance's Seedance 2.6 Flash, the faster and lower-cost tier of Seedance 2.6, image-to-video model animates a first… |
-| [`bytedance/seedance/2.6/flash/reference-to-video`](models/bytedance/seedance/2.6/flash/reference-to-video.md) | ~1.25 | async | ByteDance's Seedance 2.6 Flash, the faster and lower-cost tier of Seedance 2.6, reference-to-video model generates 4… |
-| [`bytedance/seedance/2.6/flash/text-to-video`](models/bytedance/seedance/2.6/flash/text-to-video.md) | 1–2 | async | ByteDance's Seedance 2.6 Flash, the faster and lower-cost tier of Seedance 2.6, text-to-video model generates native… |
-| [`bytedance/seedance/2.6/image-to-video`](models/bytedance/seedance/2.6/image-to-video.md) | 1.52–7.6 | async | ByteDance's Seedance 2.6 image-to-video model animates a first frame, with an optional last frame, into a native clip… |
+| [`bytedance/seedance/2.6/image-to-video`](models/bytedance/seedance/2.6/image-to-video.md) | 1.52–12.16 | async | ByteDance's Seedance 2.6 image-to-video model animates a first frame, with an optional last frame, into a native clip… |
 | [`bytedance/seedance/2.6/reference-to-video`](models/bytedance/seedance/2.6/reference-to-video.md) | ~1.9 | async | ByteDance's Seedance 2.6 reference-to-video model generates 4 to 30 seconds of 720p, 1080p, or 4K video from reference… |
-| [`bytedance/seedance/2.6/text-to-video`](models/bytedance/seedance/2.6/text-to-video.md) | 1.52–7.6 | async | ByteDance's Seedance 2.6 text-to-video model generates native clips of 4 to 30 seconds at 720p, 1080p, or 4K with… |
+| [`bytedance/seedance/2.6/text-to-video`](models/bytedance/seedance/2.6/text-to-video.md) | 1.52–12.16 | async | ByteDance's Seedance 2.6 text-to-video model generates native clips of 4 to 30 seconds at 720p, 1080p, or 4K with… |
 | [`bytedance/seedvr/upscale/video`](models/bytedance/seedvr/upscale/video.md) | ~0.31104 | async | SeedVR2 Video Upscale by ByteDance restores and enlarges a video by a factor (1× to 10×, default 2×) or to a target… |
 | [`bytedance/upscaler/video`](models/bytedance/upscaler/video.md) | ~0.036 | async | Bytedance Video Upscaler upscales videos to 4K resolution with AI-powered enhancement. Supports multiple quality tiers… |
 | [`clarityai/crystal-video-upscaler`](models/clarityai/crystal-video-upscaler.md) | ~1.037 | async | Crystal Video Upscaler by ClarityAI enlarges an input video by a chosen scale factor (default 2×), as long as the… |

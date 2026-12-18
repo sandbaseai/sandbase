@@ -63,6 +63,7 @@ run, err := c.Run(ctx, "microsoft/mai-transcribe-2.5", sandbase.Params{
 | `language` | string |  | ISO-639-1 language code. Omit to detect the language automatically.  |
 | `timestamps` | string |  | Timing detail in the result: none, per segment, or per word (adds start and duration to every word). one of: `none`, `segment`, `word`; default `"none"` |
 | `transcribe_style` | string |  | verbatim keeps filler words and false starts; clean removes them for readable text. one of: `verbatim`, `clean`; default `"verbatim"` |
+| `profanity_filter_mode` | string |  | How profanity appears in the transcript: None keeps the words, Masked replaces them with asterisks, Removed drops them, Tags wraps them in profanity tags. Omit to use the model default (Masked). one of: `None`, `Masked`, `Removed`, `Tags` |
 
 ## Details
 
@@ -78,6 +79,7 @@ MAI Transcribe 2.5 is Microsoft's multilingual speech-to-text model. It transcri
 | `timestamps` | `none`, `segment`, `word` | `none` | `word` adds start and duration to every word. |
 | `transcribe_style` | `verbatim`, `clean` | `verbatim` | `clean` removes filler words and false starts. |
 | `keywords` | array of strings | — | Terms to bias recognition toward, up to 10,000. |
+| `profanity_filter_mode` | `None`, `Masked`, `Removed`, `Tags` | `Masked` | `None` keeps profanity as spoken. |
 
 ### Output
 
@@ -85,7 +87,7 @@ Each result has `text` (the full transcript), `duration_ms`, and `phrases`. A ph
 
 ### OpenAI-compatible endpoint
 
-`POST /v1/audio/transcriptions` accepts the OpenAI form: `file` (upload) or `file_url`, `model`, `language`, `response_format` (`json`, `text`, `verbose_json`, `diarized_json`), and `timestamp_granularities[]` (`word`, `segment`). Extra fields: `diarize`, `transcribe_style`, `keywords[]`.
+`POST /v1/audio/transcriptions` accepts the OpenAI form: `file` (upload) or `file_url`, `model`, `language`, `response_format` (`json`, `text`, `verbose_json`, `diarized_json`), and `timestamp_granularities[]` (`word`, `segment`). Extra fields: `diarize`, `transcribe_style`, `keywords[]`, `profanity_filter_mode`. Azure options can also be nested as `provider={"options":{"azure":{"diarization":{"enabled":true},"profanityFilterMode":"None"}}}` or `provider_options={"azure":{...}}`; only `diarization.enabled` and `profanityFilterMode` are accepted there, and a value that conflicts with the top-level field returns 400.
 
 ```bash
 curl https://api.sandbase.ai/v1/audio/transcriptions \
@@ -106,6 +108,8 @@ Limits on this endpoint:
 - Uploaded audio is streamed to the model and not stored, so the run cannot be replayed later.
 - `prompt` and `temperature` are accepted and ignored: MAI Transcribe has no prompt or temperature setting. Use `keywords[]` to steer recognition of names and terms.
 - Only `microsoft/mai-transcribe-2.5` is available here.
+
+On `/v1/run`, `audio` also accepts an inline `data:audio/...;base64,` URI up to 100 MB.
 
 ### Billing
 

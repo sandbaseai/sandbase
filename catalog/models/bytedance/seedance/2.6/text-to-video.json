@@ -78,7 +78,8 @@
       "resolution": {
         "enum": [
           "720p",
-          "1080p"
+          "1080p",
+          "4k"
         ],
         "type": "string",
         "title": "Resolution",
@@ -190,6 +191,14 @@
       },
       {
         "params": {
+          "duration": 4,
+          "resolution": "4k"
+        },
+        "usd": 6.08,
+        "estimate": "assumes output duration equals requested duration"
+      },
+      {
+        "params": {
           "duration": 5,
           "resolution": "720p"
         },
@@ -202,6 +211,14 @@
           "resolution": "1080p"
         },
         "usd": 4.75,
+        "estimate": "assumes output duration equals requested duration"
+      },
+      {
+        "params": {
+          "duration": 5,
+          "resolution": "4k"
+        },
+        "usd": 7.6,
         "estimate": "assumes output duration equals requested duration"
       },
       {
@@ -222,6 +239,14 @@
       },
       {
         "params": {
+          "duration": 6,
+          "resolution": "4k"
+        },
+        "usd": 9.12,
+        "estimate": "assumes output duration equals requested duration"
+      },
+      {
+        "params": {
           "duration": 7,
           "resolution": "720p"
         },
@@ -238,6 +263,14 @@
       },
       {
         "params": {
+          "duration": 7,
+          "resolution": "4k"
+        },
+        "usd": 10.64,
+        "estimate": "assumes output duration equals requested duration"
+      },
+      {
+        "params": {
           "duration": 8,
           "resolution": "720p"
         },
@@ -250,6 +283,14 @@
           "resolution": "1080p"
         },
         "usd": 7.6,
+        "estimate": "assumes output duration equals requested duration"
+      },
+      {
+        "params": {
+          "duration": 8,
+          "resolution": "4k"
+        },
+        "usd": 12.16,
         "estimate": "assumes output duration equals requested duration"
       }
     ]

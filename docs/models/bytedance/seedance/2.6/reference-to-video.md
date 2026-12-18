@@ -83,7 +83,7 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 | `videos` | array |  | Reference videos to guide video generation, as files or URLs. Up to 10 MP4 or MOV files, 2-30 seconds each; combined duration must not exceed 30 seconds. A video to edit must be 4-30 seconds.  |
 | `duration` | enum |  | Output duration in seconds (4-30), or `auto` to let the model pick a length from the prompt and inputs. `auto` is pre-authorized at 30 seconds and billed on the actual output length. When a reference video is edited or… one of: `auto`, `4`, `5`, `6`, `7`, `8`, `9`, `10`, `11`, `12`, `13`, `14` …; default `5` |
 | `task_type` | string |  | `reference` generates a new video from the references, `edit` edits a reference video (replace subjects, add or remove objects, repaint), `extend` extends a reference video forward or backward, `auto` (or omitted) lets… one of: `auto`, `reference`, `edit`, `extend` |
-| `resolution` | string |  | The resolution of the video to generate. 4K renders more slowly and has a lower concurrency limit. one of: `720p`, `1080p`; default `"720p"` |
+| `resolution` | string |  | The resolution of the video to generate. 4K renders more slowly and has a lower concurrency limit. one of: `720p`, `1080p`, `4k`; default `"720p"` |
 | `aspect_ratio` | string |  | Output aspect ratio. Omit to let the model choose from the prompt and reference inputs. one of: `16:9`, `9:16`, `1:1`, `4:3`, `3:4`, `21:9`, `adaptive` |
 | `generate_audio` | boolean |  | Whether to generate synchronized audio (voice, SFX, BGM) for the video. default `true` |
 
