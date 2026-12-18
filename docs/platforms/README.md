@@ -18,9 +18,9 @@
 | [OpenAI](openai.md) | 56 | LLM, audio model, embedding model, image generation model |
 | [YouTube](youtube.md) | 54 | data API |
 | [Zhihu](zhihu.md) | 51 | data API |
+| [Bytedance](bytedance.md) | 47 | LLM, audio model, image generation model, video generation model |
 | [Bilibili](bilibili.md) | 46 | data API |
 | [PixVerse](pixverse.md) | 46 | video generation model |
-| [Bytedance](bytedance.md) | 43 | LLM, audio model, image generation model, video generation model |
 | [Meshy](meshy.md) | 43 | image generation model |
 | [Kuaishou](kuaishou.md) | 40 | data API |
 | [Ahrefs](ahrefs.md) | 38 | data API |
@@ -70,6 +70,7 @@
 | [MarketBeat](marketbeat.md) | 13 | data API |
 | [XE](xe.md) | 13 | data API |
 | [Best Buy](best-buy.md) | 12 | data API |
+| [DeepSeek](deepseek.md) | 12 | LLM |
 | [Epic Games Store](epic-games-store.md) | 12 | data API |
 | [H&M](h-m.md) | 12 | data API |
 | [Hyperliquid](hyperliquid.md) | 12 | data API |
@@ -80,7 +81,6 @@
 | [Baidu](baidu.md) | 11 | data API |
 | [Benzinga](benzinga.md) | 11 | data API |
 | [Channel3](channel3.md) | 11 | data API |
-| [DeepSeek](deepseek.md) | 11 | LLM |
 | [Eastmoney](eastmoney.md) | 11 | data API |
 | [World Bank](world-bank.md) | 11 | data API |
 | [Brave](brave.md) | 10 | data API |

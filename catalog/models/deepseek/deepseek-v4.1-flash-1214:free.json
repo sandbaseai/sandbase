@@ -1,0 +1,43 @@
+{
+  "name": "deepseek/deepseek-v4.1-flash-1214:free",
+  "display_name": "DeepSeek: DeepSeek V4.1 Flash 1214 (free)",
+  "type": "llm",
+  "vendor": "DeepSeek",
+  "vendor_slug": "deepseek",
+  "description": "DeepSeek V4.1 Flash 1214 is the December 14, 2026 checkpoint of DeepSeek V4.1 Flash, keeping the same 552B-parameter mixture-of-experts Causal Encoder-Decoder architecture and native visual understanding. It is tuned for coding agents and computer use: it can call independent tools in parallel within one turn, and DeepSeek reports large gains over the October 1017 checkpoint on agentic benchmarks such as Terminal-Bench. Use this model to pin the 1214 version.",
+  "tags": [
+    "chat",
+    "vision",
+    "reasoning",
+    "structured_output",
+    "function_calling"
+  ],
+  "capabilities": [
+    "chat",
+    "vision",
+    "reasoning",
+    "structured_output",
+    "function_calling"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "chat_completions": "POST /v1/chat/completions",
+    "responses": "POST /v1/responses",
+    "messages": "POST /v1/messages"
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_token",
+    "per_million_tokens": {
+      "input": 0,
+      "output": 0
+    }
+  },
+  "page_url": "https://www.sandbase.ai/model/deepseek/deepseek-v4.1-flash-1214:free",
+  "published_at": "2026-12-18T04:13:45Z",
+  "created_at": "2026-12-18T04:15:08.253Z",
+  "context_length": 1048576
+}

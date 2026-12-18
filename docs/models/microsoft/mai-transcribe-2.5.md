@@ -10,7 +10,7 @@ MAI Transcribe 2.5 is Microsoft's multilingual speech-to-text model. It transcri
 
 - Depends on parameters (`params.audio`, `usage.duration`).
 
-Formula: `Math.max(1.0, Math.ceil((usage.duration ?? media_duration(params.audio) ?? 18000.0) / 60.0)) * 0.001667`
+Formula: `Math.ceil(usage.duration ?? media_duration(params.audio) ?? 60.0) * 0.10 / 3600.0`
 
 ## Call it
 
@@ -57,28 +57,71 @@ run, err := c.Run(ctx, "microsoft/mai-transcribe-2.5", sandbase.Params{
 
 | name | type | required | description |
 |---|---|---|---|
-| `audio` | string | yes | URL of the audio file to transcribe (WAV, MP3, FLAC, or OGG).  |
+| `audio` | string | yes | URL of the audio file to transcribe (WAV, MP3, FLAC, or Ogg-Opus; up to 2 hours and 250 MB).  |
 | `diarize` | boolean |  | Label which speaker said each part of the transcript. default `false` |
+| `keywords` | array |  | Words or phrases to bias recognition toward, such as product names, people, or domain terms. Up to 10,000.  |
 | `language` | string |  | ISO-639-1 language code. Omit to detect the language automatically.  |
+| `timestamps` | string |  | Timing detail in the result: none, per segment, or per word (adds start and duration to every word). one of: `none`, `segment`, `word`; default `"none"` |
+| `transcribe_style` | string |  | verbatim keeps filler words and false starts; clean removes them for readable text. one of: `verbatim`, `clean`; default `"verbatim"` |
 
 ## Details
 
-MAI Transcribe 2.5 is Microsoft's multilingual speech-to-text model. It transcribes 65 languages, detects the language automatically, handles speech that switches between languages, and can label speakers.
+MAI Transcribe 2.5 is Microsoft's multilingual speech-to-text model. It transcribes 65 languages, detects the language automatically, handles speech that switches between languages, and can label speakers and time every word.
+
 ### Fields
+
 | Field | Type | Default | Notes |
 |---|---|---|---|
-| `audio` | audio URL, required | — | WAV, MP3, FLAC, or OGG. Up to 25 MB. |
+| `audio` | audio URL, required | — | WAV, MP3, FLAC, or Ogg-Opus. Up to 2 hours and 250 MB. |
 | `language` | string | — | ISO-639-1 code such as `en` or `zh`. Omit to detect. |
 | `diarize` | boolean | false | Label who is speaking. |
+| `timestamps` | `none`, `segment`, `word` | `none` | `word` adds start and duration to every word. |
+| `transcribe_style` | `verbatim`, `clean` | `verbatim` | `clean` removes filler words and false starts. |
+| `keywords` | array of strings | — | Terms to bias recognition toward, up to 10,000. |
+
+### Output
+
+Each result has `text` (the full transcript), `duration_ms`, and `phrases`. A phrase has `text`, `offsetMilliseconds`, `durationMilliseconds`, `locale`, and `confidence`; `speaker` when `diarize` is on; and `words` when `timestamps` is `word`.
+
+### OpenAI-compatible endpoint
+
+`POST /v1/audio/transcriptions` accepts the OpenAI form: `file` (upload) or `file_url`, `model`, `language`, `response_format` (`json`, `text`, `verbose_json`, `diarized_json`), and `timestamp_granularities[]` (`word`, `segment`). Extra fields: `diarize`, `transcribe_style`, `keywords[]`.
+
+```bash
+curl https://api.sandbase.ai/v1/audio/transcriptions \
+  -H "Authorization: Bearer $SANDBASE_API_KEY" \
+  -F model=microsoft/mai-transcribe-2.5 \
+  -F file=@call.mp3 \
+  -F response_format=verbose_json \
+  -F "timestamp_granularities[]=word" \
+  -F "timestamp_granularities[]=segment" \
+  -F diarize=true
+```
+
+`verbose_json` returns `language`, `duration` (seconds), `segments` (`id`, `start`, `end`, `text`, plus `speaker` when diarized), and `words` (`word`, `start`, `end`). `diarized_json` labels speakers `A`, `B`, and so on. `srt`, `vtt`, and streaming are not supported.
+
+Limits on this endpoint:
+
+- `file` uploads are up to 100 MB. Send larger audio (up to 250 MB and 2 hours) with `file_url`.
+- Uploaded audio is streamed to the model and not stored, so the run cannot be replayed later.
+- `prompt` and `temperature` are accepted and ignored: MAI Transcribe has no prompt or temperature setting. Use `keywords[]` to steer recognition of names and terms.
+- Only `microsoft/mai-transcribe-2.5` is available here.
+
 ### Billing
-$0.001667 per started minute of audio ($0.10 per hour), minimum 1 minute. The final charge uses the measured audio length.
+
+$0.10 per hour of audio, billed per second (rounded up to the next second). The charge uses the audio length reported by the model.
+
 | Audio | Price |
 |---|---|
+| 30 s | $0.000833 |
 | 1 min | $0.001667 |
 | 10 min | $0.01667 |
 | 60 min | $0.10 |
-Failed runs are not charged.
+
+Diarization, word timestamps, and keywords do not change the price. Failed runs are not charged.
+
 ### Also on SandBase
+
 Related: `elevenlabs/scribe-v2`, `microsoft/mai-image-2.7`.
 
 ---

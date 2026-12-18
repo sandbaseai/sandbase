@@ -442,9 +442,15 @@ bytedance/seedance/2.0/text-to-video,video,Bytedance,formula,,,,0.48,9.6,,async,
 bytedance/seedance/2.5/flash/image-to-video,video,Bytedance,formula,,,,0.48,1.92,,async,POST /v1/run
 bytedance/seedance/2.5/flash/reference-to-video,video,Bytedance,formula,,,,1.2,1.2,,async,POST /v1/run
 bytedance/seedance/2.5/flash/text-to-video,video,Bytedance,formula,,,,0.48,1.92,,async,POST /v1/run
-bytedance/seedance/2.5/image-to-video,video,Bytedance,formula,,,,0.72,7.2,,async,POST /v1/run
+bytedance/seedance/2.5/image-to-video,video,Bytedance,formula,,,,0.72,11.52,,async,POST /v1/run
 bytedance/seedance/2.5/reference-to-video,video,Bytedance,formula,,,,1.8,1.8,,async,POST /v1/run
-bytedance/seedance/2.5/text-to-video,video,Bytedance,formula,,,,0.72,7.2,,async,POST /v1/run
+bytedance/seedance/2.5/text-to-video,video,Bytedance,formula,,,,0.72,11.52,,async,POST /v1/run
+bytedance/seedance/2.6/flash/image-to-video,video,Bytedance,formula,,,,1,2,,async,POST /v1/run
+bytedance/seedance/2.6/flash/reference-to-video,video,Bytedance,formula,,,,1.25,1.25,,async,POST /v1/run
+bytedance/seedance/2.6/flash/text-to-video,video,Bytedance,formula,,,,1,2,,async,POST /v1/run
+bytedance/seedance/2.6/image-to-video,video,Bytedance,formula,,,,1.52,7.6,,async,POST /v1/run
+bytedance/seedance/2.6/reference-to-video,video,Bytedance,formula,,,,1.9,1.9,,async,POST /v1/run
+bytedance/seedance/2.6/text-to-video,video,Bytedance,formula,,,,1.52,7.6,,async,POST /v1/run
 bytedance/seedream/4.5,image,Bytedance,per_call,0.04,,,,,,async,POST /v1/run
 bytedance/seedream/4.5/edit,image,Bytedance,per_call,0.04,,,,,,async,POST /v1/run
 bytedance/seedream/5.0/flash,image,Bytedance,per_call,0.018,,,,,,async,POST /v1/run
@@ -767,6 +773,7 @@ deepseek/deepseek-v4-pro,llm,DeepSeek,per_token,,1.32,3.96,,,,sync,POST /v1/chat
 deepseek/deepseek-v4-pro-0813,llm,DeepSeek,per_token,,1.32,3.96,,,,sync,POST /v1/chat/completions
 deepseek/deepseek-v4.1-flash,llm,DeepSeek,per_token,,0.3,1.2,,,,sync,POST /v1/chat/completions
 deepseek/deepseek-v4.1-flash-1214,llm,DeepSeek,per_token,,0.3,1.2,,,,sync,POST /v1/chat/completions
+deepseek/deepseek-v4.1-flash-1214:free,llm,DeepSeek,per_token,,0,0,,,,sync,POST /v1/chat/completions
 deepseek/deepseek-v4.1-flash-economy,llm,DeepSeek,per_token,,0.3,1.2,,,,sync,POST /v1/chat/completions
 deepseek/deepseek-v4.1-flash:free,llm,DeepSeek,per_token,,0,0,,,,sync,POST /v1/chat/completions
 delaware-corps/entity,api,Delaware Division of Corporations,formula,,,,0.01,0.01,,sync,POST /v1/run

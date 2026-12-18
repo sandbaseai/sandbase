@@ -72,7 +72,7 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 | `draft_id` | string |  | Draft mode step 2: the `outputs[0].draft_id` of a succeeded draft from this same model (created with `draft: true` in the last 7 days). Renders the same shot at 1080p, billed at the 1080p rate for the actual output…  |
 | `duration` | enum |  | Output duration in seconds (4-30), or `auto` to let the model pick a length from the prompt and inputs. `auto` is pre-authorized at 30 seconds and billed on the actual output length. When a reference video is edited or… one of: `auto`, `4`, `5`, `6`, `7`, `8`, `9`, `10`, `11`, `12`, `13`, `14` …; default `5` |
 | `task_type` | string |  | `reference` generates a new video from the references, `edit` edits a reference video (replace subjects, add or remove objects, repaint), `extend` extends a reference video forward or backward, `auto` (or omitted) lets… one of: `auto`, `reference`, `edit`, `extend` |
-| `resolution` | string |  | The resolution of the video to generate. one of: `480p`, `720p`, `1080p`; default `"720p"` |
+| `resolution` | string |  | The resolution of the video to generate. one of: `480p`, `720p`, `1080p`, `4k`; default `"720p"` |
 | `aspect_ratio` | string |  | Output aspect ratio. Omit to let the model choose from the prompt and reference inputs. one of: `16:9`, `9:16`, `1:1`, `4:3`, `3:4`, `21:9`, `adaptive` |
 | `generate_audio` | boolean |  | Whether to generate synchronized audio (voice, SFX, BGM) for the video. default `true` |
 
@@ -90,20 +90,20 @@ Seedance 2.5 reference-to-video: combine reference images, up to 10 reference vi
 | `audios` | audio URL[] | — | Reference audio, Audio 1, Audio 2, … |
 | `duration` | `auto` / 4 / 5 / 6 / 7 / 8 / 9 / 10 / 11 / 12 / 13 / 14 / 15 / 16 / 17 / 18 / 19 / 20 / 21 / 22 / 23 / 24 / 25 / 26 / 27 / 28 / 29 / 30 | 5 | Output length in seconds (4–30), or `auto` to let the model choose. |
 | `aspect_ratio` | `16:9` / `9:16` / `1:1` / `4:3` / `3:4` / `21:9` | — | Output frame shape. |
-| `resolution` | `480p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |
+| `resolution` | `480p` / `720p` / `1080p` / `4k` | `720p` | Sets the per-second rate. |
 | `generate_audio` | boolean | true | Native dialogue, music, and effects. Same price on or off. |
 | `seed` | integer -1–4294967295 | random | Fix it to compare prompt changes; `-1` is random. |
 
 ### Billing
 
-Without reference videos you pay for output seconds: $0.18 at 480p, $0.36 at 720p, $0.90 at 1080p. With reference videos, the input video seconds (at least 2) are added to the output length and billed at a lower rate: $0.11 at 480p, $0.22 at 720p, $0.55 at 1080p. With `duration: "auto"` the quote assumes 30 seconds and the final charge uses the generated length.
+Without reference videos you pay for output seconds: $0.18 at 480p, $0.36 at 720p, $0.90 at 1080p, $1.44 at 4K. With reference videos, the input video seconds (at least 2) are added to the output length and billed at a lower rate: $0.11 at 480p, $0.22 at 720p, $0.55 at 1080p, $0.89 at 4K. With `duration: "auto"` the quote assumes 30 seconds and the final charge uses the generated length.
 
-| Output | 480p | 720p | 1080p |
-|---|---|---|---|
-| 5s, images only | $0.90 | $1.80 | $4.50 |
-| 10s, images only | $1.80 | $3.60 | $9.00 |
-| 5s + 5s reference video | $1.10 | $2.20 | $5.50 |
-| 10s + 10s reference video | $2.20 | $4.40 | $11.00 |
+| Output | 480p | 720p | 1080p | 4K |
+|---|---|---|---|---|
+| 5s, images only | $0.90 | $1.80 | $4.50 | $7.20 |
+| 10s, images only | $1.80 | $3.60 | $9.00 | $14.40 |
+| 5s + 5s reference video | $1.10 | $2.20 | $5.50 | $8.90 |
+| 10s + 10s reference video | $2.20 | $4.40 | $11.00 | $17.80 |
 
 Failed runs are not charged.
 

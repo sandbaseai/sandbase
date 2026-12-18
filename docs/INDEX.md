@@ -1,13 +1,13 @@
 # SandBase capability index
 
-3951 capabilities · generated 2026-12-18T04:23:12Z
+3956 capabilities · generated 2026-12-18T08:24:20Z
 
 - [api](#api) (3079)
 - [audio](#audio) (165)
 - [embedding](#embedding) (2)
 - [image](#image) (263)
-- [llm](#llm) (139)
-- [video](#video) (303)
+- [llm](#llm) (140)
+- [video](#video) (307)
 
 ## api
 
@@ -3584,6 +3584,7 @@
 | [`deepseek/deepseek-v4-pro-0813`](models/deepseek/deepseek-v4-pro-0813.md) | 1.32 / 3.96 per 1M tok | sync | DeepSeek V4 Pro 0813 is the pinned GA release of DeepSeek V4 Pro from August 2026, for workloads that need a fixed… |
 | [`deepseek/deepseek-v4.1-flash`](models/deepseek/deepseek-v4.1-flash.md) | 0.3 / 1.2 per 1M tok | sync | DeepSeek V4.1 Flash is the smallest model in DeepSeek's V4.1 architecture family, released in September 2026 with… |
 | [`deepseek/deepseek-v4.1-flash-1214`](models/deepseek/deepseek-v4.1-flash-1214.md) | 0.3 / 1.2 per 1M tok | sync | DeepSeek V4.1 Flash 1214 is the December 14, 2026 checkpoint of DeepSeek V4.1 Flash, keeping the same 552B-parameter… |
+| [`deepseek/deepseek-v4.1-flash-1214:free`](models/deepseek/deepseek-v4.1-flash-1214:free.md) | 0 / 0 per 1M tok | sync | DeepSeek V4.1 Flash 1214 is the December 14, 2026 checkpoint of DeepSeek V4.1 Flash, keeping the same 552B-parameter… |
 | [`deepseek/deepseek-v4.1-flash-economy`](models/deepseek/deepseek-v4.1-flash-economy.md) | 0.3 / 1.2 per 1M tok | sync | DeepSeek V4.1 Flash Economy is a lower-cost service tier of the October 17, 2026 snapshot of DeepSeek V4.1 Flash,… |
 | [`deepseek/deepseek-v4.1-flash:free`](models/deepseek/deepseek-v4.1-flash:free.md) | 0 / 0 per 1M tok | sync | DeepSeek V4.1 Flash is the smallest model in DeepSeek's V4.1 architecture family, released in September 2026 with… |
 | [`google/gemini-2.5-flash-lite`](models/google/gemini-2.5-flash-lite.md) | 0.1 / 0.4 per 1M tok | sync | Gemini 2.5 Flash-Lite is the lightweight tier of Google's Gemini 2.5 family, released in July 2025 and described by… |
@@ -3764,11 +3765,15 @@
 | [`bytedance/seedance/2.5/flash/image-to-video`](models/bytedance/seedance/2.5/flash/image-to-video.md) | 0.48–1.92 | async | ByteDance's Seedance 2.5 Flash image-to-video model, a faster and lower-cost tier of Seedance 2.5 that animates a… |
 | [`bytedance/seedance/2.5/flash/reference-to-video`](models/bytedance/seedance/2.5/flash/reference-to-video.md) | ~1.2 | async | ByteDance's Seedance 2.5 Flash reference-to-video model, a faster and lower-cost tier of Seedance 2.5 that generates… |
 | [`bytedance/seedance/2.5/flash/text-to-video`](models/bytedance/seedance/2.5/flash/text-to-video.md) | 0.48–1.92 | async | ByteDance's Seedance 2.5 Flash text-to-video model, a faster and lower-cost tier of Seedance 2.5 that generates native… |
-| [`bytedance/seedance/2.5/image-to-video`](models/bytedance/seedance/2.5/image-to-video.md) | 0.72–7.2 | async | ByteDance's next-generation image-to-video model, animating a single still into a native clip up to 30 seconds at 720p… |
+| [`bytedance/seedance/2.5/image-to-video`](models/bytedance/seedance/2.5/image-to-video.md) | 0.72–11.52 | async | ByteDance's next-generation image-to-video model, animating a single still into a native clip up to 30 seconds at 720p… |
 | [`bytedance/seedance/2.5/reference-to-video`](models/bytedance/seedance/2.5/reference-to-video.md) | ~1.8 | async | ByteDance's next-generation reference-to-video model, generating video from multimodal references (images, videos,… |
-| [`bytedance/seedance/2.5/text-to-video`](models/bytedance/seedance/2.5/text-to-video.md) | 0.72–7.2 | async | ByteDance's next-generation text-to-video model, generating native single-shot clips up to 30 seconds at 720p with… |
-| [`bytedance/seedance/2.6`](models/bytedance/seedance/2.6.md) | unknown | async | Seedance 2.6 is ByteDance's next Seedance video model, following Seedance 2.5, with stronger high-motion action and… |
-| [`bytedance/seedance/2.6/flash`](models/bytedance/seedance/2.6/flash.md) | unknown | async | Seedance 2.6 Flash is the faster, lower-cost tier of ByteDance's Seedance 2.6 video model. It is announced with… |
+| [`bytedance/seedance/2.5/text-to-video`](models/bytedance/seedance/2.5/text-to-video.md) | 0.72–11.52 | async | ByteDance's next-generation text-to-video model, generating native single-shot clips up to 30 seconds at 720p with… |
+| [`bytedance/seedance/2.6/flash/image-to-video`](models/bytedance/seedance/2.6/flash/image-to-video.md) | 1–2 | async | ByteDance's Seedance 2.6 Flash, the faster and lower-cost tier of Seedance 2.6, image-to-video model animates a first… |
+| [`bytedance/seedance/2.6/flash/reference-to-video`](models/bytedance/seedance/2.6/flash/reference-to-video.md) | ~1.25 | async | ByteDance's Seedance 2.6 Flash, the faster and lower-cost tier of Seedance 2.6, reference-to-video model generates 4… |
+| [`bytedance/seedance/2.6/flash/text-to-video`](models/bytedance/seedance/2.6/flash/text-to-video.md) | 1–2 | async | ByteDance's Seedance 2.6 Flash, the faster and lower-cost tier of Seedance 2.6, text-to-video model generates native… |
+| [`bytedance/seedance/2.6/image-to-video`](models/bytedance/seedance/2.6/image-to-video.md) | 1.52–7.6 | async | ByteDance's Seedance 2.6 image-to-video model animates a first frame, with an optional last frame, into a native clip… |
+| [`bytedance/seedance/2.6/reference-to-video`](models/bytedance/seedance/2.6/reference-to-video.md) | ~1.9 | async | ByteDance's Seedance 2.6 reference-to-video model generates 4 to 30 seconds of 720p, 1080p, or 4K video from reference… |
+| [`bytedance/seedance/2.6/text-to-video`](models/bytedance/seedance/2.6/text-to-video.md) | 1.52–7.6 | async | ByteDance's Seedance 2.6 text-to-video model generates native clips of 4 to 30 seconds at 720p, 1080p, or 4K with… |
 | [`bytedance/seedvr/upscale/video`](models/bytedance/seedvr/upscale/video.md) | ~0.31104 | async | SeedVR2 Video Upscale by ByteDance restores and enlarges a video by a factor (1× to 10×, default 2×) or to a target… |
 | [`bytedance/upscaler/video`](models/bytedance/upscaler/video.md) | ~0.036 | async | Bytedance Video Upscaler upscales videos to 4K resolution with AI-powered enhancement. Supports multiple quality tiers… |
 | [`clarityai/crystal-video-upscaler`](models/clarityai/crystal-video-upscaler.md) | ~1.037 | async | Crystal Video Upscaler by ClarityAI enlarges an input video by a chosen scale factor (default 2×), as long as the… |

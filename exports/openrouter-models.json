@@ -493,6 +493,18 @@
    }
   },
   {
+   "id": "deepseek/deepseek-v4.1-flash-1214:free",
+   "name": "DeepSeek: DeepSeek V4.1 Flash 1214 (free)",
+   "description": "DeepSeek V4.1 Flash 1214 is the December 14, 2026 checkpoint of DeepSeek V4.1 Flash, keeping the same 552B-parameter mixture-of-experts Causal Encoder-Decoder architecture and native visual understanding. It is tuned for coding agents and computer use: it can call independent tools in parallel within one turn, and DeepSeek reports large gains over the October 1017 checkpoint on agentic benchmarks such as Terminal-Bench. Use this model to pin the 1214 version.",
+   "context_length": 1048576,
+   "pricing": {
+    "prompt": "0",
+    "completion": "0",
+    "request": "0",
+    "image": "0"
+   }
+  },
+  {
    "id": "deepseek/deepseek-v4.1-flash-economy",
    "name": "DeepSeek: DeepSeek V4.1 Flash Economy",
    "description": "DeepSeek V4.1 Flash Economy is a lower-cost service tier of the October 17, 2026 snapshot of DeepSeek V4.1 Flash, served through Volcengine Ark. It keeps the 1M-token context window, image input and reasoning of the standard model, and suits cost-sensitive batch and agent workloads that can accept higher latency.",

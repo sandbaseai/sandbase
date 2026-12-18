@@ -1,14 +1,14 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-18T04:23:12Z",
+ "generated_at": "2026-12-18T08:24:20Z",
  "base_url": "https://api.sandbase.ai",
- "count": 3951,
+ "count": 3956,
  "counts_by_type": {
   "api": 3079,
-  "video": 303,
+  "video": 307,
   "image": 263,
   "audio": 165,
-  "llm": 139,
+  "llm": 140,
   "embedding": 2
  },
  "models": [
@@ -74052,6 +74052,32 @@
    "record": "catalog/models/deepseek/deepseek-v4.1-flash-1214.json"
   },
   {
+   "name": "deepseek/deepseek-v4.1-flash-1214:free",
+   "display_name": "DeepSeek: DeepSeek V4.1 Flash 1214 (free)",
+   "type": "llm",
+   "vendor": "DeepSeek",
+   "description": "DeepSeek V4.1 Flash 1214 is the December 14, 2026 checkpoint of DeepSeek V4.1 Flash, keeping the same 552B-parameter mixture-of-experts Causal Encoder-Decoder architecture and native visual understanding. It is tuned for coding agents and computer use: it can call independent…",
+   "tags": [
+    "chat",
+    "vision",
+    "reasoning",
+    "structured_output",
+    "function_calling"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/chat/completions",
+   "price": {
+    "model": "per_token",
+    "usd_per_million_tokens": {
+     "input": 0,
+     "output": 0
+    }
+   },
+   "record": "catalog/models/deepseek/deepseek-v4.1-flash-1214:free.json"
+  },
+  {
    "name": "deepseek/deepseek-v4.1-flash-economy",
    "display_name": "DeepSeek: DeepSeek V4.1 Flash Economy",
    "type": "llm",
@@ -78128,7 +78154,7 @@
    "price": {
     "model": "formula",
     "usd_from": 0.72,
-    "usd_to": 7.2
+    "usd_to": 11.52
    },
    "record": "catalog/models/bytedance/seedance/2.5/image-to-video.json"
   },
@@ -78167,55 +78193,127 @@
    "price": {
     "model": "formula",
     "usd_from": 0.72,
-    "usd_to": 7.2
+    "usd_to": 11.52
    },
    "record": "catalog/models/bytedance/seedance/2.5/text-to-video.json"
   },
   {
-   "name": "bytedance/seedance/2.6",
-   "display_name": "Seedance 2.6",
+   "name": "bytedance/seedance/2.6/flash/image-to-video",
+   "display_name": "Seedance 2.6 Flash Image to Video",
    "type": "video",
    "vendor": "Bytedance",
-   "description": "Seedance 2.6 is ByteDance's next Seedance video model, following Seedance 2.5, with stronger high-motion action and instruction following. It is announced with text-to-video, first/last-frame image-to-video, reference-to-video, video edit and video extend at 720p, 1080p and 4K…",
+   "description": "ByteDance's Seedance 2.6 Flash, the faster and lower-cost tier of Seedance 2.6, image-to-video model animates a first frame, with an optional last frame, into a native clip of 4 to 30 seconds at 720p or 1080p with native audio.",
    "tags": [
-    "text-to-video",
-    "image-to-video",
-    "reference-to-video",
-    "video-to-video",
-    "coming-soon"
+    "image-to-video"
    ],
    "modes": [
     "async"
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "unknown"
+    "model": "formula",
+    "usd_from": 1,
+    "usd_to": 2
    },
-   "status": "coming_soon",
-   "record": "catalog/models/bytedance/seedance/2.6.json"
+   "record": "catalog/models/bytedance/seedance/2.6/flash/image-to-video.json"
   },
   {
-   "name": "bytedance/seedance/2.6/flash",
-   "display_name": "Seedance 2.6 Flash",
+   "name": "bytedance/seedance/2.6/flash/reference-to-video",
+   "display_name": "Seedance 2.6 Flash Reference to Video",
    "type": "video",
    "vendor": "Bytedance",
-   "description": "Seedance 2.6 Flash is the faster, lower-cost tier of ByteDance's Seedance 2.6 video model. It is announced with text-to-video, first/last-frame image-to-video, reference-to-video, video edit and video extend at 720p and 1080p for 4-30 second clips. The public API and pricing…",
+   "description": "ByteDance's Seedance 2.6 Flash, the faster and lower-cost tier of Seedance 2.6, reference-to-video model generates 4 to 30 seconds of 720p or 1080p video from reference images, videos, and audio, and can edit or extend a reference clip.",
    "tags": [
-    "text-to-video",
-    "image-to-video",
-    "reference-to-video",
-    "video-to-video",
-    "coming-soon"
+    "reference-to-video"
    ],
    "modes": [
     "async"
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "unknown"
+    "model": "formula",
+    "usd_reference": 1.25
    },
-   "status": "coming_soon",
-   "record": "catalog/models/bytedance/seedance/2.6/flash.json"
+   "record": "catalog/models/bytedance/seedance/2.6/flash/reference-to-video.json"
+  },
+  {
+   "name": "bytedance/seedance/2.6/flash/text-to-video",
+   "display_name": "Seedance 2.6 Flash Text to Video",
+   "type": "video",
+   "vendor": "Bytedance",
+   "description": "ByteDance's Seedance 2.6 Flash, the faster and lower-cost tier of Seedance 2.6, text-to-video model generates native clips of 4 to 30 seconds at 720p or 1080p with steadier motion, stronger prompt following, native audio, and camera control.",
+   "tags": [
+    "text-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 1,
+    "usd_to": 2
+   },
+   "record": "catalog/models/bytedance/seedance/2.6/flash/text-to-video.json"
+  },
+  {
+   "name": "bytedance/seedance/2.6/image-to-video",
+   "display_name": "Seedance 2.6 Image to Video",
+   "type": "video",
+   "vendor": "Bytedance",
+   "description": "ByteDance's Seedance 2.6 image-to-video model animates a first frame, with an optional last frame, into a native clip of 4 to 30 seconds at 720p, 1080p, or 4K with native audio.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 1.52,
+    "usd_to": 7.6
+   },
+   "record": "catalog/models/bytedance/seedance/2.6/image-to-video.json"
+  },
+  {
+   "name": "bytedance/seedance/2.6/reference-to-video",
+   "display_name": "Seedance 2.6 Reference to Video",
+   "type": "video",
+   "vendor": "Bytedance",
+   "description": "ByteDance's Seedance 2.6 reference-to-video model generates 4 to 30 seconds of 720p, 1080p, or 4K video from reference images, videos, and audio, and can edit or extend a reference clip.",
+   "tags": [
+    "reference-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 1.9
+   },
+   "record": "catalog/models/bytedance/seedance/2.6/reference-to-video.json"
+  },
+  {
+   "name": "bytedance/seedance/2.6/text-to-video",
+   "display_name": "Seedance 2.6 Text to Video",
+   "type": "video",
+   "vendor": "Bytedance",
+   "description": "ByteDance's Seedance 2.6 text-to-video model generates native clips of 4 to 30 seconds at 720p, 1080p, or 4K with steadier motion, stronger prompt following, native audio, and camera control.",
+   "tags": [
+    "text-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 1.52,
+    "usd_to": 7.6
+   },
+   "record": "catalog/models/bytedance/seedance/2.6/text-to-video.json"
   },
   {
    "name": "bytedance/seedvr/upscale/video",
