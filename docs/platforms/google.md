@@ -1,6 +1,6 @@
-# Google models API: 102 endpoints with pricing and code examples
+# Google models API: 100 endpoints with pricing and code examples
 
-Call 102 Google models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 100 Google models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -41,9 +41,7 @@ Call 102 Google models through SandBase with one API key: no separate account, o
 | [`google/gemini-helium`](../models/google/gemini-helium.md) | Gemini Helium is Google's high-efficiency Gemini model and the successor to Gemini 4 Hydrogen, released on December 18, 2026. It accepts… | $1.5 input / $7.5 output per 1M tokens |
 | [`google/gemini-nano-banana-2.1`](../models/google/gemini-nano-banana-2.1.md) | Nano Banana 2.1 (Gemini Nano Banana 2.1) is Google's Flash-tier image generation and editing model, succeeding Nano Banana 2 and producing… | $1.5 input / $7.5 output per 1M tokens |
 | [`google/gemini-nano-banana-3`](../models/google/gemini-nano-banana-3.md) | Nano Banana 3 (Gemini Nano Banana 3) is Google's most precise image generation and editing model, producing images alongside text through… | $1.5 input / $7.5 output per 1M tokens |
-| [`google/gemini-omni-1.1-flash-preview`](../models/google/gemini-omni-1.1-flash-preview.md) | Gemini Omni 1.1 Flash Preview is Google's natively multimodal Omni model, served through the Gemini Interactions API… | $1.5 input / $9 output per 1M tokens |
 | [`google/gemini-omni-1.2-flash`](../models/google/gemini-omni-1.2-flash.md) | Gemini Omni 1.2 Flash is Google's natively multimodal Omni model, served through the Gemini Interactions API (/v1beta/interactions). It… | $1.5 input / $9 output per 1M tokens |
-| [`google/gemini-omni-flash-preview`](../models/google/gemini-omni-flash-preview.md) | Gemini Omni Flash Preview is Google's natively multimodal Omni model, served through the Gemini Interactions API (/v1beta/interactions).… | $1.5 input / $9 output per 1M tokens |
 | [`google/gemini-omni-flash/1.1/edit`](../models/google/gemini-omni-flash/1.1/edit.md) | Gemini Omni Flash 1.1 Edit by Google applies natural-language edits to an existing video of up to ten seconds, such as changing style,… | about $1.12 per call |
 | [`google/gemini-omni-flash/1.1/image-to-video`](../models/google/gemini-omni-flash/1.1/image-to-video.md) | Gemini Omni Flash 1.1 by Google - animate still images into dynamic videos with AI. Transform photos into cinematic clips with natural… | from $0.09 to $3 per run, depending on parameters |
 | [`google/gemini-omni-flash/1.1/reference-to-video`](../models/google/gemini-omni-flash/1.1/reference-to-video.md) | Gemini Omni Flash 1.1 Reference to Video by Google generates a short video with synchronized audio guided by up to ten reference images… | from $0.09 to $3 per run, depending on parameters |

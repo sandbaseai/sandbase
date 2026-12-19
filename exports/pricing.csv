@@ -1555,9 +1555,7 @@ google/gemini-decision-2,llm,Google,per_token,,0.1,0,,,,sync,POST /v1/chat/compl
 google/gemini-helium,llm,Google,per_token,,1.5,7.5,,,,sync,POST /v1/chat/completions
 google/gemini-nano-banana-2.1,llm,Google,per_token,,1.5,7.5,,,,sync,POST /v1/chat/completions
 google/gemini-nano-banana-3,llm,Google,per_token,,1.5,7.5,,,,sync,POST /v1/chat/completions
-google/gemini-omni-1.1-flash-preview,llm,Google,per_token,,1.5,9,,,,sync,POST /v1/chat/completions
 google/gemini-omni-1.2-flash,llm,Google,per_token,,1.5,9,,,,sync,POST /v1/chat/completions
-google/gemini-omni-flash-preview,llm,Google,per_token,,1.5,9,,,,sync,POST /v1/chat/completions
 google/gemini-omni-flash/1.1/edit,video,Google,formula,,,,1.12,1.12,,async,POST /v1/run
 google/gemini-omni-flash/1.1/image-to-video,video,Google,formula,,,,0.09,3,,async,POST /v1/run
 google/gemini-omni-flash/1.1/reference-to-video,video,Google,formula,,,,0.09,3,,async,POST /v1/run
@@ -3382,8 +3380,6 @@ twitter/web/user-post-tweet,api,Twitter,per_call,0.001,,,,,yes,sync,POST /v1/run
 twitter/web/user-profile,api,Twitter,per_call,0.001,,,,,yes,sync,POST /v1/run
 twitter/web/user-profiles-by-rest-ids,api,X (Twitter),per_call,0.001,,,,,,sync,POST /v1/run
 twitter/web/user-tweet-replies,api,Twitter,per_call,0.001,,,,,,sync,POST /v1/run
-typesafe/jev-1.13,llm,TypeSafe,per_token,,0.042,0,,,,sync,POST /v1/chat/completions
-typesafe/jev-1.14,llm,TypeSafe,per_token,,0.042,0,,,,sync,POST /v1/chat/completions
 un-comtrade/data-availability,api,UN Comtrade,formula,,,,0.01,0.01,,sync,POST /v1/run
 un-comtrade/dataset-metadata,api,UN Comtrade,formula,,,,0.01,0.01,,sync,POST /v1/run
 un-comtrade/mbs-series,api,UN Comtrade,formula,,,,0.01,0.01,,sync,POST /v1/run

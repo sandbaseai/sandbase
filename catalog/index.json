@@ -1,14 +1,14 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-19T04:22:13Z",
+ "generated_at": "2026-12-19T08:22:37Z",
  "base_url": "https://api.sandbase.ai",
- "count": 3937,
+ "count": 3933,
  "counts_by_type": {
   "api": 3058,
   "video": 304,
   "image": 265,
   "audio": 166,
-  "llm": 142,
+  "llm": 138,
   "embedding": 2
  },
  "models": [
@@ -74329,29 +74329,6 @@
    "record": "catalog/models/google/gemini-nano-banana-3.json"
   },
   {
-   "name": "google/gemini-omni-1.1-flash-preview",
-   "display_name": "Google: Gemini Omni 1.1 Flash Preview",
-   "type": "llm",
-   "vendor": "Google",
-   "description": "Gemini Omni 1.1 Flash Preview is Google's natively multimodal Omni model, served through the Gemini Interactions API (/v1beta/interactions). It accepts text, image, audio and video input and returns multimodal output, including video generation and editing.",
-   "tags": [
-    "chat",
-    "video_output"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/chat/completions",
-   "price": {
-    "model": "per_token",
-    "usd_per_million_tokens": {
-     "input": 1.5,
-     "output": 9
-    }
-   },
-   "record": "catalog/models/google/gemini-omni-1.1-flash-preview.json"
-  },
-  {
    "name": "google/gemini-omni-1.2-flash",
    "display_name": "Google: Gemini Omni 1.2 Flash",
    "type": "llm",
@@ -74373,29 +74350,6 @@
     }
    },
    "record": "catalog/models/google/gemini-omni-1.2-flash.json"
-  },
-  {
-   "name": "google/gemini-omni-flash-preview",
-   "display_name": "Google: Gemini Omni Flash Preview",
-   "type": "llm",
-   "vendor": "Google",
-   "description": "Gemini Omni Flash Preview is Google's natively multimodal Omni model, served through the Gemini Interactions API (/v1beta/interactions). It accepts text, image, audio and video input and returns multimodal output, including video generation and editing.",
-   "tags": [
-    "chat",
-    "video_output"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/chat/completions",
-   "price": {
-    "model": "per_token",
-    "usd_per_million_tokens": {
-     "input": 1.5,
-     "output": 9
-    }
-   },
-   "record": "catalog/models/google/gemini-omni-flash-preview.json"
   },
   {
    "name": "meta/llama-3.3-70b-instruct",
@@ -75861,50 +75815,6 @@
     }
    },
    "record": "catalog/models/tencent/hy4-preview.json"
-  },
-  {
-   "name": "typesafe/jev-1.13",
-   "display_name": "TypeSafe: Jev 1.13",
-   "type": "llm",
-   "vendor": "TypeSafe",
-   "description": "Jev 1.13 is a version of Jev, TypeSafe AI's flagship and first public System One model, which makes structured decisions for software instead of generating text. Given a state and typed questions, it returns a chosen option, a rubric score or the probability that a statement is…",
-   "tags": [
-    "decisions"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/chat/completions",
-   "price": {
-    "model": "per_token",
-    "usd_per_million_tokens": {
-     "input": 0.042,
-     "output": 0
-    }
-   },
-   "record": "catalog/models/typesafe/jev-1.13.json"
-  },
-  {
-   "name": "typesafe/jev-1.14",
-   "display_name": "TypeSafe: Jev 1.14",
-   "type": "llm",
-   "vendor": "TypeSafe",
-   "description": "Jev 1.14 is the latest version of Jev, TypeSafe AI's flagship and first public System One model, which makes structured decisions for software instead of generating text. Given a state and typed questions, it returns a chosen option, a rubric score or the probability that a…",
-   "tags": [
-    "decisions"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/chat/completions",
-   "price": {
-    "model": "per_token",
-    "usd_per_million_tokens": {
-     "input": 0.042,
-     "output": 0
-    }
-   },
-   "record": "catalog/models/typesafe/jev-1.14.json"
   },
   {
    "name": "x-ai/grok-4.3",

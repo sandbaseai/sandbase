@@ -1,12 +1,12 @@
 # SandBase capability index
 
-3937 capabilities · generated 2026-12-19T04:22:13Z
+3933 capabilities · generated 2026-12-19T08:22:37Z
 
 - [api](#api) (3058)
 - [audio](#audio) (166)
 - [embedding](#embedding) (2)
 - [image](#image) (265)
-- [llm](#llm) (142)
+- [llm](#llm) (138)
 - [video](#video) (304)
 
 ## api
@@ -3591,9 +3591,7 @@
 | [`google/gemini-helium`](models/google/gemini-helium.md) | 1.5 / 7.5 per 1M tok | sync | Gemini Helium is Google's high-efficiency Gemini model and the successor to Gemini 4 Hydrogen, released on December… |
 | [`google/gemini-nano-banana-2.1`](models/google/gemini-nano-banana-2.1.md) | 1.5 / 7.5 per 1M tok | sync | Nano Banana 2.1 (Gemini Nano Banana 2.1) is Google's Flash-tier image generation and editing model, succeeding Nano… |
 | [`google/gemini-nano-banana-3`](models/google/gemini-nano-banana-3.md) | 1.5 / 7.5 per 1M tok | sync | Nano Banana 3 (Gemini Nano Banana 3) is Google's most precise image generation and editing model, producing images… |
-| [`google/gemini-omni-1.1-flash-preview`](models/google/gemini-omni-1.1-flash-preview.md) | 1.5 / 9 per 1M tok | sync | Gemini Omni 1.1 Flash Preview is Google's natively multimodal Omni model, served through the Gemini Interactions API… |
 | [`google/gemini-omni-1.2-flash`](models/google/gemini-omni-1.2-flash.md) | 1.5 / 9 per 1M tok | sync | Gemini Omni 1.2 Flash is Google's natively multimodal Omni model, served through the Gemini Interactions API… |
-| [`google/gemini-omni-flash-preview`](models/google/gemini-omni-flash-preview.md) | 1.5 / 9 per 1M tok | sync | Gemini Omni Flash Preview is Google's natively multimodal Omni model, served through the Gemini Interactions API… |
 | [`meta/llama-3.3-70b-instruct`](models/meta/llama-3.3-70b-instruct.md) | 0.1 / 0.32 per 1M tok | sync | Llama 3.3 70B Instruct is Meta's instruction-tuned, text-only multilingual model released on December 6, 2024, built… |
 | [`meta/llama-guard-4-12b`](models/meta/llama-guard-4-12b.md) | 0.18 / 0.18 per 1M tok | sync | Llama Guard 4 is a Llama 4 Scout-derived multimodal pretrained model, fine-tuned for content safety classification.… |
 | [`minimax/minimax-m2.5`](models/minimax/minimax-m2.5.md) | 0.3 / 1.2 per 1M tok | sync | MiniMax-M2.5 is a MiniMax M2-series language model released in February 2026 for real-world productivity, trained with… |
@@ -3651,8 +3649,6 @@
 | [`tencent/hy4`](models/tencent/hy4.md) | 0.834 / 2.501 per 1M tok | sync | Hy4 is the official release of Tencent Hunyuan's Hy4 generation, following Hy4 Preview with broad improvements,… |
 | [`tencent/hy4-flash`](models/tencent/hy4-flash.md) | 0.07 / 0.281 per 1M tok | sync | Hy4 flash is the cost-efficient tier of Tencent Hunyuan's Hy4 family, with roughly a quarter of the flagship's… |
 | [`tencent/hy4-preview`](models/tencent/hy4-preview.md) | 0.834 / 2.501 per 1M tok | sync | Hy4 preview is Tencent Hunyuan's open-source preview of its Hy4 generation, a mixture-of-experts language model with… |
-| [`typesafe/jev-1.13`](models/typesafe/jev-1.13.md) | 0.042 / 0 per 1M tok | sync | Jev 1.13 is a version of Jev, TypeSafe AI's flagship and first public System One model, which makes structured… |
-| [`typesafe/jev-1.14`](models/typesafe/jev-1.14.md) | 0.042 / 0 per 1M tok | sync | Jev 1.14 is the latest version of Jev, TypeSafe AI's flagship and first public System One model, which makes… |
 | [`x-ai/grok-4.3`](models/x-ai/grok-4.3.md) | 1.25 / 2.5 per 1M tok | sync | Grok 4.3 is an xAI reasoning model that xAI describes as fast and reliable, with strong tool calling and instruction… |
 | [`x-ai/grok-4.5`](models/x-ai/grok-4.5.md) | 2 / 6 per 1M tok | sync | Grok 4.5 is an xAI reasoning model for coding, agentic tasks and knowledge work, released on the xAI API in July 2026… |
 | [`x-ai/grok-4.6`](models/x-ai/grok-4.6.md) | 2 / 6 per 1M tok | sync | Grok 4.6 is xAI's frontier reasoning model for coding, agentic tasks and knowledge work, released in August 2026 as… |

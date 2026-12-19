@@ -793,33 +793,9 @@
    }
   },
   {
-   "id": "google/gemini-omni-1.1-flash-preview",
-   "name": "Google: Gemini Omni 1.1 Flash Preview",
-   "description": "Gemini Omni 1.1 Flash Preview is Google's natively multimodal Omni model, served through the Gemini Interactions API (/v1beta/interactions). It accepts text, image, audio and video input and returns multimodal output, including video generation and editing.",
-   "context_length": null,
-   "pricing": {
-    "prompt": "0.0000015",
-    "completion": "0.000009",
-    "request": "0",
-    "image": "0"
-   }
-  },
-  {
    "id": "google/gemini-omni-1.2-flash",
    "name": "Google: Gemini Omni 1.2 Flash",
    "description": "Gemini Omni 1.2 Flash is Google's natively multimodal Omni model, served through the Gemini Interactions API (/v1beta/interactions). It accepts text, image and video input and returns text and video output, including video generation, editing and extension.",
-   "context_length": null,
-   "pricing": {
-    "prompt": "0.0000015",
-    "completion": "0.000009",
-    "request": "0",
-    "image": "0"
-   }
-  },
-  {
-   "id": "google/gemini-omni-flash-preview",
-   "name": "Google: Gemini Omni Flash Preview",
-   "description": "Gemini Omni Flash Preview is Google's natively multimodal Omni model, served through the Gemini Interactions API (/v1beta/interactions). It accepts text, image, audio and video input and returns multimodal output, including video generation and editing.",
    "context_length": null,
    "pricing": {
     "prompt": "0.0000015",
@@ -1508,30 +1484,6 @@
    "pricing": {
     "prompt": "0.000000834",
     "completion": "0.000002501",
-    "request": "0",
-    "image": "0"
-   }
-  },
-  {
-   "id": "typesafe/jev-1.13",
-   "name": "TypeSafe: Jev 1.13",
-   "description": "Jev 1.13 is a version of Jev, TypeSafe AI's flagship and first public System One model, which makes structured decisions for software instead of generating text. Given a state and typed questions, it returns a chosen option, a rubric score or the probability that a statement is true, with confidence estimates that code can threshold. TypeSafe positions it for automated decision points that software can branch on, sort or route with, with complex judgments split into atomic questions combined\u2026",
-   "context_length": 32000,
-   "pricing": {
-    "prompt": "0.000000042",
-    "completion": "0",
-    "request": "0",
-    "image": "0"
-   }
-  },
-  {
-   "id": "typesafe/jev-1.14",
-   "name": "TypeSafe: Jev 1.14",
-   "description": "Jev 1.14 is the latest version of Jev, TypeSafe AI's flagship and first public System One model, which makes structured decisions for software instead of generating text. Given a state and typed questions, it returns a chosen option, a rubric score or the probability that a statement is true, with confidence estimates that code can threshold. Compared with Jev 1.13 it brings small improvements across the board, with the largest gains in multilingual support. TypeSafe positions it for automated\u2026",
-   "context_length": 32000,
-   "pricing": {
-    "prompt": "0.000000042",
-    "completion": "0",
     "request": "0",
     "image": "0"
    }

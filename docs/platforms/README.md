@@ -1,6 +1,6 @@
 # Platforms
 
-326 platforms and model makers, each reachable with one SandBase API key.
+325 platforms and model makers, each reachable with one SandBase API key.
 
 | Platform | Capabilities | Types |
 |---|---|---|
@@ -9,8 +9,8 @@
 | [DataForSEO](dataforseo.md) | 148 | data API |
 | [Instagram](instagram.md) | 107 | data API |
 | [Alibaba](alibaba.md) | 105 | LLM, audio model, data API, embedding model, image generation model, video generation model |
-| [Google](google.md) | 102 | LLM, audio model, data API, image generation model, video generation model |
 | [Particle](particle.md) | 101 | data API |
+| [Google](google.md) | 100 | LLM, audio model, data API, image generation model, video generation model |
 | [Xiaohongshu](xiaohongshu.md) | 68 | data API |
 | [Weibo](weibo.md) | 63 | data API |
 | [Polymarket](polymarket.md) | 59 | data API |
@@ -275,7 +275,6 @@
 | [Sync Labs](sync-labs.md) | 2 | video generation model |
 | [Topaz Labs](topaz-labs.md) | 2 | image generation model, video generation model |
 | [Trader Joe's](trader-joe-s.md) | 2 | data API |
-| [TypeSafe](typesafe.md) | 2 | LLM |
 | [US Census](us-census.md) | 2 | data API |
 | [Vrbo](vrbo.md) | 2 | data API |
 | [Whole Foods Market](whole-foods-market.md) | 2 | data API |
