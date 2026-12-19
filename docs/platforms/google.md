@@ -1,6 +1,6 @@
-# Google models API: 98 endpoints with pricing and code examples
+# Google models API: 102 endpoints with pricing and code examples
 
-Call 98 Google models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 102 Google models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -36,6 +36,9 @@ Call 98 Google models through SandBase with one API key: no separate account, on
 | [`google/gemini-4-hydrogen`](../models/google/gemini-4-hydrogen.md) | Gemini 4 Hydrogen is the high-efficiency model of Google's Gemini 4 family, released on November 12, 2026. Google built it for… | $1.5 input / $7.5 output per 1M tokens |
 | [`google/gemini-4-neon`](../models/google/gemini-4-neon.md) | Gemini 4 Neon is a fast, mid-priced model in Google's Gemini 4 family, released on November 18, 2026. Google built it for coding and… | $3 input / $15 output per 1M tokens |
 | [`google/gemini-answer`](../models/google/gemini-answer.md) | Get the answer Google Gemini gives for a question in the Gemini web app, with answer text, cited sources and a token for follow-up… | $0.01 per call |
+| [`google/gemini-decision-1`](../models/google/gemini-decision-1.md) | Gemini Decision 1 is Google's decision model behind the Gemini Decisions API, released on November 11, 2026. Instead of generating text,… | $0.1 input / $0 output per 1M tokens |
+| [`google/gemini-decision-2`](../models/google/gemini-decision-2.md) | Gemini Decision 2 is Google's latest decision model for the Gemini Decisions API, with higher accuracy and lower latency than Gemini… | $0.1 input / $0 output per 1M tokens |
+| [`google/gemini-helium`](../models/google/gemini-helium.md) | Gemini Helium is Google's high-efficiency Gemini model and the successor to Gemini 4 Hydrogen, released on December 18, 2026. It accepts… | $1.5 input / $7.5 output per 1M tokens |
 | [`google/gemini-nano-banana-2.1`](../models/google/gemini-nano-banana-2.1.md) | Nano Banana 2.1 (Gemini Nano Banana 2.1) is Google's Flash-tier image generation and editing model, succeeding Nano Banana 2 and producing… | $1.5 input / $7.5 output per 1M tokens |
 | [`google/gemini-nano-banana-3`](../models/google/gemini-nano-banana-3.md) | Nano Banana 3 (Gemini Nano Banana 3) is Google's most precise image generation and editing model, producing images alongside text through… | $1.5 input / $7.5 output per 1M tokens |
 | [`google/gemini-omni-1.1-flash-preview`](../models/google/gemini-omni-1.1-flash-preview.md) | Gemini Omni 1.1 Flash Preview is Google's natively multimodal Omni model, served through the Gemini Interactions API… | $1.5 input / $9 output per 1M tokens |
@@ -63,6 +66,7 @@ Call 98 Google models through SandBase with one API key: no separate account, on
 | [`google/lyria-3-clip-preview`](../models/google/lyria-3-clip-preview.md) | Lyria 3 Clip is Google's music generation model for 30-second clips, loops, and previews, including vocals and lyrics. It generates 48 kHz… | $0 input / $0 output per 1M tokens |
 | [`google/lyria-3-pro-preview`](../models/google/lyria-3-pro-preview.md) | Lyria 3 Pro is Google's music generation model for full-length songs up to about three minutes, with verses, choruses, bridges, vocals,… | $0 input / $0 output per 1M tokens |
 | [`google/lyria-3.5`](../models/google/lyria-3.5.md) | Lyria 3.5 is Google's flagship music generation model for full-length songs up to a few minutes, with verses, choruses, bridges,… | $0 input / $0 output per 1M tokens |
+| [`google/lyria-4`](../models/google/lyria-4.md) | Lyria 4 is Google DeepMind's music generation model, released on December 15, 2026. It writes full songs from 45 seconds to 5 minutes,… | $0 input / $0 output per 1M tokens |
 | [`google/nano-banana-2`](../models/google/nano-banana-2.md) | Nano Banana 2 is Google's new state-of-the-art fast image generation and editing model | from $0.045 to $0.165 per run, depending on parameters |
 | [`google/nano-banana-2-lite`](../models/google/nano-banana-2-lite.md) | Nano Banana 2 Lite by Google - generate stunning images from text prompts with state-of-the-art AI. Supports multiple aspect ratios,… | $0.0336 per call |
 | [`google/nano-banana-2-lite/edit`](../models/google/nano-banana-2-lite/edit.md) | Nano Banana 2 Lite Edit is Google's low-latency, cost-efficient image editing model (Gemini 3.1 Flash Lite Image). Edit and combine… | $0.0336 per call |

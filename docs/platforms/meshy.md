@@ -1,6 +1,6 @@
-# Meshy models API: 43 endpoints with pricing and code examples
+# Meshy models API: 45 endpoints with pricing and code examples
 
-Call 43 Meshy models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 45 Meshy models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -45,6 +45,8 @@ Call 43 Meshy models through SandBase with one API key: no separate account, one
 | [`meshy/t2.5/text-to-3d`](../models/meshy/t2.5/text-to-3d.md) | Meshy T2.5 generates a clean Smart Topology triangle mesh (up to 30,000 triangles) from a text prompt, untextured in preview mode or… | from $0.2 to $1.12 per run, depending on parameters |
 | [`meshy/t2/image-to-3d`](../models/meshy/t2/image-to-3d.md) | Meshy T2 turns a single image into a clean Smart Topology triangle mesh (up to 15,000 triangles), with optional textures, rigging and… | from $0.2 to $1.12 per run, depending on parameters |
 | [`meshy/t2/text-to-3d`](../models/meshy/t2/text-to-3d.md) | Meshy T2 generates a clean Smart Topology triangle mesh (up to 15,000 triangles) from a text prompt, untextured in preview mode or… | from $0.2 to $1.12 per run, depending on parameters |
+| [`meshy/t3-preview/image-to-3d`](../models/meshy/t3-preview/image-to-3d.md) | Meshy T3 Preview is Meshy's newest Smart Topology model. It builds a low-poly 3D model from a single image with native quad topology whose… | from $0.4 to $1.32 per run, depending on parameters |
+| [`meshy/t3-preview/text-to-3d`](../models/meshy/t3-preview/text-to-3d.md) | Meshy T3 Preview is Meshy's newest Smart Topology model. It builds a low-poly 3D model from a text prompt with native quad topology whose… | from $0.8 to $1.32 per run, depending on parameters |
 | [`meshy/text-to-motion`](../models/meshy/text-to-motion.md) | Meshy Text to Motion generates a standalone character motion clip from a text prompt, as FBX (prime) or BVH (swift). | from $0.12 to $0.4 per run, depending on parameters |
 | [`meshy/uv-unwrap`](../models/meshy/uv-unwrap.md) | Meshy UV Unwrap creates a clean UV layout for an existing 3D model before texturing. | $0.2 per call |
 

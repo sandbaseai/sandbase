@@ -1,0 +1,45 @@
+{
+  "name": "google/gemini-helium",
+  "display_name": "Google: Gemini Helium",
+  "type": "llm",
+  "vendor": "Google",
+  "vendor_slug": "google",
+  "description": "Gemini Helium is Google's high-efficiency Gemini model and the successor to Gemini 4 Hydrogen, released on December 18, 2026. It accepts text, image, video, audio and PDF input with a 1M-token context window and generates text. It supports adjustable reasoning effort, function calling, structured output and Google Search grounding, for high-throughput agentic workflows, coding and routing at low cost and latency.",
+  "tags": [
+    "chat",
+    "vision",
+    "audio_input",
+    "reasoning",
+    "structured_output",
+    "function_calling"
+  ],
+  "capabilities": [
+    "chat",
+    "vision",
+    "audio_input",
+    "reasoning",
+    "structured_output",
+    "function_calling"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "chat_completions": "POST /v1/chat/completions",
+    "responses": "POST /v1/responses",
+    "messages": "POST /v1/messages"
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_token",
+    "per_million_tokens": {
+      "input": 1.5,
+      "output": 7.5,
+      "cache_read_multiplier": 0.05
+    }
+  },
+  "page_url": "https://www.sandbase.ai/model/google/gemini-helium",
+  "created_at": "2026-12-18T23:15:09.621Z",
+  "context_length": 1048576
+}

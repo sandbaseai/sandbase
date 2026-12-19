@@ -733,6 +733,42 @@
    }
   },
   {
+   "id": "google/gemini-decision-1",
+   "name": "Google: Gemini Decision 1",
+   "description": "Gemini Decision 1 is Google's decision model behind the Gemini Decisions API, released on November 11, 2026. Instead of generating text, it evaluates up to 1,000 typed questions against one shared input of text, images, audio, video or PDFs and returns calibrated yes/no probabilities, single choices and rubric scores in one pass, with zero output tokens. It suits classification, routing, policy checks and grading.",
+   "context_length": 262144,
+   "pricing": {
+    "prompt": "0.0000001",
+    "completion": "0",
+    "request": "0",
+    "image": "0"
+   }
+  },
+  {
+   "id": "google/gemini-decision-2",
+   "name": "Google: Gemini Decision 2",
+   "description": "Gemini Decision 2 is Google's latest decision model for the Gemini Decisions API, with higher accuracy and lower latency than Gemini Decision 1 at the same price. It evaluates up to 1,000 typed questions against one shared input of text, images, audio, video or PDFs (up to 262,144 tokens) in a single pass and returns calibrated yes/no probabilities across the full 0 to 1 range, single choices with per-option probabilities, and rubric scores with spread-aware confidence, with zero output tokens.",
+   "context_length": 262144,
+   "pricing": {
+    "prompt": "0.0000001",
+    "completion": "0",
+    "request": "0",
+    "image": "0"
+   }
+  },
+  {
+   "id": "google/gemini-helium",
+   "name": "Google: Gemini Helium",
+   "description": "Gemini Helium is Google's high-efficiency Gemini model and the successor to Gemini 4 Hydrogen, released on December 18, 2026. It accepts text, image, video, audio and PDF input with a 1M-token context window and generates text. It supports adjustable reasoning effort, function calling, structured output and Google Search grounding, for high-throughput agentic workflows, coding and routing at low cost and latency.",
+   "context_length": 1048576,
+   "pricing": {
+    "prompt": "0.0000015",
+    "completion": "0.0000075",
+    "request": "0",
+    "image": "0"
+   }
+  },
+  {
    "id": "google/gemini-nano-banana-2.1",
    "name": "Google: Nano Banana 2.1 (Gemini Nano Banana 2.1)",
    "description": "Nano Banana 2.1 (Gemini Nano Banana 2.1) is Google's Flash-tier image generation and editing model, succeeding Nano Banana 2 and producing images alongside text through the native Gemini generateContent API. It improves prompt adherence, text rendering, product recontextualization and multi-turn editing consistency, supports extreme aspect ratios and 1K to 4K output, and can ground generation with Google web and image search. Pick Nano Banana Pro instead for the most demanding professional\u2026",
@@ -1616,18 +1652,6 @@
    "pricing": {
     "prompt": "0.00000015",
     "completion": "0.0000005",
-    "request": "0",
-    "image": "0"
-   }
-  },
-  {
-   "id": "z-ai/glm-5.3-flash:free",
-   "name": "Z.ai: GLM 5.3 Flash (free)",
-   "description": "GLM-5.3-Flash is the first native multimodal model in Z.ai's GLM-5 series, a 320B-parameter mixture-of-experts model with 18B active parameters that combines sparse and linear attention to cut long-context compute and KV cache. Vision is built into its coding loop, letting it inspect rendered interfaces and GUI feedback for frontend, game and computer-use work, and it also handles office documents and financial research. Z.ai reports it outperforms GLM-5.2; GLM-5.3-FlashX serves it at higher\u2026",
-   "context_length": 1048576,
-   "pricing": {
-    "prompt": "0",
-    "completion": "0",
     "request": "0",
     "image": "0"
    }

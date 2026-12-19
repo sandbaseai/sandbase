@@ -1,0 +1,34 @@
+{
+  "name": "google/gemini-decision-2",
+  "display_name": "Google: Gemini Decision 2",
+  "type": "llm",
+  "vendor": "Google",
+  "vendor_slug": "google",
+  "description": "Gemini Decision 2 is Google's latest decision model for the Gemini Decisions API, with higher accuracy and lower latency than Gemini Decision 1 at the same price. It evaluates up to 1,000 typed questions against one shared input of text, images, audio, video or PDFs (up to 262,144 tokens) in a single pass and returns calibrated yes/no probabilities across the full 0 to 1 range, single choices with per-option probabilities, and rubric scores with spread-aware confidence, with zero output tokens.",
+  "tags": [
+    "decisions"
+  ],
+  "capabilities": [
+    "decisions"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "chat_completions": "POST /v1/chat/completions",
+    "responses": "POST /v1/responses",
+    "messages": "POST /v1/messages"
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_token",
+    "per_million_tokens": {
+      "input": 0.1,
+      "output": 0
+    }
+  },
+  "page_url": "https://www.sandbase.ai/model/google/gemini-decision-2",
+  "created_at": "2026-12-19T03:06:33.336Z",
+  "context_length": 262144
+}

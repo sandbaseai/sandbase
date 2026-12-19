@@ -1,14 +1,14 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-18T16:22:26Z",
+ "generated_at": "2026-12-19T04:22:13Z",
  "base_url": "https://api.sandbase.ai",
- "count": 3953,
+ "count": 3937,
  "counts_by_type": {
-  "api": 3079,
+  "api": 3058,
   "video": 304,
-  "image": 263,
-  "audio": 165,
-  "llm": 140,
+  "image": 265,
+  "audio": 166,
+  "llm": 142,
   "embedding": 2
  },
  "models": [
@@ -18709,7 +18709,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "per_call",
-    "usd_per_call": 0.02
+    "usd_per_call": 0.021429
    },
    "record": "catalog/models/douyin/xingtu/kol-service-price-v1.json"
   },
@@ -45766,132 +45766,6 @@
    "record": "catalog/models/shopify/storefront-search-catalog.json"
   },
   {
-   "name": "similarweb/ad-networks",
-   "display_name": "Similarweb Ad Networks",
-   "type": "api",
-   "vendor": "Similarweb",
-   "description": "Get the ad networks behind a website's display-ad traffic, with each network's traffic share and change over the selected months.",
-   "tags": [
-    "api",
-    "similarweb",
-    "web-analytics"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_reference": 0.225
-   },
-   "record": "catalog/models/similarweb/ad-networks.json"
-  },
-  {
-   "name": "similarweb/audience-interest",
-   "display_name": "Similarweb Audience Interest",
-   "type": "api",
-   "vendor": "Similarweb",
-   "description": "Get the other websites a site's audience also visits, with affinity and audience overlap scores.",
-   "tags": [
-    "api",
-    "similarweb",
-    "web-analytics"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_reference": 0.375
-   },
-   "record": "catalog/models/similarweb/audience-interest.json"
-  },
-  {
-   "name": "similarweb/audience-overlap",
-   "display_name": "Similarweb Audience Overlap",
-   "type": "api",
-   "vendor": "Similarweb",
-   "description": "Compare the audiences of up to 5 websites: unique visitors per site, overlapping visitors and the combined audience.",
-   "tags": [
-    "api",
-    "similarweb",
-    "web-analytics"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_reference": 0.15
-   },
-   "record": "catalog/models/similarweb/audience-overlap.json"
-  },
-  {
-   "name": "similarweb/deduplicated-audience",
-   "display_name": "Similarweb Deduplicated Audience",
-   "type": "api",
-   "vendor": "Similarweb",
-   "description": "Get a website's deduplicated monthly audience across desktop and mobile web, with each platform's share.",
-   "tags": [
-    "api",
-    "similarweb",
-    "web-analytics"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_reference": 0.525
-   },
-   "record": "catalog/models/similarweb/deduplicated-audience.json"
-  },
-  {
-   "name": "similarweb/demographics",
-   "display_name": "Similarweb Demographics",
-   "type": "api",
-   "vendor": "Similarweb",
-   "description": "Get the age and gender breakdown of a website's visitors for the selected period.",
-   "tags": [
-    "api",
-    "similarweb",
-    "web-analytics"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "per_call",
-    "usd_per_call": 0.6
-   },
-   "record": "catalog/models/similarweb/demographics.json"
-  },
-  {
-   "name": "similarweb/keywords-overview",
-   "display_name": "Similarweb Keywords Overview",
-   "type": "api",
-   "vendor": "Similarweb",
-   "description": "Get search metrics for keywords: clicks, volume, CPC, competition, intent and SERP features such as AI Overviews.",
-   "tags": [
-    "api",
-    "similarweb",
-    "web-analytics"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_reference": 1.275
-   },
-   "record": "catalog/models/similarweb/keywords-overview.json"
-  },
-  {
    "name": "similarweb/marketing-channel-share",
    "display_name": "Similarweb Marketing Channel Share",
    "type": "api",
@@ -45911,27 +45785,6 @@
     "usd_reference": 0.5
    },
    "record": "catalog/models/similarweb/marketing-channel-share.json"
-  },
-  {
-   "name": "similarweb/marketing-channel-sources-legacy",
-   "display_name": "Similarweb Marketing Channel Sources",
-   "type": "api",
-   "vendor": "Similarweb",
-   "description": "Get a website's visits by marketing channel (direct, search, social, referrals, mail, display) month by month.",
-   "tags": [
-    "api",
-    "similarweb",
-    "web-analytics"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_reference": 0.525
-   },
-   "record": "catalog/models/similarweb/marketing-channel-sources-legacy.json"
   },
   {
    "name": "similarweb/outgoing-referrals",
@@ -45955,27 +45808,6 @@
    "record": "catalog/models/similarweb/outgoing-referrals.json"
   },
   {
-   "name": "similarweb/popular-pages",
-   "display_name": "Similarweb Popular Pages",
-   "type": "api",
-   "vendor": "Similarweb",
-   "description": "Get a website's most visited pages with each page's traffic share and change.",
-   "tags": [
-    "api",
-    "similarweb",
-    "web-analytics"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_reference": 0.225
-   },
-   "record": "catalog/models/similarweb/popular-pages.json"
-  },
-  {
    "name": "similarweb/ppc-spend",
    "display_name": "Similarweb PPC Spend",
    "type": "api",
@@ -45997,27 +45829,6 @@
    "record": "catalog/models/similarweb/ppc-spend.json"
   },
   {
-   "name": "similarweb/ranking",
-   "display_name": "Similarweb Website Ranking",
-   "type": "api",
-   "vendor": "Similarweb",
-   "description": "Get a website's global, country and category traffic rank month by month.",
-   "tags": [
-    "api",
-    "similarweb",
-    "web-analytics"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_reference": 0.15
-   },
-   "record": "catalog/models/similarweb/ranking.json"
-  },
-  {
    "name": "similarweb/referrals",
    "display_name": "Similarweb Referrals",
    "type": "api",
@@ -46037,216 +45848,6 @@
     "usd_reference": 0.3
    },
    "record": "catalog/models/similarweb/referrals.json"
-  },
-  {
-   "name": "similarweb/search-keyword-competitors",
-   "display_name": "Similarweb Keyword Competitors",
-   "type": "api",
-   "vendor": "Similarweb",
-   "description": "Get the websites that compete with a domain for the same search keywords, with a competition score and shared-keyword ratio.",
-   "tags": [
-    "api",
-    "similarweb",
-    "web-analytics"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_reference": 0.075
-   },
-   "record": "catalog/models/similarweb/search-keyword-competitors.json"
-  },
-  {
-   "name": "similarweb/search-landing-pages",
-   "display_name": "Similarweb Landing Pages",
-   "type": "api",
-   "vendor": "Similarweb",
-   "description": "Get the landing pages that receive a website's search traffic, with clicks, keyword counts and desktop/mobile split.",
-   "tags": [
-    "api",
-    "similarweb",
-    "web-analytics"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_reference": 0.15
-   },
-   "record": "catalog/models/similarweb/search-landing-pages.json"
-  },
-  {
-   "name": "similarweb/search-serp-players-aggregated",
-   "display_name": "Similarweb SERP Players - Aggregated",
-   "type": "api",
-   "vendor": "Similarweb",
-   "description": "Get the websites that win clicks on search results for given keywords, with clicks, top URL and SERP features, aggregated over the period.",
-   "tags": [
-    "api",
-    "similarweb",
-    "web-analytics"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_reference": 0.15
-   },
-   "record": "catalog/models/similarweb/search-serp-players-aggregated.json"
-  },
-  {
-   "name": "similarweb/search-serp-players-timeseries",
-   "display_name": "Similarweb SERP Players - Clicks over time",
-   "type": "api",
-   "vendor": "Similarweb",
-   "description": "Get month-by-month clicks for the websites that appear on search results for given keywords.",
-   "tags": [
-    "api",
-    "similarweb",
-    "web-analytics"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_reference": 0.075
-   },
-   "record": "catalog/models/similarweb/search-serp-players-timeseries.json"
-  },
-  {
-   "name": "similarweb/search-website-keywords",
-   "display_name": "Similarweb Website Keywords",
-   "type": "api",
-   "vendor": "Similarweb",
-   "description": "Get the search keywords a website's search traffic comes from, with clicks, position, competition and search intent.",
-   "tags": [
-    "api",
-    "similarweb",
-    "web-analytics"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_reference": 0.15
-   },
-   "record": "catalog/models/similarweb/search-website-keywords.json"
-  },
-  {
-   "name": "similarweb/similar-sites",
-   "display_name": "Similarweb SimilarSites",
-   "type": "api",
-   "vendor": "Similarweb",
-   "description": "Get websites similar to a domain, with affinity score, category and global rank. The date range must span exactly 3 months.",
-   "tags": [
-    "api",
-    "similarweb",
-    "web-analytics"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_reference": 0.375
-   },
-   "record": "catalog/models/similarweb/similar-sites.json"
-  },
-  {
-   "name": "similarweb/subdomains",
-   "display_name": "Similarweb Website Subdomains",
-   "type": "api",
-   "vendor": "Similarweb",
-   "description": "Get a website's subdomains with each subdomain's share of traffic.",
-   "tags": [
-    "api",
-    "similarweb",
-    "web-analytics"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_reference": 0.15
-   },
-   "record": "catalog/models/similarweb/subdomains.json"
-  },
-  {
-   "name": "similarweb/technologies",
-   "display_name": "Similarweb Website Technologies",
-   "type": "api",
-   "vendor": "Similarweb",
-   "description": "Get the technologies a website uses (analytics, advertising, CMS and more), with category and first-seen date.",
-   "tags": [
-    "api",
-    "similarweb",
-    "web-analytics"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "per_call",
-    "usd_per_call": 0.75
-   },
-   "record": "catalog/models/similarweb/technologies.json"
-  },
-  {
-   "name": "similarweb/top-sites-ranking",
-   "display_name": "Similarweb Top Sites Ranking",
-   "type": "api",
-   "vendor": "Similarweb",
-   "description": "Get the top-ranked websites worldwide or in a category, ordered by traffic rank.",
-   "tags": [
-    "api",
-    "similarweb",
-    "web-analytics"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_reference": 0.075
-   },
-   "record": "catalog/models/similarweb/top-sites-ranking.json"
-  },
-  {
-   "name": "similarweb/traffic-by-demographics-aggregated",
-   "display_name": "Similarweb Demographics - Specific Groups",
-   "type": "api",
-   "vendor": "Similarweb",
-   "description": "Get the traffic share of one visitor age group on a website for the selected period.",
-   "tags": [
-    "api",
-    "similarweb",
-    "web-analytics"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_reference": 0.45
-   },
-   "record": "catalog/models/similarweb/traffic-by-demographics-aggregated.json"
   },
   {
    "name": "similarweb/traffic-engagement",
@@ -46289,48 +45890,6 @@
     "usd_reference": 0.225
    },
    "record": "catalog/models/similarweb/website-top-geographies.json"
-  },
-  {
-   "name": "similarweb/website-traffic-snapshot",
-   "display_name": "Similarweb Website Traffic Snapshot",
-   "type": "api",
-   "vendor": "Similarweb",
-   "description": "Get a one-month snapshot of a website's traffic: visits, visit duration, pages per visit and bounce rate.",
-   "tags": [
-    "api",
-    "similarweb",
-    "web-analytics"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "per_call",
-    "usd_per_call": 0.3
-   },
-   "record": "catalog/models/similarweb/website-traffic-snapshot.json"
-  },
-  {
-   "name": "similarweb/website-traffic-trend",
-   "display_name": "Similarweb Website Traffic Trend",
-   "type": "api",
-   "vendor": "Similarweb",
-   "description": "Get a website's monthly traffic trend for chosen metrics over a date range.",
-   "tags": [
-    "api",
-    "similarweb",
-    "web-analytics"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "per_call",
-    "usd_per_call": 0.45
-   },
-   "record": "catalog/models/similarweb/website-traffic-trend.json"
   },
   {
    "name": "slickdeals/deal",
@@ -65228,6 +64787,30 @@
    "record": "catalog/models/google/lyria-3.5.json"
   },
   {
+   "name": "google/lyria-4",
+   "display_name": "Lyria 4",
+   "type": "audio",
+   "vendor": "Google",
+   "description": "Lyria 4 is Google DeepMind's music generation model, released on December 15, 2026. It writes full songs from 45 seconds to 5 minutes, with verses, choruses, bridges, vocals and lyrics, as 48 kHz stereo audio from a text prompt.",
+   "tags": [
+    "text-to-music"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "per_token",
+    "usd_per_million_tokens": {
+     "input": 0,
+     "output": 0
+    },
+    "usd_from": 0.1,
+    "usd_to": 0.1
+   },
+   "record": "catalog/models/google/lyria-4.json"
+  },
+  {
    "name": "heygen/heygen-voice",
    "display_name": "HeyGen Voice",
    "type": "audio",
@@ -70303,6 +69886,46 @@
    "record": "catalog/models/meshy/t2/text-to-3d.json"
   },
   {
+   "name": "meshy/t3-preview/image-to-3d",
+   "display_name": "Meshy T3 Preview Image to 3D",
+   "type": "image",
+   "vendor": "Meshy",
+   "description": "Meshy T3 Preview is Meshy's newest Smart Topology model. It builds a low-poly 3D model from a single image with native quad topology whose edge loops follow the shape, at a polycount you choose, for games and real-time pipelines. Triangle meshes are also available.",
+   "tags": [
+    "image-to-3d"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.4,
+    "usd_to": 1.32
+   },
+   "record": "catalog/models/meshy/t3-preview/image-to-3d.json"
+  },
+  {
+   "name": "meshy/t3-preview/text-to-3d",
+   "display_name": "Meshy T3 Preview Text to 3D",
+   "type": "image",
+   "vendor": "Meshy",
+   "description": "Meshy T3 Preview is Meshy's newest Smart Topology model. It builds a low-poly 3D model from a text prompt with native quad topology whose edge loops follow the shape, at a polycount you choose, for games and real-time pipelines. Triangle meshes are also available.",
+   "tags": [
+    "text-to-3d"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.8,
+    "usd_to": 1.32
+   },
+   "record": "catalog/models/meshy/t3-preview/text-to-3d.json"
+  },
+  {
    "name": "meshy/text-to-motion",
    "display_name": "Meshy Text to Motion",
    "type": "image",
@@ -74585,6 +74208,77 @@
    "record": "catalog/models/google/gemini-4-neon.json"
   },
   {
+   "name": "google/gemini-decision-1",
+   "display_name": "Google: Gemini Decision 1",
+   "type": "llm",
+   "vendor": "Google",
+   "description": "Gemini Decision 1 is Google's decision model behind the Gemini Decisions API, released on November 11, 2026. Instead of generating text, it evaluates up to 1,000 typed questions against one shared input of text, images, audio, video or PDFs and returns calibrated yes/no…",
+   "tags": [
+    "decisions"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/chat/completions",
+   "price": {
+    "model": "per_token",
+    "usd_per_million_tokens": {
+     "input": 0.1,
+     "output": 0
+    }
+   },
+   "record": "catalog/models/google/gemini-decision-1.json"
+  },
+  {
+   "name": "google/gemini-decision-2",
+   "display_name": "Google: Gemini Decision 2",
+   "type": "llm",
+   "vendor": "Google",
+   "description": "Gemini Decision 2 is Google's latest decision model for the Gemini Decisions API, with higher accuracy and lower latency than Gemini Decision 1 at the same price. It evaluates up to 1,000 typed questions against one shared input of text, images, audio, video or PDFs (up to…",
+   "tags": [
+    "decisions"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/chat/completions",
+   "price": {
+    "model": "per_token",
+    "usd_per_million_tokens": {
+     "input": 0.1,
+     "output": 0
+    }
+   },
+   "record": "catalog/models/google/gemini-decision-2.json"
+  },
+  {
+   "name": "google/gemini-helium",
+   "display_name": "Google: Gemini Helium",
+   "type": "llm",
+   "vendor": "Google",
+   "description": "Gemini Helium is Google's high-efficiency Gemini model and the successor to Gemini 4 Hydrogen, released on December 18, 2026. It accepts text, image, video, audio and PDF input with a 1M-token context window and generates text. It supports adjustable reasoning effort, function…",
+   "tags": [
+    "chat",
+    "vision",
+    "audio_input",
+    "reasoning",
+    "structured_output",
+    "function_calling"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/chat/completions",
+   "price": {
+    "model": "per_token",
+    "usd_per_million_tokens": {
+     "input": 1.5,
+     "output": 7.5
+    }
+   },
+   "record": "catalog/models/google/gemini-helium.json"
+  },
+  {
    "name": "google/gemini-nano-banana-2.1",
    "display_name": "Google: Nano Banana 2.1 (Gemini Nano Banana 2.1)",
    "type": "llm",
@@ -76469,32 +76163,6 @@
     }
    },
    "record": "catalog/models/z-ai/glm-5.3-flash.json"
-  },
-  {
-   "name": "z-ai/glm-5.3-flash:free",
-   "display_name": "Z.ai: GLM 5.3 Flash (free)",
-   "type": "llm",
-   "vendor": "Z-Ai",
-   "description": "GLM-5.3-Flash is the first native multimodal model in Z.ai's GLM-5 series, a 320B-parameter mixture-of-experts model with 18B active parameters that combines sparse and linear attention to cut long-context compute and KV cache. Vision is built into its coding loop, letting it…",
-   "tags": [
-    "chat",
-    "vision",
-    "reasoning",
-    "structured_output",
-    "function_calling"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/chat/completions",
-   "price": {
-    "model": "per_token",
-    "usd_per_million_tokens": {
-     "input": 0,
-     "output": 0
-    }
-   },
-   "record": "catalog/models/z-ai/glm-5.3-flash:free.json"
   },
   {
    "name": "z-ai/glm-5.3-flashx",

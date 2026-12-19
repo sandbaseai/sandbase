@@ -1,0 +1,141 @@
+{
+  "name": "google/lyria-4",
+  "display_name": "Lyria 4",
+  "type": "audio",
+  "vendor": "Google",
+  "vendor_slug": "google",
+  "description": "Lyria 4 is Google DeepMind's music generation model, released on December 15, 2026. It writes full songs from 45 seconds to 5 minutes, with verses, choruses, bridges, vocals and lyrics, as 48 kHz stereo audio from a text prompt.",
+  "tags": [
+    "text-to-music"
+  ],
+  "capabilities": [
+    "text-to-music"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt"
+    ],
+    "properties": {
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "A warm neo-soul track with Rhodes piano, brushed drums and a smooth male vocal about late-night city lights, 85 BPM, about 3 minutes."
+        ],
+        "maxLength": 5000,
+        "minLength": 1,
+        "description": "The text prompt describing the song: genre, mood, instrumentation, tempo, vocals, lyrics and structure. Use duration hints (e.g. 'a 3-minute track', 45 seconds to 5 minutes) or section markers like '[0:00-0:30] Intro: ...' to control length and structure."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "examples": [
+                "https://static.sandbase.ai/examples/google/lyria-4/output_url_0.mp3"
+              ],
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_token",
+    "per_million_tokens": {
+      "input": 0,
+      "output": 0
+    },
+    "formula": "0.10",
+    "formula_variables": [],
+    "reference_price": 0.1,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.1
+      }
+    ]
+  },
+  "examples": [
+    {
+      "input": {
+        "prompt": "A warm neo-soul track with Rhodes piano, brushed drums and a smooth male vocal about late-night city lights, 85 BPM, about 1 minute."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/c199c18a-2447-4492-a190-48b2f51e4c87/output/6d270eee-1b1c-4ef1-af62-ff95cb033195.mp3"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "prompt": "An instrumental cinematic orchestral piece that starts with a soft solo piano, builds with sweeping strings and French horns, and ends in a triumphant full-orchestra climax, about 1 minute."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/7993cf85-6412-42a3-99e1-aee65a1d9deb/output/4ee6528a-8a5a-4566-b966-5c1cd7b7df9d.mp3"
+        }
+      ]
+    }
+  ],
+  "readme": "# Lyria 4\n\nLyria 4 is Google DeepMind's music model for full songs from 45 seconds to 5 minutes: verses, choruses, and bridges with vocals and lyrics, rendered as 48 kHz stereo audio.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Genre, mood, instruments, tempo, vocals, lyrics, and structure. Up to 5,000 characters. |\n\n## Prompting\n\n- Say the length you want (45 seconds to 5 minutes), or lay out sections with timestamps such as `[0:00-0:20] Intro: soft piano`.\n- Put lyrics in the prompt to have them sung; otherwise the model writes its own.\n- Name instruments, tempo (BPM), and vocal style for more control.\n\n## Billing\n\n$0.10 per song, whatever its length. Failed runs are not charged.\n\n## Also on SandBase\n\nRelated: `google/lyria-3.5`, `google/lyria-3-pro-preview`.\n",
+  "cover_url": "https://static.sandbase.ai/collections/2026/12/7abcf28c-4b2a-4adb-b077-583409c6ef4d.jpg",
+  "page_url": "https://www.sandbase.ai/model/google/lyria-4",
+  "created_at": "2026-12-18T23:15:23.021Z"
+}

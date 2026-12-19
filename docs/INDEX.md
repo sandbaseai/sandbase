@@ -1,12 +1,12 @@
 # SandBase capability index
 
-3953 capabilities · generated 2026-12-18T16:22:26Z
+3937 capabilities · generated 2026-12-19T04:22:13Z
 
-- [api](#api) (3079)
-- [audio](#audio) (165)
+- [api](#api) (3058)
+- [audio](#audio) (166)
 - [embedding](#embedding) (2)
-- [image](#image) (263)
-- [llm](#llm) (140)
+- [image](#image) (265)
+- [llm](#llm) (142)
 - [video](#video) (304)
 
 ## api
@@ -912,7 +912,7 @@
 | [`douyin/xingtu/kol-fans-portrait-v1`](models/douyin/xingtu/kol-fans-portrait-v1.md) | 0.02 / call | sync | Get the audience portrait of a Douyin KOL from XingTu: fan age, gender, region, device and interest distributions. |
 | [`douyin/xingtu/kol-link-struct-v1`](models/douyin/xingtu/kol-link-struct-v1.md) | 0.02 / call | sync | Returns the link structure data for a Douyin Xingtu creator. Queries the platform structure by specifying the… |
 | [`douyin/xingtu/kol-rec-videos-v1`](models/douyin/xingtu/kol-rec-videos-v1.md) | 0.02 / call | sync | Returns recommended videos for a Douyin Xingtu creator based on the provided creator ID. Useful for discovering… |
-| [`douyin/xingtu/kol-service-price-v1`](models/douyin/xingtu/kol-service-price-v1.md) | 0.02 / call | sync | Get the XingTu rate card of a Douyin KOL: price per collaboration type (sponsored video, live and more), settlement… |
+| [`douyin/xingtu/kol-service-price-v1`](models/douyin/xingtu/kol-service-price-v1.md) | 0.021429 / call | sync | Get the XingTu rate card of a Douyin KOL: price per collaboration type (sponsored video, live and more), settlement… |
 | [`douyin/xingtu/kol-touch-distribution-v1`](models/douyin/xingtu/kol-touch-distribution-v1.md) | 0.02 / call | sync | Returns touch distribution data for a Douyin Xingtu creator using their unique KOL identifier. Helps evaluate audience… |
 | [`douyin/xingtu/kol-video-performance-v1`](models/douyin/xingtu/kol-video-performance-v1.md) | 0.02 / call | sync | Get a Douyin KOL's video performance from XingTu: interaction and play benchmarks versus peers, plus recent videos… |
 | [`douyin/xingtu/kol-xingtu-index-v1`](models/douyin/xingtu/kol-xingtu-index-v1.md) | 0.02 / call | sync | Returns Xingtu index metrics for a specific Douyin creator based on their KOL identifier. Useful for tracking creator… |
@@ -2201,33 +2201,12 @@
 | [`shopify/store`](models/shopify/store.md) | ~0.00085 | sync | Look up any public Shopify store by its domain and get its name, description, currency, country and city, the… |
 | [`shopify/storefront-lookup-catalog`](models/shopify/storefront-lookup-catalog.md) | ~0.01 | sync | Look up 1–10 product_ids within store_domain. |
 | [`shopify/storefront-search-catalog`](models/shopify/storefront-search-catalog.md) | ~0.01 | sync | Search products in a Shopify store by store_domain and query, or leave query empty to browse. |
-| [`similarweb/ad-networks`](models/similarweb/ad-networks.md) | ~0.225 | sync | Get the ad networks behind a website's display-ad traffic, with each network's traffic share and change over the… |
-| [`similarweb/audience-interest`](models/similarweb/audience-interest.md) | ~0.375 | sync | Get the other websites a site's audience also visits, with affinity and audience overlap scores. |
-| [`similarweb/audience-overlap`](models/similarweb/audience-overlap.md) | ~0.15 | sync | Compare the audiences of up to 5 websites: unique visitors per site, overlapping visitors and the combined audience. |
-| [`similarweb/deduplicated-audience`](models/similarweb/deduplicated-audience.md) | ~0.525 | sync | Get a website's deduplicated monthly audience across desktop and mobile web, with each platform's share. |
-| [`similarweb/demographics`](models/similarweb/demographics.md) | 0.6 / call | sync | Get the age and gender breakdown of a website's visitors for the selected period. |
-| [`similarweb/keywords-overview`](models/similarweb/keywords-overview.md) | ~1.275 | sync | Get search metrics for keywords: clicks, volume, CPC, competition, intent and SERP features such as AI Overviews. |
 | [`similarweb/marketing-channel-share`](models/similarweb/marketing-channel-share.md) | ~0.5 | sync | Get the share of a website's visits from each marketing channel (direct, search, social, referrals, mail, display) for… |
-| [`similarweb/marketing-channel-sources-legacy`](models/similarweb/marketing-channel-sources-legacy.md) | ~0.525 | sync | Get a website's visits by marketing channel (direct, search, social, referrals, mail, display) month by month. |
 | [`similarweb/outgoing-referrals`](models/similarweb/outgoing-referrals.md) | ~0.3 | sync | Get the websites a site's visitors go to next, with visits, share and change for each destination. |
-| [`similarweb/popular-pages`](models/similarweb/popular-pages.md) | ~0.225 | sync | Get a website's most visited pages with each page's traffic share and change. |
 | [`similarweb/ppc-spend`](models/similarweb/ppc-spend.md) | ~0.075 | sync | Get a website's estimated monthly paid-search (PPC) ad spend in USD. |
-| [`similarweb/ranking`](models/similarweb/ranking.md) | ~0.15 | sync | Get a website's global, country and category traffic rank month by month. |
 | [`similarweb/referrals`](models/similarweb/referrals.md) | ~0.3 | sync | Get the websites a site's referral traffic comes from, with visits, share and change for each referrer. |
-| [`similarweb/search-keyword-competitors`](models/similarweb/search-keyword-competitors.md) | ~0.075 | sync | Get the websites that compete with a domain for the same search keywords, with a competition score and shared-keyword… |
-| [`similarweb/search-landing-pages`](models/similarweb/search-landing-pages.md) | ~0.15 | sync | Get the landing pages that receive a website's search traffic, with clicks, keyword counts and desktop/mobile split. |
-| [`similarweb/search-serp-players-aggregated`](models/similarweb/search-serp-players-aggregated.md) | ~0.15 | sync | Get the websites that win clicks on search results for given keywords, with clicks, top URL and SERP features,… |
-| [`similarweb/search-serp-players-timeseries`](models/similarweb/search-serp-players-timeseries.md) | ~0.075 | sync | Get month-by-month clicks for the websites that appear on search results for given keywords. |
-| [`similarweb/search-website-keywords`](models/similarweb/search-website-keywords.md) | ~0.15 | sync | Get the search keywords a website's search traffic comes from, with clicks, position, competition and search intent. |
-| [`similarweb/similar-sites`](models/similarweb/similar-sites.md) | ~0.375 | sync | Get websites similar to a domain, with affinity score, category and global rank. The date range must span exactly 3… |
-| [`similarweb/subdomains`](models/similarweb/subdomains.md) | ~0.15 | sync | Get a website's subdomains with each subdomain's share of traffic. |
-| [`similarweb/technologies`](models/similarweb/technologies.md) | 0.75 / call | sync | Get the technologies a website uses (analytics, advertising, CMS and more), with category and first-seen date. |
-| [`similarweb/top-sites-ranking`](models/similarweb/top-sites-ranking.md) | ~0.075 | sync | Get the top-ranked websites worldwide or in a category, ordered by traffic rank. |
-| [`similarweb/traffic-by-demographics-aggregated`](models/similarweb/traffic-by-demographics-aggregated.md) | ~0.45 | sync | Get the traffic share of one visitor age group on a website for the selected period. |
 | [`similarweb/traffic-engagement`](models/similarweb/traffic-engagement.md) | ~0.075 | sync | Get a website's traffic and engagement metrics month by month: visits, page views, visit duration, bounce rate and more. |
 | [`similarweb/website-top-geographies`](models/similarweb/website-top-geographies.md) | ~0.225 | sync | Get the countries a website's traffic comes from, with share and visits for each country. |
-| [`similarweb/website-traffic-snapshot`](models/similarweb/website-traffic-snapshot.md) | 0.3 / call | sync | Get a one-month snapshot of a website's traffic: visits, visit duration, pages per visit and bounce rate. |
-| [`similarweb/website-traffic-trend`](models/similarweb/website-traffic-trend.md) | 0.45 / call | sync | Get a website's monthly traffic trend for chosen metrics over a date range. |
 | [`slickdeals/deal`](models/slickdeals/deal.md) | ~0.00213 | sync | Fetch one Slickdeals deal by URL and get title, price, list price, store, coupon code, score, views, comments, and… |
 | [`slickdeals/search`](models/slickdeals/search.md) | ~0.00213 | sync | Search Slickdeals deals by keyword with optional sort, price, discount, and page filters and get title, price, list… |
 | [`smartrecruiters/find-companies`](models/smartrecruiters/find-companies.md) | ~0.01 | sync | When you know an employer's name but not its SmartRecruiters identifier. |
@@ -3144,6 +3123,7 @@
 | [`google/lyria-3-clip-preview`](models/google/lyria-3-clip-preview.md) | 0 / 0 per 1M tok | async | Lyria 3 Clip is Google's music generation model for 30-second clips, loops, and previews, including vocals and lyrics.… |
 | [`google/lyria-3-pro-preview`](models/google/lyria-3-pro-preview.md) | 0 / 0 per 1M tok | async | Lyria 3 Pro is Google's music generation model for full-length songs up to about three minutes, with verses, choruses,… |
 | [`google/lyria-3.5`](models/google/lyria-3.5.md) | 0 / 0 per 1M tok | async | Lyria 3.5 is Google's flagship music generation model for full-length songs up to a few minutes, with verses,… |
+| [`google/lyria-4`](models/google/lyria-4.md) | 0 / 0 per 1M tok | async | Lyria 4 is Google DeepMind's music generation model, released on December 15, 2026. It writes full songs from 45… |
 | [`heygen/heygen-voice`](models/heygen/heygen-voice.md) | 0.03 | async | HeyGen Voice turns text into natural speech in 39 languages, with 24 public voices or a cloned voice from a reference… |
 | [`heygen/heygen-voice/turbo`](models/heygen/heygen-voice/turbo.md) | 0.004 | async | HeyGen Voice Turbo is the faster, lower-cost HeyGen text-to-speech model, with the same voices, languages and voice… |
 | [`heygen/voice`](models/heygen/voice.md) | 0.00423 | async | HeyGen Voice turns text into natural, expressive speech in 39 languages with 24 public voices or an instant voice… |
@@ -3406,6 +3386,8 @@
 | [`meshy/t2.5/text-to-3d`](models/meshy/t2.5/text-to-3d.md) | 0.2–1.12 | async | Meshy T2.5 generates a clean Smart Topology triangle mesh (up to 30,000 triangles) from a text prompt, untextured in… |
 | [`meshy/t2/image-to-3d`](models/meshy/t2/image-to-3d.md) | 0.2–1.12 | async | Meshy T2 turns a single image into a clean Smart Topology triangle mesh (up to 15,000 triangles), with optional… |
 | [`meshy/t2/text-to-3d`](models/meshy/t2/text-to-3d.md) | 0.2–1.12 | async | Meshy T2 generates a clean Smart Topology triangle mesh (up to 15,000 triangles) from a text prompt, untextured in… |
+| [`meshy/t3-preview/image-to-3d`](models/meshy/t3-preview/image-to-3d.md) | 0.4–1.32 | async | Meshy T3 Preview is Meshy's newest Smart Topology model. It builds a low-poly 3D model from a single image with native… |
+| [`meshy/t3-preview/text-to-3d`](models/meshy/t3-preview/text-to-3d.md) | 0.8–1.32 | async | Meshy T3 Preview is Meshy's newest Smart Topology model. It builds a low-poly 3D model from a text prompt with native… |
 | [`meshy/text-to-motion`](models/meshy/text-to-motion.md) | 0.12–0.4 | async | Meshy Text to Motion generates a standalone character motion clip from a text prompt, as FBX (prime) or BVH (swift). |
 | [`meshy/uv-unwrap`](models/meshy/uv-unwrap.md) | 0.2 / call | async | Meshy UV Unwrap creates a clean UV layout for an existing 3D model before texturing. |
 | [`meta/muse-image-2/edit`](models/meta/muse-image-2/edit.md) | 0.01–0.1 | async | Edit or combine up to 10 reference images with a text prompt using Meta Muse Image 2. |
@@ -3604,6 +3586,9 @@
 | [`google/gemini-4-carbon`](models/google/gemini-4-carbon.md) | 4 / 20 per 1M tok | sync | Gemini 4 Carbon is Google's most capable Gemini 4 model, released on November 10, 2026 and positioned above Gemini 4… |
 | [`google/gemini-4-hydrogen`](models/google/gemini-4-hydrogen.md) | 1.5 / 7.5 per 1M tok | sync | Gemini 4 Hydrogen is the high-efficiency model of Google's Gemini 4 family, released on November 12, 2026. Google… |
 | [`google/gemini-4-neon`](models/google/gemini-4-neon.md) | 3 / 15 per 1M tok | sync | Gemini 4 Neon is a fast, mid-priced model in Google's Gemini 4 family, released on November 18, 2026. Google built it… |
+| [`google/gemini-decision-1`](models/google/gemini-decision-1.md) | 0.1 / 0 per 1M tok | sync | Gemini Decision 1 is Google's decision model behind the Gemini Decisions API, released on November 11, 2026. Instead… |
+| [`google/gemini-decision-2`](models/google/gemini-decision-2.md) | 0.1 / 0 per 1M tok | sync | Gemini Decision 2 is Google's latest decision model for the Gemini Decisions API, with higher accuracy and lower… |
+| [`google/gemini-helium`](models/google/gemini-helium.md) | 1.5 / 7.5 per 1M tok | sync | Gemini Helium is Google's high-efficiency Gemini model and the successor to Gemini 4 Hydrogen, released on December… |
 | [`google/gemini-nano-banana-2.1`](models/google/gemini-nano-banana-2.1.md) | 1.5 / 7.5 per 1M tok | sync | Nano Banana 2.1 (Gemini Nano Banana 2.1) is Google's Flash-tier image generation and editing model, succeeding Nano… |
 | [`google/gemini-nano-banana-3`](models/google/gemini-nano-banana-3.md) | 1.5 / 7.5 per 1M tok | sync | Nano Banana 3 (Gemini Nano Banana 3) is Google's most precise image generation and editing model, producing images… |
 | [`google/gemini-omni-1.1-flash-preview`](models/google/gemini-omni-1.1-flash-preview.md) | 1.5 / 9 per 1M tok | sync | Gemini Omni 1.1 Flash Preview is Google's natively multimodal Omni model, served through the Gemini Interactions API… |
@@ -3678,7 +3663,6 @@
 | [`z-ai/glm-5.2`](models/z-ai/glm-5.2.md) | 1.4 / 4.4 per 1M tok | sync | GLM-5.2 is Z.ai's open-weight flagship text model released in June 2026 for long-horizon tasks, and the first GLM… |
 | [`z-ai/glm-5.3`](models/z-ai/glm-5.3.md) | 1.4 / 4.4 per 1M tok | sync | GLM-5.3 is Z.ai's flagship text model for complex software engineering and long-horizon agent work, built on the same… |
 | [`z-ai/glm-5.3-flash`](models/z-ai/glm-5.3-flash.md) | 0.15 / 0.5 per 1M tok | sync | GLM-5.3-Flash is the first native multimodal model in Z.ai's GLM-5 series, a 320B-parameter mixture-of-experts model… |
-| [`z-ai/glm-5.3-flash:free`](models/z-ai/glm-5.3-flash:free.md) | 0 / 0 per 1M tok | sync | GLM-5.3-Flash is the first native multimodal model in Z.ai's GLM-5 series, a 320B-parameter mixture-of-experts model… |
 | [`z-ai/glm-5.3-flashx`](models/z-ai/glm-5.3-flashx.md) | 0.37 / 1.25 per 1M tok | sync | GLM-5.3-FlashX is the high-speed tier of Z.ai's GLM-5.3-Flash, documented together with Flash and delivering inference… |
 | [`z-ai/glm-5.4`](models/z-ai/glm-5.4.md) | 1.4 / 4.4 per 1M tok | sync | GLM-5.4 is Z.ai's flagship model for complex software engineering, long-horizon agent work and code-driven tasks such… |
 | [`z-ai/glm-5.5`](models/z-ai/glm-5.5.md) | unknown | sync | GLM 5.5 is listed on SandBase as an upcoming model in Z.ai's GLM series and is not yet available on SandBase. As of… |

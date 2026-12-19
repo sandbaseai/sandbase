@@ -61,6 +61,9 @@
  "google/gemini-4-carbon": 2.0,
  "google/gemini-4-hydrogen": 0.75,
  "google/gemini-4-neon": 1.5,
+ "google/gemini-decision-1": 0.05,
+ "google/gemini-decision-2": 0.05,
+ "google/gemini-helium": 0.75,
  "google/gemini-nano-banana-2.1": 0.75,
  "google/gemini-nano-banana-3": 0.75,
  "google/gemini-omni-1.1-flash-preview": 0.75,
@@ -136,7 +139,6 @@
  "z-ai/glm-5.2": 0.7,
  "z-ai/glm-5.3": 0.7,
  "z-ai/glm-5.3-flash": 0.075,
- "z-ai/glm-5.3-flash:free": 0.0,
  "z-ai/glm-5.3-flashx": 0.185,
  "z-ai/glm-5.4": 0.7
 }

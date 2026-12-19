@@ -498,6 +498,30 @@ model_list:
     model_info:
       input_cost_per_token: 3e-06
       output_cost_per_token: 1.5e-05
+  - model_name: google/gemini-decision-1
+    litellm_params:
+      model: openai/google/gemini-decision-1
+      api_base: https://api.sandbase.ai/v1
+      api_key: os.environ/SANDBASE_API_KEY
+    model_info:
+      input_cost_per_token: 1e-07
+      output_cost_per_token: 0
+  - model_name: google/gemini-decision-2
+    litellm_params:
+      model: openai/google/gemini-decision-2
+      api_base: https://api.sandbase.ai/v1
+      api_key: os.environ/SANDBASE_API_KEY
+    model_info:
+      input_cost_per_token: 1e-07
+      output_cost_per_token: 0
+  - model_name: google/gemini-helium
+    litellm_params:
+      model: openai/google/gemini-helium
+      api_base: https://api.sandbase.ai/v1
+      api_key: os.environ/SANDBASE_API_KEY
+    model_info:
+      input_cost_per_token: 1.5e-06
+      output_cost_per_token: 7.5e-06
   - model_name: google/gemini-nano-banana-2.1
     litellm_params:
       model: openai/google/gemini-nano-banana-2.1
@@ -1098,14 +1122,6 @@ model_list:
     model_info:
       input_cost_per_token: 1.5e-07
       output_cost_per_token: 5e-07
-  - model_name: z-ai/glm-5.3-flash:free
-    litellm_params:
-      model: openai/z-ai/glm-5.3-flash:free
-      api_base: https://api.sandbase.ai/v1
-      api_key: os.environ/SANDBASE_API_KEY
-    model_info:
-      input_cost_per_token: 0
-      output_cost_per_token: 0
   - model_name: z-ai/glm-5.3-flashx
     litellm_params:
       model: openai/z-ai/glm-5.3-flashx

@@ -368,6 +368,24 @@
    "owned_by": "google"
   },
   {
+   "id": "google/gemini-decision-1",
+   "object": "model",
+   "created": 0,
+   "owned_by": "google"
+  },
+  {
+   "id": "google/gemini-decision-2",
+   "object": "model",
+   "created": 0,
+   "owned_by": "google"
+  },
+  {
+   "id": "google/gemini-helium",
+   "object": "model",
+   "created": 0,
+   "owned_by": "google"
+  },
+  {
    "id": "google/gemini-nano-banana-2.1",
    "object": "model",
    "created": 0,
@@ -807,12 +825,6 @@
   },
   {
    "id": "z-ai/glm-5.3-flash",
-   "object": "model",
-   "created": 0,
-   "owned_by": "z-ai"
-  },
-  {
-   "id": "z-ai/glm-5.3-flash:free",
    "object": "model",
    "created": 0,
    "owned_by": "z-ai"
