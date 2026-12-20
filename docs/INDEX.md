@@ -1,12 +1,12 @@
 # SandBase capability index
 
-3923 capabilities · generated 2026-12-20T04:21:49Z
+3916 capabilities · generated 2026-12-20T08:23:22Z
 
 - [api](#api) (3058)
 - [audio](#audio) (166)
 - [embedding](#embedding) (2)
 - [image](#image) (262)
-- [llm](#llm) (131)
+- [llm](#llm) (124)
 - [video](#video) (304)
 
 ## api
@@ -3613,19 +3613,12 @@
 | [`openai/gpt-5.5`](models/openai/gpt-5.5.md) | 5 / 30 per 1M tok | sync | GPT-5.5 is an OpenAI flagship reasoning model with text and image input, made available in the API in April 2026 and… |
 | [`openai/gpt-5.5-pro`](models/openai/gpt-5.5-pro.md) | 30 / 180 per 1M tok | sync | GPT-5.5 Pro is a separate OpenAI model in the GPT-5.5 family that uses more compute to think harder and give… |
 | [`openai/gpt-5.6-luna`](models/openai/gpt-5.6-luna.md) | 0.2 / 1.2 per 1M tok | sync | GPT-5.6 Luna is the smallest, fastest tier of OpenAI's GPT-5.6 reasoning family, with text and image input; OpenAI… |
-| [`openai/gpt-5.6-luna-pro`](models/openai/gpt-5.6-luna-pro.md) | 0.2 / 1.2 per 1M tok | sync | GPT-5.6 Luna Pro is the same GPT-5.6 Luna model, OpenAI's smallest GPT-5.6 tier, served in OpenAI's pro reasoning mode… |
 | [`openai/gpt-5.6-sol`](models/openai/gpt-5.6-sol.md) | 4 / 20 per 1M tok | sync | GPT-5.6 Sol is the flagship tier of OpenAI's GPT-5.6 reasoning family, accepting text and image input; OpenAI says it… |
-| [`openai/gpt-5.6-sol-pro`](models/openai/gpt-5.6-sol-pro.md) | 4 / 20 per 1M tok | sync | GPT-5.6 Sol Pro is the same GPT-5.6 Sol model, the flagship of OpenAI's GPT-5.6 family, served in OpenAI's pro… |
 | [`openai/gpt-5.6-terra`](models/openai/gpt-5.6-terra.md) | 2 / 12 per 1M tok | sync | GPT-5.6 Terra is the middle tier of OpenAI's GPT-5.6 reasoning family, with text and image input, and is described by… |
-| [`openai/gpt-5.6-terra-pro`](models/openai/gpt-5.6-terra-pro.md) | 2 / 12 per 1M tok | sync | GPT-5.6 Terra Pro is the same GPT-5.6 Terra model, the balanced middle tier of OpenAI's GPT-5.6 family, served in… |
 | [`openai/gpt-6-astra`](models/openai/gpt-6-astra.md) | 10 / 50 per 1M tok | sync | GPT-6 Astra is OpenAI's flagship GPT-6 reasoning model, described by OpenAI as its most capable model for the most… |
-| [`openai/gpt-6-astra-pro`](models/openai/gpt-6-astra-pro.md) | 10 / 50 per 1M tok | sync | GPT-6 Astra Pro is the same GPT-6 Astra model, OpenAI's most capable GPT-6 tier, served in OpenAI's pro reasoning mode… |
 | [`openai/gpt-6-luna`](models/openai/gpt-6-luna.md) | 0.1 / 0.5 per 1M tok | sync | GPT-6 Luna is the smallest, fastest tier of OpenAI's GPT-6 reasoning family, described by OpenAI as its most efficient… |
-| [`openai/gpt-6-luna-pro`](models/openai/gpt-6-luna-pro.md) | 0.1 / 0.5 per 1M tok | sync | GPT-6 Luna Pro is the same GPT-6 Luna model, OpenAI's most efficient GPT-6 tier, served in OpenAI's pro reasoning mode… |
 | [`openai/gpt-6-sol`](models/openai/gpt-6-sol.md) | 2 / 10 per 1M tok | sync | GPT-6 Sol is the middle tier of OpenAI's GPT-6 reasoning family, released in September 2026 alongside GPT-6 Luna and… |
-| [`openai/gpt-6-sol-pro`](models/openai/gpt-6-sol-pro.md) | 2 / 10 per 1M tok | sync | GPT-6 Sol Pro is the same GPT-6 Sol model, the middle tier of OpenAI's GPT-6 family, served in OpenAI's pro reasoning… |
 | [`openai/gpt-6.1-sol`](models/openai/gpt-6.1-sol.md) | 2 / 10 per 1M tok | sync | GPT-6.1 Sol is OpenAI's upgrade to GPT-6 Sol, introduced at DevDay 2026 and positioned between GPT-6 Astra and GPT-6… |
-| [`openai/gpt-6.1-sol-pro`](models/openai/gpt-6.1-sol-pro.md) | 2 / 10 per 1M tok | sync | GPT-6.1 Sol Pro is the same GPT-6.1 Sol model, OpenAI's near-Astra GPT-6 tier, served in OpenAI's pro reasoning mode… |
 | [`openai/gpt-6.1-terra`](models/openai/gpt-6.1-terra.md) | 1 / 5 per 1M tok | sync | GPT-6.1 Terra is the middle tier of OpenAI's GPT-6.1 family and the replacement for GPT-5.6 Terra, with text and image… |
 | [`openai/gpt-6.1-terra-pro`](models/openai/gpt-6.1-terra-pro.md) | 1 / 5 per 1M tok | sync | GPT-6.1 Terra Pro is the same GPT-6.1 Terra model, the balanced middle tier of OpenAI's GPT-6.1 family, served in… |
 | [`openai/gpt-6.2-astra`](models/openai/gpt-6.2-astra.md) | 8 / 40 per 1M tok | sync | GPT-6.2 Astra is the flagship model of OpenAI's GPT-6.2 series, built for the hardest projects, with text, image and… |

@@ -1093,33 +1093,9 @@
    }
   },
   {
-   "id": "openai/gpt-5.6-luna-pro",
-   "name": "OpenAI: GPT-5.6 Luna Pro",
-   "description": "GPT-5.6 Luna Pro is the same GPT-5.6 Luna model, OpenAI's smallest GPT-5.6 tier, served in OpenAI's pro reasoning mode rather than as different weights. In pro mode the model performs more work on each request before returning a single final answer, which OpenAI says can improve reliability on difficult tasks at the expense of higher latency and token usage. Use it when Luna's speed tier is preferred but a particular request is hard; keep standard Luna for routine, high-volume traffic.",
-   "context_length": 1050000,
-   "pricing": {
-    "prompt": "0.0000002",
-    "completion": "0.0000012",
-    "request": "0",
-    "image": "0"
-   }
-  },
-  {
    "id": "openai/gpt-5.6-sol",
    "name": "OpenAI: GPT-5.6 Sol",
    "description": "GPT-5.6 Sol is the flagship tier of OpenAI's GPT-5.6 reasoning family, accepting text and image input; OpenAI says it roughly corresponds to the unsuffixed tier of earlier GPT-5 families, and the plain GPT-5.6 name routes to it. OpenAI positions it for complex professional work, including coding, knowledge work, cybersecurity and science. Pick it over GPT-5.6 Terra or Luna when tasks need the most capability in this family, or the Sol Pro variant for the hardest requests.",
-   "context_length": 1050000,
-   "pricing": {
-    "prompt": "0.000004",
-    "completion": "0.00002",
-    "request": "0",
-    "image": "0"
-   }
-  },
-  {
-   "id": "openai/gpt-5.6-sol-pro",
-   "name": "OpenAI: GPT-5.6 Sol Pro",
-   "description": "GPT-5.6 Sol Pro is the same GPT-5.6 Sol model, the flagship of OpenAI's GPT-5.6 family, served in OpenAI's pro reasoning mode rather than as a separate model. Pro mode spends more model work on each request before returning one final answer, which OpenAI recommends for complex optimization, high-value coding or review, and deep analysis. It brings higher latency and token usage, so standard Sol remains the better choice for routine or latency-sensitive work.",
    "context_length": 1050000,
    "pricing": {
     "prompt": "0.000004",
@@ -1141,33 +1117,9 @@
    }
   },
   {
-   "id": "openai/gpt-5.6-terra-pro",
-   "name": "OpenAI: GPT-5.6 Terra Pro",
-   "description": "GPT-5.6 Terra Pro is the same GPT-5.6 Terra model, the balanced middle tier of OpenAI's GPT-5.6 family, served in OpenAI's pro reasoning mode instead of standard mode. Pro mode applies more model work to each request and returns a single final answer, which OpenAI says can improve reliability on difficult problems while increasing latency and token usage. It fits harder coding, review or analysis tasks where Terra's tier is preferred but extra quality on a single answer matters.",
-   "context_length": 1050000,
-   "pricing": {
-    "prompt": "0.000002",
-    "completion": "0.000012",
-    "request": "0",
-    "image": "0"
-   }
-  },
-  {
    "id": "openai/gpt-6-astra",
    "name": "OpenAI: GPT-6 Astra",
    "description": "GPT-6 Astra is OpenAI's flagship GPT-6 reasoning model, described by OpenAI as its most capable model for the most demanding work, with text and image input. OpenAI recommends it for complex reasoning, coding, computer use, research and document creation, including multi-step workflows across code, browsers and professional software. It is the top tier above GPT-6.1 Sol and GPT-6 Luna; choose it when quality matters most, or the Astra Pro variant for the hardest requests.",
-   "context_length": 1050000,
-   "pricing": {
-    "prompt": "0.00001",
-    "completion": "0.00005",
-    "request": "0",
-    "image": "0"
-   }
-  },
-  {
-   "id": "openai/gpt-6-astra-pro",
-   "name": "OpenAI: GPT-6 Astra Pro",
-   "description": "GPT-6 Astra Pro is the same GPT-6 Astra model, OpenAI's most capable GPT-6 tier, served in OpenAI's pro reasoning mode rather than as different weights. In pro mode the model does more work on each request before returning one final answer, which OpenAI suggests for complex optimization, high-value coding or review, and deep analysis. Expect higher latency and token usage than standard Astra, so reserve it for problems where a marginal quality gain changes the outcome.",
    "context_length": 1050000,
    "pricing": {
     "prompt": "0.00001",
@@ -1189,18 +1141,6 @@
    }
   },
   {
-   "id": "openai/gpt-6-luna-pro",
-   "name": "OpenAI: GPT-6 Luna Pro",
-   "description": "GPT-6 Luna Pro is the same GPT-6 Luna model, OpenAI's most efficient GPT-6 tier, served in OpenAI's pro reasoning mode instead of standard mode. Pro mode spends more model work per request and returns one final answer, which OpenAI says can improve reliability on difficult tasks while raising latency and token usage. It suits occasional hard requests in a Luna-based workload; for routine, latency-sensitive or high-volume traffic, OpenAI recommends standard mode.",
-   "context_length": 1050000,
-   "pricing": {
-    "prompt": "0.0000001",
-    "completion": "0.0000005",
-    "request": "0",
-    "image": "0"
-   }
-  },
-  {
    "id": "openai/gpt-6-sol",
    "name": "OpenAI: GPT-6 Sol",
    "description": "GPT-6 Sol is the middle tier of OpenAI's GPT-6 reasoning family, released in September 2026 alongside GPT-6 Luna and built, according to OpenAI, for complex coding and agentic workflows, with text and image input. It was trained with methods similar to GPT-6 Astra to bring much of Astra's capability to a faster tier. OpenAI's docs now point to GPT-6.1 Sol as the updated Sol model, so this entry mainly suits workloads already validated on GPT-6 Sol.",
@@ -1213,33 +1153,9 @@
    }
   },
   {
-   "id": "openai/gpt-6-sol-pro",
-   "name": "OpenAI: GPT-6 Sol Pro",
-   "description": "GPT-6 Sol Pro is the same GPT-6 Sol model, the middle tier of OpenAI's GPT-6 family, served in OpenAI's pro reasoning mode rather than as a separate model. Pro mode does more model work on each request before returning a single final answer, which OpenAI suggests for difficult coding, review and deep analysis where quality outweighs speed. It adds latency and token usage compared with standard GPT-6 Sol, and OpenAI's docs point to GPT-6.1 Sol as the updated Sol model.",
-   "context_length": 1050000,
-   "pricing": {
-    "prompt": "0.000002",
-    "completion": "0.00001",
-    "request": "0",
-    "image": "0"
-   }
-  },
-  {
    "id": "openai/gpt-6.1-sol",
    "name": "OpenAI: GPT-6.1 Sol",
    "description": "GPT-6.1 Sol is OpenAI's upgrade to GPT-6 Sol, introduced at DevDay 2026 and positioned between GPT-6 Astra and GPT-6 Luna, with text and image input. OpenAI says it delivers near-Astra performance for complex coding, computer use and professional work, and recommends comparing it with Astra on your own tasks. Pick it for demanding agentic work at scale when Astra's full depth is not required; it always reasons at least at a low level and has no reasoning-off option.",
-   "context_length": 1050000,
-   "pricing": {
-    "prompt": "0.000002",
-    "completion": "0.00001",
-    "request": "0",
-    "image": "0"
-   }
-  },
-  {
-   "id": "openai/gpt-6.1-sol-pro",
-   "name": "OpenAI: GPT-6.1 Sol Pro",
-   "description": "GPT-6.1 Sol Pro is the same GPT-6.1 Sol model, OpenAI's near-Astra GPT-6 tier, served in OpenAI's pro reasoning mode rather than as different weights. Pro mode spends more model work on each request before returning a single final answer, which OpenAI says can improve reliability on difficult tasks such as complex optimization, high-value code review and deep analysis. It increases latency and token usage, so standard GPT-6.1 Sol remains the default for routine work.",
    "context_length": 1050000,
    "pricing": {
     "prompt": "0.000002",

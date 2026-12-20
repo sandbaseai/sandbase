@@ -1,6 +1,6 @@
-# OpenAI models API: 46 endpoints with pricing and code examples
+# OpenAI models API: 39 endpoints with pricing and code examples
 
-Call 46 OpenAI models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 39 OpenAI models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -17,19 +17,12 @@ Call 46 OpenAI models through SandBase with one API key: no separate account, on
 | [`openai/gpt-5.5`](../models/openai/gpt-5.5.md) | GPT-5.5 is an OpenAI flagship reasoning model with text and image input, made available in the API in April 2026 and described by OpenAI… | $5 input / $30 output per 1M tokens |
 | [`openai/gpt-5.5-pro`](../models/openai/gpt-5.5-pro.md) | GPT-5.5 Pro is a separate OpenAI model in the GPT-5.5 family that uses more compute to think harder and give consistently better answers,… | $30 input / $180 output per 1M tokens |
 | [`openai/gpt-5.6-luna`](../models/openai/gpt-5.6-luna.md) | GPT-5.6 Luna is the smallest, fastest tier of OpenAI's GPT-5.6 reasoning family, with text and image input; OpenAI says it roughly… | $0.2 input / $1.2 output per 1M tokens |
-| [`openai/gpt-5.6-luna-pro`](../models/openai/gpt-5.6-luna-pro.md) | GPT-5.6 Luna Pro is the same GPT-5.6 Luna model, OpenAI's smallest GPT-5.6 tier, served in OpenAI's pro reasoning mode rather than as… | $0.2 input / $1.2 output per 1M tokens |
 | [`openai/gpt-5.6-sol`](../models/openai/gpt-5.6-sol.md) | GPT-5.6 Sol is the flagship tier of OpenAI's GPT-5.6 reasoning family, accepting text and image input; OpenAI says it roughly corresponds… | $4 input / $20 output per 1M tokens |
-| [`openai/gpt-5.6-sol-pro`](../models/openai/gpt-5.6-sol-pro.md) | GPT-5.6 Sol Pro is the same GPT-5.6 Sol model, the flagship of OpenAI's GPT-5.6 family, served in OpenAI's pro reasoning mode rather than… | $4 input / $20 output per 1M tokens |
 | [`openai/gpt-5.6-terra`](../models/openai/gpt-5.6-terra.md) | GPT-5.6 Terra is the middle tier of OpenAI's GPT-5.6 reasoning family, with text and image input, and is described by OpenAI as a balanced… | $2 input / $12 output per 1M tokens |
-| [`openai/gpt-5.6-terra-pro`](../models/openai/gpt-5.6-terra-pro.md) | GPT-5.6 Terra Pro is the same GPT-5.6 Terra model, the balanced middle tier of OpenAI's GPT-5.6 family, served in OpenAI's pro reasoning… | $2 input / $12 output per 1M tokens |
 | [`openai/gpt-6-astra`](../models/openai/gpt-6-astra.md) | GPT-6 Astra is OpenAI's flagship GPT-6 reasoning model, described by OpenAI as its most capable model for the most demanding work, with… | $10 input / $50 output per 1M tokens |
-| [`openai/gpt-6-astra-pro`](../models/openai/gpt-6-astra-pro.md) | GPT-6 Astra Pro is the same GPT-6 Astra model, OpenAI's most capable GPT-6 tier, served in OpenAI's pro reasoning mode rather than as… | $10 input / $50 output per 1M tokens |
 | [`openai/gpt-6-luna`](../models/openai/gpt-6-luna.md) | GPT-6 Luna is the smallest, fastest tier of OpenAI's GPT-6 reasoning family, described by OpenAI as its most efficient model for focused,… | $0.1 input / $0.5 output per 1M tokens |
-| [`openai/gpt-6-luna-pro`](../models/openai/gpt-6-luna-pro.md) | GPT-6 Luna Pro is the same GPT-6 Luna model, OpenAI's most efficient GPT-6 tier, served in OpenAI's pro reasoning mode instead of standard… | $0.1 input / $0.5 output per 1M tokens |
 | [`openai/gpt-6-sol`](../models/openai/gpt-6-sol.md) | GPT-6 Sol is the middle tier of OpenAI's GPT-6 reasoning family, released in September 2026 alongside GPT-6 Luna and built, according to… | $2 input / $10 output per 1M tokens |
-| [`openai/gpt-6-sol-pro`](../models/openai/gpt-6-sol-pro.md) | GPT-6 Sol Pro is the same GPT-6 Sol model, the middle tier of OpenAI's GPT-6 family, served in OpenAI's pro reasoning mode rather than as… | $2 input / $10 output per 1M tokens |
 | [`openai/gpt-6.1-sol`](../models/openai/gpt-6.1-sol.md) | GPT-6.1 Sol is OpenAI's upgrade to GPT-6 Sol, introduced at DevDay 2026 and positioned between GPT-6 Astra and GPT-6 Luna, with text and… | $2 input / $10 output per 1M tokens |
-| [`openai/gpt-6.1-sol-pro`](../models/openai/gpt-6.1-sol-pro.md) | GPT-6.1 Sol Pro is the same GPT-6.1 Sol model, OpenAI's near-Astra GPT-6 tier, served in OpenAI's pro reasoning mode rather than as… | $2 input / $10 output per 1M tokens |
 | [`openai/gpt-6.1-terra`](../models/openai/gpt-6.1-terra.md) | GPT-6.1 Terra is the middle tier of OpenAI's GPT-6.1 family and the replacement for GPT-5.6 Terra, with text and image input. OpenAI… | $1 input / $5 output per 1M tokens |
 | [`openai/gpt-6.1-terra-pro`](../models/openai/gpt-6.1-terra-pro.md) | GPT-6.1 Terra Pro is the same GPT-6.1 Terra model, the balanced middle tier of OpenAI's GPT-6.1 family, served in OpenAI's pro reasoning… | $1 input / $5 output per 1M tokens |
 | [`openai/gpt-6.2-astra`](../models/openai/gpt-6.2-astra.md) | GPT-6.2 Astra is the flagship model of OpenAI's GPT-6.2 series, built for the hardest projects, with text, image and file input and a… | $8 input / $40 output per 1M tokens |

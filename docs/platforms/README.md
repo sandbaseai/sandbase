@@ -18,11 +18,11 @@
 | [YouTube](youtube.md) | 54 | data API |
 | [Zhihu](zhihu.md) | 51 | data API |
 | [Bilibili](bilibili.md) | 46 | data API |
-| [OpenAI](openai.md) | 46 | LLM, audio model, embedding model, image generation model |
 | [PixVerse](pixverse.md) | 46 | video generation model |
 | [Meshy](meshy.md) | 45 | image generation model |
 | [Bytedance](bytedance.md) | 44 | LLM, audio model, image generation model, video generation model |
 | [Kuaishou](kuaishou.md) | 40 | data API |
+| [OpenAI](openai.md) | 39 | LLM, audio model, embedding model, image generation model |
 | [Ahrefs](ahrefs.md) | 38 | data API |
 | [LinkedIn](linkedin.md) | 38 | data API |
 | [Influencers.club](influencers-club.md) | 37 | data API |
