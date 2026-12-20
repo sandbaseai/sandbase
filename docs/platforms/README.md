@@ -15,10 +15,10 @@
 | [Weibo](weibo.md) | 63 | data API |
 | [Polymarket](polymarket.md) | 59 | data API |
 | [KwaiVGI](kwaivgi.md) | 57 | audio model, image generation model, video generation model |
-| [OpenAI](openai.md) | 56 | LLM, audio model, embedding model, image generation model |
 | [YouTube](youtube.md) | 54 | data API |
 | [Zhihu](zhihu.md) | 51 | data API |
 | [Bilibili](bilibili.md) | 46 | data API |
+| [OpenAI](openai.md) | 46 | LLM, audio model, embedding model, image generation model |
 | [PixVerse](pixverse.md) | 46 | video generation model |
 | [Meshy](meshy.md) | 45 | image generation model |
 | [Bytedance](bytedance.md) | 44 | LLM, audio model, image generation model, video generation model |

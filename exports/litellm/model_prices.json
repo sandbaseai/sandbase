@@ -579,27 +579,6 @@
   "output_cost_per_token": 1e-05,
   "max_input_tokens": 128000
  },
- "sandbase/openai/gpt-4o-2024-05-13": {
-  "litellm_provider": "openai",
-  "mode": "chat",
-  "input_cost_per_token": 5e-06,
-  "output_cost_per_token": 1.5e-05,
-  "max_input_tokens": 128000
- },
- "sandbase/openai/gpt-4o-2024-08-06": {
-  "litellm_provider": "openai",
-  "mode": "chat",
-  "input_cost_per_token": 2.5e-06,
-  "output_cost_per_token": 1e-05,
-  "max_input_tokens": 128000
- },
- "sandbase/openai/gpt-4o-2024-11-20": {
-  "litellm_provider": "openai",
-  "mode": "chat",
-  "input_cost_per_token": 2.5e-06,
-  "output_cost_per_token": 1e-05,
-  "max_input_tokens": 128000
- },
  "sandbase/openai/gpt-4o-mini": {
   "litellm_provider": "openai",
   "mode": "chat",
@@ -621,27 +600,6 @@
   "output_cost_per_token": 2e-06,
   "max_input_tokens": 400000
  },
- "sandbase/openai/gpt-5.1": {
-  "litellm_provider": "openai",
-  "mode": "chat",
-  "input_cost_per_token": 1.25e-06,
-  "output_cost_per_token": 1e-05,
-  "max_input_tokens": 400000
- },
- "sandbase/openai/gpt-5.1-codex": {
-  "litellm_provider": "openai",
-  "mode": "chat",
-  "input_cost_per_token": 1.25e-06,
-  "output_cost_per_token": 1e-05,
-  "max_input_tokens": 400000
- },
- "sandbase/openai/gpt-5.2": {
-  "litellm_provider": "openai",
-  "mode": "chat",
-  "input_cost_per_token": 1.75e-06,
-  "output_cost_per_token": 1.4e-05,
-  "max_input_tokens": 400000
- },
  "sandbase/openai/gpt-5.3-codex": {
   "litellm_provider": "openai",
   "mode": "chat",
@@ -661,13 +619,6 @@
   "mode": "chat",
   "input_cost_per_token": 7.5e-07,
   "output_cost_per_token": 4.5e-06,
-  "max_input_tokens": 400000
- },
- "sandbase/openai/gpt-5.4-nano": {
-  "litellm_provider": "openai",
-  "mode": "chat",
-  "input_cost_per_token": 2.0000000000000002e-07,
-  "output_cost_per_token": 1.25e-06,
   "max_input_tokens": 400000
  },
  "sandbase/openai/gpt-5.5": {

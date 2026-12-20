@@ -1,12 +1,12 @@
 # SandBase capability index
 
-3933 capabilities · generated 2026-12-19T08:22:37Z
+3923 capabilities · generated 2026-12-20T04:21:49Z
 
 - [api](#api) (3058)
 - [audio](#audio) (166)
 - [embedding](#embedding) (2)
-- [image](#image) (265)
-- [llm](#llm) (138)
+- [image](#image) (262)
+- [llm](#llm) (131)
 - [video](#video) (304)
 
 ## api
@@ -3433,9 +3433,6 @@
 | [`minimax/h3-image-highspeed`](models/minimax/h3-image-highspeed.md) | 0.05–0.18 | async | MiniMax H3 Image Highspeed is the faster version of MiniMax's H3 image generation model, with the same prompt… |
 | [`minimax/h3-image-highspeed/edit`](models/minimax/h3-image-highspeed/edit.md) | 0.066–0.196 | async | MiniMax H3 Image Highspeed Edit is the faster version of MiniMax H3 Image Edit, editing and composing images from 1 to… |
 | [`minimax/h3-image/edit`](models/minimax/h3-image/edit.md) | 0.038–0.098 | async | MiniMax H3 Image Edit edits and composes images from 1 to 16 reference images with MiniMax's H3 image model, following… |
-| [`openai/gpt-image-1-mini/edit`](models/openai/gpt-image-1-mini/edit.md) | 0.007–0.054 | async | Gpt Image 1 Mini Edit is OpenAI's intelligent image editing model. Transform, retouch, and reimagine existing images… |
-| [`openai/gpt-image-1.5`](models/openai/gpt-image-1.5.md) | 0.014–0.205 | async | Gpt Image 1.5 is OpenAI's advanced text-to-image AI model. Create photorealistic images, illustrations, and concept… |
-| [`openai/gpt-image-1.5/edit`](models/openai/gpt-image-1.5/edit.md) | 0.009–0.2 | async | Gpt Image 1.5 Edit by OpenAI - AI-powered image editing, style transfer, and transformation. Edit photos with natural… |
 | [`openai/gpt-image-2`](models/openai/gpt-image-2.md) | 0.01–0.72 | async | GPT Image 2, OpenAI's latest image model, is capable of making fine-grained, detailed edits to images. |
 | [`openai/gpt-image-2.5-flare`](models/openai/gpt-image-2.5-flare.md) | 0.01–1 | sync, async | GPT Image 2.5 Flare is optimized for fast, high-quality image generation for everyday creative workflows. |
 | [`openai/gpt-image-2.5-flare/edit`](models/openai/gpt-image-2.5-flare/edit.md) | 0.025–1.015 | sync, async | GPT Image 2.5 Flare Edit is optimized for fast, high-quality image editing and multi-image composition. |
@@ -3607,19 +3604,12 @@
 | [`openai/gpt-4.1-mini`](models/openai/gpt-4.1-mini.md) | 0.4 / 1.6 per 1M tok | sync | GPT-4.1 mini is the smaller, faster tier of OpenAI's GPT-4.1 series, released in April 2025 as a non-reasoning model… |
 | [`openai/gpt-4.1-nano`](models/openai/gpt-4.1-nano.md) | 0.1 / 0.4 per 1M tok | sync | GPT-4.1 nano is the fastest and smallest tier of OpenAI's GPT-4.1 series, released in April 2025 as a non-reasoning… |
 | [`openai/gpt-4o`](models/openai/gpt-4o.md) | 2.5 / 10 per 1M tok | sync | GPT-4o ("o" for "omni") is OpenAI's versatile, high-intelligence GPT model released in May 2024, accepting text and… |
-| [`openai/gpt-4o-2024-05-13`](models/openai/gpt-4o-2024-05-13.md) | 5 / 15 per 1M tok | sync | This is the pinned May 13, 2024 snapshot of OpenAI's GPT-4o, the original API release of the model, with text and… |
-| [`openai/gpt-4o-2024-08-06`](models/openai/gpt-4o-2024-08-06.md) | 2.5 / 10 per 1M tok | sync | This is the pinned August 6, 2024 snapshot of OpenAI's GPT-4o, accepting text and image input and producing text… |
-| [`openai/gpt-4o-2024-11-20`](models/openai/gpt-4o-2024-11-20.md) | 2.5 / 10 per 1M tok | sync | This is the pinned November 20, 2024 snapshot of OpenAI's GPT-4o, with text and image input and text output, plus… |
 | [`openai/gpt-4o-mini`](models/openai/gpt-4o-mini.md) | 0.15 / 0.6 per 1M tok | sync | GPT-4o mini is OpenAI's small, fast model from the GPT-4o family, released in July 2024 with text and image input and… |
 | [`openai/gpt-5`](models/openai/gpt-5.md) | 1.25 / 10 per 1M tok | sync | GPT-5 is OpenAI's reasoning model released in August 2025 for coding, reasoning and agentic tasks across domains,… |
 | [`openai/gpt-5-mini`](models/openai/gpt-5-mini.md) | 0.25 / 2 per 1M tok | sync | GPT-5 mini is the faster, more efficient tier of OpenAI's GPT-5 reasoning family, released in August 2025 with text… |
-| [`openai/gpt-5.1`](models/openai/gpt-5.1.md) | 1.25 / 10 per 1M tok | sync | GPT-5.1 is OpenAI's GPT-5 series flagship released in November 2025 for coding and agentic tasks, with text and image… |
-| [`openai/gpt-5.1-codex`](models/openai/gpt-5.1-codex.md) | 1.25 / 10 per 1M tok | sync | GPT-5.1-Codex is a version of OpenAI's GPT-5.1 optimized for agentic coding in Codex and similar environments,… |
-| [`openai/gpt-5.2`](models/openai/gpt-5.2.md) | 1.75 / 14 per 1M tok | sync | GPT-5.2 is OpenAI's GPT-5 series flagship released in December 2025, positioned by OpenAI for complex professional… |
 | [`openai/gpt-5.3-codex`](models/openai/gpt-5.3-codex.md) | 1.75 / 14 per 1M tok | sync | GPT-5.3-Codex is OpenAI's agentic coding model announced in February 2026, optimized for Codex and similar… |
 | [`openai/gpt-5.4`](models/openai/gpt-5.4.md) | 2.5 / 15 per 1M tok | sync | GPT-5.4 is OpenAI's flagship GPT-5.4 reasoning model for complex professional work, released in March 2026 with text… |
 | [`openai/gpt-5.4-mini`](models/openai/gpt-5.4-mini.md) | 0.75 / 4.5 per 1M tok | sync | GPT-5.4 mini is the smaller, faster tier of OpenAI's GPT-5.4 family, released in March 2026 with text and image input… |
-| [`openai/gpt-5.4-nano`](models/openai/gpt-5.4-nano.md) | 0.2 / 1.25 per 1M tok | sync | GPT-5.4 nano is the smallest and fastest tier of OpenAI's GPT-5.4 family, released in March 2026 with text and image… |
 | [`openai/gpt-5.5`](models/openai/gpt-5.5.md) | 5 / 30 per 1M tok | sync | GPT-5.5 is an OpenAI flagship reasoning model with text and image input, made available in the API in April 2026 and… |
 | [`openai/gpt-5.5-pro`](models/openai/gpt-5.5-pro.md) | 30 / 180 per 1M tok | sync | GPT-5.5 Pro is a separate OpenAI model in the GPT-5.5 family that uses more compute to think harder and give… |
 | [`openai/gpt-5.6-luna`](models/openai/gpt-5.6-luna.md) | 0.2 / 1.2 per 1M tok | sync | GPT-5.6 Luna is the smallest, fastest tier of OpenAI's GPT-5.6 reasoning family, with text and image input; OpenAI… |

@@ -2364,19 +2364,12 @@ openai/gpt-4.1,llm,OpenAI,per_token,,2,8,,,,sync,POST /v1/chat/completions
 openai/gpt-4.1-mini,llm,OpenAI,per_token,,0.4,1.6,,,,sync,POST /v1/chat/completions
 openai/gpt-4.1-nano,llm,OpenAI,per_token,,0.1,0.4,,,,sync,POST /v1/chat/completions
 openai/gpt-4o,llm,OpenAI,per_token,,2.5,10,,,,sync,POST /v1/chat/completions
-openai/gpt-4o-2024-05-13,llm,OpenAI,per_token,,5,15,,,,sync,POST /v1/chat/completions
-openai/gpt-4o-2024-08-06,llm,OpenAI,per_token,,2.5,10,,,,sync,POST /v1/chat/completions
-openai/gpt-4o-2024-11-20,llm,OpenAI,per_token,,2.5,10,,,,sync,POST /v1/chat/completions
 openai/gpt-4o-mini,llm,OpenAI,per_token,,0.15,0.6,,,,sync,POST /v1/chat/completions
 openai/gpt-5,llm,OpenAI,per_token,,1.25,10,,,,sync,POST /v1/chat/completions
 openai/gpt-5-mini,llm,OpenAI,per_token,,0.25,2,,,,sync,POST /v1/chat/completions
-openai/gpt-5.1,llm,OpenAI,per_token,,1.25,10,,,,sync,POST /v1/chat/completions
-openai/gpt-5.1-codex,llm,OpenAI,per_token,,1.25,10,,,,sync,POST /v1/chat/completions
-openai/gpt-5.2,llm,OpenAI,per_token,,1.75,14,,,,sync,POST /v1/chat/completions
 openai/gpt-5.3-codex,llm,OpenAI,per_token,,1.75,14,,,,sync,POST /v1/chat/completions
 openai/gpt-5.4,llm,OpenAI,per_token,,2.5,15,,,,sync,POST /v1/chat/completions
 openai/gpt-5.4-mini,llm,OpenAI,per_token,,0.75,4.5,,,,sync,POST /v1/chat/completions
-openai/gpt-5.4-nano,llm,OpenAI,per_token,,0.2,1.25,,,,sync,POST /v1/chat/completions
 openai/gpt-5.5,llm,OpenAI,per_token,,5,30,,,,sync,POST /v1/chat/completions
 openai/gpt-5.5-pro,llm,OpenAI,per_token,,30,180,,,,sync,POST /v1/chat/completions
 openai/gpt-5.6-luna,llm,OpenAI,per_token,,0.2,1.2,,,,sync,POST /v1/chat/completions
@@ -2400,9 +2393,6 @@ openai/gpt-6.2-astra-pro,llm,OpenAI,per_token,,8,40,,,,sync,POST /v1/chat/comple
 openai/gpt-6.2-sol,llm,OpenAI,per_token,,2,10,,,,sync,POST /v1/chat/completions
 openai/gpt-6.2-sol-pro,llm,OpenAI,per_token,,2,10,,,,sync,POST /v1/chat/completions
 openai/gpt-6.3-astra,llm,OpenAI,per_token,,8,40,,,,sync,POST /v1/chat/completions
-openai/gpt-image-1-mini/edit,image,OpenAI,formula,,,,0.007,0.054,,async,POST /v1/run
-openai/gpt-image-1.5,image,OpenAI,formula,,,,0.014,0.205,,async,POST /v1/run
-openai/gpt-image-1.5/edit,image,OpenAI,formula,,,,0.009,0.2,,async,POST /v1/run
 openai/gpt-image-2,image,OpenAI,formula,,,,0.01,0.72,,async,POST /v1/run
 openai/gpt-image-2.5-flare,image,OpenAI,formula,,,,0.01,1,,sync async,POST /v1/run
 openai/gpt-image-2.5-flare/edit,image,OpenAI,formula,,,,0.025,1.015,,sync async,POST /v1/run
