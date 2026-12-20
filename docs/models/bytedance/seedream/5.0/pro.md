@@ -2,7 +2,7 @@
 
 `bytedance/seedream/5.0/pro` · image generation model · Bytedance · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.09 per run, depending on parameters · **Modes:** async
+**Price:** from $0.045 per run, depending on parameters · **Modes:** async
 
 Seedream 5.0 Pro by Bytedance - generate stunning images from text prompts with state-of-the-art AI. Supports multiple aspect ratios, styles, and high-resolution output for creative and commercial use.
 
@@ -12,9 +12,9 @@ Seedream 5.0 Pro by Bytedance - generate stunning images from text prompts with 
 
 | parameters | USD |
 |---|---|
-| num_images=1 | 0.09 |
+| num_images=1 | 0.045 |
 
-Formula: `(params.num_images ?? 1) * 0.09`
+Formula: `(params.num_images ?? 1) * 0.045`
 
 ## Call it
 
@@ -87,11 +87,11 @@ Seedream 5.0 Pro is ByteDance's top image tier: photorealistic detail, dense lay
 
 ### Billing
 
-$0.09 per image.
+$0.045 per image.
 
 | Request | Price |
 |---|---|
-| One image | $0.09 |
+| One image | $0.045 |
 
 Failed runs are not charged.
 

@@ -2,7 +2,7 @@
 
 `bytedance/seedream/5.0/pro/edit` · image generation model · Bytedance · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.096 per run, depending on parameters · **Modes:** async
+**Price:** from $0.051 per run, depending on parameters · **Modes:** async
 
 Seedream 5.0 Pro is Bytedance's intelligent image editing model. Transform, retouch, and reimagine existing images using text prompts - from background replacement to artistic style conversion.
 
@@ -12,9 +12,9 @@ Seedream 5.0 Pro is Bytedance's intelligent image editing model. Transform, reto
 
 | parameters | USD |
 |---|---|
-| num_images=1 | 0.096 |
+| num_images=1 | 0.051 |
 
-Formula: `(params.num_images ?? 1) * (0.09 + Math.max(0.0, len(params.images ?? []) - 1.0) * 0.003)`
+Formula: `(params.num_images ?? 1) * (0.045 + Math.max(0.0, len(params.images ?? []) - 1.0) * 0.003)`
 
 ## Call it
 
@@ -95,13 +95,13 @@ Seedream 5.0 Pro edit: change or fuse up to 10 images with an instruction while 
 
 ### Billing
 
-$0.09 per output image plus $0.003 for each input image after the first.
+$0.045 per output image plus $0.003 for each input image after the first.
 
 | Inputs | Price |
 |---|---|
-| 1 input image | $0.09 |
-| 3 input images | $0.096 |
-| 10 input images | $0.117 |
+| 1 input image | $0.045 |
+| 3 input images | $0.051 |
+| 10 input images | $0.072 |
 
 Failed runs are not charged.
 

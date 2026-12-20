@@ -1,6 +1,6 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-20T08:23:22Z",
+ "generated_at": "2026-12-20T20:23:54Z",
  "base_url": "https://api.sandbase.ai",
  "count": 3916,
  "counts_by_type": {
@@ -65544,8 +65544,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.004,
-    "usd_to": 0.004
+    "usd_from": 0.1,
+    "usd_to": 0.1
    },
    "record": "catalog/models/mureka/8/song/extend.json"
   },
@@ -68205,8 +68205,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.09,
-    "usd_to": 0.09
+    "usd_from": 0.045,
+    "usd_to": 0.045
    },
    "record": "catalog/models/bytedance/seedream/5.0/pro.json"
   },
@@ -68226,8 +68226,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.096,
-    "usd_to": 0.096
+    "usd_from": 0.051,
+    "usd_to": 0.051
    },
    "record": "catalog/models/bytedance/seedream/5.0/pro/edit.json"
   },

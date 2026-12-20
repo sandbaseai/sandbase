@@ -454,8 +454,8 @@ bytedance/seedream/5.0/flash,image,Bytedance,per_call,0.018,,,,,,async,POST /v1/
 bytedance/seedream/5.0/flash/edit,image,Bytedance,per_call,0.018,,,,,,async,POST /v1/run
 bytedance/seedream/5.0/lite,image,Bytedance,per_call,0.035,,,,,,async,POST /v1/run
 bytedance/seedream/5.0/lite/edit,image,Bytedance,per_call,0.035,,,,,,async,POST /v1/run
-bytedance/seedream/5.0/pro,image,Bytedance,formula,,,,0.09,0.09,,async,POST /v1/run
-bytedance/seedream/5.0/pro/edit,image,Bytedance,formula,,,,0.096,0.096,,async,POST /v1/run
+bytedance/seedream/5.0/pro,image,Bytedance,formula,,,,0.045,0.045,,async,POST /v1/run
+bytedance/seedream/5.0/pro/edit,image,Bytedance,formula,,,,0.051,0.051,,async,POST /v1/run
 bytedance/seedream/5.5,image,Bytedance,formula,,,,0.02,0.035,,async,POST /v1/run
 bytedance/seedream/5.5/edit,image,Bytedance,formula,,,,0.028,0.043,,async,POST /v1/run
 bytedance/seedvr/upscale/image,image,Bytedance,per_call,0.01,,,,,,async,POST /v1/run
@@ -2262,7 +2262,7 @@ moonshotai/kimi-k3,llm,Moonshotai,per_token,,3,15,,,,sync,POST /v1/chat/completi
 moonshotai/kimi-k3.1-pro,llm,Moonshotai,per_token,,2,10,,,,sync,POST /v1/chat/completions
 mureka/8/instrumental,audio,Mureka,formula,,,,0.045,0.045,,async,POST /v1/run
 mureka/8/song,audio,Mureka,formula,,,,0.3,0.3,,async,POST /v1/run
-mureka/8/song/extend,audio,Mureka,formula,,,,0.004,0.004,,async,POST /v1/run
+mureka/8/song/extend,audio,Mureka,formula,,,,0.1,0.1,,async,POST /v1/run
 mureka/8/song/remix,audio,Mureka,formula,,,,0.2,0.2,,async,POST /v1/run
 mureka/8/soundtrack,audio,Mureka,formula,,,,0.1,0.1,,async,POST /v1/run
 mureka/8/track,audio,Mureka,formula,,,,0.09,0.09,,async,POST /v1/run

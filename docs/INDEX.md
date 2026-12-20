@@ -1,6 +1,6 @@
 # SandBase capability index
 
-3916 capabilities · generated 2026-12-20T08:23:22Z
+3916 capabilities · generated 2026-12-20T20:23:54Z
 
 - [api](#api) (3058)
 - [audio](#audio) (166)
@@ -3160,7 +3160,7 @@
 | [`mirelo/sfx2.0/video-to-audio`](models/mirelo/sfx2.0/video-to-audio.md) | ~0.15 | async | Mirelo SFX 2.0 generates a soundtrack of synchronized sound effects for a video and returns it as an audio file. It… |
 | [`mureka/8/instrumental`](models/mureka/8/instrumental.md) | 0.045 | async | Mureka 8 Instrumental generates instrumental music without vocals from a text description or from an uploaded… |
 | [`mureka/8/song`](models/mureka/8/song.md) | 0.3 | async | Mureka 8 Song generates a complete song with vocals from your lyrics or from a text description, with genre, vocal… |
-| [`mureka/8/song/extend`](models/mureka/8/song/extend.md) | 0.004 | async | Mureka 8 Song Extend lengthens a Mureka song or uploaded audio from a chosen timestamp with new lyrics, adding to the… |
+| [`mureka/8/song/extend`](models/mureka/8/song/extend.md) | 0.1 | async | Mureka 8 Song Extend lengthens a Mureka song or uploaded audio from a chosen timestamp with new lyrics, adding to the… |
 | [`mureka/8/song/remix`](models/mureka/8/song/remix.md) | 0.2 | async | Mureka 8 Song Remix re-arranges a Mureka song or uploaded full song into a new style using complete lyrics and a… |
 | [`mureka/8/soundtrack`](models/mureka/8/soundtrack.md) | 0.1 | async | Mureka 8 Soundtrack composes a soundtrack that fits an uploaded video or image, with optional style guidance and audio… |
 | [`mureka/8/track`](models/mureka/8/track.md) | 0.09 | async | Mureka 8 Track generates a new vocal or instrument track, such as drums, bass or strings, for an existing Mureka song… |
@@ -3302,8 +3302,8 @@
 | [`bytedance/seedream/5.0/flash/edit`](models/bytedance/seedream/5.0/flash/edit.md) | 0.018 / call | async | Seedream 5.0 Flash Editing edits and fuses up to 10 reference images from a text instruction at one flat price per… |
 | [`bytedance/seedream/5.0/lite`](models/bytedance/seedream/5.0/lite.md) | 0.035 / call | async | Seedream 5.0 Lite — Fast Text-to-Image API The lightweight version of Seedream 5.0, delivering high-quality,… |
 | [`bytedance/seedream/5.0/lite/edit`](models/bytedance/seedream/5.0/lite/edit.md) | 0.035 / call | async | Seedream 5.0 Lite — Fast Text-to-Image API The lightweight version of Seedream 5.0, delivering high-quality,… |
-| [`bytedance/seedream/5.0/pro`](models/bytedance/seedream/5.0/pro.md) | 0.09 | async | Seedream 5.0 Pro by Bytedance - generate stunning images from text prompts with state-of-the-art AI. Supports multiple… |
-| [`bytedance/seedream/5.0/pro/edit`](models/bytedance/seedream/5.0/pro/edit.md) | 0.096 | async | Seedream 5.0 Pro is Bytedance's intelligent image editing model. Transform, retouch, and reimagine existing images… |
+| [`bytedance/seedream/5.0/pro`](models/bytedance/seedream/5.0/pro.md) | 0.045 | async | Seedream 5.0 Pro by Bytedance - generate stunning images from text prompts with state-of-the-art AI. Supports multiple… |
+| [`bytedance/seedream/5.0/pro/edit`](models/bytedance/seedream/5.0/pro/edit.md) | 0.051 | async | Seedream 5.0 Pro is Bytedance's intelligent image editing model. Transform, retouch, and reimagine existing images… |
 | [`bytedance/seedream/5.5`](models/bytedance/seedream/5.5.md) | 0.02–0.035 | async | Seedream 5.5 by ByteDance generates photorealistic images from text prompts, with accurate small and multilingual text… |
 | [`bytedance/seedream/5.5/edit`](models/bytedance/seedream/5.5/edit.md) | 0.028–0.043 | async | Seedream 5.5 Edit by ByteDance edits images with text instructions and up to 10 reference images. It keeps unedited… |
 | [`bytedance/seedvr/upscale/image`](models/bytedance/seedvr/upscale/image.md) | 0.01 / call | async | Seedvr Upscale Image by Bytedance - AI-powered image editing, style transfer, and transformation. Edit photos with… |
