@@ -22,7 +22,6 @@
 | [PixVerse](pixverse.md) | 46 | video generation model |
 | [Meshy](meshy.md) | 45 | image generation model |
 | [Kuaishou](kuaishou.md) | 40 | data API |
-| [OpenAI](openai.md) | 39 | LLM, audio model, embedding model, image generation model |
 | [Ahrefs](ahrefs.md) | 38 | data API |
 | [LinkedIn](linkedin.md) | 38 | data API |
 | [Influencers.club](influencers-club.md) | 37 | data API |
@@ -30,6 +29,8 @@
 | [FRED](fred.md) | 35 | data API |
 | [MiniMax](minimax.md) | 35 | audio model, image generation model, video generation model |
 | [Reddit](reddit.md) | 35 | data API |
+| [OpenAI](openai.md) | 34 | LLM, audio model, embedding model, image generation model |
+| [Tencent](tencent.md) | 32 | LLM, image generation model, video generation model |
 | [Fiscal.ai](fiscal-ai.md) | 30 | data API |
 | [Tripo3D](tripo3d.md) | 29 | image generation model |
 | [X (Twitter)](x-twitter.md) | 29 | data API |
@@ -38,7 +39,6 @@
 | [GitHub](github.md) | 27 | data API |
 | [SEC EDGAR](sec-edgar.md) | 27 | data API |
 | [Stability AI](stability-ai.md) | 26 | audio model |
-| [Tencent](tencent.md) | 26 | LLM, image generation model, video generation model |
 | [xAI](xai.md) | 26 | LLM, audio model, image generation model, video generation model |
 | [Midjourney](midjourney.md) | 25 | image generation model |
 | [Mureka](mureka.md) | 25 | audio model, video generation model |
@@ -73,7 +73,6 @@
 | [Epic Games Store](epic-games-store.md) | 12 | data API |
 | [H&M](h-m.md) | 12 | data API |
 | [Hyperliquid](hyperliquid.md) | 12 | data API |
-| [Microsoft](microsoft.md) | 12 | audio model, image generation model |
 | [Open-Meteo](open-meteo.md) | 12 | data API |
 | [Tendata](tendata.md) | 12 | data API |
 | [US Census Bureau](us-census-bureau.md) | 12 | data API |
@@ -88,6 +87,7 @@
 | [Coinbase Exchange](coinbase-exchange.md) | 10 | data API |
 | [GetApp](getapp.md) | 10 | data API |
 | [Lightricks](lightricks.md) | 10 | video generation model |
+| [Microsoft](microsoft.md) | 10 | audio model, image generation model |
 | [Oriane](oriane.md) | 10 | data API |
 | [Temu](temu.md) | 10 | data API |
 | [EODHD](eodhd.md) | 9 | data API |

@@ -196,7 +196,7 @@ Open [`examples/http/sandbase.http`](examples/http/sandbase.http) and click *Sen
 <!-- inside:en -->
 | | Count | Includes |
 |---|---|---|
-| **AI models** | 850+ | 100+ LLMs, 300+ video, 250+ image, 150+ audio: Alibaba, Google, Kling, ByteDance, PixVerse, Meshy, OpenAI, MiniMax, … |
+| **AI models** | 850+ | 100+ LLMs, 300+ video, 250+ image, 150+ audio: Alibaba, Google, Kling, ByteDance, PixVerse, Meshy, MiniMax, OpenAI, … |
 | Social & content | 1,200+ | Douyin, TikTok, Instagram, Xiaohongshu, Weibo, YouTube, Zhihu, Bilibili, Kuaishou, LinkedIn, … |
 | Search, SEO & web data | 300+ | DataForSEO, Ahrefs, Google, Semrush, Firecrawl, Baidu, Brave, Bing, DuckDuckGo, Similarweb, … |
 | E-commerce, apps & reviews | 250+ | 1688, Amazon, Best Buy, Epic Games Store, H&M, Channel3, GetApp, Temu, Etsy, Taobao, … |

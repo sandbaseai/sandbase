@@ -142,29 +142,29 @@
   "pricing": {
     "currency": "USD",
     "model": "formula",
-    "formula": "((params.resolution ?? \"1K\") == \"4K\" ? 0.09 : 0.03)",
+    "formula": "((params.resolution ?? \"1K\") == \"4K\" ? 0.07 : 0.023)",
     "formula_variables": [
       "params.resolution"
     ],
-    "reference_price": 0.03,
+    "reference_price": 0.023,
     "price_examples": [
       {
         "params": {
           "resolution": "1K"
         },
-        "usd": 0.03
+        "usd": 0.023
       },
       {
         "params": {
           "resolution": "2K"
         },
-        "usd": 0.03
+        "usd": 0.023
       },
       {
         "params": {
           "resolution": "4K"
         },
-        "usd": 0.09
+        "usd": 0.07
       }
     ]
   },

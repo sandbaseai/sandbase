@@ -1,14 +1,14 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-21T04:23:59Z",
+ "generated_at": "2026-12-21T08:28:09Z",
  "base_url": "https://api.sandbase.ai",
- "count": 3915,
+ "count": 3914,
  "counts_by_type": {
   "api": 3058,
-  "video": 307,
-  "image": 258,
+  "video": 313,
+  "image": 256,
   "audio": 166,
-  "llm": 124,
+  "llm": 119,
   "embedding": 2
  },
  "models": [
@@ -70128,44 +70128,6 @@
    "record": "catalog/models/microsoft/mai-image-2.7/edit.json"
   },
   {
-   "name": "microsoft/moge-2",
-   "display_name": "MoGe-2",
-   "type": "image",
-   "vendor": "Microsoft",
-   "description": "MoGe-2 by Microsoft estimates metric 3D geometry from a single image and returns a textured GLB mesh, a PLY point cloud, and depth, normal and mask maps.",
-   "tags": [
-    "image-to-3d"
-   ],
-   "modes": [
-    "async"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "per_call",
-    "usd_per_call": 0.05
-   },
-   "record": "catalog/models/microsoft/moge-2.json"
-  },
-  {
-   "name": "microsoft/moge-3",
-   "display_name": "MoGe-3",
-   "type": "image",
-   "vendor": "Microsoft",
-   "description": "MoGe-3 by Microsoft estimates metric 3D geometry from a single image, refining depth with a sparse 3D refiner, and returns a textured GLB mesh, a PLY point cloud, and depth, normal and mask maps.",
-   "tags": [
-    "image-to-3d"
-   ],
-   "modes": [
-    "async"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "per_call",
-    "usd_per_call": 0.075
-   },
-   "record": "catalog/models/microsoft/moge-3.json"
-  },
-  {
    "name": "midjourney/midjourney-v7",
    "display_name": "Midjourney V7",
    "type": "image",
@@ -70690,8 +70652,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.03,
-    "usd_to": 0.09
+    "usd_from": 0.023,
+    "usd_to": 0.07
    },
    "record": "catalog/models/minimax/h3-image.json"
   },
@@ -70711,8 +70673,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.05,
-    "usd_to": 0.18
+    "usd_from": 0.039,
+    "usd_to": 0.13
    },
    "record": "catalog/models/minimax/h3-image-highspeed.json"
   },
@@ -70733,8 +70695,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.066,
-    "usd_to": 0.196
+    "usd_from": 0.051,
+    "usd_to": 0.142
    },
    "record": "catalog/models/minimax/h3-image-highspeed/edit.json"
   },
@@ -70755,8 +70717,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.038,
-    "usd_to": 0.098
+    "usd_from": 0.029,
+    "usd_to": 0.076
    },
    "record": "catalog/models/minimax/h3-image/edit.json"
   },
@@ -74539,31 +74501,6 @@
    "record": "catalog/models/openai/gpt-4.1-mini.json"
   },
   {
-   "name": "openai/gpt-4.1-nano",
-   "display_name": "OpenAI: GPT-4.1 Nano",
-   "type": "llm",
-   "vendor": "OpenAI",
-   "description": "GPT-4.1 nano is the fastest and smallest tier of OpenAI's GPT-4.1 series, released in April 2025 as a non-reasoning model with text and image input and text output. It keeps the 1M-token context window and the instruction-following and tool-calling focus of its siblings, and…",
-   "tags": [
-    "chat",
-    "vision",
-    "structured_output",
-    "function_calling"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/chat/completions",
-   "price": {
-    "model": "per_token",
-    "usd_per_million_tokens": {
-     "input": 0.1,
-     "output": 0.4
-    }
-   },
-   "record": "catalog/models/openai/gpt-4.1-nano.json"
-  },
-  {
    "name": "openai/gpt-4o",
    "display_name": "OpenAI: GPT-4o",
    "type": "llm",
@@ -74612,84 +74549,6 @@
     }
    },
    "record": "catalog/models/openai/gpt-4o-mini.json"
-  },
-  {
-   "name": "openai/gpt-5",
-   "display_name": "OpenAI: GPT-5",
-   "type": "llm",
-   "vendor": "OpenAI",
-   "description": "GPT-5 is OpenAI's reasoning model released in August 2025 for coding, reasoning and agentic tasks across domains, accepting text and image input and producing text. OpenAI describes it as a coding collaborator for fixing bugs, editing code and answering questions about complex…",
-   "tags": [
-    "chat",
-    "vision",
-    "reasoning",
-    "structured_output",
-    "function_calling"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/chat/completions",
-   "price": {
-    "model": "per_token",
-    "usd_per_million_tokens": {
-     "input": 1.25,
-     "output": 10
-    }
-   },
-   "record": "catalog/models/openai/gpt-5.json"
-  },
-  {
-   "name": "openai/gpt-5-mini",
-   "display_name": "OpenAI: GPT-5 Mini",
-   "type": "llm",
-   "vendor": "OpenAI",
-   "description": "GPT-5 mini is the faster, more efficient tier of OpenAI's GPT-5 reasoning family, released in August 2025 with text and image input and text output. OpenAI recommends it for well-defined tasks and precise prompts in low-latency, high-volume workloads, keeping GPT-5's…",
-   "tags": [
-    "chat",
-    "vision",
-    "reasoning",
-    "structured_output",
-    "function_calling"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/chat/completions",
-   "price": {
-    "model": "per_token",
-    "usd_per_million_tokens": {
-     "input": 0.25,
-     "output": 2
-    }
-   },
-   "record": "catalog/models/openai/gpt-5-mini.json"
-  },
-  {
-   "name": "openai/gpt-5.3-codex",
-   "display_name": "OpenAI: GPT-5.3-Codex",
-   "type": "llm",
-   "vendor": "OpenAI",
-   "description": "GPT-5.3-Codex is OpenAI's agentic coding model announced in February 2026, optimized for Codex and similar environments, with text and image input and text output. OpenAI called it its most capable agentic coding model at release and says it extends Codex from writing and…",
-   "tags": [
-    "chat",
-    "vision",
-    "reasoning",
-    "structured_output",
-    "function_calling"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/chat/completions",
-   "price": {
-    "model": "per_token",
-    "usd_per_million_tokens": {
-     "input": 1.75,
-     "output": 14
-    }
-   },
-   "record": "catalog/models/openai/gpt-5.3-codex.json"
   },
   {
    "name": "openai/gpt-5.4",
@@ -74768,32 +74627,6 @@
     }
    },
    "record": "catalog/models/openai/gpt-5.5.json"
-  },
-  {
-   "name": "openai/gpt-5.5-pro",
-   "display_name": "OpenAI: GPT-5.5 Pro",
-   "type": "llm",
-   "vendor": "OpenAI",
-   "description": "GPT-5.5 Pro is a separate OpenAI model in the GPT-5.5 family that uses more compute to think harder and give consistently better answers, according to OpenAI. It is intended for tough, high-stakes problems where answer quality matters more than speed, and some requests can take…",
-   "tags": [
-    "chat",
-    "vision",
-    "reasoning",
-    "structured_output",
-    "function_calling"
-   ],
-   "modes": [
-    "sync"
-   ],
-   "endpoint": "POST /v1/chat/completions",
-   "price": {
-    "model": "per_token",
-    "usd_per_million_tokens": {
-     "input": 30,
-     "output": 180
-    }
-   },
-   "record": "catalog/models/openai/gpt-5.5-pro.json"
   },
   {
    "name": "openai/gpt-5.6-luna",
@@ -77287,8 +77120,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 1,
-    "usd_to": 5.04
+    "usd_from": 0.64,
+    "usd_to": 2.56
    },
    "record": "catalog/models/bytedance/seedance/2.6/flash/image-to-video.json"
   },
@@ -77307,7 +77140,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_reference": 1.25
+    "usd_reference": 0.8
    },
    "record": "catalog/models/bytedance/seedance/2.6/flash/reference-to-video.json"
   },
@@ -77326,8 +77159,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 1,
-    "usd_to": 5.04
+    "usd_from": 0.64,
+    "usd_to": 2.56
    },
    "record": "catalog/models/bytedance/seedance/2.6/flash/text-to-video.json"
   },
@@ -81070,6 +80903,126 @@
     "usd_reference": 0.375
    },
    "record": "catalog/models/tencent/hunyuan-video/1.5/text-to-video.json"
+  },
+  {
+   "name": "tencent/vega-video/1.0-lite/image-to-video",
+   "display_name": "Vega Video 1.0 Lite Image to Video",
+   "type": "video",
+   "vendor": "Tencent",
+   "description": "Vega Video 1.0 Lite by Tencent Cloud WAND animates a first frame, or a first and last frame, into a 768p to 4K video of 4 to 15 seconds.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.184,
+    "usd_to": 3
+   },
+   "record": "catalog/models/tencent/vega-video/1.0-lite/image-to-video.json"
+  },
+  {
+   "name": "tencent/vega-video/1.0-lite/reference-to-video",
+   "display_name": "Vega Video 1.0 Lite Reference to Video",
+   "type": "video",
+   "vendor": "Tencent",
+   "description": "Vega Video 1.0 Lite by Tencent Cloud WAND creates a 768p to 4K video of 4 to 15 seconds guided by up to 9 reference images, 3 video clips and 3 audio clips.",
+   "tags": [
+    "reference-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.184,
+    "usd_to": 3
+   },
+   "record": "catalog/models/tencent/vega-video/1.0-lite/reference-to-video.json"
+  },
+  {
+   "name": "tencent/vega-video/1.0-lite/text-to-video",
+   "display_name": "Vega Video 1.0 Lite Text to Video",
+   "type": "video",
+   "vendor": "Tencent",
+   "description": "Vega Video 1.0 Lite by Tencent Cloud WAND turns a text prompt into a 768p to 4K video of 4 to 15 seconds.",
+   "tags": [
+    "text-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.184,
+    "usd_to": 3
+   },
+   "record": "catalog/models/tencent/vega-video/1.0-lite/text-to-video.json"
+  },
+  {
+   "name": "tencent/vega-video/1.0-rtc/image-to-video",
+   "display_name": "Vega Video 1.0 RTC Image to Video",
+   "type": "video",
+   "vendor": "Tencent",
+   "description": "Vega Video 1.0 RTC by Tencent Cloud WAND animates a first frame, or a first and last frame, into a 480p to 1080p video of 4 to 15 seconds.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.12,
+    "usd_to": 1.2
+   },
+   "record": "catalog/models/tencent/vega-video/1.0-rtc/image-to-video.json"
+  },
+  {
+   "name": "tencent/vega-video/1.0-rtc/reference-to-video",
+   "display_name": "Vega Video 1.0 RTC Reference to Video",
+   "type": "video",
+   "vendor": "Tencent",
+   "description": "Vega Video 1.0 RTC by Tencent Cloud WAND creates a 480p to 1080p video of 4 to 15 seconds guided by up to 9 reference images, 3 video clips and 3 audio clips.",
+   "tags": [
+    "reference-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.12,
+    "usd_to": 1.2
+   },
+   "record": "catalog/models/tencent/vega-video/1.0-rtc/reference-to-video.json"
+  },
+  {
+   "name": "tencent/vega-video/1.0-rtc/text-to-video",
+   "display_name": "Vega Video 1.0 RTC Text to Video",
+   "type": "video",
+   "vendor": "Tencent",
+   "description": "Vega Video 1.0 RTC by Tencent Cloud WAND turns a text prompt into a 480p to 1080p video of 4 to 15 seconds.",
+   "tags": [
+    "text-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.12,
+    "usd_to": 1.2
+   },
+   "record": "catalog/models/tencent/vega-video/1.0-rtc/text-to-video.json"
   },
   {
    "name": "topaz/upscale/video",

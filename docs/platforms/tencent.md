@@ -1,6 +1,6 @@
-# Tencent models API: 26 endpoints with pricing and code examples
+# Tencent models API: 32 endpoints with pricing and code examples
 
-Call 26 Tencent models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 32 Tencent models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -30,6 +30,12 @@ Call 26 Tencent models through SandBase with one API key: no separate account, o
 | [`tencent/miora-3d/multi-view-to-3d`](../models/tencent/miora-3d/multi-view-to-3d.md) | Miora 3D by Tencent Design reconstructs a textured or untextured 3D asset from a front image plus optional back, side, top, bottom and… | from $0.6 to $0.857143 per run, depending on parameters |
 | [`tencent/miora-3d/t1/image-to-3d`](../models/tencent/miora-3d/t1/image-to-3d.md) | Miora 3D T1 by Tencent Design is the fast Miora 3D model: it turns a single image into a textured or untextured 3D asset in about two… | from $0.428571 to $0.6 per run, depending on parameters |
 | [`tencent/miora-3d/t1/text-to-3d`](../models/tencent/miora-3d/t1/text-to-3d.md) | Miora 3D T1 by Tencent Design is the fast Miora 3D model: it turns a text prompt into a textured or untextured 3D asset in about two… | from $0.514286 to $0.685714 per run, depending on parameters |
+| [`tencent/vega-video/1.0-lite/image-to-video`](../models/tencent/vega-video/1.0-lite/image-to-video.md) | Vega Video 1.0 Lite by Tencent Cloud WAND animates a first frame, or a first and last frame, into a 768p to 4K video of 4 to 15 seconds. | from $0.184 to $3 per run, depending on parameters |
+| [`tencent/vega-video/1.0-lite/reference-to-video`](../models/tencent/vega-video/1.0-lite/reference-to-video.md) | Vega Video 1.0 Lite by Tencent Cloud WAND creates a 768p to 4K video of 4 to 15 seconds guided by up to 9 reference images, 3 video clips… | from $0.184 to $3 per run, depending on parameters |
+| [`tencent/vega-video/1.0-lite/text-to-video`](../models/tencent/vega-video/1.0-lite/text-to-video.md) | Vega Video 1.0 Lite by Tencent Cloud WAND turns a text prompt into a 768p to 4K video of 4 to 15 seconds. | from $0.184 to $3 per run, depending on parameters |
+| [`tencent/vega-video/1.0-rtc/image-to-video`](../models/tencent/vega-video/1.0-rtc/image-to-video.md) | Vega Video 1.0 RTC by Tencent Cloud WAND animates a first frame, or a first and last frame, into a 480p to 1080p video of 4 to 15 seconds. | from $0.12 to $1.2 per run, depending on parameters |
+| [`tencent/vega-video/1.0-rtc/reference-to-video`](../models/tencent/vega-video/1.0-rtc/reference-to-video.md) | Vega Video 1.0 RTC by Tencent Cloud WAND creates a 480p to 1080p video of 4 to 15 seconds guided by up to 9 reference images, 3 video… | from $0.12 to $1.2 per run, depending on parameters |
+| [`tencent/vega-video/1.0-rtc/text-to-video`](../models/tencent/vega-video/1.0-rtc/text-to-video.md) | Vega Video 1.0 RTC by Tencent Cloud WAND turns a text prompt into a 480p to 1080p video of 4 to 15 seconds. | from $0.12 to $1.2 per run, depending on parameters |
 
 ## Quick start
 

@@ -1,13 +1,13 @@
 # SandBase capability index
 
-3915 capabilities · generated 2026-12-21T04:23:59Z
+3914 capabilities · generated 2026-12-21T08:28:09Z
 
 - [api](#api) (3058)
 - [audio](#audio) (166)
 - [embedding](#embedding) (2)
-- [image](#image) (258)
-- [llm](#llm) (124)
-- [video](#video) (307)
+- [image](#image) (256)
+- [llm](#llm) (119)
+- [video](#video) (313)
 
 ## api
 
@@ -3398,8 +3398,6 @@
 | [`microsoft/mai-image-2.7-flash`](models/microsoft/mai-image-2.7-flash.md) | 0.025 | async | MAI Image 2.7 Flash by Microsoft turns a text prompt into a high-quality image, with optional transparent background. |
 | [`microsoft/mai-image-2.7-flash/edit`](models/microsoft/mai-image-2.7-flash/edit.md) | 0.0129 | async | MAI Image 2.7 Flash Edit by Microsoft edits images from a text instruction, combining up to five reference images. |
 | [`microsoft/mai-image-2.7/edit`](models/microsoft/mai-image-2.7/edit.md) | 0.0435 | async | MAI Image 2.7 Edit by Microsoft edits images from a text instruction, combining up to five reference images. |
-| [`microsoft/moge-2`](models/microsoft/moge-2.md) | 0.05 / call | async | MoGe-2 by Microsoft estimates metric 3D geometry from a single image and returns a textured GLB mesh, a PLY point… |
-| [`microsoft/moge-3`](models/microsoft/moge-3.md) | 0.075 / call | async | MoGe-3 by Microsoft estimates metric 3D geometry from a single image, refining depth with a sparse 3D refiner, and… |
 | [`midjourney/midjourney-v7`](models/midjourney/midjourney-v7.md) | 0.044–0.177 | async | Midjourney V7 text-to-image and image-prompt generation with native Midjourney prompt parameters. |
 | [`midjourney/midjourney-v7/edit`](models/midjourney/midjourney-v7/edit.md) | 0.133 | async | Midjourney V7 Canvas Edit places an earlier Midjourney V7 image on a canvas and repaints masked or empty areas from a… |
 | [`midjourney/midjourney-v7/enhance`](models/midjourney/midjourney-v7/enhance.md) | 0.089 | async | Midjourney V7 Enhance re-renders a Midjourney V7 Draft result at full quality. |
@@ -3425,10 +3423,10 @@
 | [`midjourney/midjourney-v8.2/retexture`](models/midjourney/midjourney-v8.2/retexture.md) | 0.133 | async | Midjourney V8.2 Retexture changes the materials, lighting and style of any image while keeping its structure. |
 | [`midjourney/midjourney-v8.2/upload-paint`](models/midjourney/midjourney-v8.2/upload-paint.md) | 0.133 | async | Midjourney V8.2 Upload Paint repaints a masked region of an uploaded image from a prompt, and can extend it on a… |
 | [`midjourney/midjourney-v8.2/variation`](models/midjourney/midjourney-v8.2/variation.md) | 0.133 | async | Midjourney V8.2 Variation creates subtle or strong variations of one image from an earlier Midjourney V8.2 prediction. |
-| [`minimax/h3-image`](models/minimax/h3-image.md) | 0.03–0.09 | async | MiniMax H3 Image is MiniMax's flagship image generation model from the H3 family, turning text prompts into detailed,… |
-| [`minimax/h3-image-highspeed`](models/minimax/h3-image-highspeed.md) | 0.05–0.18 | async | MiniMax H3 Image Highspeed is the faster version of MiniMax's H3 image generation model, with the same prompt… |
-| [`minimax/h3-image-highspeed/edit`](models/minimax/h3-image-highspeed/edit.md) | 0.066–0.196 | async | MiniMax H3 Image Highspeed Edit is the faster version of MiniMax H3 Image Edit, editing and composing images from 1 to… |
-| [`minimax/h3-image/edit`](models/minimax/h3-image/edit.md) | 0.038–0.098 | async | MiniMax H3 Image Edit edits and composes images from 1 to 16 reference images with MiniMax's H3 image model, following… |
+| [`minimax/h3-image`](models/minimax/h3-image.md) | 0.023–0.07 | async | MiniMax H3 Image is MiniMax's flagship image generation model from the H3 family, turning text prompts into detailed,… |
+| [`minimax/h3-image-highspeed`](models/minimax/h3-image-highspeed.md) | 0.039–0.13 | async | MiniMax H3 Image Highspeed is the faster version of MiniMax's H3 image generation model, with the same prompt… |
+| [`minimax/h3-image-highspeed/edit`](models/minimax/h3-image-highspeed/edit.md) | 0.051–0.142 | async | MiniMax H3 Image Highspeed Edit is the faster version of MiniMax H3 Image Edit, editing and composing images from 1 to… |
+| [`minimax/h3-image/edit`](models/minimax/h3-image/edit.md) | 0.029–0.076 | async | MiniMax H3 Image Edit edits and composes images from 1 to 16 reference images with MiniMax's H3 image model, following… |
 | [`openai/gpt-image-2`](models/openai/gpt-image-2.md) | 0.01–0.72 | async | GPT Image 2, OpenAI's latest image model, is capable of making fine-grained, detailed edits to images. |
 | [`openai/gpt-image-2.5-flare`](models/openai/gpt-image-2.5-flare.md) | 0.01–1 | sync, async | GPT Image 2.5 Flare is optimized for fast, high-quality image generation for everyday creative workflows. |
 | [`openai/gpt-image-2.5-flare/edit`](models/openai/gpt-image-2.5-flare/edit.md) | 0.025–1.015 | sync, async | GPT Image 2.5 Flare Edit is optimized for fast, high-quality image editing and multi-image composition. |
@@ -3598,16 +3596,11 @@
 | [`moonshotai/kimi-k3.1-pro`](models/moonshotai/kimi-k3.1-pro.md) | 2 / 10 per 1M tok | sync | Kimi K3.1 Pro is Moonshot AI's flagship open-weight multimodal reasoning model, a post-trained successor to Kimi K3… |
 | [`openai/gpt-4.1`](models/openai/gpt-4.1.md) | 2 / 8 per 1M tok | sync | GPT-4.1 is OpenAI's flagship non-reasoning model in the GPT-4.1 series, released in April 2025 alongside GPT-4.1 mini… |
 | [`openai/gpt-4.1-mini`](models/openai/gpt-4.1-mini.md) | 0.4 / 1.6 per 1M tok | sync | GPT-4.1 mini is the smaller, faster tier of OpenAI's GPT-4.1 series, released in April 2025 as a non-reasoning model… |
-| [`openai/gpt-4.1-nano`](models/openai/gpt-4.1-nano.md) | 0.1 / 0.4 per 1M tok | sync | GPT-4.1 nano is the fastest and smallest tier of OpenAI's GPT-4.1 series, released in April 2025 as a non-reasoning… |
 | [`openai/gpt-4o`](models/openai/gpt-4o.md) | 2.5 / 10 per 1M tok | sync | GPT-4o ("o" for "omni") is OpenAI's versatile, high-intelligence GPT model released in May 2024, accepting text and… |
 | [`openai/gpt-4o-mini`](models/openai/gpt-4o-mini.md) | 0.15 / 0.6 per 1M tok | sync | GPT-4o mini is OpenAI's small, fast model from the GPT-4o family, released in July 2024 with text and image input and… |
-| [`openai/gpt-5`](models/openai/gpt-5.md) | 1.25 / 10 per 1M tok | sync | GPT-5 is OpenAI's reasoning model released in August 2025 for coding, reasoning and agentic tasks across domains,… |
-| [`openai/gpt-5-mini`](models/openai/gpt-5-mini.md) | 0.25 / 2 per 1M tok | sync | GPT-5 mini is the faster, more efficient tier of OpenAI's GPT-5 reasoning family, released in August 2025 with text… |
-| [`openai/gpt-5.3-codex`](models/openai/gpt-5.3-codex.md) | 1.75 / 14 per 1M tok | sync | GPT-5.3-Codex is OpenAI's agentic coding model announced in February 2026, optimized for Codex and similar… |
 | [`openai/gpt-5.4`](models/openai/gpt-5.4.md) | 2.5 / 15 per 1M tok | sync | GPT-5.4 is OpenAI's flagship GPT-5.4 reasoning model for complex professional work, released in March 2026 with text… |
 | [`openai/gpt-5.4-mini`](models/openai/gpt-5.4-mini.md) | 0.75 / 4.5 per 1M tok | sync | GPT-5.4 mini is the smaller, faster tier of OpenAI's GPT-5.4 family, released in March 2026 with text and image input… |
 | [`openai/gpt-5.5`](models/openai/gpt-5.5.md) | 5 / 30 per 1M tok | sync | GPT-5.5 is an OpenAI flagship reasoning model with text and image input, made available in the API in April 2026 and… |
-| [`openai/gpt-5.5-pro`](models/openai/gpt-5.5-pro.md) | 30 / 180 per 1M tok | sync | GPT-5.5 Pro is a separate OpenAI model in the GPT-5.5 family that uses more compute to think harder and give… |
 | [`openai/gpt-5.6-luna`](models/openai/gpt-5.6-luna.md) | 0.2 / 1.2 per 1M tok | sync | GPT-5.6 Luna is the smallest, fastest tier of OpenAI's GPT-5.6 reasoning family, with text and image input; OpenAI… |
 | [`openai/gpt-5.6-sol`](models/openai/gpt-5.6-sol.md) | 4 / 20 per 1M tok | sync | GPT-5.6 Sol is the flagship tier of OpenAI's GPT-5.6 reasoning family, accepting text and image input; OpenAI says it… |
 | [`openai/gpt-5.6-terra`](models/openai/gpt-5.6-terra.md) | 2 / 12 per 1M tok | sync | GPT-5.6 Terra is the middle tier of OpenAI's GPT-5.6 reasoning family, with text and image input, and is described by… |
@@ -3727,9 +3720,9 @@
 | [`bytedance/seedance/2.5/image-to-video`](models/bytedance/seedance/2.5/image-to-video.md) | 0.72–11.52 | async | ByteDance's next-generation image-to-video model, animating a single still into a native clip up to 30 seconds at 720p… |
 | [`bytedance/seedance/2.5/reference-to-video`](models/bytedance/seedance/2.5/reference-to-video.md) | ~1.8 | async | ByteDance's next-generation reference-to-video model, generating video from multimodal references (images, videos,… |
 | [`bytedance/seedance/2.5/text-to-video`](models/bytedance/seedance/2.5/text-to-video.md) | 0.72–11.52 | async | ByteDance's next-generation text-to-video model, generating native single-shot clips up to 30 seconds at 720p with… |
-| [`bytedance/seedance/2.6/flash/image-to-video`](models/bytedance/seedance/2.6/flash/image-to-video.md) | 1–5.04 | async | ByteDance's Seedance 2.6 Flash, the faster and lower-cost tier of Seedance 2.6, image-to-video model animates a first… |
-| [`bytedance/seedance/2.6/flash/reference-to-video`](models/bytedance/seedance/2.6/flash/reference-to-video.md) | ~1.25 | async | ByteDance's Seedance 2.6 Flash, the faster and lower-cost tier of Seedance 2.6, reference-to-video model generates 4… |
-| [`bytedance/seedance/2.6/flash/text-to-video`](models/bytedance/seedance/2.6/flash/text-to-video.md) | 1–5.04 | async | ByteDance's Seedance 2.6 Flash, the faster and lower-cost tier of Seedance 2.6, text-to-video model generates native… |
+| [`bytedance/seedance/2.6/flash/image-to-video`](models/bytedance/seedance/2.6/flash/image-to-video.md) | 0.64–2.56 | async | ByteDance's Seedance 2.6 Flash, the faster and lower-cost tier of Seedance 2.6, image-to-video model animates a first… |
+| [`bytedance/seedance/2.6/flash/reference-to-video`](models/bytedance/seedance/2.6/flash/reference-to-video.md) | ~0.8 | async | ByteDance's Seedance 2.6 Flash, the faster and lower-cost tier of Seedance 2.6, reference-to-video model generates 4… |
+| [`bytedance/seedance/2.6/flash/text-to-video`](models/bytedance/seedance/2.6/flash/text-to-video.md) | 0.64–2.56 | async | ByteDance's Seedance 2.6 Flash, the faster and lower-cost tier of Seedance 2.6, text-to-video model generates native… |
 | [`bytedance/seedance/2.6/image-to-video`](models/bytedance/seedance/2.6/image-to-video.md) | 1.52–12.16 | async | ByteDance's Seedance 2.6 image-to-video model animates a first frame, with an optional last frame, into a native clip… |
 | [`bytedance/seedance/2.6/reference-to-video`](models/bytedance/seedance/2.6/reference-to-video.md) | ~1.9 | async | ByteDance's Seedance 2.6 reference-to-video model generates 4 to 30 seconds of 720p, 1080p, or 4K video from reference… |
 | [`bytedance/seedance/2.6/text-to-video`](models/bytedance/seedance/2.6/text-to-video.md) | 1.52–12.16 | async | ByteDance's Seedance 2.6 text-to-video model generates native clips of 4 to 30 seconds at 720p, 1080p, or 4K with… |
@@ -3917,6 +3910,12 @@
 | [`sync/lipsync/3.0/image-to-video`](models/sync/lipsync/3.0/image-to-video.md) | ~0.675 | async | Sync 3 animates the face in a still image so it speaks the provided audio; the output matches the audio length. |
 | [`sync/lipsync/3.0/video-to-video`](models/sync/lipsync/3.0/video-to-video.md) | ~0.675 | async | Sync 3 by sync. re-animates the speaker's lips in an existing video to match new audio, with studio-grade identity… |
 | [`tencent/hunyuan-video/1.5/text-to-video`](models/tencent/hunyuan-video/1.5/text-to-video.md) | ~0.375 | async | Hunyuan Video 1.5 Text to Video by Tencent, an open video model, generates a 5 second 720p clip from a text prompt in… |
+| [`tencent/vega-video/1.0-lite/image-to-video`](models/tencent/vega-video/1.0-lite/image-to-video.md) | 0.184–3 | async | Vega Video 1.0 Lite by Tencent Cloud WAND animates a first frame, or a first and last frame, into a 768p to 4K video… |
+| [`tencent/vega-video/1.0-lite/reference-to-video`](models/tencent/vega-video/1.0-lite/reference-to-video.md) | 0.184–3 | async | Vega Video 1.0 Lite by Tencent Cloud WAND creates a 768p to 4K video of 4 to 15 seconds guided by up to 9 reference… |
+| [`tencent/vega-video/1.0-lite/text-to-video`](models/tencent/vega-video/1.0-lite/text-to-video.md) | 0.184–3 | async | Vega Video 1.0 Lite by Tencent Cloud WAND turns a text prompt into a 768p to 4K video of 4 to 15 seconds. |
+| [`tencent/vega-video/1.0-rtc/image-to-video`](models/tencent/vega-video/1.0-rtc/image-to-video.md) | 0.12–1.2 | async | Vega Video 1.0 RTC by Tencent Cloud WAND animates a first frame, or a first and last frame, into a 480p to 1080p video… |
+| [`tencent/vega-video/1.0-rtc/reference-to-video`](models/tencent/vega-video/1.0-rtc/reference-to-video.md) | 0.12–1.2 | async | Vega Video 1.0 RTC by Tencent Cloud WAND creates a 480p to 1080p video of 4 to 15 seconds guided by up to 9 reference… |
+| [`tencent/vega-video/1.0-rtc/text-to-video`](models/tencent/vega-video/1.0-rtc/text-to-video.md) | 0.12–1.2 | async | Vega Video 1.0 RTC by Tencent Cloud WAND turns a text prompt into a 480p to 1080p video of 4 to 15 seconds. |
 | [`topaz/upscale/video`](models/topaz/upscale/video.md) | ~0.1 | async | Topaz Video Upscale enlarges a video 1× to 4× and cleans it up with adjustable noise, halo and compression-artifact… |
 | [`veed/lipsync/2.0`](models/veed/lipsync/2.0.md) | ~0.375 | async | VEED Lipsync 2.0 makes the person in a video articulate a new audio track. |
 | [`veed/reframe`](models/veed/reframe.md) | ~5 | async | VEED Reframe turns a landscape, square or 4:5 talking video into a 9:16 vertical video that follows the active speaker… |

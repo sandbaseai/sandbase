@@ -1,21 +1,16 @@
-# OpenAI models API: 39 endpoints with pricing and code examples
+# OpenAI models API: 34 endpoints with pricing and code examples
 
-Call 39 OpenAI models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 34 OpenAI models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`openai/gpt-4.1`](../models/openai/gpt-4.1.md) | GPT-4.1 is OpenAI's flagship non-reasoning model in the GPT-4.1 series, released in April 2025 alongside GPT-4.1 mini and nano, with text… | $2 input / $8 output per 1M tokens |
 | [`openai/gpt-4.1-mini`](../models/openai/gpt-4.1-mini.md) | GPT-4.1 mini is the smaller, faster tier of OpenAI's GPT-4.1 series, released in April 2025 as a non-reasoning model that accepts text and… | $0.4 input / $1.6 output per 1M tokens |
-| [`openai/gpt-4.1-nano`](../models/openai/gpt-4.1-nano.md) | GPT-4.1 nano is the fastest and smallest tier of OpenAI's GPT-4.1 series, released in April 2025 as a non-reasoning model with text and… | $0.1 input / $0.4 output per 1M tokens |
 | [`openai/gpt-4o`](../models/openai/gpt-4o.md) | GPT-4o ("o" for "omni") is OpenAI's versatile, high-intelligence GPT model released in May 2024, accepting text and image input and… | $2.5 input / $10 output per 1M tokens |
 | [`openai/gpt-4o-mini`](../models/openai/gpt-4o-mini.md) | GPT-4o mini is OpenAI's small, fast model from the GPT-4o family, released in July 2024 with text and image input and text output,… | $0.15 input / $0.6 output per 1M tokens |
-| [`openai/gpt-5`](../models/openai/gpt-5.md) | GPT-5 is OpenAI's reasoning model released in August 2025 for coding, reasoning and agentic tasks across domains, accepting text and image… | $1.25 input / $10 output per 1M tokens |
-| [`openai/gpt-5-mini`](../models/openai/gpt-5-mini.md) | GPT-5 mini is the faster, more efficient tier of OpenAI's GPT-5 reasoning family, released in August 2025 with text and image input and… | $0.25 input / $2 output per 1M tokens |
-| [`openai/gpt-5.3-codex`](../models/openai/gpt-5.3-codex.md) | GPT-5.3-Codex is OpenAI's agentic coding model announced in February 2026, optimized for Codex and similar environments, with text and… | $1.75 input / $14 output per 1M tokens |
 | [`openai/gpt-5.4`](../models/openai/gpt-5.4.md) | GPT-5.4 is OpenAI's flagship GPT-5.4 reasoning model for complex professional work, released in March 2026 with text and image input, text… | $2.5 input / $15 output per 1M tokens |
 | [`openai/gpt-5.4-mini`](../models/openai/gpt-5.4-mini.md) | GPT-5.4 mini is the smaller, faster tier of OpenAI's GPT-5.4 family, released in March 2026 with text and image input and text output.… | $0.75 input / $4.5 output per 1M tokens |
 | [`openai/gpt-5.5`](../models/openai/gpt-5.5.md) | GPT-5.5 is an OpenAI flagship reasoning model with text and image input, made available in the API in April 2026 and described by OpenAI… | $5 input / $30 output per 1M tokens |
-| [`openai/gpt-5.5-pro`](../models/openai/gpt-5.5-pro.md) | GPT-5.5 Pro is a separate OpenAI model in the GPT-5.5 family that uses more compute to think harder and give consistently better answers,… | $30 input / $180 output per 1M tokens |
 | [`openai/gpt-5.6-luna`](../models/openai/gpt-5.6-luna.md) | GPT-5.6 Luna is the smallest, fastest tier of OpenAI's GPT-5.6 reasoning family, with text and image input; OpenAI says it roughly… | $0.2 input / $1.2 output per 1M tokens |
 | [`openai/gpt-5.6-sol`](../models/openai/gpt-5.6-sol.md) | GPT-5.6 Sol is the flagship tier of OpenAI's GPT-5.6 reasoning family, accepting text and image input; OpenAI says it roughly corresponds… | $4 input / $20 output per 1M tokens |
 | [`openai/gpt-5.6-terra`](../models/openai/gpt-5.6-terra.md) | GPT-5.6 Terra is the middle tier of OpenAI's GPT-5.6 reasoning family, with text and image input, and is described by OpenAI as a balanced… | $2 input / $12 output per 1M tokens |

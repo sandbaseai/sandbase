@@ -2,7 +2,7 @@
 
 `bytedance/seedance/2.6/flash/reference-to-video` · video generation model · Bytedance · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** about $1.25 per call · **Modes:** async
+**Price:** about $0.8 per call · **Modes:** async
 
 ByteDance's Seedance 2.6 Flash, the faster and lower-cost tier of Seedance 2.6, reference-to-video model generates 4 to 30 seconds of 720p or 1080p video from reference images, videos, and audio, and can edit or extend a reference clip.
 
@@ -107,14 +107,14 @@ Seedance 2.6 Flash is the faster, lower-cost tier of Seedance 2.6 and, unlike Se
 
 ### Billing
 
-Without reference videos you pay for output seconds: $0.25 at 720p, $0.63 at 1080p. With reference videos, the input video seconds (at least 2) are added to the output length and billed at a lower rate: $0.16 at 720p, $0.39 at 1080p. With `duration: "auto"` or `task_type: "edit"` the quote assumes 30 seconds and the final charge uses the generated length.
+Without reference videos you pay for output seconds: $0.16 at 720p, $0.32 at 1080p. With reference videos, the input video seconds (at least 2) are added to the output length and billed at a lower rate: $0.09975 at 720p, $0.1995 at 1080p. With `duration: "auto"` or `task_type: "edit"` the quote assumes 30 seconds and the final charge uses the generated length.
 
 | Output | 720p | 1080p |
 |---|---|---|
-| 5s, images only | $1.25 | $3.15 |
-| 10s, images only | $2.50 | $6.30 |
-| 5s + 5s reference video | $1.60 | $3.90 |
-| 10s + 10s reference video | $3.20 | $7.80 |
+| 5s, images only | $0.80 | $1.60 |
+| 10s, images only | $1.60 | $3.20 |
+| 5s + 5s reference video | $0.9975 | $1.995 |
+| 10s + 10s reference video | $1.995 | $3.99 |
 
 Failed runs are not charged.
 

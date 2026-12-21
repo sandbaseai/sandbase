@@ -1,0 +1,234 @@
+{
+  "name": "tencent/vega-video/1.0-rtc/reference-to-video",
+  "display_name": "Vega Video 1.0 RTC Reference to Video",
+  "type": "video",
+  "vendor": "Tencent",
+  "vendor_slug": "tencent",
+  "description": "Vega Video 1.0 RTC by Tencent Cloud WAND creates a 480p to 1080p video of 4 to 15 seconds guided by up to 9 reference images, 3 video clips and 3 audio clips.",
+  "tags": [
+    "reference-to-video"
+  ],
+  "capabilities": [
+    "reference-to-video"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt"
+    ],
+    "properties": {
+      "audios": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "title": "Reference Audio",
+        "maxItems": 3,
+        "description": "Up to 3 audio clips (files or URLs), each up to 15 MB. Use together with reference images or videos."
+      },
+      "images": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "title": "Reference Images",
+        "maxItems": 9,
+        "description": "Up to 9 images (files or URLs), each up to 30 MB, aspect ratio between 1:4 and 4:1."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "description": "Describe how to use the references, the scene and the motion."
+      },
+      "videos": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "title": "Reference Videos",
+        "maxItems": 3,
+        "description": "Up to 3 videos (files or URLs), each up to 50 MB."
+      },
+      "duration": {
+        "type": "integer",
+        "title": "Duration",
+        "default": 5,
+        "maximum": 15,
+        "minimum": 4,
+        "examples": [
+          5,
+          10,
+          15
+        ],
+        "description": "Output video duration in seconds (4-15). Billed per second."
+      },
+      "resolution": {
+        "enum": [
+          "480p",
+          "720p",
+          "1080p"
+        ],
+        "type": "string",
+        "title": "Resolution",
+        "default": "720p",
+        "description": "Output resolution. Price per second depends on resolution."
+      },
+      "aspect_ratio": {
+        "enum": [
+          "adaptive",
+          "16:9",
+          "9:16",
+          "1:1",
+          "4:3",
+          "3:4",
+          "21:9"
+        ],
+        "type": "string",
+        "title": "Aspect Ratio",
+        "default": "adaptive",
+        "description": "Output aspect ratio. adaptive follows the input material; with several inputs it falls back to 16:9."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(params.duration ?? 5) * ((params.resolution ?? \"720p\") == \"480p\" ? 0.030 : ((params.resolution ?? \"720p\") == \"1080p\" ? 0.080 : 0.050))",
+    "formula_variables": [
+      "params.duration",
+      "params.resolution"
+    ],
+    "reference_price": 0.25,
+    "price_examples": [
+      {
+        "params": {
+          "duration": 4,
+          "resolution": "480p"
+        },
+        "usd": 0.12
+      },
+      {
+        "params": {
+          "duration": 4,
+          "resolution": "720p"
+        },
+        "usd": 0.2
+      },
+      {
+        "params": {
+          "duration": 4,
+          "resolution": "1080p"
+        },
+        "usd": 0.32
+      },
+      {
+        "params": {
+          "duration": 5,
+          "resolution": "480p"
+        },
+        "usd": 0.15
+      },
+      {
+        "params": {
+          "duration": 5,
+          "resolution": "720p"
+        },
+        "usd": 0.25
+      },
+      {
+        "params": {
+          "duration": 5,
+          "resolution": "1080p"
+        },
+        "usd": 0.4
+      },
+      {
+        "params": {
+          "duration": 15,
+          "resolution": "480p"
+        },
+        "usd": 0.45
+      },
+      {
+        "params": {
+          "duration": 15,
+          "resolution": "720p"
+        },
+        "usd": 0.75
+      },
+      {
+        "params": {
+          "duration": 15,
+          "resolution": "1080p"
+        },
+        "usd": 1.2
+      }
+    ]
+  },
+  "readme": "# Vega Video 1.0 RTC Reference to Video\n\nWAND Vega Video 1.0 by Tencent Cloud, a real-time tier that typically returns a 15-second clip in about 15 seconds. This endpoint creates a 480p–1080p video of 4 to 15 seconds guided by up to 9 reference images, 3 video clips and 3 audio clips.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Describe how to use the references, the scene and the motion. |\n| `images` | array | — | Up to 9 images (files or URLs), each up to 30 MB, aspect ratio between 1:4 and 4:1. |\n| `videos` | array | — | Up to 3 videos (files or URLs), each up to 50 MB. |\n| `audios` | array | — | Up to 3 audio clips (files or URLs), each up to 15 MB. Use together with reference images or videos. |\n| `duration` | integer | 5 | Output video duration in seconds (4-15). Billed per second. |\n| `aspect_ratio` | `adaptive` / `16:9` / `9:16` / `1:1` / `4:3` / `3:4` / `21:9` | adaptive | Output aspect ratio. adaptive follows the input material; with several inputs it falls back to 16:9. |\n| `resolution` | `480p` / `720p` / `1080p` | 720p | Output resolution. Price per second depends on resolution. |\n\n## Billing\n\nBilled per output second by resolution. The quote uses the requested `duration`.\n\n| Resolution | Per second | 5s clip |\n|---|---|---|\n| 480p | $0.030 | $0.150 |\n| 720p | $0.050 | $0.250 |\n| 1080p | $0.080 | $0.400 |\n\nFailed runs are not charged.\n\n## Limits\n\n- Duration 4–15 seconds (integer).\n- Input files: images ≤ 30 MB, videos ≤ 50 MB, audio ≤ 15 MB; URLs must be publicly downloadable.\n- Reference audio must be combined with reference images or videos.\n- Reference images must have an aspect ratio between 1:4 and 4:1.\n- First/last frames cannot be mixed with references; use Image to Video for frames.\n",
+  "page_url": "https://www.sandbase.ai/model/tencent/vega-video/1.0-rtc/reference-to-video",
+  "published_at": "2026-12-21T00:00:00Z",
+  "created_at": "2026-12-21T07:57:46.155Z"
+}

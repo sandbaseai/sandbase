@@ -565,13 +565,6 @@
   "output_cost_per_token": 1.6000000000000001e-06,
   "max_input_tokens": 1047576
  },
- "sandbase/openai/gpt-4.1-nano": {
-  "litellm_provider": "openai",
-  "mode": "chat",
-  "input_cost_per_token": 1.0000000000000001e-07,
-  "output_cost_per_token": 4.0000000000000003e-07,
-  "max_input_tokens": 1047576
- },
  "sandbase/openai/gpt-4o": {
   "litellm_provider": "openai",
   "mode": "chat",
@@ -585,27 +578,6 @@
   "input_cost_per_token": 1.5e-07,
   "output_cost_per_token": 6e-07,
   "max_input_tokens": 128000
- },
- "sandbase/openai/gpt-5": {
-  "litellm_provider": "openai",
-  "mode": "chat",
-  "input_cost_per_token": 1.25e-06,
-  "output_cost_per_token": 1e-05,
-  "max_input_tokens": 400000
- },
- "sandbase/openai/gpt-5-mini": {
-  "litellm_provider": "openai",
-  "mode": "chat",
-  "input_cost_per_token": 2.5e-07,
-  "output_cost_per_token": 2e-06,
-  "max_input_tokens": 400000
- },
- "sandbase/openai/gpt-5.3-codex": {
-  "litellm_provider": "openai",
-  "mode": "chat",
-  "input_cost_per_token": 1.75e-06,
-  "output_cost_per_token": 1.4e-05,
-  "max_input_tokens": 400000
  },
  "sandbase/openai/gpt-5.4": {
   "litellm_provider": "openai",
@@ -626,13 +598,6 @@
   "mode": "chat",
   "input_cost_per_token": 5e-06,
   "output_cost_per_token": 3e-05,
-  "max_input_tokens": 1050000
- },
- "sandbase/openai/gpt-5.5-pro": {
-  "litellm_provider": "openai",
-  "mode": "chat",
-  "input_cost_per_token": 3e-05,
-  "output_cost_per_token": 0.00018,
   "max_input_tokens": 1050000
  },
  "sandbase/openai/gpt-5.6-luna": {

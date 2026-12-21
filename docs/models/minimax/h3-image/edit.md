@@ -2,7 +2,7 @@
 
 `minimax/h3-image/edit` · image generation model · MiniMax · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.038 to $0.098 per run, depending on parameters · **Modes:** async
+**Price:** from $0.029 to $0.076 per run, depending on parameters · **Modes:** async
 
 MiniMax H3 Image Edit edits and composes images from 1 to 16 reference images with MiniMax's H3 image model, following the instruction while keeping subjects consistent, with 1K, 2K or 4K output.
 
@@ -12,11 +12,11 @@ MiniMax H3 Image Edit edits and composes images from 1 to 16 reference images wi
 
 | parameters | USD |
 |---|---|
-| resolution="1K" | 0.038 |
-| resolution="2K" | 0.038 |
-| resolution="4K" | 0.098 |
+| resolution="1K" | 0.029 |
+| resolution="2K" | 0.029 |
+| resolution="4K" | 0.076 |
 
-Formula: `((params.resolution ?? "1K") == "4K" ? 0.09 : 0.03) + 0.008 * len(params.images ?? [])`
+Formula: `((params.resolution ?? "1K") == "4K" ? 0.07 : 0.023) + 0.006 * len(params.images ?? [])`
 
 ## Call it
 

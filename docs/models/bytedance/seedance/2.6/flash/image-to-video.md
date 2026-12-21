@@ -2,7 +2,7 @@
 
 `bytedance/seedance/2.6/flash/image-to-video` · video generation model · Bytedance · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $1 to $5.04 per run, depending on parameters · **Modes:** async
+**Price:** from $0.64 to $2.56 per run, depending on parameters · **Modes:** async
 
 ByteDance's Seedance 2.6 Flash, the faster and lower-cost tier of Seedance 2.6, image-to-video model animates a first frame, with an optional last frame, into a native clip of 4 to 30 seconds at 720p or 1080p with native audio.
 
@@ -12,20 +12,20 @@ ByteDance's Seedance 2.6 Flash, the faster and lower-cost tier of Seedance 2.6, 
 
 | parameters | USD |
 |---|---|
-| duration=4, resolution="720p" | 1 * |
-| duration=4, resolution="1080p" | 2.52 * |
-| duration=5, resolution="720p" | 1.25 * |
-| duration=5, resolution="1080p" | 3.15 * |
-| duration=6, resolution="720p" | 1.5 * |
-| duration=6, resolution="1080p" | 3.78 * |
-| duration=7, resolution="720p" | 1.75 * |
-| duration=7, resolution="1080p" | 4.41 * |
-| duration=8, resolution="720p" | 2 * |
-| duration=8, resolution="1080p" | 5.04 * |
+| duration=4, resolution="720p" | 0.64 * |
+| duration=4, resolution="1080p" | 1.28 * |
+| duration=5, resolution="720p" | 0.8 * |
+| duration=5, resolution="1080p" | 1.6 * |
+| duration=6, resolution="720p" | 0.96 * |
+| duration=6, resolution="1080p" | 1.92 * |
+| duration=7, resolution="720p" | 1.12 * |
+| duration=7, resolution="1080p" | 2.24 * |
+| duration=8, resolution="720p" | 1.28 * |
+| duration=8, resolution="1080p" | 2.56 * |
 
 \* estimate: assumes output duration equals requested duration.
 
-Formula: `((params.duration ?? 5) == 'auto' ? Math.round(usage.duration ?? 30.0) : (params.duration ?? 5)) * ((params.resolution ?? '720p') == '720p' ? 0.25 : (params.resolution ?? '720p') == '1080p' ? 0.63 : (0 / 0))`
+Formula: `((params.duration ?? 5) == 'auto' ? Math.round(usage.duration ?? 30.0) : (params.duration ?? 5)) * ((params.resolution ?? '720p') == '720p' ? 0.16 : (params.resolution ?? '720p') == '1080p' ? 0.32 : (0 / 0))`
 
 ## Call it
 
@@ -112,15 +112,15 @@ Seedance 2.6 Flash is the faster, lower-cost tier of Seedance 2.6 and, unlike Se
 
 ### Billing
 
-You pay for output seconds: $0.25 at 720p, $0.63 at 1080p. Audio is included. With `duration: "auto"` the quote assumes 30 seconds and the final charge uses the generated length.
+You pay for output seconds: $0.16 at 720p, $0.32 at 1080p. Audio is included. With `duration: "auto"` the quote assumes 30 seconds and the final charge uses the generated length.
 
 | Output | 720p | 1080p |
 |---|---|---|
-| 4s | $1.00 | $2.52 |
-| 5s (default) | $1.25 | $3.15 |
-| 10s | $2.50 | $6.30 |
-| 15s | $3.75 | $9.45 |
-| 30s | $7.50 | $18.90 |
+| 4s | $0.64 | $1.28 |
+| 5s (default) | $0.80 | $1.60 |
+| 10s | $1.60 | $3.20 |
+| 15s | $2.40 | $4.80 |
+| 30s | $4.80 | $9.60 |
 
 Failed runs are not charged.
 

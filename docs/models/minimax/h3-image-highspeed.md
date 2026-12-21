@@ -2,7 +2,7 @@
 
 `minimax/h3-image-highspeed` · image generation model · MiniMax · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.05 to $0.18 per run, depending on parameters · **Modes:** async
+**Price:** from $0.039 to $0.13 per run, depending on parameters · **Modes:** async
 
 MiniMax H3 Image Highspeed is the faster version of MiniMax's H3 image generation model, with the same prompt enhancement, aspect ratios from 1:3 to 3:1 and 1K, 2K or 4K output at lower latency.
 
@@ -12,11 +12,11 @@ MiniMax H3 Image Highspeed is the faster version of MiniMax's H3 image generatio
 
 | parameters | USD |
 |---|---|
-| resolution="1K" | 0.05 |
-| resolution="2K" | 0.05 |
-| resolution="4K" | 0.18 |
+| resolution="1K" | 0.039 |
+| resolution="2K" | 0.039 |
+| resolution="4K" | 0.13 |
 
-Formula: `((params.resolution ?? "1K") == "4K" ? 0.18 : 0.05)`
+Formula: `((params.resolution ?? "1K") == "4K" ? 0.13 : 0.039)`
 
 ## Call it
 

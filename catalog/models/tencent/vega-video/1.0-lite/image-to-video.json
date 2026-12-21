@@ -1,0 +1,239 @@
+{
+  "name": "tencent/vega-video/1.0-lite/image-to-video",
+  "display_name": "Vega Video 1.0 Lite Image to Video",
+  "type": "video",
+  "vendor": "Tencent",
+  "vendor_slug": "tencent",
+  "description": "Vega Video 1.0 Lite by Tencent Cloud WAND animates a first frame, or a first and last frame, into a 768p to 4K video of 4 to 15 seconds.",
+  "tags": [
+    "image-to-video"
+  ],
+  "capabilities": [
+    "image-to-video"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "image"
+    ],
+    "properties": {
+      "image": {
+        "type": "string",
+        "title": "First Frame",
+        "description": "First frame image (file or URL), up to 30 MB."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "description": "Optional. Describe the motion and camera movement."
+      },
+      "duration": {
+        "type": "integer",
+        "title": "Duration",
+        "default": 5,
+        "maximum": 15,
+        "minimum": 4,
+        "examples": [
+          5,
+          10,
+          15
+        ],
+        "description": "Output video duration in seconds (4-15). Billed per second."
+      },
+      "end_image": {
+        "type": "string",
+        "title": "Last Frame",
+        "description": "Optional last frame image (file or URL), up to 30 MB."
+      },
+      "resolution": {
+        "enum": [
+          "768p",
+          "1080p",
+          "2k",
+          "4k"
+        ],
+        "type": "string",
+        "title": "Resolution",
+        "default": "768p",
+        "description": "Output resolution. Price per second depends on resolution."
+      },
+      "aspect_ratio": {
+        "enum": [
+          "adaptive",
+          "16:9",
+          "9:16",
+          "1:1",
+          "4:3",
+          "3:4",
+          "21:9"
+        ],
+        "type": "string",
+        "title": "Aspect Ratio",
+        "default": "adaptive",
+        "description": "Output aspect ratio. adaptive follows the input material; with several inputs it falls back to 16:9."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(params.duration ?? 5) * ((params.resolution ?? \"768p\") == \"1080p\" ? 0.070 : ((params.resolution ?? \"768p\") == \"2k\" ? 0.120 : ((params.resolution ?? \"768p\") == \"4k\" ? 0.200 : 0.046)))",
+    "formula_variables": [
+      "params.duration",
+      "params.resolution"
+    ],
+    "reference_price": 0.23,
+    "price_examples": [
+      {
+        "params": {
+          "duration": 4,
+          "resolution": "768p"
+        },
+        "usd": 0.184
+      },
+      {
+        "params": {
+          "duration": 4,
+          "resolution": "1080p"
+        },
+        "usd": 0.28
+      },
+      {
+        "params": {
+          "duration": 4,
+          "resolution": "2k"
+        },
+        "usd": 0.48
+      },
+      {
+        "params": {
+          "duration": 4,
+          "resolution": "4k"
+        },
+        "usd": 0.8
+      },
+      {
+        "params": {
+          "duration": 5,
+          "resolution": "768p"
+        },
+        "usd": 0.23
+      },
+      {
+        "params": {
+          "duration": 5,
+          "resolution": "1080p"
+        },
+        "usd": 0.35
+      },
+      {
+        "params": {
+          "duration": 5,
+          "resolution": "2k"
+        },
+        "usd": 0.6
+      },
+      {
+        "params": {
+          "duration": 5,
+          "resolution": "4k"
+        },
+        "usd": 1
+      },
+      {
+        "params": {
+          "duration": 15,
+          "resolution": "768p"
+        },
+        "usd": 0.69
+      },
+      {
+        "params": {
+          "duration": 15,
+          "resolution": "1080p"
+        },
+        "usd": 1.05
+      },
+      {
+        "params": {
+          "duration": 15,
+          "resolution": "2k"
+        },
+        "usd": 1.8
+      },
+      {
+        "params": {
+          "duration": 15,
+          "resolution": "4k"
+        },
+        "usd": 3
+      }
+    ]
+  },
+  "readme": "# Vega Video 1.0 Lite Image to Video\n\nWAND Vega Video 1.0 by Tencent Cloud, the cost-efficient tier with output up to 4K. This endpoint animates a first frame, or a first and last frame, into a 768p–4K video of 4 to 15 seconds.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string | — | Optional. Describe the motion and camera movement. |\n| `image` | string, required | — | First frame image (file or URL), up to 30 MB. |\n| `end_image` | string | — | Optional last frame image (file or URL), up to 30 MB. |\n| `duration` | integer | 5 | Output video duration in seconds (4-15). Billed per second. |\n| `aspect_ratio` | `adaptive` / `16:9` / `9:16` / `1:1` / `4:3` / `3:4` / `21:9` | adaptive | Output aspect ratio. adaptive follows the input material; with several inputs it falls back to 16:9. |\n| `resolution` | `768p` / `1080p` / `2k` / `4k` | 768p | Output resolution. Price per second depends on resolution. |\n\n## Billing\n\nBilled per output second by resolution. The quote uses the requested `duration`.\n\n| Resolution | Per second | 5s clip |\n|---|---|---|\n| 768p | $0.046 | $0.230 |\n| 1080p | $0.070 | $0.350 |\n| 2K | $0.120 | $0.600 |\n| 4K | $0.200 | $1.000 |\n\nFailed runs are not charged.\n\n## Limits\n\n- Duration 4–15 seconds (integer).\n- Input files: images ≤ 30 MB, videos ≤ 50 MB, audio ≤ 15 MB; URLs must be publicly downloadable.\n- A last frame needs a first frame.\n- If `prompt` is empty, a neutral motion prompt is sent.\n",
+  "page_url": "https://www.sandbase.ai/model/tencent/vega-video/1.0-lite/image-to-video",
+  "published_at": "2026-12-21T00:00:00Z",
+  "created_at": "2026-12-21T07:59:24.661Z"
+}

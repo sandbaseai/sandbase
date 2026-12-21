@@ -650,14 +650,6 @@ model_list:
     model_info:
       input_cost_per_token: 4e-07
       output_cost_per_token: 1.6e-06
-  - model_name: openai/gpt-4.1-nano
-    litellm_params:
-      model: openai/openai/gpt-4.1-nano
-      api_base: https://api.sandbase.ai/v1
-      api_key: os.environ/SANDBASE_API_KEY
-    model_info:
-      input_cost_per_token: 1e-07
-      output_cost_per_token: 4e-07
   - model_name: openai/gpt-4o
     litellm_params:
       model: openai/openai/gpt-4o
@@ -674,30 +666,6 @@ model_list:
     model_info:
       input_cost_per_token: 1.5e-07
       output_cost_per_token: 6e-07
-  - model_name: openai/gpt-5
-    litellm_params:
-      model: openai/openai/gpt-5
-      api_base: https://api.sandbase.ai/v1
-      api_key: os.environ/SANDBASE_API_KEY
-    model_info:
-      input_cost_per_token: 1.25e-06
-      output_cost_per_token: 1e-05
-  - model_name: openai/gpt-5-mini
-    litellm_params:
-      model: openai/openai/gpt-5-mini
-      api_base: https://api.sandbase.ai/v1
-      api_key: os.environ/SANDBASE_API_KEY
-    model_info:
-      input_cost_per_token: 2.5e-07
-      output_cost_per_token: 2e-06
-  - model_name: openai/gpt-5.3-codex
-    litellm_params:
-      model: openai/openai/gpt-5.3-codex
-      api_base: https://api.sandbase.ai/v1
-      api_key: os.environ/SANDBASE_API_KEY
-    model_info:
-      input_cost_per_token: 1.75e-06
-      output_cost_per_token: 1.4e-05
   - model_name: openai/gpt-5.4
     litellm_params:
       model: openai/openai/gpt-5.4
@@ -722,14 +690,6 @@ model_list:
     model_info:
       input_cost_per_token: 5e-06
       output_cost_per_token: 3e-05
-  - model_name: openai/gpt-5.5-pro
-    litellm_params:
-      model: openai/openai/gpt-5.5-pro
-      api_base: https://api.sandbase.ai/v1
-      api_key: os.environ/SANDBASE_API_KEY
-    model_info:
-      input_cost_per_token: 3e-05
-      output_cost_per_token: 0.00018
   - model_name: openai/gpt-5.6-luna
     litellm_params:
       model: openai/openai/gpt-5.6-luna

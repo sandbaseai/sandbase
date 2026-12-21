@@ -2,7 +2,7 @@
 
 `minimax/h3-image` · image generation model · MiniMax · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.03 to $0.09 per run, depending on parameters · **Modes:** async
+**Price:** from $0.023 to $0.07 per run, depending on parameters · **Modes:** async
 
 MiniMax H3 Image is MiniMax's flagship image generation model from the H3 family, turning text prompts into detailed, photorealistic images with built-in prompt enhancement, aspect ratios from 1:3 to 3:1 and 1K, 2K or 4K output.
 
@@ -12,11 +12,11 @@ MiniMax H3 Image is MiniMax's flagship image generation model from the H3 family
 
 | parameters | USD |
 |---|---|
-| resolution="1K" | 0.03 |
-| resolution="2K" | 0.03 |
-| resolution="4K" | 0.09 |
+| resolution="1K" | 0.023 |
+| resolution="2K" | 0.023 |
+| resolution="4K" | 0.07 |
 
-Formula: `((params.resolution ?? "1K") == "4K" ? 0.09 : 0.03)`
+Formula: `((params.resolution ?? "1K") == "4K" ? 0.07 : 0.023)`
 
 ## Call it
 
