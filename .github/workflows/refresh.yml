@@ -1,7 +1,7 @@
 name: Refresh catalog
 on:
   schedule:
-    - cron: "17 */4 * * *"   # every 4 hours
+    - cron: "17 0,12 * * *"   # 00:17 and 12:17 UTC
   workflow_dispatch:
 permissions:
   contents: write
@@ -33,11 +33,34 @@ jobs:
         env:
           SANDBASE_UPSTREAM_MARKERS: ${{ secrets.SANDBASE_UPSTREAM_MARKERS }}
         run: python scripts/build_catalog.py --strict
+      - name: Compare held records
+        id: held
+        run: |
+          python - <<'EOF'
+          import hashlib, json, os
+          from pathlib import Path
+
+          records = json.loads(Path(".cache/quarantine.json").read_text())
+          if not isinstance(records, dict):
+              raise ValueError("Expected a quarantine mapping")
+          # Track only a digest, never the unpublished metadata.
+          state = Path(".github/catalog-quarantine.sha256")
+          digest = hashlib.sha256(json.dumps(records, sort_keys=True).encode()).hexdigest()
+          changed = not state.exists() or state.read_text().strip() != digest
+          if records or state.exists():
+              state.write_text(digest + "\n")
+          print(f"Held records: {len(records)}, changed: {changed}")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print(f"alert={str(bool(records) and changed).lower()}", file=out)
+          EOF
       - name: Commit changes
         run: |
           paths="catalog docs openapi exports llms.txt README.md README.zh-CN.md"
           # skip runs where only the generation timestamp moved
-          if git diff --quiet -I '[Gg]enerated' -- $paths && [ -z "$(git ls-files --others --exclude-standard -- $paths)" ]; then
+          if [ -f .github/catalog-quarantine.sha256 ]; then
+            git add .github/catalog-quarantine.sha256
+          fi
+          if git diff --cached --quiet && git diff --quiet -I '[Gg]enerated' -- $paths && [ -z "$(git ls-files --others --exclude-standard -- $paths)" ]; then
             echo "no catalog changes"; exit 0
           fi
           git config user.name "sandbase-catalog-bot"
@@ -46,15 +69,14 @@ jobs:
           git commit -m "chore(catalog): refresh $(date -u +%Y-%m-%dT%H:%MZ)"
           git pull --rebase
           git push
-      - name: Report records held back
+      - name: Report new or changed quarantine after publishing safe records
+        if: steps.held.outputs.alert == 'true'
         run: |
           python - <<'EOF'
           import json, sys
-          q = json.load(open(".cache/quarantine.json"))
-          if q:
-              print(f"::error::{len(q)} record(s) held back until their metadata is fixed upstream:")
-              for name, what in q.items():
-                  print(f"  {name}: {what}")
-              sys.exit(1)
-          print("all records published")
+          records = json.load(open(".cache/quarantine.json"))
+          print(f"::error::{len(records)} record(s) held back. Fix their metadata upstream.")
+          for name, reason in records.items():
+              print(f"  {name}: {reason}")
+          sys.exit(1)
           EOF
