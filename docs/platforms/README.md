@@ -25,11 +25,11 @@
 | [Ahrefs](ahrefs.md) | 38 | data API |
 | [LinkedIn](linkedin.md) | 38 | data API |
 | [Influencers.club](influencers-club.md) | 37 | data API |
+| [OpenAI](openai.md) | 36 | LLM, audio model, embedding model, image generation model |
 | [ScrapeCreators](scrapecreators.md) | 36 | data API |
 | [FRED](fred.md) | 35 | data API |
 | [MiniMax](minimax.md) | 35 | audio model, image generation model, video generation model |
 | [Reddit](reddit.md) | 35 | data API |
-| [OpenAI](openai.md) | 34 | LLM, audio model, embedding model, image generation model |
 | [Tencent](tencent.md) | 32 | LLM, image generation model, video generation model |
 | [Fiscal.ai](fiscal-ai.md) | 30 | data API |
 | [Tripo3D](tripo3d.md) | 29 | image generation model |
@@ -47,7 +47,6 @@
 | [CoinGecko](coingecko.md) | 22 | data API |
 | [ESPN](espn.md) | 22 | data API |
 | [WeChat Channels](wechat-channels.md) | 22 | data API |
-| [BFL](bfl.md) | 20 | image generation model, video generation model |
 | [Semrush](semrush.md) | 19 | data API |
 | [HeyGen](heygen.md) | 18 | audio model, video generation model |
 | [Twitter](twitter.md) | 18 | data API |
@@ -63,6 +62,7 @@
 | [Lemon8](lemon8.md) | 16 | data API |
 | [1688](1688.md) | 15 | data API |
 | [Amazon](amazon.md) | 14 | data API |
+| [BFL](bfl.md) | 14 | image generation model, video generation model |
 | [Firecrawl](firecrawl.md) | 14 | data API |
 | [Upspring](upspring.md) | 14 | data API |
 | [AAA](aaa.md) | 13 | data API |

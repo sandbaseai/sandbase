@@ -4,7 +4,7 @@
   "type": "video",
   "vendor": "Tencent",
   "vendor_slug": "tencent",
-  "description": "Vega Video 1.0 Lite by Tencent Cloud WAND turns a text prompt into a 768p to 4K video of 4 to 15 seconds.",
+  "description": "Vega Video 1.0 Lite by Tencent Cloud WAND turns a text prompt into a 480p to 4K video of 4 to 15 seconds.",
   "tags": [
     "text-to-video"
   ],
@@ -48,6 +48,7 @@
       },
       "resolution": {
         "enum": [
+          "480p",
           "768p",
           "1080p",
           "2k",
@@ -131,100 +132,121 @@
   "pricing": {
     "currency": "USD",
     "model": "formula",
-    "formula": "(params.duration ?? 5) * ((params.resolution ?? \"768p\") == \"1080p\" ? 0.070 : ((params.resolution ?? \"768p\") == \"2k\" ? 0.120 : ((params.resolution ?? \"768p\") == \"4k\" ? 0.200 : 0.046)))",
+    "formula": "(params.duration ?? 5) * ((params.resolution ?? \"768p\") == \"480p\" ? 0.0457 : ((params.resolution ?? \"768p\") == \"1080p\" ? 0.0769 : ((params.resolution ?? \"768p\") == \"2k\" ? 0.0962 : ((params.resolution ?? \"768p\") == \"4k\" ? 0.1154 : 0.0577))))",
     "formula_variables": [
       "params.duration",
       "params.resolution"
     ],
-    "reference_price": 0.23,
+    "reference_price": 0.2885,
     "price_examples": [
       {
         "params": {
           "duration": 4,
+          "resolution": "480p"
+        },
+        "usd": 0.1828
+      },
+      {
+        "params": {
+          "duration": 4,
           "resolution": "768p"
         },
-        "usd": 0.184
+        "usd": 0.2308
       },
       {
         "params": {
           "duration": 4,
           "resolution": "1080p"
         },
-        "usd": 0.28
+        "usd": 0.3076
       },
       {
         "params": {
           "duration": 4,
           "resolution": "2k"
         },
-        "usd": 0.48
+        "usd": 0.3848
       },
       {
         "params": {
           "duration": 4,
           "resolution": "4k"
         },
-        "usd": 0.8
+        "usd": 0.4616
+      },
+      {
+        "params": {
+          "duration": 5,
+          "resolution": "480p"
+        },
+        "usd": 0.2285
       },
       {
         "params": {
           "duration": 5,
           "resolution": "768p"
         },
-        "usd": 0.23
+        "usd": 0.2885
       },
       {
         "params": {
           "duration": 5,
           "resolution": "1080p"
         },
-        "usd": 0.35
+        "usd": 0.3845
       },
       {
         "params": {
           "duration": 5,
           "resolution": "2k"
         },
-        "usd": 0.6
+        "usd": 0.481
       },
       {
         "params": {
           "duration": 5,
           "resolution": "4k"
         },
-        "usd": 1
+        "usd": 0.577
+      },
+      {
+        "params": {
+          "duration": 15,
+          "resolution": "480p"
+        },
+        "usd": 0.6855
       },
       {
         "params": {
           "duration": 15,
           "resolution": "768p"
         },
-        "usd": 0.69
+        "usd": 0.8655
       },
       {
         "params": {
           "duration": 15,
           "resolution": "1080p"
         },
-        "usd": 1.05
+        "usd": 1.1535
       },
       {
         "params": {
           "duration": 15,
           "resolution": "2k"
         },
-        "usd": 1.8
+        "usd": 1.443
       },
       {
         "params": {
           "duration": 15,
           "resolution": "4k"
         },
-        "usd": 3
+        "usd": 1.731
       }
     ]
   },
-  "readme": "# Vega Video 1.0 Lite Text to Video\n\nWAND Vega Video 1.0 by Tencent Cloud, the cost-efficient tier with output up to 4K. This endpoint turns a text prompt into a 768p–4K video of 4 to 15 seconds.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Describe the scene, subject and camera movement. |\n| `duration` | integer | 5 | Output video duration in seconds (4-15). Billed per second. |\n| `aspect_ratio` | `16:9` / `9:16` / `1:1` / `4:3` / `3:4` / `21:9` | 16:9 | Output aspect ratio. |\n| `resolution` | `768p` / `1080p` / `2k` / `4k` | 768p | Output resolution. Price per second depends on resolution. |\n\n## Billing\n\nBilled per output second by resolution. The quote uses the requested `duration`.\n\n| Resolution | Per second | 5s clip |\n|---|---|---|\n| 768p | $0.046 | $0.230 |\n| 1080p | $0.070 | $0.350 |\n| 2K | $0.120 | $0.600 |\n| 4K | $0.200 | $1.000 |\n\nFailed runs are not charged.\n\n## Limits\n\n- Duration 4–15 seconds (integer).\n- Input files: images ≤ 30 MB, videos ≤ 50 MB, audio ≤ 15 MB; URLs must be publicly downloadable.\n- Text prompt only.\n",
+  "readme": "# Vega Video 1.0 Lite Text to Video\n\nWAND Vega Video 1.0 by Tencent Cloud, the cost-efficient tier with output up to 4K. This endpoint turns a text prompt into a 480p–4K video of 4 to 15 seconds.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Describe the scene, subject and camera movement. |\n| `duration` | integer | 5 | Output video duration in seconds (4-15). Billed per second. |\n| `aspect_ratio` | `16:9` / `9:16` / `1:1` / `4:3` / `3:4` / `21:9` | 16:9 | Output aspect ratio. |\n| `resolution` | `480p` / `768p` / `1080p` / `2k` / `4k` | 768p | Output resolution. Price per second depends on resolution. |\n\n## Billing\n\nBilled per output second by resolution. The quote uses the requested `duration`.\n\n| Resolution | Per second | 5s clip |\n|---|---|---|\n| 480p | $0.0457 | $0.2285 |\n| 768p | $0.0577 | $0.2885 |\n| 1080p | $0.0769 | $0.3845 |\n| 2K | $0.0962 | $0.4810 |\n| 4K | $0.1154 | $0.5770 |\n\nFailed runs are not charged.\n\n## Limits\n\n- Duration 4–15 seconds (integer).\n- Input files: images ≤ 30 MB, videos ≤ 50 MB, audio ≤ 15 MB; URLs must be publicly downloadable.\n- Text prompt only.\n",
   "page_url": "https://www.sandbase.ai/model/tencent/vega-video/1.0-lite/text-to-video",
   "published_at": "2026-12-21T00:00:00Z",
   "created_at": "2026-12-21T07:58:33.553Z"

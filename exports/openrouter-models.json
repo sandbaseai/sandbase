@@ -985,6 +985,30 @@
    }
   },
   {
+   "id": "openai/gpt-5.1",
+   "name": "OpenAI: GPT-5.1",
+   "description": "GPT-5.1 is OpenAI's GPT-5 series flagship released in November 2025 for coding and agentic tasks, with text and image input and text output. It adapts how long it thinks to task complexity, spending fewer tokens on simple requests and staying persistent on hard ones, and adds a no-reasoning mode that behaves like a low-latency non-reasoning model with strong tool calling. It succeeds GPT-5 as the full-size general-purpose option in that line.",
+   "context_length": 400000,
+   "pricing": {
+    "prompt": "0.00000125",
+    "completion": "0.00001",
+    "request": "0",
+    "image": "0"
+   }
+  },
+  {
+   "id": "openai/gpt-5.2",
+   "name": "OpenAI: GPT-5.2",
+   "description": "GPT-5.2 is OpenAI's GPT-5 series flagship released in December 2025, positioned by OpenAI for complex professional work and long-running agents, with text and image input and text output. It offers configurable reasoning effort from none up to an extra-high setting, and OpenAI highlights its performance on well-specified knowledge work across dozens of occupations alongside coding and tool use. OpenAI now calls it a previous flagship, with GPT-5.4 following it.",
+   "context_length": 400000,
+   "pricing": {
+    "prompt": "0.00000175",
+    "completion": "0.000014",
+    "request": "0",
+    "image": "0"
+   }
+  },
+  {
    "id": "openai/gpt-5.4",
    "name": "OpenAI: GPT-5.4",
    "description": "GPT-5.4 is OpenAI's flagship GPT-5.4 reasoning model for complex professional work, released in March 2026 with text and image input, text output and a context window of about 1.05M tokens. OpenAI positions it for coding, professional knowledge work and multi-step agent workflows, with configurable reasoning effort and broad tool support including web search, code interpreter, computer use and MCP. Choose it over GPT-5.4 mini or nano when task depth matters more than speed.",

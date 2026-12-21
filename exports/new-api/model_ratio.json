@@ -82,6 +82,8 @@
  "openai/gpt-4.1-mini": 0.2,
  "openai/gpt-4o": 1.25,
  "openai/gpt-4o-mini": 0.075,
+ "openai/gpt-5.1": 0.625,
+ "openai/gpt-5.2": 0.875,
  "openai/gpt-5.4": 1.25,
  "openai/gpt-5.4-mini": 0.375,
  "openai/gpt-5.5": 2.5,

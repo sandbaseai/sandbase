@@ -1,12 +1,12 @@
 # SandBase capability index
 
-3914 capabilities · generated 2026-12-21T08:28:09Z
+3910 capabilities · generated 2026-12-21T12:26:41Z
 
 - [api](#api) (3058)
 - [audio](#audio) (166)
 - [embedding](#embedding) (2)
-- [image](#image) (256)
-- [llm](#llm) (119)
+- [image](#image) (250)
+- [llm](#llm) (121)
 - [video](#video) (313)
 
 ## api
@@ -3277,13 +3277,7 @@
 | [`bfl/flux-2/dev/edit`](models/bfl/flux-2/dev/edit.md) | 0.024 / call | async | Flux 2 Dev Edit is BFL's intelligent image editing model. Transform, retouch, and reimagine existing images using text… |
 | [`bfl/flux-2/klein/4b`](models/bfl/flux-2/klein/4b.md) | 0.008 / call | async | Flux 2 Klein 4b is BFL's advanced text-to-image AI model. Create photorealistic images, illustrations, and concept art… |
 | [`bfl/flux-2/klein/4b/edit`](models/bfl/flux-2/klein/4b/edit.md) | 0.02 / call | async | Flux 2 Klein 4b by BFL - AI-powered image editing, style transfer, and transformation. Edit photos with natural… |
-| [`bfl/flux-2/klein/9b`](models/bfl/flux-2/klein/9b.md) | 0.01 / call | async | Flux 2 Klein 9b is BFL's advanced text-to-image AI model. Create photorealistic images, illustrations, and concept art… |
-| [`bfl/flux-2/klein/9b/edit`](models/bfl/flux-2/klein/9b/edit.md) | 0.022 / call | async | Flux 2 Klein 9b by BFL - AI-powered image editing, style transfer, and transformation. Edit photos with natural… |
-| [`bfl/flux-2/kontext/dev`](models/bfl/flux-2/kontext/dev.md) | 0.025 / call | async | Flux 2 Kontext Dev by BFL - AI-powered image editing, style transfer, and transformation. Edit photos with natural… |
-| [`bfl/flux-2/max`](models/bfl/flux-2/max.md) | 0.07 / call | async | Flux 2 Max by BFL - generate stunning images from text prompts with state-of-the-art AI. Supports multiple aspect… |
-| [`bfl/flux-2/max/edit`](models/bfl/flux-2/max/edit.md) | 0.1 / call | async | Flux 2 Max Edit is BFL's intelligent image editing model. Transform, retouch, and reimagine existing images using text… |
 | [`bfl/flux-2/pro`](models/bfl/flux-2/pro.md) | 0.03 / call | async | Flux 2 Pro by BFL - generate stunning images from text prompts with state-of-the-art AI. Supports multiple aspect… |
-| [`bfl/flux-2/pro/edit`](models/bfl/flux-2/pro/edit.md) | 0.06 / call | async | Flux 2 Pro Edit is BFL's intelligent image editing model. Transform, retouch, and reimagine existing images using text… |
 | [`bfl/flux-3.1/edit`](models/bfl/flux-3.1/edit.md) | 0.03–0.28 | async | FLUX 3.1 by Black Forest Labs edits up to 10 reference images from a text instruction, with optional bounding boxes… |
 | [`bfl/flux-3.1/fast/edit`](models/bfl/flux-3.1/fast/edit.md) | 0.015–0.11 | async | FLUX 3.1 Fast by Black Forest Labs edits up to 10 reference images from a text instruction, with optional bounding… |
 | [`bfl/flux-3.1/fast/text-to-image`](models/bfl/flux-3.1/fast/text-to-image.md) | 0.015–0.11 | async | FLUX 3.1 Fast by Black Forest Labs generates images from a text prompt, with optional bounding boxes for layout… |
@@ -3598,6 +3592,8 @@
 | [`openai/gpt-4.1-mini`](models/openai/gpt-4.1-mini.md) | 0.4 / 1.6 per 1M tok | sync | GPT-4.1 mini is the smaller, faster tier of OpenAI's GPT-4.1 series, released in April 2025 as a non-reasoning model… |
 | [`openai/gpt-4o`](models/openai/gpt-4o.md) | 2.5 / 10 per 1M tok | sync | GPT-4o ("o" for "omni") is OpenAI's versatile, high-intelligence GPT model released in May 2024, accepting text and… |
 | [`openai/gpt-4o-mini`](models/openai/gpt-4o-mini.md) | 0.15 / 0.6 per 1M tok | sync | GPT-4o mini is OpenAI's small, fast model from the GPT-4o family, released in July 2024 with text and image input and… |
+| [`openai/gpt-5.1`](models/openai/gpt-5.1.md) | 1.25 / 10 per 1M tok | sync | GPT-5.1 is OpenAI's GPT-5 series flagship released in November 2025 for coding and agentic tasks, with text and image… |
+| [`openai/gpt-5.2`](models/openai/gpt-5.2.md) | 1.75 / 14 per 1M tok | sync | GPT-5.2 is OpenAI's GPT-5 series flagship released in December 2025, positioned by OpenAI for complex professional… |
 | [`openai/gpt-5.4`](models/openai/gpt-5.4.md) | 2.5 / 15 per 1M tok | sync | GPT-5.4 is OpenAI's flagship GPT-5.4 reasoning model for complex professional work, released in March 2026 with text… |
 | [`openai/gpt-5.4-mini`](models/openai/gpt-5.4-mini.md) | 0.75 / 4.5 per 1M tok | sync | GPT-5.4 mini is the smaller, faster tier of OpenAI's GPT-5.4 family, released in March 2026 with text and image input… |
 | [`openai/gpt-5.5`](models/openai/gpt-5.5.md) | 5 / 30 per 1M tok | sync | GPT-5.5 is an OpenAI flagship reasoning model with text and image input, made available in the API in April 2026 and… |
@@ -3910,14 +3906,14 @@
 | [`sync/lipsync/3.0/image-to-video`](models/sync/lipsync/3.0/image-to-video.md) | ~0.675 | async | Sync 3 animates the face in a still image so it speaks the provided audio; the output matches the audio length. |
 | [`sync/lipsync/3.0/video-to-video`](models/sync/lipsync/3.0/video-to-video.md) | ~0.675 | async | Sync 3 by sync. re-animates the speaker's lips in an existing video to match new audio, with studio-grade identity… |
 | [`tencent/hunyuan-video/1.5/text-to-video`](models/tencent/hunyuan-video/1.5/text-to-video.md) | ~0.375 | async | Hunyuan Video 1.5 Text to Video by Tencent, an open video model, generates a 5 second 720p clip from a text prompt in… |
-| [`tencent/vega-video/1.0-lite/image-to-video`](models/tencent/vega-video/1.0-lite/image-to-video.md) | 0.184–3 | async | Vega Video 1.0 Lite by Tencent Cloud WAND animates a first frame, or a first and last frame, into a 768p to 4K video… |
-| [`tencent/vega-video/1.0-lite/reference-to-video`](models/tencent/vega-video/1.0-lite/reference-to-video.md) | 0.184–3 | async | Vega Video 1.0 Lite by Tencent Cloud WAND creates a 768p to 4K video of 4 to 15 seconds guided by up to 9 reference… |
-| [`tencent/vega-video/1.0-lite/text-to-video`](models/tencent/vega-video/1.0-lite/text-to-video.md) | 0.184–3 | async | Vega Video 1.0 Lite by Tencent Cloud WAND turns a text prompt into a 768p to 4K video of 4 to 15 seconds. |
+| [`tencent/vega-video/1.0-lite/image-to-video`](models/tencent/vega-video/1.0-lite/image-to-video.md) | 0.1828–1.731 | async | Vega Video 1.0 Lite by Tencent Cloud WAND animates a first frame, or a first and last frame, into a 480p to 4K video… |
+| [`tencent/vega-video/1.0-lite/reference-to-video`](models/tencent/vega-video/1.0-lite/reference-to-video.md) | ~0.2885 | async | Vega Video 1.0 Lite by Tencent Cloud WAND creates a 480p to 4K video of 4 to 15 seconds guided by up to 9 reference… |
+| [`tencent/vega-video/1.0-lite/text-to-video`](models/tencent/vega-video/1.0-lite/text-to-video.md) | 0.1828–1.731 | async | Vega Video 1.0 Lite by Tencent Cloud WAND turns a text prompt into a 480p to 4K video of 4 to 15 seconds. |
 | [`tencent/vega-video/1.0-rtc/image-to-video`](models/tencent/vega-video/1.0-rtc/image-to-video.md) | 0.12–1.2 | async | Vega Video 1.0 RTC by Tencent Cloud WAND animates a first frame, or a first and last frame, into a 480p to 1080p video… |
 | [`tencent/vega-video/1.0-rtc/reference-to-video`](models/tencent/vega-video/1.0-rtc/reference-to-video.md) | 0.12–1.2 | async | Vega Video 1.0 RTC by Tencent Cloud WAND creates a 480p to 1080p video of 4 to 15 seconds guided by up to 9 reference… |
 | [`tencent/vega-video/1.0-rtc/text-to-video`](models/tencent/vega-video/1.0-rtc/text-to-video.md) | 0.12–1.2 | async | Vega Video 1.0 RTC by Tencent Cloud WAND turns a text prompt into a 480p to 1080p video of 4 to 15 seconds. |
 | [`topaz/upscale/video`](models/topaz/upscale/video.md) | ~0.1 | async | Topaz Video Upscale enlarges a video 1× to 4× and cleans it up with adjustable noise, halo and compression-artifact… |
-| [`veed/lipsync/2.0`](models/veed/lipsync/2.0.md) | ~0.375 | async | VEED Lipsync 2.0 makes the person in a video articulate a new audio track. |
+| [`veed/lipsync/2.0`](models/veed/lipsync/2.0.md) | ~0.35 | async | VEED Lipsync 2.0 makes the person in a video articulate a new audio track. |
 | [`veed/reframe`](models/veed/reframe.md) | ~5 | async | VEED Reframe turns a landscape, square or 4:5 talking video into a 9:16 vertical video that follows the active speaker… |
 | [`vidu/2.0/image-to-video`](models/vidu/2.0/image-to-video.md) | 0.3 | async | Vidu 2.0 image-to-video animates a first-frame image into a 4 second clip from a text prompt, with adjustable motion… |
 | [`vidu/2.0/reference-to-video`](models/vidu/2.0/reference-to-video.md) | 0.4 | async | Vidu 2.0 reference-to-video generates a 4 second clip that keeps the subjects of one or more reference images, guided… |

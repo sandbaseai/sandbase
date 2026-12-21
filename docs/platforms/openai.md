@@ -1,6 +1,6 @@
-# OpenAI models API: 34 endpoints with pricing and code examples
+# OpenAI models API: 36 endpoints with pricing and code examples
 
-Call 34 OpenAI models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 36 OpenAI models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -8,6 +8,8 @@ Call 34 OpenAI models through SandBase with one API key: no separate account, on
 | [`openai/gpt-4.1-mini`](../models/openai/gpt-4.1-mini.md) | GPT-4.1 mini is the smaller, faster tier of OpenAI's GPT-4.1 series, released in April 2025 as a non-reasoning model that accepts text and… | $0.4 input / $1.6 output per 1M tokens |
 | [`openai/gpt-4o`](../models/openai/gpt-4o.md) | GPT-4o ("o" for "omni") is OpenAI's versatile, high-intelligence GPT model released in May 2024, accepting text and image input and… | $2.5 input / $10 output per 1M tokens |
 | [`openai/gpt-4o-mini`](../models/openai/gpt-4o-mini.md) | GPT-4o mini is OpenAI's small, fast model from the GPT-4o family, released in July 2024 with text and image input and text output,… | $0.15 input / $0.6 output per 1M tokens |
+| [`openai/gpt-5.1`](../models/openai/gpt-5.1.md) | GPT-5.1 is OpenAI's GPT-5 series flagship released in November 2025 for coding and agentic tasks, with text and image input and text… | $1.25 input / $10 output per 1M tokens |
+| [`openai/gpt-5.2`](../models/openai/gpt-5.2.md) | GPT-5.2 is OpenAI's GPT-5 series flagship released in December 2025, positioned by OpenAI for complex professional work and long-running… | $1.75 input / $14 output per 1M tokens |
 | [`openai/gpt-5.4`](../models/openai/gpt-5.4.md) | GPT-5.4 is OpenAI's flagship GPT-5.4 reasoning model for complex professional work, released in March 2026 with text and image input, text… | $2.5 input / $15 output per 1M tokens |
 | [`openai/gpt-5.4-mini`](../models/openai/gpt-5.4-mini.md) | GPT-5.4 mini is the smaller, faster tier of OpenAI's GPT-5.4 family, released in March 2026 with text and image input and text output.… | $0.75 input / $4.5 output per 1M tokens |
 | [`openai/gpt-5.5`](../models/openai/gpt-5.5.md) | GPT-5.5 is an OpenAI flagship reasoning model with text and image input, made available in the API in April 2026 and described by OpenAI… | $5 input / $30 output per 1M tokens |
