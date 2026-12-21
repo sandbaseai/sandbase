@@ -1,6 +1,6 @@
-# Alibaba models API: 105 endpoints with pricing and code examples
+# Alibaba models API: 107 endpoints with pricing and code examples
 
-Call 105 Alibaba models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 107 Alibaba models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -38,8 +38,10 @@ Call 105 Alibaba models through SandBase with one API key: no separate account, 
 | [`alibaba/qwen-audio-3.1-tts/flash`](../models/alibaba/qwen-audio-3.1-tts/flash.md) | Qwen Audio 3.1 TTS Flash by Alibaba turns text into speech in 37 languages and Chinese dialects with 84 preset voices. It is the… | from $0 per run, depending on parameters |
 | [`alibaba/qwen-audio-3.1-tts/plus`](../models/alibaba/qwen-audio-3.1-tts/plus.md) | Qwen Audio 3.1 TTS Plus by Alibaba is the high-fidelity tier for brand voices, dubbing and audio content. It reads text in 37 languages… | from $0 per run, depending on parameters |
 | [`alibaba/qwen-image-2`](../models/alibaba/qwen-image-2.md) | Alibaba Qwen Image 2 text-to-image model with high-quality generation and configurable output format. | from $0.035 per run, depending on parameters |
-| [`alibaba/qwen-image-3/edit`](../models/alibaba/qwen-image-3/edit.md) | Alibaba Qwen Image 3 image editing model with support for up to three reference images. | from $0.043 per run, depending on parameters |
-| [`alibaba/qwen-image-3/text-to-image`](../models/alibaba/qwen-image-3/text-to-image.md) | Qwen Image 3 by Alibaba - generate stunning images from text prompts with state-of-the-art AI. Supports multiple aspect ratios, styles,… | from $0.04 to $0.45 per run, depending on parameters |
+| [`alibaba/qwen-image-3/edit`](../models/alibaba/qwen-image-3/edit.md) | Alibaba Qwen Image 3 image editing model with support for up to three reference images. | from $0.033 per run, depending on parameters |
+| [`alibaba/qwen-image-3/pro/edit`](../models/alibaba/qwen-image-3/pro/edit.md) | Alibaba Qwen Image 3 Pro image editing model with support for up to three reference images. | from $0.043 per run, depending on parameters |
+| [`alibaba/qwen-image-3/pro/text-to-image`](../models/alibaba/qwen-image-3/pro/text-to-image.md) | Qwen Image 3 Pro by Alibaba - the highest-fidelity Qwen Image 3 tier for photorealistic images and dense, text-heavy layouts, with 1K and… | from $0.04 to $0.45 per run, depending on parameters |
+| [`alibaba/qwen-image-3/text-to-image`](../models/alibaba/qwen-image-3/text-to-image.md) | Qwen Image 3 by Alibaba - generate stunning images from text prompts with state-of-the-art AI. Supports multiple aspect ratios, styles,… | from $0.03 to $0.18 per run, depending on parameters |
 | [`alibaba/qwen-image-edit`](../models/alibaba/qwen-image-edit.md) | Qwen Image Edit is Alibaba's intelligent image editing model. Transform, retouch, and reimagine existing images using text prompts - from… | $0.045 per call |
 | [`alibaba/qwen-image-edit/2511`](../models/alibaba/qwen-image-edit/2511.md) | Qwen Image Edit 2511 by Alibaba - AI-powered image editing, style transfer, and transformation. Edit photos with natural language… | $0.03 per call |
 | [`alibaba/qwen-image-edit/2511/multiple-angles`](../models/alibaba/qwen-image-edit/2511/multiple-angles.md) | Qwen Image Edit 2511 Multiple Angles by Alibaba - AI-powered image editing, style transfer, and transformation. Edit photos with natural… | $0.035 per call |

@@ -10,7 +10,7 @@ Scribe V2 is ElevenLabs's speech recognition model. Transcribe audio content wit
 
 - Depends on parameters (`params.audio`).
 
-Formula: `Math.max(1.0, Math.ceil((media_duration(params.audio) ?? 60.0) / 60.0)) * 0.008`
+Formula: `(media_duration(params.audio) ?? 60.0) / 60.0 * 0.008`
 
 ## Call it
 
@@ -85,7 +85,7 @@ ElevenLabs Scribe v2 transcribes speech in 90+ languages with speaker diarizatio
 
 ### Billing
 
-$0.008 per started minute of audio. The quote before submission assumes 1 minute; the final charge uses the measured length.
+$0.008 per minute of audio, billed by the second. The quote before submission assumes 1 minute; the final charge uses the measured length.
 
 | Audio | Price |
 |---|---|

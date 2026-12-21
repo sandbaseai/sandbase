@@ -28,7 +28,7 @@ Call 25 Mureka models through SandBase with one API key: no separate account, on
 | [`mureka/song/stem`](../models/mureka/song/stem.md) | Mureka Stem Separation splits a song into separate vocal and instrument stems and returns them as a ZIP archive, with MIDI stems on… | from $0.06 to $0.7 per run, depending on parameters |
 | [`mureka/song/transcribe`](../models/mureka/song/transcribe.md) | Mureka Music Transcription converts a Mureka song or uploaded music into a ZIP archive that can include MusicXML, PDF sheet music and… | from $0.2 per run, depending on parameters |
 | [`mureka/speech`](../models/mureka/speech.md) | Mureka Speech converts up to 500 characters of text into spoken audio with a built-in voice preset or a custom uploaded voice. | about $0.04085 per call |
-| [`mureka/voice/clone`](../models/mureka/voice/clone.md) | Mureka Voice Clone creates a reusable singing voice from a 15–30 second vocal recording and returns a vocal ID for Mureka song generation. | from $5 per run, depending on parameters |
+| [`mureka/voice/clone`](../models/mureka/voice/clone.md) | Mureka Voice Clone creates a reusable singing voice from a 15–30 second vocal recording and returns a vocal ID for Mureka song generation. | from $3.5 per run, depending on parameters |
 
 ## Quick start
 

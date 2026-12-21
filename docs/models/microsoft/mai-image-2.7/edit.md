@@ -2,7 +2,7 @@
 
 `microsoft/mai-image-2.7/edit` · image generation model · Microsoft · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.07 per run, depending on parameters · **Modes:** async
+**Price:** from $0.0435 per run, depending on parameters · **Modes:** async
 
 MAI Image 2.7 Edit by Microsoft edits images from a text instruction, combining up to five reference images.
 
@@ -12,9 +12,9 @@ MAI Image 2.7 Edit by Microsoft edits images from a text instruction, combining 
 
 | parameters | USD |
 |---|---|
-| defaults | 0.07 |
+| defaults | 0.0435 |
 
-Formula: `0.07 + 0.01 * (len(params.images ?? []) > 1 ? float(len(params.images ?? []) - 1) : 0.0)`
+Formula: `0.035 + 0.0085 * float(len(params.images ?? []))`
 
 ## Call it
 
@@ -91,11 +91,11 @@ MAI Image 2.7 Edit changes one or more input images from a text instruction. Up 
 | `background` | `opaque` / `transparent` | `opaque` | `transparent` needs png or webp. |
 | `output_format` | `png` / `jpeg` / `webp` | `png` | File format. |
 ### Billing
-$0.07 per image with one input image, plus $0.01 for each additional input image.
+$0.035 per output image plus $0.0085 per input image.
 | Input images | Price |
 |---|---|
-| 1 | $0.07 |
-| 5 | $0.11 |
+| 1 | $0.0435 |
+| 5 | $0.0775 |
 Failed runs are not charged.
 ### Also on SandBase
 Related: `microsoft/mai-image-2.7`, `microsoft/mai-image-2.5/edit`.

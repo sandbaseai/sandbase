@@ -124,40 +124,23 @@
   "pricing": {
     "currency": "USD",
     "model": "formula",
-    "formula": "(params.num_images ?? 1) * ((params.resolution ?? \"1K\") == \"2K\" ? 0.075 : 0.04)",
+    "formula": "(params.num_images ?? 1) * 0.03",
     "formula_variables": [
-      "params.num_images",
-      "params.resolution"
+      "params.num_images"
     ],
-    "reference_price": 0.04,
+    "reference_price": 0.03,
     "price_examples": [
       {
         "params": {
-          "num_images": 1,
-          "resolution": "1K"
+          "num_images": 1
         },
-        "usd": 0.04
+        "usd": 0.03
       },
       {
         "params": {
-          "num_images": 1,
-          "resolution": "2K"
+          "num_images": 6
         },
-        "usd": 0.075
-      },
-      {
-        "params": {
-          "num_images": 6,
-          "resolution": "1K"
-        },
-        "usd": 0.24
-      },
-      {
-        "params": {
-          "num_images": 6,
-          "resolution": "2K"
-        },
-        "usd": 0.45
+        "usd": 0.18
       }
     ]
   },
@@ -197,7 +180,7 @@
       ]
     }
   ],
-  "readme": "# Qwen Image 3 Text to Image\n\nQwen Image 3 (Pro) generates photorealistic images and dense layouts such as posters, infographics, and slides, with accurate Chinese and English text rendering. Up to 6 images per request at 1K or 2K.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 5,000 characters. |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n| `num_images` | integer 1–6 | 1 | Images to generate (1–6); each is billed. |\n| `resolution` | `1K` / `2K` | `1K` | Sets the per-image rate. |\n\n## Billing\n\n$0.04 per image at 1K and $0.075 at 2K, Alibaba's list price for Qwen Image 3.0 Pro.\n\n| Images | 1K | 2K |\n|---|---|---|\n| 1 | $0.04 | $0.075 |\n| 2 | $0.08 | $0.15 |\n| 4 | $0.16 | $0.30 |\n| 6 | $0.24 | $0.45 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Quote every piece of text that must appear and say where it goes.\n- For infographics and slides, describe the layout region by region.\n- Name the style explicitly: photo, flat illustration, 3D render.\n\n## Limits\n\n- Up to 6 images per request.\n\n## Also on SandBase\n\nRelated: `alibaba/qwen-image-3/edit` (edit with Qwen Image 3), `alibaba/qwen-image-2`.\n",
+  "readme": "# Qwen Image 3 Text to Image\n\nQwen Image 3 (standard tier) generates photorealistic images and dense layouts such as posters, infographics, and slides, with accurate Chinese and English text rendering. Up to 6 images per request at 1K or 2K.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 5,000 characters. |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n| `num_images` | integer 1–6 | 1 | Images to generate (1–6); each is billed. |\n| `resolution` | `1K` / `2K` | `1K` | Output size; both tiers cost the same. |\n\n## Billing\n\n$0.03 per image at both 1K and 2K, Alibaba's list price for Qwen Image 3.0 (standard).\n\n| Images | 1K | 2K |\n|---|---|---|\n| 1 | $0.03 | $0.03 |\n| 2 | $0.06 | $0.06 |\n| 4 | $0.12 | $0.12 |\n| 6 | $0.18 | $0.18 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Quote every piece of text that must appear and say where it goes.\n- For infographics and slides, describe the layout region by region.\n- Name the style explicitly: photo, flat illustration, 3D render.\n\n## Limits\n\n- Up to 6 images per request.\n\n## Also on SandBase\n\nRelated: `alibaba/qwen-image-3/pro/text-to-image` (Pro tier, higher fidelity), `alibaba/qwen-image-3/edit`, `alibaba/qwen-image-2`.\n",
   "cover_url": "https://static.sandbase.ai/covers/alibaba/qwen-image-3/text-to-image/cover-v9-bc7c79b272.jpg",
   "page_url": "https://www.sandbase.ai/model/alibaba/qwen-image-3/text-to-image",
   "published_at": "2026-07-21T12:20:35.851Z",

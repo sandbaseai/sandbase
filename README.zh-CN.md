@@ -113,7 +113,7 @@ TypeScript 和 Go 的用法一样，见 [`sdk/typescript`](sdk/typescript) 和 [
 <!-- inside:zh -->
 | | 数量 | 包括 |
 |---|---|---|
-| **AI 模型** | 850+ | LLM 100+、视频 300+、图像 250+、音频 150+：Alibaba, Google, Kling, PixVerse, Meshy, ByteDance, OpenAI, MiniMax 等 |
+| **AI 模型** | 850+ | LLM 100+、视频 300+、图像 250+、音频 150+：Alibaba, Google, Kling, ByteDance, PixVerse, Meshy, OpenAI, MiniMax 等 |
 | 社媒与内容 | 1,200+ | Douyin, TikTok, Instagram, Xiaohongshu, Weibo, YouTube, Zhihu, Bilibili, Kuaishou, LinkedIn 等 |
 | 搜索、SEO 与网页数据 | 300+ | DataForSEO, Ahrefs, Google, Semrush, Firecrawl, Baidu, Brave, Bing, DuckDuckGo, Similarweb 等 |
 | 电商、应用与点评 | 250+ | 1688, Amazon, Best Buy, Epic Games Store, H&M, Channel3, GetApp, Temu, Etsy, Taobao 等 |

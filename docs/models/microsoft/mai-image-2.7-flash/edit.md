@@ -2,7 +2,7 @@
 
 `microsoft/mai-image-2.7-flash/edit` · image generation model · Microsoft · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.025 per run, depending on parameters · **Modes:** async
+**Price:** from $0.0129 per run, depending on parameters · **Modes:** async
 
 MAI Image 2.7 Flash Edit by Microsoft edits images from a text instruction, combining up to five reference images.
 
@@ -12,9 +12,9 @@ MAI Image 2.7 Flash Edit by Microsoft edits images from a text instruction, comb
 
 | parameters | USD |
 |---|---|
-| defaults | 0.025 |
+| defaults | 0.0129 |
 
-Formula: `0.025 + 0.003 * (len(params.images ?? []) > 1 ? float(len(params.images ?? []) - 1) : 0.0)`
+Formula: `0.0103 + 0.0026 * float(len(params.images ?? []))`
 
 ## Call it
 
@@ -91,11 +91,11 @@ MAI Image 2.7 Flash Edit changes one or more input images from a text instructio
 | `background` | `opaque` / `transparent` | `opaque` | `transparent` needs png or webp. |
 | `output_format` | `png` / `jpeg` / `webp` | `png` | File format. |
 ### Billing
-$0.025 per image with one input image, plus $0.003 for each additional input image.
+$0.0103 per output image plus $0.0026 per input image.
 | Input images | Price |
 |---|---|
-| 1 | $0.025 |
-| 5 | $0.037 |
+| 1 | $0.0129 |
+| 5 | $0.0233 |
 Failed runs are not charged.
 ### Also on SandBase
 Related: `microsoft/mai-image-2.7-flash`, `microsoft/mai-image-2.5/edit`.

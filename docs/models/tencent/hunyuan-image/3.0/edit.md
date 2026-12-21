@@ -2,13 +2,13 @@
 
 `tencent/hunyuan-image/3.0/edit` · image generation model · Tencent · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.45 per call · **Modes:** async
+**Price:** $0.09 per call · **Modes:** async
 
 Hunyuan Image 3.0 Edit by Tencent - AI-powered image editing, style transfer, and transformation. Edit photos with natural language instructions, remove backgrounds, change styles, and enhance images effortlessly.
 
 ## Pricing
 
-- **$0.45 per call** (USD)
+- **$0.09 per call** (USD)
 
 ## Call it
 
@@ -81,11 +81,11 @@ Hunyuan Image 3.0 Instruct edit: change or combine images with an instruction.
 
 ### Billing
 
-$0.45 per output image.
+$0.09 per output image.
 
 | Request | Price |
 |---|---|
-| One image | $0.45 |
+| One image | $0.09 |
 
 Failed runs are not charged.
 

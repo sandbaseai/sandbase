@@ -129,8 +129,10 @@ alibaba/qwen-audio-3-tts,audio,Alibaba,formula,,,,0.0023,0.0023,,async,POST /v1/
 alibaba/qwen-audio-3.1-tts/flash,audio,Alibaba,formula,,,,0,0,,async,POST /v1/run
 alibaba/qwen-audio-3.1-tts/plus,audio,Alibaba,formula,,,,0,0,,async,POST /v1/run
 alibaba/qwen-image-2,image,Alibaba,formula,,,,0.035,0.035,,async,POST /v1/run
-alibaba/qwen-image-3/edit,image,Alibaba,formula,,,,0.043,0.043,,async,POST /v1/run
-alibaba/qwen-image-3/text-to-image,image,Alibaba,formula,,,,0.04,0.45,,async,POST /v1/run
+alibaba/qwen-image-3/edit,image,Alibaba,formula,,,,0.033,0.033,,async,POST /v1/run
+alibaba/qwen-image-3/pro/edit,image,Alibaba,formula,,,,0.043,0.043,,async,POST /v1/run
+alibaba/qwen-image-3/pro/text-to-image,image,Alibaba,formula,,,,0.04,0.45,,async,POST /v1/run
+alibaba/qwen-image-3/text-to-image,image,Alibaba,formula,,,,0.03,0.18,,async,POST /v1/run
 alibaba/qwen-image-edit,image,Alibaba,per_call,0.045,,,,,,async,POST /v1/run
 alibaba/qwen-image-edit/2511,image,Alibaba,per_call,0.03,,,,,,async,POST /v1/run
 alibaba/qwen-image-edit/2511/multiple-angles,image,Alibaba,per_call,0.035,,,,,,async,POST /v1/run
@@ -315,10 +317,6 @@ bestbuy/variations,api,Best Buy,formula,,,,0.01,0.01,,sync,POST /v1/run
 bfl/flux-1/schnell,image,BFL,per_call,0.003,,,,,,async,POST /v1/run
 bfl/flux-2/dev,image,BFL,per_call,0.012,,,,,,async,POST /v1/run
 bfl/flux-2/dev/edit,image,BFL,per_call,0.024,,,,,,async,POST /v1/run
-bfl/flux-2/flash,image,BFL,formula,,,,0.025,0.025,,async,POST /v1/run
-bfl/flux-2/flash/edit,image,BFL,formula,,,,0.03,0.03,,async,POST /v1/run
-bfl/flux-2/flex,image,BFL,formula,,,,0.06,0.06,,async,POST /v1/run
-bfl/flux-2/flex/edit,image,BFL,per_call,0.12,,,,,,async,POST /v1/run
 bfl/flux-2/klein/4b,image,BFL,per_call,0.008,,,,,,async,POST /v1/run
 bfl/flux-2/klein/4b/edit,image,BFL,per_call,0.02,,,,,,async,POST /v1/run
 bfl/flux-2/klein/9b,image,BFL,per_call,0.01,,,,,,async,POST /v1/run
@@ -328,8 +326,6 @@ bfl/flux-2/max,image,BFL,per_call,0.07,,,,,,async,POST /v1/run
 bfl/flux-2/max/edit,image,BFL,per_call,0.1,,,,,,async,POST /v1/run
 bfl/flux-2/pro,image,BFL,per_call,0.03,,,,,,async,POST /v1/run
 bfl/flux-2/pro/edit,image,BFL,per_call,0.06,,,,,,async,POST /v1/run
-bfl/flux-2/turbo,image,BFL,per_call,0.04,,,,,,async,POST /v1/run
-bfl/flux-2/turbo/edit,image,BFL,formula,,,,0.048,0.048,,async,POST /v1/run
 bfl/flux-3.1/edit,image,BFL,formula,,,,0.03,0.28,,async,POST /v1/run
 bfl/flux-3.1/fast/edit,image,BFL,formula,,,,0.015,0.11,,async,POST /v1/run
 bfl/flux-3.1/fast/text-to-image,image,BFL,formula,,,,0.015,0.11,,async,POST /v1/run
@@ -426,7 +422,7 @@ bytedance/seed-audio/1.5/stem-separation,audio,Bytedance,formula,,,,0.05,0.05,,a
 bytedance/seed-audio/1.5/text-to-audio,audio,Bytedance,formula,,,,0.15,0.15,,async,POST /v1/run
 bytedance/seed-audio/1.5/video-dubbing,audio,Bytedance,formula,,,,0.6,0.6,,async,POST /v1/run
 bytedance/seed-audio/1.5/video-translation,video,Bytedance,formula,,,,0.9,0.9,,async,POST /v1/run
-bytedance/seed-speech/tts/2.0,audio,Bytedance,formula,,,,0.06,0.06,,async,POST /v1/run
+bytedance/seed-speech/tts/2.0,audio,Bytedance,formula,,,,0.045,0.045,,async,POST /v1/run
 bytedance/seed-tts/3.0,audio,Bytedance,formula,,,,0.0011,0.0011,,async,POST /v1/run
 bytedance/seed3d/3.0/image-to-3d,image,Bytedance,formula,,,,0.41,4.05,,async,POST /v1/run
 bytedance/seed3d/3.0/texture,image,Bytedance,formula,,,,0.288,0.432,,async,POST /v1/run
@@ -445,6 +441,9 @@ bytedance/seedance/2.5/flash/text-to-video,video,Bytedance,formula,,,,0.48,1.92,
 bytedance/seedance/2.5/image-to-video,video,Bytedance,formula,,,,0.72,11.52,,async,POST /v1/run
 bytedance/seedance/2.5/reference-to-video,video,Bytedance,formula,,,,1.8,1.8,,async,POST /v1/run
 bytedance/seedance/2.5/text-to-video,video,Bytedance,formula,,,,0.72,11.52,,async,POST /v1/run
+bytedance/seedance/2.6/flash/image-to-video,video,Bytedance,formula,,,,1,5.04,,async,POST /v1/run
+bytedance/seedance/2.6/flash/reference-to-video,video,Bytedance,formula,,,,1.25,1.25,,async,POST /v1/run
+bytedance/seedance/2.6/flash/text-to-video,video,Bytedance,formula,,,,1,5.04,,async,POST /v1/run
 bytedance/seedance/2.6/image-to-video,video,Bytedance,formula,,,,1.52,12.16,,async,POST /v1/run
 bytedance/seedance/2.6/reference-to-video,video,Bytedance,formula,,,,1.9,1.9,,async,POST /v1/run
 bytedance/seedance/2.6/text-to-video,video,Bytedance,formula,,,,1.52,12.16,,async,POST /v1/run
@@ -2181,8 +2180,8 @@ microsoft/mai-image-2.5-pro/edit,image,Microsoft,formula,,,,0.29,0.29,,async,POS
 microsoft/mai-image-2.5/edit,image,Microsoft,per_call,0.05,,,,,,async,POST /v1/run
 microsoft/mai-image-2.7,image,Microsoft,formula,,,,0.07,0.07,,async,POST /v1/run
 microsoft/mai-image-2.7-flash,image,Microsoft,formula,,,,0.025,0.025,,async,POST /v1/run
-microsoft/mai-image-2.7-flash/edit,image,Microsoft,formula,,,,0.025,0.025,,async,POST /v1/run
-microsoft/mai-image-2.7/edit,image,Microsoft,formula,,,,0.07,0.07,,async,POST /v1/run
+microsoft/mai-image-2.7-flash/edit,image,Microsoft,formula,,,,0.0129,0.0129,,async,POST /v1/run
+microsoft/mai-image-2.7/edit,image,Microsoft,formula,,,,0.0435,0.0435,,async,POST /v1/run
 microsoft/mai-transcribe-2.5,audio,Microsoft,formula,,,,0.001667,0.001667,,sync,POST /v1/run
 microsoft/moge-2,image,Microsoft,per_call,0.05,,,,,,async,POST /v1/run
 microsoft/moge-3,image,Microsoft,per_call,0.075,,,,,,async,POST /v1/run
@@ -2284,7 +2283,7 @@ mureka/song/recognize,audio,Mureka,formula,,,,0.01,0.01,,async,POST /v1/run
 mureka/song/stem,audio,Mureka,formula,,,,0.06,0.7,,async,POST /v1/run
 mureka/song/transcribe,audio,Mureka,formula,,,,0.2,0.2,,async,POST /v1/run
 mureka/speech,audio,Mureka,formula,,,,0.04085,0.04085,,async,POST /v1/run
-mureka/voice/clone,audio,Mureka,formula,,,,5,5,,async,POST /v1/run
+mureka/voice/clone,audio,Mureka,formula,,,,3.5,3.5,,async,POST /v1/run
 namecheap/auction-detail,api,Namecheap,formula,,,,0.01,0.01,,sync,POST /v1/run
 namecheap/auctions,api,Namecheap,formula,,,,0.01,0.01,,sync,POST /v1/run
 namecheap/check-domains,api,Namecheap,formula,,,,0.01,0.01,,sync,POST /v1/run
@@ -3028,7 +3027,7 @@ tencent/hunyuan-3d/texture,image,Tencent,per_call,0.6,,,,,,async,POST /v1/run
 tencent/hunyuan-3d/uv,image,Tencent,per_call,0.2,,,,,,async,POST /v1/run
 tencent/hunyuan-3d/v3/text-to-3d,image,Tencent,formula,,,,0.45,0.9,,async,POST /v1/run
 tencent/hunyuan-image/3.0,image,Tencent,per_call,0.1,,,,,,async,POST /v1/run
-tencent/hunyuan-image/3.0/edit,image,Tencent,per_call,0.45,,,,,,async,POST /v1/run
+tencent/hunyuan-image/3.0/edit,image,Tencent,per_call,0.09,,,,,,async,POST /v1/run
 tencent/hunyuan-video/1.5/text-to-video,video,Tencent,formula,,,,0.375,0.375,,async,POST /v1/run
 tencent/hy4,llm,Tencent,per_token,,0.834,2.501,,,,sync,POST /v1/chat/completions
 tencent/hy4-flash,llm,Tencent,per_token,,0.07,0.281,,,,sync,POST /v1/chat/completions
@@ -3269,7 +3268,7 @@ tradingview/quote,api,TradingView,per_call,0.03,,,,,,sync,POST /v1/run
 tradingview/scan-forex,api,TradingView,per_call,0.03,,,,,,sync,POST /v1/run
 tradingview/technicals,api,TradingView,per_call,0.03,,,,,,sync,POST /v1/run
 trellis/trellis,image,trellis,per_call,0.02,,,,,,async,POST /v1/run
-trellis/trellis-2,image,trellis,formula,,,,0.25,0.45,,async,POST /v1/run
+trellis/trellis-2,image,trellis,formula,,,,0.1,0.45,,async,POST /v1/run
 trellis/trellis-2/retexture,image,trellis,formula,,,,0.2,0.24,,async,POST /v1/run
 trellis/trellis/multi,image,trellis,per_call,0.02,,,,,,async,POST /v1/run
 tripadvisor/place,api,Tripadvisor,per_call,0.00015,,,,,,async,POST /v1/run

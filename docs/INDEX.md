@@ -1,13 +1,13 @@
 # SandBase capability index
 
-3916 capabilities · generated 2026-12-20T20:23:54Z
+3915 capabilities · generated 2026-12-21T04:23:59Z
 
 - [api](#api) (3058)
 - [audio](#audio) (166)
 - [embedding](#embedding) (2)
-- [image](#image) (262)
+- [image](#image) (258)
 - [llm](#llm) (124)
-- [video](#video) (304)
+- [video](#video) (307)
 
 ## api
 
@@ -3094,7 +3094,7 @@
 | [`bytedance/seed-audio/1.5/stem-separation`](models/bytedance/seed-audio/1.5/stem-separation.md) | ~0.05 | async | Seed Audio 1.5 Stem Separation by ByteDance splits an audio recording into separate tracks such as vocals, sound… |
 | [`bytedance/seed-audio/1.5/text-to-audio`](models/bytedance/seed-audio/1.5/text-to-audio.md) | ~0.15 | async | Seed Audio 1.5 Text to Audio by ByteDance generates speech, music, and sound effects together from a text prompt, with… |
 | [`bytedance/seed-audio/1.5/video-dubbing`](models/bytedance/seed-audio/1.5/video-dubbing.md) | ~0.6 | async | Seed Audio 1.5 Video Dubbing by ByteDance re-voices a video: given the full spoken text, it generates a new audio… |
-| [`bytedance/seed-speech/tts/2.0`](models/bytedance/seed-speech/tts/2.0.md) | 0.06 | async | Seed Speech Tts 2.0 is Bytedance's text-to-speech AI model. Generate human-like voiceovers with expressive intonation,… |
+| [`bytedance/seed-speech/tts/2.0`](models/bytedance/seed-speech/tts/2.0.md) | 0.045 | async | Seed Speech Tts 2.0 is Bytedance's text-to-speech AI model. Generate human-like voiceovers with expressive intonation,… |
 | [`bytedance/seed-tts/3.0`](models/bytedance/seed-tts/3.0.md) | 0.0011 | async | Seed TTS 3.0 by ByteDance turns text into natural multilingual speech with 500+ preset voices, Chinese dialect… |
 | [`cassetteai/music-generator`](models/cassetteai/music-generator.md) | 0.003333–0.06 | async | CassetteAI Music Generator creates instrumental music from a text prompt as 44.1 kHz stereo audio, from 10 seconds to… |
 | [`cassetteai/sound-effects-generator`](models/cassetteai/sound-effects-generator.md) | 0.01 / call | async | CassetteAI Sound Effects Generator creates realistic sound effects from a text prompt, up to 30 seconds long, in about… |
@@ -3181,7 +3181,7 @@
 | [`mureka/song/stem`](models/mureka/song/stem.md) | 0.06–0.7 | async | Mureka Stem Separation splits a song into separate vocal and instrument stems and returns them as a ZIP archive, with… |
 | [`mureka/song/transcribe`](models/mureka/song/transcribe.md) | 0.2 | async | Mureka Music Transcription converts a Mureka song or uploaded music into a ZIP archive that can include MusicXML, PDF… |
 | [`mureka/speech`](models/mureka/speech.md) | ~0.04085 | async | Mureka Speech converts up to 500 characters of text into spoken audio with a built-in voice preset or a custom… |
-| [`mureka/voice/clone`](models/mureka/voice/clone.md) | 5 | async | Mureka Voice Clone creates a reusable singing voice from a 15–30 second vocal recording and returns a vocal ID for… |
+| [`mureka/voice/clone`](models/mureka/voice/clone.md) | 3.5 | async | Mureka Voice Clone creates a reusable singing voice from a 15–30 second vocal recording and returns a vocal ID for… |
 | [`nvidia/nemotron-3-nano-omni/audio`](models/nvidia/nemotron-3-nano-omni/audio.md) | ~0.01 | async | Nemotron 3 Nano Omni Audio by NVIDIA listens to up to 50 minutes of audio and answers an English prompt about it in… |
 | [`openai/wizper`](models/openai/wizper.md) | 0.006 / call | async | Wizper is a fast Whisper v3 speech-to-text model. It transcribes audio or video in about 100 languages, or translates… |
 | [`resemble-ai/chatterbox-hd/speech-to-speech`](models/resemble-ai/chatterbox-hd/speech-to-speech.md) | ~0.02 | async | Chatterbox HD Speech to Speech by Resemble AI converts a speech recording into one of nine preset voices or a voice… |
@@ -3255,8 +3255,10 @@
 | name | price (USD) | modes | description |
 |---|---|---|---|
 | [`alibaba/qwen-image-2`](models/alibaba/qwen-image-2.md) | 0.035 | async | Alibaba Qwen Image 2 text-to-image model with high-quality generation and configurable output format. |
-| [`alibaba/qwen-image-3/edit`](models/alibaba/qwen-image-3/edit.md) | 0.043 | async | Alibaba Qwen Image 3 image editing model with support for up to three reference images. |
-| [`alibaba/qwen-image-3/text-to-image`](models/alibaba/qwen-image-3/text-to-image.md) | 0.04–0.45 | async | Qwen Image 3 by Alibaba - generate stunning images from text prompts with state-of-the-art AI. Supports multiple… |
+| [`alibaba/qwen-image-3/edit`](models/alibaba/qwen-image-3/edit.md) | 0.033 | async | Alibaba Qwen Image 3 image editing model with support for up to three reference images. |
+| [`alibaba/qwen-image-3/pro/edit`](models/alibaba/qwen-image-3/pro/edit.md) | 0.043 | async | Alibaba Qwen Image 3 Pro image editing model with support for up to three reference images. |
+| [`alibaba/qwen-image-3/pro/text-to-image`](models/alibaba/qwen-image-3/pro/text-to-image.md) | 0.04–0.45 | async | Qwen Image 3 Pro by Alibaba - the highest-fidelity Qwen Image 3 tier for photorealistic images and dense, text-heavy… |
+| [`alibaba/qwen-image-3/text-to-image`](models/alibaba/qwen-image-3/text-to-image.md) | 0.03–0.18 | async | Qwen Image 3 by Alibaba - generate stunning images from text prompts with state-of-the-art AI. Supports multiple… |
 | [`alibaba/qwen-image-edit`](models/alibaba/qwen-image-edit.md) | 0.045 / call | async | Qwen Image Edit is Alibaba's intelligent image editing model. Transform, retouch, and reimagine existing images using… |
 | [`alibaba/qwen-image-edit/2511`](models/alibaba/qwen-image-edit/2511.md) | 0.03 / call | async | Qwen Image Edit 2511 by Alibaba - AI-powered image editing, style transfer, and transformation. Edit photos with… |
 | [`alibaba/qwen-image-edit/2511/multiple-angles`](models/alibaba/qwen-image-edit/2511/multiple-angles.md) | 0.035 / call | async | Qwen Image Edit 2511 Multiple Angles by Alibaba - AI-powered image editing, style transfer, and transformation. Edit… |
@@ -3273,10 +3275,6 @@
 | [`bfl/flux-1/schnell`](models/bfl/flux-1/schnell.md) | 0.003 / call | async | Flux 1 Schnell by BFL - generate stunning images from text prompts with state-of-the-art AI. Supports multiple aspect… |
 | [`bfl/flux-2/dev`](models/bfl/flux-2/dev.md) | 0.012 / call | async | Flux 2 Dev by BFL - generate stunning images from text prompts with state-of-the-art AI. Supports multiple aspect… |
 | [`bfl/flux-2/dev/edit`](models/bfl/flux-2/dev/edit.md) | 0.024 / call | async | Flux 2 Dev Edit is BFL's intelligent image editing model. Transform, retouch, and reimagine existing images using text… |
-| [`bfl/flux-2/flash`](models/bfl/flux-2/flash.md) | 0.025 | async | Flux 2 Flash by BFL - generate stunning images from text prompts with state-of-the-art AI. Supports multiple aspect… |
-| [`bfl/flux-2/flash/edit`](models/bfl/flux-2/flash/edit.md) | 0.03 | async | Flux 2 Flash Edit is BFL's intelligent image editing model. Transform, retouch, and reimagine existing images using… |
-| [`bfl/flux-2/flex`](models/bfl/flux-2/flex.md) | 0.06 | async | Flux 2 Flex is BFL's advanced text-to-image AI model. Create photorealistic images, illustrations, and concept art… |
-| [`bfl/flux-2/flex/edit`](models/bfl/flux-2/flex/edit.md) | 0.12 / call | async | Flux 2 Flex Edit by BFL - AI-powered image editing, style transfer, and transformation. Edit photos with natural… |
 | [`bfl/flux-2/klein/4b`](models/bfl/flux-2/klein/4b.md) | 0.008 / call | async | Flux 2 Klein 4b is BFL's advanced text-to-image AI model. Create photorealistic images, illustrations, and concept art… |
 | [`bfl/flux-2/klein/4b/edit`](models/bfl/flux-2/klein/4b/edit.md) | 0.02 / call | async | Flux 2 Klein 4b by BFL - AI-powered image editing, style transfer, and transformation. Edit photos with natural… |
 | [`bfl/flux-2/klein/9b`](models/bfl/flux-2/klein/9b.md) | 0.01 / call | async | Flux 2 Klein 9b is BFL's advanced text-to-image AI model. Create photorealistic images, illustrations, and concept art… |
@@ -3286,8 +3284,6 @@
 | [`bfl/flux-2/max/edit`](models/bfl/flux-2/max/edit.md) | 0.1 / call | async | Flux 2 Max Edit is BFL's intelligent image editing model. Transform, retouch, and reimagine existing images using text… |
 | [`bfl/flux-2/pro`](models/bfl/flux-2/pro.md) | 0.03 / call | async | Flux 2 Pro by BFL - generate stunning images from text prompts with state-of-the-art AI. Supports multiple aspect… |
 | [`bfl/flux-2/pro/edit`](models/bfl/flux-2/pro/edit.md) | 0.06 / call | async | Flux 2 Pro Edit is BFL's intelligent image editing model. Transform, retouch, and reimagine existing images using text… |
-| [`bfl/flux-2/turbo`](models/bfl/flux-2/turbo.md) | 0.04 / call | async | Flux 2 Turbo by BFL - generate stunning images from text prompts with state-of-the-art AI. Supports multiple aspect… |
-| [`bfl/flux-2/turbo/edit`](models/bfl/flux-2/turbo/edit.md) | 0.048 | async | Flux 2 Turbo Edit is BFL's intelligent image editing model. Transform, retouch, and reimagine existing images using… |
 | [`bfl/flux-3.1/edit`](models/bfl/flux-3.1/edit.md) | 0.03–0.28 | async | FLUX 3.1 by Black Forest Labs edits up to 10 reference images from a text instruction, with optional bounding boxes… |
 | [`bfl/flux-3.1/fast/edit`](models/bfl/flux-3.1/fast/edit.md) | 0.015–0.11 | async | FLUX 3.1 Fast by Black Forest Labs edits up to 10 reference images from a text instruction, with optional bounding… |
 | [`bfl/flux-3.1/fast/text-to-image`](models/bfl/flux-3.1/fast/text-to-image.md) | 0.015–0.11 | async | FLUX 3.1 Fast by Black Forest Labs generates images from a text prompt, with optional bounding boxes for layout… |
@@ -3400,8 +3396,8 @@
 | [`microsoft/mai-image-2.5/edit`](models/microsoft/mai-image-2.5/edit.md) | 0.05 / call | async | Mai Image 2.5 Edit by Microsoft - AI-powered image editing, style transfer, and transformation. Edit photos with… |
 | [`microsoft/mai-image-2.7`](models/microsoft/mai-image-2.7.md) | 0.07 | async | MAI Image 2.7 by Microsoft turns a text prompt into a high-quality image, with optional transparent background. |
 | [`microsoft/mai-image-2.7-flash`](models/microsoft/mai-image-2.7-flash.md) | 0.025 | async | MAI Image 2.7 Flash by Microsoft turns a text prompt into a high-quality image, with optional transparent background. |
-| [`microsoft/mai-image-2.7-flash/edit`](models/microsoft/mai-image-2.7-flash/edit.md) | 0.025 | async | MAI Image 2.7 Flash Edit by Microsoft edits images from a text instruction, combining up to five reference images. |
-| [`microsoft/mai-image-2.7/edit`](models/microsoft/mai-image-2.7/edit.md) | 0.07 | async | MAI Image 2.7 Edit by Microsoft edits images from a text instruction, combining up to five reference images. |
+| [`microsoft/mai-image-2.7-flash/edit`](models/microsoft/mai-image-2.7-flash/edit.md) | 0.0129 | async | MAI Image 2.7 Flash Edit by Microsoft edits images from a text instruction, combining up to five reference images. |
+| [`microsoft/mai-image-2.7/edit`](models/microsoft/mai-image-2.7/edit.md) | 0.0435 | async | MAI Image 2.7 Edit by Microsoft edits images from a text instruction, combining up to five reference images. |
 | [`microsoft/moge-2`](models/microsoft/moge-2.md) | 0.05 / call | async | MoGe-2 by Microsoft estimates metric 3D geometry from a single image and returns a textured GLB mesh, a PLY point… |
 | [`microsoft/moge-3`](models/microsoft/moge-3.md) | 0.075 / call | async | MoGe-3 by Microsoft estimates metric 3D geometry from a single image, refining depth with a sparse 3D refiner, and… |
 | [`midjourney/midjourney-v7`](models/midjourney/midjourney-v7.md) | 0.044–0.177 | async | Midjourney V7 text-to-image and image-prompt generation with native Midjourney prompt parameters. |
@@ -3465,7 +3461,7 @@
 | [`tencent/hunyuan-3d/uv`](models/tencent/hunyuan-3d/uv.md) | 0.2 / call | async | Hunyuan 3D UV by Tencent unwraps an existing FBX, OBJ or GLB model into a clean UV layout with well-placed seams. |
 | [`tencent/hunyuan-3d/v3/text-to-3d`](models/tencent/hunyuan-3d/v3/text-to-3d.md) | 0.45–0.9 | async | Hunyuan 3D 3.0 by Tencent generates a textured, low-poly, or geometry-only 3D model from a text prompt. |
 | [`tencent/hunyuan-image/3.0`](models/tencent/hunyuan-image/3.0.md) | 0.1 / call | async | Hunyuan Image 3.0 is Tencent's advanced text-to-image AI model. Create photorealistic images, illustrations, and… |
-| [`tencent/hunyuan-image/3.0/edit`](models/tencent/hunyuan-image/3.0/edit.md) | 0.45 / call | async | Hunyuan Image 3.0 Edit by Tencent - AI-powered image editing, style transfer, and transformation. Edit photos with… |
+| [`tencent/hunyuan-image/3.0/edit`](models/tencent/hunyuan-image/3.0/edit.md) | 0.09 / call | async | Hunyuan Image 3.0 Edit by Tencent - AI-powered image editing, style transfer, and transformation. Edit photos with… |
 | [`tencent/miora-3d/1.2/image-to-3d`](models/tencent/miora-3d/1.2/image-to-3d.md) | 0.428571–0.685714 | async | Miora 3D 1.2 by Tencent Design turns a single image into a high-quality textured or untextured 3D asset, with improved… |
 | [`tencent/miora-3d/1.2/text-to-3d`](models/tencent/miora-3d/1.2/text-to-3d.md) | 0.514286–0.771429 | async | Miora 3D 1.2 by Tencent Design turns a text prompt into a high-quality textured or untextured 3D asset. |
 | [`tencent/miora-3d/multi-view-to-3d`](models/tencent/miora-3d/multi-view-to-3d.md) | 0.6–0.857143 | async | Miora 3D by Tencent Design reconstructs a textured or untextured 3D asset from a front image plus optional back, side,… |
@@ -3473,7 +3469,7 @@
 | [`tencent/miora-3d/t1/text-to-3d`](models/tencent/miora-3d/t1/text-to-3d.md) | 0.514286–0.685714 | async | Miora 3D T1 by Tencent Design is the fast Miora 3D model: it turns a text prompt into a textured or untextured 3D… |
 | [`topaz/upscale/image`](models/topaz/upscale/image.md) | ~0.08 | async | Upscale Image is Topaz Labs's intelligent image editing model. Transform, retouch, and reimagine existing images using… |
 | [`trellis/trellis`](models/trellis/trellis.md) | 0.02 / call | async | TRELLIS by Microsoft generates a textured 3D mesh (GLB) from a single image using structured 3D latents. |
-| [`trellis/trellis-2`](models/trellis/trellis-2.md) | 0.25–0.45 | async | TRELLIS.2 by Microsoft generates a textured 3D model (GLB with PBR materials) from a single image. |
+| [`trellis/trellis-2`](models/trellis/trellis-2.md) | 0.1–0.45 | async | TRELLIS.2 by Microsoft generates a textured 3D model (GLB with PBR materials) from a single image. |
 | [`trellis/trellis-2/retexture`](models/trellis/trellis-2/retexture.md) | 0.2–0.24 | async | TRELLIS.2 Retexture by Microsoft paints new textures onto an existing 3D mesh (GLB, OBJ, PLY or STL) from a reference… |
 | [`trellis/trellis/multi`](models/trellis/trellis/multi.md) | 0.02 / call | async | TRELLIS by Microsoft generates a textured 3D mesh (GLB) from several views of the same object. |
 | [`tripo3d/tripo-h3.0/image-to-3d`](models/tripo3d/tripo-h3.0/image-to-3d.md) | 0.3–0.6 | async | Tripo H3.0 Image to 3D by Tripo3D: turn one image into a textured 3D model. |
@@ -3731,6 +3727,9 @@
 | [`bytedance/seedance/2.5/image-to-video`](models/bytedance/seedance/2.5/image-to-video.md) | 0.72–11.52 | async | ByteDance's next-generation image-to-video model, animating a single still into a native clip up to 30 seconds at 720p… |
 | [`bytedance/seedance/2.5/reference-to-video`](models/bytedance/seedance/2.5/reference-to-video.md) | ~1.8 | async | ByteDance's next-generation reference-to-video model, generating video from multimodal references (images, videos,… |
 | [`bytedance/seedance/2.5/text-to-video`](models/bytedance/seedance/2.5/text-to-video.md) | 0.72–11.52 | async | ByteDance's next-generation text-to-video model, generating native single-shot clips up to 30 seconds at 720p with… |
+| [`bytedance/seedance/2.6/flash/image-to-video`](models/bytedance/seedance/2.6/flash/image-to-video.md) | 1–5.04 | async | ByteDance's Seedance 2.6 Flash, the faster and lower-cost tier of Seedance 2.6, image-to-video model animates a first… |
+| [`bytedance/seedance/2.6/flash/reference-to-video`](models/bytedance/seedance/2.6/flash/reference-to-video.md) | ~1.25 | async | ByteDance's Seedance 2.6 Flash, the faster and lower-cost tier of Seedance 2.6, reference-to-video model generates 4… |
+| [`bytedance/seedance/2.6/flash/text-to-video`](models/bytedance/seedance/2.6/flash/text-to-video.md) | 1–5.04 | async | ByteDance's Seedance 2.6 Flash, the faster and lower-cost tier of Seedance 2.6, text-to-video model generates native… |
 | [`bytedance/seedance/2.6/image-to-video`](models/bytedance/seedance/2.6/image-to-video.md) | 1.52–12.16 | async | ByteDance's Seedance 2.6 image-to-video model animates a first frame, with an optional last frame, into a native clip… |
 | [`bytedance/seedance/2.6/reference-to-video`](models/bytedance/seedance/2.6/reference-to-video.md) | ~1.9 | async | ByteDance's Seedance 2.6 reference-to-video model generates 4 to 30 seconds of 720p, 1080p, or 4K video from reference… |
 | [`bytedance/seedance/2.6/text-to-video`](models/bytedance/seedance/2.6/text-to-video.md) | 1.52–12.16 | async | ByteDance's Seedance 2.6 text-to-video model generates native clips of 4 to 30 seconds at 720p, 1080p, or 4K with… |

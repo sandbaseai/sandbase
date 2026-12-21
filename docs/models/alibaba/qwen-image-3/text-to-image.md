@@ -2,22 +2,20 @@
 
 `alibaba/qwen-image-3/text-to-image` · image generation model · Alibaba · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.04 to $0.45 per run, depending on parameters · **Modes:** async
+**Price:** from $0.03 to $0.18 per run, depending on parameters · **Modes:** async
 
 Qwen Image 3 by Alibaba - generate stunning images from text prompts with state-of-the-art AI. Supports multiple aspect ratios, styles, and high-resolution output for creative and commercial use.
 
 ## Pricing
 
-- Depends on parameters (`params.num_images`, `params.resolution`).
+- Depends on parameters (`params.num_images`).
 
 | parameters | USD |
 |---|---|
-| num_images=1, resolution="1K" | 0.04 |
-| num_images=1, resolution="2K" | 0.075 |
-| num_images=6, resolution="1K" | 0.24 |
-| num_images=6, resolution="2K" | 0.45 |
+| num_images=1 | 0.03 |
+| num_images=6 | 0.18 |
 
-Formula: `(params.num_images ?? 1) * ((params.resolution ?? "1K") == "2K" ? 0.075 : 0.04)`
+Formula: `(params.num_images ?? 1) * 0.03`
 
 ## Call it
 
@@ -80,7 +78,7 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 
 ## Details
 
-Qwen Image 3 (Pro) generates photorealistic images and dense layouts such as posters, infographics, and slides, with accurate Chinese and English text rendering. Up to 6 images per request at 1K or 2K.
+Qwen Image 3 (standard tier) generates photorealistic images and dense layouts such as posters, infographics, and slides, with accurate Chinese and English text rendering. Up to 6 images per request at 1K or 2K.
 
 ### Fields
 
@@ -90,18 +88,18 @@ Qwen Image 3 (Pro) generates photorealistic images and dense layouts such as pos
 | `output_format` | `jpeg` / `png` | `png` | Output file format. |
 | `seed` | integer | random | Fix it to compare prompt changes. |
 | `num_images` | integer 1–6 | 1 | Images to generate (1–6); each is billed. |
-| `resolution` | `1K` / `2K` | `1K` | Sets the per-image rate. |
+| `resolution` | `1K` / `2K` | `1K` | Output size; both tiers cost the same. |
 
 ### Billing
 
-$0.04 per image at 1K and $0.075 at 2K, Alibaba's list price for Qwen Image 3.0 Pro.
+$0.03 per image at both 1K and 2K, Alibaba's list price for Qwen Image 3.0 (standard).
 
 | Images | 1K | 2K |
 |---|---|---|
-| 1 | $0.04 | $0.075 |
-| 2 | $0.08 | $0.15 |
-| 4 | $0.16 | $0.30 |
-| 6 | $0.24 | $0.45 |
+| 1 | $0.03 | $0.03 |
+| 2 | $0.06 | $0.06 |
+| 4 | $0.12 | $0.12 |
+| 6 | $0.18 | $0.18 |
 
 Failed runs are not charged.
 
@@ -117,7 +115,7 @@ Failed runs are not charged.
 
 ### Also on SandBase
 
-Related: `alibaba/qwen-image-3/edit` (edit with Qwen Image 3), `alibaba/qwen-image-2`.
+Related: `alibaba/qwen-image-3/pro/text-to-image` (Pro tier, higher fidelity), `alibaba/qwen-image-3/edit`, `alibaba/qwen-image-2`.
 
 ---
 Machine-readable: [`catalog/models/alibaba/qwen-image-3/text-to-image.json`](../../../../catalog/models/alibaba/qwen-image-3/text-to-image.json) · Store page: https://www.sandbase.ai/model/alibaba/qwen-image-3/text-to-image

@@ -2,7 +2,7 @@
 
 `trellis/trellis-2` · image generation model · trellis · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** from $0.25 to $0.45 per run, depending on parameters · **Modes:** async
+**Price:** from $0.1 to $0.45 per run, depending on parameters · **Modes:** async
 
 TRELLIS.2 by Microsoft generates a textured 3D model (GLB with PBR materials) from a single image.
 
@@ -12,17 +12,17 @@ TRELLIS.2 by Microsoft generates a textured 3D model (GLB with PBR materials) fr
 
 | parameters | USD |
 |---|---|
-| resolution=512, texture_size=1024 | 0.25 |
-| resolution=512, texture_size=2048 | 0.25 |
-| resolution=512, texture_size=4096 | 0.25 |
-| resolution=1024, texture_size=1024 | 0.3 |
-| resolution=1024, texture_size=2048 | 0.3 |
-| resolution=1024, texture_size=4096 | 0.3 |
+| resolution=512, texture_size=1024 | 0.1 |
+| resolution=512, texture_size=2048 | 0.1 |
+| resolution=512, texture_size=4096 | 0.15 |
+| resolution=1024, texture_size=1024 | 0.2 |
+| resolution=1024, texture_size=2048 | 0.2 |
+| resolution=1024, texture_size=4096 | 0.25 |
 | resolution=1536, texture_size=1024 | 0.4 |
 | resolution=1536, texture_size=2048 | 0.4 |
 | resolution=1536, texture_size=4096 | 0.45 |
 
-Formula: `(params.resolution ?? 1024) == 1536 ? ((params.texture_size ?? 2048) == 4096 ? 0.45 : 0.4) : ((params.resolution ?? 1024) == 512 ? 0.25 : 0.3)`
+Formula: `(params.resolution ?? 1024) == 1536 ? ((params.texture_size ?? 2048) == 4096 ? 0.45 : 0.4) : ((params.resolution ?? 1024) == 512 ? ((params.texture_size ?? 2048) == 4096 ? 0.15 : 0.1) : ((params.texture_size ?? 2048) == 4096 ? 0.25 : 0.2))`
 
 ## Call it
 
@@ -97,15 +97,15 @@ TRELLIS.2 by Microsoft generates a textured 3D model (GLB with PBR materials) fr
 ### Output
 - `url`: Main 3D file (GLB unless another export format is selected).
 ### Billing
-$0.30 per request with default settings. Price by option (other settings at default):
+$0.20 per request with default settings. Price by option (other settings at default):
 | Option | Price |
 |---|---|
-| resolution = 512 | $0.25 |
-| resolution = 1024 | $0.30 |
+| resolution = 512 | $0.10 |
+| resolution = 1024 | $0.20 |
 | resolution = 1536 | $0.40 |
-| texture_size = 1024 | $0.30 |
-| texture_size = 2048 | $0.30 |
-| texture_size = 4096 | $0.30 |
+| texture_size = 1024 | $0.20 |
+| texture_size = 2048 | $0.20 |
+| texture_size = 4096 | $0.25 |
 Failed runs are not charged.
 ### Also on SandBase
 Other trellis 3D endpoints: `trellis/trellis`, `trellis/trellis-2/retexture`, `trellis/trellis/multi`.
