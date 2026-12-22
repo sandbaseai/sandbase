@@ -1,12 +1,16 @@
 name: CI
 
 on:
+  schedule:
+    - cron: '37 2 * * 0'
+  workflow_dispatch:
   pull_request:
   push:
     branches: [main]
 
 jobs:
   sdk:
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,6 +28,7 @@ jobs:
         run: npm ci --ignore-scripts --no-audit --no-fund && npm test
 
   python:
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
     # Python 3.9 is the SDK minimum; ubuntu-latest no longer ships a build for it.
     runs-on: ubuntu-22.04
     strategy:
@@ -49,5 +54,21 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: gitleaks
-        run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.21.2 git /repo --config /repo/.gitleaks.toml --gitleaks-ignore-path /repo/.gitleaksignore --redact --verbose
+          persist-credentials: false
+      - name: Scan new commits or full history
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          opts="--all"
+          # Scheduled/manual scans and unavailable push bases use full history.
+          if [[ "$GITHUB_EVENT_NAME" =~ ^(pull_request|push)$ &&
+                "$BASE_SHA" =~ ^[0-9a-f]{40}$ ]] &&
+             git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+            opts="$BASE_SHA..$GITHUB_SHA"
+          fi
+          echo "Gitleaks history: $opts"
+          docker run --rm -v "$PWD:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.21.2 \
+            git /repo --log-opts="$opts" --config /repo/.gitleaks.toml \
+            --gitleaks-ignore-path /repo/.gitleaksignore --redact --verbose
