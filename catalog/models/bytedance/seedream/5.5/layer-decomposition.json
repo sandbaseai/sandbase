@@ -1,0 +1,1568 @@
+{
+  "name": "bytedance/seedream/5.5/layer-decomposition",
+  "display_name": "Seedream 5.5 Layer Decomposition",
+  "type": "image",
+  "vendor": "Bytedance",
+  "vendor_slug": "bytedance",
+  "description": "Seedream 5.5 Layer Decomposition by ByteDance splits one image into a base image and up to 99 transparent PNG layers. Each layer comes back with its stacking order, its position on the base image, and a name and description, so the image can be rebuilt or edited layer by layer.",
+  "tags": [
+    "image-to-image"
+  ],
+  "capabilities": [
+    "image-to-image"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "image"
+    ],
+    "properties": {
+      "image": {
+        "type": "string",
+        "title": "Image",
+        "examples": [
+          "https://static.sandbase.ai/examples/bytedance/seedream/5.0/pro/edit/input_images_0.png"
+        ],
+        "description": "The image to decompose, as a file or URL (a data:image/png;base64,... URI also works). PNG or JPEG, 512×512 to 6000×6000 pixels, aspect ratio between 1:16 and 16:1, up to 30 MB."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "Separate each person, the product and every block of text into its own layer. Keep the background in the base image."
+        ],
+        "description": "Optional. Which elements to split out. Leave empty to let the model pick the main elements."
+      },
+      "max_images": {
+        "type": "integer",
+        "title": "Max Images",
+        "default": 30,
+        "maximum": 100,
+        "minimum": 2,
+        "description": "Upper limit on returned images, base image included (2–100). The model may return fewer. Each returned image is billed."
+      },
+      "resolution": {
+        "enum": [
+          "auto",
+          "1k",
+          "1.5k",
+          "2k"
+        ],
+        "type": "string",
+        "title": "Resolution",
+        "default": "auto",
+        "description": "Size of the base image and each layer. auto keeps each one's original size (scaled into the 1K–2K range); 1k / 1.5k / 2k scale every output close to that tier."
+      },
+      "output_format": {
+        "enum": [
+          "png",
+          "jpeg"
+        ],
+        "type": "string",
+        "title": "Output Format",
+        "default": "png",
+        "description": "File format of the base image. Layers are always transparent PNG."
+      },
+      "enable_text_recognition": {
+        "type": "boolean",
+        "title": "Enable Text Recognition",
+        "default": false,
+        "description": "Also return OCR results (text, position, approximate font, size, color and style) for regular text layers."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "Download URL of the base image or layer."
+            },
+            "name": {
+              "type": "string",
+              "description": "Short name of the layer."
+            },
+            "size": {
+              "type": "string",
+              "description": "Pixel size of this output image, as `WIDTHxHEIGHT`."
+            },
+            "z_index": {
+              "type": "integer",
+              "description": "Stacking order. The base image is 0; layers start at 1, higher values sit on top."
+            },
+            "description": {
+              "type": "string",
+              "description": "Description of the layer content."
+            },
+            "bounding_box": {
+              "type": "object",
+              "properties": {
+                "absolute": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "normalized": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "description": "Where the layer sits on the base image. `absolute` is [left, top, right, bottom] in base-image pixels; `normalized` is the same box on a 0–1000 scale, for placing the layer on a canvas of any size."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            },
+            "text_recognition": {
+              "type": "object",
+              "description": "OCR result for regular text layers, returned only when `enable_text_recognition` is true. `text` holds the full text; `lines[]` holds each line's position and styled runs."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "usage_based",
+    "note": "Billed per call from metered usage; the reference price is typical.",
+    "reference_price": 1.058
+  },
+  "examples": [
+    {
+      "input": {
+        "enable_text_recognition": true,
+        "image": "https://static.sandbase.ai/examples/de994373-be63-46f8-82a6-eaac4ad195c0/input/36547ee9-8724-4b6a-96c1-5bd523bfbab9.png",
+        "max_images": 4,
+        "prompt": "Decompose the elements in the image into independent layers.",
+        "resolution": "1k"
+      },
+      "output": [
+        {
+          "size": "1366x768",
+          "url": "https://static.sandbase.ai/examples/de994373-be63-46f8-82a6-eaac4ad195c0/output/c9745f44-3b76-407d-b6c1-948fc2bb04c4.png",
+          "z_index": 0
+        },
+        {
+          "bounding_box": {
+            "absolute": [
+              428,
+              0,
+              984,
+              768
+            ],
+            "normalized": [
+              313,
+              0,
+              720,
+              1000
+            ]
+          },
+          "description": "伊丽莎白塔大本钟哥特式棕褐色钟楼主体，带白色表盘时钟与尖顶",
+          "name": "伊丽莎白塔大本钟哥特式棕褐色钟楼主体，带白色表盘时钟与尖顶",
+          "size": "872x1203",
+          "url": "https://static.sandbase.ai/examples/de994373-be63-46f8-82a6-eaac4ad195c0/output/73358703-de0f-46e4-97cb-5eb8f9ba06c5.png",
+          "z_index": 1
+        },
+        {
+          "bounding_box": {
+            "absolute": [
+              0,
+              0,
+              1366,
+              768
+            ],
+            "normalized": [
+              0,
+              0,
+              1000,
+              1000
+            ]
+          },
+          "description": "深蓝色粗体大号文字“THANK YOU SO MUCH!”，部分笔画被钟楼遮挡",
+          "name": "深蓝色粗体大号文字“THANK YOU SO MUCH!”，部分笔画被钟楼遮挡",
+          "size": "1366x768",
+          "text_recognition": {
+            "lines": [
+              {
+                "bounding_box": {
+                  "absolute": [
+                    35,
+                    100,
+                    1313,
+                    532
+                  ],
+                  "normalized": [
+                    26,
+                    130,
+                    961,
+                    693
+                  ]
+                },
+                "rotation_angle": -7,
+                "runs": [
+                  {
+                    "style": {
+                      "bold": true,
+                      "font_size": 233.1,
+                      "foreground_color": "#133991",
+                      "italic": false,
+                      "letter_spacing": 0,
+                      "shadow": false,
+                      "similar_font_family": "Barlow",
+                      "strikethrough": false,
+                      "translucent": false,
+                      "underline": false
+                    },
+                    "text": "THANK YOU"
+                  }
+                ],
+                "unrotated_bounding_box": {
+                  "absolute": [
+                    61,
+                    222,
+                    1287,
+                    506
+                  ],
+                  "normalized": [
+                    45,
+                    289,
+                    942,
+                    659
+                  ]
+                }
+              },
+              {
+                "bounding_box": {
+                  "absolute": [
+                    92,
+                    429,
+                    522,
+                    594
+                  ],
+                  "normalized": [
+                    67,
+                    559,
+                    382,
+                    773
+                  ]
+                },
+                "rotation_angle": -6.5,
+                "runs": [
+                  {
+                    "style": {
+                      "bold": true,
+                      "font_size": 95.3,
+                      "foreground_color": "#133991",
+                      "italic": false,
+                      "letter_spacing": 0,
+                      "shadow": false,
+                      "similar_font_family": "Barlow",
+                      "strikethrough": false,
+                      "translucent": false,
+                      "underline": false
+                    },
+                    "text": "SO MUCH!"
+                  }
+                ],
+                "unrotated_bounding_box": {
+                  "absolute": [
+                    95,
+                    407,
+                    510,
+                    551
+                  ],
+                  "normalized": [
+                    70,
+                    530,
+                    373,
+                    717
+                  ]
+                }
+              }
+            ],
+            "text": "THANK YOU\nSO MUCH!"
+          },
+          "url": "https://static.sandbase.ai/examples/de994373-be63-46f8-82a6-eaac4ad195c0/output/aded35fa-8809-4193-b4ac-1ad042d28ceb.png",
+          "z_index": 2
+        },
+        {
+          "bounding_box": {
+            "absolute": [
+              0,
+              0,
+              1366,
+              768
+            ],
+            "normalized": [
+              0,
+              0,
+              1000,
+              1000
+            ]
+          },
+          "description": "全图其余零散文字与品牌标识组，含左上角“Salford & Co.”、右上角“December - 29 - 2026”、左下角“Email Address: hello@reallygreatsite.com”“Social Media: @reallygreatsite”、右侧“Presented By: Anna Katrina Marchesi”“Presented To: Timmerman Industries”、右下角“Phone Number: +123-456-7890”“Website: www.reallygreatsite.com”及蓝色箭头图标",
+          "name": "全图其余零散文字与品牌标识组，含左上角“Salford & Co.”、右上角“December - 29 - 2026”、左下角“Email Address: hello@reallygreatsite.com”“Social Media: @reallygreatsite”、右侧“Presented By: Anna Katrina Marchesi”“Presented To: Timmerman Industries”、右下角“Phone Number: +123-456-7890”“Website: www.reallygreatsite.com”及蓝色箭头图标",
+          "size": "1366x768",
+          "text_recognition": {
+            "lines": [
+              {
+                "bounding_box": {
+                  "absolute": [
+                    42,
+                    77,
+                    1314,
+                    538
+                  ],
+                  "normalized": [
+                    31,
+                    100,
+                    962,
+                    701
+                  ]
+                },
+                "runs": [
+                  {
+                    "style": {
+                      "bold": false,
+                      "font_size": 242.1,
+                      "foreground_color": "#153B99",
+                      "italic": false,
+                      "letter_spacing": 0,
+                      "shadow": false,
+                      "similar_font_family": "Cal Sans",
+                      "strikethrough": false,
+                      "translucent": false,
+                      "underline": false
+                    },
+                    "text": "THANK YOU"
+                  }
+                ]
+              },
+              {
+                "bounding_box": {
+                  "absolute": [
+                    93,
+                    433,
+                    521,
+                    592
+                  ],
+                  "normalized": [
+                    68,
+                    564,
+                    381,
+                    771
+                  ]
+                },
+                "runs": [
+                  {
+                    "style": {
+                      "bold": false,
+                      "font_size": 94.7,
+                      "foreground_color": "#153B99",
+                      "italic": false,
+                      "letter_spacing": 0,
+                      "shadow": false,
+                      "similar_font_family": "Cal Sans",
+                      "strikethrough": false,
+                      "translucent": false,
+                      "underline": false
+                    },
+                    "text": "SO MUCH!"
+                  }
+                ]
+              },
+              {
+                "bounding_box": {
+                  "absolute": [
+                    123,
+                    88,
+                    260,
+                    126
+                  ],
+                  "normalized": [
+                    90,
+                    115,
+                    190,
+                    164
+                  ]
+                },
+                "rotation_angle": 2.4,
+                "runs": [
+                  {
+                    "style": {
+                      "bold": false,
+                      "font_size": 26.4,
+                      "foreground_color": "#1F4E79",
+                      "italic": false,
+                      "letter_spacing": 0,
+                      "shadow": false,
+                      "similar_font_family": "Cal Sans",
+                      "strikethrough": false,
+                      "translucent": false,
+                      "underline": false
+                    },
+                    "text": "Salford & Co."
+                  }
+                ],
+                "unrotated_bounding_box": {
+                  "absolute": [
+                    110,
+                    89,
+                    260,
+                    121
+                  ],
+                  "normalized": [
+                    81,
+                    116,
+                    190,
+                    158
+                  ]
+                }
+              },
+              {
+                "bounding_box": {
+                  "absolute": [
+                    920,
+                    483,
+                    1043,
+                    507
+                  ],
+                  "normalized": [
+                    673,
+                    629,
+                    764,
+                    660
+                  ]
+                },
+                "runs": [
+                  {
+                    "style": {
+                      "bold": true,
+                      "font_size": 19.3,
+                      "foreground_color": "#1F4E79",
+                      "italic": false,
+                      "letter_spacing": 0,
+                      "shadow": false,
+                      "similar_font_family": "Cal Sans",
+                      "strikethrough": false,
+                      "translucent": false,
+                      "underline": false
+                    },
+                    "text": "Presented By :"
+                  }
+                ]
+              },
+              {
+                "bounding_box": {
+                  "absolute": [
+                    920,
+                    501,
+                    1098,
+                    525
+                  ],
+                  "normalized": [
+                    673,
+                    652,
+                    804,
+                    684
+                  ]
+                },
+                "runs": [
+                  {
+                    "style": {
+                      "bold": false,
+                      "font_size": 17.8,
+                      "foreground_color": "#596A7A",
+                      "italic": false,
+                      "letter_spacing": 0,
+                      "shadow": false,
+                      "similar_font_family": "Cal Sans",
+                      "strikethrough": false,
+                      "translucent": false,
+                      "underline": false
+                    },
+                    "text": "Anna Katrina Marchesi"
+                  }
+                ]
+              },
+              {
+                "bounding_box": {
+                  "absolute": [
+                    920,
+                    564,
+                    1043,
+                    588
+                  ],
+                  "normalized": [
+                    673,
+                    734,
+                    764,
+                    766
+                  ]
+                },
+                "runs": [
+                  {
+                    "style": {
+                      "bold": true,
+                      "font_size": 19.2,
+                      "foreground_color": "#1F4E79",
+                      "italic": false,
+                      "letter_spacing": 0,
+                      "shadow": false,
+                      "similar_font_family": "Cal Sans",
+                      "strikethrough": false,
+                      "translucent": false,
+                      "underline": false
+                    },
+                    "text": "Presented To :"
+                  }
+                ]
+              },
+              {
+                "bounding_box": {
+                  "absolute": [
+                    1120,
+                    78,
+                    1285,
+                    102
+                  ],
+                  "normalized": [
+                    820,
+                    102,
+                    941,
+                    133
+                  ]
+                },
+                "rotation_angle": 2.4,
+                "runs": [
+                  {
+                    "style": {
+                      "bold": false,
+                      "font_size": 17.5,
+                      "foreground_color": "#1F4E79",
+                      "italic": false,
+                      "letter_spacing": 0,
+                      "shadow": false,
+                      "similar_font_family": "Cal Sans",
+                      "strikethrough": false,
+                      "translucent": false,
+                      "underline": false
+                    },
+                    "text": "December - 29 - 2026"
+                  }
+                ],
+                "unrotated_bounding_box": {
+                  "absolute": [
+                    1120,
+                    82,
+                    1285,
+                    98
+                  ],
+                  "normalized": [
+                    820,
+                    107,
+                    941,
+                    128
+                  ]
+                }
+              },
+              {
+                "bounding_box": {
+                  "absolute": [
+                    920,
+                    583,
+                    1097,
+                    607
+                  ],
+                  "normalized": [
+                    673,
+                    759,
+                    803,
+                    790
+                  ]
+                },
+                "runs": [
+                  {
+                    "style": {
+                      "bold": false,
+                      "font_size": 17.9,
+                      "foreground_color": "#596A7A",
+                      "italic": false,
+                      "letter_spacing": 0,
+                      "shadow": false,
+                      "similar_font_family": "Cal Sans",
+                      "strikethrough": false,
+                      "translucent": false,
+                      "underline": false
+                    },
+                    "text": "Timmerman"
+                  },
+                  {
+                    "style": {
+                      "bold": false,
+                      "font_size": 17.9,
+                      "foreground_color": "#1F4E79",
+                      "italic": false,
+                      "letter_spacing": 0,
+                      "shadow": false,
+                      "similar_font_family": "Cal Sans",
+                      "strikethrough": false,
+                      "translucent": false,
+                      "underline": false
+                    },
+                    "text": " Industries"
+                  }
+                ]
+              },
+              {
+                "bounding_box": {
+                  "absolute": [
+                    70,
+                    647,
+                    200,
+                    670
+                  ],
+                  "normalized": [
+                    51,
+                    842,
+                    146,
+                    872
+                  ]
+                },
+                "runs": [
+                  {
+                    "style": {
+                      "bold": true,
+                      "font_size": 19,
+                      "foreground_color": "#1F4E79",
+                      "italic": false,
+                      "letter_spacing": 0,
+                      "shadow": false,
+                      "similar_font_family": "Cal Sans",
+                      "strikethrough": false,
+                      "translucent": false,
+                      "underline": false
+                    },
+                    "text": "Email Address :"
+                  }
+                ]
+              },
+              {
+                "bounding_box": {
+                  "absolute": [
+                    345,
+                    647,
+                    464,
+                    670
+                  ],
+                  "normalized": [
+                    253,
+                    842,
+                    340,
+                    872
+                  ]
+                },
+                "runs": [
+                  {
+                    "style": {
+                      "bold": true,
+                      "font_size": 18.7,
+                      "foreground_color": "#1F4E79",
+                      "italic": false,
+                      "letter_spacing": 0,
+                      "shadow": false,
+                      "similar_font_family": "Cal Sans",
+                      "strikethrough": false,
+                      "translucent": false,
+                      "underline": false
+                    },
+                    "text": "Social Media :"
+                  }
+                ]
+              },
+              {
+                "bounding_box": {
+                  "absolute": [
+                    920,
+                    647,
+                    1060,
+                    670
+                  ],
+                  "normalized": [
+                    673,
+                    842,
+                    776,
+                    872
+                  ]
+                },
+                "runs": [
+                  {
+                    "style": {
+                      "bold": true,
+                      "font_size": 19.3,
+                      "foreground_color": "#1F4E79",
+                      "italic": false,
+                      "letter_spacing": 0,
+                      "shadow": false,
+                      "similar_font_family": "Cal Sans",
+                      "strikethrough": false,
+                      "translucent": false,
+                      "underline": false
+                    },
+                    "text": "Phone Number :"
+                  }
+                ]
+              },
+              {
+                "bounding_box": {
+                  "absolute": [
+                    1090,
+                    647,
+                    1169,
+                    670
+                  ],
+                  "normalized": [
+                    798,
+                    842,
+                    856,
+                    872
+                  ]
+                },
+                "runs": [
+                  {
+                    "style": {
+                      "bold": true,
+                      "font_size": 18.5,
+                      "foreground_color": "#1F4E79",
+                      "italic": false,
+                      "letter_spacing": 0,
+                      "shadow": false,
+                      "similar_font_family": "Cal Sans",
+                      "strikethrough": false,
+                      "translucent": false,
+                      "underline": false
+                    },
+                    "text": "Website :"
+                  }
+                ]
+              },
+              {
+                "bounding_box": {
+                  "absolute": [
+                    70,
+                    665,
+                    272,
+                    689
+                  ],
+                  "normalized": [
+                    51,
+                    866,
+                    199,
+                    897
+                  ]
+                },
+                "runs": [
+                  {
+                    "style": {
+                      "bold": false,
+                      "font_size": 17.5,
+                      "foreground_color": "#1F4E79",
+                      "italic": false,
+                      "letter_spacing": 0,
+                      "shadow": false,
+                      "similar_font_family": "Cal Sans",
+                      "strikethrough": false,
+                      "translucent": false,
+                      "underline": false
+                    },
+                    "text": "hello@reallygreatsite.com"
+                  }
+                ]
+              },
+              {
+                "bounding_box": {
+                  "absolute": [
+                    345,
+                    665,
+                    470,
+                    689
+                  ],
+                  "normalized": [
+                    253,
+                    866,
+                    344,
+                    897
+                  ]
+                },
+                "runs": [
+                  {
+                    "style": {
+                      "bold": false,
+                      "font_size": 17.4,
+                      "foreground_color": "#596A7A",
+                      "italic": false,
+                      "letter_spacing": 0,
+                      "shadow": false,
+                      "similar_font_family": "Cal Sans",
+                      "strikethrough": false,
+                      "translucent": false,
+                      "underline": false
+                    },
+                    "text": "@reallygreatsite"
+                  }
+                ]
+              },
+              {
+                "bounding_box": {
+                  "absolute": [
+                    920,
+                    665,
+                    1043,
+                    689
+                  ],
+                  "normalized": [
+                    673,
+                    866,
+                    764,
+                    897
+                  ]
+                },
+                "runs": [
+                  {
+                    "style": {
+                      "bold": false,
+                      "font_size": 19.6,
+                      "foreground_color": "#1F4E79",
+                      "italic": false,
+                      "letter_spacing": 0,
+                      "shadow": false,
+                      "similar_font_family": "Cal Sans",
+                      "strikethrough": false,
+                      "translucent": false,
+                      "underline": false
+                    },
+                    "text": "+123-456-7890"
+                  }
+                ]
+              },
+              {
+                "bounding_box": {
+                  "absolute": [
+                    1090,
+                    665,
+                    1280,
+                    689
+                  ],
+                  "normalized": [
+                    798,
+                    866,
+                    937,
+                    897
+                  ]
+                },
+                "runs": [
+                  {
+                    "style": {
+                      "bold": false,
+                      "font_size": 17,
+                      "foreground_color": "#1F4E79",
+                      "italic": false,
+                      "letter_spacing": 0,
+                      "shadow": false,
+                      "similar_font_family": "Cal Sans",
+                      "strikethrough": false,
+                      "translucent": false,
+                      "underline": false
+                    },
+                    "text": "www.reallygreatsite.com"
+                  }
+                ]
+              }
+            ],
+            "text": "THANK YOU\nSO MUCH!\nSalford & Co.\nPresented By :\nAnna Katrina Marchesi\nPresented To :\nDecember - 29 - 2026\nTimmerman Industries\nEmail Address :\nSocial Media :\nPhone Number :\nWebsite :\nhello@reallygreatsite.com\n@reallygreatsite\n+123-456-7890\nwww.reallygreatsite.com"
+          },
+          "url": "https://static.sandbase.ai/examples/de994373-be63-46f8-82a6-eaac4ad195c0/output/a1945eb3-d56a-4aa5-bb7b-ff13ded6989c.png",
+          "z_index": 3
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/3f6d1700-45d7-49e9-8a5b-37c4ccc1b68f/input/40a1239d-0930-4492-9137-9b5e4c077453.jpeg",
+        "max_images": 30,
+        "prompt": "Separate each animal into a complete, independent layer, including animals of the same species. Keep all non-animal elements in the base image and naturally fill the areas left after the animals are removed."
+      },
+      "output": [
+        {
+          "size": "1530x2741",
+          "url": "https://static.sandbase.ai/examples/3f6d1700-45d7-49e9-8a5b-37c4ccc1b68f/output/78385fd6-5f6e-4a1b-94f0-1b97393b5a02.png",
+          "z_index": 0
+        },
+        {
+          "bounding_box": {
+            "absolute": [
+              0,
+              0,
+              1530,
+              2741
+            ],
+            "normalized": [
+              0,
+              0,
+              1000,
+              1000
+            ]
+          },
+          "description": "Base image containing all non-animal elements: sky, clouds, volcanoes, mountains, trees, rivers, waterfalls, wooden bridge, cave, tents, campfire, cacti, flowers, rocks, and all vegetation，包含其上的Small gray animal hiding inside the blue tent、Green frog floating on the pond surface、Small green crocodile swimming in the river、Mallard duck with green head swimming in the pond",
+          "name": "Base image containing all non-animal elements: sky, clouds, volcanoes, mountains, trees, rivers, waterfalls, wooden bridge, cave, tents, campfire, cacti, flowers, rocks, and all vegetation",
+          "size": "1530x2741",
+          "url": "https://static.sandbase.ai/examples/3f6d1700-45d7-49e9-8a5b-37c4ccc1b68f/output/feadd5b6-aae4-4224-99ef-9b3c5c478620.png",
+          "z_index": 1
+        },
+        {
+          "bounding_box": {
+            "absolute": [
+              140,
+              34,
+              398,
+              226
+            ],
+            "normalized": [
+              92,
+              12,
+              260,
+              82
+            ]
+          },
+          "description": "Flying bald eagle with white head and dark brown wings",
+          "name": "Flying bald eagle with white head and dark brown wings",
+          "size": "1189x882",
+          "url": "https://static.sandbase.ai/examples/3f6d1700-45d7-49e9-8a5b-37c4ccc1b68f/output/6b88a0ab-8603-47a4-ac29-828940587d8b.png",
+          "z_index": 2
+        },
+        {
+          "bounding_box": {
+            "absolute": [
+              891,
+              6,
+              1178,
+              244
+            ],
+            "normalized": [
+              582,
+              2,
+              770,
+              89
+            ]
+          },
+          "description": "Black-and-white toucan with large orange-yellow beak perched on a tree branch",
+          "name": "Black-and-white toucan with large orange-yellow beak perched on a tree branch",
+          "size": "1125x932",
+          "url": "https://static.sandbase.ai/examples/3f6d1700-45d7-49e9-8a5b-37c4ccc1b68f/output/f8ccab2e-a1db-4d4f-99de-fbdd3c595c94.png",
+          "z_index": 3
+        },
+        {
+          "bounding_box": {
+            "absolute": [
+              1196,
+              0,
+              1489,
+              252
+            ],
+            "normalized": [
+              782,
+              0,
+              973,
+              92
+            ]
+          },
+          "description": "Flying brown eagle with white head",
+          "name": "Flying brown eagle with white head",
+          "size": "1104x950",
+          "url": "https://static.sandbase.ai/examples/3f6d1700-45d7-49e9-8a5b-37c4ccc1b68f/output/803e91d2-3df0-446f-b7f7-2ee47d9b4ca4.png",
+          "z_index": 4
+        },
+        {
+          "bounding_box": {
+            "absolute": [
+              8,
+              286,
+              327,
+              508
+            ],
+            "normalized": [
+              5,
+              104,
+              214,
+              185
+            ]
+          },
+          "description": "Flying black-and-white toucan with large orange-yellow beak",
+          "name": "Flying black-and-white toucan with large orange-yellow beak",
+          "size": "1227x855",
+          "url": "https://static.sandbase.ai/examples/3f6d1700-45d7-49e9-8a5b-37c4ccc1b68f/output/d6d9c7de-2414-429c-98be-4a082b5760d9.png",
+          "z_index": 5
+        },
+        {
+          "bounding_box": {
+            "absolute": [
+              1141,
+              256,
+              1316,
+              457
+            ],
+            "normalized": [
+              746,
+              93,
+              860,
+              167
+            ]
+          },
+          "description": "Light brown monkey sitting on a tree branch",
+          "name": "Light brown monkey sitting on a tree branch",
+          "size": "957x1096",
+          "url": "https://static.sandbase.ai/examples/3f6d1700-45d7-49e9-8a5b-37c4ccc1b68f/output/4635ebce-f20b-44a6-9467-538217a57ada.png",
+          "z_index": 6
+        },
+        {
+          "bounding_box": {
+            "absolute": [
+              943,
+              434,
+              1204,
+              777
+            ],
+            "normalized": [
+              616,
+              158,
+              787,
+              283
+            ]
+          },
+          "description": "Light brown monkey hanging from a vine with both hands",
+          "name": "Light brown monkey hanging from a vine with both hands",
+          "size": "892x1175",
+          "url": "https://static.sandbase.ai/examples/3f6d1700-45d7-49e9-8a5b-37c4ccc1b68f/output/f0bec7f7-d504-49f3-b9e8-019eda98cc44.png",
+          "z_index": 7
+        },
+        {
+          "bounding_box": {
+            "absolute": [
+              426,
+              777,
+              708,
+              1024
+            ],
+            "normalized": [
+              278,
+              283,
+              463,
+              374
+            ]
+          },
+          "description": "Black-and-white panda lying on a tree branch",
+          "name": "Black-and-white panda lying on a tree branch",
+          "size": "1093x959",
+          "url": "https://static.sandbase.ai/examples/3f6d1700-45d7-49e9-8a5b-37c4ccc1b68f/output/289ec8cf-3102-4dc3-a0b4-fb32c66ad2a9.png",
+          "z_index": 8
+        },
+        {
+          "bounding_box": {
+            "absolute": [
+              716,
+              932,
+              889,
+              1137
+            ],
+            "normalized": [
+              468,
+              340,
+              581,
+              415
+            ]
+          },
+          "description": "Gray koala hugging a tree trunk",
+          "name": "Gray koala hugging a tree trunk",
+          "size": "939x1117",
+          "url": "https://static.sandbase.ai/examples/3f6d1700-45d7-49e9-8a5b-37c4ccc1b68f/output/7a2bbfcd-7f06-4715-b151-4913cdd081cd.png",
+          "z_index": 9
+        },
+        {
+          "bounding_box": {
+            "absolute": [
+              990,
+              785,
+              1200,
+              1008
+            ],
+            "normalized": [
+              647,
+              286,
+              784,
+              368
+            ]
+          },
+          "description": "Light brown beaver sitting on the grass",
+          "name": "Light brown beaver sitting on the grass",
+          "size": "994x1055",
+          "url": "https://static.sandbase.ai/examples/3f6d1700-45d7-49e9-8a5b-37c4ccc1b68f/output/38dd20de-b100-4996-a980-537d863ddc9e.png",
+          "z_index": 10
+        },
+        {
+          "bounding_box": {
+            "absolute": [
+              935,
+              976,
+              1224,
+              1239
+            ],
+            "normalized": [
+              611,
+              356,
+              800,
+              452
+            ]
+          },
+          "description": "Black-and-white striped zebra standing on the left side of the wooden bridge",
+          "name": "Black-and-white striped zebra standing on the left side of the wooden bridge",
+          "size": "1073x977",
+          "url": "https://static.sandbase.ai/examples/3f6d1700-45d7-49e9-8a5b-37c4ccc1b68f/output/74ab1064-386c-4ba8-8926-7b5e93a39b09.png",
+          "z_index": 11
+        },
+        {
+          "bounding_box": {
+            "absolute": [
+              1129,
+              990,
+              1420,
+              1258
+            ],
+            "normalized": [
+              738,
+              361,
+              928,
+              459
+            ]
+          },
+          "description": "Black-and-white striped zebra standing on the right side of the wooden bridge",
+          "name": "Black-and-white striped zebra standing on the right side of the wooden bridge",
+          "size": "1066x984",
+          "url": "https://static.sandbase.ai/examples/3f6d1700-45d7-49e9-8a5b-37c4ccc1b68f/output/f70b1017-f0b3-485b-bc12-e5a88879f704.png",
+          "z_index": 12
+        },
+        {
+          "bounding_box": {
+            "absolute": [
+              510,
+              1086,
+              797,
+              1299
+            ],
+            "normalized": [
+              333,
+              396,
+              521,
+              474
+            ]
+          },
+          "description": "Orange cat with white belly stretching on the grass",
+          "name": "Orange cat with white belly stretching on the grass",
+          "size": "1189x882",
+          "url": "https://static.sandbase.ai/examples/3f6d1700-45d7-49e9-8a5b-37c4ccc1b68f/output/7c146f5e-23f7-4cb5-b978-9da97b0b54f1.png",
+          "z_index": 13
+        },
+        {
+          "bounding_box": {
+            "absolute": [
+              0,
+              1106,
+              411,
+              1466
+            ],
+            "normalized": [
+              0,
+              404,
+              269,
+              535
+            ]
+          },
+          "description": "Gray elephant standing on the grass",
+          "name": "Gray elephant standing on the grass",
+          "size": "1095x958",
+          "url": "https://static.sandbase.ai/examples/3f6d1700-45d7-49e9-8a5b-37c4ccc1b68f/output/ffa40cd4-bc08-4625-8c8c-c8c5ea38cdfe.png",
+          "z_index": 14
+        },
+        {
+          "bounding_box": {
+            "absolute": [
+              847,
+              1361,
+              1234,
+              1545
+            ],
+            "normalized": [
+              554,
+              497,
+              807,
+              564
+            ]
+          },
+          "description": "Large green crocodile swimming in the river",
+          "name": "Large green crocodile swimming in the river",
+          "size": "1483x707",
+          "url": "https://static.sandbase.ai/examples/3f6d1700-45d7-49e9-8a5b-37c4ccc1b68f/output/a8acf54d-765a-4a60-9275-23cdb48485db.png",
+          "z_index": 15
+        },
+        {
+          "bounding_box": {
+            "absolute": [
+              1219,
+              1212,
+              1530,
+              1790
+            ],
+            "normalized": [
+              797,
+              442,
+              1000,
+              653
+            ]
+          },
+          "description": "Giraffe with brown spots on a yellow background eating leaves",
+          "name": "Giraffe with brown spots on a yellow background eating leaves",
+          "size": "751x1397",
+          "url": "https://static.sandbase.ai/examples/3f6d1700-45d7-49e9-8a5b-37c4ccc1b68f/output/a8a27396-9b21-43c7-b14f-99d9eaf8a2f9.png",
+          "z_index": 16
+        },
+        {
+          "bounding_box": {
+            "absolute": [
+              1203,
+              1384,
+              1444,
+              1738
+            ],
+            "normalized": [
+              786,
+              505,
+              944,
+              634
+            ]
+          },
+          "description": "Pink flamingo standing on one leg",
+          "name": "Pink flamingo standing on one leg",
+          "size": "844x1242",
+          "url": "https://static.sandbase.ai/examples/3f6d1700-45d7-49e9-8a5b-37c4ccc1b68f/output/0f785e46-b59b-4d4d-a29a-b2f72b7b5b7f.png",
+          "z_index": 17
+        },
+        {
+          "bounding_box": {
+            "absolute": [
+              884,
+              1496,
+              1216,
+              1708
+            ],
+            "normalized": [
+              578,
+              546,
+              795,
+              623
+            ]
+          },
+          "description": "Purple hippopotamus swimming in the river",
+          "name": "Purple hippopotamus swimming in the river",
+          "size": "1284x816",
+          "url": "https://static.sandbase.ai/examples/3f6d1700-45d7-49e9-8a5b-37c4ccc1b68f/output/b3b220ae-c9fe-4771-944e-fbdbf3162fb2.png",
+          "z_index": 18
+        },
+        {
+          "bounding_box": {
+            "absolute": [
+              0,
+              1424,
+              304,
+              1646
+            ],
+            "normalized": [
+              0,
+              520,
+              199,
+              601
+            ]
+          },
+          "description": "Orange tiger with black stripes walking on the grass",
+          "name": "Orange tiger with black stripes walking on the grass",
+          "size": "1197x876",
+          "url": "https://static.sandbase.ai/examples/3f6d1700-45d7-49e9-8a5b-37c4ccc1b68f/output/d3d56a22-089b-4778-87fe-7ee5237ff0b4.png",
+          "z_index": 19
+        },
+        {
+          "bounding_box": {
+            "absolute": [
+              247,
+              1368,
+              541,
+              1634
+            ],
+            "normalized": [
+              161,
+              499,
+              354,
+              596
+            ]
+          },
+          "description": "Yellow lion with brown mane walking on the grass",
+          "name": "Yellow lion with brown mane walking on the grass",
+          "size": "1075x975",
+          "url": "https://static.sandbase.ai/examples/3f6d1700-45d7-49e9-8a5b-37c4ccc1b68f/output/16b8d3b5-b190-4e3a-a454-6cd851b31eba.png",
+          "z_index": 20
+        },
+        {
+          "bounding_box": {
+            "absolute": [
+              695,
+              1662,
+              913,
+              1830
+            ],
+            "normalized": [
+              454,
+              606,
+              597,
+              668
+            ]
+          },
+          "description": "Mallard duck with green head swimming in the river",
+          "name": "Mallard duck with green head swimming in the river",
+          "size": "1170x896",
+          "url": "https://static.sandbase.ai/examples/3f6d1700-45d7-49e9-8a5b-37c4ccc1b68f/output/ff0c6d2b-9d4c-49e7-8e22-f55e8182cd09.png",
+          "z_index": 21
+        },
+        {
+          "bounding_box": {
+            "absolute": [
+              157,
+              1849,
+              413,
+              2054
+            ],
+            "normalized": [
+              103,
+              675,
+              270,
+              749
+            ]
+          },
+          "description": "Gray badger standing at the cave entrance",
+          "name": "Gray badger standing at the cave entrance",
+          "size": "1145x916",
+          "url": "https://static.sandbase.ai/examples/3f6d1700-45d7-49e9-8a5b-37c4ccc1b68f/output/dccd4bb3-c639-426d-a6a6-19811a0b63c7.png",
+          "z_index": 22
+        },
+        {
+          "bounding_box": {
+            "absolute": [
+              201,
+              2067,
+              394,
+              2297
+            ],
+            "normalized": [
+              131,
+              754,
+              258,
+              838
+            ]
+          },
+          "description": "Brown bear sitting on the grass",
+          "name": "Brown bear sitting on the grass",
+          "size": "939x1117",
+          "url": "https://static.sandbase.ai/examples/3f6d1700-45d7-49e9-8a5b-37c4ccc1b68f/output/5602729a-4c8e-4b77-a6ea-ec11791f543e.png",
+          "z_index": 23
+        },
+        {
+          "bounding_box": {
+            "absolute": [
+              337,
+              2014,
+              511,
+              2220
+            ],
+            "normalized": [
+              220,
+              735,
+              334,
+              810
+            ]
+          },
+          "description": "Orange fox sitting next to the campfire",
+          "name": "Orange fox sitting next to the campfire",
+          "size": "943x1112",
+          "url": "https://static.sandbase.ai/examples/3f6d1700-45d7-49e9-8a5b-37c4ccc1b68f/output/bc83acdc-bacd-4294-b87c-061e3194347a.png",
+          "z_index": 24
+        },
+        {
+          "bounding_box": {
+            "absolute": [
+              482,
+              2130,
+              690,
+              2322
+            ],
+            "normalized": [
+              315,
+              777,
+              451,
+              847
+            ]
+          },
+          "description": "Brown squirrel with a big fluffy tail sitting on the grass",
+          "name": "Brown squirrel with a big fluffy tail sitting on the grass",
+          "size": "1066x984",
+          "url": "https://static.sandbase.ai/examples/3f6d1700-45d7-49e9-8a5b-37c4ccc1b68f/output/8d7f4b8a-c73e-449e-a5d1-6d777c2ede78.png",
+          "z_index": 25
+        },
+        {
+          "bounding_box": {
+            "absolute": [
+              1090,
+              1844,
+              1489,
+              2246
+            ],
+            "normalized": [
+              712,
+              673,
+              973,
+              819
+            ]
+          },
+          "description": "Light brown single-humped camel standing on the sand",
+          "name": "Light brown single-humped camel standing on the sand",
+          "size": "1020x1028",
+          "url": "https://static.sandbase.ai/examples/3f6d1700-45d7-49e9-8a5b-37c4ccc1b68f/output/56cb5656-51d7-436f-a530-edc05bf001fe.png",
+          "z_index": 26
+        },
+        {
+          "bounding_box": {
+            "absolute": [
+              1010,
+              2155,
+              1414,
+              2584
+            ],
+            "normalized": [
+              660,
+              786,
+              924,
+              943
+            ]
+          },
+          "description": "Brown kangaroo standing on the sand",
+          "name": "Brown kangaroo standing on the sand",
+          "size": "994x1054",
+          "url": "https://static.sandbase.ai/examples/3f6d1700-45d7-49e9-8a5b-37c4ccc1b68f/output/5d79a551-98dd-4463-a5e1-4dc8afbaf8c7.png",
+          "z_index": 27
+        },
+        {
+          "bounding_box": {
+            "absolute": [
+              1163,
+              2170,
+              1530,
+              2432
+            ],
+            "normalized": [
+              760,
+              792,
+              1000,
+              887
+            ]
+          },
+          "description": "Brown pangolin with scales walking on the sand",
+          "name": "Brown pangolin with scales walking on the sand",
+          "size": "1210x866",
+          "url": "https://static.sandbase.ai/examples/3f6d1700-45d7-49e9-8a5b-37c4ccc1b68f/output/a692f372-a366-499e-a862-9da69106e452.png",
+          "z_index": 28
+        },
+        {
+          "bounding_box": {
+            "absolute": [
+              108,
+              2461,
+              301,
+              2635
+            ],
+            "normalized": [
+              71,
+              898,
+              197,
+              961
+            ]
+          },
+          "description": "Mallard duck with green head swimming in the pond",
+          "name": "Mallard duck with green head swimming in the pond",
+          "size": "1078x973",
+          "url": "https://static.sandbase.ai/examples/3f6d1700-45d7-49e9-8a5b-37c4ccc1b68f/output/46c63183-8c1b-40f7-a5e7-5b8c56df886b.png",
+          "z_index": 29
+        }
+      ]
+    }
+  ],
+  "readme": "# Seedream 5.5 Layer Decomposition\n\nSeedream 5.5 Layer Decomposition splits one image into a base image and up to 99 transparent PNG layers in a single request. Every output carries its stacking order (`z_index`), its position on the base image (`bounding_box`), and a `name` and `description`, so you can rebuild the image or edit it layer by layer.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | file or URL, required | — | One image. A `data:image/png;base64,...` URI also works. PNG or JPEG, 512×512 to 6000×6000 px, aspect ratio 1:16 to 16:1, up to 30 MB. |\n| `prompt` | string | — | Which elements to split out. Leave empty to let the model choose. |\n| `max_images` | integer 2–100 | 30 | Upper limit on returned images, base image included. Larger values give finer splits. |\n| `resolution` | `auto` / `1k` / `1.5k` / `2k` | `auto` | `auto` keeps each output's original size within the 1K–2K range; a tier scales every output close to it. |\n| `enable_text_recognition` | boolean | `false` | Adds OCR results for regular text layers. |\n| `output_format` | `png` / `jpeg` | `png` | Base image only; layers are always PNG. |\n\n## Output\n\n`outputs` lists the base image first (`z_index` 0), then each layer (`z_index` 1, 2, …, higher on top). Each item has:\n\n| Field | Notes |\n|---|---|\n| `url` | Image URL. |\n| `z_index` | Stacking order. |\n| `bounding_box.absolute` | `[left, top, right, bottom]` in base-image pixels. |\n| `bounding_box.normalized` | The same box on a 0–1000 scale, for canvases of any size. |\n| `name`, `description` | What the layer contains. |\n| `size` | Pixel size of this output, `WIDTHxHEIGHT`. |\n| `text_recognition` | OCR result, on text layers when `enable_text_recognition` is on. |\n\n## Billing\n\nEach returned image (base image and layers) is billed, plus $0.008 for the input image.\n\n| Resolution | Per returned image |\n|---|---|\n| `1k`, `1.5k` | $0.02 |\n| `2k`, `auto` | $0.035 |\n\nA request that returns 10 images at `2k` costs 10 × $0.035 + $0.008 = $0.358. The balance check reserves `max_images` images; you pay only for what is returned. Failed runs are not charged.\n\n## Limits\n\n- One input image per request.\n- Requests with many layers can take a few minutes.\n- If any layer fails, the whole request fails.\n\n## Also on SandBase\n\nOther Seedream 5.5 endpoints: `bytedance/seedream/5.5`, `bytedance/seedream/5.5/edit`.\n",
+  "cover_url": "https://static.sandbase.ai/collections/2026/12/03b42924-853f-49da-937e-976d56fcd200.jpg",
+  "page_url": "https://www.sandbase.ai/model/bytedance/seedream/5.5/layer-decomposition",
+  "created_at": "2026-12-21T13:54:35.706Z"
+}

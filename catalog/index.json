@@ -1,12 +1,12 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-21T12:26:41Z",
+ "generated_at": "2026-12-22T00:40:13Z",
  "base_url": "https://api.sandbase.ai",
- "count": 3910,
+ "count": 3911,
  "counts_by_type": {
   "api": 3058,
   "video": 313,
-  "image": 250,
+  "image": 251,
   "audio": 166,
   "llm": 121,
   "embedding": 2
@@ -68075,6 +68075,25 @@
    "record": "catalog/models/bytedance/seedream/5.5/edit.json"
   },
   {
+   "name": "bytedance/seedream/5.5/layer-decomposition",
+   "display_name": "Seedream 5.5 Layer Decomposition",
+   "type": "image",
+   "vendor": "Bytedance",
+   "description": "Seedream 5.5 Layer Decomposition by ByteDance splits one image into a base image and up to 99 transparent PNG layers. Each layer comes back with its stacking order, its position on the base image, and a name and description, so the image can be rebuilt or edited layer by layer.",
+   "tags": [
+    "image-to-image"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "usage_based",
+    "usd_reference": 1.058
+   },
+   "record": "catalog/models/bytedance/seedream/5.5/layer-decomposition.json"
+  },
+  {
    "name": "bytedance/seedvr/upscale/image",
    "display_name": "SeedVR2 Image Upscale",
    "type": "image",
@@ -70577,8 +70596,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.051,
-    "usd_to": 0.142
+    "usd_from": 0.039,
+    "usd_to": 0.13
    },
    "record": "catalog/models/minimax/h3-image-highspeed/edit.json"
   },
@@ -72392,8 +72411,8 @@
    "price": {
     "model": "per_token",
     "usd_per_million_tokens": {
-     "input": 0.25,
-     "output": 2
+     "input": 0.1625,
+     "output": 1.3
     }
    },
    "record": "catalog/models/alibaba/qwen3.5-35b-a3b.json"
@@ -72418,8 +72437,8 @@
    "price": {
     "model": "per_token",
     "usd_per_million_tokens": {
-     "input": 0.6,
-     "output": 3.6
+     "input": 0.45,
+     "output": 2.7
     }
    },
    "record": "catalog/models/alibaba/qwen3.6-27b.json"
@@ -72444,8 +72463,8 @@
    "price": {
     "model": "per_token",
     "usd_per_million_tokens": {
-     "input": 0.5,
-     "output": 3
+     "input": 0.325,
+     "output": 1.95
     }
    },
    "record": "catalog/models/alibaba/qwen3.6-plus.json"
@@ -72495,8 +72514,8 @@
    "price": {
     "model": "per_token",
     "usd_per_million_tokens": {
-     "input": 2.5,
-     "output": 7.5
+     "input": 1.475,
+     "output": 4.425
     }
    },
    "record": "catalog/models/alibaba/qwen3.7-max.json"
@@ -72572,8 +72591,8 @@
    "price": {
     "model": "per_token",
     "usd_per_million_tokens": {
-     "input": 0.5,
-     "output": 3
+     "input": 0.425,
+     "output": 2.55
     }
    },
    "record": "catalog/models/alibaba/qwen3.8-27b.json"
@@ -72703,8 +72722,8 @@
    "price": {
     "model": "per_token",
     "usd_per_million_tokens": {
-     "input": 1.666667,
-     "output": 5
+     "input": 1.5,
+     "output": 4.5
     }
    },
    "record": "catalog/models/alibaba/qwen4-max.json"
@@ -73741,8 +73760,8 @@
    "price": {
     "model": "per_token",
     "usd_per_million_tokens": {
-     "input": 1.5,
-     "output": 7.5
+     "input": 0.75,
+     "output": 3.75
     }
    },
    "record": "catalog/models/google/gemini-3.6-flash.json"
@@ -74608,8 +74627,8 @@
    "price": {
     "model": "per_token",
     "usd_per_million_tokens": {
-     "input": 4,
-     "output": 20
+     "input": 5,
+     "output": 30
     }
    },
    "record": "catalog/models/openai/gpt-5.6-sol.json"

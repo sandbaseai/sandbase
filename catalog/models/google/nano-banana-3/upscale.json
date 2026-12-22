@@ -47,13 +47,13 @@
       },
       "resolution": {
         "enum": [
-          "2K",
-          "4K",
-          "8K"
+          "2k",
+          "4k",
+          "8k"
         ],
         "type": "string",
         "title": "Resolution",
-        "default": "2K",
+        "default": "2k",
         "description": "Output resolution tier. Tiers are by pixel area; the output keeps the input aspect ratio."
       }
     }
@@ -115,7 +115,7 @@
   "pricing": {
     "currency": "USD",
     "model": "formula",
-    "formula": "((params.resolution ?? \"2K\") == \"8K\" ? 0.35 : (params.resolution ?? \"2K\") == \"4K\" ? 0.12 : 0.05)",
+    "formula": "((params.resolution ?? \"2k\") == \"8k\" ? 0.35 : (params.resolution ?? \"2k\") == \"4k\" ? 0.12 : 0.05)",
     "formula_variables": [
       "params.resolution"
     ],
@@ -123,19 +123,19 @@
     "price_examples": [
       {
         "params": {
-          "resolution": "2K"
+          "resolution": "2k"
         },
         "usd": 0.05
       },
       {
         "params": {
-          "resolution": "4K"
+          "resolution": "4k"
         },
         "usd": 0.12
       },
       {
         "params": {
-          "resolution": "8K"
+          "resolution": "8k"
         },
         "usd": 0.35
       }
@@ -166,7 +166,7 @@
       ]
     }
   ],
-  "readme": "# Nano Banana 3 Upscale\nRe-render an image at a higher resolution with Nano Banana 3. The composition, colors and text are kept; sharpness and fine detail are added.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Image to upscale. |\n| `prompt` | string, required | — | One short line describing what the image shows, for example `product photo of a white sneaker`. Up to 500 characters. |\n| `resolution` | `2K` / `4K` / `8K` | `2K` | Target tier by pixel area. The output keeps the input aspect ratio. |\n## Billing\n| Resolution | Price |\n|---|---|\n| 2K (default) | $0.05 |\n| 4K | $0.12 |\n| 8K | $0.35 |\nFailed runs are not charged.\n## Prompting\n- `prompt` only describes the image; the upscaling instructions are added for you.\n- Start from the cleanest source image you have.\n## Limits\n- This is generative upscaling: fine textures and small text can change. Check the result before final use.\n- One image per request.\n## Also on SandBase\n- `google/nano-banana-3/edit`: edit or combine images with an instruction.\n- `google/nano-banana-3/segment`, `google/nano-banana-3/dense-perception`.\n",
+  "readme": "# Nano Banana 3 Upscale\nRe-render an image at a higher resolution with Nano Banana 3. The composition, colors and text are kept; sharpness and fine detail are added.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Image to upscale. |\n| `prompt` | string, required | — | One short line describing what the image shows, for example `product photo of a white sneaker`. Up to 500 characters. |\n| `resolution` | `2k` / `4k` / `8k` | `2k` | Target tier by pixel area. The output keeps the input aspect ratio. |\n## Billing\n| Resolution | Price |\n|---|---|\n| 2K (default) | $0.05 |\n| 4K | $0.12 |\n| 8K | $0.35 |\nFailed runs are not charged.\n## Prompting\n- `prompt` only describes the image; the upscaling instructions are added for you.\n- Start from the cleanest source image you have.\n## Limits\n- This is generative upscaling: fine textures and small text can change. Check the result before final use.\n- One image per request.\n## Also on SandBase\n- `google/nano-banana-3/edit`: edit or combine images with an instruction.\n- `google/nano-banana-3/segment`, `google/nano-banana-3/dense-perception`.\n",
   "cover_url": "https://static.sandbase.ai/collections/2026/12/b47745e6-a0b2-4466-b857-ec2767c75fb3.jpg",
   "page_url": "https://www.sandbase.ai/model/google/nano-banana-3/upscale",
   "created_at": "2026-12-16T09:21:35.092Z"

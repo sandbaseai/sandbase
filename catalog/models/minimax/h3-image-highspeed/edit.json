@@ -52,14 +52,14 @@
       },
       "resolution": {
         "enum": [
-          "1K",
-          "2K",
-          "4K"
+          "1k",
+          "2k",
+          "4k"
         ],
         "type": "string",
         "title": "Resolution",
-        "default": "1K",
-        "description": "Output resolution tier: 1K (about 1 MP), 2K (about 4 MP) or 4K (about 16 MP)."
+        "default": "1k",
+        "description": "Output resolution tier: 1k (about 1 MP), 2k (about 4 MP) or 4k (about 16 MP)."
       },
       "aspect_ratio": {
         "enum": [
@@ -156,7 +156,7 @@
   "pricing": {
     "currency": "USD",
     "model": "formula",
-    "formula": "((params.resolution ?? \"1K\") == \"4K\" ? 0.13 : 0.039) + 0.012 * len(params.images ?? [])",
+    "formula": "((params.resolution ?? \"1k\") == \"4k\" ? 0.13 : 0.039) + 0.012 * len(params.images ?? [])",
     "formula_variables": [
       "params.images",
       "params.resolution"
@@ -165,58 +165,24 @@
     "price_examples": [
       {
         "params": {
-          "resolution": "1K"
+          "resolution": "1k"
         },
-        "usd": 0.051
+        "usd": 0.039
       },
       {
         "params": {
-          "resolution": "2K"
+          "resolution": "2k"
         },
-        "usd": 0.051
+        "usd": 0.039
       },
       {
         "params": {
-          "resolution": "4K"
+          "resolution": "4k"
         },
-        "usd": 0.142
+        "usd": 0.13
       }
     ]
   },
-  "examples": [
-    {
-      "input": {
-        "aspect_ratio": "16:9",
-        "images": [
-          "https://static.sandbase.ai/examples/116c2b4d-9ddc-4bb6-a13a-3d4d06484700/input/a8fbd3b6-fda5-43e2-88e3-c150ed46526b.png"
-        ],
-        "prompt": "Put a red knitted scarf on the dog and keep everything else",
-        "resolution": "1K"
-      },
-      "output": [
-        {
-          "url": "https://static.sandbase.ai/examples/116c2b4d-9ddc-4bb6-a13a-3d4d06484700/output/15ff1bd9-d1d8-4765-b8a9-77493831491b.png"
-        }
-      ],
-      "default": true
-    },
-    {
-      "input": {
-        "aspect_ratio": "16:9",
-        "images": [
-          "https://static.sandbase.ai/examples/6d164740-d471-4300-84d1-7e83c6f693db/input/5d83c087-659b-4cd3-857a-272b498c9433.png",
-          "https://static.sandbase.ai/examples/6d164740-d471-4300-84d1-7e83c6f693db/input/0c85a23a-82ac-4550-9421-b11b5619a13d.png"
-        ],
-        "prompt": "Place the dog from the first image sitting on a chair at the feast table from the second image, wearing a small chef hat, natural warm lighting, keep the food and table unchanged",
-        "resolution": "1K"
-      },
-      "output": [
-        {
-          "url": "https://static.sandbase.ai/examples/6d164740-d471-4300-84d1-7e83c6f693db/output/8507177a-973c-4ebc-960f-0f6a8b97251a.png"
-        }
-      ]
-    }
-  ],
   "cover_url": "https://static.sandbase.ai/covers/minimax/h3-image-highspeed/edit/cover-v9-5b1783dff4.jpg",
   "page_url": "https://www.sandbase.ai/model/minimax/h3-image-highspeed/edit",
   "published_at": "2026-11-10T15:46:11Z",

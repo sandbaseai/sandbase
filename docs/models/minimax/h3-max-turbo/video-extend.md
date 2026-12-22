@@ -12,20 +12,20 @@ MiniMax H3 Max Turbo, the fastest tier of the H3 family, continues an existing v
 
 | parameters | USD |
 |---|---|
-| duration=1, resolution="480P" | 0.025 |
-| duration=1, resolution="768P" | 0.04 |
-| duration=1, resolution="1080P" | 0.08 |
-| duration=1, resolution="2K" | 0.16 |
-| duration=5, resolution="480P" | 0.125 |
-| duration=5, resolution="768P" | 0.2 |
-| duration=5, resolution="1080P" | 0.4 |
-| duration=5, resolution="2K" | 0.8 |
-| duration=15, resolution="480P" | 0.375 |
-| duration=15, resolution="768P" | 0.6 |
-| duration=15, resolution="1080P" | 1.2 |
-| duration=15, resolution="2K" | 2.4 |
+| duration=1, resolution="480p" | 0.025 |
+| duration=1, resolution="768p" | 0.04 |
+| duration=1, resolution="1080p" | 0.08 |
+| duration=1, resolution="2k" | 0.16 |
+| duration=5, resolution="480p" | 0.125 |
+| duration=5, resolution="768p" | 0.2 |
+| duration=5, resolution="1080p" | 0.4 |
+| duration=5, resolution="2k" | 0.8 |
+| duration=15, resolution="480p" | 0.375 |
+| duration=15, resolution="768p" | 0.6 |
+| duration=15, resolution="1080p" | 1.2 |
+| duration=15, resolution="2k" | 2.4 |
 
-Formula: `(params.duration ?? 5) * ((params.resolution ?? "768P") == "480P" ? 0.025 : (params.resolution ?? "768P") == "1080P" ? 0.08 : (params.resolution ?? "768P") == "2K" ? 0.16 : 0.04)`
+Formula: `(params.duration ?? 5) * ((params.resolution ?? "768p") == "480p" ? 0.025 : (params.resolution ?? "768p") == "1080p" ? 0.08 : (params.resolution ?? "768p") == "2k" ? 0.16 : 0.04)`
 
 ## Call it
 
@@ -36,7 +36,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "minimax/h3-max-turbo/video-extend", "duration": 1, "output": "continuation", "prompt": "the red panda keeps walking", "resolution": "480P", "video": "https://static.sandbase.ai/examples/b2271e8d-deb2-4284-9c26-65e71970825c/input/01a2e4dc-561e-48b4-8e31-86c1a102f2cd.mp4"}'
+  -d '{"model": "minimax/h3-max-turbo/video-extend", "prompt": "The red panda keeps walking along the log, then looks up at a bird.", "video": "<video>"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -44,7 +44,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('minimax/h3-max-turbo/video-extend', {'duration': 1, 'output': 'continuation', 'prompt': 'the red panda keeps walking', 'resolution': '480P', 'video': 'https://static.sandbase.ai/examples/b2271e8d-deb2-4284-9c26-65e71970825c/input/01a2e4dc-561e-48b4-8e31-86c1a102f2cd.mp4'})
+result = SandBase().run('minimax/h3-max-turbo/video-extend', {'prompt': 'The red panda keeps walking along the log, then looks up at a bird.', 'video': '<video>'})
 print(result["outputs"])
 ```
 
@@ -54,11 +54,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("minimax/h3-max-turbo/video-extend", {
-  "duration": 1,
-  "output": "continuation",
-  "prompt": "the red panda keeps walking",
-  "resolution": "480P",
-  "video": "https://static.sandbase.ai/examples/b2271e8d-deb2-4284-9c26-65e71970825c/input/01a2e4dc-561e-48b4-8e31-86c1a102f2cd.mp4"
+  "prompt": "The red panda keeps walking along the log, then looks up at a bird.",
+  "video": "<video>"
 });
 console.log(result.outputs);
 ```
@@ -68,11 +65,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "minimax/h3-max-turbo/video-extend", sandbase.Params{
-	"duration": 1,
-	"output": "continuation",
-	"prompt": "the red panda keeps walking",
-	"resolution": "480P",
-	"video": "https://static.sandbase.ai/examples/b2271e8d-deb2-4284-9c26-65e71970825c/input/01a2e4dc-561e-48b4-8e31-86c1a102f2cd.mp4",
+	"prompt": "The red panda keeps walking along the log, then looks up at a bird.",
+	"video": "<video>",
 })
 ```
 
@@ -91,7 +85,7 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 | `output` | string |  | 'extended' returns the whole source video followed by the new footage. 'continuation' returns only the generated continuation. one of: `extended`, `continuation`; default `"extended"` |
 | `prompt` | string | yes | What happens next. Describe the continuation, not the source.  |
 | `duration` | integer |  | Seconds of new footage to add after the source. The actual duration may be slightly longer. default `5`; range 1–15 |
-| `resolution` | string |  | Output video resolution. one of: `480P`, `768P`, `1080P`, `2K`; default `"768P"` |
+| `resolution` | string |  | Output video resolution. one of: `480p`, `768p`, `1080p`, `2k`; default `"768p"` |
 | `aspect_ratio` | string |  | Output aspect ratio. Matches the source video when omitted. one of: `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16` |
 | `reference_audio_urls` | array |  | Optional audio references for the continuation (2–15 seconds each, 15 seconds combined). The full extended video retains its original source soundtrack, and its ending still conditions the transition. These clips guide…  |
 
@@ -106,7 +100,7 @@ MiniMax H3 Max Turbo video extend: continue an existing video with 1–15 second
 | `prompt` | string, required | — | Up to 50,000 characters. |
 | `aspect_ratio` | `21:9` / `16:9` / `4:3` / `1:1` / `3:4` / `9:16` | — | Output frame shape. |
 | `video` | video URL, required | — | Clip to continue. |
-| `resolution` | `480P` / `768P` / `1080P` / `2K` | `768P` | Sets the per-second rate. |
+| `resolution` | `480p` / `768p` / `1080p` / `2k` | `768p` | Sets the per-second rate. |
 | `duration` | integer 1–15 | 5 | Seconds of new footage. |
 | `seed` | integer | random | Fix it to compare prompt changes. |
 | `reference_audio_urls` | audio URL[] | — | Optional reference audio for the new footage. |

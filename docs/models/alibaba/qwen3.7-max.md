@@ -2,13 +2,13 @@
 
 `alibaba/qwen3.7-max` · LLM · Alibaba · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $2.5 input / $7.5 output per 1M tokens · **Modes:** sync
+**Price:** $1.475 input / $4.425 output per 1M tokens · **Modes:** sync
 
 Qwen3.7 Max is the largest and most capable model in Alibaba's Qwen3.7 series as of its May 2026 release, a reasoning model built for agent-centric work and offered here with text input and output. Alibaba highlights its strengths in programming, office and productivity tasks, and long-running autonomous execution. Model Studio now lists the Qwen3.7 line as legacy and recommends Qwen3.8 Max for the strongest reasoning, so it fits workloads already validated on Qwen3.7 Max.
 
 ## Pricing
 
-- Input **$2.5** / output **$7.5** per 1M tokens (USD)
+- Input **$1.475** / output **$4.425** per 1M tokens (USD)
 - cache read multiplier: 0.2
 - cache write multiplier: 1.25
 
@@ -154,10 +154,10 @@ Real response to "A support queue gets 120 tickets a day; an agent resolves 65% 
 
 | Tokens | Price per 1M |
 |---|---|
-| Input | $2.50 |
-| Output | $7.50 |
-| Cached input (read) | $0.50 |
-| Cache write, 5-minute | $3.125 |
+| Input | $1.475 |
+| Output | $4.425 |
+| Cached input (read) | $0.295 |
+| Cache write, 5-minute | $1.84375 |
 
 Reasoning tokens are part of the output count and are billed at the output price.
 

@@ -2,13 +2,13 @@
 
 `openai/gpt-5.6-sol` · LLM · OpenAI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $4 input / $20 output per 1M tokens · **Modes:** sync
+**Price:** $5 input / $30 output per 1M tokens · **Modes:** sync
 
 GPT-5.6 Sol is the flagship tier of OpenAI's GPT-5.6 reasoning family, accepting text and image input; OpenAI says it roughly corresponds to the unsuffixed tier of earlier GPT-5 families, and the plain GPT-5.6 name routes to it. OpenAI positions it for complex professional work, including coding, knowledge work, cybersecurity and science. Pick it over GPT-5.6 Terra or Luna when tasks need the most capability in this family, or the Sol Pro variant for the hardest requests.
 
 ## Pricing
 
-- Input **$4** / output **$20** per 1M tokens (USD)
+- Input **$5** / output **$30** per 1M tokens (USD)
 - cache read multiplier: 0.1
 - cache write multiplier: 1.25
 
@@ -155,10 +155,10 @@ Real response to "A tank fills at 12 litres per minute and leaks at 3 litres per
 
 | Tokens | Price per 1M |
 |---|---|
-| Input | $4.00 |
-| Output | $20.00 |
-| Cached input (read) | $0.40 |
-| Cache write, 5-minute | $5.00 |
+| Input | $5.00 |
+| Output | $30.00 |
+| Cached input (read) | $0.50 |
+| Cache write, 5-minute | $6.25 |
 
 Reasoning tokens are part of the output count and are billed at the output price.
 

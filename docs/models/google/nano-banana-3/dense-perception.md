@@ -12,12 +12,12 @@ Nano Banana 3 Dense Perception turns an image into a pixel-aligned instance segm
 
 | parameters | USD |
 |---|---|
-| resolution="1K" | 0.0336 |
-| resolution="2K" | 0.0504 |
-| resolution="4K" | 0.113 |
-| resolution="8K" | 0.3402 |
+| resolution="1k" | 0.0336 |
+| resolution="2k" | 0.0504 |
+| resolution="4k" | 0.113 |
+| resolution="8k" | 0.3402 |
 
-Formula: `((params.resolution ?? "2K") == "8K" ? 0.3402 : (params.resolution ?? "2K") == "4K" ? 0.113 : (params.resolution ?? "2K") == "1K" ? 0.0336 : 0.0504)`
+Formula: `((params.resolution ?? "2k") == "8k" ? 0.3402 : (params.resolution ?? "2k") == "4k" ? 0.113 : (params.resolution ?? "2k") == "1k" ? 0.0336 : 0.0504)`
 
 ## Call it
 
@@ -74,7 +74,7 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 |---|---|---|---|
 | `image` | string | yes | URL of the input image.  |
 | `prompt` | string | yes | Which map to produce. instance_segmentation: flat-color mask per object on black. metric_depth: rainbow gradient from near (red) to far (violet). surface_normals: camera-space RGB normal map. one of: `instance_segmentation`, `metric_depth`, `surface_normals` |
-| `resolution` | string |  | Output resolution tier. Tiers are by pixel area; the output keeps the input aspect ratio. one of: `1K`, `2K`, `4K`, `8K`; default `"2K"` |
+| `resolution` | string |  | Output resolution tier. Tiers are by pixel area; the output keeps the input aspect ratio. one of: `1k`, `2k`, `4k`, `8k`; default `"2k"` |
 
 ## Details
 
@@ -84,7 +84,7 @@ Turn an image into a pixel-aligned perception map with Nano Banana 3: per-object
 |---|---|---|---|
 | `image` | image URL, required | — | Source image. |
 | `prompt` | `instance_segmentation` / `metric_depth` / `surface_normals`, required | — | `instance_segmentation`: each object in its own flat color on black. `metric_depth`: rainbow gradient, red nearest to violet farthest. `surface_normals`: camera-space RGB normals. |
-| `resolution` | `1K` / `2K` / `4K` / `8K` | `2K` | Output tier by pixel area. The output keeps the input aspect ratio. |
+| `resolution` | `1k` / `2k` / `4k` / `8k` | `2k` | Output tier by pixel area. The output keeps the input aspect ratio. |
 ### Billing
 | Resolution | Price |
 |---|---|

@@ -37,14 +37,14 @@
       },
       "resolution": {
         "enum": [
-          "1K",
-          "2K",
-          "4K"
+          "1k",
+          "2k",
+          "4k"
         ],
         "type": "string",
         "title": "Resolution",
-        "default": "1K",
-        "description": "Output resolution tier: 1K (about 1 MP), 2K (about 4 MP) or 4K (about 16 MP)."
+        "default": "1k",
+        "description": "Output resolution tier: 1k (about 1 MP), 2k (about 4 MP) or 4k (about 16 MP)."
       },
       "aspect_ratio": {
         "enum": [
@@ -142,7 +142,7 @@
   "pricing": {
     "currency": "USD",
     "model": "formula",
-    "formula": "((params.resolution ?? \"1K\") == \"4K\" ? 0.13 : 0.039)",
+    "formula": "((params.resolution ?? \"1k\") == \"4k\" ? 0.13 : 0.039)",
     "formula_variables": [
       "params.resolution"
     ],
@@ -150,51 +150,24 @@
     "price_examples": [
       {
         "params": {
-          "resolution": "1K"
+          "resolution": "1k"
         },
         "usd": 0.039
       },
       {
         "params": {
-          "resolution": "2K"
+          "resolution": "2k"
         },
         "usd": 0.039
       },
       {
         "params": {
-          "resolution": "4K"
+          "resolution": "4k"
         },
         "usd": 0.13
       }
     ]
   },
-  "examples": [
-    {
-      "input": {
-        "aspect_ratio": "16:9",
-        "prompt": "A rustic farm-to-table feast on a weathered wooden table, overhead food photograph, warm side light",
-        "resolution": "1K"
-      },
-      "output": [
-        {
-          "url": "https://static.sandbase.ai/examples/5e0ce7d1-8dcd-4a25-94f0-ca39bc2485ce/output/2d03c0ec-caae-4952-be31-fc66fd3478bf.png"
-        }
-      ],
-      "default": true
-    },
-    {
-      "input": {
-        "aspect_ratio": "16:9",
-        "prompt": "Widescreen cinematic photo of a tiny ramen shop on a rainy Tokyo side street at night, glowing red lantern and a neon sign that reads \"MIDNIGHT NOODLES\", steam rising from the open kitchen, reflections on wet cobblestones, a cyclist with a clear umbrella passing by, shallow depth of field",
-        "resolution": "1K"
-      },
-      "output": [
-        {
-          "url": "https://static.sandbase.ai/examples/8fd993c3-e662-42ee-876e-170745ed33be/output/f8244bbf-88cb-4509-9cb8-5aa7c643bf84.png"
-        }
-      ]
-    }
-  ],
   "cover_url": "https://static.sandbase.ai/covers/minimax/h3-image-highspeed/cover-v9-dab65bea31.jpg",
   "page_url": "https://www.sandbase.ai/model/minimax/h3-image-highspeed",
   "published_at": "2026-11-10T15:46:11Z",

@@ -12,11 +12,11 @@ Nano Banana 3 Upscale re-renders an image at 2K, 4K or 8K with Google's Nano Ban
 
 | parameters | USD |
 |---|---|
-| resolution="2K" | 0.05 |
-| resolution="4K" | 0.12 |
-| resolution="8K" | 0.35 |
+| resolution="2k" | 0.05 |
+| resolution="4k" | 0.12 |
+| resolution="8k" | 0.35 |
 
-Formula: `((params.resolution ?? "2K") == "8K" ? 0.35 : (params.resolution ?? "2K") == "4K" ? 0.12 : 0.05)`
+Formula: `((params.resolution ?? "2k") == "8k" ? 0.35 : (params.resolution ?? "2k") == "4k" ? 0.12 : 0.05)`
 
 ## Call it
 
@@ -73,7 +73,7 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 |---|---|---|---|
 | `image` | string | yes | URL of the input image.  |
 | `prompt` | string | yes | One short line describing what the image shows, for example "product photo of a white sneaker". It guides detail reconstruction; the upscaling instructions are added for you.  |
-| `resolution` | string |  | Output resolution tier. Tiers are by pixel area; the output keeps the input aspect ratio. one of: `2K`, `4K`, `8K`; default `"2K"` |
+| `resolution` | string |  | Output resolution tier. Tiers are by pixel area; the output keeps the input aspect ratio. one of: `2k`, `4k`, `8k`; default `"2k"` |
 
 ## Details
 
@@ -83,7 +83,7 @@ Re-render an image at a higher resolution with Nano Banana 3. The composition, c
 |---|---|---|---|
 | `image` | image URL, required | — | Image to upscale. |
 | `prompt` | string, required | — | One short line describing what the image shows, for example `product photo of a white sneaker`. Up to 500 characters. |
-| `resolution` | `2K` / `4K` / `8K` | `2K` | Target tier by pixel area. The output keeps the input aspect ratio. |
+| `resolution` | `2k` / `4k` / `8k` | `2k` | Target tier by pixel area. The output keeps the input aspect ratio. |
 ### Billing
 | Resolution | Price |
 |---|---|

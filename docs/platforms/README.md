@@ -17,7 +17,7 @@
 | [KwaiVGI](kwaivgi.md) | 57 | audio model, image generation model, video generation model |
 | [YouTube](youtube.md) | 54 | data API |
 | [Zhihu](zhihu.md) | 51 | data API |
-| [Bytedance](bytedance.md) | 47 | LLM, audio model, image generation model, video generation model |
+| [Bytedance](bytedance.md) | 48 | LLM, audio model, image generation model, video generation model |
 | [Bilibili](bilibili.md) | 46 | data API |
 | [PixVerse](pixverse.md) | 46 | video generation model |
 | [Meshy](meshy.md) | 45 | image generation model |

@@ -42,8 +42,8 @@
    "description": "Qwen3.5 35B A3B is an open-weight native vision-language model from Alibaba's Qwen3.5 series, released in February 2026, pairing linear attention with a sparse Mixture-of-Experts design that activates about 3 billion of its 35 billion parameters. Alibaba describes its overall performance as comparable to Qwen3.5 27B with higher inference efficiency. It supports thinking mode, tool calling and image and video understanding, and is the open-weight counterpart of the hosted Qwen3.5 Flash.",
    "context_length": 262144,
    "pricing": {
-    "prompt": "0.00000025",
-    "completion": "0.000002",
+    "prompt": "0.0000001625",
+    "completion": "0.0000013",
     "request": "0",
     "image": "0"
    }
@@ -54,8 +54,8 @@
    "description": "Qwen3.6 27B is an open-weight dense 27-billion-parameter vision-language model in Alibaba's Qwen3.6 family, released in April 2026 with thinking and non-thinking modes. Qwen positions it for agentic coding, including front-end workflows and repository-level reasoning, plus STEM reasoning, spatial understanding, object localization, document OCR and video understanding. Its dense design is simple to deploy, and it can retain reasoning context across turns for iterative development.",
    "context_length": 262144,
    "pricing": {
-    "prompt": "0.0000006",
-    "completion": "0.0000036",
+    "prompt": "0.00000045",
+    "completion": "0.0000027",
     "request": "0",
     "image": "0"
    }
@@ -66,8 +66,8 @@
    "description": "Qwen3.6 Plus is the Plus tier of Alibaba's Qwen3.6 series, a hosted native vision-language reasoning model released in April 2026. Alibaba reports marked gains over the Qwen3.5 series in agentic coding, front-end development and vibe coding, along with multimodal object recognition, OCR and object localization. Model Studio now lists it as a legacy model, with Qwen3.7 Plus as the recommended Plus-tier option, so it fits workloads already validated on this version.",
    "context_length": 1000000,
    "pricing": {
-    "prompt": "0.0000005",
-    "completion": "0.000003",
+    "prompt": "0.000000325",
+    "completion": "0.00000195",
     "request": "0",
     "image": "0"
    }
@@ -90,8 +90,8 @@
    "description": "Qwen3.7 Max is the largest and most capable model in Alibaba's Qwen3.7 series as of its May 2026 release, a reasoning model built for agent-centric work and offered here with text input and output. Alibaba highlights its strengths in programming, office and productivity tasks, and long-running autonomous execution. Model Studio now lists the Qwen3.7 line as legacy and recommends Qwen3.8 Max for the strongest reasoning, so it fits workloads already validated on Qwen3.7 Max.",
    "context_length": 1000000,
    "pricing": {
-    "prompt": "0.0000025",
-    "completion": "0.0000075",
+    "prompt": "0.000001475",
+    "completion": "0.000004425",
     "request": "0",
     "image": "0"
    }
@@ -126,8 +126,8 @@
    "description": "Qwen3.8 27B is the compact dense member of Alibaba's Qwen3.8 family, an open-weight native vision-language model that understands images and video, with thinking mode on by default. Compared with Qwen3.6 27B, Alibaba focuses the upgrade on coding and office tasks across text and visual inputs, aiming for more reliable end-to-end completion of complex multi-step work. It suits teams that want Qwen3.8-generation agent skills in a smaller, deployment-friendly model.",
    "context_length": 1000000,
    "pricing": {
-    "prompt": "0.0000005",
-    "completion": "0.000003",
+    "prompt": "0.000000425",
+    "completion": "0.00000255",
     "request": "0",
     "image": "0"
    }
@@ -186,8 +186,8 @@
    "description": "Qwen4 Max is the flagship of Alibaba's Qwen 4 generation, released in November 2026. It is a multimodal reasoning model that takes text, images and video, with thinking on by default (reasoning_effort sets the depth), tool calling, web search and structured outputs, a 1M-token context and up to 393K output tokens shared by thinking and the answer. Alibaba positions it for coding, office work, frontend design and complex agent tasks, at a lower price than Qwen3.8 Max.",
    "context_length": 1000000,
    "pricing": {
-    "prompt": "0.000001666667",
-    "completion": "0.000005",
+    "prompt": "0.0000015",
+    "completion": "0.0000045",
     "request": "0",
     "image": "0"
    }
@@ -654,8 +654,8 @@
    "description": "Gemini 3.6 Flash is a multimodal reasoning model in Google's Gemini 3 Flash line, released in July 2026 alongside 3.5 Flash-Lite. Google describes it as delivering frontier-level intelligence at higher speed for real-world agentic work, excelling at code generation, agentic execution and spatial reasoning, and particularly effective in rapid agentic loops with repeated coding iterations. It is Google's recommended replacement for the Gemini 3 Flash preview; 3.7 Flash and 3.8 Flash followed it.",
    "context_length": 1048576,
    "pricing": {
-    "prompt": "0.0000015",
-    "completion": "0.0000075",
+    "prompt": "0.00000075",
+    "completion": "0.00000375",
     "request": "0",
     "image": "0"
    }
@@ -1062,8 +1062,8 @@
    "description": "GPT-5.6 Sol is the flagship tier of OpenAI's GPT-5.6 reasoning family, accepting text and image input; OpenAI says it roughly corresponds to the unsuffixed tier of earlier GPT-5 families, and the plain GPT-5.6 name routes to it. OpenAI positions it for complex professional work, including coding, knowledge work, cybersecurity and science. Pick it over GPT-5.6 Terra or Luna when tasks need the most capability in this family, or the Sol Pro variant for the hardest requests.",
    "context_length": 1050000,
    "pricing": {
-    "prompt": "0.000004",
-    "completion": "0.00002",
+    "prompt": "0.000005",
+    "completion": "0.00003",
     "request": "0",
     "image": "0"
    }

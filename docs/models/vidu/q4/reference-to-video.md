@@ -15,20 +15,20 @@ Vidu Q4 Preview by Shengshu builds a 3 to 16 second video at up to 4K from up to
 | duration=3, resolution="540p" | 0.135 |
 | duration=3, resolution="720p" | 0.285 |
 | duration=3, resolution="1080p" | 0.36 |
-| duration=3, resolution="2K" | 0.57 |
-| duration=3, resolution="4K" | 1.17 |
+| duration=3, resolution="2k" | 0.57 |
+| duration=3, resolution="4k" | 1.17 |
 | duration=5, resolution="540p" | 0.225 |
 | duration=5, resolution="720p" | 0.475 |
 | duration=5, resolution="1080p" | 0.6 |
-| duration=5, resolution="2K" | 0.95 |
-| duration=5, resolution="4K" | 1.95 |
+| duration=5, resolution="2k" | 0.95 |
+| duration=5, resolution="4k" | 1.95 |
 | duration=16, resolution="540p" | 0.72 |
 | duration=16, resolution="720p" | 1.52 |
 | duration=16, resolution="1080p" | 1.92 |
-| duration=16, resolution="2K" | 3.04 |
-| duration=16, resolution="4K" | 6.24 |
+| duration=16, resolution="2k" | 3.04 |
+| duration=16, resolution="4k" | 6.24 |
 
-Formula: `(params.duration ?? 5) * ((params.resolution ?? "720p") == "4K" ? 0.39 : (params.resolution ?? "720p") == "2K" ? 0.19 : (params.resolution ?? "720p") == "1080p" ? 0.12 : (params.resolution ?? "720p") == "540p" ? 0.045 : 0.095)`
+Formula: `(params.duration ?? 5) * ((params.resolution ?? "720p") == "4k" ? 0.39 : (params.resolution ?? "720p") == "2k" ? 0.19 : (params.resolution ?? "720p") == "1080p" ? 0.12 : (params.resolution ?? "720p") == "540p" ? 0.045 : 0.095)`
 
 ## Call it
 
@@ -92,7 +92,7 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 | `audio` | boolean |  | Whether to generate audio (dialogue and sound effects) with the video. When false, the output video is silent. default `true` |
 | `prompt` | string | yes | Text prompt for video generation, max 5000 characters. Refer to references by position: [@reference_image_1], [@reference_image_2], ... for images and [reference_audio_1], [reference_audio_2], ... for audio clips.  |
 | `duration` | integer |  | Duration of the video in seconds (3-16) default `5`; range 3–16 |
-| `resolution` | string |  | Output video resolution. Sets the per-second rate. one of: `540p`, `720p`, `1080p`, `2K`, `4K`; default `"720p"` |
+| `resolution` | string |  | Output video resolution. Sets the per-second rate. one of: `540p`, `720p`, `1080p`, `2k`, `4k`; default `"720p"` |
 | `aspect_ratio` | string |  | The aspect ratio of the output video. one of: `16:9`, `9:16`, `4:3`, `3:4`, `1:1`; default `"16:9"` |
 | `reference_audio_urls` | array |  | URLs of up to 3 mp3 reference audio clips (3-12 seconds each, max 50 MB) used to keep voices consistent.  |
 | `reference_image_urls` | array | yes | URLs of 1 to 12 reference images (png, jpeg, jpg, webp) used to keep characters, products, objects, or locations consistent.  |
@@ -110,7 +110,7 @@ Vidu Q4 Preview reference-to-video: build a 3–16 second clip at up to 4K from 
 | `reference_audio_urls` | audio URL[] | — | Up to 3 mp3 clips, 3–12 seconds each, for voice consistency. |
 | `aspect_ratio` | `16:9` / `9:16` / `4:3` / `3:4` / `1:1` | `16:9` | Output frame shape. |
 | `audio` | boolean | true | Generate dialogue and sound effects. Same price on or off. |
-| `resolution` | `540p` / `720p` / `1080p` / `2K` / `4K` | `720p` | Sets the per-second rate. |
+| `resolution` | `540p` / `720p` / `1080p` / `2k` / `4k` | `720p` | Sets the per-second rate. |
 | `duration` | integer 3–16 | 5 | Output length in seconds. |
 | `seed` | integer | random | Fix it to compare prompt changes. |
 

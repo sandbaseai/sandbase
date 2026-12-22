@@ -1,11 +1,11 @@
 # SandBase capability index
 
-3910 capabilities · generated 2026-12-21T12:26:41Z
+3911 capabilities · generated 2026-12-22T00:40:13Z
 
 - [api](#api) (3058)
 - [audio](#audio) (166)
 - [embedding](#embedding) (2)
-- [image](#image) (250)
+- [image](#image) (251)
 - [llm](#llm) (121)
 - [video](#video) (313)
 
@@ -3296,6 +3296,7 @@
 | [`bytedance/seedream/5.0/pro/edit`](models/bytedance/seedream/5.0/pro/edit.md) | 0.051 | async | Seedream 5.0 Pro is Bytedance's intelligent image editing model. Transform, retouch, and reimagine existing images… |
 | [`bytedance/seedream/5.5`](models/bytedance/seedream/5.5.md) | 0.02–0.035 | async | Seedream 5.5 by ByteDance generates photorealistic images from text prompts, with accurate small and multilingual text… |
 | [`bytedance/seedream/5.5/edit`](models/bytedance/seedream/5.5/edit.md) | 0.028–0.043 | async | Seedream 5.5 Edit by ByteDance edits images with text instructions and up to 10 reference images. It keeps unedited… |
+| [`bytedance/seedream/5.5/layer-decomposition`](models/bytedance/seedream/5.5/layer-decomposition.md) | ~1.058 | async | Seedream 5.5 Layer Decomposition by ByteDance splits one image into a base image and up to 99 transparent PNG layers.… |
 | [`bytedance/seedvr/upscale/image`](models/bytedance/seedvr/upscale/image.md) | 0.01 / call | async | Seedvr Upscale Image by Bytedance - AI-powered image editing, style transfer, and transformation. Edit photos with… |
 | [`clarity-ai/clarity-upscaler`](models/clarity-ai/clarity-upscaler.md) | 0.03 / call | async | Clarity Upscaler by ClarityAI - AI-powered image editing, style transfer, and transformation. Edit photos with natural… |
 | [`google/nano-banana-2`](models/google/nano-banana-2.md) | 0.045–0.165 | async | Nano Banana 2 is Google's new state-of-the-art fast image generation and editing model |
@@ -3419,7 +3420,7 @@
 | [`midjourney/midjourney-v8.2/variation`](models/midjourney/midjourney-v8.2/variation.md) | 0.133 | async | Midjourney V8.2 Variation creates subtle or strong variations of one image from an earlier Midjourney V8.2 prediction. |
 | [`minimax/h3-image`](models/minimax/h3-image.md) | 0.023–0.07 | async | MiniMax H3 Image is MiniMax's flagship image generation model from the H3 family, turning text prompts into detailed,… |
 | [`minimax/h3-image-highspeed`](models/minimax/h3-image-highspeed.md) | 0.039–0.13 | async | MiniMax H3 Image Highspeed is the faster version of MiniMax's H3 image generation model, with the same prompt… |
-| [`minimax/h3-image-highspeed/edit`](models/minimax/h3-image-highspeed/edit.md) | 0.051–0.142 | async | MiniMax H3 Image Highspeed Edit is the faster version of MiniMax H3 Image Edit, editing and composing images from 1 to… |
+| [`minimax/h3-image-highspeed/edit`](models/minimax/h3-image-highspeed/edit.md) | 0.039–0.13 | async | MiniMax H3 Image Highspeed Edit is the faster version of MiniMax H3 Image Edit, editing and composing images from 1 to… |
 | [`minimax/h3-image/edit`](models/minimax/h3-image/edit.md) | 0.029–0.076 | async | MiniMax H3 Image Edit edits and composes images from 1 to 16 reference images with MiniMax's H3 image model, following… |
 | [`openai/gpt-image-2`](models/openai/gpt-image-2.md) | 0.01–0.72 | async | GPT Image 2, OpenAI's latest image model, is capable of making fine-grained, detailed edits to images. |
 | [`openai/gpt-image-2.5-flare`](models/openai/gpt-image-2.5-flare.md) | 0.01–1 | sync, async | GPT Image 2.5 Flare is optimized for fast, high-quality image generation for everyday creative workflows. |
@@ -3512,19 +3513,19 @@
 | [`alibaba/qwen3-32b`](models/alibaba/qwen3-32b.md) | 0.16 / 0.64 per 1M tok | sync | Qwen3 32B is the largest dense model in Alibaba's open-weight Qwen3 family, released in April 2025 with 32.8 billion… |
 | [`alibaba/qwen3-vl-235b-a22b-instruct`](models/alibaba/qwen3-vl-235b-a22b-instruct.md) | 0.4 / 1.6 per 1M tok | sync | Qwen3-VL 235B A22B Instruct is the largest Mixture-of-Experts model in Alibaba's open-weight Qwen3-VL vision-language… |
 | [`alibaba/qwen3-vl-30b-a3b-instruct`](models/alibaba/qwen3-vl-30b-a3b-instruct.md) | 0.13 / 0.52 per 1M tok | sync | Qwen3-VL 30B A3B Instruct is the mid-size Mixture-of-Experts, non-thinking edition of Alibaba's open-weight Qwen3-VL… |
-| [`alibaba/qwen3.5-35b-a3b`](models/alibaba/qwen3.5-35b-a3b.md) | 0.25 / 2 per 1M tok | sync | Qwen3.5 35B A3B is an open-weight native vision-language model from Alibaba's Qwen3.5 series, released in February… |
-| [`alibaba/qwen3.6-27b`](models/alibaba/qwen3.6-27b.md) | 0.6 / 3.6 per 1M tok | sync | Qwen3.6 27B is an open-weight dense 27-billion-parameter vision-language model in Alibaba's Qwen3.6 family, released… |
-| [`alibaba/qwen3.6-plus`](models/alibaba/qwen3.6-plus.md) | 0.5 / 3 per 1M tok | sync | Qwen3.6 Plus is the Plus tier of Alibaba's Qwen3.6 series, a hosted native vision-language reasoning model released in… |
+| [`alibaba/qwen3.5-35b-a3b`](models/alibaba/qwen3.5-35b-a3b.md) | 0.1625 / 1.3 per 1M tok | sync | Qwen3.5 35B A3B is an open-weight native vision-language model from Alibaba's Qwen3.5 series, released in February… |
+| [`alibaba/qwen3.6-27b`](models/alibaba/qwen3.6-27b.md) | 0.45 / 2.7 per 1M tok | sync | Qwen3.6 27B is an open-weight dense 27-billion-parameter vision-language model in Alibaba's Qwen3.6 family, released… |
+| [`alibaba/qwen3.6-plus`](models/alibaba/qwen3.6-plus.md) | 0.325 / 1.95 per 1M tok | sync | Qwen3.6 Plus is the Plus tier of Alibaba's Qwen3.6 series, a hosted native vision-language reasoning model released in… |
 | [`alibaba/qwen3.7-flash`](models/alibaba/qwen3.7-flash.md) | 0.03 / 0.13 per 1M tok | sync | Qwen3.7 Flash is the Flash tier of Alibaba's Qwen3.7 series, a native vision-language reasoning model that accepts… |
-| [`alibaba/qwen3.7-max`](models/alibaba/qwen3.7-max.md) | 2.5 / 7.5 per 1M tok | sync | Qwen3.7 Max is the largest and most capable model in Alibaba's Qwen3.7 series as of its May 2026 release, a reasoning… |
+| [`alibaba/qwen3.7-max`](models/alibaba/qwen3.7-max.md) | 1.475 / 4.425 per 1M tok | sync | Qwen3.7 Max is the largest and most capable model in Alibaba's Qwen3.7 series as of its May 2026 release, a reasoning… |
 | [`alibaba/qwen3.7-plus`](models/alibaba/qwen3.7-plus.md) | 0.4 / 1.6 per 1M tok | sync | Qwen3.7 Plus is the balanced Plus tier of Alibaba's Qwen3.7 series, a reasoning model with text and image input… |
 | [`alibaba/qwen3.8-2.4t-a95b`](models/alibaba/qwen3.8-2.4t-a95b.md) | 2 / 6 per 1M tok | sync | Qwen3.8 2.4T A95B is the open-weight release of Alibaba's Qwen3.8 Max-class model, a sparse Mixture-of-Experts with… |
-| [`alibaba/qwen3.8-27b`](models/alibaba/qwen3.8-27b.md) | 0.5 / 3 per 1M tok | sync | Qwen3.8 27B is the compact dense member of Alibaba's Qwen3.8 family, an open-weight native vision-language model that… |
+| [`alibaba/qwen3.8-27b`](models/alibaba/qwen3.8-27b.md) | 0.425 / 2.55 per 1M tok | sync | Qwen3.8 27B is the compact dense member of Alibaba's Qwen3.8 family, an open-weight native vision-language model that… |
 | [`alibaba/qwen3.8-max`](models/alibaba/qwen3.8-max.md) | 2 / 6 per 1M tok | sync | Qwen3.8 Max is Alibaba's flagship Qwen3.8 model, a 2.4-trillion-parameter Mixture-of-Experts reasoning model with… |
 | [`alibaba/qwen3.8-max-0902`](models/alibaba/qwen3.8-max-0902.md) | 2 / 6 per 1M tok | sync | Qwen3.8 Max (0902) is the pinned snapshot of Alibaba's Qwen3.8 Max dated September 2, 2026, intended for workloads… |
 | [`alibaba/qwen3.8-max-prime`](models/alibaba/qwen3.8-max-prime.md) | 4 / 12 per 1M tok | sync | Qwen3.8 Max Prime is the Fast mode (Prime) serving option for Alibaba's Qwen3.8 Max: the same model with the same… |
 | [`alibaba/qwen3.8-omni-flash`](models/alibaba/qwen3.8-omni-flash.md) | 0.15 / 0.47 per 1M tok | sync | Qwen3.8 Omni Flash is Alibaba's omni-modal reasoning model in the Qwen3.8 family, accepting text, image, audio and… |
-| [`alibaba/qwen4-max`](models/alibaba/qwen4-max.md) | 1.666667 / 5 per 1M tok | sync | Qwen4 Max is the flagship of Alibaba's Qwen 4 generation, released in November 2026. It is a multimodal reasoning… |
+| [`alibaba/qwen4-max`](models/alibaba/qwen4-max.md) | 1.5 / 4.5 per 1M tok | sync | Qwen4 Max is the flagship of Alibaba's Qwen 4 generation, released in November 2026. It is a multimodal reasoning… |
 | [`anthropic/claude-fable-5`](models/anthropic/claude-fable-5.md) | 10 / 50 per 1M tok | sync | Claude Fable 5 is a Mythos-class model from Anthropic, built for autonomous knowledge work and coding. It supports… |
 | [`anthropic/claude-fable-5.1`](models/anthropic/claude-fable-5.1.md) | 10 / 50 per 1M tok | sync | Claude Fable 5.1 improves on Claude Fable 5 across the board, with the biggest gains in agentic coding, long-running… |
 | [`anthropic/claude-fable-5.2`](models/anthropic/claude-fable-5.2.md) | 8 / 40 per 1M tok | sync | Claude Fable 5.2 is Anthropic's most capable model for the most demanding technical work, with gains over Fable 5.1 in… |
@@ -3564,7 +3565,7 @@
 | [`google/gemini-3.1-pro-preview-customtools`](models/google/gemini-3.1-pro-preview-customtools.md) | 2 / 12 per 1M tok | sync | Gemini 3.1 Pro Preview Custom Tools is a separate endpoint of Google's Gemini 3.1 Pro Preview, the Pro-tier reasoning… |
 | [`google/gemini-3.5-flash`](models/google/gemini-3.5-flash.md) | 1.5 / 9 per 1M tok | sync | Gemini 3.5 Flash is the Flash model of Google's Gemini 3.5 family, introduced at Google I/O in May 2026. Google… |
 | [`google/gemini-3.5-flash-lite`](models/google/gemini-3.5-flash-lite.md) | 0.3 / 2.5 per 1M tok | sync | Gemini 3.5 Flash-Lite is the low-latency, high-throughput tier of Google's Gemini 3.5 family, released in July 2026… |
-| [`google/gemini-3.6-flash`](models/google/gemini-3.6-flash.md) | 1.5 / 7.5 per 1M tok | sync | Gemini 3.6 Flash is a multimodal reasoning model in Google's Gemini 3 Flash line, released in July 2026 alongside 3.5… |
+| [`google/gemini-3.6-flash`](models/google/gemini-3.6-flash.md) | 0.75 / 3.75 per 1M tok | sync | Gemini 3.6 Flash is a multimodal reasoning model in Google's Gemini 3 Flash line, released in July 2026 alongside 3.5… |
 | [`google/gemini-3.7-flash`](models/google/gemini-3.7-flash.md) | 1.5 / 7.5 per 1M tok | sync | Gemini 3.7 Flash is a natively multimodal reasoning model in Google's Gemini 3 Flash line, released in August 2026,… |
 | [`google/gemini-3.8-flash`](models/google/gemini-3.8-flash.md) | 1.5 / 7.5 per 1M tok | sync | Gemini 3.8 Flash is a Flash-tier reasoning model in Google's Gemini 3 series, released in September 2026 and described… |
 | [`google/gemini-4-argon`](models/google/gemini-4-argon.md) | 4 / 20 per 1M tok | sync | Gemini 4 Argon is Google's flagship reasoning model and the first model of the Gemini 4 generation, generally… |
@@ -3598,7 +3599,7 @@
 | [`openai/gpt-5.4-mini`](models/openai/gpt-5.4-mini.md) | 0.75 / 4.5 per 1M tok | sync | GPT-5.4 mini is the smaller, faster tier of OpenAI's GPT-5.4 family, released in March 2026 with text and image input… |
 | [`openai/gpt-5.5`](models/openai/gpt-5.5.md) | 5 / 30 per 1M tok | sync | GPT-5.5 is an OpenAI flagship reasoning model with text and image input, made available in the API in April 2026 and… |
 | [`openai/gpt-5.6-luna`](models/openai/gpt-5.6-luna.md) | 0.2 / 1.2 per 1M tok | sync | GPT-5.6 Luna is the smallest, fastest tier of OpenAI's GPT-5.6 reasoning family, with text and image input; OpenAI… |
-| [`openai/gpt-5.6-sol`](models/openai/gpt-5.6-sol.md) | 4 / 20 per 1M tok | sync | GPT-5.6 Sol is the flagship tier of OpenAI's GPT-5.6 reasoning family, accepting text and image input; OpenAI says it… |
+| [`openai/gpt-5.6-sol`](models/openai/gpt-5.6-sol.md) | 5 / 30 per 1M tok | sync | GPT-5.6 Sol is the flagship tier of OpenAI's GPT-5.6 reasoning family, accepting text and image input; OpenAI says it… |
 | [`openai/gpt-5.6-terra`](models/openai/gpt-5.6-terra.md) | 2 / 12 per 1M tok | sync | GPT-5.6 Terra is the middle tier of OpenAI's GPT-5.6 reasoning family, with text and image input, and is described by… |
 | [`openai/gpt-6-astra`](models/openai/gpt-6-astra.md) | 10 / 50 per 1M tok | sync | GPT-6 Astra is OpenAI's flagship GPT-6 reasoning model, described by OpenAI as its most capable model for the most… |
 | [`openai/gpt-6-luna`](models/openai/gpt-6-luna.md) | 0.1 / 0.5 per 1M tok | sync | GPT-6 Luna is the smallest, fastest tier of OpenAI's GPT-6 reasoning family, described by OpenAI as its most efficient… |

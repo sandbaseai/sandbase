@@ -12,14 +12,14 @@ MiniMax H3 Max Turbo, the fastest tier of the H3 family, turns a text prompt int
 
 | parameters | USD |
 |---|---|
-| duration=5, resolution="480P" | 0.125 |
-| duration=5, resolution="768P" | 0.2 |
-| duration=5, resolution="1080P" | 0.4 |
-| duration=15, resolution="480P" | 0.375 |
-| duration=15, resolution="768P" | 0.6 |
-| duration=15, resolution="1080P" | 1.2 |
+| duration=5, resolution="480p" | 0.125 |
+| duration=5, resolution="768p" | 0.2 |
+| duration=5, resolution="1080p" | 0.4 |
+| duration=15, resolution="480p" | 0.375 |
+| duration=15, resolution="768p" | 0.6 |
+| duration=15, resolution="1080p" | 1.2 |
 
-Formula: `(params.duration ?? 5) * ((params.resolution ?? "768P") == "480P" ? 0.025 : (params.resolution ?? "768P") == "1080P" ? 0.08 : 0.04)`
+Formula: `(params.duration ?? 5) * ((params.resolution ?? "768p") == "480p" ? 0.025 : (params.resolution ?? "768p") == "1080p" ? 0.08 : 0.04)`
 
 ## Call it
 
@@ -30,7 +30,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "minimax/h3-max-turbo/text-to-video", "duration": 5, "prompt": "a paper boat drifting on a pond", "resolution": "480P"}'
+  -d '{"model": "minimax/h3-max-turbo/text-to-video", "prompt": "A white kitten chases a butterfly across a sunlit garden. Gentle camera tracking, natural movement, soft afternoon light filtering through the leaves."}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -38,7 +38,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('minimax/h3-max-turbo/text-to-video', {'duration': 5, 'prompt': 'a paper boat drifting on a pond', 'resolution': '480P'})
+result = SandBase().run('minimax/h3-max-turbo/text-to-video', {'prompt': 'A white kitten chases a butterfly across a sunlit garden. Gentle camera tracking, natural movement, soft afternoon light filtering through the leaves.'})
 print(result["outputs"])
 ```
 
@@ -48,9 +48,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("minimax/h3-max-turbo/text-to-video", {
-  "duration": 5,
-  "prompt": "a paper boat drifting on a pond",
-  "resolution": "480P"
+  "prompt": "A white kitten chases a butterfly across a sunlit garden. Gentle camera tracking, natural movement, soft afternoon light filtering through the leaves."
 });
 console.log(result.outputs);
 ```
@@ -60,9 +58,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "minimax/h3-max-turbo/text-to-video", sandbase.Params{
-	"duration": 5,
-	"prompt": "a paper boat drifting on a pond",
-	"resolution": "480P",
+	"prompt": "A white kitten chases a butterfly across a sunlit garden. Gentle camera tracking, natural movement, soft afternoon light filtering through the leaves.",
 })
 ```
 
@@ -79,7 +75,7 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 | `seed` | integer |  | Random seed. A random seed is selected when omitted.  |
 | `prompt` | string | yes | Text prompt for video generation  |
 | `duration` | integer |  | Video duration in seconds (5-15). default `5`; range 5–15 |
-| `resolution` | string |  | The native generation resolution, or 1080P latent refinement from a native 768P source. one of: `480P`, `768P`, `1080P`; default `"768P"` |
+| `resolution` | string |  | The native generation resolution, or 1080p latent refinement from a native 768p source. one of: `480p`, `768p`, `1080p`; default `"768p"` |
 | `aspect_ratio` | string |  | Output aspect ratio. one of: `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16`; default `"16:9"` |
 | `target_audio_url` | string |  | Optional URL of an audio clip at least 2 seconds long (maximum 15 MB) to pin to the generated soundtrack. Longer clips are trimmed to the requested video duration, keeping the beginning. The original audio replaces the…  |
 | `prompt_expansion_mode` | string |  | How much effort to spend rewriting the prompt before generation. 'disabled' skips prompt expansion. 'balanced' returns in about a second. 'quality' spends up to ~30s on a richer prompt. default `"balanced"` |
@@ -94,7 +90,7 @@ MiniMax H3 Max Turbo, the fastest H3 tier, turns a prompt into a 5–15 second v
 |---|---|---|---|
 | `prompt` | string, required | — | Up to 50,000 characters. |
 | `aspect_ratio` | `21:9` / `16:9` / `4:3` / `1:1` / `3:4` / `9:16` | `16:9` | Output frame shape. |
-| `resolution` | `480P` / `768P` / `1080P` | `768P` | Sets the per-second rate. |
+| `resolution` | `480p` / `768p` / `1080p` | `768p` | Sets the per-second rate. |
 | `duration` | integer 5–15 | 5 | Output length in seconds. |
 | `seed` | integer | random | Fix it to compare prompt changes. |
 | `target_audio_url` | audio URL | — | Optional audio the clip should follow. |

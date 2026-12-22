@@ -9,7 +9,7 @@ GLM-5.3-FlashX is the high-speed tier of Z.ai's GLM-5.3-Flash, documented togeth
 ## Pricing
 
 - Input **$0.37** / output **$1.25** per 1M tokens (USD)
-- cache read multiplier: 0.2432
+- cache read multiplier: 0.2027
 
 ## Call it
 
@@ -153,7 +153,7 @@ Real response to "Give a one-line JavaScript expression that returns the number 
 |---|---|
 | Input | $0.37 |
 | Output | $1.25 |
-| Cached input (read) | $0.089984 |
+| Cached input (read) | $0.075 |
 
 Reasoning tokens are part of the output count and are billed at the output price.
 

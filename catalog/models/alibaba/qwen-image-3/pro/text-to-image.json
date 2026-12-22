@@ -48,11 +48,11 @@
       },
       "resolution": {
         "enum": [
-          "1K",
-          "2K"
+          "1k",
+          "2k"
         ],
         "type": "string",
-        "default": "1K",
+        "default": "1k",
         "description": "Output resolution tier."
       },
       "output_format": {
@@ -124,7 +124,7 @@
   "pricing": {
     "currency": "USD",
     "model": "formula",
-    "formula": "(params.num_images ?? 1) * ((params.resolution ?? \"1K\") == \"2K\" ? 0.075 : 0.04)",
+    "formula": "(params.num_images ?? 1) * ((params.resolution ?? \"1k\") == \"2k\" ? 0.075 : 0.04)",
     "formula_variables": [
       "params.num_images",
       "params.resolution"
@@ -134,61 +134,34 @@
       {
         "params": {
           "num_images": 1,
-          "resolution": "1K"
+          "resolution": "1k"
         },
         "usd": 0.04
       },
       {
         "params": {
           "num_images": 1,
-          "resolution": "2K"
+          "resolution": "2k"
         },
         "usd": 0.075
       },
       {
         "params": {
           "num_images": 6,
-          "resolution": "1K"
+          "resolution": "1k"
         },
         "usd": 0.24
       },
       {
         "params": {
           "num_images": 6,
-          "resolution": "2K"
+          "resolution": "2k"
         },
         "usd": 0.45
       }
     ]
   },
-  "examples": [
-    {
-      "input": {
-        "output_format": "png",
-        "prompt": "A clean editorial infographic poster titled \"How Coffee Travels\". Five numbered steps run left to right with small flat illustrations and short English labels: \"1 Harvest\", \"2 Wash & Dry\", \"3 Roast\", \"4 Grind\", \"5 Brew\". Under each label one short caption line. Warm cream background, deep brown and teal accents, generous margins, crisp legible typography.",
-        "resolution": "2K"
-      },
-      "output": [
-        {
-          "url": "https://static.sandbase.ai/examples/092a94b2-0993-4406-9afa-c498a9d2f293/output/4ed6557c-190d-49dd-adac-6a2d7d4579c3.png"
-        }
-      ],
-      "default": true
-    },
-    {
-      "input": {
-        "output_format": "jpeg",
-        "prompt": "Photo of a slate chalkboard menu propped on an easel outside a small trattoria in Bologna. Hand-lettered white chalk text reads \"Menu del Giorno\" at the top, then three lines: \"Tagliatelle al ragù 12\", \"Risotto ai funghi 11\", \"Tiramisù 6\". A wicker chair and potted basil beside it, late afternoon sun, shallow depth of field.",
-        "resolution": "1K"
-      },
-      "output": [
-        {
-          "url": "https://static.sandbase.ai/examples/8b5d715a-c021-43d4-87dd-2f8e252f6787/output/ba5af963-21af-46df-a8a7-4271b6b146ac.png"
-        }
-      ]
-    }
-  ],
-  "readme": "# Qwen Image 3 Pro Text to Image\n\nQwen Image 3 (Pro) generates photorealistic images and dense layouts such as posters, infographics, and slides, with accurate Chinese and English text rendering. Up to 6 images per request at 1K or 2K.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 5,000 characters. |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n| `num_images` | integer 1–6 | 1 | Images to generate (1–6); each is billed. |\n| `resolution` | `1K` / `2K` | `1K` | Sets the per-image rate. |\n\n## Billing\n\n$0.04 per image at 1K and $0.075 at 2K, Alibaba's list price for Qwen Image 3.0 Pro.\n\n| Images | 1K | 2K |\n|---|---|---|\n| 1 | $0.04 | $0.075 |\n| 2 | $0.08 | $0.15 |\n| 4 | $0.16 | $0.30 |\n| 6 | $0.24 | $0.45 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Quote every piece of text that must appear and say where it goes.\n- For infographics and slides, describe the layout region by region.\n- Name the style explicitly: photo, flat illustration, 3D render.\n\n## Limits\n\n- Up to 6 images per request.\n\n## Also on SandBase\n\nRelated: `alibaba/qwen-image-3/pro/edit` (edit with Qwen Image 3 Pro), `alibaba/qwen-image-3/text-to-image` (standard tier, lower price).\n",
+  "readme": "# Qwen Image 3 Pro Text to Image\n\nQwen Image 3 (Pro) generates photorealistic images and dense layouts such as posters, infographics, and slides, with accurate Chinese and English text rendering. Up to 6 images per request at 1K or 2K.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 5,000 characters. |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n| `num_images` | integer 1–6 | 1 | Images to generate (1–6); each is billed. |\n| `resolution` | `1k` / `2k` | `1k` | Sets the per-image rate. |\n\n## Billing\n\n$0.04 per image at 1K and $0.075 at 2K, Alibaba's list price for Qwen Image 3.0 Pro.\n\n| Images | 1K | 2K |\n|---|---|---|\n| 1 | $0.04 | $0.075 |\n| 2 | $0.08 | $0.15 |\n| 4 | $0.16 | $0.30 |\n| 6 | $0.24 | $0.45 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Quote every piece of text that must appear and say where it goes.\n- For infographics and slides, describe the layout region by region.\n- Name the style explicitly: photo, flat illustration, 3D render.\n\n## Limits\n\n- Up to 6 images per request.\n\n## Also on SandBase\n\nRelated: `alibaba/qwen-image-3/pro/edit` (edit with Qwen Image 3 Pro), `alibaba/qwen-image-3/text-to-image` (standard tier, lower price).\n",
   "cover_url": "https://static.sandbase.ai/collections/2026/12/34cad7c5-6652-461b-b75f-935395ca990a.jpg",
   "page_url": "https://www.sandbase.ai/model/alibaba/qwen-image-3/pro/text-to-image",
   "published_at": "2026-12-21T00:00:00Z",

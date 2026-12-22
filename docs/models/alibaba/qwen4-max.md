@@ -2,13 +2,13 @@
 
 `alibaba/qwen4-max` · LLM · Alibaba · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $1.666667 input / $5 output per 1M tokens · **Modes:** sync
+**Price:** $1.5 input / $4.5 output per 1M tokens · **Modes:** sync
 
 Qwen4 Max is the flagship of Alibaba's Qwen 4 generation, released in November 2026. It is a multimodal reasoning model that takes text, images and video, with thinking on by default (reasoning_effort sets the depth), tool calling, web search and structured outputs, a 1M-token context and up to 393K output tokens shared by thinking and the answer. Alibaba positions it for coding, office work, frontend design and complex agent tasks, at a lower price than Qwen3.8 Max.
 
 ## Pricing
 
-- Input **$1.666667** / output **$5** per 1M tokens (USD)
+- Input **$1.5** / output **$4.5** per 1M tokens (USD)
 - cache read multiplier: 0.05
 - cache write multiplier: 1.25
 
@@ -155,10 +155,10 @@ Real response to "A team of 5 engineers must migrate 40 services; each engineer 
 
 | Tokens | Price per 1M |
 |---|---|
-| Input | $1.666667 |
-| Output | $5.00 |
-| Cached input (read) | $0.08333335 |
-| Cache write, 5-minute | $2.08333375 |
+| Input | $1.50 |
+| Output | $4.50 |
+| Cached input (read) | $0.075 |
+| Cache write, 5-minute | $1.875 |
 
 Reasoning tokens are part of the output count and are billed at the output price.
 
