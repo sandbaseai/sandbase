@@ -2,13 +2,13 @@
 
 `alibaba/qwen3.5-35b-a3b` · LLM · Alibaba · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.1625 input / $1.3 output per 1M tokens · **Modes:** sync
+**Price:** $0.25 input / $2 output per 1M tokens · **Modes:** sync
 
 Qwen3.5 35B A3B is an open-weight native vision-language model from Alibaba's Qwen3.5 series, released in February 2026, pairing linear attention with a sparse Mixture-of-Experts design that activates about 3 billion of its 35 billion parameters. Alibaba describes its overall performance as comparable to Qwen3.5 27B with higher inference efficiency. It supports thinking mode, tool calling and image and video understanding, and is the open-weight counterpart of the hosted Qwen3.5 Flash.
 
 ## Pricing
 
-- Input **$0.1625** / output **$1.3** per 1M tokens (USD)
+- Input **$0.25** / output **$2** per 1M tokens (USD)
 - cache read multiplier: 1
 
 ## Call it
@@ -156,9 +156,9 @@ Real response to "In one sentence each, translate 'The meeting is moved to Thurs
 
 | Tokens | Price per 1M |
 |---|---|
-| Input | $0.1625 |
-| Output | $1.30 |
-| Cached input (read) | $0.1625 |
+| Input | $0.25 |
+| Output | $2.00 |
+| Cached input (read) | $0.25 |
 
 Reasoning tokens are part of the output count and are billed at the output price.
 

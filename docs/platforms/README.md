@@ -1,6 +1,6 @@
 # Platforms
 
-325 platforms and model makers, each reachable with one SandBase API key.
+326 platforms and model makers, each reachable with one SandBase API key.
 
 | Platform | Capabilities | Types |
 |---|---|---|
@@ -48,6 +48,7 @@
 | [ESPN](espn.md) | 22 | data API |
 | [WeChat Channels](wechat-channels.md) | 22 | data API |
 | [Semrush](semrush.md) | 19 | data API |
+| [Anthropic](anthropic.md) | 18 | LLM |
 | [HeyGen](heygen.md) | 18 | audio model, video generation model |
 | [Twitter](twitter.md) | 18 | data API |
 | [WeChat MP](wechat-mp.md) | 18 | data API |
@@ -58,7 +59,6 @@
 | [Nasdaq](nasdaq.md) | 17 | data API |
 | [Pipixia](pipixia.md) | 17 | data API |
 | [SandBase AI](sandbase-ai.md) | 17 | audio model, video generation model |
-| [Anthropic](anthropic.md) | 16 | LLM |
 | [Lemon8](lemon8.md) | 16 | data API |
 | [1688](1688.md) | 15 | data API |
 | [Amazon](amazon.md) | 14 | data API |
@@ -244,6 +244,7 @@
 | [Tripadvisor](tripadvisor.md) | 3 | data API |
 | [Truth Social](truth-social.md) | 3 | data API |
 | [Twitch](twitch.md) | 3 | data API |
+| [TypeSafe](typesafe.md) | 3 | LLM |
 | [VEED](veed.md) | 3 | audio model, video generation model |
 | [Waveinflu](waveinflu.md) | 3 | data API |
 | [Yandex](yandex.md) | 3 | data API |

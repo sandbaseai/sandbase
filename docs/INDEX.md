@@ -1,12 +1,12 @@
 # SandBase capability index
 
-3911 capabilities · generated 2026-12-22T00:40:13Z
+3916 capabilities · generated 2026-12-22T12:28:29Z
 
 - [api](#api) (3058)
 - [audio](#audio) (166)
 - [embedding](#embedding) (2)
 - [image](#image) (251)
-- [llm](#llm) (121)
+- [llm](#llm) (126)
 - [video](#video) (313)
 
 ## api
@@ -3513,14 +3513,14 @@
 | [`alibaba/qwen3-32b`](models/alibaba/qwen3-32b.md) | 0.16 / 0.64 per 1M tok | sync | Qwen3 32B is the largest dense model in Alibaba's open-weight Qwen3 family, released in April 2025 with 32.8 billion… |
 | [`alibaba/qwen3-vl-235b-a22b-instruct`](models/alibaba/qwen3-vl-235b-a22b-instruct.md) | 0.4 / 1.6 per 1M tok | sync | Qwen3-VL 235B A22B Instruct is the largest Mixture-of-Experts model in Alibaba's open-weight Qwen3-VL vision-language… |
 | [`alibaba/qwen3-vl-30b-a3b-instruct`](models/alibaba/qwen3-vl-30b-a3b-instruct.md) | 0.13 / 0.52 per 1M tok | sync | Qwen3-VL 30B A3B Instruct is the mid-size Mixture-of-Experts, non-thinking edition of Alibaba's open-weight Qwen3-VL… |
-| [`alibaba/qwen3.5-35b-a3b`](models/alibaba/qwen3.5-35b-a3b.md) | 0.1625 / 1.3 per 1M tok | sync | Qwen3.5 35B A3B is an open-weight native vision-language model from Alibaba's Qwen3.5 series, released in February… |
-| [`alibaba/qwen3.6-27b`](models/alibaba/qwen3.6-27b.md) | 0.45 / 2.7 per 1M tok | sync | Qwen3.6 27B is an open-weight dense 27-billion-parameter vision-language model in Alibaba's Qwen3.6 family, released… |
-| [`alibaba/qwen3.6-plus`](models/alibaba/qwen3.6-plus.md) | 0.325 / 1.95 per 1M tok | sync | Qwen3.6 Plus is the Plus tier of Alibaba's Qwen3.6 series, a hosted native vision-language reasoning model released in… |
+| [`alibaba/qwen3.5-35b-a3b`](models/alibaba/qwen3.5-35b-a3b.md) | 0.25 / 2 per 1M tok | sync | Qwen3.5 35B A3B is an open-weight native vision-language model from Alibaba's Qwen3.5 series, released in February… |
+| [`alibaba/qwen3.6-27b`](models/alibaba/qwen3.6-27b.md) | 0.6 / 3.6 per 1M tok | sync | Qwen3.6 27B is an open-weight dense 27-billion-parameter vision-language model in Alibaba's Qwen3.6 family, released… |
+| [`alibaba/qwen3.6-plus`](models/alibaba/qwen3.6-plus.md) | 0.5 / 3 per 1M tok | sync | Qwen3.6 Plus is the Plus tier of Alibaba's Qwen3.6 series, a hosted native vision-language reasoning model released in… |
 | [`alibaba/qwen3.7-flash`](models/alibaba/qwen3.7-flash.md) | 0.03 / 0.13 per 1M tok | sync | Qwen3.7 Flash is the Flash tier of Alibaba's Qwen3.7 series, a native vision-language reasoning model that accepts… |
-| [`alibaba/qwen3.7-max`](models/alibaba/qwen3.7-max.md) | 1.475 / 4.425 per 1M tok | sync | Qwen3.7 Max is the largest and most capable model in Alibaba's Qwen3.7 series as of its May 2026 release, a reasoning… |
+| [`alibaba/qwen3.7-max`](models/alibaba/qwen3.7-max.md) | 2.5 / 7.5 per 1M tok | sync | Qwen3.7 Max is the largest and most capable model in Alibaba's Qwen3.7 series as of its May 2026 release, a reasoning… |
 | [`alibaba/qwen3.7-plus`](models/alibaba/qwen3.7-plus.md) | 0.4 / 1.6 per 1M tok | sync | Qwen3.7 Plus is the balanced Plus tier of Alibaba's Qwen3.7 series, a reasoning model with text and image input… |
 | [`alibaba/qwen3.8-2.4t-a95b`](models/alibaba/qwen3.8-2.4t-a95b.md) | 2 / 6 per 1M tok | sync | Qwen3.8 2.4T A95B is the open-weight release of Alibaba's Qwen3.8 Max-class model, a sparse Mixture-of-Experts with… |
-| [`alibaba/qwen3.8-27b`](models/alibaba/qwen3.8-27b.md) | 0.425 / 2.55 per 1M tok | sync | Qwen3.8 27B is the compact dense member of Alibaba's Qwen3.8 family, an open-weight native vision-language model that… |
+| [`alibaba/qwen3.8-27b`](models/alibaba/qwen3.8-27b.md) | 0.5 / 3 per 1M tok | sync | Qwen3.8 27B is the compact dense member of Alibaba's Qwen3.8 family, an open-weight native vision-language model that… |
 | [`alibaba/qwen3.8-max`](models/alibaba/qwen3.8-max.md) | 2 / 6 per 1M tok | sync | Qwen3.8 Max is Alibaba's flagship Qwen3.8 model, a 2.4-trillion-parameter Mixture-of-Experts reasoning model with… |
 | [`alibaba/qwen3.8-max-0902`](models/alibaba/qwen3.8-max-0902.md) | 2 / 6 per 1M tok | sync | Qwen3.8 Max (0902) is the pinned snapshot of Alibaba's Qwen3.8 Max dated September 2, 2026, intended for workloads… |
 | [`alibaba/qwen3.8-max-prime`](models/alibaba/qwen3.8-max-prime.md) | 4 / 12 per 1M tok | sync | Qwen3.8 Max Prime is the Fast mode (Prime) serving option for Alibaba's Qwen3.8 Max: the same model with the same… |
@@ -3538,10 +3538,12 @@
 | [`anthropic/claude-opus-4.8`](models/anthropic/claude-opus-4.8.md) | 5 / 25 per 1M tok | sync | Claude Opus 4.8 is Anthropic's most capable generally available model in the Opus family. It supports text, image, and… |
 | [`anthropic/claude-opus-5`](models/anthropic/claude-opus-5.md) | 5 / 25 per 1M tok | sync | Claude Opus 5 is the most powerful model in the Claude 5 family from Anthropic. It excels at complex reasoning,… |
 | [`anthropic/claude-opus-5.5`](models/anthropic/claude-opus-5.5.md) | 4 / 20 per 1M tok | sync | Claude Opus 5.5 is the most powerful model in the Claude 5 family from Anthropic. It excels at complex reasoning,… |
+| [`anthropic/claude-opus-5.6`](models/anthropic/claude-opus-5.6.md) | 4 / 20 per 1M tok | sync | Claude Opus 5.6 is Anthropic's flagship model for demanding reasoning, coding, and long-horizon agentic work,… |
 | [`anthropic/claude-sonnet-4.5`](models/anthropic/claude-sonnet-4.5.md) | 3 / 15 per 1M tok | sync | Claude Sonnet 4.5 is Anthropic’s most advanced Sonnet model to date, optimized for real-world agents and coding… |
 | [`anthropic/claude-sonnet-4.6`](models/anthropic/claude-sonnet-4.6.md) | 3 / 15 per 1M tok | sync | Sonnet 4.6 is Anthropic's most capable Sonnet-class model yet, with frontier performance across coding, agents, and… |
 | [`anthropic/claude-sonnet-5`](models/anthropic/claude-sonnet-5.md) | 2 / 10 per 1M tok | sync | Claude Sonnet 5 is a Sonnet-class model for high-quality coding, agentic workflows, reasoning, vision, structured… |
 | [`anthropic/claude-sonnet-5.5`](models/anthropic/claude-sonnet-5.5.md) | 2 / 10 per 1M tok | sync | Claude Sonnet 5.5 is Anthropic's Sonnet-class model for well-scoped everyday work, succeeding Claude Sonnet 5 as a… |
+| [`anthropic/claude-sonnet-5.6`](models/anthropic/claude-sonnet-5.6.md) | 2 / 10 per 1M tok | sync | Claude Sonnet 5.6 is Anthropic's Sonnet-class model for high-volume coding, agentic, and everyday knowledge work,… |
 | [`bytedance/seed-2.1-pro`](models/bytedance/seed-2.1-pro.md) | 0.890208 / 4.451039 per 1M tok | sync | Seed 2.1 Pro is the larger of the two models in ByteDance Seed's Seed2.1 family, offered as Doubao-Seed-2.1-Pro… |
 | [`deepseek/deepseek-chat`](models/deepseek/deepseek-chat.md) | 0.32 / 0.89 per 1M tok | sync | DeepSeek-V3 is the latest model from the DeepSeek team, building upon the instruction following and coding abilities… |
 | [`deepseek/deepseek-v3.2`](models/deepseek/deepseek-v3.2.md) | 0.252 / 0.378 per 1M tok | sync | DeepSeek-V3.2 is DeepSeek's open-weight, reasoning-first model released in December 2025 as the official successor to… |
@@ -3565,7 +3567,7 @@
 | [`google/gemini-3.1-pro-preview-customtools`](models/google/gemini-3.1-pro-preview-customtools.md) | 2 / 12 per 1M tok | sync | Gemini 3.1 Pro Preview Custom Tools is a separate endpoint of Google's Gemini 3.1 Pro Preview, the Pro-tier reasoning… |
 | [`google/gemini-3.5-flash`](models/google/gemini-3.5-flash.md) | 1.5 / 9 per 1M tok | sync | Gemini 3.5 Flash is the Flash model of Google's Gemini 3.5 family, introduced at Google I/O in May 2026. Google… |
 | [`google/gemini-3.5-flash-lite`](models/google/gemini-3.5-flash-lite.md) | 0.3 / 2.5 per 1M tok | sync | Gemini 3.5 Flash-Lite is the low-latency, high-throughput tier of Google's Gemini 3.5 family, released in July 2026… |
-| [`google/gemini-3.6-flash`](models/google/gemini-3.6-flash.md) | 0.75 / 3.75 per 1M tok | sync | Gemini 3.6 Flash is a multimodal reasoning model in Google's Gemini 3 Flash line, released in July 2026 alongside 3.5… |
+| [`google/gemini-3.6-flash`](models/google/gemini-3.6-flash.md) | 1.5 / 7.5 per 1M tok | sync | Gemini 3.6 Flash is a multimodal reasoning model in Google's Gemini 3 Flash line, released in July 2026 alongside 3.5… |
 | [`google/gemini-3.7-flash`](models/google/gemini-3.7-flash.md) | 1.5 / 7.5 per 1M tok | sync | Gemini 3.7 Flash is a natively multimodal reasoning model in Google's Gemini 3 Flash line, released in August 2026,… |
 | [`google/gemini-3.8-flash`](models/google/gemini-3.8-flash.md) | 1.5 / 7.5 per 1M tok | sync | Gemini 3.8 Flash is a Flash-tier reasoning model in Google's Gemini 3 series, released in September 2026 and described… |
 | [`google/gemini-4-argon`](models/google/gemini-4-argon.md) | 4 / 20 per 1M tok | sync | Gemini 4 Argon is Google's flagship reasoning model and the first model of the Gemini 4 generation, generally… |
@@ -3618,6 +3620,9 @@
 | [`tencent/hy4`](models/tencent/hy4.md) | 0.834 / 2.501 per 1M tok | sync | Hy4 is the official release of Tencent Hunyuan's Hy4 generation, following Hy4 Preview with broad improvements,… |
 | [`tencent/hy4-flash`](models/tencent/hy4-flash.md) | 0.07 / 0.281 per 1M tok | sync | Hy4 flash is the cost-efficient tier of Tencent Hunyuan's Hy4 family, with roughly a quarter of the flagship's… |
 | [`tencent/hy4-preview`](models/tencent/hy4-preview.md) | 0.834 / 2.501 per 1M tok | sync | Hy4 preview is Tencent Hunyuan's open-source preview of its Hy4 generation, a mixture-of-experts language model with… |
+| [`typesafe/jev-1.13`](models/typesafe/jev-1.13.md) | 0.042 / 0 per 1M tok | sync | Jev 1.13 is a version of Jev, TypeSafe AI's flagship and first public System One model, which makes structured… |
+| [`typesafe/jev-1.14`](models/typesafe/jev-1.14.md) | 0.042 / 0 per 1M tok | sync | Jev 1.14 is the latest version of Jev, TypeSafe AI's flagship and first public System One model, which makes… |
+| [`typesafe/jev-1.16`](models/typesafe/jev-1.16.md) | 0.042 / 0 per 1M tok | sync | Jev 1.16 is the latest version of Jev, TypeSafe AI's flagship System One model, which makes structured decisions for… |
 | [`x-ai/grok-4.3`](models/x-ai/grok-4.3.md) | 1.25 / 2.5 per 1M tok | sync | Grok 4.3 is an xAI reasoning model that xAI describes as fast and reliable, with strong tool calling and instruction… |
 | [`x-ai/grok-4.5`](models/x-ai/grok-4.5.md) | 2 / 6 per 1M tok | sync | Grok 4.5 is an xAI reasoning model for coding, agentic tasks and knowledge work, released on the xAI API in July 2026… |
 | [`x-ai/grok-4.6`](models/x-ai/grok-4.6.md) | 2 / 6 per 1M tok | sync | Grok 4.6 is xAI's frontier reasoning model for coding, agentic tasks and knowledge work, released in August 2026 as… |

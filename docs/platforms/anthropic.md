@@ -1,6 +1,6 @@
-# Anthropic models API: 16 endpoints with pricing and code examples
+# Anthropic models API: 18 endpoints with pricing and code examples
 
-Call 16 Anthropic models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 18 Anthropic models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -16,10 +16,12 @@ Call 16 Anthropic models through SandBase with one API key: no separate account,
 | [`anthropic/claude-opus-4.8`](../models/anthropic/claude-opus-4.8.md) | Claude Opus 4.8 is Anthropic's most capable generally available model in the Opus family. It supports text, image, and file inputs with… | $5 input / $25 output per 1M tokens |
 | [`anthropic/claude-opus-5`](../models/anthropic/claude-opus-5.md) | Claude Opus 5 is the most powerful model in the Claude 5 family from Anthropic. It excels at complex reasoning, analysis, and creative… | $5 input / $25 output per 1M tokens |
 | [`anthropic/claude-opus-5.5`](../models/anthropic/claude-opus-5.5.md) | Claude Opus 5.5 is the most powerful model in the Claude 5 family from Anthropic. It excels at complex reasoning, analysis, and creative… | $4 input / $20 output per 1M tokens |
+| [`anthropic/claude-opus-5.6`](../models/anthropic/claude-opus-5.6.md) | Claude Opus 5.6 is Anthropic's flagship model for demanding reasoning, coding, and long-horizon agentic work, succeeding Claude Opus 5.5.… | $4 input / $20 output per 1M tokens |
 | [`anthropic/claude-sonnet-4.5`](../models/anthropic/claude-sonnet-4.5.md) | Claude Sonnet 4.5 is Anthropic’s most advanced Sonnet model to date, optimized for real-world agents and coding workflows. It delivers… | $3 input / $15 output per 1M tokens |
 | [`anthropic/claude-sonnet-4.6`](../models/anthropic/claude-sonnet-4.6.md) | Sonnet 4.6 is Anthropic's most capable Sonnet-class model yet, with frontier performance across coding, agents, and professional work. It… | $3 input / $15 output per 1M tokens |
 | [`anthropic/claude-sonnet-5`](../models/anthropic/claude-sonnet-5.md) | Claude Sonnet 5 is a Sonnet-class model for high-quality coding, agentic workflows, reasoning, vision, structured outputs, and tool use. | $2 input / $10 output per 1M tokens |
 | [`anthropic/claude-sonnet-5.5`](../models/anthropic/claude-sonnet-5.5.md) | Claude Sonnet 5.5 is Anthropic's Sonnet-class model for well-scoped everyday work, succeeding Claude Sonnet 5 as a direct upgrade. It is… | $2 input / $10 output per 1M tokens |
+| [`anthropic/claude-sonnet-5.6`](../models/anthropic/claude-sonnet-5.6.md) | Claude Sonnet 5.6 is Anthropic's Sonnet-class model for high-volume coding, agentic, and everyday knowledge work, succeeding Claude Sonnet… | $2 input / $10 output per 1M tokens |
 
 ## Quick start
 

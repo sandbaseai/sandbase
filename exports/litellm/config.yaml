@@ -32,24 +32,24 @@ model_list:
       api_base: https://api.sandbase.ai/v1
       api_key: os.environ/SANDBASE_API_KEY
     model_info:
-      input_cost_per_token: 1.625e-07
-      output_cost_per_token: 1.3e-06
+      input_cost_per_token: 2.5e-07
+      output_cost_per_token: 2e-06
   - model_name: alibaba/qwen3.6-27b
     litellm_params:
       model: openai/alibaba/qwen3.6-27b
       api_base: https://api.sandbase.ai/v1
       api_key: os.environ/SANDBASE_API_KEY
     model_info:
-      input_cost_per_token: 4.5e-07
-      output_cost_per_token: 2.7e-06
+      input_cost_per_token: 6e-07
+      output_cost_per_token: 3.6e-06
   - model_name: alibaba/qwen3.6-plus
     litellm_params:
       model: openai/alibaba/qwen3.6-plus
       api_base: https://api.sandbase.ai/v1
       api_key: os.environ/SANDBASE_API_KEY
     model_info:
-      input_cost_per_token: 3.25e-07
-      output_cost_per_token: 1.95e-06
+      input_cost_per_token: 5e-07
+      output_cost_per_token: 3e-06
   - model_name: alibaba/qwen3.7-flash
     litellm_params:
       model: openai/alibaba/qwen3.7-flash
@@ -64,8 +64,8 @@ model_list:
       api_base: https://api.sandbase.ai/v1
       api_key: os.environ/SANDBASE_API_KEY
     model_info:
-      input_cost_per_token: 1.475e-06
-      output_cost_per_token: 4.425e-06
+      input_cost_per_token: 2.5e-06
+      output_cost_per_token: 7.5e-06
   - model_name: alibaba/qwen3.7-plus
     litellm_params:
       model: openai/alibaba/qwen3.7-plus
@@ -88,8 +88,8 @@ model_list:
       api_base: https://api.sandbase.ai/v1
       api_key: os.environ/SANDBASE_API_KEY
     model_info:
-      input_cost_per_token: 4.25e-07
-      output_cost_per_token: 2.55e-06
+      input_cost_per_token: 5e-07
+      output_cost_per_token: 3e-06
   - model_name: alibaba/qwen3.8-max
     litellm_params:
       model: openai/alibaba/qwen3.8-max
@@ -226,6 +226,14 @@ model_list:
     model_info:
       input_cost_per_token: 4e-06
       output_cost_per_token: 2e-05
+  - model_name: anthropic/claude-opus-5.6
+    litellm_params:
+      model: openai/anthropic/claude-opus-5.6
+      api_base: https://api.sandbase.ai/v1
+      api_key: os.environ/SANDBASE_API_KEY
+    model_info:
+      input_cost_per_token: 4e-06
+      output_cost_per_token: 2e-05
   - model_name: anthropic/claude-sonnet-4.5
     litellm_params:
       model: openai/anthropic/claude-sonnet-4.5
@@ -253,6 +261,14 @@ model_list:
   - model_name: anthropic/claude-sonnet-5.5
     litellm_params:
       model: openai/anthropic/claude-sonnet-5.5
+      api_base: https://api.sandbase.ai/v1
+      api_key: os.environ/SANDBASE_API_KEY
+    model_info:
+      input_cost_per_token: 2e-06
+      output_cost_per_token: 1e-05
+  - model_name: anthropic/claude-sonnet-5.6
+    litellm_params:
+      model: openai/anthropic/claude-sonnet-5.6
       api_base: https://api.sandbase.ai/v1
       api_key: os.environ/SANDBASE_API_KEY
     model_info:
@@ -448,8 +464,8 @@ model_list:
       api_base: https://api.sandbase.ai/v1
       api_key: os.environ/SANDBASE_API_KEY
     model_info:
-      input_cost_per_token: 7.5e-07
-      output_cost_per_token: 3.75e-06
+      input_cost_per_token: 1.5e-06
+      output_cost_per_token: 7.5e-06
   - model_name: google/gemini-3.7-flash
     litellm_params:
       model: openai/google/gemini-3.7-flash
@@ -874,6 +890,30 @@ model_list:
     model_info:
       input_cost_per_token: 8.34e-07
       output_cost_per_token: 2.501e-06
+  - model_name: typesafe/jev-1.13
+    litellm_params:
+      model: openai/typesafe/jev-1.13
+      api_base: https://api.sandbase.ai/v1
+      api_key: os.environ/SANDBASE_API_KEY
+    model_info:
+      input_cost_per_token: 4.2e-08
+      output_cost_per_token: 0
+  - model_name: typesafe/jev-1.14
+    litellm_params:
+      model: openai/typesafe/jev-1.14
+      api_base: https://api.sandbase.ai/v1
+      api_key: os.environ/SANDBASE_API_KEY
+    model_info:
+      input_cost_per_token: 4.2e-08
+      output_cost_per_token: 0
+  - model_name: typesafe/jev-1.16
+    litellm_params:
+      model: openai/typesafe/jev-1.16
+      api_base: https://api.sandbase.ai/v1
+      api_key: os.environ/SANDBASE_API_KEY
+    model_info:
+      input_cost_per_token: 4.2e-08
+      output_cost_per_token: 0
   - model_name: x-ai/grok-4.3
     litellm_params:
       model: openai/x-ai/grok-4.3

@@ -2,13 +2,13 @@
 
 `alibaba/qwen3.6-27b` · LLM · Alibaba · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.45 input / $2.7 output per 1M tokens · **Modes:** sync
+**Price:** $0.6 input / $3.6 output per 1M tokens · **Modes:** sync
 
 Qwen3.6 27B is an open-weight dense 27-billion-parameter vision-language model in Alibaba's Qwen3.6 family, released in April 2026 with thinking and non-thinking modes. Qwen positions it for agentic coding, including front-end workflows and repository-level reasoning, plus STEM reasoning, spatial understanding, object localization, document OCR and video understanding. Its dense design is simple to deploy, and it can retain reasoning context across turns for iterative development.
 
 ## Pricing
 
-- Input **$0.45** / output **$2.7** per 1M tokens (USD)
+- Input **$0.6** / output **$3.6** per 1M tokens (USD)
 
 ## Call it
 
@@ -154,8 +154,8 @@ Real response to "A function returns the second-largest number in a list but fai
 
 | Tokens | Price per 1M |
 |---|---|
-| Input | $0.45 |
-| Output | $2.70 |
+| Input | $0.60 |
+| Output | $3.60 |
 
 Reasoning tokens are part of the output count and are billed at the output price.
 

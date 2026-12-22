@@ -1,14 +1,14 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-22T00:40:13Z",
+ "generated_at": "2026-12-22T12:28:29Z",
  "base_url": "https://api.sandbase.ai",
- "count": 3911,
+ "count": 3916,
  "counts_by_type": {
   "api": 3058,
   "video": 313,
   "image": 251,
   "audio": 166,
-  "llm": 121,
+  "llm": 126,
   "embedding": 2
  },
  "models": [
@@ -72411,8 +72411,8 @@
    "price": {
     "model": "per_token",
     "usd_per_million_tokens": {
-     "input": 0.1625,
-     "output": 1.3
+     "input": 0.25,
+     "output": 2
     }
    },
    "record": "catalog/models/alibaba/qwen3.5-35b-a3b.json"
@@ -72437,8 +72437,8 @@
    "price": {
     "model": "per_token",
     "usd_per_million_tokens": {
-     "input": 0.45,
-     "output": 2.7
+     "input": 0.6,
+     "output": 3.6
     }
    },
    "record": "catalog/models/alibaba/qwen3.6-27b.json"
@@ -72463,8 +72463,8 @@
    "price": {
     "model": "per_token",
     "usd_per_million_tokens": {
-     "input": 0.325,
-     "output": 1.95
+     "input": 0.5,
+     "output": 3
     }
    },
    "record": "catalog/models/alibaba/qwen3.6-plus.json"
@@ -72514,8 +72514,8 @@
    "price": {
     "model": "per_token",
     "usd_per_million_tokens": {
-     "input": 1.475,
-     "output": 4.425
+     "input": 2.5,
+     "output": 7.5
     }
    },
    "record": "catalog/models/alibaba/qwen3.7-max.json"
@@ -72591,8 +72591,8 @@
    "price": {
     "model": "per_token",
     "usd_per_million_tokens": {
-     "input": 0.425,
-     "output": 2.55
+     "input": 0.5,
+     "output": 3
     }
    },
    "record": "catalog/models/alibaba/qwen3.8-27b.json"
@@ -73039,6 +73039,32 @@
    "record": "catalog/models/anthropic/claude-opus-5.5.json"
   },
   {
+   "name": "anthropic/claude-opus-5.6",
+   "display_name": "Anthropic: Claude Opus 5.6",
+   "type": "llm",
+   "vendor": "Anthropic",
+   "description": "Claude Opus 5.6 is Anthropic's flagship model for demanding reasoning, coding, and long-horizon agentic work, succeeding Claude Opus 5.5. It supports text, image, and file inputs with text output, reasoning support and a 1M-token context window.",
+   "tags": [
+    "chat",
+    "vision",
+    "reasoning",
+    "structured_output",
+    "function_calling"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/chat/completions",
+   "price": {
+    "model": "per_token",
+    "usd_per_million_tokens": {
+     "input": 4,
+     "output": 20
+    }
+   },
+   "record": "catalog/models/anthropic/claude-opus-5.6.json"
+  },
+  {
    "name": "anthropic/claude-sonnet-4.5",
    "display_name": "Anthropic: Claude Sonnet 4.5",
    "type": "llm",
@@ -73141,6 +73167,32 @@
     }
    },
    "record": "catalog/models/anthropic/claude-sonnet-5.5.json"
+  },
+  {
+   "name": "anthropic/claude-sonnet-5.6",
+   "display_name": "Anthropic: Claude Sonnet 5.6",
+   "type": "llm",
+   "vendor": "Anthropic",
+   "description": "Claude Sonnet 5.6 is Anthropic's Sonnet-class model for high-volume coding, agentic, and everyday knowledge work, succeeding Claude Sonnet 5.5. It supports text, image, and file inputs with text output, reasoning support and a 1M-token context window.",
+   "tags": [
+    "chat",
+    "vision",
+    "reasoning",
+    "structured_output",
+    "function_calling"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/chat/completions",
+   "price": {
+    "model": "per_token",
+    "usd_per_million_tokens": {
+     "input": 2,
+     "output": 10
+    }
+   },
+   "record": "catalog/models/anthropic/claude-sonnet-5.6.json"
   },
   {
    "name": "bytedance/seed-2.1-pro",
@@ -73760,8 +73812,8 @@
    "price": {
     "model": "per_token",
     "usd_per_million_tokens": {
-     "input": 0.75,
-     "output": 3.75
+     "input": 1.5,
+     "output": 7.5
     }
    },
    "record": "catalog/models/google/gemini-3.6-flash.json"
@@ -75098,6 +75150,72 @@
     }
    },
    "record": "catalog/models/tencent/hy4-preview.json"
+  },
+  {
+   "name": "typesafe/jev-1.13",
+   "display_name": "TypeSafe: Jev 1.13",
+   "type": "llm",
+   "vendor": "TypeSafe",
+   "description": "Jev 1.13 is a version of Jev, TypeSafe AI's flagship and first public System One model, which makes structured decisions for software instead of generating text. Given a state and typed questions, it returns a chosen option, a rubric score or the probability that a statement is…",
+   "tags": [
+    "decisions"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/chat/completions",
+   "price": {
+    "model": "per_token",
+    "usd_per_million_tokens": {
+     "input": 0.042,
+     "output": 0
+    }
+   },
+   "record": "catalog/models/typesafe/jev-1.13.json"
+  },
+  {
+   "name": "typesafe/jev-1.14",
+   "display_name": "TypeSafe: Jev 1.14",
+   "type": "llm",
+   "vendor": "TypeSafe",
+   "description": "Jev 1.14 is the latest version of Jev, TypeSafe AI's flagship and first public System One model, which makes structured decisions for software instead of generating text. Given a state and typed questions, it returns a chosen option, a rubric score or the probability that a…",
+   "tags": [
+    "decisions"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/chat/completions",
+   "price": {
+    "model": "per_token",
+    "usd_per_million_tokens": {
+     "input": 0.042,
+     "output": 0
+    }
+   },
+   "record": "catalog/models/typesafe/jev-1.14.json"
+  },
+  {
+   "name": "typesafe/jev-1.16",
+   "display_name": "TypeSafe: Jev 1.16",
+   "type": "llm",
+   "vendor": "TypeSafe",
+   "description": "Jev 1.16 is the latest version of Jev, TypeSafe AI's flagship System One model, which makes structured decisions for software instead of generating text. Given a state and typed questions, it returns a chosen option, a rubric score, the probability that a statement is true or a…",
+   "tags": [
+    "decisions"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/chat/completions",
+   "price": {
+    "model": "per_token",
+    "usd_per_million_tokens": {
+     "input": 0.042,
+     "output": 0
+    }
+   },
+   "record": "catalog/models/typesafe/jev-1.16.json"
   },
   {
    "name": "x-ai/grok-4.3",

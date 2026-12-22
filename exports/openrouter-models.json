@@ -42,8 +42,8 @@
    "description": "Qwen3.5 35B A3B is an open-weight native vision-language model from Alibaba's Qwen3.5 series, released in February 2026, pairing linear attention with a sparse Mixture-of-Experts design that activates about 3 billion of its 35 billion parameters. Alibaba describes its overall performance as comparable to Qwen3.5 27B with higher inference efficiency. It supports thinking mode, tool calling and image and video understanding, and is the open-weight counterpart of the hosted Qwen3.5 Flash.",
    "context_length": 262144,
    "pricing": {
-    "prompt": "0.0000001625",
-    "completion": "0.0000013",
+    "prompt": "0.00000025",
+    "completion": "0.000002",
     "request": "0",
     "image": "0"
    }
@@ -54,8 +54,8 @@
    "description": "Qwen3.6 27B is an open-weight dense 27-billion-parameter vision-language model in Alibaba's Qwen3.6 family, released in April 2026 with thinking and non-thinking modes. Qwen positions it for agentic coding, including front-end workflows and repository-level reasoning, plus STEM reasoning, spatial understanding, object localization, document OCR and video understanding. Its dense design is simple to deploy, and it can retain reasoning context across turns for iterative development.",
    "context_length": 262144,
    "pricing": {
-    "prompt": "0.00000045",
-    "completion": "0.0000027",
+    "prompt": "0.0000006",
+    "completion": "0.0000036",
     "request": "0",
     "image": "0"
    }
@@ -66,8 +66,8 @@
    "description": "Qwen3.6 Plus is the Plus tier of Alibaba's Qwen3.6 series, a hosted native vision-language reasoning model released in April 2026. Alibaba reports marked gains over the Qwen3.5 series in agentic coding, front-end development and vibe coding, along with multimodal object recognition, OCR and object localization. Model Studio now lists it as a legacy model, with Qwen3.7 Plus as the recommended Plus-tier option, so it fits workloads already validated on this version.",
    "context_length": 1000000,
    "pricing": {
-    "prompt": "0.000000325",
-    "completion": "0.00000195",
+    "prompt": "0.0000005",
+    "completion": "0.000003",
     "request": "0",
     "image": "0"
    }
@@ -90,8 +90,8 @@
    "description": "Qwen3.7 Max is the largest and most capable model in Alibaba's Qwen3.7 series as of its May 2026 release, a reasoning model built for agent-centric work and offered here with text input and output. Alibaba highlights its strengths in programming, office and productivity tasks, and long-running autonomous execution. Model Studio now lists the Qwen3.7 line as legacy and recommends Qwen3.8 Max for the strongest reasoning, so it fits workloads already validated on Qwen3.7 Max.",
    "context_length": 1000000,
    "pricing": {
-    "prompt": "0.000001475",
-    "completion": "0.000004425",
+    "prompt": "0.0000025",
+    "completion": "0.0000075",
     "request": "0",
     "image": "0"
    }
@@ -126,8 +126,8 @@
    "description": "Qwen3.8 27B is the compact dense member of Alibaba's Qwen3.8 family, an open-weight native vision-language model that understands images and video, with thinking mode on by default. Compared with Qwen3.6 27B, Alibaba focuses the upgrade on coding and office tasks across text and visual inputs, aiming for more reliable end-to-end completion of complex multi-step work. It suits teams that want Qwen3.8-generation agent skills in a smaller, deployment-friendly model.",
    "context_length": 1000000,
    "pricing": {
-    "prompt": "0.000000425",
-    "completion": "0.00000255",
+    "prompt": "0.0000005",
+    "completion": "0.000003",
     "request": "0",
     "image": "0"
    }
@@ -325,6 +325,18 @@
    }
   },
   {
+   "id": "anthropic/claude-opus-5.6",
+   "name": "Anthropic: Claude Opus 5.6",
+   "description": "Claude Opus 5.6 is Anthropic's flagship model for demanding reasoning, coding, and long-horizon agentic work, succeeding Claude Opus 5.5. It supports text, image, and file inputs with text output, reasoning support and a 1M-token context window.",
+   "context_length": 1000000,
+   "pricing": {
+    "prompt": "0.000004",
+    "completion": "0.00002",
+    "request": "0",
+    "image": "0"
+   }
+  },
+  {
    "id": "anthropic/claude-sonnet-4.5",
    "name": "Anthropic: Claude Sonnet 4.5",
    "description": "Claude Sonnet 4.5 is Anthropic\u2019s most advanced Sonnet model to date, optimized for real-world agents and coding workflows. It delivers state-of-the-art performance on coding benchmarks such as SWE-bench Verified, with improvements across system design, code security, and specification adherence. The model is designed for extended autonomous operation, maintaining task continuity across sessions and providing fact-based progress tracking. Sonnet 4.5 also introduces stronger agentic\u2026",
@@ -364,6 +376,18 @@
    "id": "anthropic/claude-sonnet-5.5",
    "name": "Anthropic: Claude Sonnet 5.5",
    "description": "Claude Sonnet 5.5 is Anthropic's Sonnet-class model for well-scoped everyday work, succeeding Claude Sonnet 5 as a direct upgrade. It is especially strong at building features and fixing bugs, with a 1M-token context window and text, image, and file input.",
+   "context_length": 1000000,
+   "pricing": {
+    "prompt": "0.000002",
+    "completion": "0.00001",
+    "request": "0",
+    "image": "0"
+   }
+  },
+  {
+   "id": "anthropic/claude-sonnet-5.6",
+   "name": "Anthropic: Claude Sonnet 5.6",
+   "description": "Claude Sonnet 5.6 is Anthropic's Sonnet-class model for high-volume coding, agentic, and everyday knowledge work, succeeding Claude Sonnet 5.5. It supports text, image, and file inputs with text output, reasoning support and a 1M-token context window.",
    "context_length": 1000000,
    "pricing": {
     "prompt": "0.000002",
@@ -654,8 +678,8 @@
    "description": "Gemini 3.6 Flash is a multimodal reasoning model in Google's Gemini 3 Flash line, released in July 2026 alongside 3.5 Flash-Lite. Google describes it as delivering frontier-level intelligence at higher speed for real-world agentic work, excelling at code generation, agentic execution and spatial reasoning, and particularly effective in rapid agentic loops with repeated coding iterations. It is Google's recommended replacement for the Gemini 3 Flash preview; 3.7 Flash and 3.8 Flash followed it.",
    "context_length": 1048576,
    "pricing": {
-    "prompt": "0.00000075",
-    "completion": "0.00000375",
+    "prompt": "0.0000015",
+    "completion": "0.0000075",
     "request": "0",
     "image": "0"
    }
@@ -1280,6 +1304,42 @@
    "pricing": {
     "prompt": "0.000000834",
     "completion": "0.000002501",
+    "request": "0",
+    "image": "0"
+   }
+  },
+  {
+   "id": "typesafe/jev-1.13",
+   "name": "TypeSafe: Jev 1.13",
+   "description": "Jev 1.13 is a version of Jev, TypeSafe AI's flagship and first public System One model, which makes structured decisions for software instead of generating text. Given a state and typed questions, it returns a chosen option, a rubric score or the probability that a statement is true, with confidence estimates that code can threshold. TypeSafe positions it for automated decision points that software can branch on, sort or route with, with complex judgments split into atomic questions combined\u2026",
+   "context_length": 32000,
+   "pricing": {
+    "prompt": "0.000000042",
+    "completion": "0",
+    "request": "0",
+    "image": "0"
+   }
+  },
+  {
+   "id": "typesafe/jev-1.14",
+   "name": "TypeSafe: Jev 1.14",
+   "description": "Jev 1.14 is the latest version of Jev, TypeSafe AI's flagship and first public System One model, which makes structured decisions for software instead of generating text. Given a state and typed questions, it returns a chosen option, a rubric score or the probability that a statement is true, with confidence estimates that code can threshold. Compared with Jev 1.13 it brings small improvements across the board, with the largest gains in multilingual support. TypeSafe positions it for automated\u2026",
+   "context_length": 32000,
+   "pricing": {
+    "prompt": "0.000000042",
+    "completion": "0",
+    "request": "0",
+    "image": "0"
+   }
+  },
+  {
+   "id": "typesafe/jev-1.16",
+   "name": "TypeSafe: Jev 1.16",
+   "description": "Jev 1.16 is the latest version of Jev, TypeSafe AI's flagship System One model, which makes structured decisions for software instead of generating text. Given a state and typed questions, it returns a chosen option, a rubric score, the probability that a statement is true or a bounding box, with confidence estimates that code can threshold. Compared with Jev 1.14 it is better at checking numbers, following the instruction hierarchy against injected text, tracking details in long context and\u2026",
+   "context_length": 32000,
+   "pricing": {
+    "prompt": "0.000000042",
+    "completion": "0",
     "request": "0",
     "image": "0"
    }

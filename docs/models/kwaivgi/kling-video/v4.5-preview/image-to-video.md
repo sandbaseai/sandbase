@@ -84,33 +84,55 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 
 ## Details
 
-Kling 4.5 Preview image-to-video animates a start image, optionally toward an end image, into a 3–45 second clip at 480p or 1080p.
+Animate a first frame and optionally guide the ending with a last frame. Generate 3–45 seconds of video at 480p or 1080p.
+
 ### Fields
-| Field | Type | Default | Notes |
+
+| Field | Type | SandBase default | Description |
 |---|---|---|---|
-| `prompt` | string, required | — | Up to 2,500 characters. |
-| `image` | image file or URL, required | — | First frame. Min 300×300 px, aspect ratio 0.4–2.5, up to 30 MB. |
-| `end_image` | image file or URL | — | Optional last frame. |
-| `resolution` | `480p` / `1080p` | `1080p` | Output resolution. 480p is the lower-cost draft tier. |
-| `duration` | 3–45 | 10 | Output length in seconds. |
+| `prompt` | String, required | — | Describe what to include and what to avoid. Up to 52,000 English characters or 22,000 non-English characters. See below for mixed input. |
+| `image` | Image file or URL, required | — | First frame. |
+| `end_image` | Image file or URL, optional | — | Last frame. Requires a first frame. |
+| `resolution` | String, optional | `1080p` | Choose `480p` for a draft or `1080p` for full resolution. |
+| `duration` | Integer, optional | `10` | Length in seconds, from 3 to 45. This field takes precedence over any duration in the prompt. |
+
+### Prompt length
+
+The limit depends on the characters in your prompt.
+
+- English only — up to 52,000 characters.
+- Non-English only — up to 22,000 characters.
+- Mixed input — let `E` count English characters and `N` count non-English characters. The full prompt must satisfy `E / 52000 + N / 22000 ≤ 1`.
+
+For example, 26,000 English characters and 11,000 non-English characters together use the full allowance.
+
+**Example prompt**
+
+> The camera slowly moves closer as the mist lifts from the lake. Keep the horizon steady and avoid sudden cuts.
+
+### Image requirements
+
+Provide one first frame and optionally one last frame. Each image must be a JPG, JPEG or PNG file up to 30 MB. Width and height must each be at least 300 pixels. The width-to-height ratio must be between 2:5 and 5:2. The exact output dimensions can vary with the input image.
+
+### Draft mode
+
+Generate a `480p` draft. Within 14 days of successful generation, pass `outputs[0].draft_id` as `draft_id` to `kwaivgi/kling-video/v4.5-preview/draft-to-video` to render a 1080p version with the same duration and aspect ratio. The 1080p render is billed separately.
+
 ### Billing
+
 Billed per output second: $0.049 at 480p (draft tier), $0.197 at 1080p.
+
 | Output | Price |
 |---|---|
 | 10s, 1080p (default) | $1.97 |
 | 10s, 480p | $0.49 |
 | 5s, 1080p | $0.985 |
 | 45s, 1080p | $8.865 |
+
 Failed runs are not charged.
-### Prompting
-- Describe what moves and how the camera moves; the image sets the look.
-### Limits
-- Kling 4.5 is in early access (preview). Output and availability may change when the final release ships.
-- Clips are 3–45 seconds. Resolution is 480p or 1080p (no 720p or 4K).
-### Draft mode
-1. Run this model at `480p` ($0.049/s). Each result carries `outputs[0].draft_id`.
-2. Send `{"draft_id": "<outputs[0].draft_id>"}` to `kwaivgi/kling-video/v4.5-preview/draft-to-video` within 14 days. It renders the same shot at 1080p with the same duration and aspect ratio, billed at $0.197 per output second.
+
 ### Also on SandBase
+
 Kling 4.5 Preview: `kwaivgi/kling-video/v4.5-preview/text-to-video`, `kwaivgi/kling-video/v4.5-preview/image-to-video`, `kwaivgi/kling-video/v4.5-preview/draft-to-video`. Kling 4.0: `kwaivgi/kling-video/v4/text-to-video`, `kwaivgi/kling-video/v4/image-to-video`, `kwaivgi/kling-video/v4/reference-to-video`, `kwaivgi/kling-video/v4/video-edit`.
 
 ---

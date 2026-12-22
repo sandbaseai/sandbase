@@ -2,13 +2,13 @@
 
 `alibaba/qwen3.8-27b` · LLM · Alibaba · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.425 input / $2.55 output per 1M tokens · **Modes:** sync
+**Price:** $0.5 input / $3 output per 1M tokens · **Modes:** sync
 
 Qwen3.8 27B is the compact dense member of Alibaba's Qwen3.8 family, an open-weight native vision-language model that understands images and video, with thinking mode on by default. Compared with Qwen3.6 27B, Alibaba focuses the upgrade on coding and office tasks across text and visual inputs, aiming for more reliable end-to-end completion of complex multi-step work. It suits teams that want Qwen3.8-generation agent skills in a smaller, deployment-friendly model.
 
 ## Pricing
 
-- Input **$0.425** / output **$2.55** per 1M tokens (USD)
+- Input **$0.5** / output **$3** per 1M tokens (USD)
 - cache read multiplier: 0.2
 - cache write multiplier: 1.25
 
@@ -155,10 +155,10 @@ Real response to "A spreadsheet column holds dates as text like '03/04/2026'. In
 
 | Tokens | Price per 1M |
 |---|---|
-| Input | $0.425 |
-| Output | $2.55 |
-| Cached input (read) | $0.085 |
-| Cache write, 5-minute | $0.53125 |
+| Input | $0.50 |
+| Output | $3.00 |
+| Cached input (read) | $0.10 |
+| Cache write, 5-minute | $0.625 |
 
 Reasoning tokens are part of the output count and are billed at the output price.
 
