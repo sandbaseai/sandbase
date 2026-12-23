@@ -65,12 +65,12 @@
       },
       "resolution": {
         "enum": [
-          "1k",
-          "2k"
+          "1K",
+          "2K"
         ],
         "type": "string",
         "title": "Resolution",
-        "default": "1k",
+        "default": "1K",
         "description": "Output resolution."
       },
       "style_image": {
@@ -145,7 +145,7 @@
   "pricing": {
     "currency": "USD",
     "model": "formula",
-    "formula": "((params.skill ?? \"webpage\") == \"ecommerce\" ? ((params.resolution ?? \"1k\") == \"2k\" ? ((params.length ?? \"medium\") == \"long\" ? 0.862 : (params.length ?? \"medium\") == \"short\" ? 0.282 : 0.549) : ((params.length ?? \"medium\") == \"long\" ? 0.784 : (params.length ?? \"medium\") == \"short\" ? 0.235 : 0.47)) : ((params.resolution ?? \"1k\") == \"2k\" ? 0.596 : 0.549)) + (len(params.images ?? []) + ((params.style_image ?? \"\") != \"\" ? 1 : 0) + ((params.subject_image ?? \"\") != \"\" ? 1 : 0)) * 0.003",
+    "formula": "((params.skill ?? \"webpage\") == \"ecommerce\" ? ((params.resolution ?? \"1K\") == \"2K\" ? ((params.length ?? \"medium\") == \"long\" ? 0.862 : (params.length ?? \"medium\") == \"short\" ? 0.282 : 0.549) : ((params.length ?? \"medium\") == \"long\" ? 0.784 : (params.length ?? \"medium\") == \"short\" ? 0.235 : 0.47)) : ((params.resolution ?? \"1K\") == \"2K\" ? 0.596 : 0.549)) + (len(params.images ?? []) + ((params.style_image ?? \"\") != \"\" ? 1 : 0) + ((params.subject_image ?? \"\") != \"\" ? 1 : 0)) * 0.003",
     "formula_variables": [
       "params.images",
       "params.length",
@@ -159,7 +159,7 @@
       {
         "params": {
           "length": "short",
-          "resolution": "1k",
+          "resolution": "1K",
           "skill": "webpage"
         },
         "usd": 0.549
@@ -167,7 +167,7 @@
       {
         "params": {
           "length": "short",
-          "resolution": "1k",
+          "resolution": "1K",
           "skill": "ecommerce"
         },
         "usd": 0.235
@@ -175,7 +175,7 @@
       {
         "params": {
           "length": "short",
-          "resolution": "2k",
+          "resolution": "2K",
           "skill": "webpage"
         },
         "usd": 0.596
@@ -183,7 +183,7 @@
       {
         "params": {
           "length": "short",
-          "resolution": "2k",
+          "resolution": "2K",
           "skill": "ecommerce"
         },
         "usd": 0.282
@@ -191,7 +191,7 @@
       {
         "params": {
           "length": "medium",
-          "resolution": "1k",
+          "resolution": "1K",
           "skill": "webpage"
         },
         "usd": 0.549
@@ -199,7 +199,7 @@
       {
         "params": {
           "length": "medium",
-          "resolution": "1k",
+          "resolution": "1K",
           "skill": "ecommerce"
         },
         "usd": 0.47
@@ -207,7 +207,7 @@
       {
         "params": {
           "length": "medium",
-          "resolution": "2k",
+          "resolution": "2K",
           "skill": "webpage"
         },
         "usd": 0.596
@@ -215,7 +215,7 @@
       {
         "params": {
           "length": "medium",
-          "resolution": "2k",
+          "resolution": "2K",
           "skill": "ecommerce"
         },
         "usd": 0.549
@@ -223,7 +223,7 @@
       {
         "params": {
           "length": "long",
-          "resolution": "1k",
+          "resolution": "1K",
           "skill": "webpage"
         },
         "usd": 0.549
@@ -231,7 +231,7 @@
       {
         "params": {
           "length": "long",
-          "resolution": "1k",
+          "resolution": "1K",
           "skill": "ecommerce"
         },
         "usd": 0.784
@@ -239,7 +239,7 @@
       {
         "params": {
           "length": "long",
-          "resolution": "2k",
+          "resolution": "2K",
           "skill": "webpage"
         },
         "usd": 0.596
@@ -247,7 +247,7 @@
       {
         "params": {
           "length": "long",
-          "resolution": "2k",
+          "resolution": "2K",
           "skill": "ecommerce"
         },
         "usd": 0.862
@@ -282,7 +282,7 @@
       ]
     }
   ],
-  "readme": "# Kling Image V4 Long Image\nKling Image V4 Long Image designs one complete ultra-tall image: an ecommerce product detail page built from 1–3 product photos, or a full webpage visual.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Describe the page. Refer to product images as `@Image1`, … |\n| `skill` | `webpage` / `ecommerce` | `webpage` | `ecommerce` requires `images`. |\n| `images` | image URL[] | — | ecommerce only: 1–3 product images. |\n| `style_image` | image URL | — | webpage only: visual and layout style reference. |\n| `subject_image` | image URL | — | webpage only: subject to design around. |\n| `length` | `short` / `medium` / `long` | `medium` | ecommerce only: about 2–5, 6–10 or 11–18 sections. |\n| `resolution` | `1k` / `2k` | `1k` | Output resolution. |\n## Billing\nPer long image, plus $0.003 per input image.\n| Request | 1K | 2K |\n|---|---|---|\n| webpage | $0.549 | $0.596 |\n| ecommerce, short | $0.235 | $0.282 |\n| ecommerce, medium | $0.47 | $0.549 |\n| ecommerce, long | $0.784 | $0.862 |\nFailed runs are not charged.\n## Prompting\n- For ecommerce, list only real product facts; the model builds the key visual, selling points and usage scenes.\n## Also on SandBase\nOther Kling Image V4 endpoints: `kwaivgi/kling-image/v4`, `kwaivgi/kling-image/v4/edit`, `kwaivgi/kling-image/v4/long-image`.",
+  "readme": "# Kling Image V4 Long Image\nKling Image V4 Long Image designs one complete ultra-tall image: an ecommerce product detail page built from 1–3 product photos, or a full webpage visual.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Describe the page. Refer to product images as `@Image1`, … |\n| `skill` | `webpage` / `ecommerce` | `webpage` | `ecommerce` requires `images`. |\n| `images` | image URL[] | — | ecommerce only: 1–3 product images. |\n| `style_image` | image URL | — | webpage only: visual and layout style reference. |\n| `subject_image` | image URL | — | webpage only: subject to design around. |\n| `length` | `short` / `medium` / `long` | `medium` | ecommerce only: about 2–5, 6–10 or 11–18 sections. |\n| `resolution` | `1K` / `2K` | `1K` | Output resolution. |\n## Billing\nPer long image, plus $0.003 per input image.\n| Request | 1K | 2K |\n|---|---|---|\n| webpage | $0.549 | $0.596 |\n| ecommerce, short | $0.235 | $0.282 |\n| ecommerce, medium | $0.47 | $0.549 |\n| ecommerce, long | $0.784 | $0.862 |\nFailed runs are not charged.\n## Prompting\n- For ecommerce, list only real product facts; the model builds the key visual, selling points and usage scenes.\n## Also on SandBase\nOther Kling Image V4 endpoints: `kwaivgi/kling-image/v4`, `kwaivgi/kling-image/v4/edit`, `kwaivgi/kling-image/v4/long-image`.",
   "cover_url": "https://static.sandbase.ai/covers/kwaivgi/kling-image/v4/long-image/cover-v9-62ad4d43b9.jpg",
   "page_url": "https://www.sandbase.ai/model/kwaivgi/kling-image/v4/long-image",
   "published_at": "2026-11-18T00:00:00Z",

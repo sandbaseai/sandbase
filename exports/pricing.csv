@@ -151,6 +151,7 @@ alibaba/qwen3.8-max,llm,Alibaba,per_token,,2,6,,,,sync,POST /v1/chat/completions
 alibaba/qwen3.8-max-0902,llm,Alibaba,per_token,,2,6,,,,sync,POST /v1/chat/completions
 alibaba/qwen3.8-max-prime,llm,Alibaba,per_token,,4,12,,,,sync,POST /v1/chat/completions
 alibaba/qwen3.8-omni-flash,llm,Alibaba,per_token,,0.15,0.47,,,,sync,POST /v1/chat/completions
+alibaba/qwen4-35b-a3b,llm,Alibaba,per_token,,0.06,0.36,,,,sync,POST /v1/chat/completions
 alibaba/qwen4-max,llm,Alibaba,per_token,,1.5,4.5,,,,sync,POST /v1/chat/completions
 alibaba/search,api,Alibaba.com,usage_based,,,,0.00231,0.00231,,sync,POST /v1/run
 alibaba/text-embedding-v4,embedding,Alibaba,per_token,,0.1,0,,,,sync,POST /v1/embeddings
@@ -420,7 +421,7 @@ bytedance/seed-audio/1.5/video-dubbing,audio,Bytedance,formula,,,,0.6,0.6,,async
 bytedance/seed-audio/1.5/video-translation,video,Bytedance,formula,,,,0.9,0.9,,async,POST /v1/run
 bytedance/seed-speech/tts/2.0,audio,Bytedance,formula,,,,0.045,0.045,,async,POST /v1/run
 bytedance/seed-tts/3.0,audio,Bytedance,formula,,,,0.0011,0.0011,,async,POST /v1/run
-bytedance/seed3d/3.0/image-to-3d,image,Bytedance,formula,,,,0.41,4.05,,async,POST /v1/run
+bytedance/seed3d/3.0/image-to-3d,image,Bytedance,formula,,,,0.168,2.616,,async,POST /v1/run
 bytedance/seed3d/3.0/texture,image,Bytedance,formula,,,,0.288,0.432,,async,POST /v1/run
 bytedance/seedance/2.0/fast/image-to-video,video,Bytedance,formula,,,,0.4,1.6,,async,POST /v1/run
 bytedance/seedance/2.0/fast/reference-to-video,video,Bytedance,formula,,,,1,1,,async,POST /v1/run
@@ -1585,7 +1586,7 @@ google/nano-banana-3,image,Google,formula,,,,0.0336,0.3542,,async,POST /v1/run
 google/nano-banana-3/dense-perception,image,Google,formula,,,,0.0336,0.3402,,async,POST /v1/run
 google/nano-banana-3/edit,image,Google,formula,,,,0.0336,0.3542,,async,POST /v1/run
 google/nano-banana-3/segment,image,Google,formula,,,,0.0336,0.3402,,async,POST /v1/run
-google/nano-banana-3/upscale,image,Google,formula,,,,0.05,0.35,,async,POST /v1/run
+google/nano-banana-3/upscale,image,Google,formula,,,,0.0504,0.3402,,async,POST /v1/run
 google/nano-banana-pro,image,Google,formula,,,,0.134,0.24,,async,POST /v1/run
 google/nano-banana-pro/edit,image,Google,formula,,,,0.1362,0.2422,,async,POST /v1/run
 google/news,api,Google,per_call,0.01,,,,,,sync,POST /v1/run
@@ -2047,6 +2048,7 @@ lightricks/ltx-2.3-pro/text-to-video,video,Lightricks,formula,,,,0.48,3.2,,async
 lightricks/ltx-2.3-pro/video-extend,video,Lightricks,formula,,,,0.2,2,,async,POST /v1/run
 lightricks/ltx-2.5/audio-to-video/fast,video,Lightricks,formula,,,,2.6,2.6,,async,POST /v1/run
 lightricks/ltx-2.5/audio-to-video/pro,video,Lightricks,formula,,,,3.4,3.4,,async,POST /v1/run
+lightricks/ltx-2.5/layout-to-render,video,Lightricks,formula,,,,1,1,,async,POST /v1/run
 lightricks/ltx-2.5/upscale,video,Lightricks,formula,,,,0.4,0.4,,async,POST /v1/run
 linkedin/ad,api,LinkedIn,usage_based,,,,0.0012,0.0012,,sync,POST /v1/run
 linkedin/ads,api,LinkedIn,usage_based,,,,0.0331,0.0331,,sync,POST /v1/run
@@ -2212,7 +2214,7 @@ midjourney/midjourney-v8.2/upload-paint,image,Midjourney,formula,,,,0.133,0.133,
 midjourney/midjourney-v8.2/variation,image,Midjourney,formula,,,,0.133,0.133,,async,POST /v1/run
 minimax/h3-image,image,MiniMax,formula,,,,0.023,0.07,,async,POST /v1/run
 minimax/h3-image-highspeed,image,MiniMax,formula,,,,0.039,0.13,,async,POST /v1/run
-minimax/h3-image-highspeed/edit,image,MiniMax,formula,,,,0.039,0.13,,async,POST /v1/run
+minimax/h3-image-highspeed/edit,image,MiniMax,formula,,,,0.051,0.142,,async,POST /v1/run
 minimax/h3-image/edit,image,MiniMax,formula,,,,0.029,0.076,,async,POST /v1/run
 minimax/h3-max-turbo/image-to-video,video,MiniMax,formula,,,,0.125,1.2,,async,POST /v1/run
 minimax/h3-max-turbo/text-to-video,video,MiniMax,formula,,,,0.125,1.2,,async,POST /v1/run
@@ -2590,6 +2592,7 @@ pixverse/v6/max/text-to-video,video,PixVerse,formula,,,,0.054,3.78,,async,POST /
 pixverse/v6/text-to-video,video,PixVerse,formula,,,,0.025,1.725,,async,POST /v1/run
 pixverse/v6/transition,video,PixVerse,formula,,,,0.025,1.725,,async,POST /v1/run
 pixverse/v7/image-to-video,video,PixVerse,formula,,,,0.10656,15.984,,async,POST /v1/run
+pixverse/v7/reference-to-video,video,PixVerse,formula,,,,0.3552,0.3552,,async,POST /v1/run
 pixverse/v7/text-to-video,video,PixVerse,formula,,,,0.10656,15.984,,async,POST /v1/run
 polymarket/activity,api,Polymarket,per_call,0.012,,,,,,sync,POST /v1/run
 polymarket/book,api,Polymarket,per_call,0.012,,,,,,sync,POST /v1/run
@@ -3251,6 +3254,7 @@ tmdb/get-season,api,TMDB,formula,,,,0.01,0.01,,sync,POST /v1/run
 tmdb/get-title,api,TMDB,formula,,,,0.01,0.01,,sync,POST /v1/run
 tmdb/get-watch-providers,api,TMDB,formula,,,,0.01,0.01,,sync,POST /v1/run
 tmdb/search,api,TMDB,formula,,,,0.01,0.01,,sync,POST /v1/run
+topaz/bit-depth/video,video,Topaz Labs,formula,,,,1.2,1.2,,async,POST /v1/run
 topaz/upscale/image,image,Topaz Labs,formula,,,,0.08,0.08,,async,POST /v1/run
 topaz/upscale/video,video,Topaz Labs,formula,,,,0.1,0.1,,async,POST /v1/run
 toutiao/app/article-info,api,Toutiao,per_call,0.001,,,,,,sync,POST /v1/run

@@ -122,6 +122,14 @@ model_list:
     model_info:
       input_cost_per_token: 1.5e-07
       output_cost_per_token: 4.7e-07
+  - model_name: alibaba/qwen4-35b-a3b
+    litellm_params:
+      model: openai/alibaba/qwen4-35b-a3b
+      api_base: https://api.sandbase.ai/v1
+      api_key: os.environ/SANDBASE_API_KEY
+    model_info:
+      input_cost_per_token: 6e-08
+      output_cost_per_token: 3.6e-07
   - model_name: alibaba/qwen4-max
     litellm_params:
       model: openai/alibaba/qwen4-max

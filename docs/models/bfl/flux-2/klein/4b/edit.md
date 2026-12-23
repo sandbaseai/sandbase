@@ -62,11 +62,11 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 | name | type | required | description |
 |---|---|---|---|
 | `seed` | integer |  | The seed to use for the generation. If not provided, a random seed will be used.  |
+| `steps` | integer |  | The number of inference steps to perform. default `4`; range 4–8 |
 | `images` | array |  | The URLs of the images for editing. A maximum of 4 images are allowed.  |
 | `prompt` | string | yes | The prompt to edit the image.  |
 | `aspect_ratio` | string |  | The aspect ratio of the generated image. one of: `21:9`, `16:9`, `3:2`, `4:3`, `5:4`, `1:1`, `4:5`, `3:4`, `2:3`, `9:16` |
 | `output_format` | string |  | The format of the generated image. one of: `jpeg`, `png`; default `"png"` |
-| `num_inference_steps` | integer |  | The number of inference steps to perform. default `4`; range 4–8 |
 
 ## Details
 
@@ -78,7 +78,7 @@ FLUX.2 [klein] 4B, the smallest FLUX.2 model, built for speed. Edit or combine i
 |---|---|---|---|
 | `prompt` | string, required | — | Text instruction. |
 | `images` | image URL[] | — | Images to edit or combine, Image 1, Image 2, … |
-| `num_inference_steps` | integer 4–8 | 4 | More steps add detail and time. |
+| `steps` | integer 4–8 | 4 | More steps add detail and time. |
 | `output_format` | `jpeg` / `png` | `png` | Output file format. |
 | `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output shape. |
 | `seed` | integer | random | Fix it to compare prompt changes. |

@@ -30,6 +30,14 @@
         "title": "Seed",
         "description": "\n        The same seed and the same prompt given to the same version of the model\n        will output the same image every time.\n    "
       },
+      "steps": {
+        "type": "integer",
+        "title": "Steps",
+        "default": 4,
+        "maximum": 12,
+        "minimum": 1,
+        "description": "The number of inference steps to perform."
+      },
       "prompt": {
         "type": "string",
         "title": "Prompt",
@@ -37,6 +45,14 @@
           "Extreme close-up of a single tiger eye, direct frontal view. Detailed iris and pupil. Sharp focus on eye texture and color. Natural lighting to capture authentic eye shine and depth. The word \"FLUX\" is painted over it in big, white brush strokes with visible texture."
         ],
         "description": "The prompt to generate an image from."
+      },
+      "cfg_scale": {
+        "type": "number",
+        "title": "Guidance scale (CFG)",
+        "default": 3.5,
+        "maximum": 20,
+        "minimum": 1,
+        "description": "\n        The CFG (Classifier Free Guidance) scale is a measure of how close you want\n        the model to stick to your prompt when looking for a related image to show you.\n    "
       },
       "aspect_ratio": {
         "enum": [
@@ -65,22 +81,6 @@
         "title": "Output Format",
         "default": "jpeg",
         "description": "The format of the generated image."
-      },
-      "guidance_scale": {
-        "type": "number",
-        "title": "Guidance scale (CFG)",
-        "default": 3.5,
-        "maximum": 20,
-        "minimum": 1,
-        "description": "\n        The CFG (Classifier Free Guidance) scale is a measure of how close you want\n        the model to stick to your prompt when looking for a related image to show you.\n    "
-      },
-      "num_inference_steps": {
-        "type": "integer",
-        "title": "Num Inference Steps",
-        "default": 4,
-        "maximum": 12,
-        "minimum": 1,
-        "description": "The number of inference steps to perform."
       }
     }
   },
@@ -143,36 +143,7 @@
     "model": "per_call",
     "per_call": 0.003
   },
-  "examples": [
-    {
-      "input": {
-        "aspect_ratio": "1:1",
-        "num_inference_steps": 1,
-        "output_format": "jpeg",
-        "prompt": "A simple blue circle centered on a white background. QA test.",
-        "seed": 20261006
-      },
-      "output": [
-        {
-          "url": "https://static.sandbase.ai/examples/2bb648d2-b3fe-4fd9-ac9e-353707e8f7b5/output/a45e26b1-ee6b-4418-bbc0-0fa60c50fff4.jpg"
-        }
-      ],
-      "default": true
-    },
-    {
-      "input": {
-        "aspect_ratio": "1:1",
-        "num_inference_steps": 4,
-        "prompt": "Overhead food photo of Korean bibimbap in a sizzling black stone pot: rice topped with spinach, bean sprouts, julienned carrots, shiitake, gochujang and a sunny-side egg, sesame seeds, on a slate table"
-      },
-      "output": [
-        {
-          "url": "https://static.sandbase.ai/examples/0f100874-410c-4dc6-a841-a59ce540101d/output/6371e8bc-9809-4d33-b7bb-3dd85476261a.jpg"
-        }
-      ]
-    }
-  ],
-  "readme": "# Flux 1 Schnell\n\nFLUX.1 [schnell] generates an image in 1–4 steps, the cheapest FLUX option for quick drafts.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | `16:9` | Output shape. |\n| `guidance_scale` | number 1–20 | 3.5 | How strictly to follow the prompt. |\n| `num_inference_steps` | integer 1–12 | 4 | More steps add detail and time. |\n| `output_format` | `jpeg` / `png` | `jpeg` | Output file format. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.003 per image.\n\n| Request | Price |\n|---|---|\n| One image | $0.003 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Keep prompts short and concrete.\n\n## Limits\n\n- One image per request.\n\n## Also on SandBase\n\nRelated: `bfl/flux-2/klein/4b` (newer, fast).\n",
+  "readme": "# Flux 1 Schnell\n\nFLUX.1 [schnell] generates an image in 1–4 steps, the cheapest FLUX option for quick drafts.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | `16:9` | Output shape. |\n| `cfg_scale` | number 1–20 | 3.5 | How strictly to follow the prompt. |\n| `steps` | integer 1–12 | 4 | More steps add detail and time. |\n| `output_format` | `jpeg` / `png` | `jpeg` | Output file format. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.003 per image.\n\n| Request | Price |\n|---|---|\n| One image | $0.003 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Keep prompts short and concrete.\n\n## Limits\n\n- One image per request.\n\n## Also on SandBase\n\nRelated: `bfl/flux-2/klein/4b` (newer, fast).\n",
   "cover_url": "https://static.sandbase.ai/covers/bfl/flux-1/schnell/cover-v9-fb9b918ea9.jpg",
   "page_url": "https://www.sandbase.ai/model/bfl/flux-1/schnell",
   "published_at": "2024-11-25T00:00:00Z",

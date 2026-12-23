@@ -62,12 +62,12 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 | name | type | required | description |
 |---|---|---|---|
 | `seed` | integer |  | The seed to use for the generation. If not provided, a random seed will be used.  |
+| `steps` | integer |  | The number of inference steps to perform. default `28`; range 4–50 |
 | `images` | array |  | The URLs of the images for editing. A maximum of 4 images are allowed, if more are provided, only the first 4 will be used.  |
 | `prompt` | string | yes | The prompt to edit the image.  |
+| `cfg_scale` | number |  | Guidance Scale is a measure of how close you want the model to stick to your prompt when looking for a related image to show you. default `2.5`; range 0–20 |
 | `aspect_ratio` | string |  | The aspect ratio of the generated image. one of: `21:9`, `16:9`, `3:2`, `4:3`, `5:4`, `1:1`, `4:5`, `3:4`, `2:3`, `9:16` |
 | `output_format` | string |  | The format of the generated image. one of: `jpeg`, `png`; default `"png"` |
-| `guidance_scale` | number |  | Guidance Scale is a measure of how close you want the model to stick to your prompt when looking for a related image to show you. default `2.5`; range 0–20 |
-| `num_inference_steps` | integer |  | The number of inference steps to perform. default `28`; range 4–50 |
 
 ## Details
 
@@ -79,8 +79,8 @@ FLUX.2 [dev], the open-weights 32B FLUX.2 model. Edit or combine images with an 
 |---|---|---|---|
 | `prompt` | string, required | — | Text instruction. |
 | `images` | image URL[] | — | Images to edit or combine, Image 1, Image 2, … |
-| `guidance_scale` | number 0–20 | 2.5 | How strictly to follow the prompt. |
-| `num_inference_steps` | integer 4–50 | 28 | More steps add detail and time. |
+| `cfg_scale` | number 0–20 | 2.5 | How strictly to follow the prompt. |
+| `steps` | integer 4–50 | 28 | More steps add detail and time. |
 | `output_format` | `jpeg` / `png` | `png` | Output file format. |
 | `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output shape. |
 | `seed` | integer | random | Fix it to compare prompt changes. |

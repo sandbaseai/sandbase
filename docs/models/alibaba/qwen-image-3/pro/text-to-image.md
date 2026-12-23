@@ -12,12 +12,12 @@ Qwen Image 3 Pro by Alibaba - the highest-fidelity Qwen Image 3 tier for photore
 
 | parameters | USD |
 |---|---|
-| num_images=1, resolution="1k" | 0.04 |
-| num_images=1, resolution="2k" | 0.075 |
-| num_images=6, resolution="1k" | 0.24 |
-| num_images=6, resolution="2k" | 0.45 |
+| num_images=1, resolution="1K" | 0.04 |
+| num_images=1, resolution="2K" | 0.075 |
+| num_images=6, resolution="1K" | 0.24 |
+| num_images=6, resolution="2K" | 0.45 |
 
-Formula: `(params.num_images ?? 1) * ((params.resolution ?? "1k") == "2k" ? 0.075 : 0.04)`
+Formula: `(params.num_images ?? 1) * ((params.resolution ?? "1K") == "2K" ? 0.075 : 0.04)`
 
 ## Call it
 
@@ -28,7 +28,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "alibaba/qwen-image-3/pro/text-to-image", "prompt": "A cute baby koala holding a card that says \"Qwen Image 3\" while on a water slide"}'
+  -d '{"model": "alibaba/qwen-image-3/pro/text-to-image", "output_format": "png", "prompt": "A clean editorial infographic poster titled \"How Coffee Travels\". Five numbered steps run left to right with small flat illustrations and short English labels: \"1 Harvest\", \"2 Wash & Dry\", \"3 Roast\", \"4 Grind\", \"5 Brew\". Under each label one short caption line. Warm cream background, deep brown and teal accents, generous margins, crisp legible typography.", "resolution": "2K"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -36,7 +36,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('alibaba/qwen-image-3/pro/text-to-image', {'prompt': 'A cute baby koala holding a card that says "Qwen Image 3" while on a water slide'})
+result = SandBase().run('alibaba/qwen-image-3/pro/text-to-image', {'output_format': 'png', 'prompt': 'A clean editorial infographic poster titled "How Coffee Travels". Five numbered steps run left to right with small flat illustrations and short English labels: "1 Harvest", "2 Wash & Dry", "3 Roast", "4 Grind", "5 Brew". Under each label one short caption line. Warm cream background, deep brown and teal accents, generous margins, crisp legible typography.', 'resolution': '2K'})
 print(result["outputs"])
 ```
 
@@ -46,7 +46,9 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("alibaba/qwen-image-3/pro/text-to-image", {
-  "prompt": "A cute baby koala holding a card that says \"Qwen Image 3\" while on a water slide"
+  "output_format": "png",
+  "prompt": "A clean editorial infographic poster titled \"How Coffee Travels\". Five numbered steps run left to right with small flat illustrations and short English labels: \"1 Harvest\", \"2 Wash & Dry\", \"3 Roast\", \"4 Grind\", \"5 Brew\". Under each label one short caption line. Warm cream background, deep brown and teal accents, generous margins, crisp legible typography.",
+  "resolution": "2K"
 });
 console.log(result.outputs);
 ```
@@ -56,7 +58,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "alibaba/qwen-image-3/pro/text-to-image", sandbase.Params{
-	"prompt": "A cute baby koala holding a card that says \"Qwen Image 3\" while on a water slide",
+	"output_format": "png",
+	"prompt": "A clean editorial infographic poster titled \"How Coffee Travels\". Five numbered steps run left to right with small flat illustrations and short English labels: \"1 Harvest\", \"2 Wash & Dry\", \"3 Roast\", \"4 Grind\", \"5 Brew\". Under each label one short caption line. Warm cream background, deep brown and teal accents, generous margins, crisp legible typography.",
+	"resolution": "2K",
 })
 ```
 
@@ -73,7 +77,7 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 | `seed` | integer |  | Random seed for reproducibility (0-2147483647).  |
 | `prompt` | string | yes | Text prompt describing the desired image. Supports Chinese and English. Max 5000 characters.  |
 | `num_images` | integer |  |  default `1`; range 1–6 |
-| `resolution` | string |  | Output resolution tier. one of: `1k`, `2k`; default `"1k"` |
+| `resolution` | string |  | Output resolution tier. one of: `1K`, `2K`; default `"1K"` |
 | `output_format` | string |  | The format of the generated image. one of: `jpeg`, `png`; default `"png"` |
 
 ## Details
@@ -88,7 +92,7 @@ Qwen Image 3 (Pro) generates photorealistic images and dense layouts such as pos
 | `output_format` | `jpeg` / `png` | `png` | Output file format. |
 | `seed` | integer | random | Fix it to compare prompt changes. |
 | `num_images` | integer 1–6 | 1 | Images to generate (1–6); each is billed. |
-| `resolution` | `1k` / `2k` | `1k` | Sets the per-image rate. |
+| `resolution` | `1K` / `2K` | `1K` | Sets the per-image rate. |
 
 ### Billing
 

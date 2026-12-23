@@ -1,0 +1,47 @@
+{
+  "name": "alibaba/qwen4-35b-a3b",
+  "display_name": "Qwen: Qwen4-35B-A3B",
+  "type": "llm",
+  "vendor": "Alibaba",
+  "vendor_slug": "alibaba",
+  "description": "Qwen4 35B A3B is the first open-weight model of Alibaba's Qwen4 generation, released in December 2026 on the same architecture as Qwen4 Max. It is a sparse Mixture-of-Experts model that activates about 3 billion of its 35 billion parameters, combining linear and sparse attention for a native 1M-token context. It takes text, images and video, supports thinking, tool calling and structured outputs, and is aimed at coding, tool-driven agents and long-running knowledge work at low cost.",
+  "tags": [
+    "chat",
+    "vision",
+    "reasoning",
+    "structured_output",
+    "function_calling"
+  ],
+  "capabilities": [
+    "chat",
+    "vision",
+    "reasoning",
+    "structured_output",
+    "function_calling"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "chat_completions": "POST /v1/chat/completions",
+    "responses": "POST /v1/responses",
+    "messages": "POST /v1/messages"
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_token",
+    "per_million_tokens": {
+      "input": 0.06,
+      "output": 0.36,
+      "cache_read_multiplier": 0.05,
+      "cache_write_multiplier": 1.25
+    }
+  },
+  "readme": "Qwen4-35B-A3B is the first open-weight model in Alibaba's Qwen4 series, released on December 4, 2026. It is built on the same architecture and training techniques as Qwen4-Max, scaled down to a sparse Mixture-of-Experts model with 3B active parameters, and is served by Alibaba as `qwen4-35b-a3b`.\n## Model specs\n| Spec | Value |\n|---|---|\n| Developer | Alibaba (Qwen team) |\n| Released | December 4, 2026 |\n| Parameters / architecture | Mixture-of-Experts, 35B total, 3B active per token; hybrid Gated DeltaNet linear attention and Qwen Sparse Attention |\n| Input | Text, images, video |\n| Output | Text |\n| Context window | 1,000,000 tokens |\n| Max output | 131,072 tokens per request (`max_tokens`) |\n| Open weights | [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) |\n| Vendor model ID | `qwen4-35b-a3b` |\n## Key capabilities\nThese points come from the Qwen team's model card.\n- **Long context at low cost.** The hybrid linear and sparse attention design gives a native 1M-token context with a much smaller cache footprint.\n- **Long-horizon agentic work.** Qwen says the Qwen4 series was trained for sustained, multi-step work tasks and visual or creative coding such as frontend and game development.\n- **Token efficiency.** Qwen reports fewer interaction rounds per task and more concise thinking at every effort level.\n- **Native vision.** It accepts images and video alongside text and returns text.\n## When to use it\n- High-volume coding, tool-calling and agent workloads where cost matters more than peak quality.\n- Long-document and long-context tasks up to 1M tokens.\n- For the strongest Qwen4 model, use [Qwen4 Max](/models/alibaba/qwen4-max).\n## Call it\nThe model works on Chat Completions (`/v1/chat/completions`).\n```python\nfrom openai import OpenAI\nclient = OpenAI(base_url=\"https://api.sandbase.ai/v1\", api_key=\"$SANDBASE_API_KEY\")\nresp = client.chat.completions.create(\n    model=\"alibaba/qwen4-35b-a3b\",\n    messages=[{\"role\": \"user\", \"content\": \"Write a Python function that merges overlapping intervals, with three test cases.\"}],\n    max_tokens=1024,\n)\nprint(resp.choices[0].message.content)\n```\nLeave room in `max_tokens` for reasoning tokens.\n## What works on SandBase\nChecked with real calls through SandBase on December 23, 2026.\n| Feature | Works | Notes |\n|---|---|---|\n| Streaming | Yes | `stream: true`, with `usage` in the last chunk when `stream_options.include_usage` is set. |\n| Tool calling | Yes | `tools` and `tool_choice`; returns `tool_calls`. |\n| Structured output | Yes | `response_format: {\"type\": \"json_schema\", …}` with `strict: true` returned valid JSON. |\n| Image input | Yes | `image_url` parts with an https URL. |\n| Reasoning | Yes | `reasoning_effort` changes the depth: a short logic puzzle used 29 reasoning tokens at `low` and 153 at `high`. |\n## Example response\nReal response to \"A team of 5 engineers must migrate 40 services; each engineer migrates 2 services per week and every 10 migrated services need 1 extra week of joint testing. In 3 sentences, estimate the total weeks and show the arithmetic.\" through Chat Completions, trimmed.\n```json\n{\n  \"id\": \"00978c58-dbf…\",\n  \"object\": \"chat.completion\",\n  \"model\": \"alibaba/qwen4-35b-a3b\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"finish_reason\": \"stop\",\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"Migration work takes 4 weeks, since 5 engineers × 2 services/week = 10 services per week and 40 services ÷ 10 per week = 4 weeks. Joint testing adds 4 more weeks,…\"\n      }\n    }\n  ],\n  \"usage\": {\n    \"completion_tokens\": 344,\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 246\n    },\n    \"prompt_tokens\": 74,\n    \"prompt_tokens_details\": {\n      \"cache_write_tokens\": 0,\n      \"cached_tokens\": 0\n    },\n    \"total_tokens\": 418\n  }\n}\n```\n## Pricing\n| Tokens | Price per 1M |\n|---|---|\n| Input | $0.06 |\n| Output | $0.36 |\n| Cached input (read) | $0.003 |\n| Cache write, 5-minute | $0.075 |\nReasoning tokens are part of the output count and are billed at the output price.\n## Related models\n- [Qwen4 Max](/models/alibaba/qwen4-max): the Qwen4 flagship on the same architecture\n- [Qwen3.5 35B A3B](/models/alibaba/qwen3.5-35b-a3b): the previous open-weight model at this size",
+  "cover_url": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=https://www.alibabacloud.com&size=256",
+  "page_url": "https://www.sandbase.ai/model/alibaba/qwen4-35b-a3b",
+  "published_at": "2026-12-04T00:00:00Z",
+  "created_at": "2026-12-23T11:05:21.58Z",
+  "context_length": 1000000
+}

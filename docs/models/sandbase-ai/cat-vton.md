@@ -58,12 +58,12 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 | name | type | required | description |
 |---|---|---|---|
 | `seed` | integer |  | The same seed and the same input given to the same version of the model will output the same image every time.  |
+| `steps` | integer |  | The number of inference steps to perform. default `30`; range 1–50 |
+| `cfg_scale` | number |  | The CFG (Classifier Free Guidance) scale is a measure of how close you want the model to stick to your prompt when looking for a related image to show you. default `2.5`; range 0–20 |
 | `cloth_type` | string |  | Type of the Cloth to be tried on. Options: upper: Upper body cloth lower: Lower body cloth overall: Full body cloth inner: Inner cloth, like T-shirt inside a jacket outer: Outer cloth, like a jacket over a T-shirt one of: `upper`, `lower`, `overall`, `inner`, `outer` |
 | `aspect_ratio` | string |  | The aspect ratio of the generated image. one of: `21:9`, `16:9`, `3:2`, `4:3`, `5:4`, `1:1`, `4:5`, `3:4`, `2:3`, `9:16` |
-| `guidance_scale` | number |  | The CFG (Classifier Free Guidance) scale is a measure of how close you want the model to stick to your prompt when looking for a related image to show you. default `2.5`; range 0–20 |
 | `human_image_url` | string |  | Url for the human image.  |
 | `garment_image_url` | string |  | Url to the garment image.  |
-| `num_inference_steps` | integer |  | The number of inference steps to perform. default `30`; range 1–50 |
 
 ## Details
 
@@ -74,8 +74,8 @@ CatVTON virtual try-on: dress the person in `human_image_url` with the garment i
 | Field | Type | Default | Notes |
 |---|---|---|---|
 | `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | — | Output frame shape. |
-| `guidance_scale` | number 0–20 | 2.5 | How strictly to follow the garment. |
-| `num_inference_steps` | integer 1–50 | 30 | More steps add detail and time. |
+| `cfg_scale` | number 0–20 | 2.5 | How strictly to follow the garment. |
+| `steps` | integer 1–50 | 30 | More steps add detail and time. |
 | `seed` | integer | random | Fix it to compare prompt changes. |
 | `cloth_type` | `upper` / `lower` / `overall` / `inner` / `outer` | — | Which body area the garment covers. |
 | `garment_image_url` | image URL | — | Photo of the garment. |

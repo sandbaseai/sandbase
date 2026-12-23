@@ -50,14 +50,14 @@
       },
       "resolution": {
         "enum": [
-          "480p",
-          "768p",
-          "1080p"
+          "480P",
+          "768P",
+          "1080P"
         ],
         "type": "string",
         "title": "Resolution",
-        "default": "768p",
-        "description": "The native generation resolution, or 1080p latent refinement from a native 768p source."
+        "default": "768P",
+        "description": "The native generation resolution, or 1080P latent refinement from a native 768P source."
       },
       "aspect_ratio": {
         "enum": [
@@ -149,7 +149,7 @@
   "pricing": {
     "currency": "USD",
     "model": "formula",
-    "formula": "(params.duration ?? 5) * ((params.resolution ?? \"768p\") == \"480p\" ? 0.025 : (params.resolution ?? \"768p\") == \"1080p\" ? 0.08 : 0.04)",
+    "formula": "(params.duration ?? 5) * ((params.resolution ?? \"768P\") == \"480P\" ? 0.025 : (params.resolution ?? \"768P\") == \"1080P\" ? 0.08 : 0.04)",
     "formula_variables": [
       "params.duration",
       "params.resolution"
@@ -159,48 +159,77 @@
       {
         "params": {
           "duration": 5,
-          "resolution": "480p"
+          "resolution": "480P"
         },
         "usd": 0.125
       },
       {
         "params": {
           "duration": 5,
-          "resolution": "768p"
+          "resolution": "768P"
         },
         "usd": 0.2
       },
       {
         "params": {
           "duration": 5,
-          "resolution": "1080p"
+          "resolution": "1080P"
         },
         "usd": 0.4
       },
       {
         "params": {
           "duration": 15,
-          "resolution": "480p"
+          "resolution": "480P"
         },
         "usd": 0.375
       },
       {
         "params": {
           "duration": 15,
-          "resolution": "768p"
+          "resolution": "768P"
         },
         "usd": 0.6
       },
       {
         "params": {
           "duration": 15,
-          "resolution": "1080p"
+          "resolution": "1080P"
         },
         "usd": 1.2
       }
     ]
   },
-  "readme": "# MiniMax H3 Max Turbo Text to Video\n\nMiniMax H3 Max Turbo, the fastest H3 tier, turns a prompt into a 5–15 second video with native audio.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 50,000 characters. |\n| `aspect_ratio` | `21:9` / `16:9` / `4:3` / `1:1` / `3:4` / `9:16` | `16:9` | Output frame shape. |\n| `resolution` | `480p` / `768p` / `1080p` | `768p` | Sets the per-second rate. |\n| `duration` | integer 5–15 | 5 | Output length in seconds. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n| `target_audio_url` | audio URL | — | Optional audio the clip should follow. |\n| `prompt_expansion_mode` | string | `balanced` | `balanced` rewrites the prompt lightly; `quality` expands it more for richer detail. |\n\n## Billing\n\nYou pay for new seconds: $0.025 at 480P, $0.04 at 768P, $0.08 at 1080P.\n\n| Output | 480P | 768P | 1080P |\n|---|---|---|---|\n| 5s (default) | $0.125 | $0.20 | $0.40 |\n| 10s | $0.25 | $0.40 | $0.80 |\n| 15s | $0.375 | $0.60 | $1.20 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe subject, action, camera, and sound in order.\n- Quote dialogue and name the speaker.\n\n## Also on SandBase\n\nOther H3 Max Turbo endpoints: `minimax/h3-max-turbo/image-to-video`, `minimax/h3-max-turbo/video-extend`, `minimax/h3-max/text-to-video` (H3 Max).\n",
+  "examples": [
+    {
+      "input": {
+        "duration": 5,
+        "prompt": "a paper boat drifting on a pond",
+        "resolution": "480P"
+      },
+      "output": [
+        {
+          "poster": "https://static.sandbase.ai/examples/posters/b5365784cae4d0e44149.jpg",
+          "url": "https://static.sandbase.ai/examples/ccd2c467-ec6a-4a3b-af35-ed8dad739f9a/output/82055aaa-bdc7-457e-991e-b85bf25ae4ce.mp4"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "9:16",
+        "duration": 5,
+        "prompt": "Early morning, the owner of a small vintage clothing shop pulls up a rattling metal shutter, flips the door sign to OPEN and wheels a rack of denim jackets onto the pavement, birds and distant traffic",
+        "resolution": "768P"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/fe726fcd-f7c7-4b1d-bf01-579535f3b92a/output/f52c80a9-ac4d-46cb-813a-886e32c05c4a.mp4"
+        }
+      ]
+    }
+  ],
+  "readme": "# MiniMax H3 Max Turbo Text to Video\n\nMiniMax H3 Max Turbo, the fastest H3 tier, turns a prompt into a 5–15 second video with native audio.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Up to 50,000 characters. |\n| `aspect_ratio` | `21:9` / `16:9` / `4:3` / `1:1` / `3:4` / `9:16` | `16:9` | Output frame shape. |\n| `resolution` | `480P` / `768P` / `1080P` | `768P` | Sets the per-second rate. |\n| `duration` | integer 5–15 | 5 | Output length in seconds. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n| `target_audio_url` | audio URL | — | Optional audio the clip should follow. |\n| `prompt_expansion_mode` | string | `balanced` | `balanced` rewrites the prompt lightly; `quality` expands it more for richer detail. |\n\n## Billing\n\nYou pay for new seconds: $0.025 at 480P, $0.04 at 768P, $0.08 at 1080P.\n\n| Output | 480P | 768P | 1080P |\n|---|---|---|---|\n| 5s (default) | $0.125 | $0.20 | $0.40 |\n| 10s | $0.25 | $0.40 | $0.80 |\n| 15s | $0.375 | $0.60 | $1.20 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Describe subject, action, camera, and sound in order.\n- Quote dialogue and name the speaker.\n\n## Also on SandBase\n\nOther H3 Max Turbo endpoints: `minimax/h3-max-turbo/image-to-video`, `minimax/h3-max-turbo/video-extend`, `minimax/h3-max/text-to-video` (H3 Max).\n",
   "cover_url": "https://static.sandbase.ai/covers/minimax/h3-max-turbo/text-to-video/cover-v9-41468bcc44.jpg",
   "page_url": "https://www.sandbase.ai/model/minimax/h3-max-turbo/text-to-video",
   "published_at": "2026-09-02T17:55:19.999Z",

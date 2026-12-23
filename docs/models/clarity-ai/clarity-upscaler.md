@@ -71,12 +71,12 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 |---|---|---|---|
 | `seed` | integer |  | The same seed and the same prompt given to the same version of Stable Diffusion will output the same image every time. range 0– |
 | `image` | string | yes | The URL of the image to upscale.  |
+| `steps` | integer |  | The number of inference steps to perform. default `18`; range 4–50 |
 | `prompt` | string | yes | The prompt to use for generating the image. Be as descriptive as possible for best results. default `"masterpiece, best quality, highres"` |
+| `cfg_scale` | number |  | The CFG (Classifier Free Guidance) scale is a measure of how close you want the model to stick to your prompt when looking for a related image to show you. default `4`; range 0–20 |
 | `creativity` | number |  | The creativity of the model. The higher the creativity, the more the model will deviate from the prompt. Refers to the denoise strength of the sampling. default `0.35`; range 0–1 |
 | `resemblance` | number |  | The resemblance of the upscaled image to the original image. The higher the resemblance, the more the model will try to keep the original image. Refers to the strength of the ControlNet. default `0.6`; range 0–1 |
-| `guidance_scale` | number |  | The CFG (Classifier Free Guidance) scale is a measure of how close you want the model to stick to your prompt when looking for a related image to show you. default `4`; range 0–20 |
 | `upscale_factor` | number |  | The upscale factor default `2`; range 1–4 |
-| `num_inference_steps` | integer |  | The number of inference steps to perform. default `18`; range 4–50 |
 
 ## Details
 
@@ -88,8 +88,8 @@ Clarity Upscaler enlarges an image up to 4× while adding detail; `creativity` a
 |---|---|---|---|
 | `prompt` | string, required | `masterpiece, best quality, highres` | Describe the content to guide added detail. |
 | `image` | image URL, required | — | Image to upscale. JPEG, PNG, or WebP URL. |
-| `guidance_scale` | number 0–20 | 4 | How strictly to follow the prompt. |
-| `num_inference_steps` | integer 4–50 | 18 | More steps add detail and time. |
+| `cfg_scale` | number 0–20 | 4 | How strictly to follow the prompt. |
+| `steps` | integer 4–50 | 18 | More steps add detail and time. |
 | `seed` | integer | random | Fix it to compare prompt changes. |
 | `upscale_factor` | number 1–4 | 2 | 1–4×. |
 | `resemblance` | number 0–1 | 0.6 | Higher stays closer to the input. |

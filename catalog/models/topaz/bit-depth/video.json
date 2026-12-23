@@ -1,0 +1,162 @@
+{
+  "name": "topaz/bit-depth/video",
+  "display_name": "Topaz Bit Depth Video",
+  "type": "video",
+  "vendor": "Topaz Labs",
+  "vendor_slug": "topaz",
+  "description": "Topaz Bit Depth converts 8-bit SDR video to 10-bit with Topaz Labs Hyperion 3, removing banding in gradients while keeping the source resolution and SDR (BT.709) color.",
+  "tags": [
+    "video-to-video"
+  ],
+  "capabilities": [
+    "video-to-video"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "video"
+    ],
+    "properties": {
+      "video": {
+        "type": "string",
+        "title": "Video",
+        "examples": [
+          "https://static.sandbase.ai/admin-assets/2026/12/f45ada96-d994-4a79-bbb9-121fc5f02857.mp4"
+        ],
+        "description": "URL of the 8-bit SDR video to convert to 10-bit. The output keeps the source resolution and frame rate."
+      },
+      "output_format": {
+        "enum": [
+          "mp4",
+          "prores"
+        ],
+        "type": "string",
+        "title": "Output Format",
+        "default": "mp4",
+        "description": "mp4 delivers 10-bit H.265 (Main 10, BT.709); prores delivers 10-bit ProRes 422 HQ in a .mov file."
+      },
+      "noise_strength": {
+        "type": "number",
+        "title": "Noise Reduction",
+        "default": 0,
+        "maximum": 1,
+        "minimum": 0,
+        "description": "How much noise and grain to remove, from 0 to 1."
+      },
+      "quant_strength": {
+        "type": "number",
+        "title": "Banding Reduction",
+        "default": 0.5,
+        "maximum": 1,
+        "minimum": 0,
+        "description": "How much banding to remove, from 0 to 1."
+      },
+      "max_value_increase": {
+        "type": "number",
+        "title": "Highlight Extension",
+        "default": 0,
+        "maximum": 1,
+        "minimum": 0,
+        "description": "How far to extend the brightest values beyond the SDR range, from 0 (off) to 1."
+      },
+      "min_value_decrease": {
+        "type": "number",
+        "title": "Shadow Extension",
+        "default": 0,
+        "maximum": 1,
+        "minimum": 0,
+        "description": "How far to extend the darkest values beyond the SDR range, from 0 (off) to 1."
+      },
+      "compression_strength": {
+        "type": "number",
+        "title": "Compression Artifact Reduction",
+        "default": 0.5,
+        "maximum": 1,
+        "minimum": 0,
+        "description": "How much compression artifacting to remove, from 0 to 1."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "examples": [
+                "https://static.sandbase.ai/admin-assets/2026/12/b089034f-1385-4944-8597-f5c11add46b4.mp4"
+              ],
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "Math.ceil(usage.duration ?? media_duration(params.video) ?? 300.0) * ((((usage.width ?? 1920.0) * (usage.height ?? 1080.0)) > 2073600.0) ? 0.52 : 0.24) * (Math.max((usage.fps ?? 30.0), 30.0) / 30.0)",
+    "formula_variables": [
+      "params.video",
+      "usage.duration",
+      "usage.fps",
+      "usage.height",
+      "usage.width"
+    ],
+    "reference_price": 1.2
+  },
+  "readme": "# Topaz Bit Depth Video\n\nTopaz Bit Depth converts 8-bit SDR video to 10-bit with Topaz Labs Hyperion 3, removing banding in gradients while keeping the source resolution, frame rate and SDR (BT.709) color.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `video` | video URL, required | — | 8-bit SDR source video. |\n| `output_format` | `mp4` / `prores` | `mp4` | `mp4`: 10-bit H.265. `prores`: 10-bit ProRes 422 HQ (.mov). |\n| `quant_strength` | number 0–1 | 0.5 | Banding reduction. |\n| `noise_strength` | number 0–1 | 0 | Noise and grain removal. |\n| `compression_strength` | number 0–1 | 0.5 | Compression artifact removal. |\n| `max_value_increase` | number 0–1 | 0 | Extend highlights beyond the SDR range. |\n| `min_value_decrease` | number 0–1 | 0 | Extend shadows beyond the SDR range. |\n\n## Billing\n\nYou pay per second of video, rounded up to a whole second. The rate depends on the source resolution and assumes 30 fps; sources above 30 fps cost proportionally more (60 fps costs twice as much).\n\n| Source | Per second | 5 s | 10 s | 60 s |\n|---|---|---|---|---|\n| up to 1080p | $0.24 | $1.20 | $2.40 | $14.40 |\n| above 1080p (2K / 4K) | $0.52 | $2.60 | $5.20 | $31.20 |\n\nCleanup and range settings and the output format add no charge. Failed runs are not charged.\n\n## Also on SandBase\n\nRelated: `topaz/upscale/video`.\n",
+  "page_url": "https://www.sandbase.ai/model/topaz/bit-depth/video",
+  "published_at": "2026-12-16T02:28:01.428Z",
+  "created_at": "2026-12-23T11:49:45.56Z"
+}

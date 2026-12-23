@@ -19,7 +19,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "bfl/flux-1/schnell", "aspect_ratio": "1:1", "num_inference_steps": 1, "output_format": "jpeg", "prompt": "A simple blue circle centered on a white background. QA test.", "seed": 20261006}'
+  -d '{"model": "bfl/flux-1/schnell", "prompt": "Extreme close-up of a single tiger eye, direct frontal view. Detailed iris and pupil. Sharp focus on eye texture and color. Natural lighting to capture authentic eye shine and depth. The word \"FLUX\" is painted over it in big, white brush strokes with visible texture."}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('bfl/flux-1/schnell', {'aspect_ratio': '1:1', 'num_inference_steps': 1, 'output_format': 'jpeg', 'prompt': 'A simple blue circle centered on a white background. QA test.', 'seed': 20261006})
+result = SandBase().run('bfl/flux-1/schnell', {'prompt': 'Extreme close-up of a single tiger eye, direct frontal view. Detailed iris and pupil. Sharp focus on eye texture and color. Natural lighting to capture authentic eye shine and depth. The word "FLUX" is painted over it in big, white brush strokes with visible texture.'})
 print(result["outputs"])
 ```
 
@@ -37,11 +37,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("bfl/flux-1/schnell", {
-  "aspect_ratio": "1:1",
-  "num_inference_steps": 1,
-  "output_format": "jpeg",
-  "prompt": "A simple blue circle centered on a white background. QA test.",
-  "seed": 20261006
+  "prompt": "Extreme close-up of a single tiger eye, direct frontal view. Detailed iris and pupil. Sharp focus on eye texture and color. Natural lighting to capture authentic eye shine and depth. The word \"FLUX\" is painted over it in big, white brush strokes with visible texture."
 });
 console.log(result.outputs);
 ```
@@ -51,11 +47,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "bfl/flux-1/schnell", sandbase.Params{
-	"aspect_ratio": "1:1",
-	"num_inference_steps": 1,
-	"output_format": "jpeg",
-	"prompt": "A simple blue circle centered on a white background. QA test.",
-	"seed": 20261006,
+	"prompt": "Extreme close-up of a single tiger eye, direct frontal view. Detailed iris and pupil. Sharp focus on eye texture and color. Natural lighting to capture authentic eye shine and depth. The word \"FLUX\" is painted over it in big, white brush strokes with visible texture.",
 })
 ```
 
@@ -70,11 +62,11 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 | name | type | required | description |
 |---|---|---|---|
 | `seed` | integer |  | The same seed and the same prompt given to the same version of the model will output the same image every time.  |
+| `steps` | integer |  | The number of inference steps to perform. default `4`; range 1–12 |
 | `prompt` | string | yes | The prompt to generate an image from.  |
+| `cfg_scale` | number |  | The CFG (Classifier Free Guidance) scale is a measure of how close you want the model to stick to your prompt when looking for a related image to show you. default `3.5`; range 1–20 |
 | `aspect_ratio` | string |  | The aspect ratio of the generated image. one of: `21:9`, `16:9`, `3:2`, `4:3`, `5:4`, `1:1`, `4:5`, `3:4`, `2:3`, `9:16`; default `"16:9"` |
 | `output_format` | string |  | The format of the generated image. one of: `jpeg`, `png`; default `"jpeg"` |
-| `guidance_scale` | number |  | The CFG (Classifier Free Guidance) scale is a measure of how close you want the model to stick to your prompt when looking for a related image to show you. default `3.5`; range 1–20 |
-| `num_inference_steps` | integer |  | The number of inference steps to perform. default `4`; range 1–12 |
 
 ## Details
 
@@ -86,8 +78,8 @@ FLUX.1 [schnell] generates an image in 1–4 steps, the cheapest FLUX option for
 |---|---|---|---|
 | `prompt` | string, required | — | Text instruction. |
 | `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | `16:9` | Output shape. |
-| `guidance_scale` | number 1–20 | 3.5 | How strictly to follow the prompt. |
-| `num_inference_steps` | integer 1–12 | 4 | More steps add detail and time. |
+| `cfg_scale` | number 1–20 | 3.5 | How strictly to follow the prompt. |
+| `steps` | integer 1–12 | 4 | More steps add detail and time. |
 | `output_format` | `jpeg` / `png` | `jpeg` | Output file format. |
 | `seed` | integer | random | Fix it to compare prompt changes. |
 

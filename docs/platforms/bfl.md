@@ -24,7 +24,7 @@ Call 14 BFL models through SandBase with one API key: no separate account, one b
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "bfl/flux-1/schnell", "aspect_ratio": "1:1", "num_inference_steps": 1, "output_format": "jpeg", "prompt": "A simple blue circle centered on a white background. QA test.", "seed": 20261006}'
+  -d '{"model": "bfl/flux-1/schnell", "prompt": "Extreme close-up of a single tiger eye, direct frontal view. Detailed iris and pupil. Sharp focus on eye texture and color. Natural lighting to capture authentic eye shine and depth. The word \"FLUX\" is painted over it in big, white brush strokes with visible texture."}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

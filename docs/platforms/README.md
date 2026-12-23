@@ -7,7 +7,7 @@
 | [Douyin](douyin.md) | 319 | data API |
 | [TikTok](tiktok.md) | 175 | data API |
 | [DataForSEO](dataforseo.md) | 148 | data API |
-| [Alibaba](alibaba.md) | 107 | LLM, audio model, data API, embedding model, image generation model, video generation model |
+| [Alibaba](alibaba.md) | 108 | LLM, audio model, data API, embedding model, image generation model, video generation model |
 | [Instagram](instagram.md) | 107 | data API |
 | [Particle](particle.md) | 101 | data API |
 | [Google](google.md) | 100 | LLM, audio model, data API, image generation model, video generation model |
@@ -18,8 +18,8 @@
 | [YouTube](youtube.md) | 54 | data API |
 | [Zhihu](zhihu.md) | 51 | data API |
 | [Bytedance](bytedance.md) | 48 | LLM, audio model, image generation model, video generation model |
+| [PixVerse](pixverse.md) | 47 | video generation model |
 | [Bilibili](bilibili.md) | 46 | data API |
-| [PixVerse](pixverse.md) | 46 | video generation model |
 | [Meshy](meshy.md) | 45 | image generation model |
 | [Kuaishou](kuaishou.md) | 40 | data API |
 | [Ahrefs](ahrefs.md) | 38 | data API |
@@ -81,13 +81,13 @@
 | [Benzinga](benzinga.md) | 11 | data API |
 | [Channel3](channel3.md) | 11 | data API |
 | [Eastmoney](eastmoney.md) | 11 | data API |
+| [Lightricks](lightricks.md) | 11 | video generation model |
 | [World Bank](world-bank.md) | 11 | data API |
 | [Brave](brave.md) | 10 | data API |
 | [CISA](cisa.md) | 10 | data API |
 | [CME Group](cme-group.md) | 10 | data API |
 | [Coinbase Exchange](coinbase-exchange.md) | 10 | data API |
 | [GetApp](getapp.md) | 10 | data API |
-| [Lightricks](lightricks.md) | 10 | video generation model |
 | [Oriane](oriane.md) | 10 | data API |
 | [Temu](temu.md) | 10 | data API |
 | [EODHD](eodhd.md) | 9 | data API |
@@ -241,6 +241,7 @@
 | [Tavily](tavily.md) | 3 | data API |
 | [Tencent Huxuan](tencent-huxuan.md) | 3 | data API |
 | [TikTok Ads Library](tiktok-ads-library.md) | 3 | data API |
+| [Topaz Labs](topaz-labs.md) | 3 | image generation model, video generation model |
 | [Tripadvisor](tripadvisor.md) | 3 | data API |
 | [Truth Social](truth-social.md) | 3 | data API |
 | [Twitch](twitch.md) | 3 | data API |
@@ -274,7 +275,6 @@
 | [stability-ai](stability-ai.md) | 2 | audio model |
 | [Stepfun](stepfun.md) | 2 | LLM |
 | [Sync Labs](sync-labs.md) | 2 | video generation model |
-| [Topaz Labs](topaz-labs.md) | 2 | image generation model, video generation model |
 | [Trader Joe's](trader-joe-s.md) | 2 | data API |
 | [US Census](us-census.md) | 2 | data API |
 | [Vrbo](vrbo.md) | 2 | data API |

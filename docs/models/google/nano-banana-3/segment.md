@@ -12,12 +12,12 @@ Nano Banana 3 Segment cuts a described object out of an image onto a transparent
 
 | parameters | USD |
 |---|---|
-| resolution="1k" | 0.0336 |
-| resolution="2k" | 0.0504 |
-| resolution="4k" | 0.113 |
-| resolution="8k" | 0.3402 |
+| resolution="1K" | 0.0336 |
+| resolution="2K" | 0.0504 |
+| resolution="4K" | 0.113 |
+| resolution="8K" | 0.3402 |
 
-Formula: `((params.resolution ?? "2k") == "8k" ? 0.3402 : (params.resolution ?? "2k") == "4k" ? 0.113 : (params.resolution ?? "2k") == "1k" ? 0.0336 : 0.0504)`
+Formula: `((params.resolution ?? "2K") == "8K" ? 0.3402 : (params.resolution ?? "2K") == "4K" ? 0.113 : (params.resolution ?? "2K") == "1K" ? 0.0336 : 0.0504)`
 
 ## Call it
 
@@ -74,7 +74,7 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 |---|---|---|---|
 | `image` | string | yes | URL of the input image.  |
 | `prompt` | string | yes | What to extract, for example "red car" or "the woman on the left". Only the object description is needed; the extraction instructions are added for you.  |
-| `resolution` | string |  | Output resolution tier. Tiers are by pixel area; the output keeps the input aspect ratio. one of: `1k`, `2k`, `4k`, `8k`; default `"2k"` |
+| `resolution` | string |  | Output resolution tier. Tiers are by pixel area; the output keeps the input aspect ratio. one of: `1K`, `2K`, `4K`, `8K`; default `"2K"` |
 
 ## Details
 
@@ -84,7 +84,7 @@ Cut one described object out of an image onto a transparent background with Nano
 |---|---|---|---|
 | `image` | image URL, required | — | Source image. |
 | `prompt` | string, required | — | What to extract, for example `red car` or `the woman on the left`. Up to 300 characters. |
-| `resolution` | `1k` / `2k` / `4k` / `8k` | `2k` | Output tier by pixel area. The output keeps the input aspect ratio. |
+| `resolution` | `1K` / `2K` / `4K` / `8K` | `2K` | Output tier by pixel area. The output keeps the input aspect ratio. |
 ### Billing
 | Resolution | Price |
 |---|---|

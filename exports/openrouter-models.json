@@ -181,6 +181,18 @@
    }
   },
   {
+   "id": "alibaba/qwen4-35b-a3b",
+   "name": "Qwen: Qwen4-35B-A3B",
+   "description": "Qwen4 35B A3B is the first open-weight model of Alibaba's Qwen4 generation, released in December 2026 on the same architecture as Qwen4 Max. It is a sparse Mixture-of-Experts model that activates about 3 billion of its 35 billion parameters, combining linear and sparse attention for a native 1M-token context. It takes text, images and video, supports thinking, tool calling and structured outputs, and is aimed at coding, tool-driven agents and long-running knowledge work at low cost.",
+   "context_length": 1000000,
+   "pricing": {
+    "prompt": "0.00000006",
+    "completion": "0.00000036",
+    "request": "0",
+    "image": "0"
+   }
+  },
+  {
    "id": "alibaba/qwen4-max",
    "name": "Qwen: Qwen4 Max",
    "description": "Qwen4 Max is the flagship of Alibaba's Qwen 4 generation, released in November 2026. It is a multimodal reasoning model that takes text, images and video, with thinking on by default (reasoning_effort sets the depth), tool calling, web search and structured outputs, a 1M-token context and up to 393K output tokens shared by thinking and the answer. Alibaba positions it for coding, office work, frontend design and complex agent tasks, at a lower price than Qwen3.8 Max.",

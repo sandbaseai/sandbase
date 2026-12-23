@@ -14,6 +14,7 @@
  "alibaba/qwen3.8-max-0902": 1.0,
  "alibaba/qwen3.8-max-prime": 2.0,
  "alibaba/qwen3.8-omni-flash": 0.075,
+ "alibaba/qwen4-35b-a3b": 0.03,
  "alibaba/qwen4-max": 0.75,
  "alibaba/text-embedding-v4": 0.05,
  "anthropic/claude-fable-5": 5.0,

@@ -30,6 +30,14 @@
         "title": "Seed",
         "description": "The seed to use for the generation. If not provided, a random seed will be used."
       },
+      "steps": {
+        "type": "integer",
+        "title": "Number of Inference Steps",
+        "default": 28,
+        "maximum": 50,
+        "minimum": 4,
+        "description": "The number of inference steps to perform."
+      },
       "prompt": {
         "type": "string",
         "title": "Prompt",
@@ -37,6 +45,14 @@
           "Dutch angle close-up of a survivor in post-apocalyptic setting, dust-covered face, dramatic harsh sunlight creating deep shadows, happy expression, desaturated dystopian color palette, gritty realism"
         ],
         "description": "The prompt to generate an image from."
+      },
+      "cfg_scale": {
+        "type": "number",
+        "title": "CFG Scale",
+        "default": 2.5,
+        "maximum": 20,
+        "minimum": 0,
+        "description": "Guidance Scale is a measure of how close you want the model to stick to your prompt when looking for a related image to show you."
       },
       "aspect_ratio": {
         "enum": [
@@ -65,22 +81,6 @@
         "title": "Output Format",
         "default": "png",
         "description": "The format of the generated image."
-      },
-      "guidance_scale": {
-        "type": "number",
-        "title": "Guidance Scale",
-        "default": 2.5,
-        "maximum": 20,
-        "minimum": 0,
-        "description": "Guidance Scale is a measure of how close you want the model to stick to your prompt when looking for a related image to show you."
-      },
-      "num_inference_steps": {
-        "type": "integer",
-        "title": "Number of Inference Steps",
-        "default": 28,
-        "maximum": 50,
-        "minimum": 4,
-        "description": "The number of inference steps to perform."
       }
     }
   },
@@ -181,7 +181,7 @@
       ]
     }
   ],
-  "readme": "# Flux 2 Dev Text to Image\n\nFLUX.2 [dev], the open-weights 32B FLUX.2 model. Text to image.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `guidance_scale` | number 0–20 | 2.5 | How strictly to follow the prompt. |\n| `num_inference_steps` | integer 4–50 | 28 | More steps add detail and time. |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | `16:9` | Output shape. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.012 per image.\n\n| Request | Price |\n|---|---|\n| One image | $0.012 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Write subject, setting, composition, style, then light.\n- Quote any text that must appear.\n\n## Limits\n\n- One output image per request.\n\n## Also on SandBase\n\nOther FLUX.2 endpoints: `bfl/flux-2/max`, `bfl/flux-2/pro`, `bfl/flux-2/flex`, `bfl/flux-2/turbo`, `bfl/flux-2/dev/edit`.\n",
+  "readme": "# Flux 2 Dev Text to Image\n\nFLUX.2 [dev], the open-weights 32B FLUX.2 model. Text to image.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Text instruction. |\n| `cfg_scale` | number 0–20 | 2.5 | How strictly to follow the prompt. |\n| `steps` | integer 4–50 | 28 | More steps add detail and time. |\n| `output_format` | `jpeg` / `png` | `png` | Output file format. |\n| `aspect_ratio` | `21:9` / `16:9` / `3:2` / `4:3` / `5:4` / `1:1` / `4:5` / `3:4` / `2:3` / `9:16` | `16:9` | Output shape. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\n## Billing\n\n$0.012 per image.\n\n| Request | Price |\n|---|---|\n| One image | $0.012 |\n\nFailed runs are not charged.\n\n## Prompting\n\n- Write subject, setting, composition, style, then light.\n- Quote any text that must appear.\n\n## Limits\n\n- One output image per request.\n\n## Also on SandBase\n\nOther FLUX.2 endpoints: `bfl/flux-2/max`, `bfl/flux-2/pro`, `bfl/flux-2/flex`, `bfl/flux-2/turbo`, `bfl/flux-2/dev/edit`.\n",
   "cover_url": "https://static.sandbase.ai/covers/bfl/flux-2/dev/cover-v9-ff6efca494.jpg",
   "page_url": "https://www.sandbase.ai/model/bfl/flux-2/dev",
   "published_at": "2025-11-23T00:15:07.672Z",

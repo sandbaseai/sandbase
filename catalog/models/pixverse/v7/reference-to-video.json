@@ -1,0 +1,187 @@
+{
+  "name": "pixverse/v7/reference-to-video",
+  "display_name": "PixVerse V7 Reference to Video",
+  "type": "video",
+  "vendor": "PixVerse",
+  "vendor_slug": "pixverse",
+  "description": "PixVerse V7 reference-to-video generates a 3 to 60 second clip guided by reference images, videos and audio named in the prompt, at 480p, 720p, 1080p, or 2K with optional generated audio at no extra charge.",
+  "tags": [
+    "reference-to-video"
+  ],
+  "capabilities": [
+    "reference-to-video"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt"
+    ],
+    "properties": {
+      "seed": {
+        "type": "integer",
+        "title": "Seed",
+        "description": "The same seed and the same prompt given to the same version of the model will output the same video every time."
+      },
+      "audios": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "title": "Reference Audios",
+        "maxItems": 5,
+        "description": "Up to 5 voice or music clips, referred to as @audio1, @audio2, ... in the prompt. MP3, M4A or WAV, each at least 3 seconds, at most 30 seconds combined."
+      },
+      "images": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "title": "Reference Images",
+        "maxItems": 30,
+        "description": "Up to 30 reference images (characters, products, places, styles), referred to as @image1, @image2, ... in the prompt. Provide at least one image or video."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "@image1 walks through a sunlit greenhouse and stops to smell a flower, following the slow dolly-in camera move. Warm, cinematic light."
+        ],
+        "maxLength": 20000,
+        "description": "Describe the video and what to take from each reference. Refer to references as @image1, @image2, @video1, @audio1, ... in upload order."
+      },
+      "videos": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "title": "Reference Videos",
+        "maxItems": 5,
+        "description": "Up to 5 reference videos for motion, camera movement or pacing, referred to as @video1, @video2, ... in the prompt. MP4 or MOV, each at least 3 seconds, at most 30 seconds combined. Reference video length is billed."
+      },
+      "duration": {
+        "type": "integer",
+        "title": "Duration",
+        "default": 5,
+        "maximum": 60,
+        "minimum": 3,
+        "description": "The duration of the generated video in seconds, from 3 to 60."
+      },
+      "resolution": {
+        "enum": [
+          "480p",
+          "720p",
+          "1080p",
+          "2k"
+        ],
+        "type": "string",
+        "title": "Resolution",
+        "default": "720p",
+        "description": "The resolution of the generated video"
+      },
+      "aspect_ratio": {
+        "enum": [
+          "auto",
+          "16:9",
+          "4:3",
+          "3:2",
+          "21:9",
+          "1:1",
+          "9:16",
+          "3:4",
+          "2:3"
+        ],
+        "type": "string",
+        "title": "Aspect Ratio",
+        "default": "auto",
+        "description": "The aspect ratio of the generated video. 'auto' follows the references."
+      },
+      "generate_audio_switch": {
+        "type": "boolean",
+        "title": "Generate Audio Switch",
+        "default": false,
+        "description": "Generate dialogue, effects and ambience with the video. No extra charge."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "examples": [
+                "https://static.sandbase.ai/admin-assets/2026/12/144891af-6520-434b-9726-0d566cea6912.mp4"
+              ],
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "((params.duration ?? 5) + Math.min(Math.ceil(len(params.videos ?? []) > 0 ? (media_duration(params.videos) ?? 30.0) : 0.0), 30.0)) * ((params.resolution ?? \"720p\") == \"2k\" ? 0.2664 : (params.resolution ?? \"720p\") == \"1080p\" ? 0.14208 : (params.resolution ?? \"720p\") == \"720p\" ? 0.07104 : 0.03552)",
+    "formula_variables": [
+      "params.duration",
+      "params.resolution",
+      "params.videos"
+    ],
+    "reference_price": 0.3552
+  },
+  "readme": "# PixVerse V7 Reference to Video\n\nPixVerse V7 reference-to-video generates a 3 to 60 second clip from a prompt guided by reference images, videos and audio, at 480p, 720p, 1080p or 2K, with optional generated audio at no extra charge.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Describe the shot and what to take from each reference, using @image1, @video1, @audio1, ... in upload order. |\n| `images` | image URL list | — | Up to 30 references for characters, products, places or style. |\n| `videos` | video URL list | — | Up to 5 references for motion, camera or pacing. Each at least 3 s, 30 s combined. |\n| `audios` | audio URL list | — | Up to 5 voice or music clips. Each at least 3 s, 30 s combined. |\n| `aspect_ratio` | `auto` / `16:9` / `4:3` / `3:2` / `21:9` / `1:1` / `9:16` / `3:4` / `2:3` | `auto` | `auto` follows the references. |\n| `resolution` | `480p` / `720p` / `1080p` / `2k` | `720p` | Sets the price tier. |\n| `duration` | integer 3–60 | 5 | Output length in seconds. |\n| `generate_audio_switch` | boolean | false | Generate audio with the video. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\nProvide at least one image or video reference.\n\n## Billing\n\nYou pay per billable second: the output duration plus the combined length of reference videos, rounded up to a whole second (at most 30 s of reference video). The rate depends on resolution:\n\n| Billable seconds | 480p | 720p | 1080p | 2k |\n|---|---|---|---|---|\n| 5 s output, image references (default) | $0.1776 | $0.3552 | $0.7104 | $1.332 |\n| 5 s output + 5 s reference video | $0.3552 | $0.7104 | $1.4208 | $2.664 |\n\nReference images, reference audio and generated audio add no charge. Failed runs are not charged.\n\n## Also on SandBase\n\nRelated: `pixverse/v7/image-to-video`, `pixverse/v7/text-to-video`.\n",
+  "cover_url": "https://static.sandbase.ai/collections/2026/12/ab0387c0-c105-4647-b0f9-6bdc0a8330f0.jpg",
+  "page_url": "https://www.sandbase.ai/model/pixverse/v7/reference-to-video",
+  "published_at": "2026-12-15T01:56:41.133Z",
+  "created_at": "2026-12-23T11:49:04.923Z"
+}

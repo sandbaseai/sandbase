@@ -49,6 +49,12 @@
         "title": "Back Image",
         "description": "Optional back view of the same object."
       },
+      "face_count": {
+        "type": "integer",
+        "title": "Face Count",
+        "minimum": 1,
+        "description": "Target face count. Must be within the face range of the selected geometry quality tier. Leave empty for the tier default."
+      },
       "left_image": {
         "type": "string",
         "title": "Left Image",
@@ -78,6 +84,15 @@
         "title": "Output Format",
         "default": "glb",
         "description": "glb, usdz, 3mf and stl are single files; obj, fbx and usd are returned as a zip. stl requires texture false."
+      },
+      "geometry_detail": {
+        "enum": [
+          "smooth",
+          "micro"
+        ],
+        "type": "string",
+        "title": "Geometry Detail",
+        "description": "Surface detail style. Only for high, xhigh and ultra geometry quality, where it defaults to micro."
       },
       "geometry_quality": {
         "enum": [
@@ -161,13 +176,13 @@
   "pricing": {
     "currency": "USD",
     "model": "formula",
-    "formula": "((params.geometry_quality ?? \"medium\") == \"low\" ? 0.70 : (params.geometry_quality ?? \"medium\") == \"high\" ? 1.10 : (params.geometry_quality ?? \"medium\") == \"xhigh\" ? 1.20 : (params.geometry_quality ?? \"medium\") == \"ultra\" ? 3.80 : 0.80) + ((params.texture ?? true) ? ((params.texture_resolution ?? \"4k\") == \"8k\" ? 0.25 : 0.0) : -0.29)",
+    "formula": "((params.geometry_quality ?? \"medium\") == \"low\" ? 0.168 : (params.geometry_quality ?? \"medium\") == \"high\" ? 0.408 : (params.geometry_quality ?? \"medium\") == \"xhigh\" ? 0.504 : (params.geometry_quality ?? \"medium\") == \"ultra\" ? 2.184 : 0.216) + ((params.texture ?? true) ? ((params.texture_resolution ?? \"4k\") == \"8k\" ? 0.432 : 0.288) : 0.0)",
     "formula_variables": [
       "params.geometry_quality",
       "params.texture",
       "params.texture_resolution"
     ],
-    "reference_price": 0.8,
+    "reference_price": 0.504,
     "price_examples": [
       {
         "params": {
@@ -175,7 +190,7 @@
           "texture": false,
           "texture_resolution": "4k"
         },
-        "usd": 0.41
+        "usd": 0.168
       },
       {
         "params": {
@@ -183,7 +198,7 @@
           "texture": false,
           "texture_resolution": "8k"
         },
-        "usd": 0.41
+        "usd": 0.168
       },
       {
         "params": {
@@ -191,7 +206,7 @@
           "texture": true,
           "texture_resolution": "4k"
         },
-        "usd": 0.7
+        "usd": 0.456
       },
       {
         "params": {
@@ -199,7 +214,7 @@
           "texture": true,
           "texture_resolution": "8k"
         },
-        "usd": 0.95
+        "usd": 0.6
       },
       {
         "params": {
@@ -207,7 +222,7 @@
           "texture": false,
           "texture_resolution": "4k"
         },
-        "usd": 0.51
+        "usd": 0.216
       },
       {
         "params": {
@@ -215,7 +230,7 @@
           "texture": false,
           "texture_resolution": "8k"
         },
-        "usd": 0.51
+        "usd": 0.216
       },
       {
         "params": {
@@ -223,7 +238,7 @@
           "texture": true,
           "texture_resolution": "4k"
         },
-        "usd": 0.8
+        "usd": 0.504
       },
       {
         "params": {
@@ -231,7 +246,7 @@
           "texture": true,
           "texture_resolution": "8k"
         },
-        "usd": 1.05
+        "usd": 0.648
       },
       {
         "params": {
@@ -239,7 +254,7 @@
           "texture": false,
           "texture_resolution": "4k"
         },
-        "usd": 0.81
+        "usd": 0.408
       },
       {
         "params": {
@@ -247,7 +262,7 @@
           "texture": false,
           "texture_resolution": "8k"
         },
-        "usd": 0.81
+        "usd": 0.408
       },
       {
         "params": {
@@ -255,7 +270,7 @@
           "texture": true,
           "texture_resolution": "4k"
         },
-        "usd": 1.1
+        "usd": 0.696
       },
       {
         "params": {
@@ -263,7 +278,7 @@
           "texture": true,
           "texture_resolution": "8k"
         },
-        "usd": 1.35
+        "usd": 0.84
       },
       {
         "params": {
@@ -271,7 +286,7 @@
           "texture": false,
           "texture_resolution": "4k"
         },
-        "usd": 0.91
+        "usd": 0.504
       },
       {
         "params": {
@@ -279,7 +294,7 @@
           "texture": false,
           "texture_resolution": "8k"
         },
-        "usd": 0.91
+        "usd": 0.504
       },
       {
         "params": {
@@ -287,7 +302,7 @@
           "texture": true,
           "texture_resolution": "4k"
         },
-        "usd": 1.2
+        "usd": 0.792
       },
       {
         "params": {
@@ -295,7 +310,7 @@
           "texture": true,
           "texture_resolution": "8k"
         },
-        "usd": 1.45
+        "usd": 0.936
       },
       {
         "params": {
@@ -303,7 +318,7 @@
           "texture": false,
           "texture_resolution": "4k"
         },
-        "usd": 3.51
+        "usd": 2.184
       },
       {
         "params": {
@@ -311,7 +326,7 @@
           "texture": false,
           "texture_resolution": "8k"
         },
-        "usd": 3.51
+        "usd": 2.184
       },
       {
         "params": {
@@ -319,7 +334,7 @@
           "texture": true,
           "texture_resolution": "4k"
         },
-        "usd": 3.8
+        "usd": 2.472
       },
       {
         "params": {
@@ -327,7 +342,7 @@
           "texture": true,
           "texture_resolution": "8k"
         },
-        "usd": 4.05
+        "usd": 2.616
       }
     ]
   },
@@ -355,7 +370,7 @@
       ]
     }
   ],
-  "readme": "# Seed3D 3.0 Image to 3D\nSeed3D 3.0 by ByteDance turns a front-view image of an object, plus up to five optional extra views, into a 3D model with PBR textures.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Front view. JPEG, PNG, WEBP, BMP, TIFF or GIF, 300–6000 px per side, aspect ratio 0.4–2.5, under 30 MB. |\n| `back_image` | image URL | — | Optional back view of the same object. |\n| `left_image` | image URL | — | Optional left view. |\n| `right_image` | image URL | — | Optional right view. |\n| `top_image` | image URL | — | Optional top view. |\n| `bottom_image` | image URL | — | Optional bottom view. |\n| `geometry_quality` | `low` / `medium` / `high` / `xhigh` / `ultra` | `medium` | About 300K, 500K, 1.5M, 2M and 2.5M faces. |\n| `texture` | boolean | `true` | `false` returns an untextured mesh. |\n| `texture_resolution` | `4k` / `8k` | `4k` | PBR texture map size. Ignored when `texture` is false. |\n| `output_format` | `glb` / `obj` / `fbx` / `usd` / `usdz` / `3mf` / `stl` | `glb` | obj, fbx and usd come back as a zip. stl needs `texture: false`. |\n## Billing\nPriced per generation by geometry quality and texture. Extra views and output format do not change the price.\n| Geometry quality | 4K textures | 8K textures | No texture |\n|---|---|---|---|\n| low | $0.70 | $0.95 | $0.41 |\n| medium (default) | $0.80 | $1.05 | $0.51 |\n| high | $1.10 | $1.35 | $0.81 |\n| xhigh | $1.20 | $1.45 | $0.91 |\n| ultra | $3.80 | $4.05 | $3.51 |\nFailed runs are not charged.\n## Prompting\n- Use a clean photo of one object, evenly lit, on a plain background.\n- When adding extra views, keep the same object, scale and lighting, and put each image in the field for the side it shows.\n- Start at `medium` to check the shape before paying for `high` or `ultra`.\n## Limits\n- Each input image must be 300–6000 px per side with an aspect ratio between 0.4 and 2.5.\n- Generation can take several minutes, longer at `ultra`.\n- Unseen surfaces are inferred and may need cleanup.\n## Also on SandBase\n- `bytedance/seed3d/3.0/texture`: texture an existing mesh, such as a `texture: false` result from this model.\n- Other image-to-3D models: `tencent/hunyuan-3d/3.1/pro/image-to-3d`.\n",
+  "readme": "# Seed3D 3.0 Image to 3D\nSeed3D 3.0 by ByteDance turns a front-view image of an object, plus up to five optional extra views, into a 3D model with PBR textures.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image URL, required | — | Front view. JPEG, PNG, WEBP, BMP, TIFF or GIF, 300–6000 px per side, aspect ratio 0.4–2.5, under 30 MB. |\n| `back_image` | image URL | — | Optional back view of the same object. |\n| `left_image` | image URL | — | Optional left view. |\n| `right_image` | image URL | — | Optional right view. |\n| `top_image` | image URL | — | Optional top view. |\n| `bottom_image` | image URL | — | Optional bottom view. |\n| `geometry_quality` | `low` / `medium` / `high` / `xhigh` / `ultra` | `medium` | About 300K, 500K, 1.5M, 2M and 2.5M faces. |\n| `face_count` | integer | — | Target face count within the selected tier's range. Empty uses the tier default. |\n| `geometry_detail` | `smooth` / `micro` | `micro` | Surface detail style. Only for `high`, `xhigh` and `ultra`. |\n| `texture` | boolean | `true` | `false` returns an untextured mesh. |\n| `texture_resolution` | `4k` / `8k` | `4k` | PBR texture map size. Ignored when `texture` is false. |\n| `output_format` | `glb` / `obj` / `fbx` / `usd` / `usdz` / `3mf` / `stl` | `glb` | obj, fbx and usd come back as a zip. stl needs `texture: false`. |\n## Billing\nGeometry is priced by quality; textures add $0.288 at 4K or $0.432 at 8K. Extra views, face count, detail style and output format do not change the price.\n| Geometry quality | 4K textures | 8K textures | No texture |\n|---|---|---|---|\n| low | $0.456 | $0.60 | $0.168 |\n| medium (default) | $0.504 | $0.648 | $0.216 |\n| high | $0.696 | $0.84 | $0.408 |\n| xhigh | $0.792 | $0.936 | $0.504 |\n| ultra | $2.472 | $2.616 | $2.184 |\nFailed runs are not charged.\n## Prompting\n- Use a clean photo of one object, evenly lit, on a plain background.\n- When adding extra views, keep the same object, scale and lighting, and put each image in the field for the side it shows.\n- Start at `medium` to check the shape before paying for `high` or `ultra`.\n## Limits\n- Each input image must be 300–6000 px per side with an aspect ratio between 0.4 and 2.5.\n- Generation can take several minutes, longer at `ultra`.\n- Unseen surfaces are inferred and may need cleanup.\n## Also on SandBase\n- `bytedance/seed3d/3.0/texture`: texture an existing mesh, such as a `texture: false` result from this model.\n- Other image-to-3D models: `tencent/hunyuan-3d/3.1/pro/image-to-3d`.\n",
   "cover_url": "https://static.sandbase.ai/collections/2026/12/933de690-1b75-4eab-8d72-7d8b7b102948.jpg",
   "page_url": "https://www.sandbase.ai/model/bytedance/seed3d/3.0/image-to-3d",
   "published_at": "2026-12-16T05:31:20.534Z",

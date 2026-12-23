@@ -12,18 +12,18 @@ Kling Image V4 Long Image by Kuaishou designs one complete ultra-tall image, suc
 
 | parameters | USD |
 |---|---|
-| length="short", resolution="1k", skill="webpage" | 0.549 |
-| length="short", resolution="1k", skill="ecommerce" | 0.235 |
-| length="short", resolution="2k", skill="webpage" | 0.596 |
-| length="short", resolution="2k", skill="ecommerce" | 0.282 |
-| length="medium", resolution="1k", skill="webpage" | 0.549 |
-| length="medium", resolution="1k", skill="ecommerce" | 0.47 |
-| length="medium", resolution="2k", skill="webpage" | 0.596 |
-| length="medium", resolution="2k", skill="ecommerce" | 0.549 |
-| length="long", resolution="1k", skill="webpage" | 0.549 |
-| length="long", resolution="1k", skill="ecommerce" | 0.784 |
-| length="long", resolution="2k", skill="webpage" | 0.596 |
-| length="long", resolution="2k", skill="ecommerce" | 0.862 |
+| length="short", resolution="1K", skill="webpage" | 0.549 |
+| length="short", resolution="1K", skill="ecommerce" | 0.235 |
+| length="short", resolution="2K", skill="webpage" | 0.596 |
+| length="short", resolution="2K", skill="ecommerce" | 0.282 |
+| length="medium", resolution="1K", skill="webpage" | 0.549 |
+| length="medium", resolution="1K", skill="ecommerce" | 0.47 |
+| length="medium", resolution="2K", skill="webpage" | 0.596 |
+| length="medium", resolution="2K", skill="ecommerce" | 0.549 |
+| length="long", resolution="1K", skill="webpage" | 0.549 |
+| length="long", resolution="1K", skill="ecommerce" | 0.784 |
+| length="long", resolution="2K", skill="webpage" | 0.596 |
+| length="long", resolution="2K", skill="ecommerce" | 0.862 |
 
 Formula: see the JSON record.
 
@@ -82,7 +82,7 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 | `images` | array |  | ecommerce only: 1-3 product images, referenced as @Image1, @Image2, ...  |
 | `length` | string |  | ecommerce only: short (~2-5 sections), medium (~6-10) or long (~11-18). one of: `short`, `medium`, `long`; default `"medium"` |
 | `prompt` | string | yes | Describe the page. Refer to product images as @Image1, @Image2, ...  |
-| `resolution` | string |  | Output resolution. one of: `1k`, `2k`; default `"1k"` |
+| `resolution` | string |  | Output resolution. one of: `1K`, `2K`; default `"1K"` |
 | `style_image` | string |  | webpage only: optional style reference for the visual and layout style.  |
 | `subject_image` | string |  | webpage only: optional subject the design is built around.  |
 
@@ -98,7 +98,7 @@ Kling Image V4 Long Image designs one complete ultra-tall image: an ecommerce pr
 | `style_image` | image URL | — | webpage only: visual and layout style reference. |
 | `subject_image` | image URL | — | webpage only: subject to design around. |
 | `length` | `short` / `medium` / `long` | `medium` | ecommerce only: about 2–5, 6–10 or 11–18 sections. |
-| `resolution` | `1k` / `2k` | `1k` | Output resolution. |
+| `resolution` | `1K` / `2K` | `1K` | Output resolution. |
 ### Billing
 Per long image, plus $0.003 per input image.
 | Request | 1K | 2K |

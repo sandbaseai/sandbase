@@ -1,14 +1,14 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-23T00:41:01Z",
+ "generated_at": "2026-12-23T12:29:24Z",
  "base_url": "https://api.sandbase.ai",
- "count": 3918,
+ "count": 3922,
  "counts_by_type": {
   "api": 3058,
-  "video": 313,
+  "video": 316,
   "image": 251,
   "audio": 168,
-  "llm": 126,
+  "llm": 127,
   "embedding": 2
  },
  "models": [
@@ -67884,8 +67884,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.41,
-    "usd_to": 4.05
+    "usd_from": 0.168,
+    "usd_to": 2.616
    },
    "record": "catalog/models/bytedance/seed3d/3.0/image-to-3d.json"
   },
@@ -68395,8 +68395,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.05,
-    "usd_to": 0.35
+    "usd_from": 0.0504,
+    "usd_to": 0.3402
    },
    "record": "catalog/models/google/nano-banana-3/upscale.json"
   },
@@ -70636,8 +70636,8 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.039,
-    "usd_to": 0.13
+    "usd_from": 0.051,
+    "usd_to": 0.142
    },
    "record": "catalog/models/minimax/h3-image-highspeed/edit.json"
   },
@@ -72741,6 +72741,32 @@
     }
    },
    "record": "catalog/models/alibaba/qwen3.8-omni-flash.json"
+  },
+  {
+   "name": "alibaba/qwen4-35b-a3b",
+   "display_name": "Qwen: Qwen4-35B-A3B",
+   "type": "llm",
+   "vendor": "Alibaba",
+   "description": "Qwen4 35B A3B is the first open-weight model of Alibaba's Qwen4 generation, released in December 2026 on the same architecture as Qwen4 Max. It is a sparse Mixture-of-Experts model that activates about 3 billion of its 35 billion parameters, combining linear and sparse…",
+   "tags": [
+    "chat",
+    "vision",
+    "reasoning",
+    "structured_output",
+    "function_calling"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/chat/completions",
+   "price": {
+    "model": "per_token",
+    "usd_per_million_tokens": {
+     "input": 0.06,
+     "output": 0.36
+    }
+   },
+   "record": "catalog/models/alibaba/qwen4-35b-a3b.json"
   },
   {
    "name": "alibaba/qwen4-max",
@@ -79380,6 +79406,25 @@
    "record": "catalog/models/lightricks/ltx-2.5/audio-to-video/pro.json"
   },
   {
+   "name": "lightricks/ltx-2.5/layout-to-render",
+   "display_name": "LTX 2.5 Layout to Render",
+   "type": "video",
+   "vendor": "Lightricks",
+   "description": "LTX 2.5 Layout to Render by Lightricks renders a rough 3D layout video, such as a clay render or viewport playblast, in the look of a reference image while keeping its camera motion and framing.",
+   "tags": [
+    "video-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 1
+   },
+   "record": "catalog/models/lightricks/ltx-2.5/layout-to-render.json"
+  },
+  {
    "name": "lightricks/ltx-2.5/upscale",
    "display_name": "Ltx 2.5 Upscale",
    "type": "video",
@@ -80836,6 +80881,25 @@
    "record": "catalog/models/pixverse/v7/image-to-video.json"
   },
   {
+   "name": "pixverse/v7/reference-to-video",
+   "display_name": "PixVerse V7 Reference to Video",
+   "type": "video",
+   "vendor": "PixVerse",
+   "description": "PixVerse V7 reference-to-video generates a 3 to 60 second clip guided by reference images, videos and audio named in the prompt, at 480p, 720p, 1080p, or 2K with optional generated audio at no extra charge.",
+   "tags": [
+    "reference-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 0.3552
+   },
+   "record": "catalog/models/pixverse/v7/reference-to-video.json"
+  },
+  {
    "name": "pixverse/v7/text-to-video",
    "display_name": "PixVerse V7 Text to Video",
    "type": "video",
@@ -81134,6 +81198,25 @@
     "usd_to": 1.2
    },
    "record": "catalog/models/tencent/vega-video/1.0-rtc/text-to-video.json"
+  },
+  {
+   "name": "topaz/bit-depth/video",
+   "display_name": "Topaz Bit Depth Video",
+   "type": "video",
+   "vendor": "Topaz Labs",
+   "description": "Topaz Bit Depth converts 8-bit SDR video to 10-bit with Topaz Labs Hyperion 3, removing banding in gradients while keeping the source resolution and SDR (BT.709) color.",
+   "tags": [
+    "video-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 1.2
+   },
+   "record": "catalog/models/topaz/bit-depth/video.json"
   },
   {
    "name": "topaz/upscale/video",

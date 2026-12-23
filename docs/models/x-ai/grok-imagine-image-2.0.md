@@ -19,7 +19,7 @@ Modes: sync, async (default `async`). Only pass `mode` values listed here. The S
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "x-ai/grok-imagine-image-2.0", "aspect_ratio": "1:1", "n": 2, "prompt": "A flat vector sticker of a retro surfboard with a sunset behind it, thick white outline, bold colours, plain background", "resolution": "1k"}'
+  -d '{"model": "x-ai/grok-imagine-image-2.0", "aspect_ratio": "16:9", "prompt": "Cinematic photo of a red-haired Scottish cooper in a leather apron hammering an iron hoop onto an oak whisky barrel in a dim stone workshop, sparks of dust in a shaft of window light", "resolution": "1k"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -27,7 +27,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('x-ai/grok-imagine-image-2.0', {'aspect_ratio': '1:1', 'n': 2, 'prompt': 'A flat vector sticker of a retro surfboard with a sunset behind it, thick white outline, bold colours, plain background', 'resolution': '1k'})
+result = SandBase().run('x-ai/grok-imagine-image-2.0', {'aspect_ratio': '16:9', 'prompt': 'Cinematic photo of a red-haired Scottish cooper in a leather apron hammering an iron hoop onto an oak whisky barrel in a dim stone workshop, sparks of dust in a shaft of window light', 'resolution': '1k'})
 print(result["outputs"])
 ```
 
@@ -37,9 +37,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("x-ai/grok-imagine-image-2.0", {
-  "aspect_ratio": "1:1",
-  "n": 2,
-  "prompt": "A flat vector sticker of a retro surfboard with a sunset behind it, thick white outline, bold colours, plain background",
+  "aspect_ratio": "16:9",
+  "prompt": "Cinematic photo of a red-haired Scottish cooper in a leather apron hammering an iron hoop onto an oak whisky barrel in a dim stone workshop, sparks of dust in a shaft of window light",
   "resolution": "1k"
 });
 console.log(result.outputs);
@@ -50,9 +49,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "x-ai/grok-imagine-image-2.0", sandbase.Params{
-	"aspect_ratio": "1:1",
-	"n": 2,
-	"prompt": "A flat vector sticker of a retro surfboard with a sunset behind it, thick white outline, bold colours, plain background",
+	"aspect_ratio": "16:9",
+	"prompt": "Cinematic photo of a red-haired Scottish cooper in a leather apron hammering an iron hoop onto an oak whisky barrel in a dim stone workshop, sparks of dust in a shaft of window light",
 	"resolution": "1k",
 })
 ```
@@ -67,10 +65,10 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 
 | name | type | required | description |
 |---|---|---|---|
-| `n` | integer |  | Images to generate (1-10). Each image is billed. default `1`; range 1–10 |
 | `images` | array |  | Up to 5 images to edit or combine (upload or public HTTPS URL). Leave empty to generate from the prompt.  |
 | `prompt` | string | yes | Describe the image, or the change to make to the input images.  |
 | `quality` | string |  | auto lets xAI choose (billed as low when generating, medium when editing). one of: `auto`, `low`, `medium`; default `"auto"` |
+| `num_images` | integer |  | Images to generate (1-10). Each image is billed. default `1`; range 1–10 |
 | `resolution` | string |  | Output size: 1k, 1.5k or 2k. one of: `1k`, `1.5k`, `2k`; default `"1k"` |
 | `aspect_ratio` | string |  | Output aspect ratio. auto picks one from the prompt or the first input image. one of: `auto`, `1:1`, `16:9`, `9:16`, `4:3`, `3:4`, `3:2`, `2:3`, `2:1`, `1:2`, `19.5:9`, `9:19.5` …; default `"auto"` |
 
@@ -100,7 +98,7 @@ Both use your SandBase API key (`Authorization: Bearer $SANDBASE_API_KEY`). The 
 |---|---|---|---|
 | `prompt` | string, required | — | What to draw, or what to change. |
 | `images` | list of image URLs (strings), up to 5 | — | Images to edit or combine. Refer to them in the prompt in order. |
-| `n` | integer 1–10 | 1 | Images to generate. |
+| `num_images` | integer 1–10 | 1 | Images to generate. |
 | `aspect_ratio` | `auto` / `1:1` / `16:9` / `9:16` / `4:3` / `3:4` / `3:2` / `2:3` / `2:1` / `1:2` / `19.5:9` / `9:19.5` / `20:9` / `9:20` / `21:9` / `5:2` | `auto` | Output shape. |
 | `resolution` | `1k` / `1.5k` / `2k` | `1k` | Output size. |
 | `quality` | `low` / `medium` / `auto` | `auto` | `auto` lets xAI choose; it bills as `low` when generating and as `medium` when editing. |

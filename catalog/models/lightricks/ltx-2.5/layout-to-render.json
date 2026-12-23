@@ -1,0 +1,129 @@
+{
+  "name": "lightricks/ltx-2.5/layout-to-render",
+  "display_name": "LTX 2.5 Layout to Render",
+  "type": "video",
+  "vendor": "Lightricks",
+  "vendor_slug": "lightricks",
+  "description": "LTX 2.5 Layout to Render by Lightricks renders a rough 3D layout video, such as a clay render or viewport playblast, in the look of a reference image while keeping its camera motion and framing.",
+  "tags": [
+    "video-to-video"
+  ],
+  "capabilities": [
+    "video-to-video"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt",
+      "video",
+      "image"
+    ],
+    "properties": {
+      "image": {
+        "type": "string",
+        "title": "Reference Image",
+        "examples": [
+          "https://static.sandbase.ai/admin-assets/2026/12/a08a1d28-d5c5-4ca1-aca7-89134ceae813.png"
+        ],
+        "description": "Look reference guiding lighting, materials and visual style for the whole shot. Center-cropped and scaled to the video's dimensions; at most 15 MB as PNG."
+      },
+      "video": {
+        "type": "string",
+        "title": "Layout Video",
+        "examples": [
+          "https://static.sandbase.ai/admin-assets/2026/12/c595faa2-ac33-406e-bff8-67ad9a5e4e97.mp4"
+        ],
+        "description": "URL of the 3D layout video, such as a clay render or viewport playblast. Constant 20–60 fps, up to 385 frames, long side at most 1920 pixels, short side at least 512 pixels. Camera motion and framing are kept."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "Render the 3D scene in realistic cinematic lighting matching the reference look, with detailed materials and natural shadows."
+        ],
+        "maxLength": 5000,
+        "minLength": 1,
+        "description": "Describe the intended render, including the action and any important visual details."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(usage.duration ?? media_duration(params.video) ?? 19.25) * (Math.min((usage.width ?? 1920.0), (usage.height ?? 1080.0)) <= 720.0 ? 0.15 : (Math.min((usage.width ?? 1920.0), (usage.height ?? 1080.0)) <= 1080.0 ? 0.20 : 0.30))",
+    "formula_variables": [
+      "params.video",
+      "usage.duration",
+      "usage.height",
+      "usage.width"
+    ],
+    "reference_price": 1
+  },
+  "readme": "# LTX 2.5 Layout to Render\n\nLTX 2.5 Layout to Render turns a rough 3D layout video, such as a clay render or viewport playblast, into a finished shot in the look of a reference image, keeping the original camera motion and framing.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | The intended render: action and key visual details. Up to 5,000 characters. |\n| `video` | video URL, required | — | Layout video. Constant 20–60 fps, up to 385 frames, long side ≤ 1920 px, short side ≥ 512 px. |\n| `image` | image URL, required | — | Look reference for lighting, materials and style. Center-cropped to the video's dimensions. |\n\nThe output has the same size and length as the layout video.\n\n## Billing\n\nYou pay per second of output video; the rate depends on its shorter side. Fractional seconds are billed proportionally.\n\n| Shorter side | Per second | 5 s video |\n|---|---|---|\n| up to 720 px | $0.15 | $0.75 |\n| 721–1080 px | $0.20 | $1.00 |\n| 1081–1920 px | $0.30 | $1.50 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `lightricks/ltx-2.5/upscale`.\n",
+  "cover_url": "https://static.sandbase.ai/collections/2026/12/fc362c10-528d-4555-b109-c4952f5c6128.jpg",
+  "page_url": "https://www.sandbase.ai/model/lightricks/ltx-2.5/layout-to-render",
+  "published_at": "2026-12-15T18:09:08.744Z",
+  "created_at": "2026-12-23T11:49:25.554Z"
+}

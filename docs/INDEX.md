@@ -1,13 +1,13 @@
 # SandBase capability index
 
-3918 capabilities · generated 2026-12-23T00:41:01Z
+3922 capabilities · generated 2026-12-23T12:29:24Z
 
 - [api](#api) (3058)
 - [audio](#audio) (168)
 - [embedding](#embedding) (2)
 - [image](#image) (251)
-- [llm](#llm) (126)
-- [video](#video) (313)
+- [llm](#llm) (127)
+- [video](#video) (316)
 
 ## api
 
@@ -3286,7 +3286,7 @@
 | [`bfl/flux-3.1/text-to-image`](models/bfl/flux-3.1/text-to-image.md) | 0.03–0.28 | async | FLUX 3.1 by Black Forest Labs generates images from a text prompt, with optional bounding boxes for layout control, at… |
 | [`bfl/flux-3/edit`](models/bfl/flux-3/edit.md) | 0.041–0.607 | async | FLUX 3 by Black Forest Labs edits up to 10 reference images from a text instruction, with strong prompt adherence and… |
 | [`bfl/flux-3/text-to-image`](models/bfl/flux-3/text-to-image.md) | 0.041–0.607 | async | FLUX 3 by Black Forest Labs generates images from a text prompt, with strong prompt adherence and typography at 512px… |
-| [`bytedance/seed3d/3.0/image-to-3d`](models/bytedance/seed3d/3.0/image-to-3d.md) | 0.41–4.05 | async | Seed3D 3.0 by ByteDance turns one front image, plus up to five optional extra views, into a 3D model with PBR… |
+| [`bytedance/seed3d/3.0/image-to-3d`](models/bytedance/seed3d/3.0/image-to-3d.md) | 0.168–2.616 | async | Seed3D 3.0 by ByteDance turns one front image, plus up to five optional extra views, into a 3D model with PBR… |
 | [`bytedance/seed3d/3.0/texture`](models/bytedance/seed3d/3.0/texture.md) | 0.288–0.432 | async | Seed3D 3.0 Texture by ByteDance paints PBR textures onto an existing untextured mesh from a front image and up to five… |
 | [`bytedance/seedream/4.5`](models/bytedance/seedream/4.5.md) | 0.04 / call | async | A new-generation image creation model from ByteDance, Seedream 4.5 integrates text-to-image generation and image… |
 | [`bytedance/seedream/4.5/edit`](models/bytedance/seedream/4.5/edit.md) | 0.04 / call | async | A new-generation image creation model from ByteDance, Seedream 4.5 integrates text-to-image generation and image… |
@@ -3311,7 +3311,7 @@
 | [`google/nano-banana-3/dense-perception`](models/google/nano-banana-3/dense-perception.md) | 0.0336–0.3402 | async | Nano Banana 3 Dense Perception turns an image into a pixel-aligned instance segmentation map, depth map or surface… |
 | [`google/nano-banana-3/edit`](models/google/nano-banana-3/edit.md) | 0.0336–0.3542 | async | Nano Banana 3 Edit is Google's most precise image editing model, merging multiple reference images with strong subject… |
 | [`google/nano-banana-3/segment`](models/google/nano-banana-3/segment.md) | 0.0336–0.3402 | async | Nano Banana 3 Segment cuts a described object out of an image onto a transparent background with Google's Nano Banana… |
-| [`google/nano-banana-3/upscale`](models/google/nano-banana-3/upscale.md) | 0.05–0.35 | async | Nano Banana 3 Upscale re-renders an image at 2K, 4K or 8K with Google's Nano Banana 3, keeping the composition, colors… |
+| [`google/nano-banana-3/upscale`](models/google/nano-banana-3/upscale.md) | 0.0504–0.3402 | async | Nano Banana 3 Upscale re-renders an image at 2K, 4K or 8K with Google's Nano Banana 3, keeping the composition, colors… |
 | [`google/nano-banana-pro`](models/google/nano-banana-pro.md) | 0.134–0.24 | async | Nano Banana Pro is Google's new state-of-the-art image generation and editing model |
 | [`google/nano-banana-pro/edit`](models/google/nano-banana-pro/edit.md) | 0.1362–0.2422 | async | Nano Banana Pro is Google's new state-of-the-art image generation and editing model |
 | [`hidream-ai/hidream-o1/dev`](models/hidream-ai/hidream-o1/dev.md) | 0.02 / call | async | Hidream O1 Dev by hidream-ai - generate stunning images from text prompts with state-of-the-art AI. Supports multiple… |
@@ -3422,7 +3422,7 @@
 | [`midjourney/midjourney-v8.2/variation`](models/midjourney/midjourney-v8.2/variation.md) | 0.133 | async | Midjourney V8.2 Variation creates subtle or strong variations of one image from an earlier Midjourney V8.2 prediction. |
 | [`minimax/h3-image`](models/minimax/h3-image.md) | 0.023–0.07 | async | MiniMax H3 Image is MiniMax's flagship image generation model from the H3 family, turning text prompts into detailed,… |
 | [`minimax/h3-image-highspeed`](models/minimax/h3-image-highspeed.md) | 0.039–0.13 | async | MiniMax H3 Image Highspeed is the faster version of MiniMax's H3 image generation model, with the same prompt… |
-| [`minimax/h3-image-highspeed/edit`](models/minimax/h3-image-highspeed/edit.md) | 0.039–0.13 | async | MiniMax H3 Image Highspeed Edit is the faster version of MiniMax H3 Image Edit, editing and composing images from 1 to… |
+| [`minimax/h3-image-highspeed/edit`](models/minimax/h3-image-highspeed/edit.md) | 0.051–0.142 | async | MiniMax H3 Image Highspeed Edit is the faster version of MiniMax H3 Image Edit, editing and composing images from 1 to… |
 | [`minimax/h3-image/edit`](models/minimax/h3-image/edit.md) | 0.029–0.076 | async | MiniMax H3 Image Edit edits and composes images from 1 to 16 reference images with MiniMax's H3 image model, following… |
 | [`openai/gpt-image-2`](models/openai/gpt-image-2.md) | 0.01–0.72 | async | GPT Image 2, OpenAI's latest image model, is capable of making fine-grained, detailed edits to images. |
 | [`openai/gpt-image-2.5-flare`](models/openai/gpt-image-2.5-flare.md) | 0.01–1 | sync, async | GPT Image 2.5 Flare is optimized for fast, high-quality image generation for everyday creative workflows. |
@@ -3527,6 +3527,7 @@
 | [`alibaba/qwen3.8-max-0902`](models/alibaba/qwen3.8-max-0902.md) | 2 / 6 per 1M tok | sync | Qwen3.8 Max (0902) is the pinned snapshot of Alibaba's Qwen3.8 Max dated September 2, 2026, intended for workloads… |
 | [`alibaba/qwen3.8-max-prime`](models/alibaba/qwen3.8-max-prime.md) | 4 / 12 per 1M tok | sync | Qwen3.8 Max Prime is the Fast mode (Prime) serving option for Alibaba's Qwen3.8 Max: the same model with the same… |
 | [`alibaba/qwen3.8-omni-flash`](models/alibaba/qwen3.8-omni-flash.md) | 0.15 / 0.47 per 1M tok | sync | Qwen3.8 Omni Flash is Alibaba's omni-modal reasoning model in the Qwen3.8 family, accepting text, image, audio and… |
+| [`alibaba/qwen4-35b-a3b`](models/alibaba/qwen4-35b-a3b.md) | 0.06 / 0.36 per 1M tok | sync | Qwen4 35B A3B is the first open-weight model of Alibaba's Qwen4 generation, released in December 2026 on the same… |
 | [`alibaba/qwen4-max`](models/alibaba/qwen4-max.md) | 1.5 / 4.5 per 1M tok | sync | Qwen4 Max is the flagship of Alibaba's Qwen 4 generation, released in November 2026. It is a multimodal reasoning… |
 | [`anthropic/claude-fable-5`](models/anthropic/claude-fable-5.md) | 10 / 50 per 1M tok | sync | Claude Fable 5 is a Mythos-class model from Anthropic, built for autonomous knowledge work and coding. It supports… |
 | [`anthropic/claude-fable-5.1`](models/anthropic/claude-fable-5.1.md) | 10 / 50 per 1M tok | sync | Claude Fable 5.1 improves on Claude Fable 5 across the board, with the biggest gains in agentic coding, long-running… |
@@ -3832,6 +3833,7 @@
 | [`lightricks/ltx-2.3-pro/video-extend`](models/lightricks/ltx-2.3-pro/video-extend.md) | 0.2–2 | async | LTX 2.3 Pro Video Extend by Lightricks continues an existing clip with 2 to 20 seconds of new footage (default 5),… |
 | [`lightricks/ltx-2.5/audio-to-video/fast`](models/lightricks/ltx-2.5/audio-to-video/fast.md) | ~2.6 | async | LTX 2.5 Audio to Video Fast by Lightricks generates a 1080p video driven by a 2 to 20 second audio clip, starting from… |
 | [`lightricks/ltx-2.5/audio-to-video/pro`](models/lightricks/ltx-2.5/audio-to-video/pro.md) | ~3.4 | async | LTX 2.5 Audio to Video Pro by Lightricks generates a 1080p video driven by a 2 to 20 second audio clip, starting from… |
+| [`lightricks/ltx-2.5/layout-to-render`](models/lightricks/ltx-2.5/layout-to-render.md) | ~1 | async | LTX 2.5 Layout to Render by Lightricks renders a rough 3D layout video, such as a clay render or viewport playblast,… |
 | [`lightricks/ltx-2.5/upscale`](models/lightricks/ltx-2.5/upscale.md) | ~0.4 | async | Ltx 2.5 Upscale by Lightricks upscales an H.264 or HEVC video of up to 200 MB, with a short side of at least 480… |
 | [`luma/ray/3.2/image-to-video`](models/luma/ray/3.2/image-to-video.md) | 0.5–12 | async | Agent Ray 3.2 by Luma - animate still images into dynamic videos with AI. Transform photos into cinematic clips with… |
 | [`luma/ray/3.2/text-to-video`](models/luma/ray/3.2/text-to-video.md) | 0.5–4 | async | Luma Ray 3.2 Text to Video generates a 5 or 10 second clip from a text prompt at 540p, 720p, or 1080p, with an… |
@@ -3905,6 +3907,7 @@
 | [`pixverse/v6/text-to-video`](models/pixverse/v6/text-to-video.md) | 0.025–1.725 | async | PixVerse V6 text-to-video generates a 1 to 15 second clip from a text prompt at 360p to 1080p, with aspect ratio and… |
 | [`pixverse/v6/transition`](models/pixverse/v6/transition.md) | 0.025–1.725 | async | PixVerse V6 transition generates a 1 to 15 second clip that moves from a first-frame image to an end-frame image,… |
 | [`pixverse/v7/image-to-video`](models/pixverse/v7/image-to-video.md) | 0.10656–15.984 | async | PixVerse V7 image-to-video animates a first-frame image into a 3 to 60 second clip guided by a text prompt at 480p,… |
+| [`pixverse/v7/reference-to-video`](models/pixverse/v7/reference-to-video.md) | ~0.3552 | async | PixVerse V7 reference-to-video generates a 3 to 60 second clip guided by reference images, videos and audio named in… |
 | [`pixverse/v7/text-to-video`](models/pixverse/v7/text-to-video.md) | 0.10656–15.984 | async | PixVerse V7 text-to-video generates a 3 to 60 second clip from a text prompt at 480p, 720p, 1080p, or 2K, with 8… |
 | [`sandai/magi-2`](models/sandai/magi-2.md) | 0.32–2.4 | async | MAGI-2 by Sand AI turns text, a first and last frame, or reference images, videos and audio into a 1080p video of 4 to… |
 | [`sandai/magi-2/image-to-video`](models/sandai/magi-2/image-to-video.md) | 0.32–2.4 | async | MAGI-2 by Sand AI animates a first frame, or a first and last frame, into a 1080p video of 4 to 30 seconds with native… |
@@ -3920,6 +3923,7 @@
 | [`tencent/vega-video/1.0-rtc/image-to-video`](models/tencent/vega-video/1.0-rtc/image-to-video.md) | 0.12–1.2 | async | Vega Video 1.0 RTC by Tencent Cloud WAND animates a first frame, or a first and last frame, into a 480p to 1080p video… |
 | [`tencent/vega-video/1.0-rtc/reference-to-video`](models/tencent/vega-video/1.0-rtc/reference-to-video.md) | 0.12–1.2 | async | Vega Video 1.0 RTC by Tencent Cloud WAND creates a 480p to 1080p video of 4 to 15 seconds guided by up to 9 reference… |
 | [`tencent/vega-video/1.0-rtc/text-to-video`](models/tencent/vega-video/1.0-rtc/text-to-video.md) | 0.12–1.2 | async | Vega Video 1.0 RTC by Tencent Cloud WAND turns a text prompt into a 480p to 1080p video of 4 to 15 seconds. |
+| [`topaz/bit-depth/video`](models/topaz/bit-depth/video.md) | ~1.2 | async | Topaz Bit Depth converts 8-bit SDR video to 10-bit with Topaz Labs Hyperion 3, removing banding in gradients while… |
 | [`topaz/upscale/video`](models/topaz/upscale/video.md) | ~0.1 | async | Topaz Video Upscale enlarges a video 1× to 4× and cleans it up with adjustable noise, halo and compression-artifact… |
 | [`veed/lipsync/2.0`](models/veed/lipsync/2.0.md) | ~0.35 | async | VEED Lipsync 2.0 makes the person in a video articulate a new audio track. |
 | [`veed/reframe`](models/veed/reframe.md) | ~5 | async | VEED Reframe turns a landscape, square or 4:5 talking video into a 9:16 vertical video that follows the active speaker… |

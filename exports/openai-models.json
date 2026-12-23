@@ -92,6 +92,12 @@
    "owned_by": "alibaba"
   },
   {
+   "id": "alibaba/qwen4-35b-a3b",
+   "object": "model",
+   "created": 0,
+   "owned_by": "alibaba"
+  },
+  {
    "id": "alibaba/qwen4-max",
    "object": "model",
    "created": 0,
