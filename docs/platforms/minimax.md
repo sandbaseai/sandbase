@@ -6,7 +6,7 @@ Call 5 Minimax models through SandBase with one API key: no separate account, on
 |---|---|---|
 | [`minimax/minimax-m2.5`](../models/minimax/minimax-m2.5.md) | MiniMax-M2.5 is a MiniMax M2-series language model released in February 2026 for real-world productivity, trained with reinforcement… | $0.3 input / $1.2 output per 1M tokens |
 | [`minimax/minimax-m2.7`](../models/minimax/minimax-m2.7.md) | MiniMax-M2.7 is a MiniMax M2-series language model that MiniMax describes as its first model to take part in its own development, building… | $0.3 input / $1.2 output per 1M tokens |
-| [`minimax/minimax-m3`](../models/minimax/minimax-m3.md) | MiniMax-M3 is MiniMax's flagship multimodal foundation model, which MiniMax describes as open-weight. It is built on MiniMax Sparse… | $0.3 input / $1.2 output per 1M tokens |
+| [`minimax/minimax-m3`](../models/minimax/minimax-m3.md) | MiniMax-M3 is MiniMax's flagship multimodal foundation model, which MiniMax describes as open-weight. It is built on MiniMax Sparse… | $0.6 input / $2.4 output per 1M tokens |
 | [`minimax/minimax-m3.1-flash`](../models/minimax/minimax-m3.1-flash.md) | MiniMax-M3.1-Flash is the fast, cost-efficient tier of MiniMax's M3.1 generation, which MiniMax describes as an ultra-efficient… | $0.15 input / $0.6 output per 1M tokens |
 | [`minimax/minimax-m4`](../models/minimax/minimax-m4.md) | MiniMax M4 is the latest generation of MiniMax models. It accepts text, image and video input, always reasons before answering with… | $0.8 input / $3.1 output per 1M tokens |
 

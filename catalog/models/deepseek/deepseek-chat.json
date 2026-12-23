@@ -1,17 +1,19 @@
 {
   "name": "deepseek/deepseek-chat",
-  "display_name": "DeepSeek: DeepSeek V3",
+  "display_name": "DeepSeek: DeepSeek Chat",
   "type": "llm",
   "vendor": "DeepSeek",
   "vendor_slug": "deepseek",
-  "description": "DeepSeek-V3 is the latest model from the DeepSeek team, building upon the instruction following and coding abilities of the previous versions. Pre-trained on nearly 15 trillion tokens, the reported evaluations reveal that the model outperforms other open-source models and rivals leading closed-source models.\n\nFor model details, please visit [the DeepSeek-V3 repo](https://github.com/deepseek-ai/DeepSeek-V3) for more information, or see the [launch announcement](https://api-docs.deepseek.com/news/news1226).",
+  "description": "DeepSeek Chat is the non-thinking mode of DeepSeek's current Flash model, matching DeepSeek's own `deepseek-chat` API alias. On SandBase it is served by DeepSeek V4.1 Flash with reasoning turned off, so it answers directly without reasoning tokens. It reads text and images, supports tool calling and structured output, and has a 1M-token context window.",
   "tags": [
     "chat",
+    "vision",
     "structured_output",
     "function_calling"
   ],
   "capabilities": [
     "chat",
+    "vision",
     "structured_output",
     "function_calling"
   ],
@@ -28,13 +30,20 @@
     "currency": "USD",
     "model": "per_token",
     "per_million_tokens": {
-      "input": 0.32,
-      "output": 0.89
-    }
+      "input": 0.3,
+      "output": 1.2,
+      "cache_read_multiplier": 0.02
+    },
+    "formula": "usage.prompt_tokens * 0.3 / 1000000 + usage.completion_tokens * 1.2 / 1000000 + usage.cached_tokens * 0.000006 / 1000000",
+    "formula_variables": [
+      "usage.cached_tokens",
+      "usage.completion_tokens",
+      "usage.prompt_tokens"
+    ]
   },
-  "readme": "This is DeepSeek V3, the December 2024 DeepSeek chat model, served under the ID `deepseek/deepseek-chat`. It is text-only, does not reason before it answers, and has a 164K-token context window. Use it for general chat and coding when you do not need images or reasoning.\n\n## When to use it\n\n- General chat and writing assistants on a budget.\n- Code generation and explanation.\n- Tool-calling and JSON-output steps in a pipeline.\n\n## Call it\n\nThe model works on Chat Completions (`/v1/chat/completions`).\n\n```python\nfrom openai import OpenAI\n\nclient = OpenAI(base_url=\"https://api.sandbase.ai/v1\", api_key=\"$SANDBASE_API_KEY\")\n\nresp = client.chat.completions.create(\n    model=\"deepseek/deepseek-chat\",\n    messages=[{\"role\": \"user\", \"content\": \"Explain what an API gateway does.\"}],\n    max_tokens=512,\n)\nprint(resp.choices[0].message.content)\n```\n\n## What works on SandBase\n\nChecked with real calls through SandBase on October 28, 2026.\n\n| Feature | Works | Notes |\n|---|---|---|\n| Streaming | Yes | `stream: true`, with `usage` in the last chunk when `stream_options.include_usage` is set. |\n| Tool calling | Yes | `tools` and `tool_choice`; returns `tool_calls`. |\n| Structured output | Yes | `response_format: {\"type\": \"json_schema\", …}` returned valid JSON. |\n| Image input | No | Requests with `image_url` parts fail. Send text only. |\n| Reasoning | No | `reasoning_tokens` is always 0. |\n\n## Limits and parameters\n\n- Context window: 163,840 tokens.\n- Maximum output: 16,384 tokens per request (`max_tokens`).\n- The request schema accepts `temperature`, `top_p`, `top_k`, `frequency_penalty`, `presence_penalty`, `seed` and `stop`.\n\n## Example response\n\nReal response to \"In two sentences, explain what an API gateway does.\" through Chat Completions, trimmed.\n\n```json\n{\n  \"id\": \"a8233b6c-efe…\",\n  \"object\": \"chat.completion\",\n  \"model\": \"deepseek/deepseek-chat\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"finish_reason\": \"stop\",\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"An API gateway acts as a single entry point for managing and routing API requests between clients and backend services. It handles tasks such as…\"\n      }\n    }\n  ],\n  \"usage\": {\n    \"completion_tokens\": 45,\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0\n    },\n    \"prompt_tokens\": 14,\n    \"prompt_tokens_details\": {\n      \"cache_write_tokens\": 0,\n      \"cached_tokens\": 0\n    },\n    \"total_tokens\": 59\n  }\n}\n```\n\n## Pricing\n\n| Tokens | Price per 1M |\n|---|---|\n| Input | $0.32 |\n| Output | $0.89 |\n\n## Related models\n\n- [DeepSeek V4.1 Flash](/models/deepseek/deepseek-v4.1-flash): DeepSeek's current fast model, with reasoning and image input.\n- [DeepSeek V3.2](/models/deepseek/deepseek-v3.2): a later V3 release.\n- [DeepSeek V4 Pro](/models/deepseek/deepseek-v4-pro): DeepSeek's larger V4 model.\n",
+  "readme": "DeepSeek Chat is the non-thinking mode of DeepSeek's current Flash model, the same thing DeepSeek's own API serves under `deepseek-chat`. On SandBase this ID runs DeepSeek V4.1 Flash with reasoning turned off: it answers directly, without reasoning tokens. It reads text and images and has a 1M-token context window.\n\nUntil December 2026 this ID served DeepSeek V3 (December 2024). For V4.1 Flash with reasoning on by default, use [DeepSeek V4.1 Flash](/models/deepseek/deepseek-v4.1-flash).\n\n## When to use it\n\n- Chat and writing assistants that need fast, direct answers.\n- Code generation and explanation where reasoning traces are not needed.\n- Tool-calling and JSON-output steps in a pipeline.\n- Screenshots and diagrams combined with text in one request.\n\n## Call it\n\nThe model works on Chat Completions (`/v1/chat/completions`).\n\n```python\nfrom openai import OpenAI\n\nclient = OpenAI(base_url=\"https://api.sandbase.ai/v1\", api_key=\"$SANDBASE_API_KEY\")\n\nresp = client.chat.completions.create(\n    model=\"deepseek/deepseek-chat\",\n    messages=[{\"role\": \"user\", \"content\": \"Explain what an API gateway does.\"}],\n    max_tokens=512,\n)\nprint(resp.choices[0].message.content)\n```\n\n## What works on SandBase\n\nChecked with real calls through SandBase on December 22, 2026.\n\n| Feature | Works | Notes |\n|---|---|---|\n| Streaming | Yes | `stream: true`, with `usage` in the last chunk when `stream_options.include_usage` is set. |\n| Tool calling | Yes | `tools` and `tool_choice`; returns `tool_calls`. |\n| Structured output | Yes | `response_format: {\"type\": \"json_schema\", …}` returned valid JSON. |\n| Image input | Yes | `image_url` parts with an https URL or a `data:` URI. |\n| Reasoning | Off | `reasoning_tokens` is 0. Sending `thinking: {\"type\": \"enabled\"}` turns it on for that request. |\n\n## Limits and parameters\n\n- Context window: 1,048,576 tokens.\n- Maximum output: 384,000 tokens per request (`max_tokens`).\n- The request schema accepts `temperature`, `top_p`, `top_k`, `frequency_penalty`, `presence_penalty`, `seed` and `stop`.\n\n## Example response\n\nReal response to \"In two sentences, explain what an API gateway does.\" through Chat Completions, trimmed.\n\n```json\n{\n  \"id\": \"43a3377b-96…\",\n  \"object\": \"chat.completion\",\n  \"model\": \"deepseek/deepseek-chat\",\n  \"choices\": [\n    {\n      \"index\": 0,\n      \"finish_reason\": \"stop\",\n      \"message\": {\n        \"role\": \"assistant\",\n        \"content\": \"An API gateway is a server that acts as the single entry point for all client requests to a backend system, routing each request to the appropriate mi…\"\n      }\n    }\n  ],\n  \"usage\": {\n    \"completion_tokens\": 58,\n    \"completion_tokens_details\": {\n      \"reasoning_tokens\": 0\n    },\n    \"prompt_tokens\": 15,\n    \"total_tokens\": 73\n  }\n}\n```\n\n## Pricing\n\n| Tokens | Price per 1M |\n|---|---|\n| Input | $0.30 |\n| Cached input | $0.006 |\n| Output | $1.20 |\n\n## Related models\n\n- [DeepSeek V4.1 Flash](/models/deepseek/deepseek-v4.1-flash): the same model with reasoning on by default.\n- [DeepSeek V4 Pro](/models/deepseek/deepseek-v4-pro): DeepSeek's larger V4 model.\n- [DeepSeek V3.2](/models/deepseek/deepseek-v3.2): an earlier V3 release.\n",
   "page_url": "https://www.sandbase.ai/model/deepseek/deepseek-chat",
   "published_at": "2024-12-26T19:28:40.559Z",
   "created_at": "2026-05-08T23:48:04.864Z",
-  "context_length": 163840
+  "context_length": 1048576
 }

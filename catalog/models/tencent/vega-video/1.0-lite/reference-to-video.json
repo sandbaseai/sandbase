@@ -166,7 +166,43 @@
     ],
     "reference_price": 0.2885
   },
+  "examples": [
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "images": [
+          "https://static.sandbase.ai/examples/c0df0e2c-4d39-494b-ad8e-715d72a3c4a5/input/e5e64c53-aaf8-491d-8126-ad97c291c272.jpg",
+          "https://static.sandbase.ai/examples/c0df0e2c-4d39-494b-ad8e-715d72a3c4a5/input/70f8c1a7-3ce1-4871-bde4-003f68be94a8.webp"
+        ],
+        "prompt": "The pink-haired basketball player in the blue jersey from image 2 walks into the jazz bar from image 1 and dances in front of the band while the camera tracks alongside."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/c0df0e2c-4d39-494b-ad8e-715d72a3c4a5/output/4ef8f97c-736d-4788-bbb5-dc60712b59f8.mp4"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "images": [
+          "https://static.sandbase.ai/examples/7af6675d-638c-4731-976a-903a77ed7690/input/689f0660-70c6-4dc4-a3ea-87cc1090fb2e.jpg"
+        ],
+        "prompt": "Use the slow forward camera move from video 1 to glide through the jazz bar from image 1 as the band plays under warm lights.",
+        "videos": [
+          "https://static.sandbase.ai/examples/7af6675d-638c-4731-976a-903a77ed7690/input/4bdb1d11-1999-4695-8f55-ea8d5c8fab27.mp4"
+        ]
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/7af6675d-638c-4731-976a-903a77ed7690/output/1049d32a-cc69-48b2-96ec-8d7df7c2a385.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# Vega Video 1.0 Lite Reference to Video\n\nWAND Vega Video 1.0 by Tencent Cloud, the cost-efficient tier with output up to 4K. This endpoint creates a 480p–4K video of 4 to 15 seconds guided by up to 9 reference images, 3 video clips and 3 audio clips.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Describe how to use the references, the scene and the motion. |\n| `images` | array | — | Up to 9 images (files or URLs), each up to 30 MB, aspect ratio between 1:4 and 4:1. |\n| `videos` | array | — | Up to 3 videos (files or URLs), each up to 50 MB. |\n| `audios` | array | — | Up to 3 audio clips (files or URLs), each up to 15 MB. Use together with reference images or videos. |\n| `duration` | integer | 5 | Output video duration in seconds (4-15). Billed per second. |\n| `aspect_ratio` | `adaptive` / `16:9` / `9:16` / `1:1` / `4:3` / `3:4` / `21:9` | adaptive | Output aspect ratio. adaptive follows the input material; with several inputs it falls back to 16:9. |\n| `resolution` | `480p` / `768p` / `1080p` / `2k` / `4k` | 768p | Output resolution. Price per second depends on resolution. |\n\n## Billing\n\nBilled per output second by resolution. The quote uses the requested `duration`.\n\n| Resolution | Per second | 5s clip |\n|---|---|---|\n| 480p | $0.0457 | $0.2285 |\n| 768p | $0.0577 | $0.2885 |\n| 1080p | $0.0769 | $0.3845 |\n| 2K | $0.0962 | $0.4810 |\n| 4K | $0.1154 | $0.5770 |\n\nReference videos are billed per input second at the same per-second rate as the output resolution. The first 5 reference images are free; each additional image costs $0.03.\n\nFailed runs are not charged.\n\n## Limits\n\n- Duration 4–15 seconds (integer).\n- Input files: images ≤ 30 MB, videos ≤ 50 MB, audio ≤ 15 MB; URLs must be publicly downloadable.\n- Reference audio must be combined with reference images or videos.\n- Reference images must have an aspect ratio between 1:4 and 4:1.\n- First/last frames cannot be mixed with references; use Image to Video for frames.\n",
+  "cover_url": "https://static.sandbase.ai/collections/2026/12/1163d633-76d8-4b95-b965-92de4fcd134b.jpg",
   "page_url": "https://www.sandbase.ai/model/tencent/vega-video/1.0-lite/reference-to-video",
   "published_at": "2026-12-21T00:00:00Z",
   "created_at": "2026-12-21T08:00:03.153Z"

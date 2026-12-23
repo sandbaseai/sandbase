@@ -254,7 +254,35 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "image": "https://static.sandbase.ai/examples/0342254c-6710-4b15-bc22-0ba41d6b36ad/input/091184ca-d00b-4530-8190-23fb4972d9a2.webp",
+        "prompt": "The player jumps and shoots; the ball drops through the hoop and the friends on the court cheer. Handheld camera follows the shot."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/0342254c-6710-4b15-bc22-0ba41d6b36ad/output/eefd85f9-a960-49bd-aed4-2ede7023e4fd.mp4"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "image": "https://static.sandbase.ai/examples/3903b235-fc31-4e47-851b-8d62f3b892c9/input/39a8b6a6-efc4-4ff8-8d77-23074fcfcd42.webp",
+        "prompt": "The jazz band starts playing; the camera slowly pushes in."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/3903b235-fc31-4e47-851b-8d62f3b892c9/output/e9ddc309-d40c-4ed9-95ab-84d53313bd35.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# Vega Video 1.0 Lite Image to Video\n\nWAND Vega Video 1.0 by Tencent Cloud, the cost-efficient tier with output up to 4K. This endpoint animates a first frame, or a first and last frame, into a 480p–4K video of 4 to 15 seconds.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string | — | Optional. Describe the motion and camera movement. |\n| `image` | string, required | — | First frame image (file or URL), up to 30 MB. |\n| `end_image` | string | — | Optional last frame image (file or URL), up to 30 MB. |\n| `duration` | integer | 5 | Output video duration in seconds (4-15). Billed per second. |\n| `aspect_ratio` | `adaptive` / `16:9` / `9:16` / `1:1` / `4:3` / `3:4` / `21:9` | adaptive | Output aspect ratio. adaptive follows the input material; with several inputs it falls back to 16:9. |\n| `resolution` | `480p` / `768p` / `1080p` / `2k` / `4k` | 768p | Output resolution. Price per second depends on resolution. |\n\n## Billing\n\nBilled per output second by resolution. The quote uses the requested `duration`.\n\n| Resolution | Per second | 5s clip |\n|---|---|---|\n| 480p | $0.0457 | $0.2285 |\n| 768p | $0.0577 | $0.2885 |\n| 1080p | $0.0769 | $0.3845 |\n| 2K | $0.0962 | $0.4810 |\n| 4K | $0.1154 | $0.5770 |\n\nFailed runs are not charged.\n\n## Limits\n\n- Duration 4–15 seconds (integer).\n- Input files: images ≤ 30 MB, videos ≤ 50 MB, audio ≤ 15 MB; URLs must be publicly downloadable.\n- A last frame needs a first frame.\n- If `prompt` is empty, a neutral motion prompt is sent.\n",
+  "cover_url": "https://static.sandbase.ai/collections/2026/12/8fab1cb1-1385-4701-9bac-adc202806e8f.jpg",
   "page_url": "https://www.sandbase.ai/model/tencent/vega-video/1.0-lite/image-to-video",
   "published_at": "2026-12-21T00:00:00Z",
   "created_at": "2026-12-21T07:59:24.661Z"

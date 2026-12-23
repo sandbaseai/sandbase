@@ -410,12 +410,12 @@
   },
   {
    "id": "deepseek/deepseek-chat",
-   "name": "DeepSeek: DeepSeek V3",
-   "description": "DeepSeek-V3 is the latest model from the DeepSeek team, building upon the instruction following and coding abilities of the previous versions. Pre-trained on nearly 15 trillion tokens, the reported evaluations reveal that the model outperforms other open-source models and rivals leading closed-source models. For model details, please visit [the DeepSeek-V3 repo](https://github.com/deepseek-ai/DeepSeek-V3) for more information, or see the [launch\u2026",
-   "context_length": 163840,
+   "name": "DeepSeek: DeepSeek Chat",
+   "description": "DeepSeek Chat is the non-thinking mode of DeepSeek's current Flash model, matching DeepSeek's own `deepseek-chat` API alias. On SandBase it is served by DeepSeek V4.1 Flash with reasoning turned off, so it answers directly without reasoning tokens. It reads text and images, supports tool calling and structured output, and has a 1M-token context window.",
+   "context_length": 1048576,
    "pricing": {
-    "prompt": "0.00000032",
-    "completion": "0.00000089",
+    "prompt": "0.0000003",
+    "completion": "0.0000012",
     "request": "0",
     "image": "0"
    }
@@ -882,8 +882,8 @@
    "description": "MiniMax-M3 is MiniMax's flagship multimodal foundation model, which MiniMax describes as open-weight. It is built on MiniMax Sparse Attention, which selects key-value blocks to cut long-context compute and supports up to a 1M-token context, and it was trained natively on text and visual data for image and video understanding. MiniMax positions it for long-horizon coding, agentic tool use and autonomous multi-step work such as research paper reproduction and GPU kernel optimization.",
    "context_length": 1000000,
    "pricing": {
-    "prompt": "0.0000003",
-    "completion": "0.0000012",
+    "prompt": "0.0000006",
+    "completion": "0.0000024",
     "request": "0",
     "image": "0"
    }

@@ -73,6 +73,7 @@
 | [Epic Games Store](epic-games-store.md) | 12 | data API |
 | [H&M](h-m.md) | 12 | data API |
 | [Hyperliquid](hyperliquid.md) | 12 | data API |
+| [Microsoft](microsoft.md) | 12 | audio model, image generation model |
 | [Open-Meteo](open-meteo.md) | 12 | data API |
 | [Tendata](tendata.md) | 12 | data API |
 | [US Census Bureau](us-census-bureau.md) | 12 | data API |
@@ -87,7 +88,6 @@
 | [Coinbase Exchange](coinbase-exchange.md) | 10 | data API |
 | [GetApp](getapp.md) | 10 | data API |
 | [Lightricks](lightricks.md) | 10 | video generation model |
-| [Microsoft](microsoft.md) | 10 | audio model, image generation model |
 | [Oriane](oriane.md) | 10 | data API |
 | [Temu](temu.md) | 10 | data API |
 | [EODHD](eodhd.md) | 9 | data API |

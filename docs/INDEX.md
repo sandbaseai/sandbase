@@ -1,9 +1,9 @@
 # SandBase capability index
 
-3916 capabilities · generated 2026-12-22T12:28:29Z
+3918 capabilities · generated 2026-12-23T00:41:01Z
 
 - [api](#api) (3058)
-- [audio](#audio) (166)
+- [audio](#audio) (168)
 - [embedding](#embedding) (2)
 - [image](#image) (251)
 - [llm](#llm) (126)
@@ -3137,6 +3137,8 @@
 | [`meta/sam-audio/span-separate`](models/meta/sam-audio/span-separate.md) | ~0.05 | async | SAM Audio by Meta isolates a sound using time spans that mark where it occurs, optionally guided by a text… |
 | [`meta/sam-audio/visual-separate`](models/meta/sam-audio/visual-separate.md) | ~0.05 | async | SAM Audio by Meta isolates the sound of an object or person in a video, guided by an optional mask video and text… |
 | [`microsoft/mai-transcribe-2.5`](models/microsoft/mai-transcribe-2.5.md) | ~0.001667 | sync | MAI Transcribe 2.5 is Microsoft's multilingual speech-to-text model. It transcribes audio in 65 languages with… |
+| [`microsoft/mai-voice-2.1/flash/text-to-speech`](models/microsoft/mai-voice-2.1/flash/text-to-speech.md) | 0.015 | async | MAI Voice 2.1 Flash by Microsoft is a low-latency text-to-speech model for voice agents and real-time apps, with 97… |
+| [`microsoft/mai-voice-2.1/text-to-speech`](models/microsoft/mai-voice-2.1/text-to-speech.md) | 0.022 | async | MAI Voice 2.1 by Microsoft converts text into expressive, natural speech for long-form content such as narration and… |
 | [`microsoft/vibevoice`](models/microsoft/vibevoice.md) | ~0.04 | async | VibeVoice 1.5B by Microsoft generates long-form, expressive speech with up to four speakers in one conversation, using… |
 | [`microsoft/vibevoice/0.5b`](models/microsoft/vibevoice/0.5b.md) | ~0.02 | async | VibeVoice 0.5B by Microsoft is a fast single-speaker text-to-speech model that reads long passages with one of six… |
 | [`microsoft/vibevoice/7b`](models/microsoft/vibevoice/7b.md) | ~0.04 | async | VibeVoice 7B by Microsoft generates long-form, expressive speech with up to four speakers in one conversation, using… |
@@ -3545,7 +3547,7 @@
 | [`anthropic/claude-sonnet-5.5`](models/anthropic/claude-sonnet-5.5.md) | 2 / 10 per 1M tok | sync | Claude Sonnet 5.5 is Anthropic's Sonnet-class model for well-scoped everyday work, succeeding Claude Sonnet 5 as a… |
 | [`anthropic/claude-sonnet-5.6`](models/anthropic/claude-sonnet-5.6.md) | 2 / 10 per 1M tok | sync | Claude Sonnet 5.6 is Anthropic's Sonnet-class model for high-volume coding, agentic, and everyday knowledge work,… |
 | [`bytedance/seed-2.1-pro`](models/bytedance/seed-2.1-pro.md) | 0.890208 / 4.451039 per 1M tok | sync | Seed 2.1 Pro is the larger of the two models in ByteDance Seed's Seed2.1 family, offered as Doubao-Seed-2.1-Pro… |
-| [`deepseek/deepseek-chat`](models/deepseek/deepseek-chat.md) | 0.32 / 0.89 per 1M tok | sync | DeepSeek-V3 is the latest model from the DeepSeek team, building upon the instruction following and coding abilities… |
+| [`deepseek/deepseek-chat`](models/deepseek/deepseek-chat.md) | 0.3 / 1.2 per 1M tok | sync | DeepSeek Chat is the non-thinking mode of DeepSeek's current Flash model, matching DeepSeek's own `deepseek-chat` API… |
 | [`deepseek/deepseek-v3.2`](models/deepseek/deepseek-v3.2.md) | 0.252 / 0.378 per 1M tok | sync | DeepSeek-V3.2 is DeepSeek's open-weight, reasoning-first model released in December 2025 as the official successor to… |
 | [`deepseek/deepseek-v4-flash`](models/deepseek/deepseek-v4-flash.md) | 0.3 / 1.2 per 1M tok | sync | DeepSeek V4 Flash is an efficiency-optimized Mixture-of-Experts model from DeepSeek with 284B total parameters and 13B… |
 | [`deepseek/deepseek-v4-flash-0731`](models/deepseek/deepseek-v4-flash-0731.md) | 0.3 / 1.2 per 1M tok | sync | DeepSeek V4 Flash 0731 is a sparse mixture-of-experts model from DeepSeek, with 13B active parameters out of 284B… |
@@ -3584,7 +3586,7 @@
 | [`meta/llama-guard-4-12b`](models/meta/llama-guard-4-12b.md) | 0.18 / 0.18 per 1M tok | sync | Llama Guard 4 is a Llama 4 Scout-derived multimodal pretrained model, fine-tuned for content safety classification.… |
 | [`minimax/minimax-m2.5`](models/minimax/minimax-m2.5.md) | 0.3 / 1.2 per 1M tok | sync | MiniMax-M2.5 is a MiniMax M2-series language model released in February 2026 for real-world productivity, trained with… |
 | [`minimax/minimax-m2.7`](models/minimax/minimax-m2.7.md) | 0.3 / 1.2 per 1M tok | sync | MiniMax-M2.7 is a MiniMax M2-series language model that MiniMax describes as its first model to take part in its own… |
-| [`minimax/minimax-m3`](models/minimax/minimax-m3.md) | 0.3 / 1.2 per 1M tok | sync | MiniMax-M3 is MiniMax's flagship multimodal foundation model, which MiniMax describes as open-weight. It is built on… |
+| [`minimax/minimax-m3`](models/minimax/minimax-m3.md) | 0.6 / 2.4 per 1M tok | sync | MiniMax-M3 is MiniMax's flagship multimodal foundation model, which MiniMax describes as open-weight. It is built on… |
 | [`minimax/minimax-m3.1-flash`](models/minimax/minimax-m3.1-flash.md) | 0.15 / 0.6 per 1M tok | sync | MiniMax-M3.1-Flash is the fast, cost-efficient tier of MiniMax's M3.1 generation, which MiniMax describes as an… |
 | [`minimax/minimax-m4`](models/minimax/minimax-m4.md) | 0.8 / 3.1 per 1M tok | sync | MiniMax M4 is the latest generation of MiniMax models. It accepts text, image and video input, always reasons before… |
 | [`moonshotai/kimi-k2.5`](models/moonshotai/kimi-k2.5.md) | 0.6 / 3 per 1M tok | sync | Kimi K2.5 is Moonshot AI's open-source native multimodal agentic model, built by continuing pretraining of Kimi K2 on… |

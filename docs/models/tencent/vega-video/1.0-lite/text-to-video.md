@@ -39,7 +39,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "tencent/vega-video/1.0-lite/text-to-video", "prompt": "A cat walks through a garden as the camera slowly pushes in."}'
+  -d '{"model": "tencent/vega-video/1.0-lite/text-to-video", "aspect_ratio": "16:9", "prompt": "A red vintage convertible drives along a coastal cliff road at golden hour; the camera tracks alongside, then rises to reveal the ocean."}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -47,7 +47,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('tencent/vega-video/1.0-lite/text-to-video', {'prompt': 'A cat walks through a garden as the camera slowly pushes in.'})
+result = SandBase().run('tencent/vega-video/1.0-lite/text-to-video', {'aspect_ratio': '16:9', 'prompt': 'A red vintage convertible drives along a coastal cliff road at golden hour; the camera tracks alongside, then rises to reveal the ocean.'})
 print(result["outputs"])
 ```
 
@@ -57,7 +57,8 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("tencent/vega-video/1.0-lite/text-to-video", {
-  "prompt": "A cat walks through a garden as the camera slowly pushes in."
+  "aspect_ratio": "16:9",
+  "prompt": "A red vintage convertible drives along a coastal cliff road at golden hour; the camera tracks alongside, then rises to reveal the ocean."
 });
 console.log(result.outputs);
 ```
@@ -67,7 +68,8 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "tencent/vega-video/1.0-lite/text-to-video", sandbase.Params{
-	"prompt": "A cat walks through a garden as the camera slowly pushes in.",
+	"aspect_ratio": "16:9",
+	"prompt": "A red vintage convertible drives along a coastal cliff road at golden hour; the camera tracks alongside, then rises to reveal the ocean.",
 })
 ```
 

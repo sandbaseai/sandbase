@@ -246,7 +246,33 @@
       }
     ]
   },
+  "examples": [
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "prompt": "A red vintage convertible drives along a coastal cliff road at golden hour; the camera tracks alongside, then rises to reveal the ocean."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/73cdba54-eb52-40f5-8851-caa89b5b54e3/output/bdf6ec01-3c4d-447c-8cd2-8ee9a5462d5b.mp4"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "prompt": "A paper boat drifts down a rain-soaked city gutter at night, neon reflections rippling on the water; low macro camera follows it."
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/40205a31-79f9-4fe4-a02e-a61644f7a2aa/output/2e3a7f7a-a99c-4624-a7fd-db33af9fe8e0.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# Vega Video 1.0 Lite Text to Video\n\nWAND Vega Video 1.0 by Tencent Cloud, the cost-efficient tier with output up to 4K. This endpoint turns a text prompt into a 480p–4K video of 4 to 15 seconds.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Describe the scene, subject and camera movement. |\n| `duration` | integer | 5 | Output video duration in seconds (4-15). Billed per second. |\n| `aspect_ratio` | `16:9` / `9:16` / `1:1` / `4:3` / `3:4` / `21:9` | 16:9 | Output aspect ratio. |\n| `resolution` | `480p` / `768p` / `1080p` / `2k` / `4k` | 768p | Output resolution. Price per second depends on resolution. |\n\n## Billing\n\nBilled per output second by resolution. The quote uses the requested `duration`.\n\n| Resolution | Per second | 5s clip |\n|---|---|---|\n| 480p | $0.0457 | $0.2285 |\n| 768p | $0.0577 | $0.2885 |\n| 1080p | $0.0769 | $0.3845 |\n| 2K | $0.0962 | $0.4810 |\n| 4K | $0.1154 | $0.5770 |\n\nFailed runs are not charged.\n\n## Limits\n\n- Duration 4–15 seconds (integer).\n- Input files: images ≤ 30 MB, videos ≤ 50 MB, audio ≤ 15 MB; URLs must be publicly downloadable.\n- Text prompt only.\n",
+  "cover_url": "https://static.sandbase.ai/collections/2026/12/03c936ff-4a5d-4b69-9b53-57dfa1387c78.jpg",
   "page_url": "https://www.sandbase.ai/model/tencent/vega-video/1.0-lite/text-to-video",
   "published_at": "2026-12-21T00:00:00Z",
   "created_at": "2026-12-21T07:58:33.553Z"

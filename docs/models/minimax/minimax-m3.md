@@ -2,13 +2,13 @@
 
 `minimax/minimax-m3` · LLM · Minimax · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.3 input / $1.2 output per 1M tokens · **Modes:** sync
+**Price:** $0.6 input / $2.4 output per 1M tokens · **Modes:** sync
 
 MiniMax-M3 is MiniMax's flagship multimodal foundation model, which MiniMax describes as open-weight. It is built on MiniMax Sparse Attention, which selects key-value blocks to cut long-context compute and supports up to a 1M-token context, and it was trained natively on text and visual data for image and video understanding. MiniMax positions it for long-horizon coding, agentic tool use and autonomous multi-step work such as research paper reproduction and GPU kernel optimization.
 
 ## Pricing
 
-- Input **$0.3** / output **$1.2** per 1M tokens (USD)
+- Input **$0.6** / output **$2.4** per 1M tokens (USD)
 - cache read multiplier: 0.2
 
 ## Call it
@@ -155,9 +155,9 @@ Real response to "A CUDA matrix-multiply kernel reaches only 8% of peak FP8 thro
 
 | Tokens | Price per 1M |
 |---|---|
-| Input | $0.30 |
-| Output | $1.20 |
-| Cached input (read) | $0.06 |
+| Input | $0.60 (over 512K input tokens: $1.20) |
+| Output | $2.40 (over 512K input tokens: $4.80) |
+| Cached input (read) | $0.12 (over 512K input tokens: $0.24) |
 
 Reasoning tokens are part of the output count and are billed at the output price.
 

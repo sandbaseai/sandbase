@@ -757,7 +757,7 @@ dataforseo/v3/serp/youtube/organic/live/advanced,api,DataForSEO,usage_based,,,,0
 dataforseo/v3/serp/youtube/video_comments/live/advanced,api,DataForSEO,usage_based,,,,0.002,0.002,,sync,POST /v1/run
 dataforseo/v3/serp/youtube/video_info/live/advanced,api,DataForSEO,per_call,0.006,,,,,,sync,POST /v1/run
 dataforseo/v3/serp/youtube/video_subtitles/live/advanced,api,DataForSEO,per_call,0.006,,,,,,sync,POST /v1/run
-deepseek/deepseek-chat,llm,DeepSeek,per_token,,0.32,0.89,,,,sync,POST /v1/chat/completions
+deepseek/deepseek-chat,llm,DeepSeek,per_token,,0.3,1.2,,,,sync,POST /v1/chat/completions
 deepseek/deepseek-v3.2,llm,DeepSeek,per_token,,0.252,0.378,,,,sync,POST /v1/chat/completions
 deepseek/deepseek-v4-flash,llm,DeepSeek,per_token,,0.3,1.2,,,,sync,POST /v1/chat/completions
 deepseek/deepseek-v4-flash-0731,llm,DeepSeek,per_token,,0.3,1.2,,,,sync,POST /v1/chat/completions
@@ -2180,6 +2180,8 @@ microsoft/mai-image-2.7-flash,image,Microsoft,formula,,,,0.025,0.025,,async,POST
 microsoft/mai-image-2.7-flash/edit,image,Microsoft,formula,,,,0.0129,0.0129,,async,POST /v1/run
 microsoft/mai-image-2.7/edit,image,Microsoft,formula,,,,0.0435,0.0435,,async,POST /v1/run
 microsoft/mai-transcribe-2.5,audio,Microsoft,formula,,,,0.001667,0.001667,,sync,POST /v1/run
+microsoft/mai-voice-2.1/flash/text-to-speech,audio,Microsoft,formula,,,,0.015,0.015,,async,POST /v1/run
+microsoft/mai-voice-2.1/text-to-speech,audio,Microsoft,formula,,,,0.022,0.022,,async,POST /v1/run
 microsoft/vibevoice,audio,Microsoft,formula,,,,0.04,0.04,,async,POST /v1/run
 microsoft/vibevoice/0.5b,audio,Microsoft,formula,,,,0.02,0.02,,async,POST /v1/run
 microsoft/vibevoice/7b,audio,Microsoft,formula,,,,0.04,0.04,,async,POST /v1/run
@@ -2229,7 +2231,7 @@ minimax/hailuo/2.3/standard/image-to-video,video,MiniMax,formula,,,,0.28,0.56,,a
 minimax/hailuo/2.3/standard/text-to-video,video,MiniMax,formula,,,,0.28,0.56,,async,POST /v1/run
 minimax/minimax-m2.5,llm,Minimax,per_token,,0.3,1.2,,,,sync,POST /v1/chat/completions
 minimax/minimax-m2.7,llm,Minimax,per_token,,0.3,1.2,,,,sync,POST /v1/chat/completions
-minimax/minimax-m3,llm,Minimax,per_token,,0.3,1.2,,,,sync,POST /v1/chat/completions
+minimax/minimax-m3,llm,Minimax,per_token,,0.6,2.4,,,,sync,POST /v1/chat/completions
 minimax/minimax-m3.1-flash,llm,Minimax,per_token,,0.15,0.6,,,,sync,POST /v1/chat/completions
 minimax/minimax-m4,llm,Minimax,per_token,,0.8,3.1,,,,sync,POST /v1/chat/completions
 minimax/minimax-music,audio,MiniMax,formula,,,,0.035,0.035,,async,POST /v1/run

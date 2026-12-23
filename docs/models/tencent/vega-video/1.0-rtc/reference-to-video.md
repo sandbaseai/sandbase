@@ -33,7 +33,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "tencent/vega-video/1.0-rtc/reference-to-video", "prompt": "A red fox runs through a snowy forest at sunrise, cinematic tracking shot"}'
+  -d '{"model": "tencent/vega-video/1.0-rtc/reference-to-video", "aspect_ratio": "16:9", "images": ["https://static.sandbase.ai/examples/966ccc27-7486-496b-9357-73e7537ca214/input/1004a76d-06e8-49d0-b2e1-17d8bee0e63b.jpg", "https://static.sandbase.ai/examples/966ccc27-7486-496b-9357-73e7537ca214/input/6d66a849-93ed-4d74-9920-07298ba11075.webp"], "prompt": "The pink-haired basketball player in the blue jersey from image 2 walks into the jazz bar from image 1 and dances in front of the band while the camera tracks alongside."}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -41,7 +41,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('tencent/vega-video/1.0-rtc/reference-to-video', {'prompt': 'A red fox runs through a snowy forest at sunrise, cinematic tracking shot'})
+result = SandBase().run('tencent/vega-video/1.0-rtc/reference-to-video', {'aspect_ratio': '16:9', 'images': ['https://static.sandbase.ai/examples/966ccc27-7486-496b-9357-73e7537ca214/input/1004a76d-06e8-49d0-b2e1-17d8bee0e63b.jpg', 'https://static.sandbase.ai/examples/966ccc27-7486-496b-9357-73e7537ca214/input/6d66a849-93ed-4d74-9920-07298ba11075.webp'], 'prompt': 'The pink-haired basketball player in the blue jersey from image 2 walks into the jazz bar from image 1 and dances in front of the band while the camera tracks alongside.'})
 print(result["outputs"])
 ```
 
@@ -51,7 +51,12 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("tencent/vega-video/1.0-rtc/reference-to-video", {
-  "prompt": "A red fox runs through a snowy forest at sunrise, cinematic tracking shot"
+  "aspect_ratio": "16:9",
+  "images": [
+    "https://static.sandbase.ai/examples/966ccc27-7486-496b-9357-73e7537ca214/input/1004a76d-06e8-49d0-b2e1-17d8bee0e63b.jpg",
+    "https://static.sandbase.ai/examples/966ccc27-7486-496b-9357-73e7537ca214/input/6d66a849-93ed-4d74-9920-07298ba11075.webp"
+  ],
+  "prompt": "The pink-haired basketball player in the blue jersey from image 2 walks into the jazz bar from image 1 and dances in front of the band while the camera tracks alongside."
 });
 console.log(result.outputs);
 ```
@@ -61,7 +66,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "tencent/vega-video/1.0-rtc/reference-to-video", sandbase.Params{
-	"prompt": "A red fox runs through a snowy forest at sunrise, cinematic tracking shot",
+	"aspect_ratio": "16:9",
+	"images": []any{"https://static.sandbase.ai/examples/966ccc27-7486-496b-9357-73e7537ca214/input/1004a76d-06e8-49d0-b2e1-17d8bee0e63b.jpg", "https://static.sandbase.ai/examples/966ccc27-7486-496b-9357-73e7537ca214/input/6d66a849-93ed-4d74-9920-07298ba11075.webp"},
+	"prompt": "The pink-haired basketball player in the blue jersey from image 2 walks into the jazz bar from image 1 and dances in front of the band while the camera tracks alongside.",
 })
 ```
 

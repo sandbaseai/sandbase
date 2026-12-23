@@ -4,7 +4,7 @@ Call 12 DeepSeek models through SandBase with one API key: no separate account, 
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`deepseek/deepseek-chat`](../models/deepseek/deepseek-chat.md) | DeepSeek-V3 is the latest model from the DeepSeek team, building upon the instruction following and coding abilities of the previous… | $0.32 input / $0.89 output per 1M tokens |
+| [`deepseek/deepseek-chat`](../models/deepseek/deepseek-chat.md) | DeepSeek Chat is the non-thinking mode of DeepSeek's current Flash model, matching DeepSeek's own `deepseek-chat` API alias. On SandBase… | $0.3 input / $1.2 output per 1M tokens |
 | [`deepseek/deepseek-v3.2`](../models/deepseek/deepseek-v3.2.md) | DeepSeek-V3.2 is DeepSeek's open-weight, reasoning-first model released in December 2025 as the official successor to V3.2-Exp. It… | $0.252 input / $0.378 output per 1M tokens |
 | [`deepseek/deepseek-v4-flash`](../models/deepseek/deepseek-v4-flash.md) | DeepSeek V4 Flash is an efficiency-optimized Mixture-of-Experts model from DeepSeek with 284B total parameters and 13B activated… | $0.3 input / $1.2 output per 1M tokens |
 | [`deepseek/deepseek-v4-flash-0731`](../models/deepseek/deepseek-v4-flash-0731.md) | DeepSeek V4 Flash 0731 is a sparse mixture-of-experts model from DeepSeek, with 13B active parameters out of 284B total. This… | $0.3 input / $1.2 output per 1M tokens |

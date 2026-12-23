@@ -1,0 +1,313 @@
+{
+  "name": "microsoft/mai-voice-2.1/flash/text-to-speech",
+  "display_name": "MAI Voice 2.1 Flash",
+  "type": "audio",
+  "vendor": "Microsoft",
+  "vendor_slug": "microsoft",
+  "description": "MAI Voice 2.1 Flash by Microsoft is a low-latency text-to-speech model for voice agents and real-time apps, with 97 prebuilt voices and 33 speaking styles across 28 locales.",
+  "tags": [
+    "text-to-speech"
+  ],
+  "capabilities": [
+    "text-to-speech"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "text"
+    ],
+    "properties": {
+      "text": {
+        "type": "string",
+        "title": "Text",
+        "examples": [
+          "Hello! This is MAI Voice Flash from Microsoft. It responds fast enough for real-time voice agents."
+        ],
+        "maxLength": 5000,
+        "minLength": 1,
+        "description": "The text to convert to speech."
+      },
+      "style": {
+        "enum": [
+          "adventurous",
+          "agent",
+          "angry",
+          "audiobook",
+          "caringempathy",
+          "confused",
+          "curious",
+          "customer_call_center",
+          "determined",
+          "disgusted",
+          "educational",
+          "embarrassed",
+          "encouraging",
+          "excited",
+          "fearful",
+          "friendlycheerful",
+          "happy",
+          "hopeful",
+          "jealous",
+          "joyful",
+          "narrator",
+          "neutral",
+          "nostalgic",
+          "reflective",
+          "regretful",
+          "relieved",
+          "sad",
+          "saddisappointed",
+          "serious",
+          "shouting",
+          "softvoice",
+          "surprised",
+          "whispering"
+        ],
+        "type": "string",
+        "title": "Style",
+        "examples": [
+          "joyful"
+        ],
+        "description": "Speaking style or emotion. Each voice supports its own subset of styles; leave empty for the voice's default delivery."
+      },
+      "voice": {
+        "enum": [
+          "cs-CZ-Grant",
+          "cs-CZ-Harper",
+          "da-DK-Grant",
+          "da-DK-Harper",
+          "de-DE-Grant",
+          "de-DE-Harper",
+          "de-DE-Klaus",
+          "de-DE-Mia",
+          "en-AU-Isla",
+          "en-GB-Emily",
+          "en-GB-Harry",
+          "en-IN-Dhruv",
+          "en-IN-Priya",
+          "en-US-Ethan",
+          "en-US-Grant",
+          "en-US-Harper",
+          "en-US-Iris",
+          "en-US-Jasper",
+          "en-US-Olivia",
+          "en-US-Sage",
+          "es-ES-Marta",
+          "es-MX-Alejo",
+          "es-MX-Grant",
+          "es-MX-Harper",
+          "es-MX-Valeria",
+          "fi-FI-Grant",
+          "fi-FI-Harper",
+          "fr-FR-Grant",
+          "fr-FR-Harper",
+          "fr-FR-Marc",
+          "fr-FR-Soleil",
+          "hi-IN-Arjun",
+          "hi-IN-Dhruv",
+          "hi-IN-Grant",
+          "hi-IN-Harper",
+          "hi-IN-Kavya",
+          "hi-IN-Priya",
+          "hu-HU-Bence",
+          "hu-HU-Grant",
+          "hu-HU-Harper",
+          "hu-HU-Levente",
+          "hu-HU-Lilla",
+          "hu-HU-Reka",
+          "id-ID-Grant",
+          "id-ID-Harper",
+          "it-IT-Grant",
+          "it-IT-Harper",
+          "it-IT-Luca",
+          "it-IT-Rosa",
+          "ko-KR-Grant",
+          "ko-KR-Haena",
+          "ko-KR-Harper",
+          "ko-KR-Junho",
+          "nb-NO-Grant",
+          "nb-NO-Harper",
+          "nl-NL-Grant",
+          "nl-NL-Harper",
+          "nl-NL-Sander",
+          "pl-PL-Grant",
+          "pl-PL-Harper",
+          "pt-BR-Caio",
+          "pt-BR-Grant",
+          "pt-BR-Harper",
+          "pt-BR-Luana",
+          "pt-BR-Pedro",
+          "pt-BR-Rafael",
+          "pt-PT-Grant",
+          "pt-PT-Harper",
+          "pt-PT-Rui",
+          "ro-RO-Andrei",
+          "ro-RO-Elena",
+          "ro-RO-Grant",
+          "ro-RO-Harper",
+          "ro-RO-Ioana",
+          "ro-RO-Radu",
+          "ru-RU-Grant",
+          "ru-RU-Harper",
+          "ru-RU-Lev",
+          "ru-RU-Masha",
+          "sv-SE-Grant",
+          "sv-SE-Harper",
+          "th-TH-Grant",
+          "th-TH-Harper",
+          "th-TH-Krit",
+          "th-TH-Nattapong",
+          "tr-TR-Aydin",
+          "tr-TR-Elif",
+          "tr-TR-Grant",
+          "tr-TR-Harper",
+          "vi-VN-Grant",
+          "vi-VN-Harper",
+          "zh-CN-Bo",
+          "zh-CN-Grant",
+          "zh-CN-Harper",
+          "zh-CN-Lan",
+          "zh-CN-Mei",
+          "zh-CN-Wei"
+        ],
+        "type": "string",
+        "title": "Voice",
+        "default": "en-US-Harper",
+        "description": "Prebuilt voice. The locale prefix sets the spoken language, for example `es-MX-Valeria` for Mexican Spanish."
+      },
+      "output_format": {
+        "enum": [
+          "mp3",
+          "wav",
+          "ogg_opus"
+        ],
+        "type": "string",
+        "title": "Output Format",
+        "default": "mp3",
+        "description": "Audio format of the generated speech (24 kHz mono)."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "examples": [
+                "https://static.sandbase.ai/admin-assets/2026/12/47931dfa-0d91-436a-9716-c83cb8da91d5.mp3"
+              ],
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "Math.max(1.0, Math.ceil(len(params.text ?? \"\") / 1000.0)) * 0.015",
+    "formula_variables": [
+      "params.text"
+    ],
+    "reference_price": 0.015,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.015
+      }
+    ]
+  },
+  "examples": [
+    {
+      "input": {
+        "text": "Hello! This is MAI Voice Flash from Microsoft. It responds fast enough for real-time voice agents.",
+        "voice": "en-US-Harper"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/3682c7ba-c540-461f-92a1-e71d5f70f4fe/output/58c91cf2-95e4-4f7d-aad1-be4f82fedee9.mp3"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "style": "happy",
+        "text": "Thanks for calling. I can see your order shipped this morning, and it should arrive on Thursday. Is there anything else I can help you with today?",
+        "voice": "en-US-Ethan"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/1a770a07-7a6e-42e2-9f81-85cffc0bdd07/output/032cd549-2e13-4f6b-8097-60f53fa3908f.mp3"
+        }
+      ]
+    },
+    {
+      "input": {
+        "text": "您好，我是您的智能语音助手。您预订的航班明天上午九点起飞，请提前两小时到达机场办理值机。",
+        "voice": "zh-CN-Wei"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/0f7db07d-c86f-4c3a-8579-5c4465a6b6d2/output/2051b662-242d-4eb9-9f7f-522064d51f5b.mp3"
+        }
+      ]
+    }
+  ],
+  "readme": "# MAI Voice 2.1 Flash\n\nMicrosoft's low-latency text-to-speech model for voice agents. Supports 97 prebuilt voices and 33 speaking styles across 28 locales. Output is 24 kHz mono audio.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `text` | string | — | Text to speak, 1–5,000 characters. |\n| `voice` | string | `en-US-Harper` | Prebuilt voice. The locale prefix sets the spoken language, e.g. `zh-CN-Mei`, `es-MX-Valeria`. |\n| `style` | string | — | Speaking style or emotion, e.g. `joyful`, `narrator`, `whispering`. Each voice supports its own subset; leave empty for the voice's default delivery. |\n| `output_format` | `mp3` / `wav` / `ogg_opus` | `mp3` | Audio format. |\n\n## Billing\n\n$0.015 per started 1,000 characters, with a one-unit minimum.\n\n| Text | Price |\n|---|---|\n| 200 characters | $0.015 |\n| 1,000 characters | $0.015 |\n| 2,500 characters | $0.045 |\n\nFailed runs are not charged.\n",
+  "cover_url": "https://static.sandbase.ai/collections/2026/12/112c14f6-e145-4aff-b972-38028437d7ff.jpg",
+  "page_url": "https://www.sandbase.ai/model/microsoft/mai-voice-2.1/flash/text-to-speech",
+  "published_at": "2026-12-21T13:18:26.644Z",
+  "created_at": "2026-12-22T12:46:01.068Z"
+}

@@ -1,16 +1,15 @@
-# DeepSeek: DeepSeek V3 API: pricing, parameters and code examples
+# DeepSeek: DeepSeek Chat API: pricing, parameters and code examples
 
 `deepseek/deepseek-chat` · LLM · DeepSeek · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** $0.32 input / $0.89 output per 1M tokens · **Modes:** sync
+**Price:** $0.3 input / $1.2 output per 1M tokens · **Modes:** sync
 
-DeepSeek-V3 is the latest model from the DeepSeek team, building upon the instruction following and coding abilities of the previous versions. Pre-trained on nearly 15 trillion tokens, the reported evaluations reveal that the model outperforms other open-source models and rivals leading closed-source models.
-
-For model details, please visit [the DeepSeek-V3 repo](https://github.com/deepseek-ai/DeepSeek-V3) for more information, or see the [launch announcement](https://api-docs.deepseek.com/news/news1226).
+DeepSeek Chat is the non-thinking mode of DeepSeek's current Flash model, matching DeepSeek's own `deepseek-chat` API alias. On SandBase it is served by DeepSeek V4.1 Flash with reasoning turned off, so it answers directly without reasoning tokens. It reads text and images, supports tool calling and structured output, and has a 1M-token context window.
 
 ## Pricing
 
-- Input **$0.32** / output **$0.89** per 1M tokens (USD)
+- Input **$0.3** / output **$1.2** per 1M tokens (USD)
+- cache read multiplier: 0.02
 
 ## Call it
 
@@ -49,16 +48,19 @@ resp, err := c.Chat(ctx, "deepseek/deepseek-chat", []map[string]any{{"role": "us
 ```
 
 
-Capabilities: `chat`, `structured_output`, `function_calling`
+Capabilities: `chat`, `vision`, `structured_output`, `function_calling`
 ## Details
 
-This is DeepSeek V3, the December 2024 DeepSeek chat model, served under the ID `deepseek/deepseek-chat`. It is text-only, does not reason before it answers, and has a 164K-token context window. Use it for general chat and coding when you do not need images or reasoning.
+DeepSeek Chat is the non-thinking mode of DeepSeek's current Flash model, the same thing DeepSeek's own API serves under `deepseek-chat`. On SandBase this ID runs DeepSeek V4.1 Flash with reasoning turned off: it answers directly, without reasoning tokens. It reads text and images and has a 1M-token context window.
+
+Until December 2026 this ID served DeepSeek V3 (December 2024). For V4.1 Flash with reasoning on by default, use [DeepSeek V4.1 Flash](/models/deepseek/deepseek-v4.1-flash).
 
 ### When to use it
 
-- General chat and writing assistants on a budget.
-- Code generation and explanation.
+- Chat and writing assistants that need fast, direct answers.
+- Code generation and explanation where reasoning traces are not needed.
 - Tool-calling and JSON-output steps in a pipeline.
+- Screenshots and diagrams combined with text in one request.
 
 ### Call it
 
@@ -79,20 +81,20 @@ print(resp.choices[0].message.content)
 
 ### What works on SandBase
 
-Checked with real calls through SandBase on October 28, 2026.
+Checked with real calls through SandBase on December 22, 2026.
 
 | Feature | Works | Notes |
 |---|---|---|
 | Streaming | Yes | `stream: true`, with `usage` in the last chunk when `stream_options.include_usage` is set. |
 | Tool calling | Yes | `tools` and `tool_choice`; returns `tool_calls`. |
 | Structured output | Yes | `response_format: {"type": "json_schema", …}` returned valid JSON. |
-| Image input | No | Requests with `image_url` parts fail. Send text only. |
-| Reasoning | No | `reasoning_tokens` is always 0. |
+| Image input | Yes | `image_url` parts with an https URL or a `data:` URI. |
+| Reasoning | Off | `reasoning_tokens` is 0. Sending `thinking: {"type": "enabled"}` turns it on for that request. |
 
 ### Limits and parameters
 
-- Context window: 163,840 tokens.
-- Maximum output: 16,384 tokens per request (`max_tokens`).
+- Context window: 1,048,576 tokens.
+- Maximum output: 384,000 tokens per request (`max_tokens`).
 - The request schema accepts `temperature`, `top_p`, `top_k`, `frequency_penalty`, `presence_penalty`, `seed` and `stop`.
 
 ### Example response
@@ -101,7 +103,7 @@ Real response to "In two sentences, explain what an API gateway does." through C
 
 ```json
 {
-  "id": "a8233b6c-efe…",
+  "id": "43a3377b-96…",
   "object": "chat.completion",
   "model": "deepseek/deepseek-chat",
   "choices": [
@@ -110,21 +112,17 @@ Real response to "In two sentences, explain what an API gateway does." through C
       "finish_reason": "stop",
       "message": {
         "role": "assistant",
-        "content": "An API gateway acts as a single entry point for managing and routing API requests between clients and backend services. It handles tasks such as…"
+        "content": "An API gateway is a server that acts as the single entry point for all client requests to a backend system, routing each request to the appropriate mi…"
       }
     }
   ],
   "usage": {
-    "completion_tokens": 45,
+    "completion_tokens": 58,
     "completion_tokens_details": {
       "reasoning_tokens": 0
     },
-    "prompt_tokens": 14,
-    "prompt_tokens_details": {
-      "cache_write_tokens": 0,
-      "cached_tokens": 0
-    },
-    "total_tokens": 59
+    "prompt_tokens": 15,
+    "total_tokens": 73
   }
 }
 ```
@@ -133,14 +131,15 @@ Real response to "In two sentences, explain what an API gateway does." through C
 
 | Tokens | Price per 1M |
 |---|---|
-| Input | $0.32 |
-| Output | $0.89 |
+| Input | $0.30 |
+| Cached input | $0.006 |
+| Output | $1.20 |
 
 ### Related models
 
-- [DeepSeek V4.1 Flash](/models/deepseek/deepseek-v4.1-flash): DeepSeek's current fast model, with reasoning and image input.
-- [DeepSeek V3.2](/models/deepseek/deepseek-v3.2): a later V3 release.
+- [DeepSeek V4.1 Flash](/models/deepseek/deepseek-v4.1-flash): the same model with reasoning on by default.
 - [DeepSeek V4 Pro](/models/deepseek/deepseek-v4-pro): DeepSeek's larger V4 model.
+- [DeepSeek V3.2](/models/deepseek/deepseek-v3.2): an earlier V3 release.
 
 ---
 Machine-readable: [`catalog/models/deepseek/deepseek-chat.json`](../../../catalog/models/deepseek/deepseek-chat.json) · Store page: https://www.sandbase.ai/model/deepseek/deepseek-chat
