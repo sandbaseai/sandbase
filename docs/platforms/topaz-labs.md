@@ -13,7 +13,7 @@ Call 3 Topaz Labs models through SandBase with one API key: no separate account,
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "topaz/bit-depth/video", "video": "https://static.sandbase.ai/admin-assets/2026/12/f45ada96-d994-4a79-bbb9-121fc5f02857.mp4"}'
+  -d '{"model": "topaz/bit-depth/video", "video": "https://static.sandbase.ai/examples/2a5634e3-35a1-4d60-93f3-10a975202d51/input/34aed2d8-6513-4604-8bb7-e5d3ce1bbebf.mp4"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

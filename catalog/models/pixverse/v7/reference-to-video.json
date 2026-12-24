@@ -52,7 +52,7 @@
         "type": "string",
         "title": "Prompt",
         "examples": [
-          "@image1 walks through a sunlit greenhouse and stops to smell a flower, following the slow dolly-in camera move. Warm, cinematic light."
+          "@image1 walks slowly across a snowy field toward the camera, breath visible in the cold air. Cinematic, soft overcast light."
         ],
         "maxLength": 20000,
         "description": "Describe the video and what to take from each reference. Refer to references as @image1, @image2, @video1, @audio1, ... in upload order."
@@ -179,6 +179,40 @@
     ],
     "reference_price": 0.3552
   },
+  "examples": [
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "images": [
+          "https://static.sandbase.ai/examples/1d925484-b8ad-4003-a289-dda17877f080/input/cad891a6-8f85-4820-9978-a1b40277089d.png"
+        ],
+        "prompt": "@image1 walks slowly across a snowy field toward the camera, breath visible in the cold air. Cinematic, soft overcast light."
+      },
+      "output": [
+        {
+          "poster": "https://static.sandbase.ai/examples/1d925484-b8ad-4003-a289-dda17877f080/output/de23bb21-a5c0-4b69-8eda-0f129faf0669.jpg",
+          "url": "https://static.sandbase.ai/examples/1d925484-b8ad-4003-a289-dda17877f080/output/fe12867e-0502-474c-8bf5-d7358f2afd13.mp4"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "images": [
+          "https://static.sandbase.ai/examples/3cb5478f-acbf-4465-b648-5c5ce355ac1b/input/5effbdda-30d4-4fd9-95af-5a58e87da2d2.png",
+          "https://static.sandbase.ai/examples/3cb5478f-acbf-4465-b648-5c5ce355ac1b/input/fbf0aabb-6602-4d26-b8c4-8e7b794c778b.png"
+        ],
+        "prompt": "@image1 kneels in a snowy pine forest and gently pets @image2, who wags its tail; soft snowfall, slow push-in camera, warm cinematic light."
+      },
+      "output": [
+        {
+          "poster": "https://static.sandbase.ai/examples/3cb5478f-acbf-4465-b648-5c5ce355ac1b/output/797ee69d-b0e1-419d-81d2-34c81f0ca9c2.jpg",
+          "url": "https://static.sandbase.ai/examples/3cb5478f-acbf-4465-b648-5c5ce355ac1b/output/7f33fb19-d737-4ad9-86ce-0bc5349f8185.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# PixVerse V7 Reference to Video\n\nPixVerse V7 reference-to-video generates a 3 to 60 second clip from a prompt guided by reference images, videos and audio, at 480p, 720p, 1080p or 2K, with optional generated audio at no extra charge.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Describe the shot and what to take from each reference, using @image1, @video1, @audio1, ... in upload order. |\n| `images` | image URL list | — | Up to 30 references for characters, products, places or style. |\n| `videos` | video URL list | — | Up to 5 references for motion, camera or pacing. Each at least 3 s, 30 s combined. |\n| `audios` | audio URL list | — | Up to 5 voice or music clips. Each at least 3 s, 30 s combined. |\n| `aspect_ratio` | `auto` / `16:9` / `4:3` / `3:2` / `21:9` / `1:1` / `9:16` / `3:4` / `2:3` | `auto` | `auto` follows the references. |\n| `resolution` | `480p` / `720p` / `1080p` / `2k` | `720p` | Sets the price tier. |\n| `duration` | integer 3–60 | 5 | Output length in seconds. |\n| `generate_audio_switch` | boolean | false | Generate audio with the video. |\n| `seed` | integer | random | Fix it to compare prompt changes. |\n\nProvide at least one image or video reference.\n\n## Billing\n\nYou pay per billable second: the output duration plus the combined length of reference videos, rounded up to a whole second (at most 30 s of reference video). The rate depends on resolution:\n\n| Billable seconds | 480p | 720p | 1080p | 2k |\n|---|---|---|---|---|\n| 5 s output, image references (default) | $0.1776 | $0.3552 | $0.7104 | $1.332 |\n| 5 s output + 5 s reference video | $0.3552 | $0.7104 | $1.4208 | $2.664 |\n\nReference images, reference audio and generated audio add no charge. Failed runs are not charged.\n\n## Also on SandBase\n\nRelated: `pixverse/v7/image-to-video`, `pixverse/v7/text-to-video`.\n",
   "cover_url": "https://static.sandbase.ai/collections/2026/12/ab0387c0-c105-4647-b0f9-6bdc0a8330f0.jpg",
   "page_url": "https://www.sandbase.ai/model/pixverse/v7/reference-to-video",

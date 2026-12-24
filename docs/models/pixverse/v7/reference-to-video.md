@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "pixverse/v7/reference-to-video", "prompt": "@image1 walks through a sunlit greenhouse and stops to smell a flower, following the slow dolly-in camera move. Warm, cinematic light."}'
+  -d '{"model": "pixverse/v7/reference-to-video", "aspect_ratio": "16:9", "images": ["https://static.sandbase.ai/examples/1d925484-b8ad-4003-a289-dda17877f080/input/cad891a6-8f85-4820-9978-a1b40277089d.png"], "prompt": "@image1 walks slowly across a snowy field toward the camera, breath visible in the cold air. Cinematic, soft overcast light."}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('pixverse/v7/reference-to-video', {'prompt': '@image1 walks through a sunlit greenhouse and stops to smell a flower, following the slow dolly-in camera move. Warm, cinematic light.'})
+result = SandBase().run('pixverse/v7/reference-to-video', {'aspect_ratio': '16:9', 'images': ['https://static.sandbase.ai/examples/1d925484-b8ad-4003-a289-dda17877f080/input/cad891a6-8f85-4820-9978-a1b40277089d.png'], 'prompt': '@image1 walks slowly across a snowy field toward the camera, breath visible in the cold air. Cinematic, soft overcast light.'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,11 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("pixverse/v7/reference-to-video", {
-  "prompt": "@image1 walks through a sunlit greenhouse and stops to smell a flower, following the slow dolly-in camera move. Warm, cinematic light."
+  "aspect_ratio": "16:9",
+  "images": [
+    "https://static.sandbase.ai/examples/1d925484-b8ad-4003-a289-dda17877f080/input/cad891a6-8f85-4820-9978-a1b40277089d.png"
+  ],
+  "prompt": "@image1 walks slowly across a snowy field toward the camera, breath visible in the cold air. Cinematic, soft overcast light."
 });
 console.log(result.outputs);
 ```
@@ -49,7 +53,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "pixverse/v7/reference-to-video", sandbase.Params{
-	"prompt": "@image1 walks through a sunlit greenhouse and stops to smell a flower, following the slow dolly-in camera move. Warm, cinematic light.",
+	"aspect_ratio": "16:9",
+	"images": []any{"https://static.sandbase.ai/examples/1d925484-b8ad-4003-a289-dda17877f080/input/cad891a6-8f85-4820-9978-a1b40277089d.png"},
+	"prompt": "@image1 walks slowly across a snowy field toward the camera, breath visible in the cold air. Cinematic, soft overcast light.",
 })
 ```
 

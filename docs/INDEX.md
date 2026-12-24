@@ -1,13 +1,13 @@
 # SandBase capability index
 
-3922 capabilities · generated 2026-12-23T12:29:24Z
+3922 capabilities · generated 2026-12-24T00:40:24Z
 
 - [api](#api) (3058)
 - [audio](#audio) (168)
 - [embedding](#embedding) (2)
-- [image](#image) (251)
+- [image](#image) (250)
 - [llm](#llm) (127)
-- [video](#video) (316)
+- [video](#video) (317)
 
 ## api
 
@@ -3308,9 +3308,7 @@
 | [`google/nano-banana-2.1/edit`](models/google/nano-banana-2.1/edit.md) | 0.044–0.153 | async | Nano Banana 2.1 Edit is Google's latest fast image editing model, fusing up to 14 reference images with stronger… |
 | [`google/nano-banana-2/edit`](models/google/nano-banana-2/edit.md) | 0.045–0.165 | async | Nano Banana 2 is Google's new state-of-the-art image generation and editing model |
 | [`google/nano-banana-3`](models/google/nano-banana-3.md) | 0.0336–0.3542 | async | Nano Banana 3 is Google's most precise fast image generation model, with native 1K to 8K output, extreme aspect ratios… |
-| [`google/nano-banana-3/dense-perception`](models/google/nano-banana-3/dense-perception.md) | 0.0336–0.3402 | async | Nano Banana 3 Dense Perception turns an image into a pixel-aligned instance segmentation map, depth map or surface… |
 | [`google/nano-banana-3/edit`](models/google/nano-banana-3/edit.md) | 0.0336–0.3542 | async | Nano Banana 3 Edit is Google's most precise image editing model, merging multiple reference images with strong subject… |
-| [`google/nano-banana-3/segment`](models/google/nano-banana-3/segment.md) | 0.0336–0.3402 | async | Nano Banana 3 Segment cuts a described object out of an image onto a transparent background with Google's Nano Banana… |
 | [`google/nano-banana-3/upscale`](models/google/nano-banana-3/upscale.md) | 0.0504–0.3402 | async | Nano Banana 3 Upscale re-renders an image at 2K, 4K or 8K with Google's Nano Banana 3, keeping the composition, colors… |
 | [`google/nano-banana-pro`](models/google/nano-banana-pro.md) | 0.134–0.24 | async | Nano Banana Pro is Google's new state-of-the-art image generation and editing model |
 | [`google/nano-banana-pro/edit`](models/google/nano-banana-pro/edit.md) | 0.1362–0.2422 | async | Nano Banana Pro is Google's new state-of-the-art image generation and editing model |
@@ -3438,6 +3436,7 @@
 | [`reconviagen/reconviagen-0.5`](models/reconviagen/reconviagen-0.5.md) | 0.25–0.35 | async | ReconViaGen 0.5 reconstructs a textured 3D model (GLB with PBR materials) from one or more views of the same object;… |
 | [`recraft/recraft/v4.1`](models/recraft/recraft/v4.1.md) | 0.035 / call | async | Recraft V4.1 by Recraft - generate stunning images from text prompts with state-of-the-art AI. Supports multiple… |
 | [`recraft/recraft/v4.1/utility`](models/recraft/recraft/v4.1/utility.md) | 0.04 | async | Recraft V4.1 Utility by Recraft - generate stunning images from text prompts with state-of-the-art AI. Supports… |
+| [`recraft/remove-background`](models/recraft/remove-background.md) | 0.01 | async | Recraft Remove Background cuts the subject out of a raster or vector image and returns it on a transparent background.… |
 | [`sandbase-ai/cat-vton`](models/sandbase-ai/cat-vton.md) | 0.00125 / call | async | CatVTON is a virtual try-on model. It dresses the person in a photo with a garment from a second image, with controls… |
 | [`speridlabs/idol`](models/speridlabs/idol.md) | 0.1 / call | async | Idol by Sperid Labs turns a single image of an object into a 3D Gaussian splat (PLY) with a GLB point-cloud preview. |
 | [`tencent/hunyuan-3d/3.0/image-to-3d`](models/tencent/hunyuan-3d/3.0/image-to-3d.md) | 0.45–0.9 | async | Hunyuan 3d V3 is Tencent's image-to-3D AI model. Transform photographs into production-ready 3D meshes with accurate… |
@@ -3925,6 +3924,7 @@
 | [`tencent/vega-video/1.0-rtc/text-to-video`](models/tencent/vega-video/1.0-rtc/text-to-video.md) | 0.12–1.2 | async | Vega Video 1.0 RTC by Tencent Cloud WAND turns a text prompt into a 480p to 1080p video of 4 to 15 seconds. |
 | [`topaz/bit-depth/video`](models/topaz/bit-depth/video.md) | ~1.2 | async | Topaz Bit Depth converts 8-bit SDR video to 10-bit with Topaz Labs Hyperion 3, removing banding in gradients while… |
 | [`topaz/upscale/video`](models/topaz/upscale/video.md) | ~0.1 | async | Topaz Video Upscale enlarges a video 1× to 4× and cleans it up with adjustable noise, halo and compression-artifact… |
+| [`veed/fabric/2.0`](models/veed/fabric/2.0.md) | ~36 | async | VEED Fabric 2.0 turns one portrait, presenter or character image and an audio recording into a lip-synced talking… |
 | [`veed/lipsync/2.0`](models/veed/lipsync/2.0.md) | ~0.35 | async | VEED Lipsync 2.0 makes the person in a video articulate a new audio track. |
 | [`veed/reframe`](models/veed/reframe.md) | ~5 | async | VEED Reframe turns a landscape, square or 4:5 talking video into a 9:16 vertical video that follows the active speaker… |
 | [`vidu/2.0/image-to-video`](models/vidu/2.0/image-to-video.md) | 0.3 | async | Vidu 2.0 image-to-video animates a first-frame image into a 4 second clip from a text prompt, with adjustable motion… |

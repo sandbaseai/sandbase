@@ -1,12 +1,12 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-23T12:29:24Z",
+ "generated_at": "2026-12-24T00:40:24Z",
  "base_url": "https://api.sandbase.ai",
  "count": 3922,
  "counts_by_type": {
   "api": 3058,
-  "video": 316,
-  "image": 251,
+  "video": 317,
+  "image": 250,
   "audio": 168,
   "llm": 127,
   "embedding": 2
@@ -68320,26 +68320,6 @@
    "record": "catalog/models/google/nano-banana-3.json"
   },
   {
-   "name": "google/nano-banana-3/dense-perception",
-   "display_name": "Nano Banana 3 Dense Perception",
-   "type": "image",
-   "vendor": "Google",
-   "description": "Nano Banana 3 Dense Perception turns an image into a pixel-aligned instance segmentation map, depth map or surface normal map with Google's Nano Banana 3.",
-   "tags": [
-    "image-to-image"
-   ],
-   "modes": [
-    "async"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_from": 0.0336,
-    "usd_to": 0.3402
-   },
-   "record": "catalog/models/google/nano-banana-3/dense-perception.json"
-  },
-  {
    "name": "google/nano-banana-3/edit",
    "display_name": "Nano Banana 3 Edit",
    "type": "image",
@@ -68359,26 +68339,6 @@
     "usd_to": 0.3542
    },
    "record": "catalog/models/google/nano-banana-3/edit.json"
-  },
-  {
-   "name": "google/nano-banana-3/segment",
-   "display_name": "Nano Banana 3 Segment",
-   "type": "image",
-   "vendor": "Google",
-   "description": "Nano Banana 3 Segment cuts a described object out of an image onto a transparent background with Google's Nano Banana 3, keeping it at its original position on the full canvas for recompositing.",
-   "tags": [
-    "image-to-image"
-   ],
-   "modes": [
-    "async"
-   ],
-   "endpoint": "POST /v1/run",
-   "price": {
-    "model": "formula",
-    "usd_from": 0.0336,
-    "usd_to": 0.3402
-   },
-   "record": "catalog/models/google/nano-banana-3/segment.json"
   },
   {
    "name": "google/nano-banana-3/upscale",
@@ -70964,6 +70924,26 @@
     "usd_to": 0.04
    },
    "record": "catalog/models/recraft/recraft/v4.1/utility.json"
+  },
+  {
+   "name": "recraft/remove-background",
+   "display_name": "Recraft Remove Background",
+   "type": "image",
+   "vendor": "Recraft",
+   "description": "Recraft Remove Background cuts the subject out of a raster or vector image and returns it on a transparent background. It accepts PNG, JPG, WebP and SVG input up to 16 MP, returns lossless WebP or PNG for raster images, and keeps SVG input as SVG.",
+   "tags": [
+    "image-to-image"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.01,
+    "usd_to": 0.01
+   },
+   "record": "catalog/models/recraft/remove-background.json"
   },
   {
    "name": "sandbase-ai/cat-vton",
@@ -81237,6 +81217,25 @@
     "usd_reference": 0.1
    },
    "record": "catalog/models/topaz/upscale/video.json"
+  },
+  {
+   "name": "veed/fabric/2.0",
+   "display_name": "VEED Fabric 2.0",
+   "type": "video",
+   "vendor": "VEED",
+   "description": "VEED Fabric 2.0 turns one portrait, presenter or character image and an audio recording into a lip-synced talking video up to five minutes long at 720p. The output length follows the audio, and it works on photos, illustrations and 3D characters.",
+   "tags": [
+    "image-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_reference": 36
+   },
+   "record": "catalog/models/veed/fabric/2.0.json"
   },
   {
    "name": "veed/lipsync/2.0",

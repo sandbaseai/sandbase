@@ -1,0 +1,135 @@
+{
+  "name": "veed/fabric/2.0",
+  "display_name": "VEED Fabric 2.0",
+  "type": "video",
+  "vendor": "VEED",
+  "vendor_slug": "veed",
+  "description": "VEED Fabric 2.0 turns one portrait, presenter or character image and an audio recording into a lip-synced talking video up to five minutes long at 720p. The output length follows the audio, and it works on photos, illustrations and 3D characters.",
+  "tags": [
+    "image-to-video"
+  ],
+  "capabilities": [
+    "image-to-video"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "image",
+      "audio"
+    ],
+    "properties": {
+      "audio": {
+        "type": "string",
+        "title": "Audio",
+        "description": "Speech audio to lip-sync, as a file or URL. The video is as long as the audio, up to 5 minutes."
+      },
+      "image": {
+        "type": "string",
+        "title": "Image",
+        "description": "Portrait, presenter or character image to animate, as a file or URL."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(usage.duration ?? media_duration(params.audio) ?? 300.0) * 0.12",
+    "formula_variables": [
+      "params.audio",
+      "usage.duration"
+    ],
+    "reference_price": 36
+  },
+  "examples": [
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/3c4242af-9c64-4d67-b408-5ab98dbd4ca7/input/1f46125f-2bdb-4af7-a481-dbdb3c3d1b9f.mp3",
+        "image": "https://static.sandbase.ai/examples/3c4242af-9c64-4d67-b408-5ab98dbd4ca7/input/bf8c3cae-da4b-4ae9-b3e4-4331c17166cd.png"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/3c4242af-9c64-4d67-b408-5ab98dbd4ca7/output/c05dfb31-85a8-4184-a0ae-80f9bab01a30.mp4"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "audio": "https://static.sandbase.ai/examples/f3328f84-715d-4cd0-bedc-b52c1d975e99/input/ce05efa9-7aa6-40ba-aa01-10c12642a344.mp3",
+        "image": "https://static.sandbase.ai/examples/f3328f84-715d-4cd0-bedc-b52c1d975e99/input/747493ef-524e-4838-9aa3-139f18e6bf84.png"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/f3328f84-715d-4cd0-bedc-b52c1d975e99/output/4fe39b6c-e914-4b24-9925-80ed6fee387f.mp4"
+        }
+      ]
+    }
+  ],
+  "readme": "# VEED Fabric 2.0\nAnimate a portrait, presenter or character from one image and an audio recording. VEED Fabric 2.0 returns a 720p lip-synced talking video as long as the audio, up to five minutes.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image file or URL, required | — | Portrait, presenter or character to animate. Photos, illustrations and 3D characters work. |\n| `audio` | audio file or URL, required | — | Speech to lip-sync. Sets the video length, up to 5 minutes. |\n## Billing\n$0.12 per second of output video, which equals the audio length.\n| Audio length | Price |\n|---|---|\n| 5s | $0.60 |\n| 30s | $3.60 |\n| 1 min | $7.20 |\n| 5 min (max) | $36.00 |\nThe balance check before a run uses the audio length; it assumes 5 minutes when the length cannot be read. Failed runs are not charged.\n## Prompting\n- Use a clear, front-facing image with the face and mouth visible.\n- Use clean speech audio; background music and noise make lip-sync less precise.\n## Limits\n- Output is 720p.\n- Audio up to 5 minutes.\n## Also on SandBase\n- `veed/lipsync/2.0`: lip-sync an existing video to a new audio track.",
+  "cover_url": "https://static.sandbase.ai/collections/2026/12/5cc84cce-99c6-4fa4-ad22-d815dd135274.jpg",
+  "page_url": "https://www.sandbase.ai/model/veed/fabric/2.0",
+  "published_at": "2026-12-22T19:44:37.982Z",
+  "created_at": "2026-12-23T14:31:26.411Z"
+}

@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "topaz/bit-depth/video", "video": "https://static.sandbase.ai/admin-assets/2026/12/f45ada96-d994-4a79-bbb9-121fc5f02857.mp4"}'
+  -d '{"model": "topaz/bit-depth/video", "video": "https://static.sandbase.ai/examples/2a5634e3-35a1-4d60-93f3-10a975202d51/input/34aed2d8-6513-4604-8bb7-e5d3ce1bbebf.mp4"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('topaz/bit-depth/video', {'video': 'https://static.sandbase.ai/admin-assets/2026/12/f45ada96-d994-4a79-bbb9-121fc5f02857.mp4'})
+result = SandBase().run('topaz/bit-depth/video', {'video': 'https://static.sandbase.ai/examples/2a5634e3-35a1-4d60-93f3-10a975202d51/input/34aed2d8-6513-4604-8bb7-e5d3ce1bbebf.mp4'})
 print(result["outputs"])
 ```
 
@@ -39,7 +39,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("topaz/bit-depth/video", {
-  "video": "https://static.sandbase.ai/admin-assets/2026/12/f45ada96-d994-4a79-bbb9-121fc5f02857.mp4"
+  "video": "https://static.sandbase.ai/examples/2a5634e3-35a1-4d60-93f3-10a975202d51/input/34aed2d8-6513-4604-8bb7-e5d3ce1bbebf.mp4"
 });
 console.log(result.outputs);
 ```
@@ -49,7 +49,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "topaz/bit-depth/video", sandbase.Params{
-	"video": "https://static.sandbase.ai/admin-assets/2026/12/f45ada96-d994-4a79-bbb9-121fc5f02857.mp4",
+	"video": "https://static.sandbase.ai/examples/2a5634e3-35a1-4d60-93f3-10a975202d51/input/34aed2d8-6513-4604-8bb7-e5d3ce1bbebf.mp4",
 })
 ```
 

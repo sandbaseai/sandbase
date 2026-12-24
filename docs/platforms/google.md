@@ -1,6 +1,6 @@
-# Google models API: 100 endpoints with pricing and code examples
+# Google models API: 98 endpoints with pricing and code examples
 
-Call 100 Google models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 98 Google models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -72,9 +72,7 @@ Call 100 Google models through SandBase with one API key: no separate account, o
 | [`google/nano-banana-2.1/edit`](../models/google/nano-banana-2.1/edit.md) | Nano Banana 2.1 Edit is Google's latest fast image editing model, fusing up to 14 reference images with stronger subject consistency and… | from $0.044 to $0.153 per run, depending on parameters |
 | [`google/nano-banana-2/edit`](../models/google/nano-banana-2/edit.md) | Nano Banana 2 is Google's new state-of-the-art image generation and editing model | from $0.045 to $0.165 per run, depending on parameters |
 | [`google/nano-banana-3`](../models/google/nano-banana-3.md) | Nano Banana 3 is Google's most precise fast image generation model, with native 1K to 8K output, extreme aspect ratios and optional web… | from $0.0336 to $0.3542 per run, depending on parameters |
-| [`google/nano-banana-3/dense-perception`](../models/google/nano-banana-3/dense-perception.md) | Nano Banana 3 Dense Perception turns an image into a pixel-aligned instance segmentation map, depth map or surface normal map with… | from $0.0336 to $0.3402 per run, depending on parameters |
 | [`google/nano-banana-3/edit`](../models/google/nano-banana-3/edit.md) | Nano Banana 3 Edit is Google's most precise image editing model, merging multiple reference images with strong subject consistency and 1K… | from $0.0336 to $0.3542 per run, depending on parameters |
-| [`google/nano-banana-3/segment`](../models/google/nano-banana-3/segment.md) | Nano Banana 3 Segment cuts a described object out of an image onto a transparent background with Google's Nano Banana 3, keeping it at its… | from $0.0336 to $0.3402 per run, depending on parameters |
 | [`google/nano-banana-3/upscale`](../models/google/nano-banana-3/upscale.md) | Nano Banana 3 Upscale re-renders an image at 2K, 4K or 8K with Google's Nano Banana 3, keeping the composition, colors and text while… | from $0.0504 to $0.3402 per run, depending on parameters |
 | [`google/nano-banana-pro`](../models/google/nano-banana-pro.md) | Nano Banana Pro is Google's new state-of-the-art image generation and editing model | from $0.134 to $0.24 per run, depending on parameters |
 | [`google/nano-banana-pro/edit`](../models/google/nano-banana-pro/edit.md) | Nano Banana Pro is Google's new state-of-the-art image generation and editing model | from $0.1362 to $0.2422 per run, depending on parameters |

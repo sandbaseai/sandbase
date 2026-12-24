@@ -1583,9 +1583,7 @@ google/nano-banana-2.1,image,Google,formula,,,,0.04,0.149,,async,POST /v1/run
 google/nano-banana-2.1/edit,image,Google,formula,,,,0.044,0.153,,async,POST /v1/run
 google/nano-banana-2/edit,image,Google,formula,,,,0.045,0.165,,async,POST /v1/run
 google/nano-banana-3,image,Google,formula,,,,0.0336,0.3542,,async,POST /v1/run
-google/nano-banana-3/dense-perception,image,Google,formula,,,,0.0336,0.3402,,async,POST /v1/run
 google/nano-banana-3/edit,image,Google,formula,,,,0.0336,0.3542,,async,POST /v1/run
-google/nano-banana-3/segment,image,Google,formula,,,,0.0336,0.3402,,async,POST /v1/run
 google/nano-banana-3/upscale,image,Google,formula,,,,0.0504,0.3402,,async,POST /v1/run
 google/nano-banana-pro,image,Google,formula,,,,0.134,0.24,,async,POST /v1/run
 google/nano-banana-pro/edit,image,Google,formula,,,,0.1362,0.2422,,async,POST /v1/run
@@ -2683,6 +2681,7 @@ reclame-aqui/segments,api,Reclame Aqui,formula,,,,0.01,0.01,,sync,POST /v1/run
 reconviagen/reconviagen-0.5,image,reconviagen,formula,,,,0.25,0.35,,async,POST /v1/run
 recraft/recraft/v4.1,image,Recraft,per_call,0.035,,,,,,async,POST /v1/run
 recraft/recraft/v4.1/utility,image,Recraft,formula,,,,0.04,0.04,,async,POST /v1/run
+recraft/remove-background,image,Recraft,formula,,,,0.01,0.01,,async,POST /v1/run
 reddit/app/check-subreddit-muted,api,Reddit,per_call,0.001,,,,,,sync,POST /v1/run
 reddit/app/comment-replies,api,Reddit,per_call,0.001,,,,,,sync,POST /v1/run
 reddit/app/community-highlights,api,Reddit,per_call,0.001,,,,,,sync,POST /v1/run
@@ -3420,6 +3419,7 @@ vaquill/coverage,api,Vaquill,formula,,,,0,0,,async,POST /v1/run
 vaquill/divisions,api,Vaquill,per_call,0.01,,,,,,async,POST /v1/run
 vaquill/resolve,api,Vaquill,usage_based,,,,0.02,0.02,,async,POST /v1/run
 veed/clean-audio,audio,VEED,formula,,,,0.0125,0.0125,,async,POST /v1/run
+veed/fabric/2.0,video,VEED,formula,,,,36,36,,async,POST /v1/run
 veed/lipsync/2.0,video,VEED,formula,,,,0.35,0.35,,async,POST /v1/run
 veed/reframe,video,VEED,formula,,,,5,5,,async,POST /v1/run
 velabreakout/breakouts,api,Vela Breakout,per_call,0.02,,,,,,async,POST /v1/run

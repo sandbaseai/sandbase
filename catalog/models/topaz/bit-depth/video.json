@@ -155,7 +155,35 @@
     ],
     "reference_price": 1.2
   },
+  "examples": [
+    {
+      "input": {
+        "video": "https://static.sandbase.ai/examples/2a5634e3-35a1-4d60-93f3-10a975202d51/input/34aed2d8-6513-4604-8bb7-e5d3ce1bbebf.mp4"
+      },
+      "output": [
+        {
+          "poster": "https://static.sandbase.ai/examples/2a5634e3-35a1-4d60-93f3-10a975202d51/output/56be53c7-b96b-4128-a60f-df3e96619eaf.jpg",
+          "url": "https://static.sandbase.ai/examples/2a5634e3-35a1-4d60-93f3-10a975202d51/output/718c87cb-acf0-4f3d-adcc-1b448c718dae.mp4"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "compression_strength": 0.7,
+        "quant_strength": 0.8,
+        "video": "https://static.sandbase.ai/examples/b8e852a5-ae81-48ae-8f8d-5db55be1f1cd/input/fca1819c-9502-47d2-880e-d70abdc91c9d.mp4"
+      },
+      "output": [
+        {
+          "poster": "https://static.sandbase.ai/examples/b8e852a5-ae81-48ae-8f8d-5db55be1f1cd/output/e7e7049d-8ceb-4215-aa21-63fbc267a2a5.jpg",
+          "url": "https://static.sandbase.ai/examples/b8e852a5-ae81-48ae-8f8d-5db55be1f1cd/output/2889dc96-e531-4202-bcf9-1218f9466b80.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# Topaz Bit Depth Video\n\nTopaz Bit Depth converts 8-bit SDR video to 10-bit with Topaz Labs Hyperion 3, removing banding in gradients while keeping the source resolution, frame rate and SDR (BT.709) color.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `video` | video URL, required | — | 8-bit SDR source video. |\n| `output_format` | `mp4` / `prores` | `mp4` | `mp4`: 10-bit H.265. `prores`: 10-bit ProRes 422 HQ (.mov). |\n| `quant_strength` | number 0–1 | 0.5 | Banding reduction. |\n| `noise_strength` | number 0–1 | 0 | Noise and grain removal. |\n| `compression_strength` | number 0–1 | 0.5 | Compression artifact removal. |\n| `max_value_increase` | number 0–1 | 0 | Extend highlights beyond the SDR range. |\n| `min_value_decrease` | number 0–1 | 0 | Extend shadows beyond the SDR range. |\n\n## Billing\n\nYou pay per second of video, rounded up to a whole second. The rate depends on the source resolution and assumes 30 fps; sources above 30 fps cost proportionally more (60 fps costs twice as much).\n\n| Source | Per second | 5 s | 10 s | 60 s |\n|---|---|---|---|---|\n| up to 1080p | $0.24 | $1.20 | $2.40 | $14.40 |\n| above 1080p (2K / 4K) | $0.52 | $2.60 | $5.20 | $31.20 |\n\nCleanup and range settings and the output format add no charge. Failed runs are not charged.\n\n## Also on SandBase\n\nRelated: `topaz/upscale/video`.\n",
+  "cover_url": "https://static.sandbase.ai/collections/2026/12/f676bb29-1cc2-4c8e-bcce-cb0195a06fb8.jpg",
   "page_url": "https://www.sandbase.ai/model/topaz/bit-depth/video",
   "published_at": "2026-12-16T02:28:01.428Z",
   "created_at": "2026-12-23T11:49:45.56Z"

@@ -1,0 +1,145 @@
+{
+  "name": "recraft/remove-background",
+  "display_name": "Recraft Remove Background",
+  "type": "image",
+  "vendor": "Recraft",
+  "vendor_slug": "recraft",
+  "description": "Recraft Remove Background cuts the subject out of a raster or vector image and returns it on a transparent background. It accepts PNG, JPG, WebP and SVG input up to 16 MP, returns lossless WebP or PNG for raster images, and keeps SVG input as SVG.",
+  "tags": [
+    "image-to-image"
+  ],
+  "capabilities": [
+    "image-to-image"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "image"
+    ],
+    "properties": {
+      "image": {
+        "type": "string",
+        "title": "Image",
+        "examples": [
+          "https://static.sandbase.ai/admin-assets/2026/12/9aab995b-1739-47cb-859a-eeeef70f634c.png"
+        ],
+        "description": "Image to process, as a file or URL. PNG, JPG, WebP or SVG, under 20 MB and up to 16 MP, with sides between 256 and 4096 px."
+      },
+      "output_format": {
+        "enum": [
+          "webp",
+          "png"
+        ],
+        "type": "string",
+        "title": "Output Format",
+        "default": "webp",
+        "description": "Raster output format. WebP is lossless. SVG input always returns SVG."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "0.01",
+    "formula_variables": [],
+    "reference_price": 0.01,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0.01
+      }
+    ]
+  },
+  "examples": [
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/ade996f0-f88f-4fcf-baa7-fb443d36f7a2/input/f8c5eb51-e0c9-4785-bdbe-5d5383f22313.png",
+        "output_format": "png"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/ade996f0-f88f-4fcf-baa7-fb443d36f7a2/output/e4927d18-a46e-433d-95cc-69b154da7ed0.png"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/89c97493-2996-481f-90d1-bfb87de28cb2/input/587e0715-2b5b-4ea1-b9db-e2d642d5d08a.png",
+        "output_format": "webp"
+      },
+      "output": [
+        {
+          "url": "https://static.sandbase.ai/examples/89c97493-2996-481f-90d1-bfb87de28cb2/output/025c40f4-32c3-4e25-a6cd-226399f85798.webp"
+        }
+      ]
+    }
+  ],
+  "readme": "# Recraft Remove Background\nCut the subject out of an image with Recraft and get it back on a transparent background. Raster images come back as lossless WebP or PNG; SVG input stays SVG.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `image` | image file or URL, required | — | PNG, JPG, WebP or SVG, under 20 MB and up to 16 MP, sides 256–4096 px. Smaller SVGs are scaled up. |\n| `output_format` | `webp` / `png` | `webp` | Raster output format. WebP is lossless. Ignored for SVG input. |\n## Billing\n$0.01 per image. Failed runs are not charged.\n## Limits\n- One image per request.\n- Sides must be between 256 and 4096 px.\n## Also on SandBase\n- `recraft/recraft/v4.1`: generate images with Recraft V4.1.",
+  "cover_url": "https://static.sandbase.ai/collections/2026/12/542abb1a-58f0-4334-b07a-76f972580a93.jpg",
+  "page_url": "https://www.sandbase.ai/model/recraft/remove-background",
+  "published_at": "2026-12-09T22:38:15.653Z",
+  "created_at": "2026-12-23T14:31:04.573Z"
+}

@@ -121,6 +121,35 @@
     ],
     "reference_price": 1
   },
+  "examples": [
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/15060c03-efd0-4836-9212-d435638b39c0/input/2d8d64f9-953e-40a0-9bb0-905286807895.png",
+        "prompt": "Render the 3D scene in realistic cinematic lighting matching the reference look, with detailed materials and natural shadows.",
+        "video": "https://static.sandbase.ai/examples/15060c03-efd0-4836-9212-d435638b39c0/input/18809264-eab5-496f-bec7-38f855cb027f.mp4"
+      },
+      "output": [
+        {
+          "poster": "https://static.sandbase.ai/examples/15060c03-efd0-4836-9212-d435638b39c0/output/893933d8-2153-4873-a28b-b28003a71673.jpg",
+          "url": "https://static.sandbase.ai/examples/15060c03-efd0-4836-9212-d435638b39c0/output/5517d5e0-9784-4aad-ba47-da396d8dfadc.mp4"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "image": "https://static.sandbase.ai/examples/e0f454fe-e26d-47b2-9887-d5029b06fa2f/input/f4cd2dc1-4cdf-4496-8405-b54967983b3b.png",
+        "prompt": "Render the town street in deep winter: fresh snow on the road and rooftops, soft falling snow and warm low sunlight through the haze, keeping the man's walk and the camera move.",
+        "video": "https://static.sandbase.ai/examples/e0f454fe-e26d-47b2-9887-d5029b06fa2f/input/ffe33fc2-5556-4652-8844-2548e4d0823e.mp4"
+      },
+      "output": [
+        {
+          "poster": "https://static.sandbase.ai/examples/e0f454fe-e26d-47b2-9887-d5029b06fa2f/output/9e335113-3f3b-4409-b28b-4ae13ac53a2b.jpg",
+          "url": "https://static.sandbase.ai/examples/e0f454fe-e26d-47b2-9887-d5029b06fa2f/output/0af9a128-2c45-44ee-8a94-8c7273f48f16.mp4"
+        }
+      ]
+    }
+  ],
   "readme": "# LTX 2.5 Layout to Render\n\nLTX 2.5 Layout to Render turns a rough 3D layout video, such as a clay render or viewport playblast, into a finished shot in the look of a reference image, keeping the original camera motion and framing.\n\n## Fields\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | The intended render: action and key visual details. Up to 5,000 characters. |\n| `video` | video URL, required | — | Layout video. Constant 20–60 fps, up to 385 frames, long side ≤ 1920 px, short side ≥ 512 px. |\n| `image` | image URL, required | — | Look reference for lighting, materials and style. Center-cropped to the video's dimensions. |\n\nThe output has the same size and length as the layout video.\n\n## Billing\n\nYou pay per second of output video; the rate depends on its shorter side. Fractional seconds are billed proportionally.\n\n| Shorter side | Per second | 5 s video |\n|---|---|---|\n| up to 720 px | $0.15 | $0.75 |\n| 721–1080 px | $0.20 | $1.00 |\n| 1081–1920 px | $0.30 | $1.50 |\n\nFailed runs are not charged.\n\n## Also on SandBase\n\nRelated: `lightricks/ltx-2.5/upscale`.\n",
   "cover_url": "https://static.sandbase.ai/collections/2026/12/fc362c10-528d-4555-b109-c4952f5c6128.jpg",
   "page_url": "https://www.sandbase.ai/model/lightricks/ltx-2.5/layout-to-render",

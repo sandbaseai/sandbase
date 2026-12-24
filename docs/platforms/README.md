@@ -10,7 +10,7 @@
 | [Alibaba](alibaba.md) | 108 | LLM, audio model, data API, embedding model, image generation model, video generation model |
 | [Instagram](instagram.md) | 107 | data API |
 | [Particle](particle.md) | 101 | data API |
-| [Google](google.md) | 100 | LLM, audio model, data API, image generation model, video generation model |
+| [Google](google.md) | 98 | LLM, audio model, data API, image generation model, video generation model |
 | [Xiaohongshu](xiaohongshu.md) | 68 | data API |
 | [Weibo](weibo.md) | 63 | data API |
 | [Polymarket](polymarket.md) | 59 | data API |
@@ -216,6 +216,7 @@
 | [TradingView](tradingview.md) | 4 | data API |
 | [trellis](trellis.md) | 4 | image generation model |
 | [Vaquill](vaquill.md) | 4 | data API |
+| [VEED](veed.md) | 4 | audio model, video generation model |
 | [Yahoo](yahoo.md) | 4 | data API |
 | [AccuWeather](accuweather.md) | 3 | data API |
 | [App Store](app-store.md) | 3 | data API |
@@ -235,6 +236,7 @@
 | [Mercari](mercari.md) | 3 | data API |
 | [NIST NVD](nist-nvd.md) | 3 | data API |
 | [Recherche d'entreprises](recherche-d-entreprises.md) | 3 | data API |
+| [Recraft](recraft.md) | 3 | image generation model |
 | [sandbase-ai](sandbase-ai.md) | 3 | audio model, image generation model |
 | [Scholar](scholar.md) | 3 | data API |
 | [Target](target.md) | 3 | data API |
@@ -246,7 +248,6 @@
 | [Truth Social](truth-social.md) | 3 | data API |
 | [Twitch](twitch.md) | 3 | data API |
 | [TypeSafe](typesafe.md) | 3 | LLM |
-| [VEED](veed.md) | 3 | audio model, video generation model |
 | [Waveinflu](waveinflu.md) | 3 | data API |
 | [Yandex](yandex.md) | 3 | data API |
 | [Yelp](yelp.md) | 3 | data API |
@@ -265,7 +266,6 @@
 | [Luma](luma.md) | 2 | video generation model |
 | [Mirelo](mirelo.md) | 2 | audio model |
 | [Realtor.com](realtor-com.md) | 2 | data API |
-| [Recraft](recraft.md) | 2 | image generation model |
 | [Redfin](redfin.md) | 2 | data API |
 | [Sam's Club](sam-s-club.md) | 2 | data API |
 | [SandBase](sandbase.md) | 2 | data API |

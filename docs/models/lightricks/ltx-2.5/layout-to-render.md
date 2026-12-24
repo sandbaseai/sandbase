@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "lightricks/ltx-2.5/layout-to-render", "prompt": "Render the 3D scene in realistic cinematic lighting matching the reference look, with detailed materials and natural shadows.", "video": "https://static.sandbase.ai/admin-assets/2026/12/c595faa2-ac33-406e-bff8-67ad9a5e4e97.mp4", "image": "https://static.sandbase.ai/admin-assets/2026/12/a08a1d28-d5c5-4ca1-aca7-89134ceae813.png"}'
+  -d '{"model": "lightricks/ltx-2.5/layout-to-render", "image": "https://static.sandbase.ai/examples/15060c03-efd0-4836-9212-d435638b39c0/input/2d8d64f9-953e-40a0-9bb0-905286807895.png", "prompt": "Render the 3D scene in realistic cinematic lighting matching the reference look, with detailed materials and natural shadows.", "video": "https://static.sandbase.ai/examples/15060c03-efd0-4836-9212-d435638b39c0/input/18809264-eab5-496f-bec7-38f855cb027f.mp4"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('lightricks/ltx-2.5/layout-to-render', {'prompt': 'Render the 3D scene in realistic cinematic lighting matching the reference look, with detailed materials and natural shadows.', 'video': 'https://static.sandbase.ai/admin-assets/2026/12/c595faa2-ac33-406e-bff8-67ad9a5e4e97.mp4', 'image': 'https://static.sandbase.ai/admin-assets/2026/12/a08a1d28-d5c5-4ca1-aca7-89134ceae813.png'})
+result = SandBase().run('lightricks/ltx-2.5/layout-to-render', {'image': 'https://static.sandbase.ai/examples/15060c03-efd0-4836-9212-d435638b39c0/input/2d8d64f9-953e-40a0-9bb0-905286807895.png', 'prompt': 'Render the 3D scene in realistic cinematic lighting matching the reference look, with detailed materials and natural shadows.', 'video': 'https://static.sandbase.ai/examples/15060c03-efd0-4836-9212-d435638b39c0/input/18809264-eab5-496f-bec7-38f855cb027f.mp4'})
 print(result["outputs"])
 ```
 
@@ -39,9 +39,9 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("lightricks/ltx-2.5/layout-to-render", {
+  "image": "https://static.sandbase.ai/examples/15060c03-efd0-4836-9212-d435638b39c0/input/2d8d64f9-953e-40a0-9bb0-905286807895.png",
   "prompt": "Render the 3D scene in realistic cinematic lighting matching the reference look, with detailed materials and natural shadows.",
-  "video": "https://static.sandbase.ai/admin-assets/2026/12/c595faa2-ac33-406e-bff8-67ad9a5e4e97.mp4",
-  "image": "https://static.sandbase.ai/admin-assets/2026/12/a08a1d28-d5c5-4ca1-aca7-89134ceae813.png"
+  "video": "https://static.sandbase.ai/examples/15060c03-efd0-4836-9212-d435638b39c0/input/18809264-eab5-496f-bec7-38f855cb027f.mp4"
 });
 console.log(result.outputs);
 ```
@@ -51,9 +51,9 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "lightricks/ltx-2.5/layout-to-render", sandbase.Params{
+	"image": "https://static.sandbase.ai/examples/15060c03-efd0-4836-9212-d435638b39c0/input/2d8d64f9-953e-40a0-9bb0-905286807895.png",
 	"prompt": "Render the 3D scene in realistic cinematic lighting matching the reference look, with detailed materials and natural shadows.",
-	"video": "https://static.sandbase.ai/admin-assets/2026/12/c595faa2-ac33-406e-bff8-67ad9a5e4e97.mp4",
-	"image": "https://static.sandbase.ai/admin-assets/2026/12/a08a1d28-d5c5-4ca1-aca7-89134ceae813.png",
+	"video": "https://static.sandbase.ai/examples/15060c03-efd0-4836-9212-d435638b39c0/input/18809264-eab5-496f-bec7-38f855cb027f.mp4",
 })
 ```
 
