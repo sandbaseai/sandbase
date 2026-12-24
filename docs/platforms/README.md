@@ -10,7 +10,7 @@
 | [Alibaba](alibaba.md) | 108 | LLM, audio model, data API, embedding model, image generation model, video generation model |
 | [Instagram](instagram.md) | 107 | data API |
 | [Particle](particle.md) | 101 | data API |
-| [Google](google.md) | 98 | LLM, audio model, data API, image generation model, video generation model |
+| [Google](google.md) | 99 | LLM, audio model, data API, image generation model, video generation model |
 | [Xiaohongshu](xiaohongshu.md) | 68 | data API |
 | [Weibo](weibo.md) | 63 | data API |
 | [Polymarket](polymarket.md) | 59 | data API |

@@ -422,6 +422,12 @@
    "owned_by": "google"
   },
   {
+   "id": "google/gemma-4-26b-a4b-it",
+   "object": "model",
+   "created": 0,
+   "owned_by": "google"
+  },
+  {
    "id": "meta/llama-3.3-70b-instruct",
    "object": "model",
    "created": 0,

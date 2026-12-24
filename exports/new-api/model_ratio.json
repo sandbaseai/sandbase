@@ -70,6 +70,7 @@
  "google/gemini-nano-banana-2.1": 0.75,
  "google/gemini-nano-banana-3": 0.75,
  "google/gemini-omni-1.2-flash": 0.75,
+ "google/gemma-4-26b-a4b-it": 0.075,
  "meta/llama-3.3-70b-instruct": 0.05,
  "meta/llama-guard-4-12b": 0.09,
  "minimax/minimax-m2.5": 0.15,

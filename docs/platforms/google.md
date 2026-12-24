@@ -1,6 +1,6 @@
-# Google models API: 98 endpoints with pricing and code examples
+# Google models API: 99 endpoints with pricing and code examples
 
-Call 98 Google models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 99 Google models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -56,6 +56,7 @@ Call 98 Google models through SandBase with one API key: no separate account, on
 | [`google/gemini-omni-flash/reference-to-video`](../models/google/gemini-omni-flash/reference-to-video.md) | Gemini Omni Flash Reference to Video by Google generates a short video with synchronized audio that keeps subjects, products, or style… | from $0.39 to $1.3 per run, depending on parameters |
 | [`google/gemini-omni-flash/text-to-video`](../models/google/gemini-omni-flash/text-to-video.md) | Gemini Omni Flash Text to Video by Google generates a 3 to 10 second clip with synchronized audio from a text prompt, in 16:9 or 9:16,… | from $0.39 to $1.3 per run, depending on parameters |
 | [`google/gemini-tts`](../models/google/gemini-tts.md) | Gemini 2.5 TTS by Google turns text into expressive speech with 30 voices, single- or multi-speaker dialogue, and natural-language style… | from $0.01 per run, depending on parameters |
+| [`google/gemma-4-26b-a4b-it`](../models/google/gemma-4-26b-a4b-it.md) | Gemma 4 26B A4B IT is an instruction-tuned Mixture-of-Experts (MoE) model from Google DeepMind. Despite 25.2B total parameters, only 3.8B… | $0.15 input / $0.6 output per 1M tokens |
 | [`google/images`](../models/google/images.md) | Run a Google Images search and get structured results: image URLs, dimensions, titles, and source pages. | about $0.00085 per call |
 | [`google/jobs`](../models/google/jobs.md) | Search job listings aggregated by Google Jobs with title, company, location, posting date, salary and apply links, filtered by location… | $0.01 per call |
 | [`google/lens`](../models/google/lens.md) | Reverse image search: find web pages and visual matches for an image URL. | about $0.00085 per call |

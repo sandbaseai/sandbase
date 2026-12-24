@@ -570,6 +570,14 @@ model_list:
     model_info:
       input_cost_per_token: 1.5e-06
       output_cost_per_token: 9e-06
+  - model_name: google/gemma-4-26b-a4b-it
+    litellm_params:
+      model: openai/google/gemma-4-26b-a4b-it
+      api_base: https://api.sandbase.ai/v1
+      api_key: os.environ/SANDBASE_API_KEY
+    model_info:
+      input_cost_per_token: 1.5e-07
+      output_cost_per_token: 6e-07
   - model_name: meta/llama-3.3-70b-instruct
     litellm_params:
       model: openai/meta/llama-3.3-70b-instruct

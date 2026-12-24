@@ -1,12 +1,12 @@
 # SandBase capability index
 
-3922 capabilities · generated 2026-12-24T00:40:24Z
+3923 capabilities · generated 2026-12-24T12:28:41Z
 
 - [api](#api) (3058)
 - [audio](#audio) (168)
 - [embedding](#embedding) (2)
 - [image](#image) (250)
-- [llm](#llm) (127)
+- [llm](#llm) (128)
 - [video](#video) (317)
 
 ## api
@@ -3582,6 +3582,7 @@
 | [`google/gemini-nano-banana-2.1`](models/google/gemini-nano-banana-2.1.md) | 1.5 / 7.5 per 1M tok | sync | Nano Banana 2.1 (Gemini Nano Banana 2.1) is Google's Flash-tier image generation and editing model, succeeding Nano… |
 | [`google/gemini-nano-banana-3`](models/google/gemini-nano-banana-3.md) | 1.5 / 7.5 per 1M tok | sync | Nano Banana 3 (Gemini Nano Banana 3) is Google's most precise image generation and editing model, producing images… |
 | [`google/gemini-omni-1.2-flash`](models/google/gemini-omni-1.2-flash.md) | 1.5 / 9 per 1M tok | sync | Gemini Omni 1.2 Flash is Google's natively multimodal Omni model, served through the Gemini Interactions API… |
+| [`google/gemma-4-26b-a4b-it`](models/google/gemma-4-26b-a4b-it.md) | 0.15 / 0.6 per 1M tok | sync | Gemma 4 26B A4B IT is an instruction-tuned Mixture-of-Experts (MoE) model from Google DeepMind. Despite 25.2B total… |
 | [`meta/llama-3.3-70b-instruct`](models/meta/llama-3.3-70b-instruct.md) | 0.1 / 0.32 per 1M tok | sync | Llama 3.3 70B Instruct is Meta's instruction-tuned, text-only multilingual model released on December 6, 2024, built… |
 | [`meta/llama-guard-4-12b`](models/meta/llama-guard-4-12b.md) | 0.18 / 0.18 per 1M tok | sync | Llama Guard 4 is a Llama 4 Scout-derived multimodal pretrained model, fine-tuned for content safety classification.… |
 | [`minimax/minimax-m2.5`](models/minimax/minimax-m2.5.md) | 0.3 / 1.2 per 1M tok | sync | MiniMax-M2.5 is a MiniMax M2-series language model released in February 2026 for real-world productivity, trained with… |
