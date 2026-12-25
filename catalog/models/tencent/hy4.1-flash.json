@@ -1,0 +1,44 @@
+{
+  "name": "tencent/hy4.1-flash",
+  "display_name": "Tencent: Hy4.1 flash",
+  "type": "llm",
+  "vendor": "Tencent",
+  "vendor_slug": "tencent",
+  "description": "Hy4.1 flash is the updated cost-efficient tier of Tencent Hunyuan's Hy4 family, succeeding Hy4 flash at the same price, with open weights released alongside the API. It is a mixture-of-experts model with about 12B active parameters, accepts text and image input, has a context window of about 1M tokens, and supports reasoning, tool calling and structured output. It targets agent workflows, computer use, document processing and other high-volume tasks where the full Hy4 is not needed.",
+  "tags": [
+    "chat",
+    "vision",
+    "reasoning",
+    "structured_output",
+    "function_calling"
+  ],
+  "capabilities": [
+    "chat",
+    "vision",
+    "reasoning",
+    "structured_output",
+    "function_calling"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "chat_completions": "POST /v1/chat/completions",
+    "responses": "POST /v1/responses",
+    "messages": "POST /v1/messages"
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "per_token",
+    "per_million_tokens": {
+      "input": 0.07,
+      "output": 0.281,
+      "cache_read_multiplier": 0.0429
+    }
+  },
+  "page_url": "https://www.sandbase.ai/model/tencent/hy4.1-flash",
+  "published_at": "2026-12-24T04:01:42Z",
+  "created_at": "2026-12-25T02:55:17.854Z",
+  "context_length": 1048576
+}

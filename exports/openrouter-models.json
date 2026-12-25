@@ -1333,6 +1333,18 @@
    }
   },
   {
+   "id": "tencent/hy4.1-flash",
+   "name": "Tencent: Hy4.1 flash",
+   "description": "Hy4.1 flash is the updated cost-efficient tier of Tencent Hunyuan's Hy4 family, succeeding Hy4 flash at the same price, with open weights released alongside the API. It is a mixture-of-experts model with about 12B active parameters, accepts text and image input, has a context window of about 1M tokens, and supports reasoning, tool calling and structured output. It targets agent workflows, computer use, document processing and other high-volume tasks where the full Hy4 is not needed.",
+   "context_length": 1048576,
+   "pricing": {
+    "prompt": "0.00000007",
+    "completion": "0.000000281",
+    "request": "0",
+    "image": "0"
+   }
+  },
+  {
    "id": "typesafe/jev-1.13",
    "name": "TypeSafe: Jev 1.13",
    "description": "Jev 1.13 is a version of Jev, TypeSafe AI's flagship and first public System One model, which makes structured decisions for software instead of generating text. Given a state and typed questions, it returns a chosen option, a rubric score or the probability that a statement is true, with confidence estimates that code can threshold. TypeSafe positions it for automated decision points that software can branch on, sort or route with, with complex judgments split into atomic questions combined\u2026",

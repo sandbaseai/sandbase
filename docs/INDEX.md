@@ -1,12 +1,12 @@
 # SandBase capability index
 
-3923 capabilities · generated 2026-12-24T12:28:41Z
+3924 capabilities · generated 2026-12-25T12:28:09Z
 
 - [api](#api) (3058)
 - [audio](#audio) (168)
 - [embedding](#embedding) (2)
 - [image](#image) (250)
-- [llm](#llm) (128)
+- [llm](#llm) (129)
 - [video](#video) (317)
 
 ## api
@@ -3623,6 +3623,7 @@
 | [`tencent/hy4`](models/tencent/hy4.md) | 0.834 / 2.501 per 1M tok | sync | Hy4 is the official release of Tencent Hunyuan's Hy4 generation, following Hy4 Preview with broad improvements,… |
 | [`tencent/hy4-flash`](models/tencent/hy4-flash.md) | 0.07 / 0.281 per 1M tok | sync | Hy4 flash is the cost-efficient tier of Tencent Hunyuan's Hy4 family, with roughly a quarter of the flagship's… |
 | [`tencent/hy4-preview`](models/tencent/hy4-preview.md) | 0.834 / 2.501 per 1M tok | sync | Hy4 preview is Tencent Hunyuan's open-source preview of its Hy4 generation, a mixture-of-experts language model with… |
+| [`tencent/hy4.1-flash`](models/tencent/hy4.1-flash.md) | 0.07 / 0.281 per 1M tok | sync | Hy4.1 flash is the updated cost-efficient tier of Tencent Hunyuan's Hy4 family, succeeding Hy4 flash at the same… |
 | [`typesafe/jev-1.13`](models/typesafe/jev-1.13.md) | 0.042 / 0 per 1M tok | sync | Jev 1.13 is a version of Jev, TypeSafe AI's flagship and first public System One model, which makes structured… |
 | [`typesafe/jev-1.14`](models/typesafe/jev-1.14.md) | 0.042 / 0 per 1M tok | sync | Jev 1.14 is the latest version of Jev, TypeSafe AI's flagship and first public System One model, which makes… |
 | [`typesafe/jev-1.16`](models/typesafe/jev-1.16.md) | 0.042 / 0 per 1M tok | sync | Jev 1.16 is the latest version of Jev, TypeSafe AI's flagship System One model, which makes structured decisions for… |

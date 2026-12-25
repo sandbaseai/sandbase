@@ -1,6 +1,6 @@
-# Tencent models API: 32 endpoints with pricing and code examples
+# Tencent models API: 33 endpoints with pricing and code examples
 
-Call 32 Tencent models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
+Call 33 Tencent models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
 | Endpoint | What it does | Price |
 |---|---|---|
@@ -25,6 +25,7 @@ Call 32 Tencent models through SandBase with one API key: no separate account, o
 | [`tencent/hy4`](../models/tencent/hy4.md) | Hy4 is the official release of Tencent Hunyuan's Hy4 generation, following Hy4 Preview with broad improvements, especially in agentic… | $0.834 input / $2.501 output per 1M tokens |
 | [`tencent/hy4-flash`](../models/tencent/hy4-flash.md) | Hy4 flash is the cost-efficient tier of Tencent Hunyuan's Hy4 family, with roughly a quarter of the flagship's parameters for lower… | $0.07 input / $0.281 output per 1M tokens |
 | [`tencent/hy4-preview`](../models/tencent/hy4-preview.md) | Hy4 preview is Tencent Hunyuan's open-source preview of its Hy4 generation, a mixture-of-experts language model with 770B total and 49B… | $0.834 input / $2.501 output per 1M tokens |
+| [`tencent/hy4.1-flash`](../models/tencent/hy4.1-flash.md) | Hy4.1 flash is the updated cost-efficient tier of Tencent Hunyuan's Hy4 family, succeeding Hy4 flash at the same price, with open weights… | $0.07 input / $0.281 output per 1M tokens |
 | [`tencent/miora-3d/1.2/image-to-3d`](../models/tencent/miora-3d/1.2/image-to-3d.md) | Miora 3D 1.2 by Tencent Design turns a single image into a high-quality textured or untextured 3D asset, with improved detail over the… | from $0.428571 to $0.685714 per run, depending on parameters |
 | [`tencent/miora-3d/1.2/text-to-3d`](../models/tencent/miora-3d/1.2/text-to-3d.md) | Miora 3D 1.2 by Tencent Design turns a text prompt into a high-quality textured or untextured 3D asset. | from $0.514286 to $0.771429 per run, depending on parameters |
 | [`tencent/miora-3d/multi-view-to-3d`](../models/tencent/miora-3d/multi-view-to-3d.md) | Miora 3D by Tencent Design reconstructs a textured or untextured 3D asset from a front image plus optional back, side, top, bottom and… | from $0.6 to $0.857143 per run, depending on parameters |

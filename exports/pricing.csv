@@ -3029,6 +3029,7 @@ tencent/hunyuan-video/1.5/text-to-video,video,Tencent,formula,,,,0.375,0.375,,as
 tencent/hy4,llm,Tencent,per_token,,0.834,2.501,,,,sync,POST /v1/chat/completions
 tencent/hy4-flash,llm,Tencent,per_token,,0.07,0.281,,,,sync,POST /v1/chat/completions
 tencent/hy4-preview,llm,Tencent,per_token,,0.834,2.501,,,,sync,POST /v1/chat/completions
+tencent/hy4.1-flash,llm,Tencent,per_token,,0.07,0.281,,,,sync,POST /v1/chat/completions
 tencent/miora-3d/1.2/image-to-3d,image,Tencent,formula,,,,0.428571,0.685714,,async,POST /v1/run
 tencent/miora-3d/1.2/text-to-3d,image,Tencent,formula,,,,0.514286,0.771429,,async,POST /v1/run
 tencent/miora-3d/multi-view-to-3d,image,Tencent,formula,,,,0.6,0.857143,,async,POST /v1/run

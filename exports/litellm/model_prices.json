@@ -789,6 +789,13 @@
   "output_cost_per_token": 2.501e-06,
   "max_input_tokens": 1048576
  },
+ "sandbase/tencent/hy4.1-flash": {
+  "litellm_provider": "openai",
+  "mode": "chat",
+  "input_cost_per_token": 7e-08,
+  "output_cost_per_token": 2.8100000000000004e-07,
+  "max_input_tokens": 1048576
+ },
  "sandbase/typesafe/jev-1.13": {
   "litellm_provider": "openai",
   "mode": "chat",

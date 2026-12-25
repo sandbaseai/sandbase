@@ -668,6 +668,12 @@
    "owned_by": "tencent"
   },
   {
+   "id": "tencent/hy4.1-flash",
+   "object": "model",
+   "created": 0,
+   "owned_by": "tencent"
+  },
+  {
    "id": "typesafe/jev-1.13",
    "object": "model",
    "created": 0,

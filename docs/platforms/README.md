@@ -30,7 +30,7 @@
 | [FRED](fred.md) | 35 | data API |
 | [MiniMax](minimax.md) | 35 | audio model, image generation model, video generation model |
 | [Reddit](reddit.md) | 35 | data API |
-| [Tencent](tencent.md) | 32 | LLM, image generation model, video generation model |
+| [Tencent](tencent.md) | 33 | LLM, image generation model, video generation model |
 | [Fiscal.ai](fiscal-ai.md) | 30 | data API |
 | [Tripo3D](tripo3d.md) | 29 | image generation model |
 | [X (Twitter)](x-twitter.md) | 29 | data API |

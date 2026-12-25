@@ -1,14 +1,14 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-24T12:28:41Z",
+ "generated_at": "2026-12-25T12:28:09Z",
  "base_url": "https://api.sandbase.ai",
- "count": 3923,
+ "count": 3924,
  "counts_by_type": {
   "api": 3058,
   "video": 317,
   "image": 250,
   "audio": 168,
-  "llm": 128,
+  "llm": 129,
   "embedding": 2
  },
  "models": [
@@ -75223,6 +75223,32 @@
     }
    },
    "record": "catalog/models/tencent/hy4-preview.json"
+  },
+  {
+   "name": "tencent/hy4.1-flash",
+   "display_name": "Tencent: Hy4.1 flash",
+   "type": "llm",
+   "vendor": "Tencent",
+   "description": "Hy4.1 flash is the updated cost-efficient tier of Tencent Hunyuan's Hy4 family, succeeding Hy4 flash at the same price, with open weights released alongside the API. It is a mixture-of-experts model with about 12B active parameters, accepts text and image input, has a context…",
+   "tags": [
+    "chat",
+    "vision",
+    "reasoning",
+    "structured_output",
+    "function_calling"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/chat/completions",
+   "price": {
+    "model": "per_token",
+    "usd_per_million_tokens": {
+     "input": 0.07,
+     "output": 0.281
+    }
+   },
+   "record": "catalog/models/tencent/hy4.1-flash.json"
   },
   {
    "name": "typesafe/jev-1.13",
