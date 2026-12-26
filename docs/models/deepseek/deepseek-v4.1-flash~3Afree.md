@@ -49,4 +49,4 @@ resp, err := c.Chat(ctx, "deepseek/deepseek-v4.1-flash:free", []map[string]any{{
 
 Capabilities: `chat`, `vision`, `reasoning`, `structured_output`, `function_calling`
 ---
-Machine-readable: [`catalog/models/deepseek/deepseek-v4.1-flash~3Afree.json`](../../../catalog/models/deepseek/deepseek-v4.1-flash~3Afree.json) · Store page: https://www.sandbase.ai/model/deepseek/deepseek-v4.1-flash:free
+Machine-readable: [`catalog/models/deepseek/deepseek-v4.1-flash~3Afree.json`](../../../catalog/models/deepseek/deepseek-v4.1-flash~3Afree.json) · Store page: https://www.sandbase.ai/models/deepseek/deepseek-v4.1-flash-free
