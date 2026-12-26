@@ -44,6 +44,8 @@ python3 examples/python/import_catalog.py --search "web search" --limit 3
 python3 examples/python/import_catalog.py --show exa/search
 ```
 
+Search by display name with `--search "Exa Search"`. Exact names appear first. For broader results, combine English keywords in any order. Use the returned ID with `--show`.
+
 [Read the full schema offline](docs/guides/offline-catalog.md) using the index’s `record` path. Keep the original `name`, including any `:free` suffix, for API calls.
 
 The second command prints the ID, modes, endpoints, price and parameters. An asterisk marks required inputs. Check [current prices with the CLI](https://github.com/sandbaseai/cli#install-upgrade-and-troubleshoot) or [verify your key with Python](sdk/python/README.md).
