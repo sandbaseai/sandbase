@@ -27,7 +27,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "pixverse/v4/image-to-video/fast", "image": "https://static.sandbase.ai/examples/6005c278-9529-449e-88b5-f78e821675ff/input/98e01a26-1e28-47d4-ab81-12c62b85cca5.png", "prompt": "The warrior strides forward through the snowstorm as the glacier wolf walks beside her, slow tracking shot"}'
+  -d '{"model": "pixverse/v4/image-to-video/fast", "image": "https://static.sandbase.ai/examples/325cb2ee-cb87-453c-a3fc-d4ffa303801a/input/93a946fb-60ae-4526-84b9-7b1d38f17100.png", "prompt": "The warrior strides forward through the snowstorm as the glacier wolf walks beside her, slow tracking shot"}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -35,7 +35,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('pixverse/v4/image-to-video/fast', {'image': 'https://static.sandbase.ai/examples/6005c278-9529-449e-88b5-f78e821675ff/input/98e01a26-1e28-47d4-ab81-12c62b85cca5.png', 'prompt': 'The warrior strides forward through the snowstorm as the glacier wolf walks beside her, slow tracking shot'})
+result = SandBase().run('pixverse/v4/image-to-video/fast', {'image': 'https://static.sandbase.ai/examples/325cb2ee-cb87-453c-a3fc-d4ffa303801a/input/93a946fb-60ae-4526-84b9-7b1d38f17100.png', 'prompt': 'The warrior strides forward through the snowstorm as the glacier wolf walks beside her, slow tracking shot'})
 print(result["outputs"])
 ```
 
@@ -45,7 +45,7 @@ print(result["outputs"])
 import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("pixverse/v4/image-to-video/fast", {
-  "image": "https://static.sandbase.ai/examples/6005c278-9529-449e-88b5-f78e821675ff/input/98e01a26-1e28-47d4-ab81-12c62b85cca5.png",
+  "image": "https://static.sandbase.ai/examples/325cb2ee-cb87-453c-a3fc-d4ffa303801a/input/93a946fb-60ae-4526-84b9-7b1d38f17100.png",
   "prompt": "The warrior strides forward through the snowstorm as the glacier wolf walks beside her, slow tracking shot"
 });
 console.log(result.outputs);
@@ -56,7 +56,7 @@ console.log(result.outputs);
 ```go
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "pixverse/v4/image-to-video/fast", sandbase.Params{
-	"image": "https://static.sandbase.ai/examples/6005c278-9529-449e-88b5-f78e821675ff/input/98e01a26-1e28-47d4-ab81-12c62b85cca5.png",
+	"image": "https://static.sandbase.ai/examples/325cb2ee-cb87-453c-a3fc-d4ffa303801a/input/93a946fb-60ae-4526-84b9-7b1d38f17100.png",
 	"prompt": "The warrior strides forward through the snowstorm as the glacier wolf walks beside her, slow tracking shot",
 })
 ```

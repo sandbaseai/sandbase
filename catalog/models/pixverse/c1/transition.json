@@ -254,13 +254,14 @@
     {
       "input": {
         "aspect_ratio": "16:9",
-        "end_image": "https://static.sandbase.ai/examples/07182079-8723-489b-87dc-20edf2f8e014/input/7efc8f13-a76e-4c74-a173-ccbe1feed676.jpg",
-        "first_image": "https://static.sandbase.ai/examples/07182079-8723-489b-87dc-20edf2f8e014/input/42377f46-388d-47c2-9997-b017b68c2633.jpg",
+        "end_image": "https://static.sandbase.ai/examples/f0eb5a8c-d79e-4de6-8480-3a734e5302fa/input/5e785ab8-7e9d-4a0b-9adb-0bef0bf926c3.jpg",
+        "first_image": "https://static.sandbase.ai/examples/f0eb5a8c-d79e-4de6-8480-3a734e5302fa/input/d13f7119-6e91-46f6-98a1-3a2a476db48e.jpg",
         "prompt": "The camera dives below the calm sea surface and a cat swims toward the lens through the bubbles"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/07182079-8723-489b-87dc-20edf2f8e014/output/01e0abeb-d603-4dae-9243-2d6f872459b0.mp4"
+          "poster": "https://static.sandbase.ai/examples/f0eb5a8c-d79e-4de6-8480-3a734e5302fa/output/77b5cc9a-c379-4996-9162-bdfd271ad8a0.jpg",
+          "url": "https://static.sandbase.ai/examples/f0eb5a8c-d79e-4de6-8480-3a734e5302fa/output/3ed709d3-a019-4019-b682-5f0d3b9f41ac.mp4"
         }
       ],
       "default": true
@@ -268,14 +269,15 @@
     {
       "input": {
         "aspect_ratio": "16:9",
-        "end_image": "https://static.sandbase.ai/examples/177de29f-388d-4f25-92d8-a6b23c5f09a1/input/b32ac83c-3428-4061-956e-13f2dfa4b836.jpeg",
-        "first_image": "https://static.sandbase.ai/examples/177de29f-388d-4f25-92d8-a6b23c5f09a1/input/eef63817-9dde-440c-bbd9-2d2c04a622cd.png",
+        "end_image": "https://static.sandbase.ai/examples/54c1af74-9e5b-49df-a85f-b08774eff674/input/021cb16f-bfa3-4781-9de1-bc7589f72cb5.jpeg",
+        "first_image": "https://static.sandbase.ai/examples/54c1af74-9e5b-49df-a85f-b08774eff674/input/6306afa8-33db-4aa4-bf5c-297203a16d70.png",
         "generate_audio_switch": true,
         "prompt": "The snowstorm melts away and the scene turns into a rainy neon city street at night"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/177de29f-388d-4f25-92d8-a6b23c5f09a1/output/5cd9681b-4b70-4714-986f-e506bcc5c498.mp4"
+          "poster": "https://static.sandbase.ai/examples/54c1af74-9e5b-49df-a85f-b08774eff674/output/db17b593-1a33-4cc3-942c-2cebd8a6ffb4.jpg",
+          "url": "https://static.sandbase.ai/examples/54c1af74-9e5b-49df-a85f-b08774eff674/output/fa9c43ec-939d-4bc7-bb34-5c9965001163.mp4"
         }
       ]
     }

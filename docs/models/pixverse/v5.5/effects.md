@@ -36,7 +36,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "pixverse/v5.5/effects", "effect": "Holy Wings", "image": "https://static.sandbase.ai/examples/80234111-5a50-4267-89f6-022ecedd13a2/input/a538a3b9-35f5-4066-bacc-896c1a6ae197.jpg"}'
+  -d '{"model": "pixverse/v5.5/effects", "effect": "Holy Wings", "image": "https://static.sandbase.ai/examples/36da567c-cde3-4a02-a24a-a50bf4a188f5/input/2c0e42f3-2370-4dd7-84e9-86d94b543ad6.jpg"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -44,7 +44,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('pixverse/v5.5/effects', {'effect': 'Holy Wings', 'image': 'https://static.sandbase.ai/examples/80234111-5a50-4267-89f6-022ecedd13a2/input/a538a3b9-35f5-4066-bacc-896c1a6ae197.jpg'})
+result = SandBase().run('pixverse/v5.5/effects', {'effect': 'Holy Wings', 'image': 'https://static.sandbase.ai/examples/36da567c-cde3-4a02-a24a-a50bf4a188f5/input/2c0e42f3-2370-4dd7-84e9-86d94b543ad6.jpg'})
 print(result["outputs"])
 ```
 
@@ -55,7 +55,7 @@ import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("pixverse/v5.5/effects", {
   "effect": "Holy Wings",
-  "image": "https://static.sandbase.ai/examples/80234111-5a50-4267-89f6-022ecedd13a2/input/a538a3b9-35f5-4066-bacc-896c1a6ae197.jpg"
+  "image": "https://static.sandbase.ai/examples/36da567c-cde3-4a02-a24a-a50bf4a188f5/input/2c0e42f3-2370-4dd7-84e9-86d94b543ad6.jpg"
 });
 console.log(result.outputs);
 ```
@@ -66,7 +66,7 @@ console.log(result.outputs);
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "pixverse/v5.5/effects", sandbase.Params{
 	"effect": "Holy Wings",
-	"image": "https://static.sandbase.ai/examples/80234111-5a50-4267-89f6-022ecedd13a2/input/a538a3b9-35f5-4066-bacc-896c1a6ae197.jpg",
+	"image": "https://static.sandbase.ai/examples/36da567c-cde3-4a02-a24a-a50bf4a188f5/input/2c0e42f3-2370-4dd7-84e9-86d94b543ad6.jpg",
 })
 ```
 

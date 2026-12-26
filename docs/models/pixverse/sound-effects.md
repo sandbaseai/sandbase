@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "pixverse/sound-effects", "prompt": "crunching snow footsteps, cold wind, distant birds", "video": "https://static.sandbase.ai/examples/2bb57ec8-8bdf-42e9-8661-a0024b4ff009/input/fb0fc437-be90-49ba-9e26-261206822d82.mp4"}'
+  -d '{"model": "pixverse/sound-effects", "prompt": "crunching snow footsteps, cold wind, distant birds", "video": "https://static.sandbase.ai/examples/267a0794-2d9b-44fe-afe4-f820e49b3e03/input/e31723d2-700a-4a72-a9bb-3d57f46ec56d.mp4"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('pixverse/sound-effects', {'prompt': 'crunching snow footsteps, cold wind, distant birds', 'video': 'https://static.sandbase.ai/examples/2bb57ec8-8bdf-42e9-8661-a0024b4ff009/input/fb0fc437-be90-49ba-9e26-261206822d82.mp4'})
+result = SandBase().run('pixverse/sound-effects', {'prompt': 'crunching snow footsteps, cold wind, distant birds', 'video': 'https://static.sandbase.ai/examples/267a0794-2d9b-44fe-afe4-f820e49b3e03/input/e31723d2-700a-4a72-a9bb-3d57f46ec56d.mp4'})
 print(result["outputs"])
 ```
 
@@ -40,7 +40,7 @@ import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("pixverse/sound-effects", {
   "prompt": "crunching snow footsteps, cold wind, distant birds",
-  "video": "https://static.sandbase.ai/examples/2bb57ec8-8bdf-42e9-8661-a0024b4ff009/input/fb0fc437-be90-49ba-9e26-261206822d82.mp4"
+  "video": "https://static.sandbase.ai/examples/267a0794-2d9b-44fe-afe4-f820e49b3e03/input/e31723d2-700a-4a72-a9bb-3d57f46ec56d.mp4"
 });
 console.log(result.outputs);
 ```
@@ -51,7 +51,7 @@ console.log(result.outputs);
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "pixverse/sound-effects", sandbase.Params{
 	"prompt": "crunching snow footsteps, cold wind, distant birds",
-	"video": "https://static.sandbase.ai/examples/2bb57ec8-8bdf-42e9-8661-a0024b4ff009/input/fb0fc437-be90-49ba-9e26-261206822d82.mp4",
+	"video": "https://static.sandbase.ai/examples/267a0794-2d9b-44fe-afe4-f820e49b3e03/input/e31723d2-700a-4a72-a9bb-3d57f46ec56d.mp4",
 })
 ```
 

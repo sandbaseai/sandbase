@@ -354,12 +354,13 @@
   "examples": [
     {
       "input": {
-        "image": "https://static.sandbase.ai/examples/fbb27bac-cc10-4100-9391-968813dc96d7/input/d2dba7a9-70ed-4e71-874b-57d922a17626.png",
+        "image": "https://static.sandbase.ai/examples/d1d82462-8ca3-4cd0-b41b-05ac1d8ca21e/input/bdd96c51-d61b-401a-af5b-12e5ed5fef83.png",
         "prompt": "The warrior strides forward through the snowstorm as the glacier wolf walks beside her, slow tracking shot"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/fbb27bac-cc10-4100-9391-968813dc96d7/output/4ad5748e-9075-481d-a46b-a96601b50ee8.mp4"
+          "poster": "https://static.sandbase.ai/examples/d1d82462-8ca3-4cd0-b41b-05ac1d8ca21e/output/d223b4f8-3055-4012-b363-2131f7e7e2c5.jpg",
+          "url": "https://static.sandbase.ai/examples/d1d82462-8ca3-4cd0-b41b-05ac1d8ca21e/output/a94bb01a-2000-4575-8cd5-157be1a5912d.mp4"
         }
       ],
       "default": true
@@ -367,12 +368,13 @@
     {
       "input": {
         "generate_audio_switch": true,
-        "image": "https://static.sandbase.ai/examples/7ff8e371-45bb-4e6a-97cd-86c652f62344/input/d8894fc5-ae85-4303-9da2-e660d7b8c90a.jpeg",
+        "image": "https://static.sandbase.ai/examples/fb5a0842-bda5-4080-96cd-d9dab06103a1/input/a6089ee1-a30b-4bea-a5e2-8cbc74c35249.jpeg",
         "prompt": "She walks toward the camera through the rainy neon street, reflections ripple in the puddles, handheld follow shot"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/7ff8e371-45bb-4e6a-97cd-86c652f62344/output/618eaba1-9ec4-4203-b322-7dc802b94009.mp4"
+          "poster": "https://static.sandbase.ai/examples/fb5a0842-bda5-4080-96cd-d9dab06103a1/output/22c95e43-6569-4184-848d-e251e07b9319.jpg",
+          "url": "https://static.sandbase.ai/examples/fb5a0842-bda5-4080-96cd-d9dab06103a1/output/b0e56d66-807e-4839-b673-5491f62bf70f.mp4"
         }
       ]
     }

@@ -293,11 +293,12 @@
     {
       "input": {
         "effect": "Holy Wings",
-        "image": "https://static.sandbase.ai/examples/bf69281a-93f3-4426-830d-2a8a67ac5959/input/256744cc-2854-4bb5-8f69-358ef4b41668.jpg"
+        "image": "https://static.sandbase.ai/examples/6df612eb-3b2d-46f6-9005-9cfc6ac32871/input/6abd7d63-8304-491f-9229-1f9b4062521e.jpg"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/bf69281a-93f3-4426-830d-2a8a67ac5959/output/69dda095-58ab-4d4a-b113-077d37ab68d8.mp4"
+          "poster": "https://static.sandbase.ai/examples/6df612eb-3b2d-46f6-9005-9cfc6ac32871/output/06c86e3f-38e1-4040-8e4b-fb0b455e0519.jpg",
+          "url": "https://static.sandbase.ai/examples/6df612eb-3b2d-46f6-9005-9cfc6ac32871/output/aba8ac81-587f-4935-9230-ef8e58b526eb.mp4"
         }
       ],
       "default": true
@@ -305,11 +306,12 @@
     {
       "input": {
         "effect": "Liquid Metal",
-        "image": "https://static.sandbase.ai/examples/f7020276-43ba-44d6-a474-3d28a32678dc/input/d5468627-800b-481b-94c8-68646ed8a5ef.jpg"
+        "image": "https://static.sandbase.ai/examples/ec749332-bc3d-4ffe-9c17-b7637f13e359/input/9dd3eed0-0592-49b4-ab0e-3f1f95aef183.jpg"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/f7020276-43ba-44d6-a474-3d28a32678dc/output/61a0e978-d21f-4143-8de7-94074a428c6e.mp4"
+          "poster": "https://static.sandbase.ai/examples/ec749332-bc3d-4ffe-9c17-b7637f13e359/output/332e64b1-1057-4149-841d-8c4d221c91b3.jpg",
+          "url": "https://static.sandbase.ai/examples/ec749332-bc3d-4ffe-9c17-b7637f13e359/output/dbe4a889-f0b3-434f-87d1-6ad17c0252e8.mp4"
         }
       ]
     }

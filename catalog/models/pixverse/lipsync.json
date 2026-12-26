@@ -146,12 +146,13 @@
   "examples": [
     {
       "input": {
-        "audio": "https://static.sandbase.ai/examples/4d3423a2-7770-4911-b6f1-2268b7ab727f/input/52602103-2723-4ed8-8f2d-89873e4879fa.mp3",
-        "video": "https://static.sandbase.ai/examples/4d3423a2-7770-4911-b6f1-2268b7ab727f/input/3d8e724f-c8fb-470b-a1ea-a6ad768c0cee.mp4"
+        "audio": "https://static.sandbase.ai/examples/6b4efbd2-700f-4019-9a00-a436666c9251/input/f7b5fabc-1f1a-4f25-85ff-f94d5b8ddbd7.mp3",
+        "video": "https://static.sandbase.ai/examples/6b4efbd2-700f-4019-9a00-a436666c9251/input/2ec6c1af-d2b1-4a47-a94e-877633709638.mp4"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/4d3423a2-7770-4911-b6f1-2268b7ab727f/output/0095f4bc-0a5b-49a6-b7ab-e678918820e3.mp4"
+          "poster": "https://static.sandbase.ai/examples/6b4efbd2-700f-4019-9a00-a436666c9251/output/b9fc1922-858f-4b80-92a5-1823a4bc441d.jpg",
+          "url": "https://static.sandbase.ai/examples/6b4efbd2-700f-4019-9a00-a436666c9251/output/f9e24408-9f4f-4243-9743-c5d22308f878.mp4"
         }
       ],
       "default": true
@@ -159,12 +160,13 @@
     {
       "input": {
         "text": "Welcome to SandBase. Today we are trying PixVerse lipsync.",
-        "video": "https://static.sandbase.ai/examples/a065aa85-fde9-4e88-8a2b-915b17a59c06/input/009963b3-c5ba-494d-9bcd-15f8803e76c9.mp4",
+        "video": "https://static.sandbase.ai/examples/ea7c82fc-d61c-4009-b566-4d1c84dff566/input/9d4113e9-22af-4d4d-b3d1-ac066827332d.mp4",
         "voice_id": "Emily"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/a065aa85-fde9-4e88-8a2b-915b17a59c06/output/93ce77e3-3163-4660-9f31-0860248d5716.mp4"
+          "poster": "https://static.sandbase.ai/examples/ea7c82fc-d61c-4009-b566-4d1c84dff566/output/337a7a42-d2da-43b5-82e0-5e1c366edc95.jpg",
+          "url": "https://static.sandbase.ai/examples/ea7c82fc-d61c-4009-b566-4d1c84dff566/output/eb5892b2-324e-463e-abf4-3dea6a6a640f.mp4"
         }
       ]
     }

@@ -155,26 +155,28 @@
   "examples": [
     {
       "input": {
-        "image": "https://static.sandbase.ai/examples/9b7dc390-f70a-456a-8f7e-7cfe841da6ea/input/819c4f97-b814-45ba-9519-195727ae9510.jpg",
+        "image": "https://static.sandbase.ai/examples/5387714e-1ac6-401c-8493-59bf0d61242a/input/406b3244-cc89-44a7-a6a9-7a903f93c657.jpg",
         "swap_mode": "person",
-        "video": "https://static.sandbase.ai/examples/9b7dc390-f70a-456a-8f7e-7cfe841da6ea/input/f2e4d986-59a5-4d5a-89a1-64210d44afcf.mp4"
+        "video": "https://static.sandbase.ai/examples/5387714e-1ac6-401c-8493-59bf0d61242a/input/4679cadc-d40d-45be-942d-14cb17bcbca1.mp4"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/9b7dc390-f70a-456a-8f7e-7cfe841da6ea/output/04684dd3-131a-4c8e-aadb-a3c75d0c6318.mp4"
+          "poster": "https://static.sandbase.ai/examples/5387714e-1ac6-401c-8493-59bf0d61242a/output/3781db43-fdb3-4b0f-95c9-8caef949ab2f.jpg",
+          "url": "https://static.sandbase.ai/examples/5387714e-1ac6-401c-8493-59bf0d61242a/output/3dd73d68-e997-48f3-a834-94b329984a5c.mp4"
         }
       ],
       "default": true
     },
     {
       "input": {
-        "image": "https://static.sandbase.ai/examples/700ca84f-59e2-4f48-b8ed-465cc2e0d9fe/input/9e645448-644f-4030-af6a-bc5f9451b613.jpg",
+        "image": "https://static.sandbase.ai/examples/4f37fbce-3f7b-47f8-8fca-3ab28b67e8d4/input/cf27623b-f107-4f3a-bc6d-f6e57275dc85.jpg",
         "swap_mode": "background",
-        "video": "https://static.sandbase.ai/examples/700ca84f-59e2-4f48-b8ed-465cc2e0d9fe/input/20d7facd-fa2f-4fa7-99e8-3bd3af880b1f.mp4"
+        "video": "https://static.sandbase.ai/examples/4f37fbce-3f7b-47f8-8fca-3ab28b67e8d4/input/0d6a4a7e-26f5-414f-9dab-5f67886369e7.mp4"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/700ca84f-59e2-4f48-b8ed-465cc2e0d9fe/output/fa4f0bbf-f99e-402a-bd41-07e571eed139.mp4"
+          "poster": "https://static.sandbase.ai/examples/4f37fbce-3f7b-47f8-8fca-3ab28b67e8d4/output/52e46378-dac3-4c0f-b8fe-a72e27ab8652.jpg",
+          "url": "https://static.sandbase.ai/examples/4f37fbce-3f7b-47f8-8fca-3ab28b67e8d4/output/0b910fa8-5e2a-43e1-bfaf-dc7fbcf2f839.mp4"
         }
       ]
     }

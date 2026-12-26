@@ -254,7 +254,8 @@
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/73cdba54-eb52-40f5-8851-caa89b5b54e3/output/bdf6ec01-3c4d-447c-8cd2-8ee9a5462d5b.mp4"
+          "poster": "https://static.sandbase.ai/examples/0a380821-4d75-45bc-985e-68fd2a88f3e4/output/8296fc8e-5865-454e-9f29-6c4386ed0c53.jpg",
+          "url": "https://static.sandbase.ai/examples/0a380821-4d75-45bc-985e-68fd2a88f3e4/output/930e4f77-07ab-4434-bebd-2b71f84a662c.mp4"
         }
       ],
       "default": true
@@ -266,7 +267,8 @@
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/40205a31-79f9-4fe4-a02e-a61644f7a2aa/output/2e3a7f7a-a99c-4624-a7fd-db33af9fe8e0.mp4"
+          "poster": "https://static.sandbase.ai/examples/74de7c40-3ed8-42c0-986e-a1e9da9c67a8/output/ef4c3c9e-2236-4984-ad8b-512448d09f8a.jpg",
+          "url": "https://static.sandbase.ai/examples/74de7c40-3ed8-42c0-986e-a1e9da9c67a8/output/e8d481a3-774b-4d90-82a2-925991cfd933.mp4"
         }
       ]
     }

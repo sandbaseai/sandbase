@@ -175,25 +175,27 @@
   "examples": [
     {
       "input": {
-        "end_image": "https://static.sandbase.ai/examples/433ffeb5-6a4c-46a6-85df-35ed5b509f42/input/8c8f164a-955c-43dd-8db1-9a4462d0b3eb.png",
-        "image": "https://static.sandbase.ai/examples/433ffeb5-6a4c-46a6-85df-35ed5b509f42/input/8da93304-2f1a-42d8-8bf6-27cca941af46.png",
+        "end_image": "https://static.sandbase.ai/examples/eaf9e478-16af-4f4a-8fff-f6ebd37b22b6/input/2bbe1e2d-e4c5-45e1-a53f-094d56a67043.png",
+        "image": "https://static.sandbase.ai/examples/eaf9e478-16af-4f4a-8fff-f6ebd37b22b6/input/05013823-2663-492d-93b1-87456f36d002.png",
         "prompt": "Time-lapse of the seasons changing around a lone oak: the snow melts away, the meadow turns green and fills with wildflowers, and the bare branches burst into pink blossom. The camera holds a steady wide shot."
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/433ffeb5-6a4c-46a6-85df-35ed5b509f42/output/639a828c-dddb-458d-8306-7572cbfc3fdb.mp4"
+          "poster": "https://static.sandbase.ai/examples/eaf9e478-16af-4f4a-8fff-f6ebd37b22b6/output/4bd22349-fc08-487d-9b4e-9eb8060e1932.jpg",
+          "url": "https://static.sandbase.ai/examples/eaf9e478-16af-4f4a-8fff-f6ebd37b22b6/output/0f0f1e43-53c8-4632-bd64-b3aeb3bf6b79.mp4"
         }
       ],
       "default": true
     },
     {
       "input": {
-        "image": "https://static.sandbase.ai/examples/e07aaff3-8c3a-4aba-b187-d9ec483ef8e6/input/5f528f38-f6dd-4b34-b5a2-36fd32c404c1.png",
+        "image": "https://static.sandbase.ai/examples/0d3faa7a-5829-4c0f-aaa5-2ef9f18017db/input/1c63b286-8f33-4f22-bd54-ce956cf5f735.png",
         "prompt": "Light snow drifts down around the bare oak as the camera slowly orbits the tree, low winter sunlight sweeping across the snowy field."
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/e07aaff3-8c3a-4aba-b187-d9ec483ef8e6/output/7f0f7ae5-7fe7-4f9e-b76a-4752c412f619.mp4"
+          "poster": "https://static.sandbase.ai/examples/0d3faa7a-5829-4c0f-aaa5-2ef9f18017db/output/3ecc7648-cfff-47f5-b8d4-7de6a17f9390.jpg",
+          "url": "https://static.sandbase.ai/examples/0d3faa7a-5829-4c0f-aaa5-2ef9f18017db/output/de1ef39c-59ed-466e-a24b-b7d6d7bec670.mp4"
         }
       ]
     }

@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "veed/reframe", "captions": "highlight", "video": "https://static.sandbase.ai/examples/3d0a89b9-8669-49ec-ba69-48e61a8cccad/input/2213e457-d87d-41d5-9ee6-f2f824f7ed07.mp4"}'
+  -d '{"model": "veed/reframe", "captions": "highlight", "video": "https://static.sandbase.ai/examples/8d84a5a0-ee82-4c20-8662-a3aba3d0d49a/input/9387a395-f25e-4ffd-8470-dc39a1a413cf.mp4"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('veed/reframe', {'captions': 'highlight', 'video': 'https://static.sandbase.ai/examples/3d0a89b9-8669-49ec-ba69-48e61a8cccad/input/2213e457-d87d-41d5-9ee6-f2f824f7ed07.mp4'})
+result = SandBase().run('veed/reframe', {'captions': 'highlight', 'video': 'https://static.sandbase.ai/examples/8d84a5a0-ee82-4c20-8662-a3aba3d0d49a/input/9387a395-f25e-4ffd-8470-dc39a1a413cf.mp4'})
 print(result["outputs"])
 ```
 
@@ -40,7 +40,7 @@ import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("veed/reframe", {
   "captions": "highlight",
-  "video": "https://static.sandbase.ai/examples/3d0a89b9-8669-49ec-ba69-48e61a8cccad/input/2213e457-d87d-41d5-9ee6-f2f824f7ed07.mp4"
+  "video": "https://static.sandbase.ai/examples/8d84a5a0-ee82-4c20-8662-a3aba3d0d49a/input/9387a395-f25e-4ffd-8470-dc39a1a413cf.mp4"
 });
 console.log(result.outputs);
 ```
@@ -51,7 +51,7 @@ console.log(result.outputs);
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "veed/reframe", sandbase.Params{
 	"captions": "highlight",
-	"video": "https://static.sandbase.ai/examples/3d0a89b9-8669-49ec-ba69-48e61a8cccad/input/2213e457-d87d-41d5-9ee6-f2f824f7ed07.mp4",
+	"video": "https://static.sandbase.ai/examples/8d84a5a0-ee82-4c20-8662-a3aba3d0d49a/input/9387a395-f25e-4ffd-8470-dc39a1a413cf.mp4",
 })
 ```
 

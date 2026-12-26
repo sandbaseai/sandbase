@@ -33,7 +33,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "tencent/vega-video/1.0-rtc/image-to-video", "aspect_ratio": "16:9", "image": "https://static.sandbase.ai/examples/76f70928-415f-4054-a357-df1a5ca63928/input/fe91e494-7dfc-4aa9-9597-7baa901a1095.webp", "prompt": "The player jumps and shoots; the ball drops through the hoop and the friends on the court cheer. Handheld camera follows the shot."}'
+  -d '{"model": "tencent/vega-video/1.0-rtc/image-to-video", "aspect_ratio": "16:9", "image": "https://static.sandbase.ai/examples/998d519a-9998-4be7-a26d-04b976210750/input/9705d4ec-4834-4005-9fa2-6736634c038c.webp", "prompt": "The player jumps and shoots; the ball drops through the hoop and the friends on the court cheer. Handheld camera follows the shot."}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -41,7 +41,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('tencent/vega-video/1.0-rtc/image-to-video', {'aspect_ratio': '16:9', 'image': 'https://static.sandbase.ai/examples/76f70928-415f-4054-a357-df1a5ca63928/input/fe91e494-7dfc-4aa9-9597-7baa901a1095.webp', 'prompt': 'The player jumps and shoots; the ball drops through the hoop and the friends on the court cheer. Handheld camera follows the shot.'})
+result = SandBase().run('tencent/vega-video/1.0-rtc/image-to-video', {'aspect_ratio': '16:9', 'image': 'https://static.sandbase.ai/examples/998d519a-9998-4be7-a26d-04b976210750/input/9705d4ec-4834-4005-9fa2-6736634c038c.webp', 'prompt': 'The player jumps and shoots; the ball drops through the hoop and the friends on the court cheer. Handheld camera follows the shot.'})
 print(result["outputs"])
 ```
 
@@ -52,7 +52,7 @@ import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("tencent/vega-video/1.0-rtc/image-to-video", {
   "aspect_ratio": "16:9",
-  "image": "https://static.sandbase.ai/examples/76f70928-415f-4054-a357-df1a5ca63928/input/fe91e494-7dfc-4aa9-9597-7baa901a1095.webp",
+  "image": "https://static.sandbase.ai/examples/998d519a-9998-4be7-a26d-04b976210750/input/9705d4ec-4834-4005-9fa2-6736634c038c.webp",
   "prompt": "The player jumps and shoots; the ball drops through the hoop and the friends on the court cheer. Handheld camera follows the shot."
 });
 console.log(result.outputs);
@@ -64,7 +64,7 @@ console.log(result.outputs);
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "tencent/vega-video/1.0-rtc/image-to-video", sandbase.Params{
 	"aspect_ratio": "16:9",
-	"image": "https://static.sandbase.ai/examples/76f70928-415f-4054-a357-df1a5ca63928/input/fe91e494-7dfc-4aa9-9597-7baa901a1095.webp",
+	"image": "https://static.sandbase.ai/examples/998d519a-9998-4be7-a26d-04b976210750/input/9705d4ec-4834-4005-9fa2-6736634c038c.webp",
 	"prompt": "The player jumps and shoots; the ball drops through the hoop and the friends on the court cheer. Handheld camera follows the shot.",
 })
 ```

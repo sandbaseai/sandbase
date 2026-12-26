@@ -48,7 +48,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "pixverse/v6/transition", "aspect_ratio": "16:9", "end_image": "https://static.sandbase.ai/examples/d9cbf1e6-5711-4dcc-835d-4ab8fbcad1f8/input/d12c8364-ede3-47ee-b803-b87865e4b823.jpg", "first_image": "https://static.sandbase.ai/examples/d9cbf1e6-5711-4dcc-835d-4ab8fbcad1f8/input/2ad43b16-3885-4f39-b032-96886a2500ab.jpg", "prompt": "The camera dives below the calm sea surface and a cat swims toward the lens through the bubbles"}'
+  -d '{"model": "pixverse/v6/transition", "aspect_ratio": "16:9", "end_image": "https://static.sandbase.ai/examples/7699a8d4-2421-4230-a3fb-f33c94b38c02/input/002136bd-0c51-4311-afdf-e94a70b86546.jpg", "first_image": "https://static.sandbase.ai/examples/7699a8d4-2421-4230-a3fb-f33c94b38c02/input/fccc3fe1-c0c5-4844-85e8-8017c9d6f9b2.jpg", "prompt": "The camera dives below the calm sea surface and a cat swims toward the lens through the bubbles"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -56,7 +56,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('pixverse/v6/transition', {'aspect_ratio': '16:9', 'end_image': 'https://static.sandbase.ai/examples/d9cbf1e6-5711-4dcc-835d-4ab8fbcad1f8/input/d12c8364-ede3-47ee-b803-b87865e4b823.jpg', 'first_image': 'https://static.sandbase.ai/examples/d9cbf1e6-5711-4dcc-835d-4ab8fbcad1f8/input/2ad43b16-3885-4f39-b032-96886a2500ab.jpg', 'prompt': 'The camera dives below the calm sea surface and a cat swims toward the lens through the bubbles'})
+result = SandBase().run('pixverse/v6/transition', {'aspect_ratio': '16:9', 'end_image': 'https://static.sandbase.ai/examples/7699a8d4-2421-4230-a3fb-f33c94b38c02/input/002136bd-0c51-4311-afdf-e94a70b86546.jpg', 'first_image': 'https://static.sandbase.ai/examples/7699a8d4-2421-4230-a3fb-f33c94b38c02/input/fccc3fe1-c0c5-4844-85e8-8017c9d6f9b2.jpg', 'prompt': 'The camera dives below the calm sea surface and a cat swims toward the lens through the bubbles'})
 print(result["outputs"])
 ```
 
@@ -67,8 +67,8 @@ import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("pixverse/v6/transition", {
   "aspect_ratio": "16:9",
-  "end_image": "https://static.sandbase.ai/examples/d9cbf1e6-5711-4dcc-835d-4ab8fbcad1f8/input/d12c8364-ede3-47ee-b803-b87865e4b823.jpg",
-  "first_image": "https://static.sandbase.ai/examples/d9cbf1e6-5711-4dcc-835d-4ab8fbcad1f8/input/2ad43b16-3885-4f39-b032-96886a2500ab.jpg",
+  "end_image": "https://static.sandbase.ai/examples/7699a8d4-2421-4230-a3fb-f33c94b38c02/input/002136bd-0c51-4311-afdf-e94a70b86546.jpg",
+  "first_image": "https://static.sandbase.ai/examples/7699a8d4-2421-4230-a3fb-f33c94b38c02/input/fccc3fe1-c0c5-4844-85e8-8017c9d6f9b2.jpg",
   "prompt": "The camera dives below the calm sea surface and a cat swims toward the lens through the bubbles"
 });
 console.log(result.outputs);
@@ -80,8 +80,8 @@ console.log(result.outputs);
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "pixverse/v6/transition", sandbase.Params{
 	"aspect_ratio": "16:9",
-	"end_image": "https://static.sandbase.ai/examples/d9cbf1e6-5711-4dcc-835d-4ab8fbcad1f8/input/d12c8364-ede3-47ee-b803-b87865e4b823.jpg",
-	"first_image": "https://static.sandbase.ai/examples/d9cbf1e6-5711-4dcc-835d-4ab8fbcad1f8/input/2ad43b16-3885-4f39-b032-96886a2500ab.jpg",
+	"end_image": "https://static.sandbase.ai/examples/7699a8d4-2421-4230-a3fb-f33c94b38c02/input/002136bd-0c51-4311-afdf-e94a70b86546.jpg",
+	"first_image": "https://static.sandbase.ai/examples/7699a8d4-2421-4230-a3fb-f33c94b38c02/input/fccc3fe1-c0c5-4844-85e8-8017c9d6f9b2.jpg",
 	"prompt": "The camera dives below the calm sea surface and a cat swims toward the lens through the bubbles",
 })
 ```

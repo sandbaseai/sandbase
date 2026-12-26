@@ -214,12 +214,13 @@
     {
       "input": {
         "aspect_ratio": "16:9",
-        "image": "https://static.sandbase.ai/examples/76f70928-415f-4054-a357-df1a5ca63928/input/fe91e494-7dfc-4aa9-9597-7baa901a1095.webp",
+        "image": "https://static.sandbase.ai/examples/998d519a-9998-4be7-a26d-04b976210750/input/9705d4ec-4834-4005-9fa2-6736634c038c.webp",
         "prompt": "The player jumps and shoots; the ball drops through the hoop and the friends on the court cheer. Handheld camera follows the shot."
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/76f70928-415f-4054-a357-df1a5ca63928/output/4a84d2c6-435e-407d-8f6d-fb46255add35.mp4"
+          "poster": "https://static.sandbase.ai/examples/998d519a-9998-4be7-a26d-04b976210750/output/3ea1c900-33a0-4a33-92fb-aa295b69ef31.jpg",
+          "url": "https://static.sandbase.ai/examples/998d519a-9998-4be7-a26d-04b976210750/output/69bb686c-fbd5-441b-b5a8-24b0151905e8.mp4"
         }
       ],
       "default": true

@@ -234,13 +234,14 @@
     {
       "input": {
         "aspect_ratio": "16:9",
-        "end_image": "https://static.sandbase.ai/examples/3069d650-7234-40b2-bbdc-2d55f38d059d/input/6a7e37ca-b855-4067-92e0-5f3f6f44409d.jpg",
-        "first_image": "https://static.sandbase.ai/examples/3069d650-7234-40b2-bbdc-2d55f38d059d/input/2a5162aa-11de-4101-86ad-7a4b1547fb9a.jpg",
+        "end_image": "https://static.sandbase.ai/examples/548fdd5b-ef24-4e52-b803-0c161ecd2023/input/43b26ec3-a2e5-48a0-9b34-254b532f63d9.jpg",
+        "first_image": "https://static.sandbase.ai/examples/548fdd5b-ef24-4e52-b803-0c161ecd2023/input/fd245c9a-6c2d-4e14-8c92-8752facfb871.jpg",
         "prompt": "The camera dives below the calm sea surface and a cat swims toward the lens through the bubbles"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/3069d650-7234-40b2-bbdc-2d55f38d059d/output/dd47b29f-dcff-4da3-adba-bc5218a0f13f.mp4"
+          "poster": "https://static.sandbase.ai/examples/548fdd5b-ef24-4e52-b803-0c161ecd2023/output/19ab0ebc-7146-4087-967f-ced5f10f1b1d.jpg",
+          "url": "https://static.sandbase.ai/examples/548fdd5b-ef24-4e52-b803-0c161ecd2023/output/1b812fa6-b7de-4507-92d7-be544c982bb6.mp4"
         }
       ],
       "default": true
@@ -248,13 +249,14 @@
     {
       "input": {
         "aspect_ratio": "16:9",
-        "end_image": "https://static.sandbase.ai/examples/33b5e501-a614-4b8c-8a4b-050ac1a343c9/input/4780191c-b44a-4c9f-8922-d01fe9e9ad3d.jpeg",
-        "first_image": "https://static.sandbase.ai/examples/33b5e501-a614-4b8c-8a4b-050ac1a343c9/input/b1e6cda9-ecc6-4ebf-aafa-db0cabb9d15c.png",
+        "end_image": "https://static.sandbase.ai/examples/7dac0d80-0d3d-475c-89fc-cbf4cc84d116/input/dd931994-2fe3-47c1-b0f1-6ec2f1d8e4cd.jpeg",
+        "first_image": "https://static.sandbase.ai/examples/7dac0d80-0d3d-475c-89fc-cbf4cc84d116/input/4a388781-0d78-44d6-828f-ae4792bb9308.png",
         "prompt": "The snowstorm melts away and the scene turns into a rainy neon city street at night"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/33b5e501-a614-4b8c-8a4b-050ac1a343c9/output/4ee973d4-7a40-4a13-b7bf-d6c0cd0d7b6e.mp4"
+          "poster": "https://static.sandbase.ai/examples/7dac0d80-0d3d-475c-89fc-cbf4cc84d116/output/9fbe49ba-81a3-40e9-b20b-34ffd0908d69.jpg",
+          "url": "https://static.sandbase.ai/examples/7dac0d80-0d3d-475c-89fc-cbf4cc84d116/output/98cdd64e-2058-4a9b-982d-d8bc16ea13f8.mp4"
         }
       ]
     }

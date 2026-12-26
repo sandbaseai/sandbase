@@ -21,7 +21,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "tencent/vega-video/1.0-lite/reference-to-video", "aspect_ratio": "16:9", "images": ["https://static.sandbase.ai/examples/c0df0e2c-4d39-494b-ad8e-715d72a3c4a5/input/e5e64c53-aaf8-491d-8126-ad97c291c272.jpg", "https://static.sandbase.ai/examples/c0df0e2c-4d39-494b-ad8e-715d72a3c4a5/input/70f8c1a7-3ce1-4871-bde4-003f68be94a8.webp"], "prompt": "The pink-haired basketball player in the blue jersey from image 2 walks into the jazz bar from image 1 and dances in front of the band while the camera tracks alongside."}'
+  -d '{"model": "tencent/vega-video/1.0-lite/reference-to-video", "aspect_ratio": "16:9", "images": ["https://static.sandbase.ai/examples/ff27188a-1e8e-499d-a313-18a19f9089ad/input/b0ea49cf-5e7a-4e8f-a6b1-7558b2657f76.jpg", "https://static.sandbase.ai/examples/ff27188a-1e8e-499d-a313-18a19f9089ad/input/6afebd8f-a91c-4aaa-9ae8-dfb61f8750c5.webp"], "prompt": "The pink-haired basketball player in the blue jersey from image 2 walks into the jazz bar from image 1 and dances in front of the band while the camera tracks alongside."}'
 ```
 
 **Python** ([sdk/python](../../../../../sdk/python))
@@ -29,7 +29,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('tencent/vega-video/1.0-lite/reference-to-video', {'aspect_ratio': '16:9', 'images': ['https://static.sandbase.ai/examples/c0df0e2c-4d39-494b-ad8e-715d72a3c4a5/input/e5e64c53-aaf8-491d-8126-ad97c291c272.jpg', 'https://static.sandbase.ai/examples/c0df0e2c-4d39-494b-ad8e-715d72a3c4a5/input/70f8c1a7-3ce1-4871-bde4-003f68be94a8.webp'], 'prompt': 'The pink-haired basketball player in the blue jersey from image 2 walks into the jazz bar from image 1 and dances in front of the band while the camera tracks alongside.'})
+result = SandBase().run('tencent/vega-video/1.0-lite/reference-to-video', {'aspect_ratio': '16:9', 'images': ['https://static.sandbase.ai/examples/ff27188a-1e8e-499d-a313-18a19f9089ad/input/b0ea49cf-5e7a-4e8f-a6b1-7558b2657f76.jpg', 'https://static.sandbase.ai/examples/ff27188a-1e8e-499d-a313-18a19f9089ad/input/6afebd8f-a91c-4aaa-9ae8-dfb61f8750c5.webp'], 'prompt': 'The pink-haired basketball player in the blue jersey from image 2 walks into the jazz bar from image 1 and dances in front of the band while the camera tracks alongside.'})
 print(result["outputs"])
 ```
 
@@ -41,8 +41,8 @@ import { SandBase } from "@sandbaseai/sdk";
 const result = await new SandBase().run("tencent/vega-video/1.0-lite/reference-to-video", {
   "aspect_ratio": "16:9",
   "images": [
-    "https://static.sandbase.ai/examples/c0df0e2c-4d39-494b-ad8e-715d72a3c4a5/input/e5e64c53-aaf8-491d-8126-ad97c291c272.jpg",
-    "https://static.sandbase.ai/examples/c0df0e2c-4d39-494b-ad8e-715d72a3c4a5/input/70f8c1a7-3ce1-4871-bde4-003f68be94a8.webp"
+    "https://static.sandbase.ai/examples/ff27188a-1e8e-499d-a313-18a19f9089ad/input/b0ea49cf-5e7a-4e8f-a6b1-7558b2657f76.jpg",
+    "https://static.sandbase.ai/examples/ff27188a-1e8e-499d-a313-18a19f9089ad/input/6afebd8f-a91c-4aaa-9ae8-dfb61f8750c5.webp"
   ],
   "prompt": "The pink-haired basketball player in the blue jersey from image 2 walks into the jazz bar from image 1 and dances in front of the band while the camera tracks alongside."
 });
@@ -55,7 +55,7 @@ console.log(result.outputs);
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "tencent/vega-video/1.0-lite/reference-to-video", sandbase.Params{
 	"aspect_ratio": "16:9",
-	"images": []any{"https://static.sandbase.ai/examples/c0df0e2c-4d39-494b-ad8e-715d72a3c4a5/input/e5e64c53-aaf8-491d-8126-ad97c291c272.jpg", "https://static.sandbase.ai/examples/c0df0e2c-4d39-494b-ad8e-715d72a3c4a5/input/70f8c1a7-3ce1-4871-bde4-003f68be94a8.webp"},
+	"images": []any{"https://static.sandbase.ai/examples/ff27188a-1e8e-499d-a313-18a19f9089ad/input/b0ea49cf-5e7a-4e8f-a6b1-7558b2657f76.jpg", "https://static.sandbase.ai/examples/ff27188a-1e8e-499d-a313-18a19f9089ad/input/6afebd8f-a91c-4aaa-9ae8-dfb61f8750c5.webp"},
 	"prompt": "The pink-haired basketball player in the blue jersey from image 2 walks into the jazz bar from image 1 and dances in front of the band while the camera tracks alongside.",
 })
 ```

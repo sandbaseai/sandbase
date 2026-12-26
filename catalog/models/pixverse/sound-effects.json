@@ -123,11 +123,12 @@
     {
       "input": {
         "prompt": "crunching snow footsteps, cold wind, distant birds",
-        "video": "https://static.sandbase.ai/examples/2bb57ec8-8bdf-42e9-8661-a0024b4ff009/input/fb0fc437-be90-49ba-9e26-261206822d82.mp4"
+        "video": "https://static.sandbase.ai/examples/267a0794-2d9b-44fe-afe4-f820e49b3e03/input/e31723d2-700a-4a72-a9bb-3d57f46ec56d.mp4"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/2bb57ec8-8bdf-42e9-8661-a0024b4ff009/output/87e1af5b-6182-4e6c-a60a-463daea83dcf.mp4"
+          "poster": "https://static.sandbase.ai/examples/267a0794-2d9b-44fe-afe4-f820e49b3e03/output/0e2c71a4-8122-4e1e-984e-73042a9d9d52.jpg",
+          "url": "https://static.sandbase.ai/examples/267a0794-2d9b-44fe-afe4-f820e49b3e03/output/697a65bf-9eb8-4174-b448-7eada48598bf.mp4"
         }
       ],
       "default": true
@@ -135,11 +136,12 @@
     {
       "input": {
         "prompt": "heavy rain, thunder, wind howling against glass",
-        "video": "https://static.sandbase.ai/examples/fbf0a454-8b7b-4df2-8677-0c0168eb27e2/input/b723f9ea-381e-46de-bc78-0bddaa905362.mp4"
+        "video": "https://static.sandbase.ai/examples/317b2664-7298-4c31-9fff-3a867cd9d8b3/input/d0504898-455a-4eee-92b0-2e773b334e8d.mp4"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/fbf0a454-8b7b-4df2-8677-0c0168eb27e2/output/9cdf5ee6-3c88-4729-8451-bc02bb528b32.mp4"
+          "poster": "https://static.sandbase.ai/examples/317b2664-7298-4c31-9fff-3a867cd9d8b3/output/af1b68b7-be7e-4529-941f-f1edabb59f9c.jpg",
+          "url": "https://static.sandbase.ai/examples/317b2664-7298-4c31-9fff-3a867cd9d8b3/output/967f3c1f-35ba-4b95-83ad-f69ff46bc0ff.mp4"
         }
       ]
     }

@@ -353,11 +353,12 @@
     {
       "input": {
         "prompt": "The fox stops, lifts its head and howls as the sun rises higher",
-        "video": "https://static.sandbase.ai/examples/b91744e1-08f8-4415-8811-c154fb0fc577/input/455465c6-3a0e-419d-9c2c-1c4c5511fdf1.mp4"
+        "video": "https://static.sandbase.ai/examples/533daf39-d217-4e7d-9cb2-cf839e261d6c/input/39179a57-7b9f-4448-b8f3-73d1d2cb8ef1.mp4"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/b91744e1-08f8-4415-8811-c154fb0fc577/output/2bd09e49-dd97-4263-b08c-42db7a94e0e0.mp4"
+          "poster": "https://static.sandbase.ai/examples/533daf39-d217-4e7d-9cb2-cf839e261d6c/output/0c559ff4-2828-4ef0-a9b5-b795217b8e2f.jpg",
+          "url": "https://static.sandbase.ai/examples/533daf39-d217-4e7d-9cb2-cf839e261d6c/output/f45b946e-e70d-4f1b-8ca7-0f0426ff5c8c.mp4"
         }
       ],
       "default": true
@@ -366,11 +367,12 @@
       "input": {
         "generate_audio_switch": true,
         "prompt": "She stops under a neon sign, turns and smiles at the camera",
-        "video": "https://static.sandbase.ai/examples/9e6d9f4e-6919-4747-ab67-ae71478ffe76/input/b0467e06-faf6-4305-8071-744a04f89f4a.mp4"
+        "video": "https://static.sandbase.ai/examples/1de11d93-48cb-40f6-a12c-fda700de4f59/input/4a266545-f373-4475-94ba-5290071351bb.mp4"
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/9e6d9f4e-6919-4747-ab67-ae71478ffe76/output/e70e8f59-004b-47f9-a579-a64571afdde4.mp4"
+          "poster": "https://static.sandbase.ai/examples/1de11d93-48cb-40f6-a12c-fda700de4f59/output/927102ff-5a24-4555-b28b-5a4af7594631.jpg",
+          "url": "https://static.sandbase.ai/examples/1de11d93-48cb-40f6-a12c-fda700de4f59/output/28e3b1dc-5d44-466e-9712-5202f1b3b656.mp4"
         }
       ]
     }

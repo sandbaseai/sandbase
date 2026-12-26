@@ -232,14 +232,15 @@
       "input": {
         "aspect_ratio": "16:9",
         "images": [
-          "https://static.sandbase.ai/examples/966ccc27-7486-496b-9357-73e7537ca214/input/1004a76d-06e8-49d0-b2e1-17d8bee0e63b.jpg",
-          "https://static.sandbase.ai/examples/966ccc27-7486-496b-9357-73e7537ca214/input/6d66a849-93ed-4d74-9920-07298ba11075.webp"
+          "https://static.sandbase.ai/examples/7fa3bc49-b424-4722-97e8-57b10beff84c/input/4b49a6e7-8479-437d-957d-8146f6c519d7.jpg",
+          "https://static.sandbase.ai/examples/7fa3bc49-b424-4722-97e8-57b10beff84c/input/d15f5207-1479-4678-b681-3755f3be12de.webp"
         ],
         "prompt": "The pink-haired basketball player in the blue jersey from image 2 walks into the jazz bar from image 1 and dances in front of the band while the camera tracks alongside."
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/966ccc27-7486-496b-9357-73e7537ca214/output/30bfd6bf-9529-4466-a4b0-e23096bb06ea.mp4"
+          "poster": "https://static.sandbase.ai/examples/7fa3bc49-b424-4722-97e8-57b10beff84c/output/995ff0a4-9a69-4c16-8dbc-ba1b72bc834c.jpg",
+          "url": "https://static.sandbase.ai/examples/7fa3bc49-b424-4722-97e8-57b10beff84c/output/4f441156-a71f-413f-8561-af3cae775378.mp4"
         }
       ],
       "default": true
@@ -248,16 +249,17 @@
       "input": {
         "aspect_ratio": "16:9",
         "images": [
-          "https://static.sandbase.ai/examples/7e6de720-5a4e-4259-b951-9d19ae30581f/input/983fc64d-0b86-4eb8-9144-eb643975642e.jpg"
+          "https://static.sandbase.ai/examples/b09aa5ff-d6ae-4d11-bcd8-98fb5748f7fd/input/fafc13a8-4772-4c55-ac32-0ab97b499df2.jpg"
         ],
         "prompt": "Use the slow forward camera move from video 1 to glide through the jazz bar from image 1 as the band plays under warm lights.",
         "videos": [
-          "https://static.sandbase.ai/examples/7e6de720-5a4e-4259-b951-9d19ae30581f/input/5b297c28-cf39-45bf-bb48-0471777ec7dc.mp4"
+          "https://static.sandbase.ai/examples/b09aa5ff-d6ae-4d11-bcd8-98fb5748f7fd/input/02e7e64c-53fd-4919-a050-0f808c28680a.mp4"
         ]
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/7e6de720-5a4e-4259-b951-9d19ae30581f/output/3956b753-c83a-4465-a413-74344a34fc3f.mp4"
+          "poster": "https://static.sandbase.ai/examples/b09aa5ff-d6ae-4d11-bcd8-98fb5748f7fd/output/cbf7965a-379d-4517-b0f6-93cb2bc9689e.jpg",
+          "url": "https://static.sandbase.ai/examples/b09aa5ff-d6ae-4d11-bcd8-98fb5748f7fd/output/f58e52de-2ca7-4d6f-b9a2-71bfebeda6a3.mp4"
         }
       ]
     }

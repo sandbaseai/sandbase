@@ -27,7 +27,7 @@ Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "pixverse/extend/fast", "prompt": "The fox stops, lifts its head and howls as the sun rises higher", "video": "https://static.sandbase.ai/examples/cef4b97b-18a4-4000-80ae-19cff9921d2d/input/5f4f4d1f-43b6-4d41-84e0-c4dd823fb232.mp4"}'
+  -d '{"model": "pixverse/extend/fast", "prompt": "The fox stops, lifts its head and howls as the sun rises higher", "video": "https://static.sandbase.ai/examples/fdd91280-6380-4213-a74d-5f1526dc413d/input/2bc1dc22-d40f-4e5a-ae53-9ca5b050ae94.mp4"}'
 ```
 
 **Python** ([sdk/python](../../../../sdk/python))
@@ -35,7 +35,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('pixverse/extend/fast', {'prompt': 'The fox stops, lifts its head and howls as the sun rises higher', 'video': 'https://static.sandbase.ai/examples/cef4b97b-18a4-4000-80ae-19cff9921d2d/input/5f4f4d1f-43b6-4d41-84e0-c4dd823fb232.mp4'})
+result = SandBase().run('pixverse/extend/fast', {'prompt': 'The fox stops, lifts its head and howls as the sun rises higher', 'video': 'https://static.sandbase.ai/examples/fdd91280-6380-4213-a74d-5f1526dc413d/input/2bc1dc22-d40f-4e5a-ae53-9ca5b050ae94.mp4'})
 print(result["outputs"])
 ```
 
@@ -46,7 +46,7 @@ import { SandBase } from "@sandbaseai/sdk";
 
 const result = await new SandBase().run("pixverse/extend/fast", {
   "prompt": "The fox stops, lifts its head and howls as the sun rises higher",
-  "video": "https://static.sandbase.ai/examples/cef4b97b-18a4-4000-80ae-19cff9921d2d/input/5f4f4d1f-43b6-4d41-84e0-c4dd823fb232.mp4"
+  "video": "https://static.sandbase.ai/examples/fdd91280-6380-4213-a74d-5f1526dc413d/input/2bc1dc22-d40f-4e5a-ae53-9ca5b050ae94.mp4"
 });
 console.log(result.outputs);
 ```
@@ -57,7 +57,7 @@ console.log(result.outputs);
 c, _ := sandbase.NewClient("")
 run, err := c.Run(ctx, "pixverse/extend/fast", sandbase.Params{
 	"prompt": "The fox stops, lifts its head and howls as the sun rises higher",
-	"video": "https://static.sandbase.ai/examples/cef4b97b-18a4-4000-80ae-19cff9921d2d/input/5f4f4d1f-43b6-4d41-84e0-c4dd823fb232.mp4",
+	"video": "https://static.sandbase.ai/examples/fdd91280-6380-4213-a74d-5f1526dc413d/input/2bc1dc22-d40f-4e5a-ae53-9ca5b050ae94.mp4",
 })
 ```
 

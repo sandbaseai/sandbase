@@ -258,12 +258,13 @@
     {
       "input": {
         "aspect_ratio": "16:9",
-        "image": "https://static.sandbase.ai/examples/0342254c-6710-4b15-bc22-0ba41d6b36ad/input/091184ca-d00b-4530-8190-23fb4972d9a2.webp",
+        "image": "https://static.sandbase.ai/examples/6ff22b58-b9a2-4c1b-a2cb-2f1109559aca/input/8eea6620-b74c-494f-886b-d32ac96acf59.webp",
         "prompt": "The player jumps and shoots; the ball drops through the hoop and the friends on the court cheer. Handheld camera follows the shot."
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/0342254c-6710-4b15-bc22-0ba41d6b36ad/output/eefd85f9-a960-49bd-aed4-2ede7023e4fd.mp4"
+          "poster": "https://static.sandbase.ai/examples/6ff22b58-b9a2-4c1b-a2cb-2f1109559aca/output/3fbf10f7-02e7-4ac6-8e6b-00096122c5f6.jpg",
+          "url": "https://static.sandbase.ai/examples/6ff22b58-b9a2-4c1b-a2cb-2f1109559aca/output/f97f7b88-24dd-448f-a0a4-c53b9ad22aae.mp4"
         }
       ],
       "default": true
@@ -271,12 +272,13 @@
     {
       "input": {
         "aspect_ratio": "16:9",
-        "image": "https://static.sandbase.ai/examples/3903b235-fc31-4e47-851b-8d62f3b892c9/input/39a8b6a6-efc4-4ff8-8d77-23074fcfcd42.webp",
+        "image": "https://static.sandbase.ai/examples/4f2298e6-e21c-481d-8f5b-dd021d07a0fe/input/dfa18515-4a7e-4c55-92bd-2a2d41788a7c.webp",
         "prompt": "The jazz band starts playing; the camera slowly pushes in."
       },
       "output": [
         {
-          "url": "https://static.sandbase.ai/examples/3903b235-fc31-4e47-851b-8d62f3b892c9/output/e9ddc309-d40c-4ed9-95ab-84d53313bd35.mp4"
+          "poster": "https://static.sandbase.ai/examples/4f2298e6-e21c-481d-8f5b-dd021d07a0fe/output/a285dda6-8d19-45b1-90cb-d0bcc0359fdb.jpg",
+          "url": "https://static.sandbase.ai/examples/4f2298e6-e21c-481d-8f5b-dd021d07a0fe/output/f9ccc4bf-5af4-4d57-bacf-b7c109544c5c.mp4"
         }
       ]
     }
