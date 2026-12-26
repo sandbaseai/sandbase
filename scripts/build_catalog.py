@@ -35,7 +35,7 @@ CATALOG_VERSION = "1"
 # Everything generated is written to OUT first and swapped into the repository at the
 # end (publish_outputs), so a half-finished build never shows up in the working tree.
 OUT = ROOT / ".cache" / "build"
-GENERATED = ["catalog", "docs/models", "docs/platforms", "docs/INDEX.md", "docs/SKILLS.md", "openapi", "exports", "llms.txt"]
+GENERATED = ["catalog", "docs/models", "docs/platforms", "docs/browse", "docs/INDEX.md", "docs/SKILLS.md", "openapi", "exports", "llms.txt"]
 
 
 def publish_outputs() -> None:
@@ -929,6 +929,62 @@ def update_readme_counts(index: dict):
         path.write_text(body)
 
 
+def browse_row(r: dict, model_paths: dict) -> str:
+    pr = r["price"]
+    if "usd_per_call" in pr:
+        ps = f"{pr['usd_per_call']} / call"
+    elif "usd_per_million_tokens" in pr:
+        ps = f"{pr['usd_per_million_tokens'].get('input')} / {pr['usd_per_million_tokens'].get('output')} per 1M tok"
+    elif "usd_from" in pr:
+        ps = f"{pr['usd_from']}–{pr['usd_to']}" if pr["usd_from"] != pr["usd_to"] else f"{pr['usd_from']}"
+    elif "usd_reference" in pr:
+        ps = f"~{pr['usd_reference']}"
+    else:
+        ps = pr.get("model") or ""
+    if pr.get("free_quota"):
+        ps += " (free quota)"
+    return f"| [`{r['name']}`](../models/{model_paths[r['name']]}.md) | {ps} | {', '.join(r['modes'])} | {md_escape(short(r['description'], 120))} |"
+
+
+def write_browse_index(index: dict, model_paths: dict) -> None:
+    """Keep GitHub previews small enough to display working links."""
+    folder = OUT / "docs" / "browse"
+    folder.mkdir(parents=True, exist_ok=True)
+    by_type = defaultdict(list)
+    for row in index["models"]:
+        by_type[row["type"]].append(row)
+    lines = [
+        "# SandBase capability index", "",
+        f"{len(index['models'])} capabilities · generated {index['generated_at']}", "",
+        "Choose a type, then a range of model IDs. Each entry links to its parameters, prices and examples.", "",
+        "[Browse by platform](platforms/README.md) · [Search offline](guides/offline-catalog.md) · "
+        "[Check live pricing with the CLI](https://sandbaseai.github.io/cli/#inspect)", "",
+    ]
+    lines += [f"- [{t}](#{t}) ({len(rows)})" for t, rows in by_type.items()]
+    size = 150
+    for t, rows in by_type.items():
+        slug = safe_model_component(t)
+        lines += ["", f"## {t}", ""]
+        pages = [rows[i:i + size] for i in range(0, len(rows), size)]
+        for number, page in enumerate(pages, 1):
+            span = f"`{page[0]['name']}` to `{page[-1]['name']}`"
+            filename = f"{slug}-{number}.md"
+            lines.append(f"- [{span}](browse/{filename}) ({len(page)})")
+            nav = [f"[All {t} ranges](../INDEX.md#{t})"]
+            if number > 1:
+                nav.append(f"[Previous page]({slug}-{number - 1}.md)")
+            if number < len(pages):
+                nav.append(f"[Next page]({slug}-{number + 1}.md)")
+            links = " · ".join(nav)
+            content = [
+                f"# SandBase {t} · {span}", "", links, "",
+                "| name | price (USD) | modes | description |", "|---|---|---|---|",
+                *(browse_row(row, model_paths) for row in page), "", links, "",
+            ]
+            (folder / filename).write_text("\n".join(content), encoding="utf-8")
+    (OUT / "docs" / "INDEX.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
 def write_llms_txt(index: dict) -> None:
     """llms.txt (https://llmstxt.org): a map of this repository for AI assistants and agents."""
     raw = "https://raw.githubusercontent.com/sandbaseai/sandbase/main"
@@ -1205,30 +1261,7 @@ def main() -> int:
         index["platform"] = {**platform_counts, "files": ["catalog/skills.json", "catalog/sandbox.json"]}
     (OUT / "catalog" / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n")
 
-    by_type = defaultdict(list)
-    for r in index["models"]:
-        by_type[r["type"]].append(r)
-    lines = ["# SandBase capability index", "", f"{len(records)} capabilities · generated {generated_at}", ""]
-    lines += [f"- [{t}](#{t}) ({len(v)})" for t, v in by_type.items()]
-    for t, items in by_type.items():
-        lines += ["", f"## {t}", "", "| name | price (USD) | modes | description |", "|---|---|---|---|"]
-        for r in items:
-            pr = r["price"]
-            if "usd_per_call" in pr:
-                ps = f"{pr['usd_per_call']} / call"
-            elif "usd_per_million_tokens" in pr:
-                ps = f"{pr['usd_per_million_tokens'].get('input')} / {pr['usd_per_million_tokens'].get('output')} per 1M tok"
-            elif "usd_from" in pr:
-                ps = f"{pr['usd_from']}–{pr['usd_to']}" if pr["usd_from"] != pr["usd_to"] else f"{pr['usd_from']}"
-            elif "usd_reference" in pr:
-                ps = f"~{pr['usd_reference']}"
-            else:
-                ps = pr.get("model") or ""
-            if pr.get("free_quota"):
-                ps += " (free quota)"
-            lines.append(f"| [`{r['name']}`](models/{model_paths[r['name']]}.md) | {ps} | {', '.join(r['modes'])} | {md_escape(short(r['description'], 120))} |")
-    (OUT / "docs" / "INDEX.md").write_text("\n".join(lines) + "\n")
-
+    write_browse_index(index, model_paths)
     write_platform_pages(records, generated_at)
     write_exports(records, generated_at)
     oa = build_openapi(records, generated_at)
