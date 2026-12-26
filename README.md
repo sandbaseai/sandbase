@@ -35,6 +35,17 @@
 
 This repository contains SDKs, examples and the daily catalog snapshot. Use the CLI repository to install and connect AI clients, [Skills](https://www.sandbase.ai/skills) for reusable workflows, and [Tools](https://www.sandbase.ai/tools) for browser utilities. Check the current schema, price and free allowance before executing examples; calls may use your balance.
 
+### Try the catalog without an API key
+
+From the repository root, use Python 3.9+ to find three web search APIs and inspect one. Both commands read local files without making network requests or incurring charges.
+
+```sh
+python3 examples/python/import_catalog.py --search "web search" --limit 3
+python3 examples/python/import_catalog.py --show exa/search
+```
+
+The second command prints the ID, modes, endpoints, price and parameters. An asterisk marks required inputs. Check [current prices with the CLI](https://github.com/sandbaseai/cli#install-upgrade-and-troubleshoot) or [verify your key with Python](sdk/python/README.md).
+
 ## Your personal agent in one call
 
 Create an agent, give it a job, get the answer. Every agent can find and call any of the <!-- n:total -->3,900+<!-- /n:total --> models and APIs on SandBase on its own, and it works in its own sandbox. Agents and sandboxes are free. You pay only for the models and APIs your agent uses.

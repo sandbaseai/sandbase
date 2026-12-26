@@ -23,7 +23,7 @@ import sys
 from collections import Counter, defaultdict
 from collections.abc import Iterable
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import quote, urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / ".cache" / "raw"
@@ -301,6 +301,15 @@ def pricing_of(raw: dict) -> tuple[dict, list[str]]:
 
 # --------------------------------------------------------------------------- build
 
+def store_page(raw: dict) -> str:
+    # The public API ID includes ":free", but the store resolves SEO slugs.
+    # Keep existing routes for APIs and records without a complete slug pair.
+    vendor, slug = raw.get("vendor_slug"), raw.get("model_slug")
+    if raw["type"] == "llm" and raw["name"].endswith(":free") and vendor and slug:
+        return f"https://www.sandbase.ai/models/{quote(vendor, safe='')}/{quote(slug, safe='/')}"
+    return PAGE_URL.format(name=raw["name"])
+
+
 def build_record(raw: dict, review: dict) -> dict:
     name = raw["name"]
     flags: list[str] = []
@@ -374,7 +383,7 @@ def build_record(raw: dict, review: dict) -> dict:
         "examples": examples[:3],
         "readme": readme or None,
         "cover_url": cover,
-        "page_url": PAGE_URL.format(name=name),
+        "page_url": store_page(raw),
         "published_at": raw.get("published_at"),
         "created_at": raw.get("created_at"),
     }

@@ -4,14 +4,26 @@ Standard library only, Python 3.9+.
 
 ```bash
 pip install "git+https://github.com/sandbaseai/sandbase#subdirectory=sdk/python"
-export SANDBASE_API_KEY=sk-...
+# Bash reads the key without saving it in shell history.
+read -rs -p "SandBase API key: " SANDBASE_API_KEY
+export SANDBASE_API_KEY
 ```
 
 ```python
 from sandbase import SandBase
 
 sb = SandBase()
+models = sb.request("GET", "/v1/models")
+print(len(models["data"]), "available models")
+```
 
+This checks authentication without starting a model run. For HTTP 401, check the key in the same shell. For 429 or 503, wait before retrying. Never post your key in an issue.
+
+### Run one example at a time
+
+Reuse `sb` in the same Python session. Review current prices before running these examples. The video example creates a separate billable job.
+
+```python
 # Any capability, sync or async: run() returns the finished result
 r = sb.run("exa/search", query="AI agents", numResults=3)
 print(r.get("output", r.get("outputs")))
