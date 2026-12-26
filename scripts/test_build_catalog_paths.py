@@ -109,5 +109,29 @@ class AssistantIndexTest(unittest.TestCase):
             self.assertNotIn("catalog/models/<name>.json", guide)
 
 
+class BrowseIndexTest(unittest.TestCase):
+    def test_browse_pages_cover_all_models_once(self):
+        import tempfile
+        from unittest.mock import patch
+        import build_catalog
+
+        index = json.loads((ROOT / "catalog/index.json").read_text(encoding="utf-8"))
+        stems = model_file_stems(row["name"] for row in index["models"])
+        with tempfile.TemporaryDirectory() as directory, patch.object(build_catalog, "OUT", Path(directory)):
+            build_catalog.write_browse_index(index, stems)
+            docs = Path(directory) / "docs"
+            summary = (docs / "INDEX.md").read_text(encoding="utf-8")
+            found = []
+            for target in re.findall(r"\]\((browse/[^)]+\.md)\)", summary):
+                page = docs / target
+                text = page.read_text(encoding="utf-8")
+                links = re.findall(r"\]\(\.\./models/([^)]+)\.md\)", text)
+                self.assertTrue(0 < len(links) <= 150)
+                found.extend(links)
+                for sibling in re.findall(r"\]\(([^/)]+\.md)\)", text):
+                    self.assertTrue((page.parent / sibling).is_file(), sibling)
+            self.assertCountEqual(found, stems.values())
+
+
 if __name__ == "__main__":
     unittest.main()
