@@ -1,0 +1,235 @@
+{
+  "name": "kwaivgi/kling-video/v4.5-preview/reference-to-video",
+  "display_name": "Kling 4.5 Preview Reference to Video",
+  "type": "video",
+  "vendor": "KwaiVGI",
+  "vendor_slug": "kwaivgi",
+  "description": "Kling 4.5 Preview Reference to Video by Kuaishou generates a 3-45 second video at 480p or 1080p that keeps characters, props, products and settings from 1 to 9 reference images. It is an early-access preview of Kling 4.5 with stronger motion, camera control and prompt adherence than Kling 4.0.",
+  "tags": [
+    "reference-to-video"
+  ],
+  "capabilities": [
+    "reference-to-video"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "prompt",
+      "images"
+    ],
+    "properties": {
+      "images": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "title": "Reference Images",
+        "maxItems": 9,
+        "minItems": 1,
+        "description": "1 to 9 reference images (characters, props, products, settings), as image files or URLs, referenced in the prompt as @Image1, @Image2, ... JPG or PNG, min 300x300 px, aspect ratio 0.4-2.5, up to 30 MB each."
+      },
+      "prompt": {
+        "type": "string",
+        "title": "Prompt",
+        "examples": [
+          "The skater from @Image1 rides @Image2 through the subway tunnel in @Image3, pops an ollie over a rail and takes a sip from @Image4. Low-angle tracking camera, gritty hand-drawn anime style, rumbling train and an energetic electronic beat."
+        ],
+        "minLength": 1,
+        "description": "Text prompt describing the scene, action, camera and the role of each reference image. Refer to images as @Image1, @Image2, ..."
+      },
+      "duration": {
+        "type": "integer",
+        "title": "Duration",
+        "default": 10,
+        "maximum": 45,
+        "minimum": 3,
+        "description": "Output length in seconds (3-45)."
+      },
+      "resolution": {
+        "enum": [
+          "480p",
+          "1080p"
+        ],
+        "type": "string",
+        "title": "Resolution",
+        "default": "1080p",
+        "description": "Output resolution. 480p is the lower-cost draft tier; a 480p result can be finished at 1080p with kwaivgi/kling-video/v4.5-preview/draft-to-video."
+      },
+      "aspect_ratio": {
+        "enum": [
+          "21:9",
+          "16:9",
+          "4:3",
+          "1:1",
+          "3:4",
+          "9:16"
+        ],
+        "type": "string",
+        "title": "Aspect Ratio",
+        "description": "Output frame shape. Leave empty to use the ratio named in the prompt, or 16:9 if the prompt names none."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "The URL where the generated content can be downloaded from."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "The MIME type of the output file."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "(params.duration ?? 10) * ((params.resolution ?? \"1080p\") == \"480p\" ? 0.049 : 0.197)",
+    "formula_variables": [
+      "params.duration",
+      "params.resolution"
+    ],
+    "reference_price": 1.97,
+    "price_examples": [
+      {
+        "params": {
+          "duration": 3,
+          "resolution": "480p"
+        },
+        "usd": 0.147
+      },
+      {
+        "params": {
+          "duration": 3,
+          "resolution": "1080p"
+        },
+        "usd": 0.591
+      },
+      {
+        "params": {
+          "duration": 10,
+          "resolution": "480p"
+        },
+        "usd": 0.49
+      },
+      {
+        "params": {
+          "duration": 10,
+          "resolution": "1080p"
+        },
+        "usd": 1.97
+      },
+      {
+        "params": {
+          "duration": 45,
+          "resolution": "480p"
+        },
+        "usd": 2.205
+      },
+      {
+        "params": {
+          "duration": 45,
+          "resolution": "1080p"
+        },
+        "usd": 8.865
+      }
+    ]
+  },
+  "examples": [
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "images": [
+          "https://static.sandbase.ai/examples/aa45dce1-71d2-4966-866b-e2e086abe5e1/input/8873cb61-1d0a-4e64-9078-4c2681f5a815.png",
+          "https://static.sandbase.ai/examples/aa45dce1-71d2-4966-866b-e2e086abe5e1/input/efd0e2e7-bc63-4b97-a0e3-ddc89ab0460f.png",
+          "https://static.sandbase.ai/examples/aa45dce1-71d2-4966-866b-e2e086abe5e1/input/13859e44-5109-48ef-b257-66ca4301c65c.png",
+          "https://static.sandbase.ai/examples/aa45dce1-71d2-4966-866b-e2e086abe5e1/input/71f55ae3-df9a-43b0-bc35-29061a7a3757.png"
+        ],
+        "prompt": "A photorealistic live-action cinematic sequence on the streets of a coastal city at dusk, natural handheld camera. @Image1 is the lead actor in a dark charcoal tactical outfit. @Image2 is the motorcycle camera operator in dark workwear and a helmet. @Image3 is the dark blue sportbike he rides. @Image4 is the red sports car driven by the lead actor; all three views show the same car. 0-4s: the lead actor drives the red sports car fast through traffic, quick cuts between the spinning rear wheel, his eyes and the steering wheel. 4-10s: the camera pulls out through the open driver-side window to reveal the camera operator standing on the foot pegs of the blue sportbike beside the car, aiming a shoulder-mounted camera at the driver. Keep identities, vehicles and costumes consistent."
+      },
+      "output": [
+        {
+          "draft_id": "965475299049747720",
+          "poster": "https://static.sandbase.ai/examples/aa45dce1-71d2-4966-866b-e2e086abe5e1/output/84c74d84-ec8a-4c6c-80a6-daf1fb824e8d.jpg",
+          "url": "https://static.sandbase.ai/examples/aa45dce1-71d2-4966-866b-e2e086abe5e1/output/5c6f51a1-b77f-4cdb-a417-d725aa32a6e6.mp4"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "aspect_ratio": "16:9",
+        "images": [
+          "https://static.sandbase.ai/examples/a4af79db-33fc-441a-a538-810e8e02d648/input/732d0af9-6d2a-4307-9934-2d0e4478d6fe.png",
+          "https://static.sandbase.ai/examples/a4af79db-33fc-441a-a538-810e8e02d648/input/46d38165-fe01-4144-aef4-98247e9d0766.png",
+          "https://static.sandbase.ai/examples/a4af79db-33fc-441a-a538-810e8e02d648/input/91423d73-ed81-4007-9d0c-6d5443b02f97.png",
+          "https://static.sandbase.ai/examples/a4af79db-33fc-441a-a538-810e8e02d648/input/44c9a5b8-9ce9-403d-a89d-d1097c3702ce.png"
+        ],
+        "prompt": "The skater from @Image1 carves on @Image2 through the subway tunnel in @Image3 beside a rushing train, pops an ollie over a rail, pulls @Image4 from his jacket, cracks the tab open, and takes a quick sip mid-ride. Dynamic low-angle tracking camera weaves beside the glowing wheels in gritty hand-drawn anime style, with rolling wheels, clattering train rumble, and an energetic electronic beat."
+      },
+      "output": [
+        {
+          "draft_id": "965475246369949633",
+          "poster": "https://static.sandbase.ai/examples/a4af79db-33fc-441a-a538-810e8e02d648/output/557792bf-d9f3-441c-94fa-307d8040c6ad.jpg",
+          "url": "https://static.sandbase.ai/examples/a4af79db-33fc-441a-a538-810e8e02d648/output/63254a24-8fb8-4fc2-bbbc-bce36903f867.mp4"
+        }
+      ]
+    }
+  ],
+  "readme": "# Kling 4.5 Preview Reference to Video\nKling 4.5 Preview reference-to-video turns 1 to 9 reference images (characters, props, products, settings) into a new 3–45 second clip at 480p or 1080p that keeps them consistent.\n## Fields\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `prompt` | string, required | — | Describe the scene and the role of each image. Refer to images as `@Image1`, `@Image2`, … |\n| `images` | image file or URL[], required | — | 1 to 9 reference images. JPG or PNG, min 300×300 px, aspect ratio 2:5 to 5:2, up to 30 MB each. |\n| `aspect_ratio` | `21:9` / `16:9` / `4:3` / `1:1` / `3:4` / `9:16` | — | Leave empty to use the ratio named in the prompt, or 16:9 if none. |\n| `resolution` | `480p` / `1080p` | `1080p` | Output resolution. 480p is the lower-cost draft tier: pass the result's `outputs[0].draft_id` to `kwaivgi/kling-video/v4.5-preview/draft-to-video` within 14 days to get the 1080p version. |\n| `duration` | 3–45 | 10 | Output length in seconds. |\n## Billing\nBilled per output second: $0.049 at 480p (draft tier), $0.197 at 1080p.\n| Output | Price |\n|---|---|\n| 10s, 1080p (default) | $1.97 |\n| 10s, 480p | $0.49 |\n| 5s, 1080p | $0.985 |\n| 45s, 1080p | $8.865 |\nFailed runs are not charged.\n## Prompting\n- Name every image in the prompt and say what it is, e.g. \"@Image1 is the lead actor. @Image2 is the red sports car he drives.\"\n- Describe shots and actions in order; time ranges such as \"0-3s: …\" help with longer clips.\n## Limits\n- Kling 4.5 is in early access (preview). Output and availability may change when the final release ships.\n- Reference images only: no reference videos, voices, or start/end frames. For a start frame use `kwaivgi/kling-video/v4.5-preview/image-to-video`.\n- The first moments of a clip may briefly show the reference images as a grid.\n- Resolution is 480p or 1080p (no 720p or 4K).\n## Also on SandBase\nKling 4.5 Preview: `kwaivgi/kling-video/v4.5-preview/text-to-video`, `kwaivgi/kling-video/v4.5-preview/image-to-video`, `kwaivgi/kling-video/v4.5-preview/draft-to-video`.",
+  "cover_url": "https://static.sandbase.ai/collections/2026/12/13c1f9c7-9c3b-4d8c-b903-37e6145132b6.jpg",
+  "page_url": "https://www.sandbase.ai/model/kwaivgi/kling-video/v4.5-preview/reference-to-video",
+  "published_at": "2026-12-15T00:00:00Z",
+  "created_at": "2026-12-14T16:35:16.422Z"
+}

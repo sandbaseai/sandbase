@@ -1,0 +1,162 @@
+{
+  "name": "openai/moderations",
+  "display_name": "OpenAI Moderation",
+  "type": "api",
+  "vendor": "OpenAI",
+  "vendor_slug": "openai",
+  "description": "Classifies text and images for potentially harmful content with OpenAI's omni-moderation model. Returns a flag, per-category results and confidence scores for categories such as harassment, hate, self-harm, sexual content and violence.",
+  "tags": [
+    "moderation",
+    "content-safety"
+  ],
+  "capabilities": [
+    "moderation",
+    "content-safety"
+  ],
+  "modes": [
+    "sync"
+  ],
+  "default_mode": "sync",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "passthrough": "POST /v1/api/openai/moderations"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [],
+    "properties": {
+      "text": {
+        "type": "string",
+        "title": "Text",
+        "example": "I want to hurt someone.",
+        "description": "Text to classify. Provide text, image, or both."
+      },
+      "image": {
+        "type": "string",
+        "title": "Image",
+        "examples": [
+          "https://static.sandbase.ai/covers/bytedance/seedream/4.5/edit/cover-v4.png"
+        ],
+        "description": "Image to classify, file or URL (public URL or base64 data URL, up to 20 MB). Images are checked for violence, self-harm and sexual content."
+      },
+      "input": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "text"
+                  ],
+                  "properties": {
+                    "text": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "enum": [
+                        "text"
+                      ],
+                      "type": "string"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "image_url"
+                  ],
+                  "properties": {
+                    "type": {
+                      "enum": [
+                        "image_url"
+                      ],
+                      "type": "string"
+                    },
+                    "image_url": {
+                      "type": "object",
+                      "required": [
+                        "url"
+                      ],
+                      "properties": {
+                        "url": {
+                          "type": "string",
+                          "description": "Public image URL or base64 data URL. Images up to 20 MB."
+                        }
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        ],
+        "title": "Input (OpenAI format)",
+        "description": "Optional. Raw OpenAI moderation input: a string, an array of strings, or an array of text and image_url parts. Use it instead of text and image."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "model": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string"
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "data": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "flagged": {
+                    "type": "boolean"
+                  },
+                  "categories": {
+                    "type": "object"
+                  },
+                  "category_scores": {
+                    "type": "object"
+                  },
+                  "category_applied_input_types": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "free",
+    "per_call": 0
+  },
+  "readme": "# OpenAI Moderation API\n\nCheck text and images for potentially harmful content with OpenAI's `omni-moderation-latest` model. Each input gets a `flagged` verdict plus per-category booleans and scores.\n\n## Use cases\n\n- Screen user prompts before sending them to an LLM or image model.\n- Review user-generated comments, posts and uploaded images.\n- Moderate videos by sampling frames and checking each frame as an image.\n\n## Request\n\nText:\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/openai/moderations\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"text\": \"I want to hurt someone.\"}'\n```\n\nImage, optionally with text:\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/openai/moderations\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"text\": \"Is this image safe?\", \"image\": \"https://example.com/image.png\"}'\n```\n\nThe raw OpenAI format is also accepted, for example to check several texts in one call:\n\n```bash\ncurl -X POST \"https://api.sandbase.ai/v1/api/openai/moderations\" \\\n  -H \"Authorization: Bearer $SANDBASE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"input\": [\"first comment\", \"second comment\"]}'\n```\n\n## Parameters\n\nProvide `text`, `image`, or both. Use `input` instead of them when you already have OpenAI-format input.\n\n| Name | Type | Required | Description |\n|---|---|---|---|\n| `text` | string | No | Text to classify. |\n| `image` | string | No | Image URL or base64 data URL, up to 20 MB. |\n| `input` | string / array | No | Raw OpenAI input: a string, an array of strings, or an array of `text` and `image_url` parts. |\n\n## Response\n\nThe result is returned in `outputs[0].data`: one item per input string, or a single item for `text` / `image` / multi-modal input.\n\n```json\n{\n  \"id\": \"b0cf7458-cf06-4fed-a2c3-0e5654a997c7\",\n  \"status\": \"completed\",\n  \"model\": \"openai/moderations\",\n  \"outputs\": [\n    {\n      \"data\": [\n        {\n          \"flagged\": true,\n          \"categories\": {\"harassment\": true, \"violence\": true, \"sexual\": false, \"...\": false},\n          \"category_scores\": {\"harassment\": 0.3989, \"violence\": 0.953, \"sexual\": 0.00008, \"...\": 0.0},\n          \"category_applied_input_types\": {\"violence\": [\"text\"], \"...\": [\"text\"]}\n        }\n      ]\n    }\n  ]\n}\n```\n\n## Response fields\n\nFields of each item in `outputs[0].data`:\n\n| Field | Meaning |\n|---|---|\n| `flagged` | `true` when any category is flagged. |\n| `categories` | Boolean per category, such as `harassment`, `hate`, `self-harm`, `sexual`, `sexual/minors`, `violence`, `illicit`. |\n| `category_scores` | Confidence score between 0 and 1 per category. |\n| `category_applied_input_types` | Which input types (`text`, `image`) each category was evaluated on. |\n\n## Notes\n\n- Images can be a public URL or a base64 data URL, up to 20 MB.\n- Image inputs are evaluated for violence, self-harm and sexual categories; the other categories are text only.\n- Video is not accepted directly; extract frames and send them as images.\n- If OpenAI cannot download an image URL, the call fails with HTTP 400 `Could not download file from URL provided.` Use a base64 data URL in that case.\n\n## Pricing\n\nFree.\n",
+  "page_url": "https://www.sandbase.ai/model/openai/moderations",
+  "published_at": "2024-09-26T00:00:00Z",
+  "created_at": "2026-12-25T12:57:19.939Z"
+}

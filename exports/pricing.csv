@@ -2004,6 +2004,7 @@ kwaivgi/kling-video/v3/standard/text-to-video,video,KwaiVGI,formula,,,,0.252,1.0
 kwaivgi/kling-video/v4,video,KwaiVGI,formula,,,,1.175,1.175,,async,POST /v1/run
 kwaivgi/kling-video/v4.5-preview/draft-to-video,video,KwaiVGI,formula,,,,8.865,8.865,,async,POST /v1/run
 kwaivgi/kling-video/v4.5-preview/image-to-video,video,KwaiVGI,formula,,,,0.147,8.865,,async,POST /v1/run
+kwaivgi/kling-video/v4.5-preview/reference-to-video,video,KwaiVGI,formula,,,,0.147,8.865,,async,POST /v1/run
 kwaivgi/kling-video/v4.5-preview/text-to-video,video,KwaiVGI,formula,,,,0.147,8.865,,async,POST /v1/run
 kwaivgi/kling-video/v4/flash/image-to-video,video,KwaiVGI,formula,,,,0.282,1.88,,async,POST /v1/run
 kwaivgi/kling-video/v4/flash/reference-to-video,video,KwaiVGI,formula,,,,0.47,0.47,,async,POST /v1/run
@@ -2391,6 +2392,7 @@ openai/gpt-image-2.6-sunburst,image,OpenAI,formula,,,,0.01,0.27,,sync async,POST
 openai/gpt-image-2.6-sunburst/edit,image,OpenAI,formula,,,,0.025,0.285,,sync async,POST /v1/run
 openai/gpt-image-2/edit,image,OpenAI,formula,,,,0.02,0.73,,async,POST /v1/run
 openai/gpt-oss-120b,llm,OpenAI,per_token,,0.039,0.18,,,,sync,POST /v1/chat/completions
+openai/moderations,api,OpenAI,free,0,,,,,,sync,POST /v1/run
 openai/text-embedding-3-large,embedding,OpenAI,per_token,,0.13,0,,,,sync,POST /v1/embeddings
 openai/wizper,audio,OpenAI,per_call,0.006,,,,,,async,POST /v1/run
 openimaginglab/flashvsr-plus,video,openimaginglab,formula,,,,0.156,0.156,,async,POST /v1/run
@@ -3624,13 +3626,13 @@ x-ai/grok-4.3,llm,xAI,per_token,,1.25,2.5,,,,sync,POST /v1/chat/completions
 x-ai/grok-4.5,llm,xAI,per_token,,2,6,,,,sync,POST /v1/chat/completions
 x-ai/grok-4.6,llm,xAI,per_token,,2,6,,,,sync,POST /v1/chat/completions
 x-ai/grok-4.7,llm,xAI,per_token,,2,6,,,,sync,POST /v1/chat/completions
-x-ai/grok-imagine-image,image,xAI,usage_based,,,,0.017,0.017,,sync async,POST /v1/run
-x-ai/grok-imagine-image-2.0,image,xAI,usage_based,,,,0.034,0.034,,sync async,POST /v1/run
-x-ai/grok-imagine-image/2.0/edit,image,xAI,usage_based,,,,0.0595,0.0595,,async,POST /v1/run
-x-ai/grok-imagine-image/2.0/text-to-image,image,xAI,usage_based,,,,0.051,0.051,,async,POST /v1/run
-x-ai/grok-imagine-image/edit,image,xAI,usage_based,,,,0.0187,0.0187,,sync async,POST /v1/run
-x-ai/grok-imagine-image/quality,image,xAI,usage_based,,,,0.051,0.051,,async,POST /v1/run
-x-ai/grok-imagine-image/quality/edit,image,xAI,usage_based,,,,0.0595,0.0595,,async,POST /v1/run
+x-ai/grok-imagine-image,image,xAI,usage_based,,,,0.02,0.02,,sync async,POST /v1/run
+x-ai/grok-imagine-image-2.0,image,xAI,usage_based,,,,0.04,0.04,,sync async,POST /v1/run
+x-ai/grok-imagine-image/2.0/edit,image,xAI,usage_based,,,,0.07,0.07,,async,POST /v1/run
+x-ai/grok-imagine-image/2.0/text-to-image,image,xAI,usage_based,,,,0.06,0.06,,async,POST /v1/run
+x-ai/grok-imagine-image/edit,image,xAI,usage_based,,,,0.022,0.022,,sync async,POST /v1/run
+x-ai/grok-imagine-image/quality,image,xAI,usage_based,,,,0.06,0.06,,async,POST /v1/run
+x-ai/grok-imagine-image/quality/edit,image,xAI,usage_based,,,,0.07,0.07,,async,POST /v1/run
 x-ai/grok-imagine-video,video,xAI,usage_based,,,,0.4,0.4,,async,POST /v1/run
 x-ai/grok-imagine-video-1.5,video,xAI,usage_based,,,,0.64,0.64,,async,POST /v1/run
 x-ai/grok-imagine-video-1.5-lite,video,xAI,usage_based,,,,0.16,0.16,,async,POST /v1/run

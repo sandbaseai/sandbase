@@ -146,7 +146,7 @@
     "currency": "USD",
     "model": "usage_based",
     "note": "Billed per call from metered usage; the reference price is typical.",
-    "reference_price": 0.0187
+    "reference_price": 0.022
   },
   "examples": [
     {

@@ -14,7 +14,7 @@
 | [Xiaohongshu](xiaohongshu.md) | 68 | data API |
 | [Weibo](weibo.md) | 63 | data API |
 | [Polymarket](polymarket.md) | 59 | data API |
-| [KwaiVGI](kwaivgi.md) | 57 | audio model, image generation model, video generation model |
+| [KwaiVGI](kwaivgi.md) | 58 | audio model, image generation model, video generation model |
 | [YouTube](youtube.md) | 54 | data API |
 | [Zhihu](zhihu.md) | 51 | data API |
 | [Bytedance](bytedance.md) | 48 | LLM, audio model, image generation model, video generation model |
@@ -25,7 +25,7 @@
 | [Ahrefs](ahrefs.md) | 38 | data API |
 | [LinkedIn](linkedin.md) | 38 | data API |
 | [Influencers.club](influencers-club.md) | 37 | data API |
-| [OpenAI](openai.md) | 36 | LLM, audio model, embedding model, image generation model |
+| [OpenAI](openai.md) | 37 | LLM, audio model, data API, embedding model, image generation model |
 | [ScrapeCreators](scrapecreators.md) | 36 | data API |
 | [FRED](fred.md) | 35 | data API |
 | [MiniMax](minimax.md) | 35 | audio model, image generation model, video generation model |

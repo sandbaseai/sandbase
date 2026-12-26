@@ -1,13 +1,13 @@
 # SandBase capability index
 
-3924 capabilities · generated 2026-12-25T12:28:09Z
+3926 capabilities · generated 2026-12-26T00:39:46Z
 
-- [api](#api) (3058)
+- [api](#api) (3059)
 - [audio](#audio) (168)
 - [embedding](#embedding) (2)
 - [image](#image) (250)
 - [llm](#llm) (129)
-- [video](#video) (317)
+- [video](#video) (318)
 
 ## api
 
@@ -1796,6 +1796,7 @@
 | [`open-meteo/marine`](models/open-meteo/marine.md) | 0.0001 / call | sync | Hourly and daily marine forecast by coordinates: wave height, direction and period, swell and ocean currents. |
 | [`open-meteo/previous-runs`](models/open-meteo/previous-runs.md) | 0.0001 / call | sync | Weather forecasts from earlier model runs for the same coordinates, to compare how forecasts changed day by day. |
 | [`open-meteo/seasonal`](models/open-meteo/seasonal.md) | 0.0001 / call | sync | Seasonal weather forecast up to several months ahead by coordinates, from the ECMWF seasonal model. |
+| [`openai/moderations`](models/openai/moderations.md) | 0 / call | sync | Classifies text and images for potentially harmful content with OpenAI's omni-moderation model. Returns a flag,… |
 | [`opensanctions/get-dataset`](models/opensanctions/get-dataset.md) | ~0.01 | sync | With a dataset name from list_datasets, search facets or an entity's data sources. |
 | [`opensanctions/get-entity`](models/opensanctions/get-entity.md) | ~0.01 | sync | After search_entities, with an entity_id. |
 | [`opensanctions/list-datasets`](models/opensanctions/list-datasets.md) | ~0.01 | sync | To discover dataset names for search_entities (datasets / scope) and get_dataset. |
@@ -3498,13 +3499,13 @@
 | [`vidu/2.0/reference-to-image`](models/vidu/2.0/reference-to-image.md) | 0.1 | async | Vidu 2.0 reference-to-image generates an image that keeps the subjects of one or more reference images, guided by a… |
 | [`vidu/q2/reference-to-image`](models/vidu/q2/reference-to-image.md) | 0.1 | async | Vidu Q2 reference-to-image generates an image that keeps the subjects of one or more reference images, guided by a… |
 | [`vidu/q2/text-to-image`](models/vidu/q2/text-to-image.md) | 0.1 | async | Vidu Q2 text-to-image generates an image from a text prompt in 16:9, 9:16 or 1:1. |
-| [`x-ai/grok-imagine-image`](models/x-ai/grok-imagine-image.md) | ~0.017 | sync, async | Grok Imagine Image by xAI generates images from a prompt or edits up to 5 input images, at $0.02 per image. Call it… |
-| [`x-ai/grok-imagine-image-2.0`](models/x-ai/grok-imagine-image-2.0.md) | ~0.034 | sync, async | Grok Imagine Image 2.0 by xAI generates images from a prompt or edits up to 5 input images at 1K, 1.5K or 2K. Call it… |
-| [`x-ai/grok-imagine-image/2.0/edit`](models/x-ai/grok-imagine-image/2.0/edit.md) | ~0.0595 | async | Grok Imagine Image 2.0 Edit is xAI's intelligent image editing model. Transform, retouch, and reimagine existing… |
-| [`x-ai/grok-imagine-image/2.0/text-to-image`](models/x-ai/grok-imagine-image/2.0/text-to-image.md) | ~0.051 | async | Grok Imagine Image 2.0 by xAI - generate stunning images from text prompts with state-of-the-art AI. Supports multiple… |
-| [`x-ai/grok-imagine-image/edit`](models/x-ai/grok-imagine-image/edit.md) | ~0.0187 | sync, async | Grok Imagine Image Edit is xAI's intelligent image editing model. Transform, retouch, and reimagine existing images… |
-| [`x-ai/grok-imagine-image/quality`](models/x-ai/grok-imagine-image/quality.md) | ~0.051 | async | Grok Imagine Image Quality by xAI - generate stunning images from text prompts with state-of-the-art AI. Supports… |
-| [`x-ai/grok-imagine-image/quality/edit`](models/x-ai/grok-imagine-image/quality/edit.md) | ~0.0595 | async | Grok Imagine Image Quality Edit is xAI's intelligent image editing model. Transform, retouch, and reimagine existing… |
+| [`x-ai/grok-imagine-image`](models/x-ai/grok-imagine-image.md) | ~0.02 | sync, async | Grok Imagine Image by xAI generates images from a prompt or edits up to 5 input images, at $0.02 per image. Call it… |
+| [`x-ai/grok-imagine-image-2.0`](models/x-ai/grok-imagine-image-2.0.md) | ~0.04 | sync, async | Grok Imagine Image 2.0 by xAI generates images from a prompt or edits up to 5 input images at 1K, 1.5K or 2K. Call it… |
+| [`x-ai/grok-imagine-image/2.0/edit`](models/x-ai/grok-imagine-image/2.0/edit.md) | ~0.07 | async | Grok Imagine Image 2.0 Edit is xAI's intelligent image editing model. Transform, retouch, and reimagine existing… |
+| [`x-ai/grok-imagine-image/2.0/text-to-image`](models/x-ai/grok-imagine-image/2.0/text-to-image.md) | ~0.06 | async | Grok Imagine Image 2.0 by xAI - generate stunning images from text prompts with state-of-the-art AI. Supports multiple… |
+| [`x-ai/grok-imagine-image/edit`](models/x-ai/grok-imagine-image/edit.md) | ~0.022 | sync, async | Grok Imagine Image Edit is xAI's intelligent image editing model. Transform, retouch, and reimagine existing images… |
+| [`x-ai/grok-imagine-image/quality`](models/x-ai/grok-imagine-image/quality.md) | ~0.06 | async | Grok Imagine Image Quality by xAI - generate stunning images from text prompts with state-of-the-art AI. Supports… |
+| [`x-ai/grok-imagine-image/quality/edit`](models/x-ai/grok-imagine-image/quality/edit.md) | ~0.07 | async | Grok Imagine Image Quality Edit is xAI's intelligent image editing model. Transform, retouch, and reimagine existing… |
 | [`z-image/turbo`](models/z-image/turbo.md) | 0.015 / call | async | Turbo is Z-Image's advanced text-to-image AI model. Create photorealistic images, illustrations, and concept art from… |
 
 ## llm
@@ -3816,6 +3817,7 @@
 | [`kwaivgi/kling-video/v4`](models/kwaivgi/kling-video/v4.md) | ~1.175 | async | Kling V4 by KwaiVGI in one endpoint: generate 3-30 second videos with native audio from text, start and end frames,… |
 | [`kwaivgi/kling-video/v4.5-preview/draft-to-video`](models/kwaivgi/kling-video/v4.5-preview/draft-to-video.md) | ~8.865 | async | Kling 4.5 Preview Draft to Video re-renders a 480p Kling 4.5 Preview draft at 1080p, keeping its shot, duration and… |
 | [`kwaivgi/kling-video/v4.5-preview/image-to-video`](models/kwaivgi/kling-video/v4.5-preview/image-to-video.md) | 0.147–8.865 | async | Kling 4.5 Preview Image to Video by Kuaishou animates a start image, optionally toward an end image, into a 3-45… |
+| [`kwaivgi/kling-video/v4.5-preview/reference-to-video`](models/kwaivgi/kling-video/v4.5-preview/reference-to-video.md) | 0.147–8.865 | async | Kling 4.5 Preview Reference to Video by Kuaishou generates a 3-45 second video at 480p or 1080p that keeps characters,… |
 | [`kwaivgi/kling-video/v4.5-preview/text-to-video`](models/kwaivgi/kling-video/v4.5-preview/text-to-video.md) | 0.147–8.865 | async | Kling 4.5 Preview Text to Video by Kuaishou turns a text prompt into a 3-45 second video at 480p or 1080p. It is an… |
 | [`kwaivgi/kling-video/v4/flash/image-to-video`](models/kwaivgi/kling-video/v4/flash/image-to-video.md) | 0.282–1.88 | async | Kling V4 Flash Image to Video by Kuaishou animates a start image into a 3-20 second 720p video at a lower price than… |
 | [`kwaivgi/kling-video/v4/flash/reference-to-video`](models/kwaivgi/kling-video/v4/flash/reference-to-video.md) | ~0.47 | async | Kling V4 Flash Reference to Video by Kuaishou generates a 3-20 second 720p video that keeps characters, objects and… |

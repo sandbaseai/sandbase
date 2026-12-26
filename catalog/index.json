@@ -1,11 +1,11 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-25T12:28:09Z",
+ "generated_at": "2026-12-26T00:39:46Z",
  "base_url": "https://api.sandbase.ai",
- "count": 3924,
+ "count": 3926,
  "counts_by_type": {
-  "api": 3058,
-  "video": 317,
+  "api": 3059,
+  "video": 318,
   "image": 250,
   "audio": 168,
   "llm": 129,
@@ -37271,6 +37271,26 @@
    "record": "catalog/models/open-meteo/seasonal.json"
   },
   {
+   "name": "openai/moderations",
+   "display_name": "OpenAI Moderation",
+   "type": "api",
+   "vendor": "OpenAI",
+   "description": "Classifies text and images for potentially harmful content with OpenAI's omni-moderation model. Returns a flag, per-category results and confidence scores for categories such as harassment, hate, self-harm, sexual content and violence.",
+   "tags": [
+    "moderation",
+    "content-safety"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "free",
+    "usd_per_call": 0
+   },
+   "record": "catalog/models/openai/moderations.json"
+  },
+  {
    "name": "opensanctions/get-dataset",
    "display_name": "OpenSanctions Get Dataset",
    "type": "api",
@@ -72195,7 +72215,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "usage_based",
-    "usd_reference": 0.017
+    "usd_reference": 0.02
    },
    "record": "catalog/models/x-ai/grok-imagine-image.json"
   },
@@ -72216,7 +72236,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "usage_based",
-    "usd_reference": 0.034
+    "usd_reference": 0.04
    },
    "record": "catalog/models/x-ai/grok-imagine-image-2.0.json"
   },
@@ -72235,7 +72255,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "usage_based",
-    "usd_reference": 0.0595
+    "usd_reference": 0.07
    },
    "record": "catalog/models/x-ai/grok-imagine-image/2.0/edit.json"
   },
@@ -72254,7 +72274,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "usage_based",
-    "usd_reference": 0.051
+    "usd_reference": 0.06
    },
    "record": "catalog/models/x-ai/grok-imagine-image/2.0/text-to-image.json"
   },
@@ -72274,7 +72294,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "usage_based",
-    "usd_reference": 0.0187
+    "usd_reference": 0.022
    },
    "record": "catalog/models/x-ai/grok-imagine-image/edit.json"
   },
@@ -72293,7 +72313,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "usage_based",
-    "usd_reference": 0.051
+    "usd_reference": 0.06
    },
    "record": "catalog/models/x-ai/grok-imagine-image/quality.json"
   },
@@ -72313,7 +72333,7 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "usage_based",
-    "usd_reference": 0.0595
+    "usd_reference": 0.07
    },
    "record": "catalog/models/x-ai/grok-imagine-image/quality/edit.json"
   },
@@ -79079,6 +79099,26 @@
     "usd_to": 8.865
    },
    "record": "catalog/models/kwaivgi/kling-video/v4.5-preview/image-to-video.json"
+  },
+  {
+   "name": "kwaivgi/kling-video/v4.5-preview/reference-to-video",
+   "display_name": "Kling 4.5 Preview Reference to Video",
+   "type": "video",
+   "vendor": "KwaiVGI",
+   "description": "Kling 4.5 Preview Reference to Video by Kuaishou generates a 3-45 second video at 480p or 1080p that keeps characters, props, products and settings from 1 to 9 reference images. It is an early-access preview of Kling 4.5 with stronger motion, camera control and prompt adherence…",
+   "tags": [
+    "reference-to-video"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0.147,
+    "usd_to": 8.865
+   },
+   "record": "catalog/models/kwaivgi/kling-video/v4.5-preview/reference-to-video.json"
   },
   {
    "name": "kwaivgi/kling-video/v4.5-preview/text-to-video",

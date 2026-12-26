@@ -2,13 +2,13 @@
 
 `x-ai/grok-imagine-image/2.0/text-to-image` · image generation model · xAI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** about $0.051 per call · **Modes:** async
+**Price:** about $0.06 per call · **Modes:** async
 
 Grok Imagine Image 2.0 by xAI - generate stunning images from text prompts with state-of-the-art AI. Supports multiple aspect ratios, styles, and high-resolution output for creative and commercial use.
 
 ## Pricing
 
-- Usage-based. Billed per call from metered usage; the reference price is typical. Reference: **$0.051**
+- Usage-based. Billed per call from metered usage; the reference price is typical. Reference: **$0.06**
 
 ## Call it
 

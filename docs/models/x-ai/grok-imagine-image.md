@@ -2,13 +2,13 @@
 
 `x-ai/grok-imagine-image` · image generation model · xAI · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
-**Price:** about $0.017 per call · **Modes:** sync, async
+**Price:** about $0.02 per call · **Modes:** sync, async
 
 Grok Imagine Image by xAI generates images from a prompt or edits up to 5 input images, at $0.02 per image. Call it from this page, through /v1/run, or with the xAI Images API at SandBase.
 
 ## Pricing
 
-- Usage-based. Billed per call from metered usage; the reference price is typical. Reference: **$0.017**
+- Usage-based. Billed per call from metered usage; the reference price is typical. Reference: **$0.02**
 
 ## Call it
 
