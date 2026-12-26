@@ -44,6 +44,8 @@ python3 examples/python/import_catalog.py --search "web search" --limit 3
 python3 examples/python/import_catalog.py --show exa/search
 ```
 
+[Read the full schema offline](docs/guides/offline-catalog.md) using the index’s `record` path. Keep the original `name`, including any `:free` suffix, for API calls.
+
 The second command prints the ID, modes, endpoints, price and parameters. An asterisk marks required inputs. Check [current prices with the CLI](https://github.com/sandbaseai/cli#install-upgrade-and-troubleshoot) or [verify your key with Python](sdk/python/README.md).
 
 For an asynchronous job, [the curl example](examples/curl/run.sh) prints the run ID while waiting. Use `./examples/curl/run.sh --resume RUN_ID` to check the same job after a disconnect. This only reads its status and does not create a second billable run.
@@ -223,7 +225,7 @@ Every entry has a page with its schema, price and code in four languages. See [a
 
 ## Pricing
 
-Every model record in `catalog/models/<name>.json` has a structured `pricing` field. If the price depends on parameters, a precomputed price table shows the cost before you call:
+Every model record linked by the `record` field in [the index](catalog/index.json) has a structured `pricing` field. If the price depends on parameters, a precomputed price table shows the cost before you call:
 
 ```jsonc
 // catalog/models/openai/gpt-image-2.5-flare.json → pricing.price_examples
@@ -264,7 +266,7 @@ Every model record in `catalog/models/<name>.json` has a structured `pricing` fi
 | Path | Contents |
 |---|---|
 | `catalog/index.json` | Every model and API: name, type, modes, endpoint, price summary |
-| `catalog/models/<name>.json` | Full record: description, `input_schema`, output schema, modes, pricing, examples |
+| `record` path from the index | Full record: description, `input_schema`, output schema, modes, pricing, examples |
 | `catalog/skills.json`, `catalog/sandbox.json` | Public Skills; sandbox connection settings and templates |
 | `docs/` | One page per model and per platform, with code in four languages |
 | `openapi/sandbase.openapi.json` | OpenAPI 3.1. Import it into Postman, Apifox, gateways or SDK generators |

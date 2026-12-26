@@ -3,7 +3,7 @@
 
 Outputs (all whitelisted, no channel / cost / internal fields):
   catalog/index.json                 compact list of every capability
-  catalog/models/<name>.json         full record: description, schemas, modes, pricing, examples
+  index row → record path          full record: description, schemas, modes, pricing, examples
   docs/models/<name>.md              human-readable page per capability
   docs/INDEX.md                      browsable index grouped by type
   openapi/sandbase.openapi.json      OpenAPI 3.1 for /v1/run, /v1/run/{id}, /v1/api/<name>
@@ -948,10 +948,11 @@ def write_llms_txt(index: dict) -> None:
         "",
         "## Catalog",
         f"- [catalog/index.json]({raw}/catalog/index.json): every capability with type, modes, endpoint and price summary",
-        f"- catalog/models/<name>.json ({raw}/catalog/models/openai/gpt-image-2.5-flare.json): input JSON Schema, output, modes, pricing, examples",
+        f"- Use the repository-relative `record` path from each index row. Keep `name` unchanged for API calls. Example ({raw}/catalog/models/openai/gpt-image-2.5-flare.json): input JSON Schema, output, modes, pricing, examples",
         f"- [openapi/sandbase.openapi.json]({raw}/openapi/sandbase.openapi.json): OpenAPI 3.1",
         f"- [docs/platforms/README.md]({raw}/docs/platforms/README.md): capabilities grouped by platform",
         f"- [exports/]({raw}/exports/README.md): price files for new-api / one-api, LiteLLM, OpenRouter-format tools and CSV",
+        f"- [Read a model schema offline]({raw}/docs/guides/offline-catalog.md)",
         f"- [docs/guides/relay-platforms.md]({raw}/docs/guides/relay-platforms.md): using SandBase as an upstream for gateways and relays",
         "",
         "## Clients",
