@@ -76,6 +76,17 @@ class ClientTests(unittest.TestCase):
             self.assertEqual(caught.exception.body, failed)
             self.assertEqual(self.client.run("example", raise_on_failure=False), failed)
 
+    def test_server_timeout_stops_polling_and_preserves_result(self):
+        result = {"id": "r1", "status": "timeout"}
+        with patch.object(self.client, "submit", return_value={"id": "r1", "status": "pending"}), \
+             patch.object(self.client, "get", side_effect=[result]) as get:
+            with self.assertRaisesRegex(SandBaseError, "r1 timeout") as caught:
+                self.client.run("example")
+            self.assertEqual(caught.exception.body, result)
+            get.assert_called_once_with("r1")
+        with patch.object(self.client, "submit", return_value=result):
+            self.assertEqual(self.client.run("example", raise_on_failure=False), result)
+
     def test_wait_timeout_preserves_run(self):
         pending = {"id": "r1", "status": "processing"}
         with patch.object(self.client, "get", return_value=pending), patch("sandbase.time.monotonic", side_effect=[0, 2]):
