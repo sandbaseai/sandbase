@@ -6,10 +6,11 @@ Base URL: https://api.sandbase.ai. Auth: `Authorization: Bearer $SANDBASE_API_KE
 
 ## Catalog
 - [catalog/index.json](https://raw.githubusercontent.com/sandbaseai/sandbase/main/catalog/index.json): every capability with type, modes, endpoint and price summary
-- catalog/models/<name>.json (https://raw.githubusercontent.com/sandbaseai/sandbase/main/catalog/models/openai/gpt-image-2.5-flare.json): input JSON Schema, output, modes, pricing, examples
+- Use the repository-relative `record` path from each index row. Keep `name` unchanged for API calls. Example (https://raw.githubusercontent.com/sandbaseai/sandbase/main/catalog/models/openai/gpt-image-2.5-flare.json): input JSON Schema, output, modes, pricing, examples
 - [openapi/sandbase.openapi.json](https://raw.githubusercontent.com/sandbaseai/sandbase/main/openapi/sandbase.openapi.json): OpenAPI 3.1
 - [docs/platforms/README.md](https://raw.githubusercontent.com/sandbaseai/sandbase/main/docs/platforms/README.md): capabilities grouped by platform
 - [exports/](https://raw.githubusercontent.com/sandbaseai/sandbase/main/exports/README.md): price files for new-api / one-api, LiteLLM, OpenRouter-format tools and CSV
+- [Read a model schema offline](https://raw.githubusercontent.com/sandbaseai/sandbase/main/docs/guides/offline-catalog.md)
 - [docs/guides/relay-platforms.md](https://raw.githubusercontent.com/sandbaseai/sandbase/main/docs/guides/relay-platforms.md): using SandBase as an upstream for gateways and relays
 
 ## Clients
