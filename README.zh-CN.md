@@ -30,6 +30,17 @@
 
 这个仓库提供 SDK、示例和每日更新的 API 目录。安装与连接 AI 客户端请使用 CLI 仓库；工作流可参考 [Skills](https://www.sandbase.ai/skills)，网页实用工具见 [Tools](https://www.sandbase.ai/tools)。请先查看当前输入 Schema、价格和免费额度；执行示例可能使用账户余额。
 
+### 不用 API Key，先试一次目录搜索
+
+在仓库根目录用 Python 3.9 或更高版本运行以下命令。第一条列出三个网页搜索 API，第二条查看其中一个。两条命令都只读本地文件，无需联网，也不会产生费用。
+
+```sh
+python3 examples/python/import_catalog.py --search "web search" --limit 3
+python3 examples/python/import_catalog.py --show exa/search
+```
+
+输出包括 ID、调用模式、接口、价格和参数，星号标记必填项。目录是定期更新的快照，调用前可用 [CLI 查询实时价格](https://github.com/sandbaseai/cli#install-upgrade-and-troubleshoot)，或用 [Python SDK 验证密钥](sdk/python/README.md)。
+
 ## 一次调用，拥有你的个人 Agent
 
 创建一个 Agent，交给它任务，拿到结果。每个 Agent 都能自己找到并调用 SandBase 上的 <!-- n:total -->3,900+<!-- /n:total --> 模型和 API，在自己的沙箱里干活。Agent 和沙箱免费，只为 Agent 用到的模型和 API 付费。
