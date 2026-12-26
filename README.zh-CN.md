@@ -25,7 +25,7 @@
 | 使用方式 | 入口 |
 |---|---|
 | **在平台上使用** | [Quick Start：网页操作](https://www.sandbase.ai/docs/getting-started/quickstart#use-on-website)，浏览模型或 API，填写输入并查看结果 |
-| **通过 API 使用** | [Quick Start：API 调用](https://www.sandbase.ai/docs/getting-started/quickstart#call-api)，创建 Key，再选择 [Python](sdk/python)、[TypeScript](sdk/typescript) 或 [Go](sdk/go) |
+| **通过 API 使用** | [Quick Start：API 调用](https://www.sandbase.ai/docs/getting-started/quickstart#call-api)，创建 Key，再选择 [Python SDK](sdk/python/README.md)、[TypeScript SDK](sdk/typescript/README.md) 或 [Go SDK](sdk/go/README.md) |
 | **通过 Agent 使用** | [Quick Start：AI 工具接入](https://www.sandbase.ai/docs/getting-started/quickstart#use-in-ai-tool)和 [CLI / MCP](https://github.com/sandbaseai/cli) |
 
 这个仓库提供 SDK、示例和每日更新的 API 目录。安装与连接 AI 客户端请使用 CLI 仓库；工作流可参考 [Skills](https://www.sandbase.ai/skills)，网页实用工具见 [Tools](https://www.sandbase.ai/tools)。请先查看当前输入 Schema、价格和免费额度；执行示例可能使用账户余额。
@@ -77,7 +77,7 @@ Agent 可以发现 X API、读取输入 Schema 和价格，并调用它来生成
 | 你是 | 从这里开始 |
 |---|---|
 | **打造个人 Agent** | 上面的示例 |
-| **在应用里直接调用模型或 API** | 下面的「快速开始」，以及 [Python](sdk/python) · [TypeScript](sdk/typescript) · [Go](sdk/go) 客户端 |
+| **在应用里直接调用模型或 API** | 下面的「快速开始」，以及 [Python SDK](sdk/python/README.md) · [TypeScript SDK](sdk/typescript/README.md) · [Go SDK](sdk/go/README.md) 客户端 |
 | **运营中转平台或网关**（new-api、one-api、LiteLLM） | [中转接入指南](docs/guides/relay-platforms.md)（英文）和可直接导入的[价格文件](exports/) |
 | **使用 AI 编程工具**（Claude Code、Codex、Cursor） | [SandBase CLI / MCP](https://github.com/sandbaseai/cli) |
 | **API 提供方** | 通过 PR [接入你的 API](integrations/README.md) |
