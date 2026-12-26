@@ -44,6 +44,8 @@ jobs:
         run: python -m pip install ./sdk/python
       - name: Unit tests
         run: python -m unittest discover -s sdk/python/tests -v
+      - name: Catalog path tests
+        run: python -m unittest discover -s scripts -p "test_*.py" -v
       - name: Installed package smoke check
         working-directory: /tmp
         run: python -c "from sandbase import SandBase; assert SandBase(api_key='test-key').base_url == 'https://api.sandbase.ai'"

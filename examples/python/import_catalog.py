@@ -21,7 +21,7 @@ def load(path: str, remote: bool):
         req = urllib.request.Request(RAW_BASE + path, headers={"User-Agent": "sandbase-example/0.1"})
         with urllib.request.urlopen(req, timeout=60) as resp:
             return json.load(resp)
-    return json.loads((REPO / path).read_text())
+    return json.loads((REPO / path).read_text(encoding="utf-8"))
 
 
 def main():
@@ -33,14 +33,17 @@ def main():
     ap.add_argument("--remote", action="store_true", help="read from GitHub instead of this checkout")
     a = ap.parse_args()
 
+    index = load("catalog/index.json", a.remote)
     if a.show:
-        rec = load(f"catalog/models/{a.show}.json", a.remote)
+        model = next((row for row in index["models"] if row["name"] == a.show), None)
+        if model is None:
+            ap.error(f"model not found in catalog: {a.show}")
+        rec = load(model["record"], a.remote)
         print(json.dumps({k: rec[k] for k in ("name", "type", "modes", "endpoints", "pricing") if k in rec}, indent=2))
         props = (rec.get("input_schema") or {}).get("properties", {})
         print("parameters:", ", ".join(f"{k}{'*' if k in (rec['input_schema'].get('required') or []) else ''}" for k in props))
         return
 
-    index = load("catalog/index.json", a.remote)
     rows = index["models"]
     if a.type:
         rows = [r for r in rows if r["type"] == a.type]

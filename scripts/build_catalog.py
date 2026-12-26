@@ -21,6 +21,7 @@ import shutil
 import subprocess
 import sys
 from collections import Counter, defaultdict
+from collections.abc import Iterable
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -618,6 +619,60 @@ def slug(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", (text or "").lower()).strip("-") or "other"
 
 
+WINDOWS_SAFE_CHARS = frozenset("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789._-")
+WINDOWS_RESERVED_NAMES = {
+    "CON", "PRN", "AUX", "NUL",
+    *(f"COM{i}" for i in range(1, 10)),
+    *(f"LPT{i}" for i in range(1, 10)),
+}
+
+
+def safe_model_component(component: str) -> str:
+    """Encode one model ID path component so it is safe and reversible on Windows."""
+    if not component or component in (".", ".."):
+        raise ValueError(f"invalid empty or relative model path component: {component!r}")
+
+    def encode(char: str) -> str:
+        if char in WINDOWS_SAFE_CHARS:
+            return char
+        return "".join(f"~{byte:02X}" for byte in char.encode("utf-8"))
+
+    mapped = [encode(char) for char in component]
+    if component.endswith("."):
+        mapped[-1] = "~2E"
+    if component.split(".", 1)[0].upper() in WINDOWS_RESERVED_NAMES:
+        mapped[0] = "".join(f"~{byte:02X}" for byte in component[0].encode("utf-8"))
+    return "".join(mapped)
+
+
+def model_file_stem(name: str) -> str:
+    """Return a stable filesystem stem while leaving the public model ID untouched."""
+    parts = name.split("/")
+    if any(not part for part in parts):
+        raise ValueError(f"invalid model ID path: {name!r}")
+    return "/".join(safe_model_component(part) for part in parts)
+
+
+def model_file_stems(names: Iterable[str]) -> dict[str, str]:
+    """Map model IDs to stems and reject collisions on case-insensitive filesystems."""
+    stems: dict[str, str] = {}
+    owners: dict[str, str] = {}
+    for name in sorted(names):
+        stem = model_file_stem(name)
+        key = stem.casefold()
+        if key in owners and owners[key] != name:
+            raise ValueError(
+                f"model IDs {owners[key]!r} and {name!r} map to the same Windows path {stem!r}"
+            )
+        owners[key] = name
+        stems[name] = stem
+    return stems
+
+
+def catalog_record_path(name: str) -> str:
+    return f"catalog/models/{model_file_stem(name)}.json"
+
+
 def write_platform_pages(records: dict[str, dict], generated_at: str) -> int:
     """One landing page per vendor/platform, e.g. docs/platforms/tiktok.md (long-tail search: "TikTok API")."""
     groups: dict[str, list[dict]] = defaultdict(list)
@@ -639,7 +694,7 @@ def write_platform_pages(records: dict[str, dict], generated_at: str) -> int:
                  "Each page has the input schema, the price and curl / Python / TypeScript / Go examples.", "",
                  "| Endpoint | What it does | Price |", "|---|---|---|"]
         for r in recs:
-            lines.append(f"| [`{r['name']}`](../models/{r['name']}.md) | {md_escape(short(r.get('description', ''), 140))} | "
+            lines.append(f"| [`{r['name']}`](../models/{model_file_stem(r['name'])}.md) | {md_escape(short(r.get('description', ''), 140))} | "
                          f"{md_escape(price_line(r['pricing']))} |")
         lines += ["", "## Quick start", "", "```bash", "curl https://api.sandbase.ai/v1/run \\",
                   "  -H \"Authorization: Bearer $SANDBASE_API_KEY\" -H 'Content-Type: application/json' \\",
@@ -717,7 +772,8 @@ def render_md(rec: dict) -> str:
     if rec.get("readme"):
         body = re.sub(r"^# .*\n+", "", rec["readme"].strip(), count=1)
         lines += ["## Details", "", re.sub(r"^(#{1,5}) ", r"#\1 ", body, flags=re.M), ""]
-    lines += ["---", f"Machine-readable: [`catalog/models/{n}.json`](../../catalog/models/{n}.json) · Store page: {rec['page_url']}", ""]
+    record_path = catalog_record_path(n)
+    lines += ["---", f"Machine-readable: [`{record_path}`](../../{record_path}) · Store page: {rec['page_url']}", ""]
     return "\n".join(lines)
 
 
@@ -1091,7 +1147,7 @@ def main() -> int:
     quarantined: dict[str, str] = {}
     if args.strict:
         for name in sorted(blocking):
-            prev = ROOT / "catalog" / "models" / f"{name}.json"
+            prev = ROOT / catalog_record_path(name)
             old = json.loads(prev.read_text()) if prev.exists() else None
             if old and not MARKERS.search(json.dumps(old, ensure_ascii=False)):
                 records[name] = old
@@ -1100,15 +1156,17 @@ def main() -> int:
                 records.pop(name, None)
                 quarantined[name] = "withheld"
 
+    model_paths = model_file_stems(records)
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir(parents=True)
 
     generated_at = meta["fetched_at"]
     for name, rec in records.items():
-        path = OUT / "catalog" / "models" / f"{name}.json"
+        stem = model_paths[name]
+        path = OUT / "catalog" / "models" / f"{stem}.json"
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(rec, ensure_ascii=False, indent=2) + "\n")
-        doc = OUT / "docs" / "models" / f"{name}.md"
+        doc = OUT / "docs" / "models" / f"{stem}.md"
         doc.parent.mkdir(parents=True, exist_ok=True)
         depth = name.count("/")
         # render_md writes repo-root links as ../../<path>; rebase them for the page's depth
@@ -1125,7 +1183,7 @@ def main() -> int:
             "description": short(r.get("description", "")), "tags": r.get("tags", []), "modes": r["modes"],
             "endpoint": next(iter(r["endpoints"].values())), "price": price_summary(r["pricing"]),
             **({"status": r["status"]} if r.get("status") else {}),
-            "record": f"catalog/models/{r['name']}.json",
+            "record": f"catalog/models/{model_paths[r['name']]}.json",
         } for r in sorted(records.values(), key=lambda r: (r["type"], r["name"]))],
     }
     fq = [r["pricing"]["free_quota"] for r in records.values() if r["pricing"].get("free_quota")]
@@ -1158,7 +1216,7 @@ def main() -> int:
                 ps = pr.get("model") or ""
             if pr.get("free_quota"):
                 ps += " (free quota)"
-            lines.append(f"| [`{r['name']}`](models/{r['name']}.md) | {ps} | {', '.join(r['modes'])} | {md_escape(short(r['description'], 120))} |")
+            lines.append(f"| [`{r['name']}`](models/{model_paths[r['name']]}.md) | {ps} | {', '.join(r['modes'])} | {md_escape(short(r['description'], 120))} |")
     (OUT / "docs" / "INDEX.md").write_text("\n".join(lines) + "\n")
 
     write_platform_pages(records, generated_at)
