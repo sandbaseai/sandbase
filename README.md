@@ -48,6 +48,8 @@ Search by display name with `--search "Exa Search"`. Exact names appear first. F
 
 [Read the full schema offline](docs/guides/offline-catalog.md) using the index’s `record` path. Keep the original `name`, including any `:free` suffix, for API calls.
 
+[Test a DeepSeek free chat request](docs/guides/free-chat.md) and distinguish HTTP 402, 429, 503 and incomplete streams. The preview works without a key.
+
 The second command prints the ID, modes, endpoints, price and parameters. An asterisk marks required inputs. Check [current prices with the CLI](https://github.com/sandbaseai/cli#install-upgrade-and-troubleshoot) or [verify your key with Python](sdk/python/README.md).
 
 For an asynchronous job, [the curl example](examples/curl/run.sh) prints the run ID while waiting. Use `./examples/curl/run.sh --resume RUN_ID` to check the same job after a disconnect. This only reads its status and does not create a second billable run.
