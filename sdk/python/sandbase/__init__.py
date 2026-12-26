@@ -21,7 +21,7 @@ __all__ = ["SandBase", "SandBaseError", "TERMINAL_STATUSES"]
 __version__ = "0.1.0"
 
 DEFAULT_BASE_URL = "https://api.sandbase.ai"
-TERMINAL_STATUSES = frozenset({"completed", "succeeded", "failed", "cancelled", "canceled"})
+TERMINAL_STATUSES = frozenset({"completed", "succeeded", "failed", "timeout", "cancelled", "canceled"})
 
 
 class SandBaseError(RuntimeError):
@@ -102,8 +102,8 @@ class SandBase:
         result = self.submit(model, params, **fields)
         if result.get("status") not in TERMINAL_STATUSES:
             result = self.wait(result["id"], timeout=timeout)
-        if raise_on_failure and result.get("status") == "failed":
-            raise SandBaseError(f"run {result.get('id')} failed: {result.get('error')}", body=result)
+        if raise_on_failure and result.get("status") in ("failed", "timeout"):
+            raise SandBaseError(f"run {result.get('id')} {result['status']}: {result.get('error')}", body=result)
         return result
 
     def cost(self, run_id: str) -> dict:

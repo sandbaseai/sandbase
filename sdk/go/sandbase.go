@@ -39,7 +39,7 @@ type RunResult struct {
 // Done reports whether the run reached a terminal status.
 func (r *RunResult) Done() bool {
 	switch r.Status {
-	case "completed", "succeeded", "failed", "cancelled", "canceled":
+	case "completed", "succeeded", "failed", "timeout", "cancelled", "canceled":
 		return true
 	}
 	return false
@@ -195,7 +195,7 @@ func (c *Client) Run(ctx context.Context, model string, params Params) (*RunResu
 			return run, err
 		}
 	}
-	if run.Status == "failed" {
+	if run.Status == "failed" || run.Status == "timeout" {
 		return run, &Error{Run: run}
 	}
 	return run, nil

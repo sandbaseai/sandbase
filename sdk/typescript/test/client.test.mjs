@@ -90,3 +90,17 @@ test("rejects invalid request timeouts", () => {
     assert.throws(() => new SandBase({ apiKey: "test-key", requestTimeoutMs }), /requestTimeoutMs/);
   }
 });
+
+test("a server timeout rejects with the terminal run after one poll", async () => {
+  let polls = 0;
+  const sb = new SandBase({ apiKey: "test", fetch: fakeFetch({
+    "POST /v1/run": () => ({ body: { id: "r1", status: "pending" } }),
+    "GET /v1/run/r1": () => {
+      assert.equal(++polls, 1);
+      return { body: { id: "r1", status: "timeout" } };
+    },
+  }) });
+  await assert.rejects(sb.run("example"), e =>
+    e instanceof SandBaseError && e.body.id === "r1" && e.body.status === "timeout");
+  assert.equal(polls, 1);
+});

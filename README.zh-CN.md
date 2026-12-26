@@ -41,6 +41,8 @@ python3 examples/python/import_catalog.py --show exa/search
 
 输出包括 ID、调用模式、接口、价格和参数，星号标记必填项。目录是定期更新的快照，调用前可用 [CLI 查询实时价格](https://github.com/sandbaseai/cli#install-upgrade-and-troubleshoot)，或用 [Python SDK 验证密钥](sdk/python/README.md)。
 
+运行异步任务时，[curl 示例](examples/curl/run.sh) 会打印任务 ID。连接中断后，用 `./examples/curl/run.sh --resume RUN_ID` 查询原任务，避免重新提交和重复计费。
+
 ## 一次调用，拥有你的个人 Agent
 
 创建一个 Agent，交给它任务，拿到结果。每个 Agent 都能自己找到并调用 SandBase 上的 <!-- n:total -->3,900+<!-- /n:total --> 模型和 API，在自己的沙箱里干活。Agent 和沙箱免费，只为 Agent 用到的模型和 API 付费。

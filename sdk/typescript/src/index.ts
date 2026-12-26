@@ -6,7 +6,7 @@
 
 export const VERSION = "0.1.0";
 export const DEFAULT_BASE_URL = "https://api.sandbase.ai";
-const TERMINAL = new Set(["completed", "succeeded", "failed", "cancelled", "canceled"]);
+const TERMINAL = new Set(["completed", "succeeded", "failed", "timeout", "cancelled", "canceled"]);
 
 export interface RunResult {
   id: string;
@@ -125,7 +125,7 @@ export class SandBase {
   async run(model: string, params: Record<string, unknown> = {}, opts: WaitOptions = {}): Promise<RunResult> {
     let run = await this.submit(model, params);
     if (!TERMINAL.has(run.status)) run = await this.wait(run.id, opts);
-    if (run.status === "failed") throw new SandBaseError(`run ${run.id} failed`, undefined, run);
+    if (run.status === "failed" || run.status === "timeout") throw new SandBaseError(`run ${run.id} ${run.status}`, undefined, run);
     return run;
   }
 

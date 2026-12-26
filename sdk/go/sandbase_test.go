@@ -76,3 +76,24 @@ func TestRunReturnsErrorForFailedRunAndHTTPError(t *testing.T) {
 		t.Fatalf("unexpected error %#v", err)
 	}
 }
+
+func TestServerTimeoutStopsPolling(t *testing.T) {
+	var polls int32
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method == http.MethodPost {
+			_, _ = w.Write([]byte(`{"id":"r1","status":"pending"}`))
+			return
+		}
+		atomic.AddInt32(&polls, 1)
+		_, _ = w.Write([]byte(`{"id":"r1","status":"timeout"}`))
+	}))
+	defer srv.Close()
+	c := &Client{APIKey: "test", BaseURL: srv.URL, HTTPClient: srv.Client()}
+	ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+	defer cancel()
+	run, err := c.Run(ctx, "example", Params{})
+	failure, ok := err.(*Error)
+	if !ok || run == nil || failure.Run != run || run.Status != "timeout" || atomic.LoadInt32(&polls) != 1 {
+		t.Fatalf("expected a terminal timeout after one poll, got run=%+v err=%v", run, err)
+	}
+}
