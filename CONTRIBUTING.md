@@ -15,6 +15,26 @@ Thanks for helping. Issues, pull requests, commit messages and review comments i
 
 `catalog/`, `docs/` (except hand-written guides) and `openapi/` are generated daily from the live API by `.github/workflows/refresh.yml`. Don't edit them by hand. Report the problem instead: we fix the source, and the next refresh picks up the fix.
 
+### Check a catalog entry locally
+
+From the repository root, run this read-only check with Python 3. Replace the model ID with the one you are investigating.
+
+```sh
+python3 - deepseek/deepseek-v4.1-flash:free <<'PYTHON'
+import json, pathlib, sys
+index = json.loads(pathlib.Path("catalog/index.json").read_text(encoding="utf-8"))
+for entry in index["models"]:
+    if entry["name"] == sys.argv[1]:
+        print(index["generated_at"], entry["record"])
+        print(pathlib.Path(entry["record"]).read_text(encoding="utf-8"))
+        break
+else:
+    sys.exit("ID missing from this snapshot")
+PYTHON
+```
+
+Include the snapshot timestamp, exact ID and affected field in your report. Use the index's `record` path so the lookup keeps working if filenames change.
+
 ## SDKs
 
 | SDK | Test |
