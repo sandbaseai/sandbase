@@ -21,3 +21,14 @@ print(row["name"], record["input_schema"], record["pricing"])
 Use `row["name"]` when calling the API. Keep the index and records on the same Git revision if you cache them. The snapshot cannot confirm live availability or pricing.
 
 To use the same capability in an editor, [choose your MCP client](https://sandbaseai.github.io/cli/#install) and complete setup. Ask the client to inspect `exa/search` and show its required inputs and current price without starting a run.
+
+## Check the live price from the terminal
+
+After signing in with the [SandBase CLI](https://sandbaseai.github.io/cli/#install), use the same ID to compare the snapshot with the live schema.
+
+```sh
+sandbase discover -q "exa search" -t api -l 3
+sandbase inspect exa/search
+```
+
+The discovery result pairs the model ID `exa/search` with the tool name `sandbase_exa_search`. Both work with CLI inspection. Use the model ID for the offline Python example. Neither command executes the search API.

@@ -39,6 +39,8 @@ python3 examples/python/import_catalog.py --search "web search" --limit 3
 python3 examples/python/import_catalog.py --show exa/search
 ```
 
+查找网页搜索 API 时，可输入英文展示名 `--search "Exa Search"`，完全匹配的结果会排在最前。也可按任意顺序组合英文关键词。用结果中的 ID 运行 `--show`。
+
 [按索引读取完整记录](docs/guides/offline-catalog.md)时，请使用 `record` 路径。调用 API 时保留原始 `name`，包括 `:free` 后缀。
 
 输出包括 ID、调用模式、接口、价格和参数，星号标记必填项。目录是定期更新的快照，调用前可用 [CLI 查询实时价格](https://github.com/sandbaseai/cli#install-upgrade-and-troubleshoot)，或用 [Python SDK 验证密钥](sdk/python/README.md)。
