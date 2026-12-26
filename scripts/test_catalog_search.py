@@ -43,3 +43,25 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertIn("--remote", self.invoke("--show", "exa/search").stderr)
         self.assertIn("Catalog types: api", self.invoke("--type", "apis").stderr)
         self.assertEqual(self.invoke("--limit", "-1").returncode, 2)
+
+    def test_remote_gzip_and_plain_json(self):
+        import gzip
+        import io
+        import runpy
+        from unittest.mock import patch
+
+        load = runpy.run_path(str(self.script))["load"]
+        payload = json.dumps({"title": "Search" * 12000}).encode()
+        for encoding, data in [("gzip", gzip.compress(payload)), ("identity", payload)]:
+            with self.subTest(encoding=encoding):
+                response = io.BytesIO(data)
+                response.headers = {"Content-Encoding": encoding}
+                with patch("urllib.request.urlopen", return_value=response) as fetch, \
+                        patch("sys.stderr", new_callable=io.StringIO) as err, \
+                        patch.object(err, "isatty", return_value=True), \
+                        patch("sys.stdout", new_callable=io.StringIO) as out:
+                    self.assertEqual(load("catalog/index.json", True), json.loads(payload))
+                    self.assertEqual(fetch.call_args.args[0].get_header("Accept-encoding"), "gzip")
+                    self.assertIn("Fetching catalog/index.json", err.getvalue())
+                    self.assertIn(f"{len(data):,} bytes", err.getvalue())
+                    self.assertEqual(out.getvalue(), "")
