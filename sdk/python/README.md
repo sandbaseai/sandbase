@@ -37,7 +37,7 @@ print(video["outputs"][0]["url"], sb.cost(job["id"])["cost"])
 print(sb.chat("openai/gpt-6.1-sol", [{"role": "user", "content": "Hi"}])["choices"][0]["message"]["content"])
 ```
 
-Every model's fields and price: [`catalog/models/<name>.json`](../../catalog/) or [`docs/INDEX.md`](../../docs/INDEX.md).
+Every model's fields and price: [index](../../catalog/index.json) → `record` or [`docs/INDEX.md`](../../docs/INDEX.md).
 
 ## Agents
 

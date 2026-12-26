@@ -96,5 +96,18 @@ class ModelPathTests(unittest.TestCase):
         self.assertEqual(details["name"], model_id)
 
 
+class AssistantIndexTest(unittest.TestCase):
+    def test_record_lookup_in_assistant_index(self):
+        import tempfile
+        from unittest.mock import patch
+        import build_catalog
+
+        with tempfile.TemporaryDirectory() as directory, patch.object(build_catalog, "OUT", Path(directory)):
+            build_catalog.write_llms_txt({"count": 1, "models": [{"vendor": "demo", "type": "llm"}]})
+            guide = (Path(directory) / "llms.txt").read_text()
+            self.assertIn("`record`", guide)
+            self.assertNotIn("catalog/models/<name>.json", guide)
+
+
 if __name__ == "__main__":
     unittest.main()
