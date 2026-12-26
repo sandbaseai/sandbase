@@ -73698,7 +73698,7 @@
      "output": 0
     }
    },
-   "record": "catalog/models/deepseek/deepseek-v4.1-flash-1214:free.json"
+   "record": "catalog/models/deepseek/deepseek-v4.1-flash-1214~3Afree.json"
   },
   {
    "name": "deepseek/deepseek-v4.1-flash-economy",
@@ -73750,7 +73750,7 @@
      "output": 0
     }
    },
-   "record": "catalog/models/deepseek/deepseek-v4.1-flash:free.json"
+   "record": "catalog/models/deepseek/deepseek-v4.1-flash~3Afree.json"
   },
   {
    "name": "google/gemini-2.5-flash-lite",
