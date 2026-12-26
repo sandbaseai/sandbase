@@ -10,10 +10,12 @@ from __future__ import annotations
 
 import argparse
 import difflib
+import gzip
 import http.client
 import json
 import sys
 import urllib.request
+import zlib
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -22,16 +24,30 @@ RAW_BASE = "https://raw.githubusercontent.com/sandbaseai/sandbase/main/"
 
 def load(path: str, remote: bool):
     if remote:
-        req = urllib.request.Request(RAW_BASE + path, headers={"User-Agent": "sandbase-example/0.1"})
+        if sys.stderr.isatty():
+            print(f"Fetching {path} from GitHub...", file=sys.stderr, flush=True)
+        headers = {"User-Agent": "sandbase-example/0.1", "Accept-Encoding": "gzip"}
+        req = urllib.request.Request(RAW_BASE + path, headers=headers)
         with urllib.request.urlopen(req, timeout=60) as resp:
-            return json.load(resp)
+            data = bytearray()
+            while chunk := resp.read(64 * 1024):
+                data.extend(chunk)
+                if sys.stderr.isatty():
+                    print(f"\rReceived {len(data):,} bytes", end="", file=sys.stderr, flush=True)
+            if sys.stderr.isatty():
+                print(file=sys.stderr)
+            if resp.headers.get("Content-Encoding", "").lower() == "gzip":
+                return json.loads(gzip.decompress(data))
+            return json.loads(data)
     return json.loads((REPO / path).read_text(encoding="utf-8"))
 
 
 def read_catalog(path, remote, parser):
     try:
         return load(path, remote)
-    except (OSError, http.client.HTTPException, ValueError) as exc:
+    except (OSError, EOFError, zlib.error, http.client.HTTPException, ValueError) as exc:
+        if remote and sys.stderr.isatty():
+            print(file=sys.stderr)
         tip = "Retry or use a local checkout." if remote else "Run from a complete checkout or pass --remote."
         parser.error(f"Cannot read {path}: {exc}. {tip}")
 
