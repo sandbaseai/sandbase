@@ -5,6 +5,7 @@ on:
       - 'README.md'
       - 'README.zh-CN.md'
       - 'sdk/python/**'
+      - 'examples/python/check_example.py'
       - 'examples/python/check_free_chat.py'
       - 'examples/python/import_catalog.py'
       - 'examples/python/estimate_text.py'
@@ -30,6 +31,9 @@ jobs:
       - name: Test Python source from the repository root
         shell: pwsh
         run: py -3 -S -m unittest discover -s sdk/python/tests
+      - name: Check the local Python example without executing it
+        shell: pwsh
+        run: py -3 -I examples/python/check_example.py
       - name: Install from the PowerShell guide and check the installed module
         shell: pwsh
         run: |

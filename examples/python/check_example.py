@@ -1,0 +1,64 @@
+"""Check one local catalog example without executing it or calling the API."""
+import argparse
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def snippet(name, language):
+    index = json.loads((ROOT / "catalog/index.json").read_text(encoding="utf-8"))
+    record = next((row["record"] for row in index["models"] if row["name"] == name), None)
+    if not record:
+        raise ValueError("Unknown catalog ID. Use import_catalog.py --search to find an exact ID.")
+    relative = Path(record).relative_to("catalog/models").with_suffix(".md")
+    base = (ROOT / "docs/models").resolve()
+    path = (base / relative).resolve()
+    if not path.is_relative_to(base):
+        raise ValueError("Invalid catalog record path.")
+    text = path.read_text(encoding="utf-8")
+    if "**Coming soon.**" in text.split("\n## ", 1)[0]:
+        raise ValueError("Coming soon. This model has no call example in this snapshot.")
+    section = text.partition("\n## Call it\n")[2].split("\n## ", 1)[0]
+    fence = "```"
+    code, end, _ = section.partition("\n" + fence + language + "\n")[2].partition("\n" + fence)
+    if not end or not code.strip():
+        raise ValueError("No matching example in this record. Check the local catalog snapshot.")
+    return code + "\n"
+
+
+def check(code, language):
+    if language == "python":
+        compile(code, "<catalog example>", "exec")
+        return
+    if language == "js":
+        subprocess.run(["node", "--input-type=module", "--check"], input=code.encode(),
+                       env={**os.environ, "NODE_OPTIONS": ""}, check=True)
+        return
+    with tempfile.TemporaryDirectory() as directory:
+        source = Path(directory) / "example.go"
+        source.write_text(code, encoding="utf-8")
+        env = dict(os.environ, GOPROXY="off", GOTOOLCHAIN="local", GOWORK="off", GOFLAGS="")
+        subprocess.run(["go", "vet", str(source)], cwd=ROOT / "sdk/go", env=env, check=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("model", nargs="?", default="exa/search", help="exact catalog ID (default: exa/search)")
+    parser.add_argument("--language", choices=("python", "js", "go"), default="python",
+                        help="Python syntax (default), JavaScript syntax with Node.js, or Go vet")
+    args = parser.parse_args()
+    try:
+        check(snippet(args.model, args.language), args.language)
+    except FileNotFoundError as error:
+        parser.error(f"Missing {error.filename}. Check the extracted repository and language tools.")
+    except (ValueError, OSError, SyntaxError, subprocess.CalledProcessError) as error:
+        parser.error(str(error))
+    print(f"OK · {args.model} · {args.language} · static check only")
+
+
+if __name__ == "__main__":
+    main()

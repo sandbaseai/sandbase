@@ -28,6 +28,11 @@ jobs:
       - name: TypeScript
         working-directory: sdk/typescript
         run: npm ci --ignore-scripts --no-audit --no-fund && npm test
+      - name: Check catalog examples without executing them
+        run: |
+          python3 -I examples/python/check_example.py
+          python3 -I examples/python/check_example.py --language js
+          python3 -I examples/python/check_example.py --language go
       - name: Check SDK authentication examples against a local server
         run: python3 scripts/check_sdk_quickstarts.py
 
