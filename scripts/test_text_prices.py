@@ -116,6 +116,11 @@ class TextPrices(unittest.TestCase):
                 self.assertEqual(invoke(copied, True), invoke(name, True))
             for typo in (name.split("/")[1], name.replace("model", "modl")):
                 self.assertIn("Did you mean " + name + "?", invoke(typo, False))
+        for prefix in ("sandbase inspect", "npx.cmd -y @sandbaseai/cli@latest inspect",
+                       "python3 examples/python/import_catalog.py --show", "py -3 examples/python/import_catalog.py --show"):
+            command = prefix + " demo/chat-model:free --json"
+            self.assertEqual(invoke(command, True), invoke("demo/chat-model:free", True))
+            self.assertNotIn("private-value", invoke(command + "; echo private-value", False))
         self.assertNotIn("private-value", invoke("private-value", False))
         self.assertNotIn("demo/chat-model?", invoke("demo/chat-model:free:free", False))
         free = "demo/chat-model:free"

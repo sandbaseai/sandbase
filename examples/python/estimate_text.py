@@ -102,7 +102,7 @@ class SingleValue(argparse.Action):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False, exit_on_error=False)
-    parser.add_argument("model", nargs="?", help="exact model ID or store URL with token counts, or a quoted calculator or CLI inspection link with counts")
+    parser.add_argument("model", nargs="?", help="exact model ID, quoted inspect or offline lookup command, or store URL with token counts, or a quoted calculator or CLI inspection link with counts")
     parser.add_argument("--input", action=SingleValue, type=int, help="uncached text input tokens")
     parser.add_argument("--output", action=SingleValue, type=int, help="text output tokens")
     parser.add_argument("--list", action=SingleValue, nargs="?", const="", metavar="FILTER",
@@ -120,6 +120,13 @@ def main():
     if unknown:
         parser.error("Unknown argument. Use full option names and quote calculator links. See --help.")
     stamp = None
+    command = re.fullmatch(
+        r"(?:(?:sandbase(?:\.cmd)?|npx(?:\.cmd)? -y @sandbaseai/cli@latest) inspect|(?:python3|py -3)"
+        r" examples/python/import_catalog\.py --show) ([A-Za-z0-9][A-Za-z0-9._:/-]*)(?: --json)?",
+        (args.model or "").strip(),
+    )
+    if command:
+        args.model = command[1]
     store = re.fullmatch(r"https://www\.sandbase\.ai/(models?)/([^\s?#\\]+?)/?(?:#[^\s]*)?", (args.model or "").strip())
     if store:
         args.model = unquote(store[2])
