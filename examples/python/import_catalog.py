@@ -405,6 +405,14 @@ def inspection_query(text, parser=None):
         inner = value[1:-1]
         if valid_model_id(inner) or TOOL_NAME.fullmatch(inner):
             return inner
+    check = re.match(r"(?:python3|py -3) -I examples/python/check_example\.py(?: |$)", value)
+    if check:
+        match = re.fullmatch(r"(\S+)(?: --language (?:python|js|go))?", value[check.end():])
+        if match and valid_model_id(match[1]):
+            return match[1]
+        if parser:
+            parser.error("Paste only the catalog ID or a complete offline example check command.")
+        return text
     offline = re.match(r"(?:python3|py -3) examples/python/import_catalog\.py(?: |$)", value)
     if offline:
         match = re.fullmatch(r"--show (\S+)(?: --json)?", value[offline.end():])
@@ -447,6 +455,10 @@ def inspection_query(text, parser=None):
         inspection = url.path in ("/cli/", "/cli/zh/") and url.fragment == "inspect"
         if estimate or inspection:
             allowed.update(("input", "output"))
+        elif url.path in ("/cli/sdk-offline/", "/cli/zh/sdk-offline/"):
+            if url.fragment not in ("", "examples"):
+                return text
+            allowed.add("lang")
         elif url.path in ("/cli/api-quota/", "/cli/zh/api-quota/"):
             if url.fragment not in ("", "inspect", "eligibility", "remaining", "exhausted", "examples", "chat"):
                 return text
@@ -467,6 +479,7 @@ def inspection_query(text, parser=None):
                 or fields.keys() - allowed
                 or ("shell" in fields and fields["shell"] != ["cmd"])
                 or ("python" in fields and fields["python"] != ["py"])
+                or ("lang" in fields and fields["lang"][0] not in ("python", "js", "go"))
                 or ("client" in fields and not re.fullmatch(r"[\w-]+", fields["client"][0]))):
             return text
         if inspection and {"input", "output"}.intersection(fields):

@@ -308,6 +308,18 @@ class CatalogSearchTest(unittest.TestCase):
             for suffix in (" --remote", " && echo secret", " --limit 4"):
                 self.assertEqual(self.invoke("--search", cmd + suffix).returncode, 2)
 
+    def test_sdk_example_paste(self):
+        (self.script.parents[2] / "missing.json").write_text(json.dumps({"name": "exa/search"}))
+        command = "py -3 -I examples/python/check_example.py exa/search --language go"
+        link = "https://sandbaseai.github.io/cli/zh/sdk-offline/?lang=js&model=exa%2Fsearch&python=py#examples"
+        for option in ("--search", "--show"):
+            for value in (command, link, "python3 -I examples/python/check_example.py exa/search"):
+                self.assertIn("exa/search", self.invoke(option, value).stdout)
+            for value in (command + " && echo private", link.replace("lang=js", "lang=js&lang=go")):
+                result = self.invoke(option, value)
+                self.assertEqual(result.returncode, 2)
+                self.assertNotIn("private", result.stderr)
+
     def test_offline_command_paste(self):
         (self.script.parents[2] / "missing.json").write_text(json.dumps({"name": "exa/search"}))
         for launcher in ("python3", "py -3"):
