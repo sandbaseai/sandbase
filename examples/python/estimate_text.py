@@ -210,6 +210,12 @@ def main():
         print("Context limit unknown. Check the model limit before sending this request.")
     if name.endswith(":free"):
         print("Verify free eligibility and usage limits before calling. This offline estimate cannot check your account.")
+        paired = name[:-5]
+        paid = table["models"].get(paired)
+        if paid and paid.get("context") and args.input + args.output <= paid["context"]:
+            _, incoming, outgoing, amount = estimate(paid, args.input, args.output)
+            if incoming > 0 or outgoing > 0:
+                print(f"Same token counts on {paired} would cost about USD {amount:f}")
     print("Excludes cache, images, separate reasoning charges and account adjustments. Verify current prices.")
 
 

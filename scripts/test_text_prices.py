@@ -118,6 +118,15 @@ class TextPrices(unittest.TestCase):
                 self.assertIn("Did you mean " + name + "?", invoke(typo, False))
         self.assertNotIn("private-value", invoke("private-value", False))
         self.assertNotIn("demo/chat-model?", invoke("demo/chat-model:free:free", False))
+        free = "demo/chat-model:free"
+        self.assertNotIn("Same token counts", invoke(free, True))
+        for limit in (109, 110):
+            models["demo/chat-model"]["context"] = limit
+            data = json.dumps({"generated_at": "2026-12-28", "models": models})
+            result = invoke(free, True)
+            self.assertIn("Estimated text cost: USD 0", result)
+            self.assertEqual("Same token counts" in result, limit == 110)
+        self.assertIn("demo/chat-model would cost about USD 0.00012", result)
 
     def test_invalid_option_values_stay_private(self):
         command = [sys.executable, str(build.ROOT / "examples/python/estimate_text.py")]
