@@ -937,6 +937,13 @@ def main():
     vendor_slug = re.fullmatch(r"vendor:([a-z0-9][a-z0-9._-]*)", words[-1]) if words else None
     if vendor_slug:
         words.pop()
+    # Keep the task in "free search API" and its Chinese equivalents.
+    phrase = " ".join(words)
+    allowance = (re.fullmatch(r"free (data|search|web search) apis?", phrase)
+                 or re.fullmatch(r"免费 *(数据|搜索|网页搜索) *(?:apis?|接口)", phrase))
+    if allowance:
+        task = {"数据": "data", "搜索": "search", "网页搜索": "web search"}.get(allowance[1], allowance[1])
+        words = ["free", "api"] + ([] if task == "data" else task.split())
     # A shared API allowance is independent of :free model IDs.
     quota_api = False
     # Allow a task directly after the quota phrase, e.g. 抖音免费接口评论.

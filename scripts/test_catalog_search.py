@@ -1005,7 +1005,7 @@ class CatalogSearchTest(unittest.TestCase):
         data["models"][0]["price"]["free_quota"] = "false"
         path.write_text(json.dumps(data))
         for query in ("exa free APIs", "抖音 免费 API", "免费API抖音", "抖音免费API", "抖音免费接口", "免费额度抖音",
-                      "free APIs", "免费 API", "免费接口", "free api exa", "免费API exa/search",
+                      "free APIs", "free data APIs", "free search API", "免费搜索接口", "免费 搜索 API", "免费数据接口", "免费 API", "免费接口", "free api exa", "免费API exa/search",
                       "https://sandbaseai.github.io/cli/catalog/#filters=q=free+API"):
             result = self.invoke("--search", query)
             self.assertIn("exa/search", result.stdout, query)
