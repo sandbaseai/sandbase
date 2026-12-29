@@ -174,3 +174,20 @@ func TestPastedKey(t *testing.T) {
 		}
 	}
 }
+
+func TestFreeChatPaymentHint(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("X-Request-ID", "123456789abcdef0")
+		w.WriteHeader(http.StatusPaymentRequired)
+		_, _ = w.Write([]byte("private-response"))
+	}))
+	defer srv.Close()
+	client := &Client{APIKey: "private-key", BaseURL: srv.URL, HTTPClient: srv.Client()}
+	_, err := client.Chat(context.Background(), "demo/chat:free", nil, nil)
+	e, ok := err.(*Error)
+	if !ok || e.RequestUTC == "" || e.RequestID != "123456789abcdef0" ||
+		!strings.Contains(e.Error(), "RequestUTC and RequestID") ||
+		!strings.Contains(e.Error(), "/free-models/#http-402") || strings.Contains(e.Error(), "private") {
+		t.Fatal("expected private 402 recovery guidance")
+	}
+}

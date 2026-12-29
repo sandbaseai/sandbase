@@ -101,6 +101,8 @@ class ClientTests(unittest.TestCase):
                 client.request("POST", "/v1/chat/completions")
         http.assert_called_once()
         self.assertEqual(caught.exception.status, 402)
+        self.assertIn("request_utc and request_id", str(caught.exception))
+        self.assertIn("/free-models/#http-402", str(caught.exception))
         self.assertIsNone(caught.exception.request_id)
         self.assertEqual(caught.exception.request_utc, "2024-01-01T00:00:00Z")
 

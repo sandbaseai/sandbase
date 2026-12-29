@@ -33,7 +33,7 @@ export interface WaitOptions {
 const httpHints: Partial<Record<number, string>> = {
   400: "Check the input schema.",
   401: "Check your API key and workspace. https://sandbaseai.github.io/cli/api-key/#http-401",
-  402: "Check the exact model ID, pricing and workspace eligibility.",
+  402: "Check the exact model ID, pricing and workspace eligibility. For :free requests, share only requestUtc and requestId (if available). https://sandbaseai.github.io/cli/free-models/#http-402",
   429: "Wait for the rate limit to reset.",
   503: "Service unavailable. Check run history before resubmitting.",
 };

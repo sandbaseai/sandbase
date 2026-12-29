@@ -81,6 +81,19 @@ class FreeChatTests(unittest.TestCase):
         result = subprocess.run(command + ["--send"], input=report, text=True, capture_output=True)
         self.assertEqual(result.returncode, 2)
 
+    def test_sdk_support_fields(self):
+        command = [sys.executable, chat.__file__, "--support-report", "-"]
+        for timestamp, identifier in (("request_utc", "request_id"), ("requestUtc", "requestId"),
+                                      ("RequestUTC", "RequestID")):
+            fields = {timestamp: "2026-12-29T14:55:23Z", identifier: "123456789abcdef0"}
+            result = subprocess.run(command, input=json.dumps(fields), capture_output=True, text=True, check=True)
+            self.assertEqual(json.loads(result.stdout), {"utc": "2026-12-29T14:55:23+00:00",
+                                                         "request_id": fields[identifier]})
+            for bad in ({**fields, "body": "private"}, {timestamp: "2026-02-30T14:55:23Z"}):
+                result = subprocess.run(command, input=json.dumps(bad), capture_output=True, text=True)
+                self.assertEqual(result.returncode, 2)
+                self.assertNotIn("private", result.stderr + result.stdout)
+
     def test_cli_support_report(self):
         trace = dict(utc="2026-12-29T14:55:23+00:00", request_id="123456789abcdef0")
         error = dict(code="INSUFFICIENT_BALANCE", free_model_trace=dict(trace, raw="private"), hint="private")

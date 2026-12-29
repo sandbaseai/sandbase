@@ -156,6 +156,18 @@ def support_report(path):
         report = error["free_model_trace"]
         if not isinstance(report, dict):
             raise ValueError
+    elif "model" not in report:
+        # Accept only the two diagnostic fields, never an entire SDK exception.
+        for timestamp, identifier in (("request_utc", "request_id"), ("requestUtc", "requestId"),
+                                      ("RequestUTC", "RequestID")):
+            if timestamp in report and set(report) <= {timestamp, identifier}:
+                stamp = report[timestamp]
+                if not isinstance(stamp, str) or not stamp.endswith("Z"):
+                    raise ValueError
+                report = {"utc": stamp[:-1] + "+00:00", "request_id": report.get(identifier)}
+                break
+        else:
+            raise ValueError
     elif report.get("model") not in MODELS:
         raise ValueError
     utc = report.get("utc")
@@ -189,13 +201,13 @@ def main():
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--check-key", action="store_true", help="check local key format without sending a request")
     action.add_argument("--send", action="store_true", help="send one live request with SANDBASE_API_KEY")
-    action.add_argument("--support-report", metavar="FILE", help="extract UTC and optional request ID offline from Python or CLI diagnostic JSON (file or - for stdin)")
+    action.add_argument("--support-report", metavar="FILE", help="extract UTC and optional request ID offline from SDK fields, Python or CLI diagnostic JSON (file or - for stdin)")
     args = parser.parse_args()
     if args.support_report is not None:
         try:
             trace = support_report(args.support_report)
         except (OSError, ValueError, RecursionError):
-            parser.fail("Use check_free_chat.py JSON or a CLI error with free_model_trace. To paste it, use --support-report -. No request sent.")
+            parser.fail("Use SDK request time and ID fields, check_free_chat.py JSON or a CLI error with free_model_trace. To paste it, use --support-report -. No request sent.")
         print(json.dumps(trace))
         return 0
     if not args.send and not args.check_key:

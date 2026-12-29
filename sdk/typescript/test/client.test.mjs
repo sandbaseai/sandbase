@@ -144,3 +144,18 @@ test("trim pasted keys and reject malformed credentials without echoing them", (
     assert.throws(() => new SandBase({ apiKey }), err => err instanceof SandBaseError && !err.message.includes("demo"));
   }
 });
+
+test("402 directs free chat users to safe diagnostic fields without exposing the response", async () => {
+  const client = new SandBase({ apiKey: "private-key", fetch: async () =>
+    new Response("private-response", { status: 402, headers: { "X-Request-ID": "123456789abcdef0" } })
+  });
+  await assert.rejects(client.chat("demo/chat:free", []), e => {
+    assert.equal(e.status, 402);
+    assert.equal(e.requestId, "123456789abcdef0");
+    assert.ok(e.requestUtc);
+    assert.match(e.message, /requestUtc and requestId/);
+    assert.ok(e.message.includes("/free-models/#http-402"));
+    assert.doesNotMatch(e.message, /private/);
+    return true;
+  });
+});
