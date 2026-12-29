@@ -133,6 +133,16 @@ class TextPrices(unittest.TestCase):
             self.assertEqual("Same token counts" in result, limit == 110)
         self.assertIn("demo/chat-model would cost about USD 0.00012", result)
 
+    def test_catalog_only_id_offers_offline_lookup(self):
+        script = build.ROOT / "examples/python/estimate_text.py"
+        for value in ("exa/search", "sandbase inspect exa/search", "unknown/private-value"):
+            result = subprocess.run([sys.executable, str(script), value, "--input", "10", "--output", "0"],
+                                    capture_output=True, text=True)
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(result.stdout, "")
+            self.assertNotIn("private-value", result.stderr)
+            self.assertEqual("import_catalog.py --show exa/search --json" in result.stderr, "exa/search" in value)
+
     def test_invalid_option_values_stay_private(self):
         command = [sys.executable, str(build.ROOT / "examples/python/estimate_text.py")]
         for flag in ("--input", "--output", "--key", "--in"):

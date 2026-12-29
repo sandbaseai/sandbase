@@ -193,6 +193,16 @@ def main():
     if not model:
         hint = "No supported text price."
         if re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:/-]{2,159}", name):
+            if "/" in name:
+                try:
+                    catalog = json.loads(TABLE.with_name("index.json").read_text(encoding="utf-8"))
+                except (OSError, ValueError):
+                    catalog = {}
+                if isinstance(catalog, dict) and isinstance(catalog.get("models"), list) and any(
+                    isinstance(row, dict) and row.get("name") == name for row in catalog["models"]
+                ):
+                    parser.error(hint + " Check the catalog record offline from the repository root: "
+                                 f"python3 examples/python/import_catalog.py --show {name} --json")
             # Never substitute a paid listing for a requested free one or vice versa.
             query = name.casefold()
             candidates = sorted(key for key in table["models"]
