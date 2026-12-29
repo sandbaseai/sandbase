@@ -50,10 +50,12 @@ def compare(models, prompt, completion, query=""):
 
 
 def parse_link(link):
-    """Read a public calculator link locally. Never request or echo the URL."""
+    """Read a public calculator or inspection link locally. Never request or echo the URL."""
     url = urlsplit(link.strip())
-    if (url.scheme != "https" or url.netloc != "sandbaseai.github.io"
-            or url.path not in ("/cli/text-cost/", "/cli/zh/text-cost/")):
+    if url.scheme != "https" or url.netloc != "sandbaseai.github.io":
+        raise ValueError
+    inspection = url.path in ("/cli/", "/cli/zh/") and url.fragment == "inspect"
+    if not inspection and url.path not in ("/cli/text-cost/", "/cli/zh/text-cost/"):
         raise ValueError
 
     def fields(value, allowed):
@@ -69,7 +71,7 @@ def parse_link(link):
     if (query.get("python", "py") != "py" or query.get("shell", "cmd") != "cmd"
             or not re.fullmatch(r"[a-z0-9-]{1,48}", query.get("client", "default"))):
         raise ValueError
-    fragment = fields(url.fragment, {"compare", "filter", "catalog"})
+    fragment = {} if inspection else fields(url.fragment, {"compare", "filter", "catalog"})
     if not all(re.fullmatch(r"[0-9]{1,9}", query.get(key, "")) for key in ("input", "output")):
         raise ValueError
     prompt, completion = int(query["input"]), int(query["output"])
@@ -100,7 +102,7 @@ class SingleValue(argparse.Action):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False, exit_on_error=False)
-    parser.add_argument("model", nargs="?", help="exact model ID or store URL with token counts, or a quoted calculator link by itself")
+    parser.add_argument("model", nargs="?", help="exact model ID or store URL with token counts, or a quoted calculator or CLI inspection link with counts")
     parser.add_argument("--input", action=SingleValue, type=int, help="uncached text input tokens")
     parser.add_argument("--output", action=SingleValue, type=int, help="text output tokens")
     parser.add_argument("--list", action=SingleValue, nargs="?", const="", metavar="FILTER",
@@ -129,7 +131,7 @@ def main():
         try:
             args.model, args.compare, args.input, args.output, stamp = parse_link(args.model)
         except ValueError:
-            parser.error("Copy the full calculator link in quotes. Include input and output once each, use whole token counts and remove empty or duplicate filters.")
+            parser.error("Quote the full calculator or CLI inspection link. Include input and output once each, use whole token counts and remove empty or duplicate filters.")
     counts = (args.model, args.input, args.output)
     if args.list is not None:
         if args.compare is not None or any(value is not None for value in counts):

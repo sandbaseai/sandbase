@@ -142,6 +142,22 @@ class TextPrices(unittest.TestCase):
                 self.assertEqual(result.stdout, run(model).stdout)
         self.assertNotEqual(run("https://www.sandbase.ai/models/deepseek/deepseek-v4.1-flash-12").returncode, 0)
 
+    def test_inspection_round_trip(self):
+        command = [sys.executable, str(build.ROOT / "examples/python/estimate_text.py")]
+        name = next(iter(json.loads((build.ROOT / "catalog/text-prices.json").read_text())["models"]))
+        expected = subprocess.check_output(command + [name, "--input", "1000", "--output", "0"], text=True)
+        for locale in ("", "zh/"):
+            url = ("https://sandbaseai.github.io/cli/" + locale + "?model=" + quote(name, safe="")
+                   + "&input=1000&output=0&python=py&shell=cmd&client=codex#inspect")
+            self.assertEqual(subprocess.check_output(command + [url], text=True), expected)
+            for bad in (url.replace("#inspect", "#preview"), url.replace("&output=0", ""),
+                        url.replace("&input=1000", "&input=0"), url.replace("&shell=cmd", "&input=5"),
+                        url.replace("&python=py", "&extra=secret"), url.replace("#inspect", "#inspect&compare")):
+                result = subprocess.run(command + [bad], capture_output=True, text=True)
+                self.assertEqual(result.returncode, 2)
+                self.assertFalse(result.stdout)
+                self.assertNotIn("secret", result.stderr)
+
     def test_shared_links(self):
         command = [sys.executable, str(build.ROOT / "examples/python/estimate_text.py")]
         name = next(iter(json.loads((build.ROOT / "catalog/text-prices.json").read_text())["models"]))
