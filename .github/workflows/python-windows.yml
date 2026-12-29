@@ -31,9 +31,6 @@ jobs:
       - name: Test Python source from the repository root
         shell: pwsh
         run: py -3 -S -m unittest discover -s sdk/python/tests
-      - name: Check the local Python example without executing it
-        shell: pwsh
-        run: py -3 -I examples/python/check_example.py
       - name: Install from the PowerShell guide and check the installed module
         shell: pwsh
         run: |
@@ -59,11 +56,15 @@ jobs:
             /README.md
             /README.zh-CN.md
             /catalog/models/exa/search.json
+            /docs/models/exa/search.md
             /examples/python/
             /catalog/index.json
             /catalog/free.json
             /catalog/text-prices.json
           sparse-checkout-cone-mode: false
+      - name: Check the local Python example without executing it
+        shell: pwsh
+        run: py -3 -I examples/python/check_example.py
       - name: Check both README searches and the required input
         shell: pwsh
         run: |
