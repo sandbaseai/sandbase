@@ -444,7 +444,8 @@ def inspection_query(text, parser=None):
         url = urllib.parse.urlsplit(value)
         allowed = {"model", "client", "shell", "python"}
         estimate = url.path in ("/cli/text-cost/", "/cli/zh/text-cost/")
-        if estimate:
+        inspection = url.path in ("/cli/", "/cli/zh/") and url.fragment == "inspect"
+        if estimate or inspection:
             allowed.update(("input", "output"))
         elif url.path in ("/cli/api-quota/", "/cli/zh/api-quota/"):
             if url.fragment not in ("", "inspect", "eligibility", "remaining", "exhausted", "examples", "chat"):
@@ -468,6 +469,11 @@ def inspection_query(text, parser=None):
                 or ("python" in fields and fields["python"] != ["py"])
                 or ("client" in fields and not re.fullmatch(r"[\w-]+", fields["client"][0]))):
             return text
+        if inspection and {"input", "output"}.intersection(fields):
+            for key in ("input", "output"):
+                count = fields.get(key, [""])[0]
+                if not re.fullmatch(r"[0-9]{1,9}", count) or not (1 if key == "input" else 0) <= int(count) <= 100000000:
+                    return text
         model = fields["model"][0]
         if url.fragment == "preview" and model != "exa/search":
             return text
