@@ -2,7 +2,7 @@ name: Integrations
 
 on:
   pull_request:
-    paths: ["integrations/**", "scripts/validate_integrations.py", ".github/workflows/integrations.yml"]
+    paths: ["integrations/**", "scripts/validate_integrations.py", "scripts/check_integration_pricing.py", ".github/workflows/integrations.yml"]
   push:
     branches: [main]
     paths: ["integrations/**"]
@@ -19,6 +19,8 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pyyaml jsonschema
+      - name: Test pricing validation
+        run: python scripts/check_integration_pricing.py
       - name: Validate proposals
         run: |
           set -o pipefail

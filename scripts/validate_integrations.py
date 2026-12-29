@@ -37,6 +37,38 @@ def existing_names() -> set[str]:
     return {m["name"] for m in json.loads(index.read_text())["models"]}
 
 
+# unit_field counts the declared billing unit. Only flag explicit time
+# suffixes, leaving generic counters and provider-specific units to review.
+TIME_UNITS = {
+    alias: name
+    for name, aliases in (
+        ("millisecond", ("ms", "msec")),
+        ("second", ("sec", "secs")),
+        ("minute", ("min", "mins")),
+        ("hour", ("hr", "hrs")),
+    )
+    for alias in (name, name + "s", *aliases)
+}
+
+
+def check_unit(pricing: dict) -> list[str]:
+    if pricing["model"] != "per_unit":
+        return []
+    unit = pricing.get("unit", "").strip().lower()
+    field = pricing.get("unit_field", "").strip()
+    if not unit or not field:
+        return ["pricing.unit and pricing.unit_field are required for per_unit"]
+    leaf = field.rsplit(".", 1)[-1]
+    suffix = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", leaf).rsplit("_", 1)[-1].lower()
+    measured = TIME_UNITS.get(suffix)
+    billed = TIME_UNITS.get(unit)
+    if billed and measured and billed != measured:
+        return [f"pricing.unit_field indicates {measured}s but pricing.unit specifies {billed}s. "
+                "Use a response field that counts the billed unit or express pricing.usd and "
+                "pricing.unit in the field's unit. Verify the billing basis before converting."]
+    return []
+
+
 def check(path: Path, catalog: set[str]) -> list[str]:
     errors: list[str] = []
     raw = path.read_text(encoding="utf-8")
@@ -74,8 +106,7 @@ def check(path: Path, catalog: set[str]) -> list[str]:
     pricing = doc["pricing"]
     if pricing["model"] != "free" and "usd" not in pricing:
         errors.append("pricing.usd is required unless pricing.model is free")
-    if pricing["model"] == "per_unit" and not (pricing.get("unit") and pricing.get("unit_field")):
-        errors.append("pricing.unit and pricing.unit_field are required for per_unit")
+    errors.extend(check_unit(pricing))
 
     try:
         Draft202012Validator.check_schema(doc["input_schema"])

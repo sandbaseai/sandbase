@@ -1,0 +1,59 @@
+"""Offline regression tests for proposal pricing, run by the integrations workflow."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+import yaml
+
+import validate_integrations as validator
+
+from validate_integrations import check_unit
+
+
+class PricingTests(unittest.TestCase):
+    def test_proposal_validation(self):
+        template = validator.ROOT / "integrations/_template/integration.yaml"
+        doc = yaml.safe_load(template.read_text(encoding="utf-8"))
+        doc["pricing"].update(model="per_unit", unit="hour", unit_field="duration_ms")
+        with TemporaryDirectory() as folder, patch.object(validator, "ROOT", Path(folder)):
+            path = validator.ROOT / "integrations" / doc["id"] / "integration.yaml"
+            path.parent.mkdir(parents=True)
+            path.write_text(yaml.safe_dump(doc), encoding="utf-8")
+            errors = validator.check(path, set())
+            self.assertEqual(len(errors), 1, errors)
+            self.assertIn("milliseconds", errors[0])
+            doc["pricing"]["unit_field"] = "billed_hours"
+            path.write_text(yaml.safe_dump(doc), encoding="utf-8")
+            self.assertEqual(validator.check(path, set()), [])
+
+    def test_explicit_duration_mismatch(self):
+        for field in ("duration_ms", "usage.durationMs", "usage.elapsedMS", "elapsed_milliseconds"):
+            with self.subTest(field=field):
+                errors = check_unit(dict(model="per_unit", unit="hour", unit_field=field))
+                self.assertIn("milliseconds", errors[0])
+                self.assertIn("hours", errors[0])
+
+    def test_equivalent_units_and_custom_counters(self):
+        for unit, field in (("ms", "duration_ms"), ("Hours", "usage.billed_hours"),
+                            ("second", "elapsedSecs"), ("minute", "time_mins"),
+                            ("result", "results.length"), ("hour", "usage.quantity"),
+                            ("1k characters", "text.length")):
+            with self.subTest(field=field):
+                self.assertEqual(check_unit(dict(model="per_unit", unit=unit, unit_field=field)), [])
+
+    def test_required_fields(self):
+        for key in ("unit", "unit_field"):
+            pricing = dict(model="per_unit", unit="hour", unit_field="billed_hours")
+            pricing[key] = " "
+            self.assertTrue(check_unit(pricing))
+            del pricing[key]
+            self.assertTrue(check_unit(pricing))
+
+    def test_other_pricing_models(self):
+        for model in ("free", "per_call"):
+            self.assertEqual(check_unit(dict(model=model)), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
