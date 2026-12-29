@@ -102,7 +102,7 @@ class SingleValue(argparse.Action):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False, exit_on_error=False)
-    parser.add_argument("model", nargs="?", help="exact model ID, quoted inspect or offline lookup command, or store URL with token counts, or a quoted calculator or CLI inspection link with counts")
+    parser.add_argument("model", nargs="?", help="exact model ID, quoted inspect or offline lookup command, or store or Sandbase GitHub record URL with token counts, or a quoted calculator or CLI inspection link with counts")
     parser.add_argument("--input", action=SingleValue, type=int, help="uncached text input tokens")
     parser.add_argument("--output", action=SingleValue, type=int, help="text output tokens")
     parser.add_argument("--list", action=SingleValue, nargs="?", const="", metavar="FILTER",
@@ -127,11 +127,20 @@ def main():
     )
     if command:
         args.model = command[1]
-    store = re.fullmatch(r"https://www\.sandbase\.ai/(models?)/([^\s?#\\]+?)/?(?:#[^\s]*)?", (args.model or "").strip())
+    value = (args.model or "").strip()
+    doc = re.fullmatch(
+        r"https://(?:github\.com/sandbaseai/sandbase/blob/|raw\.githubusercontent\.com/sandbaseai/sandbase/(?:refs/heads/)?)"
+        r"(?:main|[0-9a-fA-F]{40})/(?:docs/models/([^\s?#\\]+)\.md|catalog/models/([^\s?#\\]+)\.json)(?:\?plain=1)?(?:#[^\s]*)?",
+        value,
+    )
+    store = re.fullmatch(r"https://www\.sandbase\.ai/(models?|apis)/([^\s?#\\]+?)/?(?:#[^\s]*)?", value)
     if store:
         args.model = unquote(store[2])
         if store[1] == "models" and re.fullmatch(r"deepseek/deepseek-v4\.1-flash(?:-1214)?-free", args.model):
             args.model = args.model[:-5] + ":free"
+    elif doc:
+        path = unquote(doc[1] or doc[2])
+        args.model = re.sub(r"~([0-9A-F]{2})", lambda match: chr(int(match[1], 16)), path)
     elif args.model and "://" in args.model:
         if any(value is not None for value in (args.input, args.output, args.compare, args.list)):
             parser.error("Use a calculator link by itself without other options.")

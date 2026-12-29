@@ -164,6 +164,11 @@ class TextPrices(unittest.TestCase):
                 result = run("https://www.sandbase.ai/models/" + slug)
                 self.assertEqual(result.returncode, 0, result.stderr)
                 self.assertEqual(result.stdout, run(model).stdout)
+                path = model.replace(":", "~3A")
+                for url in (f"https://github.com/sandbaseai/sandbase/blob/main/docs/models/{path}.md#call-it",
+                            f"https://raw.githubusercontent.com/sandbaseai/sandbase/refs/heads/main/catalog/models/{path}.json"):
+                    self.assertEqual(run(url).stdout, result.stdout)
+        self.assertNotEqual(run("https://github.com/other/sandbase/blob/main/docs/models/" + name + ".md").returncode, 0)
         self.assertNotEqual(run("https://www.sandbase.ai/models/deepseek/deepseek-v4.1-flash-12").returncode, 0)
 
     def test_inspection_round_trip(self):
