@@ -34,12 +34,16 @@ def estimate(model, prompt, completion):
     return breakdown(model, prompt, completion)[:4]
 
 
+def reachable_tiers(model, completion):
+    if not model.get("context"):
+        return []
+    limit = min(100000000, model["context"] - completion)
+    return [tier[0] for tier in model["tiers"] if 1 < tier[0] <= limit]
+
+
 def tier_comparison(model, prompt, completion):
     """Compare whole requests across the nearest reachable input tier."""
-    if not model.get("context"):
-        return None
-    limit = min(100000000, model["context"] - completion)
-    starts = (tier[0] for tier in model["tiers"] if 1 < tier[0] <= limit)
+    starts = reachable_tiers(model, completion)
     start = min(starts, key=lambda count: abs(count - prompt), default=None)
     if start is None:
         return None
@@ -207,6 +211,11 @@ def main():
             note = " · context unknown" if not context else ""
             if name.endswith(":free"):
                 note += " · verify free eligibility"
+            model = table["models"][name]
+            start = next((n for n in reachable_tiers(model, args.output) if n > args.input), None)
+            if start is not None:
+                projected = estimate(model, start, args.output)[3]
+                note += f" · next tier at {start:,} input tokens: USD {projected.normalize():f} total"
             print(f"{total:f} | {name} | {threshold}{note}")
         print("Excludes cache, images, separate reasoning charges and account adjustments. Verify current prices.")
         return

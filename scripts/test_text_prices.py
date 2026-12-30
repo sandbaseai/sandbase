@@ -37,6 +37,23 @@ class TextPrices(unittest.TestCase):
         with self.assertRaises(ValueError):
             compare(models, 0, 0)
 
+    def test_comparison_previews_only_reachable_next_tier(self):
+        main = runpy.run_path(str(build.ROOT / "examples/python/estimate_text.py"))["main"]
+        row = {"tiers": [[0, 1, 1], [100, 5, 5], [150, 8, 8]], "context": 151}
+        data = json.dumps({"generated_at": "test", "models": {"a/b": row}})
+        for prompt, output, expected in [(99, 1, "100 input tokens: USD 0.000505"),
+                                         (100, 1, "150 input tokens: USD 0.001208"),
+                                         (100, 2, None), (150, 1, None)]:
+            result = io.StringIO()
+            with patch("pathlib.Path.read_text", return_value=data), redirect_stdout(result), patch.object(
+                sys, "argv", ["estimate_text.py", "--compare", "--input", str(prompt), "--output", str(output)]
+            ):
+                main()
+            if expected:
+                self.assertIn(expected, result.getvalue())
+            else:
+                self.assertNotIn("next tier", result.getvalue())
+
     def test_empty_comparison_recovery(self):
         main = runpy.run_path(str(build.ROOT / "examples/python/estimate_text.py"))["main"]
         models = {"a/b": {"context": 100}, "a/c": {"context": 110}, "other/d": {"context": None}}
