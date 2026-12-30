@@ -27,6 +27,21 @@ class CatalogSearchTest(unittest.TestCase):
     def invoke(self, *args):
         return subprocess.run([sys.executable, str(self.script), *args], text=True, capture_output=True)
 
+    def test_github_headings_keep_duplicate_names_and_respect_availability(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        data["models"] += [dict(data["models"][1], name="demo/alternative", display_name="Exa Search API"),
+                           dict(data["models"][1], name="demo/planned", status="coming_soon")]
+        path.write_text(json.dumps(data))
+        heading = "# Exa Search API: pricing, parameters and code examples"
+        result = self.invoke("--search", heading).stdout
+        self.assertIn("exa/search", result)
+        self.assertIn("demo/alternative", result)
+        self.assertNotIn("demo/planned", result)
+        self.assertNotIn("demo/tool", result)
+        self.assertNotIn("exa/search", self.invoke("--search", heading, "--type", "image").stdout)
+        self.assertIn("demo/planned", self.invoke("--search", "Exa Search API: availability").stdout)
+
     def test_task_list_is_complete_and_needs_no_catalog(self):
         import runpy
 
@@ -674,7 +689,8 @@ class CatalogSearchTest(unittest.TestCase):
         data = json.loads(path.read_text())
         data["models"][1]["tags"] = ["web-search"]
         path.write_text(json.dumps(data))
-        for query in ("搜网页", "搜索网页", "联网搜索", "搜网页 Example"):
+        for query in ("搜网页", "搜索网页", "联网搜索", "搜网页 Example", "网页搜索接口",
+                      "网络搜索 API", "联网搜索API", "Exa 搜索", "Exa Search API", "Exa联网搜索接口"):
             result = self.invoke("--search", query)
             self.assertIn("exa/search", result.stdout, query)
             self.assertNotIn("demo/tool", result.stdout, query)

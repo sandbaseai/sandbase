@@ -246,6 +246,13 @@ def is_upcoming(row):
     return row.get("status") == "coming_soon" or "coming-soon" in (row.get("tags") or [])
 
 
+def catalog_heading(row):
+    title = " ".join((row.get("display_name") or "").casefold().split())
+    if not title.endswith(" api"):
+        title += " api"
+    return title + (": availability" if is_upcoming(row) else ": pricing, parameters and code examples")
+
+
 def task_phrases(tokens):
     """Join only known tasks. Keep vendor terms and literal IDs separate."""
     result = []
@@ -958,6 +965,13 @@ def main():
         words.pop()
     # Keep the task in "free search API" and its Chinese equivalents.
     phrase = " ".join(words)
+    heading = re.fullmatch(r"(?:# )?(.+ api: (?:availability|pricing, parameters and code examples))", phrase)
+    if heading:
+        words = []
+    elif re.fullmatch(r"exa *(?:search *(?:apis?|接口)|(?:网页|网络|联网)?搜索 *(?:apis?|接口)?)", phrase):
+        words = ["exa/search"]
+    elif re.fullmatch(r"(?:网页|网络|联网)搜索 *(?:apis?|接口)", phrase):
+        words = ["网页搜索"]
     allowance = (re.fullmatch(r"free (data|search|web search) apis?", phrase)
                  or re.fullmatch(r"免费 *(数据|搜索|网页搜索) *(?:apis?|接口)", phrase))
     if allowance:
@@ -1062,6 +1076,8 @@ def main():
     subset = remote_free_index() if free_only and a.remote else None
     index = subset or read_catalog("catalog/index.json", a.remote, ap)
     rows = index["models"]
+    if heading:
+        rows = [row for row in rows if catalog_heading(row) == heading[1]]
     platform_tip = ""
     if platform_name:
         names = {row["vendor"] for row in rows}
