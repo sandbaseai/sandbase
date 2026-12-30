@@ -6,43 +6,43 @@
 
 | Platform | Search catalog | Types |
 |---|---|---|
-| [Douyin](douyin.md) | [Search 330](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Douyin%22) | data API |
-| [TikTok](tiktok.md) | [Search 178](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22TikTok%22) | data API |
+| [Douyin](douyin.md) | [Search 330](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Douyin%22) · [37 quota-eligible](../browse/free-quota.md#quota-douyin) | data API |
+| [TikTok](tiktok.md) | [Search 178](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22TikTok%22) · [27 quota-eligible](../browse/free-quota.md#quota-tiktok) | data API |
 | [DataForSEO](dataforseo.md) | [Search 153](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22DataForSEO%22) | data API |
 | [Google](google.md) | [Search 120](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Google%22) | [Data APIs (46)](google.md#data-apis), [Language models (28)](google.md#language-models), [Audio models (9)](google.md#audio-models), [Video models (26)](google.md#video-models), [Image models (11)](google.md#image-models) |
-| [Instagram](instagram.md) | [Search 119](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Instagram%22) | data API |
+| [Instagram](instagram.md) | [Search 119](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Instagram%22) · [24 quota-eligible](../browse/free-quota.md#quota-instagram) | data API |
 | [Alibaba](alibaba.md) | [Search 110](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Alibaba%22) | [Data APIs (5)](alibaba.md#data-apis), [Video models (59)](alibaba.md#video-models), [Audio models (8)](alibaba.md#audio-models), [Image models (20)](alibaba.md#image-models), [Language models (17)](alibaba.md#language-models), [Embedding models (1)](alibaba.md#embedding-models) |
-| [Bilibili](bilibili.md) | [Search 105](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Bilibili%22) | data API |
+| [Bilibili](bilibili.md) | [Search 105](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Bilibili%22) · [10 quota-eligible](../browse/free-quota.md#quota-bilibili) | data API |
 | [Particle](particle.md) | [Search 101](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Particle%22) | data API |
-| [Weibo](weibo.md) | [Search 79](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Weibo%22) | data API |
+| [Weibo](weibo.md) | [Search 79](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Weibo%22) · [15 quota-eligible](../browse/free-quota.md#quota-weibo) | data API |
 | [Cito](cito.md) | [Search 78](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Cito%22) | data API |
 | [Xiaohongshu](xiaohongshu.md) | [Search 74](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Xiaohongshu%22) | data API |
-| [YouTube](youtube.md) | [Search 61](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22YouTube%22) | data API |
-| [Polymarket](polymarket.md) | [Search 59](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Polymarket%22) | data API |
+| [YouTube](youtube.md) | [Search 61](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22YouTube%22) · [11 quota-eligible](../browse/free-quota.md#quota-youtube) | data API |
+| [Polymarket](polymarket.md) | [Search 59](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Polymarket%22) · [21 quota-eligible](../browse/free-quota.md#quota-polymarket) | data API |
 | [KwaiVGI](kwaivgi.md) | [Search 58](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22KwaiVGI%22) | [Image models (5)](kwaivgi.md#image-models), [Audio models (3)](kwaivgi.md#audio-models), [Video models (50)](kwaivgi.md#video-models) |
 | [Pinterest](pinterest.md) | [Search 56](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Pinterest%22) | data API |
-| [Zhihu](zhihu.md) | [Search 56](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Zhihu%22) | data API |
+| [Zhihu](zhihu.md) | [Search 56](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Zhihu%22) · [13 quota-eligible](../browse/free-quota.md#quota-zhihu) | data API |
 | [Bytedance](bytedance.md) | [Search 48](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Bytedance%22) | [Video models (27)](bytedance.md#video-models), [Language models (1)](bytedance.md#language-models), [Audio models (6)](bytedance.md#audio-models), [Image models (14)](bytedance.md#image-models) |
 | [PixVerse](pixverse.md) | [Search 47](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22PixVerse%22) | video generation model |
 | [1688](1688.md) | [Search 46](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%221688%22) | data API |
-| [Kuaishou](kuaishou.md) | [Search 45](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Kuaishou%22) | data API |
+| [Kuaishou](kuaishou.md) | [Search 45](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Kuaishou%22) · [7 quota-eligible](../browse/free-quota.md#quota-kuaishou) | data API |
 | [Meshy](meshy.md) | [Search 45](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Meshy%22) | image generation model |
 | [OpenAI](openai.md) | [Search 45](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22OpenAI%22) | [Data APIs (9)](openai.md#data-apis), [Language models (24)](openai.md#language-models), [Image models (10)](openai.md#image-models), [Embedding models (1)](openai.md#embedding-models), [Audio models (1)](openai.md#audio-models) |
-| [Twitter](twitter.md) | [Search 41](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Twitter%22) | data API |
+| [Twitter](twitter.md) | [Search 41](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Twitter%22) · [6 quota-eligible](../browse/free-quota.md#quota-twitter) | data API |
 | [LinkedIn](linkedin.md) | [Search 40](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22LinkedIn%22) | data API |
 | [xAI](xai.md) | [Search 40](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22xAI%22) | [Data APIs (14)](xai.md#data-apis), [Language models (4)](xai.md#language-models), [Image models (7)](xai.md#image-models), [Video models (13)](xai.md#video-models), [Audio models (2)](xai.md#audio-models) |
-| [Reddit](reddit.md) | [Search 39](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Reddit%22) | data API |
+| [Reddit](reddit.md) | [Search 39](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Reddit%22) · [2 quota-eligible](../browse/free-quota.md#quota-reddit) | data API |
 | [Ahrefs](ahrefs.md) | [Search 38](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Ahrefs%22) | data API |
 | [Crypto Market](crypto-market.md) | [Search 37](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Crypto%20Market%22) | data API |
 | [Influencers.club](influencers-club.md) | [Search 37](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Influencers.club%22) | data API |
 | [ScrapeCreators](scrapecreators.md) | [Search 36](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22ScrapeCreators%22) | data API |
-| [FRED](fred.md) | [Search 35](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22FRED%22) | data API |
+| [FRED](fred.md) | [Search 35](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22FRED%22) · [3 quota-eligible](../browse/free-quota.md#quota-fred) | data API |
 | [GitHub](github.md) | [Search 35](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22GitHub%22) | data API |
 | [MiniMax](minimax-2.md) | [Search 35](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22MiniMax%22) | [Image models (4)](minimax-2.md#image-models), [Video models (15)](minimax-2.md#video-models), [Audio models (16)](minimax-2.md#audio-models) |
 | [NetEase Cloud Music](netease-cloud-music.md) | [Search 35](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22NetEase%20Cloud%20Music%22) | data API |
 | [Facebook](facebook.md) | [Search 34](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Facebook%22) | data API |
 | [Tencent](tencent.md) | [Search 33](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Tencent%22) | [Image models (22)](tencent.md#image-models), [Video models (7)](tencent.md#video-models), [Language models (4)](tencent.md#language-models) |
-| [Threads](threads.md) | [Search 32](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Threads%22) | data API |
+| [Threads](threads.md) | [Search 32](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Threads%22) · [4 quota-eligible](../browse/free-quota.md#quota-threads) | data API |
 | [Fiscal.ai](fiscal-ai.md) | [Search 30](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Fiscal.ai%22) | data API |
 | [ElevenLabs](elevenlabs.md) | [Search 29](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22ElevenLabs%22) | [Audio models (16)](elevenlabs.md#audio-models), [Video models (1)](elevenlabs.md#video-models), [Data APIs (12)](elevenlabs.md#data-apis) |
 | [Tripo3D](tripo3d.md) | [Search 29](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Tripo3D%22) | image generation model |
@@ -72,23 +72,23 @@
 | [Natural Hazards](natural-hazards.md) | [Search 20](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Natural%20Hazards%22) | data API |
 | [Alibaba.com](alibaba-com.md) | [Search 19](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Alibaba.com%22) | data API |
 | [Firecrawl](firecrawl.md) | [Search 19](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Firecrawl%22) | data API |
-| [Semrush](semrush.md) | [Search 19](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Semrush%22) | data API |
+| [Semrush](semrush.md) | [Search 19](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Semrush%22) · [2 quota-eligible](../browse/free-quota.md#quota-semrush) | data API |
 | [Vehicle Data](vehicle-data.md) | [Search 19](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Vehicle%20Data%22) | data API |
-| [Google Play](google-play.md) | [Search 18](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Google%20Play%22) | data API |
+| [Google Play](google-play.md) | [Search 18](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Google%20Play%22) · [1 quota-eligible](../browse/free-quota.md#quota-google-play) | data API |
 | [HeyGen](heygen.md) | [Search 18](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22HeyGen%22) | [Video models (14)](heygen.md#video-models), [Audio models (4)](heygen.md#audio-models) |
-| [IMDb](imdb.md) | [Search 18](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22IMDb%22) | data API |
+| [IMDb](imdb.md) | [Search 18](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22IMDb%22) · [1 quota-eligible](../browse/free-quota.md#quota-imdb) | data API |
 | [ATS Job Boards](ats-job-boards.md) | [Search 17](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22ATS%20Job%20Boards%22) | data API |
 | [Companies House](companies-house.md) | [Search 17](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Companies%20House%22) | data API |
 | [Eventbrite](eventbrite.md) | [Search 17](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Eventbrite%22) | data API |
 | [Meta](meta.md) | [Search 17](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Meta%22) | [Audio models (4)](meta.md#audio-models), [Language models (2)](meta.md#language-models), [Image models (6)](meta.md#image-models), [Video models (5)](meta.md#video-models) |
 | [Nasdaq](nasdaq.md) | [Search 17](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Nasdaq%22) | data API |
 | [Pinduoduo](pinduoduo.md) | [Search 17](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Pinduoduo%22) | data API |
-| [Pipixia](pipixia.md) | [Search 17](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Pipixia%22) | data API |
+| [Pipixia](pipixia.md) | [Search 17](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Pipixia%22) · [4 quota-eligible](../browse/free-quota.md#quota-pipixia) | data API |
 | [SandBase AI](sandbase-ai-2.md) | [Search 17](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22SandBase%20AI%22) | [Audio models (16)](sandbase-ai-2.md#audio-models), [Video models (1)](sandbase-ai-2.md#video-models) |
 | [Tokopedia](tokopedia.md) | [Search 17](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Tokopedia%22) | data API |
 | [Trendyol](trendyol.md) | [Search 17](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Trendyol%22) | data API |
 | [Company Registry](company-registry.md) | [Search 16](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Company%20Registry%22) | data API |
-| [Lemon8](lemon8.md) | [Search 16](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Lemon8%22) | data API |
+| [Lemon8](lemon8.md) | [Search 16](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Lemon8%22) · [3 quota-eligible](../browse/free-quota.md#quota-lemon8) | data API |
 | [Maoyan](maoyan.md) | [Search 16](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Maoyan%22) | data API |
 | [CMS data.cms.gov](cms-data-cms-gov.md) | [Search 15](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22CMS%20data.cms.gov%22) | data API |
 | [JD.com](jd-com.md) | [Search 15](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22JD.com%22) | data API |
@@ -97,7 +97,7 @@
 | [World Bank](world-bank.md) | [Search 15](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22World%20Bank%22) | data API |
 | [BFL](bfl.md) | [Search 14](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22BFL%22) | [Image models (12)](bfl.md#image-models), [Video models (2)](bfl.md#video-models) |
 | [Bluesky](bluesky.md) | [Search 14](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Bluesky%22) | data API |
-| [Douban](douban.md) | [Search 14](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Douban%22) | data API |
+| [Douban](douban.md) | [Search 14](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Douban%22) · [1 quota-eligible](../browse/free-quota.md#quota-douban) | data API |
 | [Google Maps](google-maps.md) | [Search 14](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Google%20Maps%22) | data API |
 | [Hacker News](hacker-news.md) | [Search 14](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Hacker%20News%22) | data API |
 | [Lemmy](lemmy.md) | [Search 14](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Lemmy%22) | data API |
@@ -134,10 +134,10 @@
 | [Taobao](taobao.md) | [Search 12](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Taobao%22) | data API |
 | [Tendata](tendata.md) | [Search 12](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Tendata%22) | data API |
 | [TMX Money](tmx-money.md) | [Search 12](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22TMX%20Money%22) | data API |
-| [Toutiao](toutiao.md) | [Search 12](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Toutiao%22) | data API |
+| [Toutiao](toutiao.md) | [Search 12](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Toutiao%22) · [2 quota-eligible](../browse/free-quota.md#quota-toutiao) | data API |
 | [US Census Bureau](us-census-bureau.md) | [Search 12](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22US%20Census%20Bureau%22) | data API |
 | [US Regulations](us-regulations.md) | [Search 12](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22US%20Regulations%22) | data API |
-| [App Store](app-store.md) | [Search 11](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22App%20Store%22) | data API |
+| [App Store](app-store.md) | [Search 11](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22App%20Store%22) · [1 quota-eligible](../browse/free-quota.md#quota-app-store) | data API |
 | [Benzinga](benzinga.md) | [Search 11](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Benzinga%22) | data API |
 | [FAA](faa.md) | [Search 11](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22FAA%22) | data API |
 | [GeckoTerminal](geckoterminal.md) | [Search 11](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22GeckoTerminal%22) | data API |
@@ -145,7 +145,7 @@
 | [Lightricks](lightricks.md) | [Search 11](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Lightricks%22) | video generation model |
 | [NYC Open Data](nyc-open-data.md) | [Search 11](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22NYC%20Open%20Data%22) | data API |
 | [SpotHero parking](spothero-parking.md) | [Search 11](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22SpotHero%20parking%22) | data API |
-| [Telegram](telegram.md) | [Search 11](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Telegram%22) | data API |
+| [Telegram](telegram.md) | [Search 11](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Telegram%22) · [2 quota-eligible](../browse/free-quota.md#quota-telegram) | data API |
 | [Valyu](valyu.md) | [Search 11](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Valyu%22) | data API |
 | [Vulnerabilities](vulnerabilities.md) | [Search 11](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Vulnerabilities%22) | data API |
 | [Walmart](walmart.md) | [Search 11](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Walmart%22) | data API |
@@ -320,7 +320,7 @@
 | [Yellow Pages](yellow-pages.md) | [Search 7](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Yellow%20Pages%22) | data API |
 | [Yr](yr.md) | [Search 7](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Yr%22) | data API |
 | [Z-Ai](z-ai.md) | [Search 7](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Z-Ai%22) | LLM |
-| [Zillow](zillow.md) | [Search 7](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Zillow%22) | data API |
+| [Zillow](zillow.md) | [Search 7](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Zillow%22) · [2 quota-eligible](../browse/free-quota.md#quota-zillow) | data API |
 | [公拍网 auctions](auctions.md) | [Search 7](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22%E5%85%AC%E6%8B%8D%E7%BD%91%20auctions%22) | data API |
 | [Academic Data](academic-data.md) | [Search 6](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Academic%20Data%22) | data API |
 | [ADREC](adrec.md) | [Search 6](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22ADREC%22) | data API |
@@ -336,7 +336,7 @@
 | [Clutch](clutch.md) | [Search 6](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Clutch%22) | data API |
 | [Discord](discord.md) | [Search 6](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Discord%22) | data API |
 | [Dominican Republic DGCP](dominican-republic-dgcp.md) | [Search 6](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Dominican%20Republic%20DGCP%22) | data API |
-| [DuckDuckGo](duckduckgo.md) | [Search 6](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22DuckDuckGo%22) | data API |
+| [DuckDuckGo](duckduckgo.md) | [Search 6](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22DuckDuckGo%22) · [1 quota-eligible](../browse/free-quota.md#quota-duckduckgo) | data API |
 | [Etimad](etimad.md) | [Search 6](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Etimad%22) | data API |
 | [European Medicines Agency](european-medicines-agency.md) | [Search 6](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22European%20Medicines%20Agency%22) | data API |
 | [FantasyPros](fantasypros.md) | [Search 6](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22FantasyPros%22) | data API |
@@ -399,7 +399,7 @@
 | [U.S. National Science Foundation](u-s-national-science-foundation.md) | [Search 6](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22U.S.%20National%20Science%20Foundation%22) | data API |
 | [V2EX](v2ex.md) | [Search 6](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22V2EX%22) | data API |
 | [Workable](workable.md) | [Search 6](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Workable%22) | data API |
-| [Xigua](xigua.md) | [Search 6](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Xigua%22) | data API |
+| [Xigua](xigua.md) | [Search 6](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Xigua%22) · [1 quota-eligible](../browse/free-quota.md#quota-xigua) | data API |
 | [XING](xing.md) | [Search 6](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22XING%22) | data API |
 | [Y Combinator](y-combinator.md) | [Search 6](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Y%20Combinator%22) | data API |
 | [Yandex](yandex.md) | [Search 6](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Yandex%22) | data API |
@@ -930,7 +930,7 @@
 | [Woot](woot.md) | [Search 3](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Woot%22) | data API |
 | [Workday](workday.md) | [Search 3](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Workday%22) | data API |
 | [XP](xp.md) | [Search 3](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22XP%22) | data API |
-| [Yelp](yelp.md) | [Search 3](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Yelp%22) | data API |
+| [Yelp](yelp.md) | [Search 3](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Yelp%22) · [1 quota-eligible](../browse/free-quota.md#quota-yelp) | data API |
 | [Zara](zara.md) | [Search 3](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Zara%22) | data API |
 | [Zenodo](zenodo.md) | [Search 3](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Zenodo%22) | data API |
 | [カーセンサー](other.md) | [Search 3](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22%E3%82%AB%E3%83%BC%E3%82%BB%E3%83%B3%E3%82%B5%E3%83%BC%22) | data API |
@@ -1053,7 +1053,7 @@
 | [Azerty.nl storefront](azerty-nl-storefront.md) | [Search 1](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Azerty.nl%20storefront%22) | data API |
 | [Baidu Hot Search](baidu-hot-search.md) | [Search 1](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Baidu%20Hot%20Search%22) | data API |
 | [Barnes & Noble](barnes-noble.md) | [Search 1](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Barnes%20%26%20Noble%22) | data API |
-| [Bing Maps](bing-maps.md) | [Search 1](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Bing%20Maps%22) | data API |
+| [Bing Maps](bing-maps.md) | [Search 1](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Bing%20Maps%22) · [1 quota-eligible](../browse/free-quota.md#quota-bing-maps) | data API |
 | [Booking.com](booking-com.md) | [Search 1](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Booking.com%22) | data API |
 | [BOSS Zhipin](boss-zhipin.md) | [Search 1](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22BOSS%20Zhipin%22) | data API |
 | [Built In](built-in.md) | [Search 1](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Built%20In%22) | data API |

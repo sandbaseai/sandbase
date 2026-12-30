@@ -1136,6 +1136,8 @@ def write_platform_pages(records: dict[str, dict], generated_at: str) -> int:
             lines += ["", "Back to [all platforms](README.md).", ""]
         (base / f"{stems[vendor]}.md").write_text("\n".join(lines))
         count = f"[Search {len(recs)}]({search})" if searchable else str(len(recs))
+        if eligible:
+            count += f" · [{eligible} quota-eligible](../browse/free-quota.md#quota-{stems[vendor]})"
         index.append(f"| [{md_escape(vendor)}]({stems[vendor]}.md) | {count} | {', '.join(types)} |")
     (base / "README.md").write_text("\n".join(index) + "\n")
     return len(groups)

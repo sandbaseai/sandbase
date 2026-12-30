@@ -683,6 +683,7 @@ class BrowseIndexTest(unittest.TestCase):
         self.assertNotIn("sort=call", browser_links("audio", rows[1:]))
 
     def test_shared_quota_directory_matches_catalog(self):
+        from collections import Counter
         from build_catalog import md_escape, platform_stems, quota_directory
         index = json.loads((ROOT / "catalog/index.json").read_text(encoding="utf-8"))
         models = index["models"]
@@ -694,6 +695,12 @@ class BrowseIndexTest(unittest.TestCase):
         self.assertIn(f"{index['free_quota']['daily_calls_per_org']} free calls per day", text)
         expected = [row for row in models if row["type"] == "api" and row["price"].get("free_quota") is True]
         self.assertCountEqual(re.findall(r"\[`([^`]+)`\]\(\.\./models/", text), [r["name"] for r in expected])
+        directory = (ROOT / "docs/platforms/README.md").read_text(encoding="utf-8")
+        eligible = Counter(vendors[row.get("vendor") or "Other"] for row in expected)
+        self.assertEqual(directory.count("quota-eligible]"), len(eligible))
+        for stem, count in eligible.items():
+            line = next(line for line in directory.splitlines() if f"]({stem}.md)" in line)
+            self.assertIn(f"[{count} quota-eligible](../browse/free-quota.md#quota-{stem})", line)
         for row in expected:
             name = row["name"]
             self.assertIn(f"](../models/{stems[name]}.md)", text)
