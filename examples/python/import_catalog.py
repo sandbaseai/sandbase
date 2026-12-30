@@ -364,6 +364,41 @@ def comparable_price(row):
     return price
 
 
+def valid_rate(value):
+    return type(value) in (int, float) and value >= 0 and math.isfinite(value)
+
+
+def token_price_detail(price):
+    rates = price["usd_per_million_tokens"]
+    if not isinstance(rates, dict) or not all(map(valid_rate, rates.values())):
+        return None
+    if rates.keys() == {"input"} and "text_tiers" not in price:
+        return f"${rates['input']} per 1M input tokens"
+    if rates.keys() != {"input", "output"}:
+        return None
+    base = f"${rates['input']} input / ${rates['output']} output per 1M tokens"
+    if "text_tiers" not in price:
+        return base
+    tiers = price["text_tiers"]
+    if not isinstance(tiers, list) or not tiers:
+        return None
+    lines = [base]
+    previous = -1
+    for tier in tiers:
+        if not isinstance(tier, list) or len(tier) != 3 or not all(map(valid_rate, tier)):
+            return None
+        start, incoming, outgoing = tier
+        if type(start) is not int or start <= previous:
+            return None
+        if previous == -1:
+            if tier != [0, rates["input"], rates["output"]]:
+                return None
+        else:
+            lines.append(f"    From {start:,} input tokens: ${incoming} input / ${outgoing} output per 1M tokens")
+        previous = start
+    return "\n".join(lines)
+
+
 def search_detail(row):
     if is_upcoming(row):
         return "Coming soon (not callable)"
@@ -371,16 +406,25 @@ def search_detail(row):
     detail = json.dumps(price)
     # Only abbreviate known shapes. Keep extra pricing rules visible.
     keys = price.keys() - {"model"}
-    if keys == {"usd_from", "usd_to"}:
+    model = price.get("model")
+    if (model in ("per_call", "free") and keys in ({"usd_per_call"}, {"usd_per_call", "free_quota"})
+            and valid_rate(price["usd_per_call"]) and type(price.get("free_quota", False)) is bool):
+        detail = f"${price['usd_per_call']} per call"
+        if price.get("free_quota"):
+            detail += " | Shared free quota, overage may be billed"
+    elif model == "per_token" and keys in ({"usd_per_million_tokens"}, {"usd_per_million_tokens", "text_tiers"}):
+        detail = token_price_detail(price) or detail
+    elif keys == {"usd_from", "usd_to"}:
         low, high = price["usd_from"], price["usd_to"]
-        if all(type(v) in (float, int) and math.isfinite(v) for v in (low, high)) and 0 <= low <= high:
+        if valid_rate(low) and valid_rate(high) and low <= high:
             detail = f"Example ${low}" if low == high else f"Examples ${low}–${high} (not a cap)"
     elif keys == {"usd_reference"}:
         value = price["usd_reference"]
-        if type(value) in (float, int) and math.isfinite(value) and value >= 0:
-            detail = f"Estimate ${value}"
+        if valid_rate(value):
+            method = "Formula" if model == "formula" else "Usage-based" if model == "usage_based" else ""
+            detail = (method + " | " if method else "") + f"Estimate ${value}"
     required = row.get("required_inputs")
-    if (row.get("type") in ("image", "audio", "video") and isinstance(required, list)
+    if (row.get("type") in ("api", "image", "audio", "video") and isinstance(required, list)
             and required and all(isinstance(key, str) and key for key in required)):
         detail += " | Required: " + ", ".join(json.dumps(key, ensure_ascii=False)[1:-1] for key in required)
     return detail
@@ -390,7 +434,7 @@ def unit_price(row, unit):
     price = comparable_price(row)
     tokens = price.get("usd_per_million_tokens") or {}
     value = price.get("usd_per_call") if unit == "call" else tokens.get(unit)
-    if type(value) in (int, float) and 0 <= value and math.isfinite(value):
+    if valid_rate(value):
         return value
     return None
 
@@ -1324,11 +1368,12 @@ def main():
     reference = next((r for r in visible if not is_upcoming(r)
                       and comparable_price(r).get("usd_reference") is not None), None)
     if reference:
-        print("usd_reference is an estimate. Actual costs vary with usage. "
-              f"Check the pricing rules with --show {reference['name']}.", file=sys.stderr)
+        print("usd_reference is an estimate. "
+              f"Check the billing rules with --show {reference['name']}.", file=sys.stderr)
+    width = min(40, max((len(r["name"]) for r in visible), default=0))
     for r in visible:
         detail = search_detail(r)
-        print(f"  {r['name']:<60} {r['type']:<6} {detail}")
+        print(f"  {r['name']:<{width}} {r['type']:<6} {detail}")
 
 
 if __name__ == "__main__":

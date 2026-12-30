@@ -714,6 +714,31 @@ class CatalogSearchTest(unittest.TestCase):
             self.assertEqual(record["price"], row["price"])
             self.assertNotIn("required_inputs", record)
 
+    def test_terminal_pricing_preserves_billing_rules_and_json(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        row = data["models"][0]
+        rates = {"model": "per_token", "usd_per_million_tokens": {"input": 1, "output": 3}}
+        for price, expected in [
+            ({"model": "formula", "usd_reference": 0.01}, "Formula | Estimate $0.01"),
+            ({"model": "usage_based", "usd_reference": 0.1}, "Usage-based | Estimate $0.1"),
+            ({"model": "per_call", "usd_per_call": 0.02, "free_quota": True}, "$0.02 per call | Shared free quota"),
+            ({"model": "per_call", "usd_per_call": 0}, "$0 per call"),
+            ({"model": "per_call", "usd_per_call": False}, '"usd_per_call": false'),
+            ({"model": "per_call", "usd_per_call": 1, "extra": 3}, '"extra": 3'),
+            (dict(rates, text_tiers=[[0, 1, 3], [32000, 2, 5]]), "From 32,000 input tokens: $2 input / $5 output per 1M tokens"),
+            (dict(rates, text_tiers=[[0, 1, 3], [0, 2, 5]]), '"text_tiers":'),
+            (dict(rates, usd_per_million_tokens={"input": 0.2}), "$0.2 per 1M input tokens"),
+        ]:
+            row.update(price=price, required_inputs=["query"])
+            path.write_text(json.dumps(data))
+            result = self.invoke("--search", "demo/tool")
+            self.assertIn(expected, result.stdout)
+            self.assertIn("Required: query", result.stdout)
+            self.assertNotIn(" " * 50, result.stdout)
+            page = json.loads(self.invoke("--search", "demo/tool", "--json").stdout)
+            self.assertEqual(page["models"][0]["price"], price)
+
     def test_chinese_family_tasks_without_spaces(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())
