@@ -920,6 +920,18 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertEqual(describe({"type": "object", "anyOf": [{"required": ["url"]}]}), "object")
         self.assertEqual(describe({"type": ["number", "string"]}), "number | string")
 
+    def test_media_source_hints_are_scoped(self):
+        import runpy
+        hint = runpy.run_path(str(self.script))["media_hint"]
+        for key, label in (("model_url", "3D model"), ("imgUrl", "Image"), ("base64_image", "Image"),
+                           ("mask", "Mask"), ("upload_audio_id", "Audio")):
+            self.assertEqual(hint(key, {"description": "File rules."}), label + " input: File rules.")
+        field = {"description": "Direct link."}
+        self.assertEqual(hint("url", field, "google/lens"), "Image input: Direct link.")
+        self.assertEqual(hint("url", field, "alibaba-com/image-search"), "")
+        self.assertEqual(hint("input_url", field, "sandbase/audio-to-midi"), "Audio input: Direct link.")
+        self.assertEqual(hint("input_url", field, "example/search"), "")
+
     def test_required_inputs_and_missing_schema(self):
         record = self.script.parents[2] / "missing.json"
         record.write_text(json.dumps({"name": "exa/search", "input_schema": {

@@ -612,7 +612,14 @@ def shared_filters(link, parser, *, single=False):
 MEDIA_OPTIONS = {"duration", "resolution", "aspect_ratio", "quality", "texture_resolution", "generate_audio", "generate_audio_switch", "output_format", "image_number", "num_images", "dynamic_range"}
 
 
-def media_hint(key, field):
+MEDIA_FIELDS = {
+    "model_url": "3D model", "imgUrl": "Image", "base64_image": "Image", "voice_url": "Voice",
+    "upload_audio_id": "Audio", "mask": "Mask", "img_pos": "Image position",
+    "mask_start_seconds": "Start time", "mask_end_seconds": "End time",
+}
+
+
+def media_hint(key, field, name=""):
     if key in MEDIA_OPTIONS:
         parts = []
         value = field.get("default")
@@ -623,10 +630,15 @@ def media_hint(key, field):
             parts.append(" ".join(description.split()))
         return " · ".join(parts)
     match = re.fullmatch(r"^(?:(?:first|end|reference|input|human|garment|texture|style|ref|front|back|left|right|top|bottom|left_front|right_front)_)?(audio|image|video)(?:s|_urls?|_references)?$", key)
-    if match and isinstance(field.get("description"), str):
+    label = match.group(1).title() if match else MEDIA_FIELDS.get(key)
+    if key == "url" and name in {"google/lens", "yandex/reverse-image"}:
+        label = "Image"
+    if key == "input_url" and name == "sandbase/audio-to-midi":
+        label = "Audio"
+    if label and isinstance(field.get("description"), str):
         description = " ".join(field["description"].split())
         if description and description.isprintable():
-            return f"{match.group(1).title()} input: {description}"
+            return f"{label} input: {description}"
     return ""
 
 
@@ -1013,13 +1025,13 @@ def main():
                 if field.get("type") == "object" and choices and all(option.get("required") for option in choices):
                     line += " · Requires one of " + " / ".join(" + ".join(option["required"]) for option in choices)
                 print(" · ".join([line, *input_limits(field, 12 if key in MEDIA_OPTIONS else 6)]))
-                hint = media_hint(key, field)
+                hint = media_hint(key, field, model["name"])
                 if hint:
                     print("    " + hint)
         for key, field in props.items():
             if key in required:
                 continue
-            hint = media_hint(key, field)
+            hint = media_hint(key, field, model["name"])
             if hint or key in MEDIA_OPTIONS or any(rule in field for rule in ("exclusiveMinimum", "exclusiveMaximum", "multipleOf")):
                 label = "Additional" if hint else "Optional"
                 print(" · ".join([f"{label} {key}", input_type(field), *input_limits(field, 12 if key in MEDIA_OPTIONS else 6)]))
