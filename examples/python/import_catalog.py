@@ -612,6 +612,14 @@ def shared_filters(link, parser, *, single=False):
 MEDIA_OPTIONS = {"duration", "resolution", "aspect_ratio", "quality", "texture_resolution", "generate_audio", "generate_audio_switch", "output_format", "image_number", "num_images", "dynamic_range"}
 
 
+TRAVEL_ROUTES = {
+    "google-flights/search": "Airport or location codes, e.g. CDG to AUS",
+    "naver/flights": "IATA airport or city codes, e.g. ICN to NRT",
+    "skyscanner/flights": "Skyscanner place IDs, e.g. 95673577 to 95565041",
+    "omio/search": "Omio place IDs, e.g. 376217 to 376946",
+}
+
+
 MEDIA_FIELDS = {
     "model_url": "3D model", "imgUrl": "Image", "base64_image": "Image", "voice_url": "Voice",
     "upload_audio_id": "Audio", "mask": "Mask", "img_pos": "Image position",
@@ -1010,6 +1018,11 @@ def main():
             print("parameters:", ", ".join(f"{k}{'*' if k in required else ''}" for k in props))
         else:
             print("parameters: No parameter list in this snapshot. Check the endpoint documentation before calling it.")
+        route = TRAVEL_ROUTES.get(model["name"])
+        if route and {"departure_id", "arrival_id", "outbound_date"} <= props.keys():
+            print(f"departure_id / arrival_id: {route}. Use a future outbound_date (YYYY-MM-DD).")
+            if {"type", "return_date"} <= props.keys():
+                print('For one way, set type to "2". The default round trip requires return_date.')
         if model["name"] == "alibaba-com/image-search" and {"image_url", "url"} <= props.keys():
             print("Send exactly one: image_url (public JPG or PNG up to 5 MB) or url (Alibaba.com product link).")
         if required:

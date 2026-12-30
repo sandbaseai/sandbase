@@ -920,6 +920,25 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertEqual(describe({"type": "object", "anyOf": [{"required": ["url"]}]}), "object")
         self.assertEqual(describe({"type": ["number", "string"]}), "number | string")
 
+    def test_trip_input_guidance(self):
+        root = self.script.parents[2]
+        path = root / "catalog/index.json"
+        data = json.loads(path.read_text())
+        for name, example, round_trip in (("google-flights/search", "CDG", True), ("naver/flights", "ICN", True),
+                                          ("skyscanner/flights", "95673577", False), ("omio/search", "376217", False)):
+            data["models"][1]["name"] = name
+            path.write_text(json.dumps(data))
+            fields = ["departure_id", "arrival_id", "outbound_date", "return_date"]
+            if round_trip:
+                fields.append("type")
+            record = {"name": name, "input_schema": {"properties": dict.fromkeys(fields, {})}}
+            (root / "missing.json").write_text(json.dumps(record))
+            output = self.invoke("--show", name).stdout
+            self.assertIn(example, output)
+            self.assertIn("YYYY-MM-DD", output)
+            self.assertEqual('set type to "2"' in output, round_trip)
+            self.assertEqual(json.loads(self.invoke("--show", name, "--json").stdout), record)
+
     def test_media_source_hints_are_scoped(self):
         import runpy
         hint = runpy.run_path(str(self.script))["media_hint"]
