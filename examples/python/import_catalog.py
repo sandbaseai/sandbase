@@ -1236,6 +1236,9 @@ def main():
                     rows = owned
         phrase = " ".join(terms)
 
+        data_key = "-".join(terms)
+        data_label = data_key.replace("-", " ") if data_key in DATA_QUERIES.values() else ""
+        primary = {data_label, data_label + "s", data_label + " search", "latest " + data_label + "s"}
         by_tool = TOOL_NAME.fullmatch(query)
         match_exa = "exa" in words
 
@@ -1297,6 +1300,13 @@ def main():
                 return 1
             matches = all(word in MEDIA_CATEGORIES or word in text or term in text or term.replace("-", " ") in text
                           for word, term in zip(words, terms))
+            if data_label and row["type"] == "api" and (matches or query in text or phrase in text):
+                # Rank the endpoint itself above provider names and incidental description matches.
+                label = title.removeprefix(row["vendor"].casefold() + " ").replace("-", " ")
+                endpoint = name.rsplit("/", 1)[-1].replace("-", " ")
+                if label in primary or endpoint in primary:
+                    return 1
+                return 2 if data_label in label or data_label in endpoint else 3
             if matches and any(term in tags for term in terms):
                 return 1
             if query in text or phrase in text:

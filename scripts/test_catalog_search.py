@@ -700,6 +700,16 @@ class CatalogSearchTest(unittest.TestCase):
             self.assertNotIn("demo/tool", result.stdout, query)
         self.assertNotIn("exa/search", self.invoke("--type", "image", "--search", "天气预报").stdout)
 
+    def test_data_search_prioritizes_endpoint_over_incidental_weather_tags(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        data["models"][0].update(name="other/archive", tags=["weather"], description="Weather forecast archive")
+        data["models"][1].update(name="demo/forecast", vendor="Demo", display_name="Demo Weather Forecast")
+        path.write_text(json.dumps(data))
+        for phrase in ("天气预报", "weather forecast"):
+            page = json.loads(self.invoke("--search", phrase, "--json").stdout)
+            self.assertEqual([row["name"] for row in page["models"]], ["demo/forecast", "other/archive"])
+
     def test_web_search_phrases_respect_type_filter(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())
