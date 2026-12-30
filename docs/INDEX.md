@@ -4,7 +4,11 @@
 
 Search by task or browse a range of IDs for parameters, prices and code examples.
 
-[Search models and APIs](https://sandbaseai.github.io/cli/catalog/) · [Data APIs with a shared allowance](browse/free-quota.md) · [Browse by platform](platforms/README.md) · [Search offline](guides/offline-catalog.md) · [Check live pricing with the CLI](https://sandbaseai.github.io/cli/#inspect)
+[Search models and APIs](https://sandbaseai.github.io/cli/catalog/) · [Check live pricing with the CLI](https://sandbaseai.github.io/cli/#inspect)
+
+[搜索模型与 API](https://sandbaseai.github.io/cli/zh/catalog/) · [查看实时价格与参数](https://sandbaseai.github.io/cli/zh/#inspect)
+
+[Browse by platform](platforms/README.md) · [Search offline](guides/offline-catalog.md) · [Data APIs with a shared allowance](browse/free-quota.md)
 
 [Compare text costs](https://sandbaseai.github.io/cli/text-cost/?input=1000&output=200#compare&catalog=2026-12-30T12%3A32%3A20Z) · [比较文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?input=1000&output=200#compare&catalog=2026-12-30T12%3A32%3A20Z) · 1,000 input + 200 output tokens per request. Edit both counts in the calculator.
 

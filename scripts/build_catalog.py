@@ -1722,9 +1722,11 @@ def write_browse_index(index: dict, model_paths: dict, priced_models) -> None:
         f"{len(index['models'])} capabilities · generated {index['generated_at']}", "",
         "Search by task or browse a range of IDs for parameters, prices and code examples.", "",
         "[Search models and APIs](https://sandbaseai.github.io/cli/catalog/) · "
-        "[Data APIs with a shared allowance](browse/free-quota.md) · "
-        "[Browse by platform](platforms/README.md) · [Search offline](guides/offline-catalog.md) · "
         "[Check live pricing with the CLI](https://sandbaseai.github.io/cli/#inspect)", "",
+        "[搜索模型与 API](https://sandbaseai.github.io/cli/zh/catalog/) · "
+        "[查看实时价格与参数](https://sandbaseai.github.io/cli/zh/#inspect)", "",
+        "[Browse by platform](platforms/README.md) · [Search offline](guides/offline-catalog.md) · "
+        "[Data APIs with a shared allowance](browse/free-quota.md)", "",
     ]
     filters = capability_links(by_type.get("llm", []))
     estimates = {}
