@@ -730,7 +730,7 @@ class CatalogSearchTest(unittest.TestCase):
         data = json.loads(path.read_text())
         data["models"][1]["tags"] = ["web-search"]
         path.write_text(json.dumps(data))
-        for query in ("搜网页", "搜索网页", "联网搜索", "搜网页 Example", "网页搜索接口",
+        for query in ("Web search", "Web search API", "搜网页", "搜索网页", "联网搜索", "搜网页 Example", "网页搜索接口",
                       "网络搜索 API", "联网搜索API", "Exa 搜索", "Exa Search API", "Exa联网搜索接口"):
             result = self.invoke("--search", query)
             self.assertIn("exa/search", result.stdout, query)
@@ -851,7 +851,7 @@ class CatalogSearchTest(unittest.TestCase):
         for row, name in zip(data["models"], ("google/lens", "douyin/search/image-search")):
             row.update(name=name, type="api", tags=[], description="visual search")
         path.write_text(json.dumps(data))
-        for query in ("以图搜图", "反向搜图", "reverse image search", "visual search"):
+        for query in ("以图搜图", "反向搜图", "reverse image search", "visual search", "Search by image"):
             result = self.invoke("--search", query)
             self.assertIn("google/lens", result.stdout)
             self.assertNotIn("douyin/search/image-search", result.stdout)

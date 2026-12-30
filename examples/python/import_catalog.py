@@ -58,7 +58,11 @@ PLATFORMS = {
 
 PLATFORM_ALIASES = {**PLATFORMS, "谷歌": "google", "必应": "bing", "亚马逊": "amazon", "谷歌地图": "google maps"}
 
-IMAGE_LOOKUPS = {"bing/reverse-image", "google/lens", "alibaba-com/image-search", "channel3/image-search"}
+IMAGE_LOOKUPS = {
+    "bing/reverse-image", "google/lens", "alibaba-com/image-search", "channel3/image-search",
+    "1688/search/by-image", "1688/search/cross-border-by-image", "channel3-catalog/products-search-by-image",
+    "google/reverse-image", "pinterest/image-search", "yandex/reverse-image",
+}
 LLM_CAPABILITIES = {
     "reasoning model": "reasoning", "reasoning models": "reasoning",
     "vision model": "vision", "vision models": "vision",
@@ -158,7 +162,7 @@ TASK_ALIASES = {
     "反向图片搜索": "reverse-image-search",
     "识图搜索": "reverse-image-search",
     "reverse image search": "reverse-image-search",
-    "visual search": "reverse-image-search",
+    "visual search": "reverse-image-search", "search by image": "reverse-image-search",
 
     "聊天": "chat", "对话": "chat", "聊天模型": "chat", "对话模型": "chat",
     "网页搜索": "web-search", "网络搜索": "web-search",
@@ -1052,7 +1056,7 @@ def main():
         words = []
     elif re.fullmatch(r"exa *(?:search *(?:apis?|接口)|(?:网页|网络|联网)?搜索 *(?:apis?|接口)?)", phrase):
         words = ["exa/search"]
-    elif re.fullmatch(r"(?:网页|网络|联网)搜索 *(?:apis?|接口)", phrase):
+    elif re.fullmatch(r"(?:web search(?: apis?)?|(?:网页|网络|联网)搜索 *(?:apis?|接口))", phrase):
         words = ["网页搜索"]
     elif (data_task := re.sub(r" *(?:apis?|接口)$", "", phrase)) in DATA_QUERIES:
         words = [data_task]
