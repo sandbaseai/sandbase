@@ -99,7 +99,17 @@ FAMILIES = {
     "万相": "alibaba/wan/", "通义万相": "alibaba/wan/",
     "千问": "alibaba/qwen", "通义千问": "alibaba/qwen"
 }
+DATA_QUERIES = {
+    "月相": "moon-phase", "月相查询": "moon-phase",
+    "日出日落": "sun-moon-day", "日出时间": "sun-moon-day",
+    "日落时间": "sun-moon-day", "地震": "earthquake",
+    "地震查询": "earthquake", "空气质量": "air-quality",
+    "空气质量指数": "air-quality", "天气预报": "weather-forecast",
+    "汇率": "exchange-rate", "汇率查询": "exchange-rate",
+    "货币换算": "convert-currency",
+}
 TASK_ALIASES = {
+    **DATA_QUERIES,
     **FAMILIES,
     **MEDIA_CATEGORIES,
     **dict.fromkeys(UPSCALE_TYPES, "upscaling"),
@@ -233,6 +243,7 @@ OUTPUT_TYPES = {"virtual-try-on": "image", "image-segmentation": "image",
                 "image-to-video": "video", "remove-background": "image"}
 
 TASK_TYPES = {
+    **dict.fromkeys(DATA_QUERIES, "api"),
     **MEDIA_CATEGORIES,
     **dict.fromkeys(EMBEDDING_TASKS, "embedding"),
     **dict.fromkeys(LLM_CAPABILITIES, "llm"),
@@ -1037,6 +1048,8 @@ def main():
         words = ["exa/search"]
     elif re.fullmatch(r"(?:网页|网络|联网)搜索 *(?:apis?|接口)", phrase):
         words = ["网页搜索"]
+    elif (data_task := re.sub(r" *(?:apis?|接口)$", "", phrase)) in DATA_QUERIES:
+        words = [data_task]
     allowance = (re.fullmatch(r"free (data|search|web search) apis?", phrase)
                  or re.fullmatch(r"免费 *(数据|搜索|网页搜索) *(?:apis?|接口)", phrase))
     if allowance:

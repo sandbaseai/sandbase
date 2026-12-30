@@ -687,6 +687,19 @@ class CatalogSearchTest(unittest.TestCase):
             self.assertIn("demo/tool", self.invoke("--search", term).stdout)
         self.assertNotIn("exa/search", self.invoke("--type", "api", "--search", "文生图").stdout)
 
+    def test_chinese_data_queries_are_scoped_to_apis(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        data["models"][0]["type"] = "image"
+        for row in data["models"]:
+            row["description"] = "Air quality, weather forecast, exchange rates, earthquakes and moon phases"
+        path.write_text(json.dumps(data))
+        for query in ("空气质量 接口", "天气预报API", "汇率查询", "地震", "月相 API"):
+            result = self.invoke("--search", query)
+            self.assertIn("exa/search", result.stdout, query)
+            self.assertNotIn("demo/tool", result.stdout, query)
+        self.assertNotIn("exa/search", self.invoke("--type", "image", "--search", "天气预报").stdout)
+
     def test_web_search_phrases_respect_type_filter(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())
