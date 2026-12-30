@@ -343,6 +343,10 @@ def reconcile_quota_copy(kind: str, readme: str, pricing: dict) -> str:
     return readme
 
 
+# Never include the matched value in review files or workflow logs.
+CREDENTIAL_PATTERN = re.compile(r"(?<![a-z0-9])key-[a-f0-9]{32}(?![a-z0-9])", re.I)
+
+
 def build_record(raw: dict, review: dict) -> dict:
     name = raw["name"]
     flags: list[str] = []
@@ -436,6 +440,8 @@ def build_record(raw: dict, review: dict) -> dict:
 
     # final leak scan on everything we are about to publish
     published = json.dumps(rec, ensure_ascii=False)
+    if CREDENTIAL_PATTERN.search(published):
+        flags.append("possible credential in record")
     for m in sorted(set(x.lower() for x in MARKERS.findall(published))):
         where = [f for f in ("description", "readme", "input_schema", "output_schema", "response_schema", "examples")
                  if f in rec and MARKERS.search(json.dumps(rec[f], ensure_ascii=False)) and m in json.dumps(rec[f], ensure_ascii=False).lower()]
@@ -2030,7 +2036,7 @@ def main() -> int:
         if item["name"] in exclude or not item.get("enabled", True):
             continue
         raw = json.loads((RAW / "models" / f"{item['id']}.json").read_text())
-        if not raw.get("enabled", True):
+        if raw["name"] in exclude or not raw.get("enabled", True):
             continue
         rec = build_record(raw, review)
         if raw["type"] in ("llm", "embedding") and (item.get("context_length") or 0) > 0:
@@ -2048,7 +2054,8 @@ def main() -> int:
         for name in sorted(blocking):
             prev = ROOT / catalog_record_path(name)
             old = json.loads(prev.read_text()) if prev.exists() else None
-            if old and not MARKERS.search(json.dumps(old, ensure_ascii=False)):
+            previous = json.dumps(old, ensure_ascii=False)
+            if old and not MARKERS.search(previous) and not CREDENTIAL_PATTERN.search(previous):
                 records[name] = old
                 quarantined[name] = "kept previous version"
             else:

@@ -301,6 +301,15 @@ class RequiredInputsTest(unittest.TestCase):
         rec["examples"] = [{"input": {"url": "preferred"}}]
         self.assertEqual(sample_body(rec), {"url": "preferred"})
 
+    def test_credential_like_metadata_blocks_publication_without_logging_value(self):
+        from build_catalog import build_record
+        marker = "key-" + "a1" * 16
+        review = {"flags": {}, "dropped_outputs": 0}
+        raw = {"type": "api", "name": "demo/search", "model_card": {"readme": "Example " + marker}}
+        build_record(raw, review)
+        self.assertIn("possible credential in record", review["flags"][raw["name"]])
+        self.assertNotIn(marker, json.dumps(review))
+
     def test_bing_image_example_and_readme_stay_in_sync(self):
         from build_catalog import build_record, sample_body
         old = "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Camponotus_flavomarginatus_ant.jpg/320px-Camponotus_flavomarginatus_ant.jpg"

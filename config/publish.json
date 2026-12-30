@@ -1,6 +1,10 @@
 {
   "_comment": "Publishing policy for the public catalog. The list of private upstream markers is never stored in this repository: it is read from SANDBASE_UPSTREAM_MARKERS (JSON array) or the file named by SANDBASE_UPSTREAM_MARKERS_FILE.",
-  "exclude_models": [],
+  "_exclude_reason": "Hold these records until upstream metadata is reviewed for the push protection alerts in refresh run 52647385241.",
+  "exclude_models": [
+    "legislation-gov-uk/get-provision",
+    "legislation-gov-uk/list-changes"
+  ],
   "description_overrides": {},
   "readme_overrides": {},
   "example_url_replacements": {
