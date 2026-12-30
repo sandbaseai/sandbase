@@ -107,6 +107,12 @@ DATA_QUERIES = {
     "空气质量指数": "air-quality", "天气预报": "weather-forecast",
     "汇率": "exchange-rate", "汇率查询": "exchange-rate",
     "货币换算": "convert-currency",
+    "航班状态": "flight-status", "航班动态": "flight-status", "航班查询": "flight-status",
+    "机票查询": "google-flights/search", "机票搜索": "google-flights/search",
+    "地理编码": "geocode", "地址转经纬度": "geocode",
+    "逆地理编码": "reverse-geocode", "经纬度转地址": "reverse-geocode",
+    "邮编查询": "lookup-postal-code", "邮政编码查询": "lookup-postal-code",
+    "谷歌翻译": "google/translate", "文本翻译": "google/translate",
 }
 TASK_ALIASES = {
     **DATA_QUERIES,
@@ -1304,6 +1310,9 @@ def main():
                 # Rank the endpoint itself above provider names and incidental description matches.
                 label = title.removeprefix(row["vendor"].casefold() + " ").replace("-", " ")
                 endpoint = name.rsplit("/", 1)[-1].replace("-", " ")
+                # The Census endpoint only accepts US addresses.
+                if data_label == "geocode" and name == "geocoding-geo-census/geocode":
+                    return 2
                 if label in primary or endpoint in primary:
                     return 1
                 return 2 if data_label in label or data_label in endpoint else 3

@@ -700,6 +700,21 @@ class CatalogSearchTest(unittest.TestCase):
             self.assertNotIn("demo/tool", result.stdout, query)
         self.assertNotIn("exa/search", self.invoke("--type", "image", "--search", "天气预报").stdout)
 
+    def test_chinese_travel_queries(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        for query, endpoint in (("航班动态 API", "flight-status"), ("机票查询", "google-flights/search"),
+                                ("逆地理编码", "reverse-geocode"), ("邮编查询", "lookup-postal-code"),
+                                ("谷歌翻译", "google/translate")):
+            data["models"][0].update(name="demo/" + endpoint, type="api")
+            path.write_text(json.dumps(data))
+            self.assertIn("demo/" + endpoint, self.invoke("--search", query).stdout)
+        data["models"][0].update(name="geocoding-geo-census/geocode")
+        data["models"][1].update(name="openstreetmap/geocode")
+        path.write_text(json.dumps(data))
+        rows = json.loads(self.invoke("--search", "地址转经纬度", "--json").stdout)["models"]
+        self.assertEqual([r["name"] for r in rows], ["openstreetmap/geocode", "geocoding-geo-census/geocode"])
+
     def test_data_search_prioritizes_endpoint_over_incidental_weather_tags(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())
