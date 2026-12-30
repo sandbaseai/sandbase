@@ -12,7 +12,7 @@
 
 <p align="center">
   用一个 API Key，通过 <a href="https://www.sandbase.ai">SandBase</a> 调用 AI 模型、数据 API 和沙箱。<br>
-  <!-- counts:zh --><b>8,500+ 个模型和 API</b> · 850+ 个 AI 模型 · 7,600+ 个数据 API，来自 1,000+ 个平台<br><a href="https://sandbaseai.github.io/cli/zh/catalog/#filters=q=free+API"><b>每个组织每天 100 次免费数据 API 调用</b></a> · <b>沙箱免费</b> · <b>Agent 免费</b><!-- /counts:zh -->
+  <!-- counts:zh --><b>8,567 个模型和 API</b> · 887 个 AI 模型 · 7,680 个数据 API，来自 1,074 个平台<br><a href="https://sandbaseai.github.io/cli/zh/catalog/#filters=q=free+API"><b>每个组织每天 100 次免费数据 API 调用</b></a> · <b>沙箱免费</b> · <b>Agent 免费</b><!-- /counts:zh -->
 </p>
 
 <p align="center">
@@ -101,7 +101,7 @@ printf 'SandBase API key: ' >&2 && IFS= read -rs SANDBASE_API_KEY && printf '\n'
 
 ## 一次调用，拥有你的个人 Agent
 
-创建一个 Agent，交给它任务，拿到结果。每个 Agent 都能自己找到并调用 SandBase 上的 <!-- n:total -->8,500+<!-- /n:total --> 模型和 API，在自己的沙箱里干活。Agent 和沙箱免费，只为 Agent 用到的模型和 API 付费。
+创建一个 Agent，交给它任务，拿到结果。每个 Agent 都能在自己的沙箱里搜索目录中的 <!-- n:total -->8,567<!-- /n:total --> 个模型和 API，自主调用已上线的工具。Agent 和沙箱免费，只为 Agent 用到的模型和 API 付费。
 
 ```python
 # pip install "git+https://github.com/sandbaseai/sandbase#subdirectory=sdk/python"
@@ -126,7 +126,7 @@ Agent 可以发现 X API、读取输入 Schema 和价格，并调用它来生成
 
 | | 你的 Agent 得到什么 | 价格 |
 |---|---|---|
-| 🧰 **工具箱** | <!-- n:total -->8,500+<!-- /n:total --> 模型和 API：LLM、图像、视频、音频，以及 <!-- n:platforms -->1,000+<!-- /n:platforms --> 平台的社媒、搜索、SEO、电商、金融数据 | 按量付费 · **每天 100 次免费 API 调用** |
+| 🧰 **工具箱** | <!-- n:total -->8,567<!-- /n:total --> 模型和 API：LLM、图像、视频、音频，以及 <!-- n:platforms -->1,074<!-- /n:platforms --> 平台的社媒、搜索、SEO、电商、金融数据 | 按量付费 · **每天 100 次免费 API 调用** |
 | 📦 **工作环境** | 隔离沙箱，可以运行代码、执行命令、读写文件，兼容 E2B SDK | **免费** |
 | 🤖 **任务** | 基于 OpenAgentCore 运行时的 Session、HTTP Service、定时任务，通过 OpenAI Agents API 调用 | **免费** |
 
@@ -183,16 +183,18 @@ TypeScript 和 Go 的用法一样，见 [`sdk/typescript`](sdk/typescript) 和 [
 ## 包含哪些
 
 <!-- inside:zh -->
-| | 数量 | 包括 |
+目录快照 · 2026-12-30 UTC · 含 2 条即将上线的记录
+
+| 类别 | 数量 | 包括 |
 |---|---|---|
-| **AI 模型** | 850+ | LLM 100+、视频 300+、图像 250+、音频 150+：Alibaba, Google, Kling, ByteDance, PixVerse, Meshy, MiniMax, OpenAI 等 |
-| 社媒与内容 | 1,600+ | Douyin, TikTok, Instagram, Bilibili, Weibo, Xiaohongshu, YouTube, Pinterest, Zhihu, Kuaishou 等 |
-| 搜索、SEO 与网页数据 | 400+ | DataForSEO, Google, Ahrefs, Naver, Firecrawl, Semrush, Baidu, Brave, Wikipedia, Artificial Analysis 等 |
-| 电商、应用与点评 | 400+ | 1688, Amazon, Channel3, Alibaba.com, Google Play, JD.com, Best Buy, eBay, Epic Games Store, Etsy 等 |
-| 金融、加密与市场 | 250+ | Polymarket, FRED, Kalshi, Financial Datasets, Eastmoney, CoinGecko, Nasdaq, MarketBeat, XE, Yahoo Finance 等 |
-| 公司、人物与招聘 | 100+ | SEC EDGAR, Tendata, Glassdoor, Web3.career, Akta, Apollo, Levels.fyi, Y Combinator, Wellfound, Crunchbase 等 |
-| 出行、本地生活与天气 | 100+ | Eventbrite, Google Maps, AAA, Open-Meteo, Yellow Pages, Airbnb, Google Hotels, Google Flights, IQAir, AccuWeather 等 |
-| 更多 | 4,600+ | Particle, Cito, Crypto Market, Influencers.club, ScrapeCreators, NetEase Cloud Music, Fiscal.ai, FDA, Hongguo Short Drama, ESPN 等 |
+| **AI 模型** | 887 | LLM 134、视频 327、图像 253、音频 171、嵌入 2 · Alibaba, Google, Kling, ByteDance, PixVerse, Meshy, OpenAI, MiniMax 等 |
+| 社媒与内容 | 1,647 | Douyin, TikTok, Instagram, Bilibili, Weibo, Xiaohongshu, YouTube, Pinterest, Zhihu, Kuaishou 等 |
+| 搜索、SEO 与网页数据 | 412 | DataForSEO, Google, Ahrefs, Naver, Firecrawl, Semrush, Baidu, Brave, Wikipedia, Artificial Analysis 等 |
+| 电商、应用与点评 | 439 | 1688, Amazon, Channel3, Alibaba.com, Google Play, JD.com, Best Buy, eBay, Epic Games Store, Etsy 等 |
+| 金融、加密与市场 | 279 | Polymarket, FRED, Kalshi, Financial Datasets, Eastmoney, CoinGecko, Nasdaq, MarketBeat, XE, Yahoo Finance 等 |
+| 公司、人物与招聘 | 112 | SEC EDGAR, Tendata, Glassdoor, Web3.career, Akta, Apollo, Levels.fyi, Y Combinator, Wellfound, Crunchbase 等 |
+| 出行、本地生活与天气 | 105 | Eventbrite, Google Maps, AAA, Open-Meteo, Yellow Pages, Airbnb, Google Hotels, Google Flights, IQAir, AccuWeather 等 |
+| 更多 | 4,686 | Particle, Cito, Crypto Market, Influencers.club, ScrapeCreators, NetEase Cloud Music, Fiscal.ai, FDA, Hongguo Short Drama, ESPN 等 |
 <!-- /inside:zh -->
 
 每个模型和 API 都有一页文档，写明 schema、价格，并附四种语言的示例。完整列表见[全部模型和 API](docs/INDEX.md)，也可以[按平台浏览](docs/platforms/README.md)：[抖音](docs/platforms/douyin.md) · [小红书](docs/platforms/xiaohongshu.md) · [TikTok](docs/platforms/tiktok.md) · [Instagram](docs/platforms/instagram.md) · [YouTube](docs/platforms/youtube.md) · [微博](docs/platforms/weibo.md) · [知乎](docs/platforms/zhihu.md) · [B 站](docs/platforms/bilibili.md) · [OpenAI](docs/platforms/openai.md) · [可灵](docs/platforms/kwaivgi.md)
