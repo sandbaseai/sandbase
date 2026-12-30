@@ -920,6 +920,23 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertEqual(describe({"type": "object", "anyOf": [{"required": ["url"]}]}), "object")
         self.assertEqual(describe({"type": ["number", "string"]}), "number | string")
 
+    def test_field_filter(self):
+        props = {"min_price": {"type": "integer"}, "max_price": {"type": "integer"}, "query": {}}
+        rec = {"name": "exa/search", "input_schema": {"required": ["query"], "properties": props}}
+        (self.script.parents[2] / "missing.json").write_text(json.dumps(rec))
+        for term in ("MIN price", "min-price", "min_price"):
+            result = json.loads(self.invoke("--show", "exa/search", "--field", term, "--json").stdout)
+            self.assertEqual(result["fields"], {"min_price": props["min_price"]})
+            self.assertEqual(result["required"], ["query"])
+        matches = json.loads(self.invoke("--show", "exa/search", "--field", "price").stdout)
+        self.assertEqual(set(matches["fields"]), {"min_price", "max_price"})
+        for args in (["--field", "price"], ["--show", "exa/search", "--field", "missing-secret"],
+                     ["--show", "exa/search", "--field", "price", "--tool-name"],
+                     ["--show", "exa/search", "--field", " -_ "]):
+            failure = self.invoke(*args)
+            self.assertEqual(failure.returncode, 2)
+            self.assertNotIn("missing-secret", failure.stderr)
+
     def test_trip_input_guidance(self):
         root = self.script.parents[2]
         path = root / "catalog/index.json"

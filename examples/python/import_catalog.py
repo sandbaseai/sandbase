@@ -791,6 +791,7 @@ def main():
     ap.add_argument("--list-tasks", action="store_true", help="list grouped search keywords in Chinese and English")
     ap.add_argument("--free-only", action="store_true", help="only IDs ending in :free (check live terms before use)")
     ap.add_argument("--show", action=SingleValue, help="inspect a catalog ID, MCP tool name, GitHub model page, single-ID catalog link, single-model estimate or CLI pricing link")
+    ap.add_argument("--field", action=SingleValue, help="with --show, print matching input fields as JSON (partial names allowed)")
     output = ap.add_mutually_exclusive_group()
     output.add_argument("--tool-name", action="store_true", help="print only the unambiguous MCP tool name for --show")
     output.add_argument("--json", action="store_true", help="print matching summaries as JSON (hint and suggested_ids on no matches), or the full record including input_schema with --show")
@@ -804,6 +805,7 @@ def main():
         output_hint = "Choose one output flag with --show exa/search. Use --json or --tool-name without a value."
         hints = {
             "--show": "Provide a model ID, for example --show exa/search.",
+            "--field": "Provide a field name, for example --show exa/search --field query.",
             "--search": 'Provide keywords, for example --search "web search".',
             "--type": "Provide a catalog type, for example --type api.",
             "--limit": "Use a positive whole number, for example --limit 5.",
@@ -816,6 +818,13 @@ def main():
         ap.error(hints.get(exc.argument_name, "Invalid arguments.") + " See --help.")
     if unknown:
         ap.error("Unknown argument. Quote multi-word searches and spell out options. Only --remote reads from GitHub. See --help.")
+
+    if a.field is not None:
+        if a.show is None or a.tool_name:
+            ap.error("Use --field with --show and without --tool-name.")
+        needle = re.sub(r"[\s_-]+", "", a.field.casefold())
+        if not needle:
+            ap.error("Provide a field name, for example --show exa/search --field query.")
 
     if a.type is not None and a.type not in CATALOG_TYPES:
         ap.error("Choose --type from the supported values. Catalog types: " + ", ".join(CATALOG_TYPES) + ".")
@@ -997,6 +1006,15 @@ def main():
             print(tool)
             return
         rec = read_catalog(model["record"], a.remote, ap)
+        if a.field is not None:
+            schema = rec.get("input_schema") or {}
+            fields = {key: value for key, value in (schema.get("properties") or {}).items()
+                      if needle in re.sub(r"[\s_-]+", "", key.casefold())}
+            if not fields:
+                ap.error("No matching input fields. Remove --field to inspect the full record.")
+            print(json.dumps({"name": model["name"], "coming_soon": is_upcoming(rec) or is_upcoming(model),
+                              "required": schema.get("required") or [], "fields": fields}, indent=2, ensure_ascii=False))
+            return
         if a.json:
             print(json.dumps(rec, indent=2, ensure_ascii=False))
             return
@@ -1018,6 +1036,8 @@ def main():
             print("parameters:", ", ".join(f"{k}{'*' if k in required else ''}" for k in props))
         else:
             print("parameters: No parameter list in this snapshot. Check the endpoint documentation before calling it.")
+        if len(props) >= 12:
+            print("Add --field NAME to show matching field definitions as JSON. Partial names work.")
         route = TRAVEL_ROUTES.get(model["name"])
         if route and {"departure_id", "arrival_id", "outbound_date"} <= props.keys():
             print(f"departure_id / arrival_id: {route}. Use a future outbound_date (YYYY-MM-DD).")
