@@ -56,6 +56,7 @@ jobs:
             /README.md
             /README.zh-CN.md
             /catalog/models/exa/search.json
+            /catalog/models/visor/listings-search.json
             /docs/models/exa/search.md
             /examples/python/
             /catalog/index.json
@@ -84,6 +85,21 @@ jobs:
           if ($LASTEXITCODE -or $details -cnotcontains 'Required inputs: query') { throw 'Unexpected Exa Search inputs' }
           $pasted = py -3 examples/python/import_catalog.py --show 'sandbase.cmd inspect exa/search'
           if ($LASTEXITCODE -or ($pasted -join "`n") -cne ($details -join "`n")) { throw 'Pasted Windows command changed Exa details' }
+      - name: Verify filtered commands copied from the catalog in PowerShell
+        shell: pwsh
+        run: |
+          $single = py -3 examples/python/import_catalog.py --show visor/listings-search --field maxprice --json
+          if ($LASTEXITCODE) { throw 'Single field lookup failed' }
+          $result = $single | ConvertFrom-Json
+          if (($result.fields.PSObject.Properties.Name -join ',') -cne 'max_price') { throw 'Expected only max_price' }
+          $multiple = py -3 examples/python/import_catalog.py --show visor/listings-search --field price --json
+          if ($LASTEXITCODE) { throw 'Partial field lookup failed' }
+          $result = $multiple | ConvertFrom-Json
+          if (($result.fields.PSObject.Properties.Name -join ',') -cne 'max_price,min_price,price_basis') {
+            throw 'Unexpected price fields'
+          }
+          $pasted = py -3 examples/python/import_catalog.py --show 'py -3 examples/python/import_catalog.py --show visor/listings-search --field price --json'
+          if ($LASTEXITCODE -or (Compare-Object $multiple $pasted -SyncWindow 0)) { throw 'Pasted field lookup changed' }
       - name: Compare the offline lookup with the catalog link from the CLI site
         shell: pwsh
         env:
