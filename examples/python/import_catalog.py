@@ -47,7 +47,7 @@ API_TASKS = {
     "粉丝": ["follower", "fans"],
     "用户作品": ["user post", "user videos"]
 }
-QUOTA_TERMS = ("免费api", "免费接口", "免费额度")
+QUOTA_TERMS = ("免费api", "免费接口", "免费额度", "免费配额", "免费额度api", "免费配额api", "免费api额度", "免费api配额")
 PLATFORMS = {
     "今日头条": "toutiao", "头条": "toutiao", "皮皮虾": "pipixia", "西瓜视频": "xigua",
     "苹果商店": "app store", "苹果应用商店": "app store", "谷歌应用商店": "google play",
@@ -1063,6 +1063,8 @@ def main():
         words = ["free", "api"] + ([] if task == "data" else task.split())
     # A shared API allowance is independent of :free model IDs.
     quota_api = False
+    # Normalize whole allowance phrases without consuming vendor or task terms.
+    words = re.sub(r"(^| )(?:free (?:apis? (?:quota|allowance)|(?:quota|allowance)(?: apis?)?)|免费 *(?:(?:apis?|接口) *(?:额度|配额)|(?:额度|配额)(?: *(?:apis?|接口))?))(?= |$)", r"\1免费额度", " ".join(words), count=1).split()
     # Allow a task directly after the quota phrase, e.g. 抖音免费接口评论.
     if len(words) == 1 and "免费" in words[0]:
         for task in API_TASKS:
