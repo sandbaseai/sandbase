@@ -13,9 +13,10 @@ Call 1 Omio endpoints through SandBase with one API key: no separate account, on
 The curl command below sends a live request and may incur charges.
 
 ```bash
+outbound=$(date -ud '+14 days' +%F 2>/dev/null || date -u -v+14d +%F) &&
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "omio/search", "departure_id": "376217", "arrival_id": "376946", "outbound_date": "2027-02-10"}'
+  -d '{"model": "omio/search", "departure_id": "376217", "arrival_id": "376946", "outbound_date": "'"$outbound"'"}'
 ```
 
 Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).

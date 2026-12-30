@@ -220,6 +220,22 @@ class ModelPathTests(unittest.TestCase):
 
 
 class RequiredInputsTest(unittest.TestCase):
+    def test_one_way_travel_dates(self):
+        from build_catalog import TRAVEL_SEARCHES, sample_body, snippets_run, travel_date
+
+        for name in TRAVEL_SEARCHES:
+            rec = json.loads((ROOT / "catalog/models" / (name + ".json")).read_text())
+            body = {"model": name, **sample_body(rec)}
+            if name in {"google-flights/search", "naver/flights"}:
+                self.assertEqual(body["type"], "2")
+            day = travel_date(body)
+            self.assertTrue(day, name)
+            text = "\n".join(snippets_run(name, body))
+            self.assertNotIn(day, text)
+            for expression in ("$outbound", "timedelta(days=14)", "Date.now()", "AddDate(0, 0, 14)"):
+                self.assertIn(expression, text)
+            self.assertFalse(travel_date({**body, "return_date": day}))
+
     def test_weather_measurements(self):
         from unittest.mock import patch
         from build_catalog import sample_body
@@ -534,10 +550,10 @@ class BrowseIndexTest(unittest.TestCase):
                                  ("embedding", "embeddings", "input"), ("api", "run", "query")]:
             value = "user's query " * 100
             rec = {"type": kind, "name": "example/test", "examples": [{"input": {"query": value}}]}
-            endpoint, data = build_catalog.platform_request(rec)
+            endpoint, body = build_catalog.platform_body(rec)
+            args = shlex.split("\n".join(build_catalog.curl_lines(endpoint, body, platform=True)))
+            payload = json.loads(args[args.index("-d") + 1])
             self.assertEqual(endpoint, route)
-            arg, = shlex.split(data)
-            payload = json.loads(arg)
             self.assertEqual(payload["model"], rec["name"])
             self.assertTrue(payload[key])
             if kind == "api":

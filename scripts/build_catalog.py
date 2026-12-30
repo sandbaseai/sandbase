@@ -747,6 +747,12 @@ def sample_body(rec: dict) -> dict:
         body = dict(examples[0]["input"])
         return api_example(rec, body, schema) if rec.get("type") == "api" else body
     documented = documented_body(rec)
+    if rec.get("name") == "google-flights/search" and documented.get("type") == "2":
+        # The default is round trip, which also requires a return date.
+        if set(schema.get("required") or []) <= documented.keys() <= props.keys() and all(
+            usable_example(v, props[k]) for k, v in documented.items()
+        ):
+            return documented
     # The markets docs also show a response-only "active" flag. Use a bounded list request.
     if rec.get("name") == "polymarket/markets" and documented == {"limit": 1, "active": True} and "active" not in props:
         documented = {"limit": 1}
@@ -800,6 +806,37 @@ def go_example(call: str, *, decode_into_result: bool = False) -> list[str]:
     ]
 
 
+TRAVEL_SEARCHES = {"google-flights/search", "naver/flights", "skyscanner/flights", "omio/search"}
+
+
+def travel_date(body: dict) -> str:
+    if body.get("model") in TRAVEL_SEARCHES and "return_date" not in body:
+        value = body.get("outbound_date")
+        if isinstance(value, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+            return value
+    return ""
+
+
+def curl_lines(route: str, body: dict, *, platform: bool = False) -> list[str]:
+    day = travel_date(body)
+    # Preserve the quoting conventions used by the two generated page types.
+    if platform:
+        payload = shlex.quote(json.dumps(body, ensure_ascii=False))
+    else:
+        payload = json.dumps(body, ensure_ascii=False).replace("'", "'\\''")
+        payload = f"'{payload}'"
+    setup = []
+    if day:
+        setup = ["outbound=$(date -ud '+14 days' +%F 2>/dev/null || date -u -v+14d +%F) &&"]
+        payload = payload.replace(f'"outbound_date": "{day}"', '"outbound_date": "\'"$outbound"\'"')
+    return [
+        *setup,
+        f"curl https://api.sandbase.ai/v1/{route} \\",
+        "  -H \"Authorization: Bearer $SANDBASE_API_KEY\" -H 'Content-Type: application/json' \\",
+        f"  -d {payload}",
+    ]
+
+
 def snippets_run(name: str, body: dict) -> list[str]:
     body = dict(body)
     notes = []
@@ -841,18 +878,25 @@ def snippets_run(name: str, body: dict) -> list[str]:
     if name in ("akta/news-by-id", "opoint/search-by-ids"):
         notes.extend(["Replace the example numbers with actual IDs. Keep them as JSON integers without quotes.", ""])
 
-    payload = json.dumps(body, ensure_ascii=False).replace("'", "'\\''")
     py_params = repr(params)
     ts_params = json.dumps(params, ensure_ascii=False, indent=2)
     go_params = go_literal(params, 0).replace("map[string]any{", "sandbase.Params{", 1)
+    day = travel_date(body)
+    imports = []
+    if day:
+        notes.extend(["These examples search one way, 14 days from today (UTC). "
+                      "For another departure, set `outbound_date` to a future `YYYY-MM-DD` date.", ""])
+        imports = ["from datetime import datetime, timedelta, timezone"]
+        py_params = py_params.replace(f"'outbound_date': '{day}'", "'outbound_date': (datetime.now(timezone.utc) + timedelta(days=14)).date().isoformat()")
+        key = f'"outbound_date": "{day}"'
+        ts_params = ts_params.replace(key, '"outbound_date": new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10)')
+        go_params = go_params.replace(key, '"outbound_date": time.Now().UTC().AddDate(0, 0, 14).Format("2006-01-02")')
     return [
         *notes,
         "**curl**", "", "```bash",
-        "curl https://api.sandbase.ai/v1/run \\",
-        "  -H \"Authorization: Bearer $SANDBASE_API_KEY\" -H 'Content-Type: application/json' \\",
-        f"  -d '{payload}'", "```", "",
+        *curl_lines("run", body), "```", "",
         "**Python** ([sdk/python](../../sdk/python))", "", "```python",
-        "from sandbase import SandBase", "",
+        *imports, "from sandbase import SandBase", "",
         f"result = SandBase().run({name!r}, {py_params})", 'print(result["output"] if result.get("output") is not None else result.get("outputs", result))', "```", "",
         "**TypeScript / JavaScript** · [Build the SDK](../../sdk/typescript) and save as `example.mjs` in `sdk/typescript`. Run with `node example.mjs`.",
         "", "```js", 'import { SandBase } from "./dist/index.js";', "",
@@ -986,7 +1030,7 @@ def platform_stems(vendors: Iterable[str]) -> dict[str, str]:
     return result
 
 
-def platform_request(rec: dict) -> tuple[str, str]:
+def platform_body(rec: dict) -> tuple[str, dict]:
     if rec["type"] == "llm":
         route, params = "chat/completions", {"messages": [{"role": "user", "content": "Hello"}]}
     elif rec["type"] == "embedding":
@@ -994,7 +1038,7 @@ def platform_request(rec: dict) -> tuple[str, str]:
     else:
         route, params = "run", sample_body(rec)
     body = {"model": rec["name"], **{k: v for k, v in params.items() if k != "model"}}
-    return route, shlex.quote(json.dumps(body, ensure_ascii=False))
+    return route, body
 
 
 def platform_category(kind: str) -> str:
@@ -1080,15 +1124,13 @@ def write_platform_pages(records: dict[str, dict], generated_at: str) -> int:
                 lines.append(f"| [`{r['name']}`](../models/{model_file_stem(r['name'])}.md) | {md_escape(short(r.get('description', ''), 140))} | "
                              f"{price} |")
         if available:
-            route, payload = platform_request(available[0])
+            route, request = platform_body(available[0])
             example = available[0]["name"]
             preview = "https://sandbaseai.github.io/cli/catalog/#filters=q=" + quote(example, safe="")
             lines += ["", "## Quick start", "",
                       f"[Preview `{example}` and its catalog price]({preview}) without an API key or a model call.", "",
                       "The curl command below sends a live request and may incur charges.", "",
-                      "```bash", f"curl https://api.sandbase.ai/v1/{route} \\",
-                      "  -H \"Authorization: Bearer $SANDBASE_API_KEY\" -H 'Content-Type: application/json' \\",
-                      f"  -d {payload}", "```", "",
+                      "```bash", *curl_lines(route, request, platform=True), "```", "",
                       "Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).", ""]
         else:
             lines += ["", "Back to [all platforms](README.md).", ""]

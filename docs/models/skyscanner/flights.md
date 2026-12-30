@@ -18,20 +18,24 @@ Search flight itineraries, schedules, and ticket rates across travel agencies an
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
+These examples search one way, 14 days from today (UTC). For another departure, set `outbound_date` to a future `YYYY-MM-DD` date.
+
 **curl**
 
 ```bash
+outbound=$(date -ud '+14 days' +%F 2>/dev/null || date -u -v+14d +%F) &&
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "skyscanner/flights", "departure_id": "95673577", "arrival_id": "95565041", "outbound_date": "2027-02-10"}'
+  -d '{"model": "skyscanner/flights", "departure_id": "95673577", "arrival_id": "95565041", "outbound_date": "'"$outbound"'"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
 
 ```python
+from datetime import datetime, timedelta, timezone
 from sandbase import SandBase
 
-result = SandBase().run('skyscanner/flights', {'departure_id': '95673577', 'arrival_id': '95565041', 'outbound_date': '2027-02-10'})
+result = SandBase().run('skyscanner/flights', {'departure_id': '95673577', 'arrival_id': '95565041', 'outbound_date': (datetime.now(timezone.utc) + timedelta(days=14)).date().isoformat()})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -43,7 +47,7 @@ import { SandBase } from "./dist/index.js";
 const result = await new SandBase().run("skyscanner/flights", {
   "departure_id": "95673577",
   "arrival_id": "95565041",
-  "outbound_date": "2027-02-10"
+  "outbound_date": new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10)
 });
 console.log(result.output ?? result.outputs ?? result);
 ```
@@ -73,7 +77,7 @@ func main() {
 	result, err := c.Run(ctx, "skyscanner/flights", sandbase.Params{
 		"departure_id": "95673577",
 		"arrival_id": "95565041",
-		"outbound_date": "2027-02-10",
+		"outbound_date": time.Now().UTC().AddDate(0, 0, 14).Format("2006-01-02"),
 	})
 	if err != nil {
 		log.Fatal(err)
