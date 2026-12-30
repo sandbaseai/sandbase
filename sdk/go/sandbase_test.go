@@ -191,3 +191,71 @@ func TestFreeChatPaymentHint(t *testing.T) {
 		t.Fatal("expected private 402 recovery guidance")
 	}
 }
+
+func TestRunKeepsLastResultOnPollError(t *testing.T) {
+	for _, tc := range []struct {
+		status string
+		polls  int32
+	}{{"pending", 1}, {"processing", 2}} {
+		t.Run(tc.status, func(t *testing.T) {
+			var submits, polls int32
+			srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				if r.Method == http.MethodPost {
+					atomic.AddInt32(&submits, 1)
+					_, _ = w.Write([]byte(`{"id":"r1","status":"pending"}`))
+					return
+				}
+				if atomic.AddInt32(&polls, 1) < tc.polls {
+					_, _ = w.Write([]byte(`{"id":"r1","status":"processing"}`))
+					return
+				}
+				http.Error(w, "unavailable", http.StatusServiceUnavailable)
+			}))
+			defer srv.Close()
+			c := &Client{APIKey: "test", BaseURL: srv.URL, HTTPClient: srv.Client()}
+			ctx, cancel := context.WithTimeout(context.Background(), 8*time.Second)
+			defer cancel()
+			run, err := c.Run(ctx, "example", nil)
+			failure, ok := err.(*Error)
+			if !ok || failure.StatusCode != 503 || run == nil || run.ID != "r1" || run.Status != tc.status {
+				t.Fatalf("expected last result and original HTTP error, got run=%+v err=%v", run, err)
+			}
+			if atomic.LoadInt32(&submits) != 1 || atomic.LoadInt32(&polls) != tc.polls {
+				t.Fatal("unexpected retry")
+			}
+		})
+	}
+}
+
+func TestResumeAfterDisconnectedPoll(t *testing.T) {
+	var submits int32
+	var online atomic.Bool
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method == http.MethodPost {
+			atomic.AddInt32(&submits, 1)
+			_, _ = w.Write([]byte(`{"id":"r1","status":"pending"}`))
+			return
+		}
+		if !online.Load() {
+			panic(http.ErrAbortHandler)
+		}
+		if r.Method != http.MethodGet || r.URL.Path != "/v1/run/r1" {
+			http.NotFound(w, r)
+			return
+		}
+		_, _ = w.Write([]byte(`{"id":"r1","status":"completed"}`))
+	}))
+	defer srv.Close()
+	c := &Client{APIKey: "test", BaseURL: srv.URL, HTTPClient: srv.Client()}
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	run, err := c.Run(ctx, "example", nil)
+	if err == nil || run == nil || run.ID != "r1" {
+		t.Fatalf("lost submission after disconnect: run=%+v err=%v", run, err)
+	}
+	online.Store(true)
+	done, err := c.Wait(ctx, run.ID)
+	if err != nil || done == nil || done.Status != "completed" || atomic.LoadInt32(&submits) != 1 {
+		t.Fatalf("expected recovery without resubmission: run=%+v err=%v", done, err)
+	}
+}

@@ -201,13 +201,19 @@ func (c *Client) Get(ctx context.Context, id string) (*RunResult, error) {
 }
 
 // Wait polls with backoff until the run is terminal or ctx is done.
+// On a polling error it returns the last successful result, if any, alongside the error.
 func (c *Client) Wait(ctx context.Context, id string) (*RunResult, error) {
+	return c.wait(ctx, id, nil)
+}
+
+func (c *Client) wait(ctx context.Context, id string, last *RunResult) (*RunResult, error) {
 	interval := 2 * time.Second
 	for {
 		run, err := c.Get(ctx, id)
 		if err != nil {
-			return nil, err
+			return last, err
 		}
+		last = run
 		if run.Done() {
 			return run, nil
 		}
@@ -223,6 +229,7 @@ func (c *Client) Wait(ctx context.Context, id string) (*RunResult, error) {
 }
 
 // Run submits and, for async capabilities, waits. A failed run returns *Error.
+// If polling fails, resume with Wait using the returned run ID instead of submitting again.
 // Bound the total time with ctx (e.g. context.WithTimeout).
 func (c *Client) Run(ctx context.Context, model string, params Params) (*RunResult, error) {
 	run, err := c.Submit(ctx, model, params, nil)
@@ -230,7 +237,7 @@ func (c *Client) Run(ctx context.Context, model string, params Params) (*RunResu
 		return nil, err
 	}
 	if !run.Done() {
-		if run, err = c.Wait(ctx, run.ID); err != nil {
+		if run, err = c.wait(ctx, run.ID, run); err != nil {
 			return run, err
 		}
 	}

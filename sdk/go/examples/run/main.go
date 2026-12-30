@@ -9,18 +9,25 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"regexp"
+	"strings"
 	"time"
 
 	sandbase "github.com/sandbaseai/sandbase/sdk/go"
 )
 
+var runID = regexp.MustCompile(`^[a-zA-Z0-9][a-zA-Z0-9_-]{0,127}$`)
+
 func main() {
-	if len(os.Args) < 2 {
-		fmt.Fprintln(os.Stderr, "usage: run <model> ['<json params>']")
+	resume := len(os.Args) >= 2 && os.Args[1] == "--resume"
+	if len(os.Args) < 2 || len(os.Args) > 3 ||
+		(resume && (len(os.Args) != 3 || !runID.MatchString(os.Args[2]))) ||
+		(!resume && strings.HasPrefix(os.Args[1], "-")) {
+		fmt.Fprintln(os.Stderr, "usage: run <model> ['<json params>'] or run --resume <run_id>")
 		os.Exit(1)
 	}
 	params := sandbase.Params{}
-	if len(os.Args) > 2 {
+	if !resume && len(os.Args) > 2 {
 		if err := json.Unmarshal([]byte(os.Args[2]), &params); err != nil {
 			fmt.Fprintln(os.Stderr, "params must be a JSON object:", err)
 			os.Exit(1)
@@ -33,9 +40,20 @@ func main() {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
-	run, err := c.Run(ctx, os.Args[1], params)
+	var run *sandbase.RunResult
+	if resume {
+		run, err = c.Wait(ctx, os.Args[2])
+		if err == nil && (run.Status == "failed" || run.Status == "timeout") {
+			err = &sandbase.Error{Run: run}
+		}
+	} else {
+		run, err = c.Run(ctx, os.Args[1], params)
+	}
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
+		if run != nil && !run.Done() && runID.MatchString(run.ID) {
+			fmt.Fprintf(os.Stderr, "Check this run without resubmitting: go run ./examples/run --resume %s\n", run.ID)
+		}
 		os.Exit(2)
 	}
 	out, _ := json.MarshalIndent(run, "", "  ")
