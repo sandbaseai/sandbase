@@ -856,6 +856,17 @@ class CatalogSearchTest(unittest.TestCase):
             self.assertIn("google/lens", result.stdout)
             self.assertNotIn("douyin/search/image-search", result.stdout)
 
+    def test_image_sources_and_products_are_distinct(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        for row, name in zip(data["models"], ("bing/reverse-image", "1688/search/by-image")):
+            row.update(name=name, type="api", tags=[], description="image-source-search product-image-search")
+        path.write_text(json.dumps(data))
+        for term in ("图片溯源", "find image source", "Bing 识图", "以图找同款", "search products by image"):
+            expected = "1688/search/by-image" if term in ("以图找同款", "search products by image") else "bing/reverse-image"
+            result = json.loads(self.invoke("--search", term, "--json").stdout)
+            self.assertEqual([row["name"] for row in result["models"]], [expected], term)
+
     def test_3d_modeling_distinguishes_animation_and_generation(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())

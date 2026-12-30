@@ -58,11 +58,12 @@ PLATFORMS = {
 
 PLATFORM_ALIASES = {**PLATFORMS, "谷歌": "google", "必应": "bing", "亚马逊": "amazon", "谷歌地图": "google maps"}
 
-IMAGE_LOOKUPS = {
-    "bing/reverse-image", "google/lens", "alibaba-com/image-search", "channel3/image-search",
-    "1688/search/by-image", "1688/search/cross-border-by-image", "channel3-catalog/products-search-by-image",
-    "google/reverse-image", "pinterest/image-search", "yandex/reverse-image",
+IMAGE_SOURCES = {"bing/reverse-image", "google/lens", "google/reverse-image", "yandex/reverse-image"}
+PRODUCT_IMAGES = {
+    "alibaba-com/image-search", "channel3/image-search", "1688/search/by-image",
+    "1688/search/cross-border-by-image", "channel3-catalog/products-search-by-image",
 }
+IMAGE_LOOKUPS = IMAGE_SOURCES | PRODUCT_IMAGES | {"pinterest/image-search"}
 LLM_CAPABILITIES = {
     "reasoning model": "reasoning", "reasoning models": "reasoning",
     "vision model": "vision", "vision models": "vision",
@@ -157,6 +158,13 @@ TASK_ALIASES = {
     "微信公众号": "wechat-mp/", "公众号": "wechat-mp/",
     "微信搜索": "wechat-search/", "微信搜一搜": "wechat-search/",
     "微信视频号详情": "wechat-channels/v2/video-detail", "视频号详情": "wechat-channels/v2/video-detail",
+    "图片溯源": "image-source-search", "图片来源": "image-source-search", "查找图片来源": "image-source-search",
+    "find image source": "image-source-search", "image source search": "image-source-search",
+    "以图搜商品": "product-image-search", "拍照找同款": "product-image-search", "以图找同款": "product-image-search",
+    "search products by image": "product-image-search", "product image search": "product-image-search",
+    "以图找图": "reverse-image-search", "反向图像搜索": "reverse-image-search",
+    "找相似图片": "reverse-image-search", "find similar images": "reverse-image-search",
+    "search with image": "reverse-image-search", "bing识图": "bing/reverse-image",
     "以图搜图": "reverse-image-search",
     "反向搜图": "reverse-image-search",
     "反向图片搜索": "reverse-image-search",
@@ -282,7 +290,7 @@ def task_phrases(tokens):
     result = []
     start = 0
     while start < len(tokens):
-        for size in (3, 2):
+        for size in (4, 3, 2):
             if start + size > len(tokens):
                 continue
             parts = tokens[start:start + size]
@@ -1360,6 +1368,14 @@ def main():
                 if not (name.endswith(("/remove-bg", "/remove-background")) or "remove background" in title):
                     return None
                 tags.append("remove-background")
+            if "image-source-search" in terms:
+                if name not in IMAGE_SOURCES:
+                    return None
+                tags.append("image-source-search")
+            if "product-image-search" in terms:
+                if name not in PRODUCT_IMAGES:
+                    return None
+                tags.append("product-image-search")
             if name in IMAGE_LOOKUPS:
                 tags.append("reverse-image-search")
             if "reverse-image-search" in terms and "reverse-image-search" not in tags:
