@@ -1494,7 +1494,10 @@ def update_readme_counts(index: dict):
     cfg = json.loads((ROOT / "config" / "categories.json").read_text())
     models = index["models"]
     by_type = Counter(m["type"] for m in models)
-    ai = {t: by_type.get(t, 0) for t in ("llm", "video", "image", "audio", "embedding")}
+    ai = {
+        "llm": ("LLMs", "语言模型"), "video": ("video", "视频"), "image": ("image", "图像"),
+        "audio": ("audio", "音频"), "embedding": ("embedding models", "嵌入"),
+    }
     n_ai = sum(n for t, n in by_type.items() if t != "api")
     apis = [m for m in models if m["type"] == "api"]
     vendors = Counter(m["vendor"] for m in apis)
@@ -1519,10 +1522,16 @@ def update_readme_counts(index: dict):
     cats: dict[str, Counter] = {c: Counter() for c in cfg["order"]}
     for v, n in vendors.items():
         cats[owner.get(v, "more")][v] += n
-    rows_en = [f"| **AI models** | {exact(n_ai)} | {exact(ai['llm'])} LLMs, {exact(ai['video'])} video, {exact(ai['image'])} image, "
-               f"{exact(ai['audio'])} audio, {exact(ai['embedding'])} embedding models · {top_media}, … |"]
-    rows_zh = [f"| **AI 模型** | {exact(n_ai)} | LLM {exact(ai['llm'])}、视频 {exact(ai['video'])}、图像 {exact(ai['image'])}、"
-               f"音频 {exact(ai['audio'])}、嵌入 {exact(ai['embedding'])} · {top_media} 等 |"]
+    types_en, types_zh = [], []
+    for kind, (label_en, label_zh) in ai.items():
+        if not by_type[kind]:
+            continue
+        total = exact(by_type[kind])
+        route = f"catalog/#filters=type={kind}"
+        types_en.append(f"[{total} {label_en}](https://sandbaseai.github.io/cli/{route})")
+        types_zh.append(f"[{label_zh} {total}](https://sandbaseai.github.io/cli/zh/{route})")
+    rows_en = [f"| **AI models** | {exact(n_ai)} | {', '.join(types_en)} · {top_media}, … |"]
+    rows_zh = [f"| **AI 模型** | {exact(n_ai)} | {'、'.join(types_zh)} · {top_media} 等 |"]
     for c in cfg["order"]:
         cnt = cats[c]
         if not cnt:

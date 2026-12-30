@@ -187,7 +187,7 @@ TypeScript 和 Go 的用法一样，见 [`sdk/typescript`](sdk/typescript) 和 [
 
 | 类别 | 数量 | 包括 |
 |---|---|---|
-| **AI 模型** | 887 | LLM 134、视频 327、图像 253、音频 171、嵌入 2 · Alibaba, Google, Kling, ByteDance, PixVerse, Meshy, OpenAI, MiniMax 等 |
+| **AI 模型** | 887 | [语言模型 134](https://sandbaseai.github.io/cli/zh/catalog/#filters=type=llm)、[视频 327](https://sandbaseai.github.io/cli/zh/catalog/#filters=type=video)、[图像 253](https://sandbaseai.github.io/cli/zh/catalog/#filters=type=image)、[音频 171](https://sandbaseai.github.io/cli/zh/catalog/#filters=type=audio)、[嵌入 2](https://sandbaseai.github.io/cli/zh/catalog/#filters=type=embedding) · Alibaba, Google, Kling, ByteDance, PixVerse, Meshy, OpenAI, MiniMax 等 |
 | 社媒与内容 | 1,647 | Douyin, TikTok, Instagram, Bilibili, Weibo, Xiaohongshu, YouTube, Pinterest, Zhihu, Kuaishou 等 |
 | 搜索、SEO 与网页数据 | 412 | DataForSEO, Google, Ahrefs, Naver, Firecrawl, Semrush, Baidu, Brave, Wikipedia, Artificial Analysis 等 |
 | 电商、应用与点评 | 439 | 1688, Amazon, Channel3, Alibaba.com, Google Play, JD.com, Best Buy, eBay, Epic Games Store, Etsy 等 |

@@ -303,7 +303,7 @@ Catalog snapshot · 2026-12-30 UTC · Includes 2 marked “Coming soon”
 
 | Category | Count | Includes |
 |---|---|---|
-| **AI models** | 887 | 134 LLMs, 327 video, 253 image, 171 audio, 2 embedding models · Alibaba, Google, Kling, ByteDance, PixVerse, Meshy, OpenAI, MiniMax, … |
+| **AI models** | 887 | [134 LLMs](https://sandbaseai.github.io/cli/catalog/#filters=type=llm), [327 video](https://sandbaseai.github.io/cli/catalog/#filters=type=video), [253 image](https://sandbaseai.github.io/cli/catalog/#filters=type=image), [171 audio](https://sandbaseai.github.io/cli/catalog/#filters=type=audio), [2 embedding models](https://sandbaseai.github.io/cli/catalog/#filters=type=embedding) · Alibaba, Google, Kling, ByteDance, PixVerse, Meshy, OpenAI, MiniMax, … |
 | Social & content | 1,647 | Douyin, TikTok, Instagram, Bilibili, Weibo, Xiaohongshu, YouTube, Pinterest, Zhihu, Kuaishou, … |
 | Search, SEO & web data | 412 | DataForSEO, Google, Ahrefs, Naver, Firecrawl, Semrush, Baidu, Brave, Wikipedia, Artificial Analysis, … |
 | E-commerce, apps & reviews | 439 | 1688, Amazon, Channel3, Alibaba.com, Google Play, JD.com, Best Buy, eBay, Epic Games Store, Etsy, … |
