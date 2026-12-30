@@ -658,7 +658,7 @@ def sample_value(k: str, p: dict, rec: dict, documented: dict):
 
 
 def usable_example(value, field: dict) -> bool:
-    """Conservative filter for documented inputs when required is empty."""
+    """Conservative filter for documented inputs."""
     kind = field.get("type")
     if "enum" in field and value not in field["enum"]:
         return False
@@ -752,7 +752,14 @@ def sample_body(rec: dict) -> dict:
         documented = {"limit": 1}
     # Alternative fields may be individually optional but jointly necessary.
     # Keep the documented combination intact or fall back to the required fields.
-    if rec.get("type") == "api" and not schema.get("required") and documented:
+    # Coordinates alone do not specify which weather measurements to request.
+    required = set(schema.get("required") or [])
+    weather_example = (
+        (rec.get("name") or "").startswith("open-meteo/")
+        and required <= documented.keys() <= props.keys()
+        and bool({"current", "hourly", "daily"} & documented.keys())
+    )
+    if rec.get("type") == "api" and documented and (not required or weather_example):
         if all(usable_example(value, props.get(key) or {}) for key, value in documented.items()):
             return documented
     if not schema.get("required"):

@@ -23,7 +23,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "open-meteo/marine", "latitude": "54.54", "longitude": "10.23"}'
+  -d '{"model": "open-meteo/marine", "latitude": "54.54", "longitude": "10.23", "hourly": "wave_height", "forecast_days": 1}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -31,7 +31,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('open-meteo/marine', {'latitude': '54.54', 'longitude': '10.23'})
+result = SandBase().run('open-meteo/marine', {'latitude': '54.54', 'longitude': '10.23', 'hourly': 'wave_height', 'forecast_days': 1})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -42,7 +42,9 @@ import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("open-meteo/marine", {
   "latitude": "54.54",
-  "longitude": "10.23"
+  "longitude": "10.23",
+  "hourly": "wave_height",
+  "forecast_days": 1
 });
 console.log(result.output ?? result.outputs ?? result);
 ```
@@ -72,6 +74,8 @@ func main() {
 	result, err := c.Run(ctx, "open-meteo/marine", sandbase.Params{
 		"latitude": "54.54",
 		"longitude": "10.23",
+		"hourly": "wave_height",
+		"forecast_days": 1,
 	})
 	if err != nil {
 		log.Fatal(err)

@@ -23,7 +23,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "open-meteo/climate", "end_date": "2024-01-07", "latitude": "52.52", "longitude": "13.41", "models": "MRI_AGCM3_2_S,EC_Earth3P_HR", "start_date": "2024-01-01"}'
+  -d '{"model": "open-meteo/climate", "end_date": "2024-01-07", "latitude": "52.52", "longitude": "13.41", "models": "MRI_AGCM3_2_S,EC_Earth3P_HR", "start_date": "2024-01-01", "daily": "temperature_2m_max"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -31,7 +31,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('open-meteo/climate', {'end_date': '2024-01-07', 'latitude': '52.52', 'longitude': '13.41', 'models': 'MRI_AGCM3_2_S,EC_Earth3P_HR', 'start_date': '2024-01-01'})
+result = SandBase().run('open-meteo/climate', {'end_date': '2024-01-07', 'latitude': '52.52', 'longitude': '13.41', 'models': 'MRI_AGCM3_2_S,EC_Earth3P_HR', 'start_date': '2024-01-01', 'daily': 'temperature_2m_max'})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -45,7 +45,8 @@ const result = await new SandBase().run("open-meteo/climate", {
   "latitude": "52.52",
   "longitude": "13.41",
   "models": "MRI_AGCM3_2_S,EC_Earth3P_HR",
-  "start_date": "2024-01-01"
+  "start_date": "2024-01-01",
+  "daily": "temperature_2m_max"
 });
 console.log(result.output ?? result.outputs ?? result);
 ```
@@ -78,6 +79,7 @@ func main() {
 		"longitude": "13.41",
 		"models": "MRI_AGCM3_2_S,EC_Earth3P_HR",
 		"start_date": "2024-01-01",
+		"daily": "temperature_2m_max",
 	})
 	if err != nil {
 		log.Fatal(err)

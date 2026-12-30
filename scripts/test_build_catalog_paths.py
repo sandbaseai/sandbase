@@ -220,6 +220,19 @@ class ModelPathTests(unittest.TestCase):
 
 
 class RequiredInputsTest(unittest.TestCase):
+    def test_weather_measurements(self):
+        from unittest.mock import patch
+        from build_catalog import sample_body
+
+        coords = {"latitude": "52.52", "longitude": "13.41"}
+        for endpoint, field, value in (("forecast", "current", "temperature_2m,wind_speed_10m"),
+                                       ("air-quality", "hourly", "pm10,pm2_5")):
+            rec = json.loads((ROOT / "catalog/models/open-meteo" / f"{endpoint}.json").read_text())
+            self.assertEqual(sample_body(rec)[field], value)
+            for invalid in ({field: value}, {**coords, field: value, "unknown": 1}, {**coords, field: []}):
+                with patch("build_catalog.documented_body", return_value=invalid):
+                    self.assertEqual(set(sample_body(rec)), set(coords))
+
     def test_media_quickstarts_skip_empty_previews_and_preserve_source_examples(self):
         from build_catalog import sample_body
         for kind, params in [("audio", {"inputs": [{"text": "Hello", "voice": "Daniel"}]}),
