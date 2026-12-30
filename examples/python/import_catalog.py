@@ -472,6 +472,13 @@ def join_command_lines(text):
     return text
 
 
+def offline_inspection(value):
+    match = re.fullmatch(r"(?:python3|py -3) examples/python/import_catalog\.py --show (\S+)"
+                         r"(?: --field ([A-Za-z0-9_][A-Za-z0-9_-]*))?(?: --json)?", value)
+    if match and (valid_model_id(match[1]) or TOOL_NAME.fullmatch(match[1])):
+        return match
+
+
 def inspection_query(text, parser=None):
     """Extract only a catalog ID. Never execute a command or follow a pasted URL."""
     value = join_command_lines(text.strip())
@@ -488,10 +495,9 @@ def inspection_query(text, parser=None):
         if parser:
             parser.error("Paste only the catalog ID or a complete offline example check command.")
         return text
-    offline = re.match(r"(?:python3|py -3) examples/python/import_catalog\.py(?: |$)", value)
-    if offline:
-        match = re.fullmatch(r"--show (\S+)(?: --json)?", value[offline.end():])
-        if match and (valid_model_id(match[1]) or TOOL_NAME.fullmatch(match[1])):
+    if re.match(r"(?:python3|py -3) examples/python/import_catalog\.py(?: |$)", value):
+        match = offline_inspection(value)
+        if match:
             return match[1]
         if parser:
             parser.error("Paste only the model ID or MCP tool name after --show, e.g. exa/search.")
@@ -818,6 +824,14 @@ def main():
         ap.error(hints.get(exc.argument_name, "Invalid arguments.") + " See --help.")
     if unknown:
         ap.error("Unknown argument. Quote multi-word searches and spell out options. Only --remote reads from GitHub. See --help.")
+
+    # Restore the field selector from a pasted catalog command without executing it.
+    if a.show:
+        pasted = offline_inspection(join_command_lines(a.show.strip()))
+        if pasted and pasted[2]:
+            if a.field is not None:
+                ap.error("Use --field only once, either in the pasted command or as a separate flag.")
+            a.show, a.field = pasted.groups()
 
     if a.field is not None:
         if a.show is None or a.tool_name:

@@ -930,6 +930,13 @@ class CatalogSearchTest(unittest.TestCase):
             self.assertEqual(result["required"], ["query"])
         matches = json.loads(self.invoke("--show", "exa/search", "--field", "price").stdout)
         self.assertEqual(set(matches["fields"]), {"min_price", "max_price"})
+        for launcher in ("python3", "py -3"):
+            command = launcher + " examples/python/import_catalog.py --show exa/search --field price --json"
+            self.assertEqual(json.loads(self.invoke("--show", command).stdout), matches)
+            self.assertIn("exa/search", self.invoke("--search", command).stdout)
+            self.assertEqual(self.invoke("--show", command, "--field", "query").returncode, 2)
+            self.assertEqual(self.invoke("--show", command + " --remote").returncode, 2)
+
         for args in (["--field", "price"], ["--show", "exa/search", "--field", "missing-secret"],
                      ["--show", "exa/search", "--field", "price", "--tool-name"],
                      ["--show", "exa/search", "--field", " -_ "]):
