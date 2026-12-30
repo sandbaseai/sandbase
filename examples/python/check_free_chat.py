@@ -126,18 +126,24 @@ def support_report(path):
     """Extract trace fields from a saved diagnostic without forwarding raw input."""
     if path == "-":
         if sys.stdin.isatty():
-            print("Paste check_free_chat.py or CLI free-model error JSON, then press Enter. "
-                  "Do not paste keys or headers.", file=sys.stderr, flush=True)
-            data = bytearray(sys.stdin.buffer.readline(65537))
-            # The CLI emits indented JSON with the closing brace on its own line.
-            if data.strip() == b"{":
-                while len(data) <= 65536:
-                    line = sys.stdin.buffer.readline(65537 - len(data))
-                    if not line.strip():
-                        break
-                    data.extend(line)
-                    if line.rstrip() == b"}":
-                        break
+            print("Paste SDK trace fields or free-model diagnostic JSON, then press Enter. "
+                  "Do not paste keys or headers. A blank line cancels incomplete input.",
+                  file=sys.stderr, flush=True)
+            data = bytearray()
+            depth = 0
+            while len(data) <= 65536:
+                line = sys.stdin.buffer.readline(65537 - len(data))
+                if not line.strip():
+                    break
+                data.extend(line)
+                # JSON strings cannot span lines. Ignore quoted braces and escaped quotes
+                # when locating the outer object, then let json.loads validate the full input.
+                if not depth and not line.lstrip().startswith(b"{"):
+                    break
+                structure = re.sub(rb'"(?:[^"\\]|\\.)*"', b"", line)
+                depth += structure.count(b"{") - structure.count(b"}")
+                if depth <= 0:
+                    break
         else:
             data = sys.stdin.buffer.read(65537)
     else:

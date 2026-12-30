@@ -112,6 +112,27 @@ class FreeChatTests(unittest.TestCase):
             self.assertEqual(result.stdout, "")
             self.assertNotIn("private", result.stderr)
 
+    def test_terminal_paste_stops_after_one_complete_object(self):
+        trace = dict(utc="2026-12-29T14:55:23+00:00", request_id="123456789abcdef0")
+        error = dict(code="TOOL_ERROR", message='private } } " }', free_model_trace=trace)
+        pretty = json.dumps(dict(error=error), indent=2)
+        for data in ("\n".join("    " + line for line in pretty.splitlines()),
+                     "\n".join(line.strip() for line in pretty.splitlines()),
+                     '{"requestUtc":\n"2026-12-29T14:55:23Z",\n"requestId":"123456789abcdef0"}'):
+            terminal = io.TextIOWrapper(io.BytesIO((data + "\r\nnext line\n").encode()))
+            prompt = io.StringIO()
+            with patch.object(sys, "stdin", terminal), patch.object(terminal, "isatty", return_value=True), patch.object(sys, "stderr", prompt):
+                self.assertEqual(chat.support_report("-"), trace)
+                self.assertEqual(terminal.buffer.readline(), b"next line\n")
+                self.assertNotIn("private", prompt.getvalue())
+
+    def test_terminal_paste_rejects_incomplete_and_oversized_objects(self):
+        for data in (b"{\n\n", b"{\n" + b"x" * 65535):
+            terminal = io.TextIOWrapper(io.BytesIO(data))
+            with patch.object(sys, "stdin", terminal), patch.object(terminal, "isatty", return_value=True), patch.object(sys, "stderr", io.StringIO()):
+                with self.assertRaises(ValueError):
+                    chat.support_report("-")
+
     def test_preview_and_unlisted_model(self):
         command = [sys.executable, str(ROOT / "examples/python/check_free_chat.py")]
         for model in chat.MODELS:
