@@ -676,7 +676,10 @@ class CatalogSearchTest(unittest.TestCase):
         index["models"][0].update(description="Convert text-to-image prompts", tags=["image-to-prompt"])
         index["models"][1].update(tags=["text-to-image"], type="image")
         index_path.write_text(json.dumps(index))
-        for query in ("文生图", "生成图片", "图片生成", "图像生成", "文本生成图片", "text-to-image", "text to image", "文生图 Example"):
+        for query in (
+            "画图", "绘图", "生图", "AI绘画", "AI画图",
+            "AI生图", "AI绘图", "绘画", "作图", "AI 绘画",
+            "文生图", "生成图片", "图片生成", "图像生成", "文本生成图片", "text-to-image", "text to image", "文生图 Example"):
             result = self.invoke("--search", query)
             self.assertIn("exa/search", result.stdout, query)
             self.assertNotIn("demo/tool", result.stdout, query)
@@ -1118,7 +1121,8 @@ class CatalogSearchTest(unittest.TestCase):
             self.assertIn("demo/chat:free ", result.stdout)
             self.assertNotIn("preview", result.stdout)
             self.assertIn("eligibility", result.stderr)
-        self.assertIn("--free-only", self.invoke("--search", "免费文生图").stderr)
+        for query in ("免费文生图", "免费画图", "免费AI绘画"):
+            self.assertIn("--free-only", self.invoke("--search", query).stderr)
         literal = self.invoke("--search", "free")
         self.assertIn("preview", literal.stdout)
         self.assertIn("may be paid", literal.stderr)
