@@ -935,17 +935,32 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertEqual(result.stdout, "")
         self.assertIn("Did you mean Exa/Search:free?", result.stderr)
 
+    def test_show_excludes_weak_and_unrelated_suggestions(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text())
+        for name, typo in (("exa/answer", "exa/serch"), ("v2ex/search", "exaa/search")):
+            data["models"][0]["name"] = name
+            path.write_text(json.dumps(data))
+            result = self.invoke("--show", typo, "--json")
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(result.stdout, "")
+            self.assertIn("Did you mean exa/search?", result.stderr)
+            self.assertNotIn(name, result.stderr)
+
     def test_vendor_corrections_only_for_unique_unknown_vendors(self):
         for typo in ("eax", "exxa", "ea", "exb"):
-            result = self.invoke("--search", typo + "/search")
-            self.assertIn("Did you mean exa/search?", result.stderr)
+            for mode in ("--show", "--search"):
+                result = self.invoke(mode, typo + "/search")
+                self.assertIn("Did you mean exa/search?", result.stderr)
+                self.assertNotIn("exa/search", result.stdout)
         self.assertNotIn("Did you mean", self.invoke("--search", "eax/search", "--type", "llm").stderr)
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text())
         for name in ("eax/other", "eaz/search"):
             data["models"][0]["name"] = name
             path.write_text(json.dumps(data))
-            self.assertNotIn("Did you mean", self.invoke("--search", "eax/search").stderr)
+            for mode in ("--show", "--search"):
+                self.assertNotIn("Did you mean", self.invoke(mode, "eax/search").stderr)
 
     def test_json_corrections_are_separate_from_matches_and_respect_filters(self):
         for term in ("exa/serch", "eax/search"):

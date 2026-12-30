@@ -684,6 +684,27 @@ def suggest_ids(query, names, cutoff):
     return [name for match in close for name in by_key[match]][:3]
 
 
+def suggest_catalog_ids(query, candidates, models):
+    """Correct the ID within its vendor, or a unique vendor typo with an exact suffix."""
+    if len(query) > 160:
+        return []
+    vendor, _, suffix = query.casefold().partition("/")
+    if not vendor or not suffix:
+        return []
+    prefix = vendor + "/"
+    if any(row["name"].casefold().startswith(prefix) for row in models):
+        names = [row["name"] for row in candidates if row["name"].casefold().startswith(prefix)]
+        return suggest_ids(query, names, cutoff=0.8)
+    alternatives = []
+    for row in candidates:
+        provider, _, path = row["name"].casefold().partition("/")
+        if path == suffix and vendor_typo(vendor, provider):
+            alternatives.append(row["name"])
+            if len(alternatives) > 1:
+                return []
+    return alternatives
+
+
 def suggest_tool_ids(query, rows, free_only):
     """Compare tool suffixes within a provider, retaining original catalog IDs."""
     if len(query) > 160 or not TOOL_NAME.fullmatch(query):
@@ -920,11 +941,8 @@ def main():
                     ap.error("Unknown MCP tool name. Did you mean " + ", ".join(similar) + "?")
                 ap.error("Unknown MCP tool name. Use the model ID from sandbase discover with --show.")
             free_id = a.show.casefold().endswith(":free")
-            names = [row["name"] for row in index["models"]
-                     if not free_id or row["name"].endswith(":free")]
-            prefix = a.show.casefold().split("/", 1)[0] + "/"
-            same_vendor = [name for name in names if name.casefold().startswith(prefix)]
-            matches = suggest_ids(a.show, same_vendor or names, cutoff=0.65)
+            candidates = [row for row in index["models"] if not free_id or row["name"].endswith(":free")]
+            matches = suggest_catalog_ids(a.show, candidates, index["models"])
             tip = "Did you mean " + ", ".join(matches) + "?" if matches else "Use --search to find an ID."
             if free_id and not matches:
                 tip = "Use --free-only to find a :free ID."
@@ -1320,18 +1338,8 @@ def main():
             similar = []
             if len(words) == 1 and words[0].startswith("sandbase_"):
                 similar = suggest_tool_ids(words[0], candidates, free_only)
-            elif len(words) == 1 and "/" in words[0] and len(words[0]) <= 160:
-                prefix = words[0].split("/", 1)[0] + "/"
-                names = [row["name"] for row in candidates if row["name"].casefold().startswith(prefix)]
-                similar = suggest_ids(words[0], names, cutoff=0.8)
-                vendor, _, suffix = words[0].partition("/")
-                if vendor and suffix and not any(row["name"].casefold().startswith(prefix)
-                                                 for row in index["models"]):
-                    alternatives = [row["name"] for row in candidates
-                                    if row["name"].casefold().partition("/")[2] == suffix
-                                    and vendor_typo(vendor, row["name"].casefold().partition("/")[0])]
-                    if len(alternatives) == 1:
-                        similar = alternatives
+            elif len(words) == 1 and "/" in words[0]:
+                similar = suggest_catalog_ids(words[0], candidates, index["models"])
             if similar:
                 price_hint = ""
                 if a.price_sort:
