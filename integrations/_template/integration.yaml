@@ -38,5 +38,8 @@ output_example:
 
 pricing:
   model: per_call           # per_call | per_unit | free
-  usd: 0.001
+  usd: 0.001               # List price per call or per billed unit. Optional for free APIs.
+  # For per_unit, include both fields below and match the response to the billed unit.
+  # unit: second
+  # unit_field: billed_seconds  # Use a documented billing field. duration_ms counts milliseconds.
   source_url: https://example-weather.com/pricing

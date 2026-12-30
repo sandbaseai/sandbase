@@ -12,6 +12,21 @@ from validate_integrations import check_unit
 
 
 class PricingTests(unittest.TestCase):
+    def test_editor_pricing_schema(self):
+        schema = validator.SCHEMA["properties"]["pricing"]
+        validator.Draft202012Validator.check_schema(schema)
+        valid = validator.Draft202012Validator(schema).is_valid
+        base = dict(source_url="https://example.org/pricing")
+        self.assertTrue(valid(dict(base, model="free")))
+        self.assertFalse(valid(dict(base, model="per_call")))
+        self.assertTrue(valid(dict(base, model="per_call", usd=0.01)))
+        usage = dict(base, model="per_unit", usd=0.01, unit="second", unit_field="billed_seconds")
+        self.assertTrue(valid(usage))
+        for key in ("usd", "unit", "unit_field"):
+            with self.subTest(key=key):
+                self.assertFalse(valid({k: v for k, v in usage.items() if k != key}))
+                self.assertFalse(valid({**usage, key: "  "}))
+
     def test_proposal_validation(self):
         template = validator.ROOT / "integrations/_template/integration.yaml"
         doc = yaml.safe_load(template.read_text(encoding="utf-8"))

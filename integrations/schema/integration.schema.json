@@ -74,6 +74,22 @@
       "type": "object",
       "additionalProperties": false,
       "required": ["model", "source_url"],
+      "allOf": [
+        {
+          "if": { "properties": { "model": { "enum": ["per_call", "per_unit"] } } },
+          "then": { "required": ["usd"] }
+        },
+        {
+          "if": { "properties": { "model": { "const": "per_unit" } } },
+          "then": {
+            "required": ["unit", "unit_field"],
+            "properties": {
+              "unit": { "pattern": "\\S" },
+              "unit_field": { "pattern": "\\S" }
+            }
+          }
+        }
+      ],
       "properties": {
         "model": { "enum": ["per_call", "per_unit", "free"] },
         "usd": { "type": "number", "minimum": 0, "description": "Your list price per call or per unit." },

@@ -23,7 +23,7 @@ If you would rather not write the file yourself, open an [integration request](h
 - **A stable, documented API.** It should be served over HTTPS and return JSON.
 - **An honest description** of what the API returns and its limits.
 - **A real `output_example`**, redacted, with no personal data.
-- **A public pricing page** in `pricing.source_url`. The `usd` value is your list price.
+- **A public pricing page** in `pricing.source_url`. Include the list price in `usd` for paid APIs. For `per_unit`, specify both the billed `unit` and the response field that counts it in `unit_field`. For example, pair `second` with `billed_seconds` if the provider reports billed seconds. Verify rounding and minimum charges before using elapsed time.
 - **One capability per file.** Add several folders for several endpoints.
 
 Supported today:
