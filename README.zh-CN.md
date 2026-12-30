@@ -11,10 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.sandbase.ai"><img src=".github/social-preview.png" alt="SandBase：一个 Key 用上模型、数据 API、沙箱和 Agent" width="100%"></a>
-</p>
-
-<p align="center">
+  用一个 API Key，通过 <a href="https://www.sandbase.ai">SandBase</a> 调用 AI 模型、数据 API 和沙箱。<br>
   <!-- counts:zh --><b>8,500+ 个模型和 API</b> · 850+ 个 AI 模型 · 7,600+ 个数据 API，来自 1,000+ 个平台<br><a href="https://sandbaseai.github.io/cli/zh/catalog/#filters=q=free+API"><b>每个组织每天 100 次免费数据 API 调用</b></a> · <b>沙箱免费</b> · <b>Agent 免费</b><!-- /counts:zh -->
 </p>
 

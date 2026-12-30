@@ -11,10 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.sandbase.ai"><img src=".github/social-preview.png" alt="SandBase: one API key, build your personal agent" width="100%"></a>
-</p>
-
-<p align="center">
+  <a href="https://www.sandbase.ai">SandBase</a> brings AI models, data APIs and sandboxes together under one API key.<br>
   <!-- counts:en --><b>8,500+ models &amp; APIs</b> · 850+ AI models · 7,600+ data APIs from 1,000+ platforms<br><a href="https://sandbaseai.github.io/cli/catalog/#filters=q=free+API"><b>100 free data API calls/day per organization</b></a> · <b>Free sandboxes</b> · <b>Free agents</b><!-- /counts:en -->
 </p>
 
