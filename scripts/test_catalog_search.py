@@ -937,6 +937,19 @@ class CatalogSearchTest(unittest.TestCase):
             self.assertEqual(self.invoke("--show", command, "--field", "query").returncode, 2)
             self.assertEqual(self.invoke("--show", command + " --remote").returncode, 2)
 
+        for typo in ("maxprcie", "MAX-prce", "maxx_price", "max_prize"):
+            failure = self.invoke("--show", "exa/search", "--field", typo, "--json")
+            self.assertEqual(failure.returncode, 2)
+            self.assertEqual(failure.stdout, "")
+            self.assertIn("Did you mean --field max_price?", failure.stderr)
+            self.assertNotIn(typo, failure.stderr)
+        props.update({"start_date": {}, "start_rate": {}})
+        (self.script.parents[2] / "missing.json").write_text(json.dumps(rec))
+        for term in ("quryxyz", "start_late"):
+            failure = self.invoke("--show", "exa/search", "--field", term)
+            self.assertIn("Remove --field", failure.stderr)
+            self.assertNotIn("Did you mean", failure.stderr)
+
         for args in (["--field", "price"], ["--show", "exa/search", "--field", "missing-secret"],
                      ["--show", "exa/search", "--field", "price", "--tool-name"],
                      ["--show", "exa/search", "--field", " -_ "]):

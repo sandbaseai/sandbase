@@ -706,7 +706,7 @@ def input_limits(field, enum_limit=6):
         yield "Allowed values " + options
 
 
-def vendor_typo(left, right):
+def single_edit(left, right):
     """One inserted, removed, replaced or transposed character."""
     if abs(len(left) - len(right)) > 1:
         return False
@@ -745,7 +745,7 @@ def suggest_catalog_ids(query, candidates, models):
     alternatives = []
     for row in candidates:
         provider, _, path = row["name"].casefold().partition("/")
-        if path == suffix and vendor_typo(vendor, provider):
+        if path == suffix and single_edit(vendor, provider):
             alternatives.append(row["name"])
             if len(alternatives) > 1:
                 return []
@@ -1022,10 +1022,14 @@ def main():
         rec = read_catalog(model["record"], a.remote, ap)
         if a.field is not None:
             schema = rec.get("input_schema") or {}
-            fields = {key: value for key, value in (schema.get("properties") or {}).items()
-                      if needle in re.sub(r"[\s_-]+", "", key.casefold())}
+            props = schema.get("properties") or {}
+            names = {key: re.sub(r"[\s_-]+", "", key.casefold()) for key in props}
+            fields = {key: props[key] for key, name in names.items() if needle in name}
             if not fields:
-                ap.error("No matching input fields. Remove --field to inspect the full record.")
+                close = [key for key, name in names.items() if len(needle) >= 4 and single_edit(needle, name)
+                         and re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]*", key)]
+                hint = f"Did you mean --field {close[0]}?" if len(close) == 1 else "Remove --field to inspect the full record."
+                ap.error(f"No matching input fields. {hint}")
             print(json.dumps({"name": model["name"], "coming_soon": is_upcoming(rec) or is_upcoming(model),
                               "required": schema.get("required") or [], "fields": fields}, indent=2, ensure_ascii=False))
             return
