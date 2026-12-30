@@ -1489,6 +1489,18 @@ def nice(n: int) -> str:
     return f"{max(step, n // step * step):,}+"
 
 
+def readme_platform_examples(counts: Counter, aliases: dict, locale: str) -> str:
+    examples = []
+    for rank, (vendor, _) in enumerate(counts.most_common(10)):
+        label = aliases.get(vendor, vendor)
+        query = f'platform:"{vendor}"'
+        if rank < 3 and '"' not in vendor and len(query.encode("utf-16-le")) <= 512:
+            url = f"https://sandbaseai.github.io/cli/{locale}catalog/#filters=q={quote(query, safe='')}&type=api"
+            label = f"[{label}]({url})"
+        examples.append(label)
+    return ", ".join(examples)
+
+
 def update_readme_counts(index: dict):
     def exact(n: int) -> str:
         return f"{n:,}"
@@ -1538,10 +1550,11 @@ def update_readme_counts(index: dict):
         cnt = cats[c]
         if not cnt:
             continue
-        examples = ", ".join(alias.get(v, v) for v, _ in cnt.most_common(10))
+        examples_en = readme_platform_examples(cnt, alias, "")
+        examples_zh = readme_platform_examples(cnt, alias, "zh/")
         en_label, zh_label = cfg["labels"][c]
-        rows_en.append(f"| {en_label} | {exact(sum(cnt.values()))} | {examples}, … |")
-        rows_zh.append(f"| {zh_label} | {exact(sum(cnt.values()))} | {examples} 等 |")
+        rows_en.append(f"| {en_label} | {exact(sum(cnt.values()))} | {examples_en}, … |")
+        rows_zh.append(f"| {zh_label} | {exact(sum(cnt.values()))} | {examples_zh} 等 |")
     table_en = "\n".join(["| Category | Count | Includes |", "|---|---|---|", *rows_en])
     table_zh = "\n".join(["| 类别 | 数量 | 包括 |", "|---|---|---|", *rows_zh])
 

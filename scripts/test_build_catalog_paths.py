@@ -94,6 +94,21 @@ class ParameterPatternTests(unittest.TestCase):
         self.assertEqual(format_table_patterns(result, schema), result)
 
 
+class ReadmePlatformTests(unittest.TestCase):
+    def test_platform_links_use_exact_vendor_and_localized_api_filter(self):
+        from collections import Counter
+        from build_catalog import readme_platform_examples
+        counts = Counter({"A & B": 9, "Two": 8, "Three": 7, "Four": 6})
+        for locale in ("", "zh/"):
+            row = readme_platform_examples(counts, {"A & B": "Alias"}, locale)
+            self.assertIn(f"[Alias](https://sandbaseai.github.io/cli/{locale}catalog/"
+                          "#filters=q=platform%3A%22A%20%26%20B%22&type=api)", row)
+            self.assertEqual(row.count("&type=api"), 3)
+            self.assertTrue(row.endswith(", Four"))
+        for vendor in ('a"b', 'x' * 256):
+            self.assertEqual(readme_platform_examples(Counter([vendor]), {}, ""), vendor)
+
+
 class ModelPathTests(unittest.TestCase):
     def test_encodes_windows_forbidden_characters_and_escape_marker(self):
         self.assertEqual(model_file_stem("deepseek/model:free"), "deepseek/model~3Afree")
