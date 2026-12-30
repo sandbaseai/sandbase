@@ -1,7 +1,9 @@
 <h1 align="center">SandBase model and API catalog · Python, TypeScript and Go SDKs</h1>
 
 <p align="center">
-  <a href="https://sandbaseai.github.io/cli/catalog/">Search models and APIs</a> ·
+  <a href="https://sandbaseai.github.io/cli/catalog/">Search catalog</a> ·
+  <a href="https://sandbaseai.github.io/cli/#install">Install CLI</a> ·
+  <a href="https://sandbaseai.github.io/cli/#connect">Set up MCP</a><br>
   <a href="sdk/python/">Python</a> ·
   <a href="sdk/typescript/">TypeScript</a> ·
   <a href="sdk/go/">Go</a> ·

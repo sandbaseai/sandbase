@@ -2,6 +2,8 @@
 
 <p align="center">
   <a href="https://sandbaseai.github.io/cli/zh/catalog/">搜索模型和 API</a> ·
+  <a href="https://sandbaseai.github.io/cli/zh/#install">安装 CLI</a> ·
+  <a href="https://sandbaseai.github.io/cli/zh/#connect">连接客户端</a><br>
   <a href="sdk/python/">Python</a> ·
   <a href="sdk/typescript/">TypeScript</a> ·
   <a href="sdk/go/">Go</a> ·
