@@ -154,6 +154,27 @@ class ClientTests(unittest.TestCase):
                 get.assert_called_once_with("r1")
                 sleep.assert_called_once_with(delay)
 
+    def test_resume_after_poll_failure(self):
+        for failed in (SandBaseError("HTTP 503", 503, {"private": True}, request_id="trace"), ConnectionResetError()):
+            steps = [failed, {"id": "r1", "status": "completed"}]
+            if isinstance(failed, ConnectionResetError):
+                steps.insert(0, {"id": "r1", "status": "processing"})
+            with patch.object(self.client, "submit", return_value={"id": "r1", "status": "pending"}) as submit, \
+                    patch.object(self.client, "get", side_effect=steps) as get, patch("sandbase.time.sleep"):
+                with self.assertRaises(SandBaseError) as caught:
+                    self.client.run("demo")
+                error = caught.exception
+                self.assertEqual(error.run_id, "r1")
+                if isinstance(failed, SandBaseError):
+                    self.assertIs(error, failed)
+                    self.assertEqual((error.run_status, error.request_id, error.body), ("pending", "trace", {"private": True}))
+                else:
+                    self.assertIs(error.__cause__, failed)
+                    self.assertEqual(error.run_status, "processing")
+                self.assertEqual(self.client.wait(error.run_id)["status"], "completed")
+                get.assert_called_with("r1")
+                submit.assert_called_once()
+
     def test_wait_timeout_preserves_run(self):
         pending = {"id": "r1", "status": "processing"}
         with patch.object(self.client, "get", return_value=pending), patch("sandbase.time.monotonic", side_effect=[0, 2]):

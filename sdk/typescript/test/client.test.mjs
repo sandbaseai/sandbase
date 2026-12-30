@@ -188,3 +188,35 @@ test("wait stops at the deadline and retains the last result without a late poll
     }
   }
 });
+
+test("resume after a polling failure preserves HTTP details or the network cause", async () => {
+  for (const failure of [new SandBaseError("HTTP 503", 503, { private: true }, "trace"), new TypeError("offline")]) {
+    const sb = new SandBase({ apiKey: "test" });
+    let posts = 0, polls = 0;
+    sb.submit = async () => {
+      posts++;
+      return { id: "r1", status: "pending" };
+    };
+    sb.get = async id => {
+      assert.equal(id, "r1");
+      polls++;
+      if (failure instanceof TypeError && polls === 1) return { id, status: "processing" };
+      if (polls === (failure instanceof TypeError ? 2 : 1)) throw failure;
+      return { id, status: "completed" };
+    };
+    const error = await sb.run("demo", {}, { intervalMs: 0 }).catch(e => e);
+    assert.ok(error instanceof SandBaseError);
+    assert.equal(error.runId, "r1");
+    if (failure instanceof SandBaseError) {
+      assert.equal(error, failure);
+      assert.equal(error.runStatus, "pending");
+      assert.equal(error.requestId, "trace");
+      assert.deepEqual(error.body, { private: true });
+    } else {
+      assert.equal(error.cause, failure);
+      assert.equal(error.runStatus, "processing");
+    }
+    assert.equal((await sb.wait(error.runId)).status, "completed");
+    assert.equal(posts, 1);
+  }
+});

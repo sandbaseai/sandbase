@@ -44,6 +44,9 @@ export class SandBaseError extends Error {
   requestUtc?: string;
   requestId?: string;
   retryAfterSeconds?: number;
+  /** Resume interrupted polling with client.wait(error.runId). */
+  runId?: string;
+  runStatus?: string;
 
   constructor(message: string, status?: number, body?: unknown,
               requestId?: string, retryAfterSeconds?: number, requestUtc?: string) {
@@ -147,18 +150,35 @@ export class SandBase {
   async wait(id: string, opts: WaitOptions = {}): Promise<RunResult> {
     const deadline = Date.now() + (opts.timeoutMs ?? 900_000);
     let interval = opts.intervalMs ?? 2000;
-    for (;;) {
-      const run = await this.get(id);
-      if (TERMINAL.has(run.status)) return run;
-      if (!(await canPoll(deadline, interval))) throw new SandBaseError(`run ${id} still ${run.status}`, undefined, run);
-      interval = Math.min(interval * 1.5, opts.maxIntervalMs ?? 15_000);
+    let run: RunResult | undefined;
+    try {
+      for (;;) {
+        run = await this.get(id);
+        if (TERMINAL.has(run.status)) return run;
+        if (!(await canPoll(deadline, interval))) throw new SandBaseError(`run ${id} still ${run.status}`, undefined, run);
+        interval = Math.min(interval * 1.5, opts.maxIntervalMs ?? 15_000);
+      }
+    } catch (cause) {
+      const error = cause instanceof SandBaseError ? cause :
+        new SandBaseError("Polling interrupted. Resume with wait(error.runId) without resubmitting.");
+      if (error !== cause) Object.defineProperty(error, "cause", { value: cause });
+      error.runId = id;
+      error.runStatus = run?.status;
+      throw error;
     }
   }
 
   /** Run any capability and resolve with the finished result, sync or async. Rejects if the run failed. */
   async run(model: string, params: Record<string, unknown> = {}, opts: WaitOptions = {}): Promise<RunResult> {
     let run = await this.submit(model, params);
-    if (!TERMINAL.has(run.status)) run = await this.wait(run.id, opts);
+    if (!TERMINAL.has(run.status)) {
+      try {
+        run = await this.wait(run.id, opts);
+      } catch (error) {
+        if (error instanceof SandBaseError) error.runStatus ??= run.status;
+        throw error;
+      }
+    }
     if (run.status === "failed" || run.status === "timeout") throw new SandBaseError(`run ${run.id} ${run.status}`, undefined, run);
     return run;
   }

@@ -10,6 +10,7 @@
 """
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import re
@@ -46,6 +47,8 @@ class SandBaseError(RuntimeError):
         self.retry_after_seconds = retry_after_seconds
         self.status = status
         self.body = body
+        self.run_id: str | None = None
+        self.run_status: str | None = None
 
 
 def _can_poll(deadline: float, interval: float) -> bool:
@@ -126,12 +129,24 @@ class SandBase:
     def wait(self, run_id: str, timeout: float = 900, interval: float = 2.0, max_interval: float = 15.0) -> dict:
         """Poll GET /v1/run/{id} with backoff until the run reaches a terminal status."""
         deadline = time.monotonic() + timeout
+        status = None
         while True:
-            run = self.get(run_id)
+            try:
+                run = self.get(run_id)
+            except SandBaseError as exc:
+                exc.run_id, exc.run_status = run_id, status
+                raise
+            except (OSError, http.client.HTTPException, ValueError) as cause:
+                error = SandBaseError("Polling interrupted. Resume with wait(error.run_id) without resubmitting.")
+                error.run_id, error.run_status = run_id, status
+                raise error from cause
+            status = run.get("status")
             if run.get("status") in TERMINAL_STATUSES:
                 return run
             if not _can_poll(deadline, interval):
-                raise SandBaseError(f"run {run_id} still {run.get('status')} after {timeout:g}s", body=run)
+                error = SandBaseError(f"run {run_id} still {status} after {timeout:g}s", body=run)
+                error.run_id, error.run_status = run_id, status
+                raise error
             interval = min(interval * 1.5, max_interval)
 
     def run(self, model: str, params: dict | None = None, *, timeout: float = 900, raise_on_failure: bool = True,
@@ -139,7 +154,12 @@ class SandBase:
         """Run any capability and return the finished run, whether it is sync or async."""
         result = self.submit(model, params, **fields)
         if result.get("status") not in TERMINAL_STATUSES:
-            result = self.wait(result["id"], timeout=timeout)
+            try:
+                result = self.wait(result["id"], timeout=timeout)
+            except SandBaseError as exc:
+                if exc.run_status is None:
+                    exc.run_status = result.get("status")
+                raise
         if raise_on_failure and result.get("status") in ("failed", "timeout"):
             raise SandBaseError(f"run {result.get('id')} {result['status']}: {result.get('error')}", body=result)
         return result
