@@ -34,6 +34,21 @@ def estimate(model, prompt, completion):
     return breakdown(model, prompt, completion)[:4]
 
 
+def tier_comparison(model, prompt, completion):
+    """Compare whole requests across the nearest reachable input tier."""
+    if not model.get("context"):
+        return None
+    limit = min(100000000, model["context"] - completion)
+    starts = (tier[0] for tier in model["tiers"] if 1 < tier[0] <= limit)
+    start = min(starts, key=lambda count: abs(count - prompt), default=None)
+    if start is None:
+        return None
+    before = estimate(model, start - 1, completion)[3]
+    after = estimate(model, start, completion)[3]
+    return (f"Tier comparison with {completion:,} output tokens: "
+            f"{start - 1:,} input = USD {before.normalize():f}, {start:,} input = USD {after.normalize():f}")
+
+
 def compare(models, prompt, completion, query=""):
     validate_counts(prompt, completion)
     rows = []
@@ -232,6 +247,9 @@ def main():
     print(f"Input cost: USD {input_cost.normalize():f}")
     print(f"Output cost: USD {output_cost.normalize():f}")
     print(f"Estimated text cost: USD {total:f}")
+    boundary = tier_comparison(model, args.input, args.output)
+    if boundary:
+        print(boundary)
     if not model.get("context"):
         print("Context limit unknown. Check the model limit before sending this request.")
     if name.endswith(":free"):

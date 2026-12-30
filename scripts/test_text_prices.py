@@ -15,6 +15,16 @@ estimate = runpy.run_path(str(build.ROOT / "examples/python/estimate_text.py"))[
 
 
 class TextPrices(unittest.TestCase):
+    def test_nearest_reachable_tier(self):
+        compare = runpy.run_path(str(build.ROOT / "examples/python/estimate_text.py"))["tier_comparison"]
+        row = {"tiers": [[0, 1, 2], [100, 3, 4], [150, 5, 6]], "context": 200}
+        for count in (99, 100):
+            self.assertIn("99 input = USD 0.000199, 100 input = USD 0.0005", compare(row, count, 50))
+        self.assertIn("150 input = USD 0.00105", compare(row, 149, 50))
+        self.assertIn("100 input", compare(row, 149, 51))
+        self.assertIsNone(compare(row, 99, 101))
+        self.assertIsNone(compare(dict(row, context=None), 99, 50))
+
     def test_compare(self):
         compare = runpy.run_path(str(build.ROOT / "examples/python/estimate_text.py"))["compare"]
         models = {"a": {"tiers": [[0, 1, 1], [100, 5, 5]], "context": 101},
