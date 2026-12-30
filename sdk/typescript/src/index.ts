@@ -150,8 +150,7 @@ export class SandBase {
     for (;;) {
       const run = await this.get(id);
       if (TERMINAL.has(run.status)) return run;
-      if (Date.now() > deadline) throw new SandBaseError(`run ${id} still ${run.status}`, undefined, run);
-      await new Promise((r) => setTimeout(r, interval));
+      if (!(await canPoll(deadline, interval))) throw new SandBaseError(`run ${id} still ${run.status}`, undefined, run);
       interval = Math.min(interval * 1.5, opts.maxIntervalMs ?? 15_000);
     }
   }
@@ -203,8 +202,7 @@ export class SandBase {
     const deadline = Date.now() + (opts.timeoutMs ?? 900_000);
     let interval = opts.intervalMs ?? 2000;
     while (!["succeeded", "failed", "cancelled", "canceled"].includes(run.status)) {
-      if (Date.now() > deadline) throw new SandBaseError(`service run ${run.id} still ${run.status}`, undefined, run);
-      await sleep(interval);
+      if (!(await canPoll(deadline, interval))) throw new SandBaseError(`service run ${run.id} still ${run.status}`, undefined, run);
       interval = Math.min(interval * 1.5, 15_000);
       run = await this.request<ServiceRun>("GET", `/v1/services/${serviceId}/runs/${run.id}`);
     }
@@ -215,9 +213,8 @@ export class SandBase {
   private async waitAgentReady(agent: Agent, timeoutMs = 120_000): Promise<Agent> {
     const deadline = Date.now() + timeoutMs;
     while (agent.projection_status && agent.projection_status !== "ready") {
-      if (agent.projection_status === "failed" || Date.now() > deadline)
+      if (agent.projection_status === "failed" || !(await canPoll(deadline, 2000)))
         throw new SandBaseError(`agent ${agent.id} projection ${agent.projection_status}`, undefined, agent);
-      await sleep(2000);
       agent = await this.request<Agent>("GET", `/v1/agents/${agent.id}`);
     }
     return agent;
@@ -239,8 +236,7 @@ export class SandBase {
       }
       const session = await this.request<{ status: string; failure?: unknown }>("GET", `/v1/agents/sessions/${sessionId}`);
       if (session.status === "failed") throw new SandBaseError(`session ${sessionId} failed`, undefined, session);
-      if (Date.now() > deadline) throw new SandBaseError(`session ${sessionId} turn not finished`, undefined, session);
-      await sleep(interval);
+      if (!(await canPoll(deadline, interval))) throw new SandBaseError(`session ${sessionId} turn not finished`, undefined, session);
       interval = Math.min(interval * 1.5, 10_000);
     }
   }
@@ -288,7 +284,12 @@ interface SessionItem {
 }
 
 const TURN_TERMINAL = new Set(["completed", "failed", "cancelled", "canceled", "incomplete", "expired"]);
-const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+async function canPoll(deadline: number, interval: number): Promise<boolean> {
+  const remaining = deadline - Date.now();
+  if (remaining <= 0) return false;
+  await new Promise((resolve) => setTimeout(resolve, Math.min(interval, remaining)));
+  return interval < remaining && Date.now() < deadline;
+}
 const key = () => `sdk-${globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(16).slice(2)}`}`;
 
 export default SandBase;

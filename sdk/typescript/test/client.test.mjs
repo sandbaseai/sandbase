@@ -159,3 +159,32 @@ test("402 directs free chat users to safe diagnostic fields without exposing the
     return true;
   });
 });
+
+test("wait stops at the deadline and retains the last result without a late poll", async () => {
+  for (const intervalMs of [2000, 125]) {
+    let now = 0;
+    let polls = 0;
+    const sb = new SandBase({ apiKey: "test" });
+    sb.get = async () => {
+      polls++;
+      now += 250;
+      return { id: "r1", status: "processing" };
+    };
+    const clock = Date.now;
+    const timer = globalThis.setTimeout;
+    try {
+      Date.now = () => now;
+      globalThis.setTimeout = (resolve, ms) => {
+        assert.equal(ms, Math.min(intervalMs, 250));
+        now = 510;
+        resolve();
+      };
+      await assert.rejects(sb.wait("r1", { timeoutMs: 500, intervalMs }), e =>
+        e instanceof SandBaseError && e.body.id === "r1" && e.body.status === "processing");
+      assert.equal(polls, 1);
+    } finally {
+      Date.now = clock;
+      globalThis.setTimeout = timer;
+    }
+  }
+});

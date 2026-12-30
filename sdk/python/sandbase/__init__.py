@@ -48,6 +48,14 @@ class SandBaseError(RuntimeError):
         self.body = body
 
 
+def _can_poll(deadline: float, interval: float) -> bool:
+    remaining = deadline - time.monotonic()
+    if remaining <= 0:
+        return False
+    time.sleep(min(interval, remaining))
+    return interval < remaining and time.monotonic() < deadline
+
+
 class SandBase:
     def __init__(self, api_key: str | None = None, base_url: str | None = None, timeout: float = 300):
         self.api_key = (api_key or os.environ.get("SANDBASE_API_KEY") or "").strip()
@@ -122,9 +130,8 @@ class SandBase:
             run = self.get(run_id)
             if run.get("status") in TERMINAL_STATUSES:
                 return run
-            if time.monotonic() > deadline:
-                raise SandBaseError(f"run {run_id} still {run.get('status')} after {timeout:.0f}s", body=run)
-            time.sleep(interval)
+            if not _can_poll(deadline, interval):
+                raise SandBaseError(f"run {run_id} still {run.get('status')} after {timeout:g}s", body=run)
             interval = min(interval * 1.5, max_interval)
 
     def run(self, model: str, params: dict | None = None, *, timeout: float = 900, raise_on_failure: bool = True,
@@ -182,9 +189,8 @@ class SandBase:
         deadline = time.monotonic() + timeout
         interval = 2.0
         while run.get("status") not in ("succeeded", "failed", "cancelled", "canceled"):
-            if time.monotonic() > deadline:
+            if not _can_poll(deadline, interval):
                 raise SandBaseError(f"service run {run['id']} still {run.get('status')}", body=run)
-            time.sleep(interval)
             interval = min(interval * 1.5, 15.0)
             run = self.request("GET", f"/v1/services/{service_id}/runs/{run['id']}")
         if run.get("session_id"):
@@ -196,9 +202,8 @@ class SandBase:
     def _wait_agent_ready(self, agent: dict, timeout: float = 120) -> dict:
         deadline = time.monotonic() + timeout
         while agent.get("projection_status") not in (None, "ready"):
-            if agent.get("projection_status") == "failed" or time.monotonic() > deadline:
+            if agent.get("projection_status") == "failed" or not _can_poll(deadline, 2):
                 raise SandBaseError(f"agent {agent.get('id')} projection {agent.get('projection_status')}", body=agent)
-            time.sleep(2)
             agent = self.request("GET", f"/v1/agents/{agent['id']}")
         return agent
 
@@ -225,9 +230,8 @@ class SandBase:
             session = self.request("GET", f"/v1/agents/sessions/{session_id}")
             if session.get("status") == "failed":
                 raise SandBaseError(f"session {session_id} failed: {session.get('failure')}", body=session)
-            if time.monotonic() > deadline:
-                raise SandBaseError(f"session {session_id} turn not finished after {timeout:.0f}s", body=session)
-            time.sleep(interval)
+            if not _can_poll(deadline, interval):
+                raise SandBaseError(f"session {session_id} turn not finished after {timeout:g}s", body=session)
             interval = min(interval * 1.5, 10.0)
         if turn.get("status") != "completed":
             raise SandBaseError(f"turn {turn.get('id')} {turn.get('status')}: {turn.get('error')}", body=turn)

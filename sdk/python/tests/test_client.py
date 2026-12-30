@@ -142,6 +142,18 @@ class ClientTests(unittest.TestCase):
         with patch.object(self.client, "submit", return_value=result):
             self.assertEqual(self.client.run("example", raise_on_failure=False), result)
 
+    def test_poll_delay_is_bounded_by_remaining_time(self):
+        pending = {"id": "r1", "status": "processing"}
+        for interval, delay in [(2, 0.25), (0.125, 0.125)]:
+            with patch.object(self.client, "get", return_value=pending) as get, \
+                    patch("sandbase.time.monotonic", side_effect=[0, 0.25, 0.51]), \
+                    patch("sandbase.time.sleep") as sleep:
+                with self.assertRaisesRegex(SandBaseError, "after 0[.]5s") as caught:
+                    self.client.wait("r1", timeout=0.5, interval=interval)
+                self.assertEqual(caught.exception.body, pending)
+                get.assert_called_once_with("r1")
+                sleep.assert_called_once_with(delay)
+
     def test_wait_timeout_preserves_run(self):
         pending = {"id": "r1", "status": "processing"}
         with patch.object(self.client, "get", return_value=pending), patch("sandbase.time.monotonic", side_effect=[0, 2]):
