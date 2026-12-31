@@ -29,7 +29,6 @@
     "properties": {
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "`relevance` (default for a term query), `newest` (default for `*`), `oldest`, `name_asc`, `name_desc`"
       },
       "brand": {
@@ -38,22 +37,18 @@
       },
       "query": {
         "type": "string",
-        "example": "*",
         "description": "Search terms; `*` matches every label (default). Elasticsearch simple query syntax: quote a phrase or UPC."
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Zero-based offset of the first hit; pass `next_offset` from the previous page"
       },
       "status": {
         "type": "string",
-        "example": "all",
         "description": "Market status: `all` (DSLD status=2, default), `on_market` (status=1) or `off_market` (status=0)"
       },
       "page_size": {
         "type": "number",
-        "example": 20,
         "description": "Hits per page (1-100)"
       },
       "claim_type": {
@@ -61,19 +56,14 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "LanguaL codes; see `summary` for the code lists"
       },
       "label_claim": {
         "type": "string",
-        "example": "label_claim",
         "description": "Free-text label claim filter (DSLD `label_claim`)"
       },
       "product_name": {
         "type": "string",
-        "example": "product_name",
         "description": "Product name filter (DSLD `product_name`)"
       },
       "product_type": {
@@ -81,9 +71,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "LanguaL codes; see `summary` for the code lists"
       },
       "target_group": {
@@ -91,24 +78,18 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "LanguaL codes; see `summary` for the code lists"
       },
       "apply_synonyms": {
         "type": "boolean",
-        "example": false,
         "description": "Expand ingredient terms with DSLD ingredient-group synonyms (default true)"
       },
       "entry_year_end": {
         "type": "number",
-        "example": 2000,
         "description": "Latest DSLD entry year, inclusive"
       },
       "ingredient_name": {
         "type": "string",
-        "example": "ingredient_name",
         "description": "Ingredient name filter (DSLD `ingredient_name`); matches ingredient group synonyms when `apply_synonyms` is true"
       },
       "supplement_form": {
@@ -116,14 +97,10 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "LanguaL codes; see `summary` for the code lists"
       },
       "entry_year_start": {
         "type": "number",
-        "example": 2000,
         "description": "Earliest DSLD entry year, inclusive"
       },
       "ingredient_category": {

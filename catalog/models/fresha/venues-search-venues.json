@@ -46,7 +46,6 @@
       },
       "has_deals": {
         "type": "boolean",
-        "example": false,
         "description": "Only venues with deals. Default false."
       },
       "longitude": {
@@ -56,12 +55,10 @@
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Venues per page, 1-20 (default 20)."
       },
       "treatment_id": {
         "type": "string",
-        "example": "tag:eyelash-extensions",
         "description": "Taxonomy id from autocomplete.taxonomy[].id: `tag:eyelash-extensions`, `category:massage` or a treatment type `treatment:eyebrows-and-eyelashes/hybrid-lash-extensions`. Prefer this over a free-text `query` for a precise treatment match: free text is fuzzy (`eyelash extensions` also matches hair extensions). Pattern: ^((tag|category|type):[a-z0-9]+(-[a-z0-9]+)*|treatment:[a-z0-9]+(-[a-z0-9]+)*/[a-z0-9]+(-[a-z0-9]+)*)$."
       },
       "availability_date": {
@@ -70,7 +67,6 @@
       },
       "fresha_verified_only": {
         "type": "boolean",
-        "example": false,
         "description": "Only Fresha-verified venues. Default false."
       },
       "availability_start_time_to": {

@@ -29,12 +29,10 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Rows per page, from 1 to 100. Default 100. The request costs the same whatever the row count."
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Rows to skip for the next page. Default 0."
       },
       "search": {

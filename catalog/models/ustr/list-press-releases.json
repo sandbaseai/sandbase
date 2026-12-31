@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum items to return (default 20, max 50)."
       },
       "query": {

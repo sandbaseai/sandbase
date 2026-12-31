@@ -35,7 +35,6 @@
       },
       "active_only": {
         "type": "boolean",
-        "example": false,
         "description": "Keep only sets the source marks active; default false."
       },
       "product_line_id": {

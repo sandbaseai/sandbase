@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page of 24 vintages."
       },
       "sort": {
         "type": "string",
-        "example": "rating",
         "description": "`rating` (highest average first), `popularity` (most ratings), `price_asc`, `price_desc` or `discount` (largest discount first)."
       },
       "grapes": {
@@ -42,9 +40,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"Pinot Noir\"]"
-        ],
         "description": "Grape names as Vivino lists them, for example `Pinot Noir`, `Nebbiolo`, `Syrah`. Unknown names are rejected."
       },
       "ship_to": {
@@ -64,12 +59,10 @@
       },
       "price_max": {
         "type": "number",
-        "example": 10,
         "description": "Maximum bottle price in the ship-to market's currency."
       },
       "price_min": {
         "type": "number",
-        "example": 10,
         "description": "Minimum bottle price in the ship-to market's currency."
       },
       "min_rating": {

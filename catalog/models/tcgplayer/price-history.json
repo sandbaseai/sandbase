@@ -31,12 +31,10 @@
     "properties": {
       "range": {
         "type": "string",
-        "example": "quarter",
         "description": "History window; default quarter."
       },
       "detailed": {
         "type": "boolean",
-        "example": false,
         "description": "true: per-SKU buckets with sales counts; false (default): one row per day with per-printing prices."
       },
       "product_id": {

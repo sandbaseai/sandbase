@@ -33,7 +33,6 @@
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page of the JSON feed; pass next_page back here. Every tenant observed served all its openings on page 1 (up to 24) and an empty page 2."
       },
       "role": {
@@ -63,7 +62,6 @@
       },
       "include_description": {
         "type": "boolean",
-        "example": false,
         "description": "Include description_html and description_text per item (large). Default false keeps the result small."
       }
     }

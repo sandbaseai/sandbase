@@ -29,17 +29,14 @@
     "properties": {
       "sdir": {
         "type": "string",
-        "example": "1",
         "description": "Sort direction as the site encodes it (sdir)."
       },
       "sort": {
         "type": "string",
-        "example": "AR",
         "description": "Sort key as the site encodes it: AR (actual rank), PTS (fantasy points), NAME, PR (projected rank)... Pattern: ^[A-Z0-9_]{1,12}$."
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Row offset; the page serves 25 rows. Use next_offset from the previous page."
       },
       "status": {

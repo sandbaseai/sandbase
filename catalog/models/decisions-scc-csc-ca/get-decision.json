@@ -33,7 +33,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Character offset into the reasons (default 0); use the continuation cursor."
       },
       "item_id": {
@@ -43,12 +42,10 @@
       },
       "language": {
         "type": "string",
-        "example": "en",
         "description": "Page language: 'en' (default) or 'fr'. Every judgment is published in both official languages."
       },
       "max_chars": {
         "type": "number",
-        "example": 500,
         "description": "Most characters of reasons to return (default 30000)."
       }
     }

@@ -29,7 +29,6 @@
     "properties": {
       "url": {
         "type": "string",
-        "example": "docket_id",
         "description": "A pasted https://www.regulations.gov/docket/{docketId} URL; alternative to `docket_id`."
       },
       "docket_id": {

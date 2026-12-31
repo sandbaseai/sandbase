@@ -29,17 +29,14 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page number."
       },
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Records per page (1 to 100)."
       },
       "mipyme": {
         "type": "boolean",
-        "example": false,
         "description": "Filter processes reserved for MIPYMEs."
       },
       "status": {
@@ -60,7 +57,6 @@
       },
       "mipyme_women": {
         "type": "boolean",
-        "example": false,
         "description": "Filter processes reserved for women-owned MIPYMEs."
       },
       "process_code": {
@@ -69,7 +65,6 @@
       },
       "buying_unit_code": {
         "type": "number",
-        "example": 10,
         "description": "Numeric DGCP buying unit code (codigo_unidad_compra)."
       }
     }

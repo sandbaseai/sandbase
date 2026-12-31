@@ -31,12 +31,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Result page number (default 1, 30 jobs per page)."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum jobs to return from the page (default 20, max 30)."
       },
       "query": {
@@ -50,7 +48,6 @@
       },
       "prefecture_id": {
         "type": "number",
-        "example": 10,
         "description": "Optional JIS prefecture code 1-47 (e.g. 1=Hokkaido, 13=Tokyo, 14=Kanagawa, 23=Aichi, 27=Osaka, 40=Fukuoka)."
       }
     }

@@ -33,7 +33,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Number of ranked foods to return (1 to 100; default 20)."
       },
       "order": {
@@ -43,12 +42,10 @@
       },
       "serving": {
         "type": "string",
-        "example": "grams",
         "description": "Serving size basis: 'grams' (per 100g, default), 'household', 'calories' (per 200 kcal), or 'ounces'."
       },
       "database": {
         "type": "string",
-        "example": "common",
         "description": "USDA database filter: 'common' (default), 'sr' (Standard Release), 'fndds', or 'branded'."
       },
       "nutrient": {

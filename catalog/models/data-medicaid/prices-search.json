@@ -33,7 +33,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Results per page."
       },
       "query": {
@@ -43,7 +42,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "`next_offset` from the previous page; repeat the same input with it."
       },
       "effective_to": {

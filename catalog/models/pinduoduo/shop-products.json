@@ -31,6 +31,7 @@
     "properties": {
       "shop_id": {
         "type": "string",
+        "example": "815566846",
         "description": "The shop to read: its shop ID (mall_id, a digit string such as 815566846, the shop_id on live_ranking rows) or a shop link carrying mall_id. Other forms are rejected."
       },
       "page_token": {

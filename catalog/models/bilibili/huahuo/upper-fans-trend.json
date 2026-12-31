@@ -36,7 +36,6 @@
       "query_type": {
         "type": "integer",
         "title": "Query Type",
-        "example": 1,
         "description": "Query type."
       }
     }

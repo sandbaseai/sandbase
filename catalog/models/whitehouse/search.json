@@ -31,7 +31,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based results page."
       },
       "query": {

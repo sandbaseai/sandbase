@@ -29,12 +29,10 @@
     "properties": {
       "lang": {
         "type": "string",
-        "example": "nl",
         "description": "Label language for food group names and nutrient labels; the data is the same in both."
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Foods per page."
       },
       "query": {
@@ -47,9 +45,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Nutrient column tags to return per food instead of the default energy and macronutrient set, for example ['SUGAR_g', 'NA_mg', 'VITC_mg']; see list_nutrients. Matching is case-insensitive and 'ug' may stand for 'µg'."
       },
       "food_group": {

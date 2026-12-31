@@ -32,7 +32,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Matches to return (default 10, at most 50). Identifiers are usually unique; several matches mean duplicates or shared ids."
       },
       "value": {

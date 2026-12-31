@@ -33,10 +33,12 @@
     "properties": {
       "end_date": {
         "type": "string",
+        "example": "2027-07-14",
         "description": "Calendar date, YYYY-MM-DD, in the land's local time. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
       },
       "start_date": {
         "type": "string",
+        "example": "2027-07-01",
         "description": "Calendar date, YYYY-MM-DD, in the land's local time. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
       },
       "campground_id": {

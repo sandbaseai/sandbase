@@ -32,7 +32,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page number."
       },
       "year": {

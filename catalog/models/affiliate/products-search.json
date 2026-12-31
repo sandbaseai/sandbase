@@ -29,7 +29,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Page number, starting at 1."
       },
       "after": {
@@ -45,9 +44,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Aggregations to include: network, merchant, final_price, or dotted sub-fields such as network.name."
       },
       "fields": {
@@ -55,9 +51,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Product fields to return, for example `id`, `name`, `final_price`, `urls`."
       },
       "search": {
@@ -74,7 +67,6 @@
       },
       "sort_by": {
         "type": "string",
-        "example": "relevance",
         "description": "Sort field: relevance, id, barcode, ean, gtin, upc, isbn, asin, name, currency, regular_price, final_price, sale_discount, stock_quantity, commissionable_status, brand, category, color, gender, size, author, network.id, network.name, merchant.id, merchant.name, added_at, updated_at."
       },
       "per_page": {
@@ -84,12 +76,10 @@
       },
       "sort_order": {
         "type": "string",
-        "example": "asc",
         "description": "Sort direction."
       },
       "exact_total": {
         "type": "boolean",
-        "example": false,
         "description": "Count meta.total past 10,000 precisely, at some extra latency."
       },
       "balanced_mix": {
@@ -98,7 +88,6 @@
       },
       "duplicate_fields_to_exclude": {
         "type": "string",
-        "example": "[N]",
         "description": "Deduplicate by name, image_url, direct_url, barcode or merchant.id. Comma syntax applies each independently and accepts `[N]` caps (`name,merchant.id[10]`); `a||b` drops a row when either has appeared."
       }
     }

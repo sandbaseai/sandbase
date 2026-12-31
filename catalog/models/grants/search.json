@@ -29,12 +29,10 @@
     "properties": {
       "sort": {
         "type": "string",
-        "example": "posted_desc",
         "description": "Ordering. A publication-date window requires posted_desc."
       },
       "query": {
         "type": "string",
-        "example": "community solar",
         "description": "Keyword(s) matched by Grants.gov full-text search over title, number, description and agency. Separate words are matched with OR (`community solar` returns every notice mentioning either word); wrap a multi-word concept in double quotes (`\"community solar\"`) for an exact-phrase match. A multi-term query adds a warning saying so. Empty = browse."
       },
       "cursor": {
@@ -43,7 +41,6 @@
       },
       "expand": {
         "type": "boolean",
-        "example": false,
         "description": "Fetch the full detail record for every hit (one extra upstream request each; requires page_size <= 20)."
       },
       "statuses": {
@@ -51,14 +48,10 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"posted\"]"
-        ],
         "description": "Normalized status. posted = open for applications (source `posted`); forecast = planned, not yet open (source `forecasted`); closed = deadline passed, still listed (source `closed`); archived = removed from the public search after its archive date (source `archived`). Default posted+forecast; add closed/archived explicitly."
       },
       "page_size": {
         "type": "number",
-        "example": 20,
         "description": "Page size."
       },
       "agency_ids": {
@@ -66,9 +59,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Grants.gov agency codes (e.g. HHS-NIH11, NSF, USDA-RUS). Department-level codes without a hyphen (e.g. HHS, DOD) are expanded to all sub-agencies using one extra facet request. Use `facets` to list codes."
       },
       "published_to": {
@@ -80,9 +70,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Two-digit Grants.gov applicant eligibility codes, e.g. 00 State governments, 01 County governments, 02 City or township governments, 04 Special district governments, 05 Independent school districts, 06 Public and State controlled institutions of higher education, 07 Native American tribal governments (Federally recognized), 08 Public housing authorities/Indian housing authorities, 11 Native American tribal organizations (other than Federally recognized), 12 Nonprofits having a 501(c)(3) status, 13 Nonprofits without 501(c)(3), 20 Private institutions of higher education, 21 Individuals, 22 For profit organizations other than small businesses, 23 Small businesses, 25 Others, 99 Unrestricted. Any code matches (OR)."
       },
       "published_from": {
@@ -94,9 +81,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Grants.gov funding activity category codes, e.g. AG Agriculture, AR Arts, BC Business and Commerce, CD Community Development, CP Consumer Protection, DPR Disaster Prevention and Relief, ED Education, ELT Employment/Labor/Training, EN Energy, ENV Environment, FN Food and Nutrition, HL Health, HO Housing, HU Humanities, ISS Income Security and Social Services, IS Information and Statistics, LJL Law/Justice/Legal Services, NR Natural Resources, RA Recovery Act, RD Regional Development, ST Science and Technology, T Transportation, O Other. Any code matches (OR). Use `facets` for the live list."
       },
       "opportunity_number": {
@@ -108,9 +92,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "G Grant, CA Cooperative Agreement, PC Procurement Contract, O Other."
       },
       "assistance_listing_number": {

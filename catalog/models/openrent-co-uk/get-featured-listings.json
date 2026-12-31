@@ -33,12 +33,10 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum featured listings to return (default 10, max 20)."
       },
       "available_only": {
         "type": "boolean",
-        "example": false,
         "description": "When true, exclude listings marked as let agreed."
       }
     }

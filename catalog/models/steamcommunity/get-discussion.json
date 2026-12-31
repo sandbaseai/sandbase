@@ -34,17 +34,14 @@
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page of 15 replies. Default 1."
       },
       "forum": {
         "type": "number",
-        "example": 0,
         "description": "Subforum number from the topic URL /app/<app_id>/discussions/<forum>/<topic_id>/. Default 0 (General Discussions). Use with app_id and topic_id."
       },
       "app_id": {
         "type": "number",
-        "example": 10,
         "description": "Steam app id of the game, e.g. 294100. Use with topic_id instead of url."
       },
       "topic_id": {

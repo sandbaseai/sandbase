@@ -31,12 +31,10 @@
     "properties": {
       "year": {
         "type": "number",
-        "example": 1950,
         "description": "Optional publication year filter."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum volumes to return (default 20, max 100)."
       },
       "venue": {
@@ -46,7 +44,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based item offset (default 0)."
       },
       "continuation": {

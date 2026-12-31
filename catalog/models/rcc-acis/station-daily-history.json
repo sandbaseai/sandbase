@@ -33,7 +33,6 @@
       },
       "sid": {
         "type": "string",
-        "example": "USC00403280 6",
         "description": "Station id with its network code, e.g. `USC00403280 6` or `US1TNWL0099 6`; a bare ICAO/FAA id like `KBNA` also resolves."
       },
       "uid": {

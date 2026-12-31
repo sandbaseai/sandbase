@@ -31,7 +31,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page. Default 1."
       },
       "query": {
@@ -41,7 +40,6 @@
       },
       "per_page": {
         "type": "number",
-        "example": 20,
         "description": "Hits per page (Doofinder `rpp`), 1-100. Default 20."
       }
     }

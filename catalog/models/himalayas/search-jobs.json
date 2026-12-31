@@ -31,17 +31,14 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page number (default 1)."
       },
       "sort": {
         "type": "string",
-        "example": "relevant",
         "description": "relevant (Himalayas' default ranking) or recent (newest first by publication date)."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum items to return from the page (default 20, max 20)."
       },
       "query": {
@@ -59,7 +56,6 @@
       },
       "worldwide": {
         "type": "boolean",
-        "example": false,
         "description": "Restrict to worldwide remote roles when true."
       },
       "continuation": {

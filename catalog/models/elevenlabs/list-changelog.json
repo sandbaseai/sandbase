@@ -33,7 +33,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Entries per call (default 5)."
       },
       "since": {
@@ -42,12 +41,10 @@
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Offset."
       },
       "max_chars_per_entry": {
         "type": "number",
-        "example": 200,
         "description": "Cut each entry's content (default 4000)."
       }
     }

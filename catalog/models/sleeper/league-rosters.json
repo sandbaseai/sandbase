@@ -31,16 +31,15 @@
     "properties": {
       "week": {
         "type": "number",
-        "example": 10,
         "description": "Regular-season NFL week 1-18 to check. Defaults to Sleeper's current NFL week."
       },
       "league_id": {
         "type": "string",
+        "example": "1383225688680583168",
         "description": "Sleeper league id (digits), from a sleeper.com/leagues/<id> URL or the Sleeper app. Pattern: ^[0-9]{6,20}$."
       },
       "roster_id": {
         "type": "number",
-        "example": 10,
         "description": "Only this roster (1 to total_rosters). One roster is faster than the whole league."
       }
     }

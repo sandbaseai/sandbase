@@ -31,11 +31,11 @@
     "properties": {
       "news_id": {
         "type": "string",
+        "example": "4883675477075330",
         "description": "Numeric story id from `company_news`. Pattern: ^[0-9]{1,20}$."
       },
       "max_chars": {
         "type": "number",
-        "example": 20000,
         "description": "Maximum characters of `story_text` returned."
       }
     }

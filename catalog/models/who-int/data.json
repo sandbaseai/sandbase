@@ -34,9 +34,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Dim1 value codes, e.g. SEX_FMLE or AGEGROUP_YEARS0-4."
       },
       "dim2": {
@@ -44,9 +41,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Dim2."
       },
       "dim3": {
@@ -54,9 +48,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Dim3."
       },
       "cursor": {
@@ -65,27 +56,22 @@
       },
       "time_to": {
         "type": "number",
-        "example": 1000,
         "description": "Inclusive last year."
       },
       "year_to": {
         "type": "number",
-        "example": 1000,
         "description": "Alias of time_to. When both are set they must be the same year."
       },
       "page_size": {
         "type": "number",
-        "example": 100,
         "description": "Rows per page; the GHO server caps $top at 1000."
       },
       "time_from": {
         "type": "number",
-        "example": 1000,
         "description": "Inclusive first year."
       },
       "year_from": {
         "type": "number",
-        "example": 1000,
         "description": "Alias of time_from. When both are set they must be the same year."
       },
       "spatial_dims": {
@@ -93,9 +79,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "ISO3 country codes (BRA), WHO region codes (AFR), income-group codes (WB_HI) or GLOBAL."
       },
       "spatial_type": {

@@ -29,7 +29,6 @@
     "properties": {
       "url": {
         "type": "string",
-        "example": "https://dsld.od.nih.gov/label/{dsld_id}",
         "description": "Label page URL, `https://dsld.od.nih.gov/label/{dsld_id}`; alternative to `dsld_id`"
       },
       "dsld_id": {

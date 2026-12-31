@@ -31,12 +31,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page; has_more says whether the next page exists."
       },
       "sort": {
         "type": "string",
-        "example": "passed_desc",
         "description": "Ordering. Defaults to modified_desc with modified_since, passed_desc with a passed window, otherwise introduced_desc."
       },
       "type": {
@@ -58,12 +56,10 @@
       },
       "body_id": {
         "type": "number",
-        "example": 10,
         "description": "Only matters whose current body has this BodyId (see bodies)."
       },
       "page_size": {
         "type": "number",
-        "example": 20,
         "description": "Records per page, 1 to 100."
       },
       "passed_since": {

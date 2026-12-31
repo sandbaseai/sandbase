@@ -32,12 +32,10 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 100,
         "description": "Limit."
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Offset."
       },
       "edition": {
@@ -46,7 +44,6 @@
       },
       "version": {
         "type": "number",
-        "example": 10,
         "description": "Defaults to the latest version."
       },
       "dimension": {

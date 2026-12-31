@@ -33,7 +33,6 @@
       },
       "category_id": {
         "type": "string",
-        "example": "{1B405370-300B-4365-BE54-F9878DAB220F}",
         "description": "Category GUID, with or without braces, e.g. `{1B405370-300B-4365-BE54-F9878DAB220F}`. Omit for the root."
       }
     }

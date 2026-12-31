@@ -36,7 +36,6 @@
       },
       "max_chars": {
         "type": "number",
-        "example": 200,
         "description": "Cut content to about this many characters at a paragraph or word boundary; omit for the full article."
       }
     }

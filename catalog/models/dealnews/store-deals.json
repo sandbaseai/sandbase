@@ -31,7 +31,6 @@
     "properties": {
       "sort": {
         "type": "string",
-        "example": "hot",
         "description": "hot (DealNews popularity) or newest first."
       },
       "store": {

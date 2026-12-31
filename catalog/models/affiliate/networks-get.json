@@ -36,7 +36,6 @@
       },
       "fields": {
         "type": "string",
-        "example": "id,name,logo_url",
         "description": "Comma-separated field names to keep in each record, for example `id,name,logo_url`. Omit for every field."
       }
     }

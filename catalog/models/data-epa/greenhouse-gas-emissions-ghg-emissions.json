@@ -31,12 +31,10 @@
     "properties": {
       "year_to": {
         "type": "number",
-        "example": 2010,
         "description": "Last reporting year."
       },
       "year_from": {
         "type": "number",
-        "example": 2010,
         "description": "First reporting year."
       },
       "ghg_facility_id": {

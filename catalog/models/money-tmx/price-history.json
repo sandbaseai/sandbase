@@ -32,15 +32,16 @@
     "properties": {
       "end": {
         "type": "string",
+        "example": "2026-09-05",
         "description": "Last day, YYYY-MM-DD; defaults to today. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
       },
       "limit": {
         "type": "number",
-        "example": 30,
         "description": "Maximum number of bars returned by the site (newest first)."
       },
       "start": {
         "type": "string",
+        "example": "2026-09-01",
         "description": "First day, YYYY-MM-DD. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
       },
       "symbol": {

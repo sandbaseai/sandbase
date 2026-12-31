@@ -42,12 +42,10 @@
       },
       "lang": {
         "type": "string",
-        "example": "default",
         "description": "Preferred result language."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum number of results (default 5)."
       }
     }

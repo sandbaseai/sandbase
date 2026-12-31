@@ -42,7 +42,6 @@
       },
       "pageview_days": {
         "type": "number",
-        "example": 10,
         "description": "Days of page views to return, 1-60 (default 7). The current day is null (not yet aggregated)."
       }
     }

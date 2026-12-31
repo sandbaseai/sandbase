@@ -385,6 +385,7 @@
 | [Quora](quora.md) | [Search 6](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Quora%22) | data API |
 | [Resident Advisor](resident-advisor.md) | [Search 6](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Resident%20Advisor%22) | data API |
 | [Rumble](rumble.md) | [Search 6](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Rumble%22) | data API |
+| [SandBase](sandbase.md) | [Search 6](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22SandBase%22) | [Audio models (1)](sandbase.md#audio-models), [Data APIs (2)](sandbase.md#data-apis), [Image models (3)](sandbase.md#image-models) |
 | [SEC IAPD](sec-iapd.md) | [Search 6](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22SEC%20IAPD%22) | data API |
 | [Slickdeals](slickdeals.md) | [Search 6](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Slickdeals%22) | data API |
 | [Snapchat](snapchat.md) | [Search 6](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Snapchat%22) | data API |
@@ -487,7 +488,6 @@
 | [Resemble AI](resemble-ai.md) | [Search 5](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Resemble%20AI%22) | audio model |
 | [RockAuto](rockauto.md) | [Search 5](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22RockAuto%22) | data API |
 | [Rotten Tomatoes](rotten-tomatoes.md) | [Search 5](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Rotten%20Tomatoes%22) | data API |
-| [SandBase](sandbase.md) | [Search 5](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22SandBase%22) | [Audio models (1)](sandbase.md#audio-models), [Data APIs (2)](sandbase.md#data-apis), [Image models (2)](sandbase.md#image-models) |
 | [SEEK](seek.md) | [Search 5](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22SEEK%22) | data API |
 | [Sotheby's](sotheby-s.md) | [Search 5](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Sotheby%27s%22) | data API |
 | [Stack Overflow](stack-overflow.md) | [Search 5](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Stack%20Overflow%22) | data API |

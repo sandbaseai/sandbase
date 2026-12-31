@@ -36,12 +36,10 @@
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page number (datacenter pageNumber)."
       },
       "page_size": {
         "type": "number",
-        "example": 100,
         "description": "Rows per page (datacenter pageSize), 1-1000."
       }
     }

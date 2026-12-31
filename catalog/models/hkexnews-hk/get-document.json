@@ -36,12 +36,10 @@
       },
       "length": {
         "type": "number",
-        "example": 10,
         "description": "Bytes to fetch (max 1 MiB); default 1024."
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "First byte to fetch; default 0."
       }
     }

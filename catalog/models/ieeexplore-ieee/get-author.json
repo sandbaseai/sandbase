@@ -33,6 +33,7 @@
       },
       "author_id": {
         "type": "string",
+        "example": "37067863900",
         "description": "Pattern: ^[0-9]{1,18}$."
       }
     }

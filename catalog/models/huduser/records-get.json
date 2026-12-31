@@ -32,6 +32,7 @@
     "properties": {
       "id": {
         "type": "string",
+        "example": "0100199999",
         "description": "10-digit FIPS entity id (0100199999 = Autauga County, AL; 2500343300 = Mount Washington town, MA), a 5-digit ZIP for safmr, or a full source_record_id."
       },
       "dataset": {
@@ -41,7 +42,6 @@
       },
       "fiscal_year": {
         "type": "number",
-        "example": 1983,
         "description": "Fiscal year. fmr/safmr: 2018 or later (the file published for that year, the newest `_revised` file winning); income_limits: 2020 or later; fmr_history: the year column group to unpivot (FY1983 onwards; default the newest year in the file). Omitted: the current publication."
       },
       "hud_area_code": {

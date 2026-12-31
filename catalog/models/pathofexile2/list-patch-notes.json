@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based forum page number."
       },
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Maximum number of patch note threads to return."
       },
       "query": {

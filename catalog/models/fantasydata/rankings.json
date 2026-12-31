@@ -31,7 +31,6 @@
     "properties": {
       "scoring": {
         "type": "string",
-        "example": "STD",
         "description": "Standard, half-point PPR or full PPR. Default PPR, or STD for IDP, DL, LB and DB, which the site ranks in standard scoring only."
       },
       "position": {

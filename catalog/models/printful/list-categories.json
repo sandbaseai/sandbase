@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum categories to return (default 50)."
       },
       "query": {
@@ -38,7 +37,6 @@
       },
       "parent_id": {
         "type": "number",
-        "example": 10,
         "description": "Optional parent category ID (0 for top-level categories)."
       }
     }

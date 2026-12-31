@@ -33,17 +33,14 @@
       },
       "sort": {
         "type": "string",
-        "example": "published",
         "description": "Sort by publication (default) or last change."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Results per page, default 10 (Ubuntu's maximum is 20)."
       },
       "order": {
         "type": "string",
-        "example": "newest",
         "description": "Default newest."
       },
       "query": {
@@ -59,9 +56,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"needed\"]"
-        ],
         "description": "Package statuses to match (any)."
       },
       "package": {
@@ -78,14 +72,10 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"critical\"]"
-        ],
         "description": "Ubuntu priorities to match (any)."
       },
       "exact_package": {
         "type": "boolean",
-        "example": false,
         "description": "Keep only CVEs listing exactly this package, with the given status on the given release. Default true."
       }
     }

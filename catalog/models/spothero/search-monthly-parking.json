@@ -33,6 +33,7 @@
       },
       "starts": {
         "type": "string",
+        "example": "2027-01-01",
         "description": "Desired start date `YYYY-MM-DD` (midnight local is used) or a local time. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}(T[0-9]{2}:[0-9]{2}(:[0-9]{2})?)?$."
       },
       "latitude": {
@@ -42,7 +43,6 @@
       },
       "oversize": {
         "type": "boolean",
-        "example": false,
         "description": "Oversize."
       },
       "longitude": {
@@ -52,12 +52,10 @@
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Results per page (default 10, at most 25)."
       },
       "max_distance_meters": {
         "type": "number",
-        "example": 100,
         "description": "Max distance meters."
       }
     }

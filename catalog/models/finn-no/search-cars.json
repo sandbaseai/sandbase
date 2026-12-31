@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based. FINN serves at most 50 pages per search; narrow the filters to go further."
       },
       "sort": {
         "type": "string",
-        "example": "newest",
         "description": "Default newest. closest needs a radius."
       },
       "fuels": {
@@ -42,9 +40,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"petrol\"]"
-        ],
         "description": "Results match any."
       },
       "query": {
@@ -56,24 +51,18 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "FINN make or model codes; results match any. Makes: 0.744 Audi, 0.749 BMW, 0.8101 BYD, 0.757 Citroen, 0.818 Volvo; models such as 1.818.7651 (Volvo XC90) and every other make come from filter_values."
       },
       "latitude": {
         "type": "number",
-        "example": 10,
         "description": "Centre of a radius search; needs longitude and radius_km."
       },
       "max_year": {
         "type": "number",
-        "example": 1900,
         "description": "Model year."
       },
       "min_year": {
         "type": "number",
-        "example": 1900,
         "description": "Model year."
       },
       "locations": {
@@ -81,29 +70,22 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "FINN place codes, up to 10; results match any of them. Counties: 0.22042 Agder, 0.20003 Akershus, 0.20007 Buskerud, 0.20020 Finnmark, 0.22034 Innlandet, 0.20015 Møre og Romsdal, 0.20018 Nordland, 0.20061 Oslo, 0.20012 Rogaland, 0.20506 Svalbard, 0.20009 Telemark, 0.20019 Troms, 0.20016 Trøndelag, 0.20008 Vestfold, 0.22046 Vestland, 0.20002 Østfold. Municipalities and districts (e.g. 1.20061.20507 for Bygdøy - Frogner) come from filter_values. Not combinable with a radius."
       },
       "longitude": {
         "type": "number",
-        "example": 10,
         "description": "Centre of a radius search, e.g. 10.75."
       },
       "max_price": {
         "type": "number",
-        "example": 10,
         "description": "NOK, inclusive."
       },
       "min_price": {
         "type": "number",
-        "example": 10,
         "description": "NOK, inclusive."
       },
       "radius_km": {
         "type": "number",
-        "example": 10,
         "description": "Radius around latitude and longitude, in kilometres."
       },
       "body_types": {
@@ -111,59 +93,46 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"hatchback3_door\"]"
-        ],
         "description": "Results match any."
       },
       "sales_form": {
         "type": "string",
-        "example": "used",
         "description": "Default: all of them."
       },
       "seller_type": {
         "type": "string",
-        "example": "franchise_dealer",
         "description": "Seller type."
       },
       "wheel_drive": {
         "type": "string",
-        "example": "all",
         "description": "all is four-wheel drive."
       },
       "max_power_hp": {
         "type": "number",
-        "example": 10,
         "description": "Horsepower."
       },
       "min_power_hp": {
         "type": "number",
-        "example": 10,
         "description": "Horsepower."
       },
       "transmission": {
         "type": "string",
-        "example": "manual",
         "description": "Transmission."
       },
       "vehicle_class": {
         "type": "string",
-        "example": "passenger_car",
         "description": "Vehicle class."
       },
       "max_mileage_km": {
         "type": "number",
-        "example": 10,
         "description": "Kilometres."
       },
       "min_mileage_km": {
         "type": "number",
-        "example": 10,
         "description": "Kilometres."
       },
       "published_today": {
         "type": "boolean",
-        "example": false,
         "description": "true keeps only listings published today."
       }
     }

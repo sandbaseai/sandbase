@@ -33,12 +33,10 @@
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page. Defaults to 1."
       },
       "sort": {
         "type": "string",
-        "example": "newest",
         "description": "Defaults to newest."
       },
       "areas": {
@@ -46,9 +44,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "StreetEasy areas by slug (astoria, upper-west-side, uws, hudson-yards, brooklyn), display name (Upper West Side) or numeric id. Defaults to all NYC when no area, url, building or zip_code is given."
       },
       "building": {
@@ -61,27 +56,22 @@
       },
       "max_beds": {
         "type": "number",
-        "example": 10,
         "description": "Max beds."
       },
       "max_sqft": {
         "type": "number",
-        "example": 10,
         "description": "Max sqft."
       },
       "min_beds": {
         "type": "number",
-        "example": 10,
         "description": "0 is a studio."
       },
       "min_sqft": {
         "type": "number",
-        "example": 10,
         "description": "Min sqft."
       },
       "per_page": {
         "type": "number",
-        "example": 10,
         "description": "Defaults to 50."
       },
       "zip_code": {
@@ -93,24 +83,18 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"WASHER_DRYER\"]"
-        ],
         "description": "Must-have amenities."
       },
       "max_price": {
         "type": "number",
-        "example": 10,
         "description": "Monthly rent, USD."
       },
       "min_baths": {
         "type": "number",
-        "example": 10,
         "description": "Min baths."
       },
       "min_price": {
         "type": "number",
-        "example": 10,
         "description": "Monthly rent, USD."
       },
       "available_by": {
@@ -119,7 +103,6 @@
       },
       "pets_allowed": {
         "type": "boolean",
-        "example": false,
         "description": "Only true filters; false is the same as omitting it."
       },
       "available_from": {

@@ -41,7 +41,6 @@
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Default 25."
       },
       "date_start": {
@@ -63,7 +62,6 @@
       },
       "active_awards": {
         "type": "boolean",
-        "example": false,
         "description": "Only active awards (ActiveAwards=true)."
       },
       "prog_ele_code": {
@@ -72,12 +70,10 @@
       },
       "expired_awards": {
         "type": "boolean",
-        "example": false,
         "description": "Only expired awards (ExpiredAwards=true)."
       },
       "include_abstract": {
         "type": "boolean",
-        "example": false,
         "description": "Default true."
       },
       "awardee_state_code": {

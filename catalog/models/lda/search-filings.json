@@ -29,7 +29,6 @@
     "properties": {
       "sort": {
         "type": "string",
-        "example": "newest_posted",
         "description": "Order by posting time. Omit for lda.gov's default order."
       },
       "issue": {
@@ -42,22 +41,18 @@
       },
       "client_id": {
         "type": "number",
-        "example": 10,
         "description": "Client id from search_clients (one registrant-client relationship)."
       },
       "page_size": {
         "type": "number",
-        "example": 25,
         "description": "Results per page (lda.gov caps pages at 25)."
       },
       "amount_max": {
         "type": "number",
-        "example": 10,
         "description": "Maximum reported income or expenses, US dollars."
       },
       "amount_min": {
         "type": "number",
-        "example": 10,
         "description": "Minimum reported income or expenses, US dollars."
       },
       "client_name": {
@@ -67,17 +62,14 @@
       },
       "filing_type": {
         "type": "string",
-        "example": "RR",
         "description": "LDA filing type code: RR registration (LD-1), RA its amendment, Q1-Q4 quarterly reports (LD-2), 1A-4A amendments, 1T-4T terminations; Y suffix = no activity; M*/Y* are the pre-2008 semiannual forms."
       },
       "filing_year": {
         "type": "number",
-        "example": 1999,
         "description": "Reporting year (filings from 1999)."
       },
       "lobbyist_id": {
         "type": "number",
-        "example": 10,
         "description": "Lobbyist id from a filing's lobbying_activities."
       },
       "client_state": {
@@ -90,7 +82,6 @@
       },
       "filing_period": {
         "type": "string",
-        "example": "first_quarter",
         "description": "Reporting period; quarterly since 2008, mid_year/year_end before."
       },
       "lobbyist_name": {
@@ -103,7 +94,6 @@
       },
       "registrant_id": {
         "type": "number",
-        "example": 10,
         "description": "Registrant id from search_registrants."
       },
       "registrant_name": {

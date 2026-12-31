@@ -31,12 +31,10 @@
     "properties": {
       "type": {
         "type": "string",
-        "example": "Technical",
         "description": "Type."
       },
       "status": {
         "type": "string",
-        "example": "Verified",
         "description": "Status."
       },
       "rfc_number": {

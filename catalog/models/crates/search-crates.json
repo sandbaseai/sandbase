@@ -29,7 +29,6 @@
     "properties": {
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "Default `relevance` with a `query`, `recent-downloads` otherwise."
       },
       "names": {
@@ -37,9 +36,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"ids[]\"]"
-        ],
         "description": "Exact crate names to fetch listing records for in one call (the API's `ids[]`)."
       },
       "query": {
@@ -60,12 +56,10 @@
       },
       "team_id": {
         "type": "number",
-        "example": 10,
         "description": "Crates owned by this crates.io team id (`get_owners`)."
       },
       "user_id": {
         "type": "number",
-        "example": 10,
         "description": "Crates owned by this crates.io user id (`get_owners` / `get_user`)."
       },
       "category": {
@@ -74,7 +68,6 @@
       },
       "per_page": {
         "type": "number",
-        "example": 10,
         "description": "Per page."
       }
     }

@@ -33,6 +33,7 @@
       },
       "lot_id": {
         "type": "string",
+        "example": "318256200",
         "description": "HiBid lot id (eventItemId), e.g. 318256200. Pattern: ^[0-9]{1,12}$."
       }
     }

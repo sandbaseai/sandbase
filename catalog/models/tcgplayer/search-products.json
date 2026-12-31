@@ -33,12 +33,10 @@
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page number; default 1."
       },
       "size": {
         "type": "number",
-        "example": 10,
         "description": "Products per page, 1-48; default 24 (what the site uses)."
       },
       "query": {
@@ -53,7 +51,6 @@
       },
       "product_type": {
         "type": "string",
-        "example": "Cards",
         "description": "Restrict to single cards or sealed products."
       }
     }

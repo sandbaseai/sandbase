@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based results page (default 1)."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum press releases to return per page (default 10)."
       },
       "query": {

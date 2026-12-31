@@ -40,7 +40,6 @@
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Page of a table's columns, 50 each, from 1. The rows are the same on every page."
       },
       "dataset": {

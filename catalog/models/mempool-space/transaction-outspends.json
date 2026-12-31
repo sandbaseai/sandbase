@@ -36,7 +36,6 @@
       },
       "start_index": {
         "type": "number",
-        "example": 10,
         "description": "First output index of the page (default 0); pass the previous page's `next_start_index`."
       }
     }

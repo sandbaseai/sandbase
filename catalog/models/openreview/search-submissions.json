@@ -31,17 +31,14 @@
     "properties": {
       "api": {
         "type": "string",
-        "example": "v2",
         "description": "Which OpenReview index to search; the two are disjoint. `v2` (api2.openreview.net; default): venues run on API 2, i.e. NeurIPS 2023, ICLR 2024 and every later edition, TMLR and the `OpenReview.net/Public_Article` dblp preprint records. `v1` (api.openreview.net; rate-limited to 5 requests per minute per IP): ICLR 2017-2023, NeurIPS 2021-2022 and their workshops, older dblp records. A paper from ICLR 2023 (e.g. ReAct) is found only with `v1`; an empty page carries an `other_index` warning naming the index to retry."
       },
       "field": {
         "type": "string",
-        "example": "all",
         "description": "Which content fields the terms are matched against (default `all`)."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Results per page, 1-100 (default 25)."
       },
       "query": {
@@ -51,12 +48,10 @@
       },
       "venue": {
         "type": "string",
-        "example": "ICLR.cc/2025/Conference",
         "description": "Venue group id to scope the search to, e.g. `ICLR.cc/2025/Conference` or `TMLR` (the `id` from list_venues / get_venue). The index matches the id as a case-sensitive prefix: a parent id such as `NeurIPS.cc/2026` covers every track and workshop of that year, `NeurIPS.cc/2026/Conference` only the main track. A venue that has not released its submissions publicly (a NeurIPS main track before the conference, get_venue `public_submissions` unset) yields an empty page, with an `empty_venue_scope` warning. Omit or pass `all` for every venue."
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based offset of the first result; pass the previous page's `next_offset` to continue."
       }
     }

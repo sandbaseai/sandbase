@@ -33,7 +33,6 @@
       },
       "sort": {
         "type": "string",
-        "example": "best_match",
         "description": "Result order. Default best_match."
       },
       "cursor": {
@@ -42,7 +41,6 @@
       },
       "status": {
         "type": "string",
-        "example": "any",
         "description": "any (default: the site's mix of on-sale listings with a few sold ones), on_sale, or sold (sale pending or completed: realized prices)."
       },
       "keyword": {
@@ -59,12 +57,10 @@
       },
       "max_price": {
         "type": "number",
-        "example": 10,
         "description": "Maximum price in USD."
       },
       "min_price": {
         "type": "number",
-        "example": 10,
         "description": "Minimum price in USD."
       },
       "conditions": {
@@ -72,9 +68,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"new\"]"
-        ],
         "description": "Only these item conditions."
       },
       "category_ids": {

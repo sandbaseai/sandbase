@@ -33,7 +33,6 @@
       },
       "country": {
         "type": "string",
-        "example": "GB",
         "description": "RS storefront country (ISO code; UK is accepted for GB). Default GB. Prices, currency, stock and language follow the storefront."
       },
       "stock_number": {

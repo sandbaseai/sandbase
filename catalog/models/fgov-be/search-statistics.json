@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum views to return (default 20, max 100)."
       },
       "query": {
@@ -38,7 +37,6 @@
       },
       "locale": {
         "type": "string",
-        "example": "en",
         "description": "Optional language filter (en, fr, nl, or de)."
       }
     }

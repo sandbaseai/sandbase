@@ -46,12 +46,10 @@
       },
       "quarter": {
         "type": "number",
-        "example": 4,
         "description": "SDUD only: calendar quarter."
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Rows per page (default 8000, the datastore maximum)."
       },
       "as_of_date": {

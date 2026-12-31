@@ -29,12 +29,10 @@
     "properties": {
       "sort": {
         "type": "string",
-        "example": "entered_desc",
         "description": "Order, newest first, missing values last. Defaults to entered_desc, or updated_desc when only updated_since is given."
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Records per page."
       },
       "agency": {

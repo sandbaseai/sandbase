@@ -31,12 +31,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "One-based page number (default 1)."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum datasets to return (default 10, max 30)."
       },
       "query": {
@@ -46,7 +44,6 @@
       },
       "data_type": {
         "type": "string",
-        "example": "TOTAL",
         "description": "Dataset type filter (default TOTAL)."
       }
     }

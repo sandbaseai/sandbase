@@ -33,12 +33,10 @@
       },
       "kind": {
         "type": "string",
-        "example": "category",
         "description": "category (default) or collection."
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "0-based page; default 0."
       },
       "slug": {
@@ -48,12 +46,10 @@
       },
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "Ordering; default relevance (the site's relevance, releaseDate, recentGrossTotal, deltaInstalls, ratingsScore)."
       },
       "hosting": {
         "type": "string",
-        "example": "cloud",
         "description": "Hosting filter: cloud, server or data_center."
       },
       "product": {
@@ -62,7 +58,6 @@
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Results per page, 1-50; default 18 (the site's page size)."
       }
     }

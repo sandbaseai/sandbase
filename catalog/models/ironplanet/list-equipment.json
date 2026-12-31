@@ -37,47 +37,38 @@
       },
       "sort": {
         "type": "string",
-        "example": "bm asc",
         "description": "Sort key as the site encodes it: `bm asc` Best Match, `p asc`/`p desc` price, `d asc` closest to the exit IP (not reproducible), `ad asc`/`ad desc` ending sooner/later, `yr desc` year (newest first)."
       },
       "type_id": {
         "type": "number",
-        "example": 10,
         "description": "Sub-type id within the category (`t`), e.g. 12912 Tracked Excavator; discover via `include_facets`."
       },
       "location": {
         "type": "string",
-        "example": "l2",
         "description": "Location code (`l2`): a country (`USA`, `CAN`, `MEX`) or country-region (`USA-TX`). Pattern: ^[A-Z]{2,3}(-[A-Z0-9]{2,3})?$."
       },
       "page_size": {
         "type": "number",
-        "example": 20,
         "description": "Items per page (`prows`)."
       },
       "marketplace": {
         "type": "string",
-        "example": "I",
         "description": "Marketplace (`ms`): I IronPlanet, M Marketplace-E, T TruckPlanet, G GovPlanet, R Ritchie Bros. Auctioneers, S SalvageSale."
       },
       "sale_format": {
         "type": "string",
-        "example": "D",
         "description": "Buying format (`fp`): D any auction, A online auction, L on-site auction, S sealed auction, B Buy Now, M Make Offer."
       },
       "year_bucket": {
         "type": "number",
-        "example": 2020,
         "description": "Model-year bucket (`yr`): 2020 = 2020 and newer, 2015 = 2015-2019, 2010 = 2010-2014, 2000 = 2000-2009, 1900 = before 2000."
       },
       "continuation": {
         "type": "string",
-        "example": "next_offset",
         "description": "Continuation cursor: the `next_offset` of the previous page as a decimal string. Pattern: ^[0-9]{1,7}$."
       },
       "price_bucket": {
         "type": "number",
-        "example": 10,
         "description": "USD price bucket lower bound (`p_us`): -1 any USD price, 1000, 5000, 10000, 50000, 100000, 500000, 1000000."
       },
       "category_slug": {
@@ -87,12 +78,10 @@
       },
       "include_facets": {
         "type": "boolean",
-        "example": false,
         "description": "Also return the page's facet links (type, buying format, make, location, year, price, marketplace) with counts."
       },
       "ironclad_assurance": {
         "type": "boolean",
-        "example": false,
         "description": "Only items with (true) or without (false) IronClad Assurance (`ica`)."
       }
     }

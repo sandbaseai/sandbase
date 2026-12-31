@@ -31,11 +31,11 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Listings per page."
       },
       "user_id": {
         "type": "string",
+        "example": "166215742",
         "description": "Numeric OfferUp user id. Pattern: ^[0-9]{1,12}$."
       },
       "continuation": {

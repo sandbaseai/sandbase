@@ -29,7 +29,6 @@
     "properties": {
       "url": {
         "type": "string",
-        "example": "/content/pkg/{package_id}/html/{id}.htm",
         "description": "A govinfo.gov content URL (`/content/pkg/{package_id}/html/{id}.htm`) or details URL instead of the ids."
       },
       "granule_id": {

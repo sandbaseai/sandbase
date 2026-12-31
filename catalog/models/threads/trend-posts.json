@@ -41,6 +41,7 @@
       },
       "trend_id": {
         "type": "string",
+        "example": "1635213951738679",
         "description": "Trend ID for trend_posts: the id of a trending row, or trend.id on a post. Once a trend leaves the trending list, its posts may no longer be found."
       },
       "page_token": {

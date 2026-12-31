@@ -41,7 +41,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 5000,
         "description": "Maximum records returned; `truncated` says when more matched."
       },
       "source": {
@@ -55,7 +54,6 @@
       },
       "day_range": {
         "type": "number",
-        "example": 1,
         "description": "Days of data ending at `date` (or now). Each day counts as one transaction against the key's 5000 per 10 minutes. 1 is the current UTC date only, so it is empty until that day's first overpass is published; pass 2 to include yesterday."
       }
     }

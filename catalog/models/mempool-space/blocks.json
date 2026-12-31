@@ -29,7 +29,6 @@
     "properties": {
       "start_height": {
         "type": "number",
-        "example": 10,
         "description": "Highest block to return (default: the tip); pass the previous page's `next_start_height`."
       }
     }

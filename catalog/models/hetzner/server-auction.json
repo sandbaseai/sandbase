@@ -29,17 +29,14 @@
     "properties": {
       "ecc": {
         "type": "boolean",
-        "example": false,
         "description": "When true, keep only servers with ECC RAM."
       },
       "gpu": {
         "type": "boolean",
-        "example": false,
         "description": "When true, keep only servers listed with a GPU."
       },
       "sort": {
         "type": "string",
-        "example": "price_asc",
         "description": "Sort."
       },
       "cursor": {
@@ -48,17 +45,14 @@
       },
       "currency": {
         "type": "string",
-        "example": "EUR",
         "description": "Currency."
       },
       "page_size": {
         "type": "number",
-        "example": 20,
         "description": "Page size."
       },
       "cpu_vendor": {
         "type": "string",
-        "example": "AMD",
         "description": "Cpu vendor."
       },
       "datacenter": {
@@ -67,22 +61,18 @@
       },
       "drive_type": {
         "type": "string",
-        "example": "nvme",
         "description": "Keep servers with at least one drive of this type."
       },
       "min_ram_gb": {
         "type": "number",
-        "example": 10,
         "description": "Min ram gb."
       },
       "min_storage_gb": {
         "type": "number",
-        "example": 10,
         "description": "Total installed storage in GB."
       },
       "max_monthly_price": {
         "type": "number",
-        "example": 10,
         "description": "Server monthly price (excluding IPv4 and VAT) in `currency`."
       }
     }

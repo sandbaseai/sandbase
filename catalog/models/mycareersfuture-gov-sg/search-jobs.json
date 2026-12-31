@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based page number (default 0)."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum jobs to return per page (default 20, max 50)."
       },
       "query": {
@@ -43,7 +41,6 @@
       },
       "sort_by": {
         "type": "string",
-        "example": "new_posting_date",
         "description": "Sort order: new_posting_date (newest first, default), relevancy (MyCareersFuture's own best-match order), or min_monthly_salary (highest minimum monthly salary first)."
       }
     }

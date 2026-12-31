@@ -29,17 +29,14 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Rows per page (client-side window over the single ranking page Numbeo serves). Default 100."
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "0-based row offset; pass the returned next_offset to continue."
       },
       "region": {
         "type": "string",
-        "example": "002",
         "description": "UN M49 region filter: 002 Africa, 019 America, 142 Asia, 150 Europe, 009 Oceania. Default: worldwide."
       },
       "release": {

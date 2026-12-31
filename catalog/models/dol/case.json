@@ -35,7 +35,6 @@
       },
       "program": {
         "type": "string",
-        "example": "lca",
         "description": "lca: H-1B, H-1B1 and E-3 labor condition applications. perm: permanent labor certifications. pw: prevailing wage determinations."
       },
       "quarter": {
@@ -45,7 +44,6 @@
       },
       "variant": {
         "type": "string",
-        "example": "new_form",
         "description": "Layout variant where OFLC published two files for one period."
       },
       "case_number": {

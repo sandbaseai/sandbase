@@ -33,7 +33,6 @@
       },
       "max_chars": {
         "type": "number",
-        "example": 100,
         "description": "Cut `readme` to this many characters. The whole README is returned when omitted."
       }
     }

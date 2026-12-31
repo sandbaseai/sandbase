@@ -29,17 +29,14 @@
     "properties": {
       "year": {
         "type": "number",
-        "example": 2016,
         "description": "Even state election year, 2016 to 2026. Defaults to 2026."
       },
       "party": {
         "type": "string",
-        "example": "democratic",
         "description": "Party primary; required for state_primary results."
       },
       "election": {
         "type": "string",
-        "example": "general",
         "description": "general (November) or state_primary (September). Defaults to general."
       }
     }

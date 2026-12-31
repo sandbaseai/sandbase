@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum number of GPU tiers to return (default 20, max 100)."
       },
       "gpu_name": {
@@ -38,7 +37,6 @@
       },
       "offer_type": {
         "type": "string",
-        "example": "on-demand",
         "description": "Rental type: 'on-demand' (default) or 'bid'."
       }
     }

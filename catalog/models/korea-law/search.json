@@ -31,12 +31,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "50 results per page."
       },
       "type": {
         "type": "string",
-        "example": "national_law",
         "description": "national_law (default) covers act (법률), enforcement_decree (대통령령) and enforcement_rule (총리령, 부령). administrative_rule: 고시, 훈령, 예규, 공고. local_ordinance: 조례, 규칙."
       },
       "query": {
@@ -46,17 +44,14 @@
       },
       "region": {
         "type": "string",
-        "example": "서울특별시",
         "description": "Province or metropolitan city, local_ordinance only. Put a district such as 수성구 in query."
       },
       "versions": {
         "type": "string",
-        "example": "in_force",
         "description": "in_force (default). in_force_and_upcoming adds promulgated versions not in force yet, national laws only. past searches the site's history list, repealed laws included, by title only."
       },
       "search_in": {
         "type": "string",
-        "example": "title",
         "description": "title (default) or the full text."
       }
     }

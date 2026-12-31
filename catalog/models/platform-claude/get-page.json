@@ -38,12 +38,10 @@
       },
       "section": {
         "type": "string",
-        "example": "Image limits and costs",
         "description": "Heading text or anchor to return only that section, e.g. `Image limits and costs`."
       },
       "max_chars": {
         "type": "number",
-        "example": 200,
         "description": "Truncate `content` to this many characters; the whole text is returned when omitted."
       }
     }

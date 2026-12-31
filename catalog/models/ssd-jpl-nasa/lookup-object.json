@@ -31,7 +31,6 @@
     "properties": {
       "group": {
         "type": "string",
-        "example": "ast",
         "description": "Limit to one group: ast asteroids, com comets, pln planets, sat natural satellites, sct spacecraft, mb major bodies, sb small bodies."
       },
       "query": {

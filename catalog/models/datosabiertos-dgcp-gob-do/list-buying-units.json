@@ -29,17 +29,14 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Page."
       },
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Limit."
       },
       "buying_unit_code": {
         "type": "number",
-        "example": 10,
         "description": "Exact numeric buying unit code (e.g. 1525)."
       }
     }

@@ -46,17 +46,14 @@
       },
       "include_notes": {
         "type": "boolean",
-        "example": false,
         "description": "Fetch agenda and minutes notes (converted from RTF to plain text)."
       },
       "include_votes": {
         "type": "boolean",
-        "example": false,
         "description": "Fetch each member's vote for items with a recorded result, one request per item, at most 20 items per call (the rest keep votes null and the result is marked partial). Combine with query."
       },
       "include_attachments": {
         "type": "boolean",
-        "example": false,
         "description": "Fetch attachment links for each linked file."
       }
     }

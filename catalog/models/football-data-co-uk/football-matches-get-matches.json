@@ -36,12 +36,10 @@
       },
       "limit": {
         "type": "number",
-        "example": 100,
         "description": "Maximum number of match rows to return (default 100, max 500)."
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Zero-based row offset for pagination."
       },
       "div_code": {

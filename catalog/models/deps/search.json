@@ -31,7 +31,6 @@
     "properties": {
       "kind": {
         "type": "string",
-        "example": "PACKAGE",
         "description": "Restrict to `PACKAGE` or `PROJECT` results."
       },
       "query": {

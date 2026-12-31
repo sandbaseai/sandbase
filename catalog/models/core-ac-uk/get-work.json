@@ -31,6 +31,7 @@
     "properties": {
       "work_id": {
         "type": "string",
+        "example": "166095663",
         "description": "Numeric CORE work ID (e.g. '1' or '171513974') or https://core.ac.uk/works/<id> URL."
       }
     }

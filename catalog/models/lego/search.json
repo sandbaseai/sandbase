@@ -31,12 +31,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Page."
       },
       "sort": {
         "type": "string",
-        "example": "RELEVANCE_DESC",
         "description": "Sort id as the site lists it in sort_options (KEY_DIRECTION)."
       },
       "query": {
@@ -46,7 +44,6 @@
       },
       "locale": {
         "type": "string",
-        "example": "en-US",
         "description": "Storefront locale sent as the x-locale header (language-REGION, e.g. en-US, en-GB, de-DE, fr-CA). Selects currency, price, availability and the regional SKU. Verified live: en-US and en-GB. Pattern: ^[a-zA-Z]{2}-[a-zA-Z]{2}$."
       },
       "filters": {
@@ -58,7 +55,6 @@
       },
       "per_page": {
         "type": "number",
-        "example": 24,
         "description": "Results per page; the gateway rejects more than 40."
       }
     }

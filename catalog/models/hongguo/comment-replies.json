@@ -31,6 +31,7 @@
     "properties": {
       "comment_id": {
         "type": "string",
+        "example": "7713759679256462142",
         "description": "The comment to read replies under: the id of a series_reviews or episode_comments row."
       },
       "page_token": {

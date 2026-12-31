@@ -34,12 +34,10 @@
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Page, from 1. At most 50 for a category, 20 with query, price or sort newest, 1 for job categories."
       },
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "relevance (default with query) or newest first. Without sort, a category comes in Haraj's own order. The order can shift between calls, so an ad can repeat or be missed across pages; newest shifts least."
       },
       "query": {
@@ -53,17 +51,14 @@
       },
       "max_price": {
         "type": "number",
-        "example": 10,
         "description": "SAR, inclusive."
       },
       "min_price": {
         "type": "number",
-        "example": 10,
         "description": "SAR, inclusive. With a price limit, ads without a price field are left out; most car ads have none."
       },
       "model_year": {
         "type": "number",
-        "example": 1900,
         "description": "Model year, e.g. 2019. Needs a car model or motorcycle make in category, not a car make: كامري, not تويوتا."
       }
     }

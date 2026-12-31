@@ -31,6 +31,7 @@
     "properties": {
       "product_id": {
         "type": "string",
+        "example": "3853620558032",
         "description": "Kuaishou shop product ID, such as 3853620558032 (the product_id of a shopping_rank product row), or the product's app.kwaixiaodian.com link. A product that does not exist or was removed returns an empty result."
       }
     }

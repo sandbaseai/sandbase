@@ -37,7 +37,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Limit."
       },
       "query": {
@@ -47,7 +46,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Offset."
       },
       "continuation": {

@@ -31,17 +31,14 @@
     "properties": {
       "week": {
         "type": "number",
-        "example": 1,
         "description": "NFL week: 1-18, or 21-24 for the wild-card, divisional, conference and Super Bowl rounds. Omit for the site's current week. A week the site has not published is not_found."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Return only the top N players. Omit for the full list."
       },
       "season": {
         "type": "number",
-        "example": 2010,
         "description": "Season year; requires week. Omit for the current season."
       },
       "position": {

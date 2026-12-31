@@ -35,7 +35,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 50,
         "description": "Limit."
       },
       "county": {
@@ -44,12 +43,10 @@
       },
       "hazard": {
         "type": "string",
-        "example": "High",
         "description": "Optional hazard potential filter."
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Offset."
       },
       "state_code": {

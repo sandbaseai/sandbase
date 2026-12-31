@@ -34,17 +34,14 @@
       },
       "kind": {
         "type": "string",
-        "example": "auto",
         "description": "How to read compound; auto guesses from its shape. Set smiles for short SMILES that read as formulas or names (\"CO\")."
       },
       "mode": {
         "type": "string",
-        "example": "similarity",
         "description": "similarity: Tanimoto at or above threshold; substructure: compounds containing the query; superstructure: compounds contained in the query."
       },
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Hits to return."
       },
       "compound": {
@@ -53,7 +50,6 @@
       },
       "threshold": {
         "type": "number",
-        "example": 90,
         "description": "Minimum Tanimoto similarity in percent, similarity mode only."
       }
     }

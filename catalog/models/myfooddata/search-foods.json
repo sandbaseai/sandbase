@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum results to return from the page (1 to 35; default 20)."
       },
       "query": {

@@ -29,6 +29,7 @@
     "properties": {
       "id": {
         "type": "string",
+        "example": "19830007081",
         "description": "NTRS citation id (digits), such as 19830007081, as a string or a number."
       },
       "url": {
@@ -41,7 +42,6 @@
       },
       "max_bytes": {
         "type": "number",
-        "example": 20000,
         "description": "Bytes of text to return per call; the window is trimmed to whole UTF-8 characters."
       },
       "continuation": {

@@ -31,7 +31,6 @@
     "properties": {
       "type": {
         "type": "string",
-        "example": "Speeches",
         "description": "Event type as the site's checkboxes name it."
       },
       "month": {

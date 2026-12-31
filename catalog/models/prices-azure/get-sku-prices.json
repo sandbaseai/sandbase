@@ -32,7 +32,6 @@
     "properties": {
       "price_type": {
         "type": "string",
-        "example": "Consumption",
         "description": "Restrict to one price type; omit for all."
       },
       "arm_sku_name": {
@@ -42,7 +41,6 @@
       },
       "currency_code": {
         "type": "string",
-        "example": "USD",
         "description": "Billing currency, ISO 4217. Default USD. Pattern: ^[A-Z]{3}$."
       },
       "arm_region_name": {
@@ -52,7 +50,6 @@
       },
       "include_savings_plan": {
         "type": "boolean",
-        "example": false,
         "description": "Request api-version 2023-01-01-preview to get `savings_plan` on eligible rows."
       }
     }

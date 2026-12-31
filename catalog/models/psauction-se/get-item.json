@@ -29,12 +29,10 @@
     "properties": {
       "url": {
         "type": "string",
-        "example": "https://psauction.se/item/view/{number}/{slug}",
         "description": "A psauction.se or psauction.com lot URL, `https://psauction.se/item/view/{number}/{slug}`."
       },
       "language": {
         "type": "string",
-        "example": "sv",
         "description": "Language."
       },
       "item_number": {

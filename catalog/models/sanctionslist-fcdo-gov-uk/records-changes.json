@@ -31,6 +31,7 @@
     "properties": {
       "since": {
         "type": "string",
+        "example": "2026-10-01",
         "description": "Calendar day, inclusive, as YYYY-MM-DD. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
       },
       "cursor": {
@@ -39,7 +40,6 @@
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Page size."
       }
     }

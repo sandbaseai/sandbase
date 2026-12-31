@@ -29,7 +29,6 @@
     "properties": {
       "rate_type": {
         "type": "string",
-        "example": "SOFR",
         "description": "Optional filter for a single reference rate type."
       }
     }

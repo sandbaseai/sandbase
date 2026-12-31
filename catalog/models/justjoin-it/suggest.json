@@ -39,9 +39,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Restrict to category keys; the API then adds offer counts."
       }
     }

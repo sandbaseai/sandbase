@@ -31,6 +31,7 @@
     "properties": {
       "ad_id": {
         "type": "string",
+        "example": "4598808636507155712",
         "description": "The id of an ads row (a numeric string)."
       }
     }

@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum items to return (default 20, max 100)."
       },
       "query": {
@@ -38,12 +37,10 @@
       },
       "lang_id": {
         "type": "number",
-        "example": 10,
         "description": "Language ID (default 1 = English; 2 = Hindi; 3 = Urdu)."
       },
       "region_id": {
         "type": "number",
-        "example": 10,
         "description": "PIB regional office ID (default 3 = PIB Delhi; same IDs as list_releases)."
       }
     }

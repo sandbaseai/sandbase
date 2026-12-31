@@ -36,10 +36,12 @@
       },
       "item_id": {
         "type": "string",
+        "example": "100270865468",
         "description": "The JD.com product the question is on, the same item_id you passed to questions: the digit string or https://item.jd.com/<digits>.html without a query or fragment."
       },
       "question_id": {
         "type": "string",
+        "example": "166721745",
         "description": "The ID of a JD.com question, the id of a questions row (digits only). question_answers returns every seller answer JD shows under it in one call, with no paging; pass the item_id of the product the question is on. A question whose seller_answer_count is 0 returns an empty result; any other form returns 422."
       }
     }

@@ -31,7 +31,6 @@
     "properties": {
       "lang": {
         "type": "string",
-        "example": "EN",
         "description": "EN or ES for translated names; default PT."
       },
       "paises": {

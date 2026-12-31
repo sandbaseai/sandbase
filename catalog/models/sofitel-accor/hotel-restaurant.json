@@ -37,7 +37,6 @@
       },
       "locale": {
         "type": "string",
-        "example": "en",
         "description": "Locale."
       },
       "outlet_code": {

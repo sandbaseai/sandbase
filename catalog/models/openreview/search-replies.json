@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Results per page, 1-100 (default 25)."
       },
       "query": {
@@ -41,12 +40,10 @@
       },
       "venue": {
         "type": "string",
-        "example": "ICLR.cc/2025/Conference",
         "description": "Venue group id to scope the search to, e.g. `ICLR.cc/2025/Conference`. The index matches the id as a case-sensitive prefix: a parent id such as `NeurIPS.cc/2026` covers every track and workshop of that year, `NeurIPS.cc/2026/Conference` only the main track. A venue that has not released its reviews publicly (a NeurIPS main track before the conference, get_venue `public_submissions` unset) yields an empty page, with an `empty_venue_scope` warning. Omit or pass `all` for every venue."
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based offset of the first result; pass the previous page's `next_offset` to continue."
       }
     }

@@ -32,7 +32,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum devices to return (default 20)."
       },
       "lower_mhz": {

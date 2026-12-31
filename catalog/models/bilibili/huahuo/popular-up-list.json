@@ -28,7 +28,6 @@
       "page": {
         "type": "integer",
         "title": "Page",
-        "example": 1,
         "description": "Page."
       },
       "tid_name": {
@@ -39,7 +38,6 @@
       "rank_cate": {
         "type": "integer",
         "title": "Rank Cate",
-        "example": 3,
         "description": "Rank cate."
       }
     }

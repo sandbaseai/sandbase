@@ -29,7 +29,6 @@
     "properties": {
       "language": {
         "type": "string",
-        "example": "sv",
         "description": "Language."
       },
       "sections": {
@@ -37,9 +36,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"item_types\"]"
-        ],
         "description": "Sections to return; default all five. Sections not requested are null in the output."
       }
     }

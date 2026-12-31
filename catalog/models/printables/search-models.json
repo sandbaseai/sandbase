@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Page size (1-50). The site throttles oversized requests, so larger pages are refused."
       },
       "query": {
@@ -41,7 +40,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Number of hits to skip; use next_offset from the previous page."
       }
     }

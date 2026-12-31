@@ -31,12 +31,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Result page, starting at 1."
       },
       "limit": {
         "type": "number",
-        "example": 24,
         "description": "Results per page."
       },
       "query": {

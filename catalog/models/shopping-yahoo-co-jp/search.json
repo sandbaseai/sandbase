@@ -31,12 +31,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Result page; 30 organic results per page plus sponsored rows. Use next_page from the previous call."
       },
       "sort": {
         "type": "string",
-        "example": "recommended",
         "description": "Sort."
       },
       "query": {
@@ -46,27 +44,22 @@
       },
       "in_stock": {
         "type": "boolean",
-        "example": false,
         "description": "true (the site default) lists in-stock items only; false also includes out-of-stock items."
       },
       "condition": {
         "type": "string",
-        "example": "new",
         "description": "Only new or only used items."
       },
       "price_max": {
         "type": "number",
-        "example": 10,
         "description": "Highest price in yen (tax included)."
       },
       "price_min": {
         "type": "number",
-        "example": 10,
         "description": "Lowest price in yen (tax included)."
       },
       "free_shipping": {
         "type": "boolean",
-        "example": false,
         "description": "Only items with free shipping."
       }
     }

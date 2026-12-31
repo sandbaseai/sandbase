@@ -31,12 +31,10 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Limit."
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Offset."
       },
       "model_id": {

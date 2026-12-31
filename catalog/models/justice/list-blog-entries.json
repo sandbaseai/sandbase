@@ -29,17 +29,14 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based page number (default 0)."
       },
       "sort": {
         "type": "string",
-        "example": "date",
         "description": "Field to sort results by (default: date)."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Results per page (pagesize, default 20, max 50)."
       },
       "title": {
@@ -48,7 +45,6 @@
       },
       "direction": {
         "type": "string",
-        "example": "DESC",
         "description": "Sort direction: DESC (newest first, default) or ASC."
       },
       "continuation": {

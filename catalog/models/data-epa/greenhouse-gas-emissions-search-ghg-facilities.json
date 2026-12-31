@@ -41,12 +41,10 @@
       },
       "year": {
         "type": "number",
-        "example": 2010,
         "description": "Reporting year; defaults to the newest year EPA has published."
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Results per page, 1 to 100."
       },
       "naics": {
@@ -63,7 +61,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Results to skip; pass the previous page's `next_offset`."
       },
       "parent_company": {

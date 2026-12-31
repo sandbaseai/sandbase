@@ -29,7 +29,6 @@
     "properties": {
       "locale": {
         "type": "string",
-        "example": "en",
         "description": "Site locale (first path segment). Names and city labels follow it."
       },
       "country": {

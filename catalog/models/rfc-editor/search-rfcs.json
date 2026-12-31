@@ -33,12 +33,10 @@
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page; pass `next_page` from the previous result."
       },
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "Sort."
       },
       "group": {
@@ -47,42 +45,34 @@
       },
       "query": {
         "type": "string",
-        "example": "*",
         "description": "Free text; `*` or empty browses all RFCs matching the filters. An RFC number also matches (`6455`)."
       },
       "author": {
         "type": "string",
-        "example": "A. Melnikov",
         "description": "Exact title-page author name as the RFC prints it, e.g. `A. Melnikov`."
       },
       "status": {
         "type": "string",
-        "example": "Internet Standard",
         "description": "Exact source status name."
       },
       "stream": {
         "type": "string",
-        "example": "IETF",
         "description": "Exact source stream name (`ISE` is the Independent Submission stream)."
       },
       "per_page": {
         "type": "number",
-        "example": 10,
         "description": "Per page."
       },
       "published_to": {
         "type": "string",
-        "example": "YYYY-MM-DD",
         "description": "Latest publication date, inclusive (`YYYY-MM-DD`). Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
       },
       "published_from": {
         "type": "string",
-        "example": "YYYY-MM-DD",
         "description": "Earliest publication date, inclusive (`YYYY-MM-DD`). Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
       },
       "include_obsoleted": {
         "type": "boolean",
-        "example": false,
         "description": "Include RFCs the site hides by default (obsoleted ones)."
       }
     }

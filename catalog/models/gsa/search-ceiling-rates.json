@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "One-based page number (default 1)."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum items to return from the page (default 20, max 100)."
       },
       "keyword": {
@@ -43,12 +41,10 @@
       },
       "worksite": {
         "type": "string",
-        "example": "customer",
         "description": "Worksite filter: customer, contractor, or both."
       },
       "education": {
         "type": "string",
-        "example": "HS",
         "description": "Education level filter: HS (High School), AA (Associates), BA (Bachelors), MA (Masters), PHD (Ph.D.)."
       },
       "continuation": {
@@ -57,12 +53,10 @@
       },
       "max_experience": {
         "type": "number",
-        "example": 10,
         "description": "Maximum years of experience (mapped to experience_range)."
       },
       "min_experience": {
         "type": "number",
-        "example": 10,
         "description": "Minimum years of experience (mapped to experience_range)."
       }
     }

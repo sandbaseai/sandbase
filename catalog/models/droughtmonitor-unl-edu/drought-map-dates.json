@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 52,
         "description": "How many map dates to list, newest first."
       }
     }

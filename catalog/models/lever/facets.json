@@ -31,7 +31,6 @@
     "properties": {
       "region": {
         "type": "string",
-        "example": "us",
         "description": "Lever data center hosting the board."
       },
       "company": {

@@ -31,7 +31,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "0-based; default 0."
       },
       "query": {
@@ -45,7 +44,6 @@
       },
       "include_historical": {
         "type": "boolean",
-        "example": false,
         "description": "Default true (the site's default filters)."
       }
     }

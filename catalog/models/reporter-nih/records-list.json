@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 500,
         "description": "Records per page (RePORTER maximum 500; a full record is about 9 KB)."
       },
       "fiscal_year": {

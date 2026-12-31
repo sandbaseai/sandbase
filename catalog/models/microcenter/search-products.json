@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page; default 1. Use next_page from the previous call."
       },
       "sort": {
         "type": "string",
-        "example": "match",
         "description": "Sort order; default match."
       },
       "query": {
@@ -48,7 +46,6 @@
       },
       "per_page": {
         "type": "number",
-        "example": 24,
         "description": "Results per page; default 24."
       },
       "store_id": {
@@ -58,7 +55,6 @@
       },
       "in_store_only": {
         "type": "boolean",
-        "example": false,
         "description": "true (default): only items in stock at store_id (myStore=true). false: include out-of-stock and not-carried items."
       }
     }

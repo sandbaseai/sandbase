@@ -29,7 +29,6 @@
     "properties": {
       "tag": {
         "type": "string",
-        "example": "linux-distribution",
         "description": "Exact tag, e.g. `linux-distribution`, `javascript-runtime`, `google`."
       },
       "query": {

@@ -31,6 +31,7 @@
     "properties": {
       "topic_id": {
         "type": "string",
+        "example": "918530398158",
         "description": "A numeric topic ID, or a topic page link https://www.pinterest.com/ideas/<name>/<ID>/. IDs come from topic_categories, the topic_ids of trend_reports, and the related topic lists in topic_info."
       }
     }

@@ -37,7 +37,6 @@
       },
       "participating_only": {
         "type": "boolean",
-        "example": false,
         "description": "Only agencies with `participate: true`."
       }
     }

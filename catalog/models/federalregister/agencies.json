@@ -29,7 +29,6 @@
     "properties": {
       "parent_slug": {
         "type": "string",
-        "example": "transportation-department",
         "description": "Only children of this department (e.g. `transportation-department`). Pattern: ^[a-z0-9]+(-[a-z0-9]+)*$."
       },
       "name_contains": {
@@ -38,12 +37,10 @@
       },
       "top_level_only": {
         "type": "boolean",
-        "example": false,
         "description": "Only agencies without a parent."
       },
       "include_description": {
         "type": "boolean",
-        "example": false,
         "description": "Include the long description text (default false; the full list is ~470 agencies)."
       }
     }

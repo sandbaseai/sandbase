@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page number (default 1)."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Number of templates per page (default 20, max 50)."
       },
       "query": {

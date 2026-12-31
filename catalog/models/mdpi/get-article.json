@@ -38,7 +38,6 @@
       },
       "max_chars": {
         "type": "number",
-        "example": 500,
         "description": "Most characters of section text to return (default 20000)."
       }
     }

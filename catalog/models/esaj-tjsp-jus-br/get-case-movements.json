@@ -31,7 +31,6 @@
     "properties": {
       "foro": {
         "type": "number",
-        "example": 10,
         "description": "processo.foro for a first-instance codigo. Optional."
       },
       "codigo": {
@@ -45,7 +44,6 @@
       },
       "instance": {
         "type": "string",
-        "example": "first",
         "description": "Instance."
       }
     }

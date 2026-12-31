@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum rows to return (1-501). Default 50."
       },
       "address_param": {
@@ -39,12 +38,10 @@
       },
       "include_unmatched": {
         "type": "boolean",
-        "example": false,
         "description": "When true, return the upstream relevance-ranked rows (up to `limit`) whether or not they match the query tokens; each row carries `matches_query`. Default false: only matching rows."
       },
       "legal_description": {
         "type": "string",
-        "example": "TRACT # 6809 LOT 12",
         "description": "Legal description text, e.g. `TRACT # 6809 LOT 12`. Exactly one of `address` or `legal_description` is required."
       }
     }

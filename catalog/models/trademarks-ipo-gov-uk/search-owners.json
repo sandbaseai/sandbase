@@ -34,7 +34,6 @@
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based result page; the site serves 20 owners per page."
       },
       "postcode": {

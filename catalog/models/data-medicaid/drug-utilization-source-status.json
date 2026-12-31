@@ -46,7 +46,6 @@
       },
       "quarter": {
         "type": "number",
-        "example": 4,
         "description": "SDUD only: calendar quarter."
       },
       "as_of_date": {

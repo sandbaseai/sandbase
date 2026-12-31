@@ -36,12 +36,10 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Entries to return (default 200)."
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Entries to skip (default 0)."
       }
     }

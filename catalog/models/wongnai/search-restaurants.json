@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Page number (`page.number`), 10 results per page."
       },
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "Wongnai sort (`sort.type`): relevance (default, omitted from the URL), rating = 1, reviews = 2, distance = 3 (site default centre), newest = 4."
       },
       "query": {

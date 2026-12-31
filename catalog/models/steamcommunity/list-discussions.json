@@ -31,12 +31,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page of 15 topics. Default 1."
       },
       "forum": {
         "type": "number",
-        "example": 0,
         "description": "Subforum number from the forum URL /app/<app_id>/discussions/<forum>/. 0 (default) is General Discussions; other numbers are the game's other subforums."
       },
       "app_id": {

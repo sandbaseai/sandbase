@@ -35,7 +35,6 @@
       },
       "sort": {
         "type": "string",
-        "example": "permits_desc",
         "description": "permits_desc: most permits first; valuation_desc: largest total projectvalue first."
       },
       "limit": {
@@ -57,10 +56,12 @@
       },
       "issued_since": {
         "type": "string",
+        "example": "2026-01-01",
         "description": "Window start, YYYY-MM-DD (inclusive). Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
       },
       "issued_until": {
         "type": "string",
+        "example": "2026-06-30",
         "description": "Window end, YYYY-MM-DD (inclusive); open-ended when omitted. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
       }
     }

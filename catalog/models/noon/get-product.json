@@ -34,17 +34,14 @@
       },
       "url": {
         "type": "string",
-        "example": "https://www.noon.com/{locale}/{slug}/{sku}/p/?o={offer}",
         "description": "A noon product page URL (`https://www.noon.com/{locale}/{slug}/{sku}/p/?o={offer}`); sku, locale and offer are taken from it."
       },
       "locale": {
         "type": "string",
-        "example": "uae-en",
         "description": "Storefront and language; ignored when `url` carries one."
       },
       "offer_code": {
         "type": "string",
-        "example": "offer_code",
         "description": "Seller offer to select (16 hex chars from a listing's `offer_code`); omitted selects the site's default offer. Pattern: ^[a-f0-9]{16}$."
       }
     }

@@ -36,7 +36,6 @@
       },
       "kind": {
         "type": "string",
-        "example": "award",
         "description": "award (QueryAtmAwardDetail, default) or non_award (QueryAtmNonAwardDetail), as reported by search_awards."
       },
       "org_id": {

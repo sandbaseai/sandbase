@@ -31,12 +31,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based results page (12 cards per page)."
       },
       "locale": {
         "type": "string",
-        "example": "en-us",
         "description": "Storefront path segment, {language}-{country} as Dell writes it: en-us (verified), en-uk (verified). Offer ids and prices are storefront-specific. Pattern: ^[a-z]{2}-[a-z]{2}$."
       },
       "keyword": {

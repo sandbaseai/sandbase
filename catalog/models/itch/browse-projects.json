@@ -31,17 +31,14 @@
     "properties": {
       "free": {
         "type": "boolean",
-        "example": false,
         "description": "Only free projects (the /free segment). Counts as one filter segment."
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Page number, 36 projects per page. Pass the next_page from a previous response."
       },
       "sort": {
         "type": "string",
-        "example": "newest",
         "description": "Optional sort/collection segment. Counts as one filter segment."
       },
       "tags": {
@@ -49,9 +46,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Tag slugs (see list_tags), at most two. Each counts as one filter segment."
       },
       "genre": {

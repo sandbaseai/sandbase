@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 40,
         "description": "Return at most this many of the feed's items (newest first)."
       }
     }

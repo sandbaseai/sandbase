@@ -31,6 +31,7 @@
     "properties": {
       "funder_id": {
         "type": "string",
+        "example": "100000002",
         "description": "Crossref Funder Registry ID (for example 100000002, 10.13039/100000002, or https://doi.org/10.13039/100000002)."
       }
     }

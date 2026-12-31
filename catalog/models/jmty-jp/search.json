@@ -31,7 +31,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Result page (50 per page)."
       },
       "query": {
@@ -41,22 +40,18 @@
       },
       "category": {
         "type": "string",
-        "example": "fur",
         "description": "Category slug: fur 家具 (furniture), ele 家電 (appliances), bic 自転車 (bicycles), auto 車のパーツ (car parts), bik バイク (motorbikes), inc 楽器 (instruments), tic チケット (tickets), hom 生活雑貨 (household), kid 子供用品 (kids), toy おもちゃ (toys/games), pcp パソコン (computers), mob 携帯電話/スマホ (phones), boo 本/CD/DVD, clo 服/ファッション (clothing), sab 靴/バッグ (shoes/bags), cos コスメ/ヘルスケア (cosmetics/health), spo スポーツ (sports), food 食品, adl お酒 (alcohol), oth その他 (other)."
       },
       "price_max": {
         "type": "number",
-        "example": 10,
         "description": "Maximum price in yen; 0 finds give-aways only."
       },
       "price_min": {
         "type": "number",
-        "example": 10,
         "description": "Minimum price in yen."
       },
       "prefecture": {
         "type": "string",
-        "example": "hokkaido",
         "description": "Romaji prefecture slug as in jmty.jp/{prefecture}/ (tokyo, osaka, ...). Omit for nationwide."
       }
     }

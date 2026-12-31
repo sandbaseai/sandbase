@@ -29,7 +29,6 @@
     "properties": {
       "only": {
         "type": "string",
-        "example": "datasets",
         "description": "Restrict to one asset type. `datasets` are the tabular assets that `rows` can query."
       },
       "tags": {
@@ -37,19 +36,14 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Portal tags as returned by `facets`; an asset must carry all of them."
       },
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Results per page (1-100)."
       },
       "order": {
         "type": "string",
-        "example": "relevance",
         "description": "Sort order. `relevance` (default) needs a `query`; the others are descending except `name`."
       },
       "query": {
@@ -66,7 +60,6 @@
       },
       "dataset_id": {
         "type": "string",
-        "example": "24uj-dj8v",
         "description": "Look up one asset by 4x4 id (for example `24uj-dj8v`) or by a data.edmonton.ca URL containing it. Unknown ids are not_found."
       }
     }

@@ -34,7 +34,6 @@
       },
       "model_param": {
         "type": "string",
-        "example": "grok-4.7",
         "description": "Model page slug, e.g. `grok-4.7` or `speech-to-speech`."
       }
     }

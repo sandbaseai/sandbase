@@ -36,7 +36,6 @@
       },
       "vehicle_type": {
         "type": "string",
-        "example": "2",
         "description": "Vehicle type name or numeric VehicleTypeId (`2` = Passenger Car, `1` = Motorcycle, `3` = Truck, `7` = MPV)."
       }
     }

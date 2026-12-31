@@ -33,12 +33,10 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Posts per call (default 20)."
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Offset."
       },
       "category": {

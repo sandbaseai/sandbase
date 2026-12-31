@@ -33,6 +33,7 @@
       },
       "srvc_id": {
         "type": "string",
+        "example": "17410000001",
         "description": "Civil-service id from service_search items[].srvc_id, e.g. 13100000026. Pattern: ^[A-Za-z0-9]{1,20}$."
       },
       "type_sn": {

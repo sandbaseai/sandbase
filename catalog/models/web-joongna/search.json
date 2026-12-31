@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Page, from 1."
       },
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "relevance (default), newest by bumped_at, price_low or price_high."
       },
       "query": {
@@ -44,22 +42,18 @@
       },
       "trade": {
         "type": "string",
-        "example": "in_person",
         "description": "Keep only listings offered in person (in_person) or by parcel (parcel). Leave out for both."
       },
       "max_price": {
         "type": "number",
-        "example": 10,
         "description": "KRW, inclusive."
       },
       "min_price": {
         "type": "number",
-        "example": 10,
         "description": "KRW, inclusive."
       },
       "category_id": {
         "type": "number",
-        "example": 10,
         "description": "Joongna's category number, e.g. 6 phones and tablets, 1151 Apple phones. The categories function lists them."
       },
       "region_code": {
@@ -68,17 +62,14 @@
       },
       "include_sold": {
         "type": "boolean",
-        "example": false,
         "description": "true also returns reserved and sold listings; see status on each. Joongna has no sold-only search, and with relevance or newest the first pages hold few or none: sort by price with a price range, or read later pages. Default false."
       },
       "certified_seller": {
         "type": "boolean",
-        "example": false,
         "description": "true keeps only sellers Joongna has certified (인증셀러)."
       },
       "shipping_included": {
         "type": "boolean",
-        "example": false,
         "description": "true keeps only listings whose price includes shipping."
       }
     }

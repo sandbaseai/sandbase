@@ -33,7 +33,6 @@
       },
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "Default relevance."
       },
       "tags": {
@@ -63,12 +62,10 @@
       },
       "license": {
         "type": "string",
-        "example": "by",
         "description": "One licence slug: by (CC BY), by-sa, by-nd, by-nc, by-nc-sa, by-nc-nd, cc0, free-st, st, ed."
       },
       "animated": {
         "type": "boolean",
-        "example": false,
         "description": "Animated."
       },
       "categories": {
@@ -85,17 +82,14 @@
       },
       "staff_picked": {
         "type": "boolean",
-        "example": false,
         "description": "Staff picked."
       },
       "max_face_count": {
         "type": "number",
-        "example": 10,
         "description": "Maximum polygon (face) count, e.g. 50000 for low poly."
       },
       "min_face_count": {
         "type": "number",
-        "example": 10,
         "description": "Minimum polygon (face) count."
       }
     }

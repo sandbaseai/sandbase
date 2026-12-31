@@ -36,7 +36,6 @@
       },
       "language": {
         "type": "string",
-        "example": "hebrew",
         "description": "Which code system; detected from the code when omitted."
       }
     }

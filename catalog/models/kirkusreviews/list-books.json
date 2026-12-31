@@ -31,12 +31,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page number."
       },
       "sort": {
         "type": "string",
-        "example": "popularity",
         "description": "available_now lists the most recently released books first; coming_soon lists upcoming releases."
       },
       "genre": {
@@ -50,22 +48,18 @@
       },
       "stars_only": {
         "type": "boolean",
-        "example": false,
         "description": "Only Kirkus-starred books."
       },
       "bestsellers": {
         "type": "boolean",
-        "example": false,
         "description": "Bestsellers."
       },
       "award_winners": {
         "type": "boolean",
-        "example": false,
         "description": "Award winners and finalists."
       },
       "critical_recommendations": {
         "type": "boolean",
-        "example": false,
         "description": "Critical recommendations."
       }
     }

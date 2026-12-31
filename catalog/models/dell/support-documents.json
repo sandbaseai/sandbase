@@ -31,12 +31,10 @@
     "properties": {
       "locale": {
         "type": "string",
-        "example": "en-us",
         "description": "Pattern: ^[a-z]{2}-[a-z]{2}$."
       },
       "source_type": {
         "type": "string",
-        "example": "manuals",
         "description": "Support tab to list; only manuals is verified."
       },
       "product_code": {

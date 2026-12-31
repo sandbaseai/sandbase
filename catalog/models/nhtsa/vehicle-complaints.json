@@ -33,7 +33,6 @@
     "properties": {
       "max": {
         "type": "number",
-        "example": 25,
         "description": "Page size."
       },
       "make": {
@@ -43,7 +42,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Offset."
       },
       "model_year": {

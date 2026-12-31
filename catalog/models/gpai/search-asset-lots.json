@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page; use the previous call's next_page."
       },
       "sort": {
         "type": "number",
-        "example": 1,
         "description": "1 price descending, 2 price ascending, 3 bid count descending; omit for the site default."
       },
       "query": {
@@ -43,12 +41,10 @@
       },
       "status": {
         "type": "number",
-        "example": 4,
         "description": "`itemStatus`: 4 即将开始, 5 进行中, 7 已成交, 8 流标, 9 撤回, 10 中止."
       },
       "channel": {
         "type": "string",
-        "example": "assets",
         "description": "assets = 资产 channel (zc, channelId 43); collectibles = 珍品 channel (zp, channelId 5)."
       },
       "area_code": {
@@ -57,32 +53,26 @@
       },
       "item_type": {
         "type": "number",
-        "example": 10,
         "description": "Lot type code from the site's filter list (1 房产, 2 土地, 3 机械设备, 8 机动车, ...)."
       },
       "max_price": {
         "type": "number",
-        "example": 10,
         "description": "Upper start-price bound in CNY."
       },
       "min_price": {
         "type": "number",
-        "example": 10,
         "description": "Lower start-price bound in CNY."
       },
       "page_size": {
         "type": "number",
-        "example": 20,
         "description": "Page size."
       },
       "asset_class": {
         "type": "number",
-        "example": 10,
         "description": "Asset class code (1 国有企业, 2 个人委托, 3 金融机构, ...)."
       },
       "auction_mode": {
         "type": "number",
-        "example": 10,
         "description": "1 在线拍, 2 同步拍, 4 直播拍, 5 一口价, 6 变卖, 7 降价拍, 8 V字拍, 9 熔断拍."
       }
     }

@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "0-based skills.sh page (default 0). Each page holds 200 skills; use continuation to read a page in limit-sized steps."
       },
       "board": {
         "type": "string",
-        "example": "all-time",
         "description": "Leaderboard to list. Only all-time works; trending and hot were retired by skills.sh and return invalid_input."
       },
       "limit": {

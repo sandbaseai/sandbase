@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum earthquakes to return (default 20, max 100)."
       },
       "query": {
@@ -38,7 +37,6 @@
       },
       "min_magnitude": {
         "type": "number",
-        "example": 10,
         "description": "Optional minimum magnitude filter."
       }
     }

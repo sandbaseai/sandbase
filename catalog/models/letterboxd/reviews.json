@@ -34,12 +34,10 @@
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page of twelve reviews."
       },
       "sort": {
         "type": "string",
-        "example": "popular",
         "description": "popular = review activity (the film page's Popular reviews); newest/earliest = when reviewed; highest_rated/lowest_rated = by the review's star rating."
       },
       "imdb_id": {
@@ -52,7 +50,6 @@
       },
       "full_text": {
         "type": "boolean",
-        "example": false,
         "description": "Expand previews the page truncates (one extra small request per truncated review). false returns the preview with `truncated: true`."
       }
     }

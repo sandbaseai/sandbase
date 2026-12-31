@@ -37,7 +37,6 @@
       },
       "nrows": {
         "type": "number",
-        "example": 12,
         "description": "Nrows."
       },
       "query": {
@@ -47,7 +46,6 @@
       },
       "start": {
         "type": "number",
-        "example": 0,
         "description": "Start."
       }
     }

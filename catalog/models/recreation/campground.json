@@ -36,7 +36,6 @@
       },
       "include_rates": {
         "type": "boolean",
-        "example": false,
         "description": "Also fetch the seasonal rate table (one extra request)."
       },
       "next_available_from": {

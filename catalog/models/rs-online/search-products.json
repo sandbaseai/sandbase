@@ -33,7 +33,6 @@
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Page number, from 1. Default 1."
       },
       "query": {
@@ -43,12 +42,10 @@
       },
       "country": {
         "type": "string",
-        "example": "GB",
         "description": "RS storefront country (ISO code; UK is accepted for GB). Default GB. Prices, currency, stock and language follow the storefront."
       },
       "page_size": {
         "type": "number",
-        "example": 20,
         "description": "Results per page. Default 20."
       }
     }

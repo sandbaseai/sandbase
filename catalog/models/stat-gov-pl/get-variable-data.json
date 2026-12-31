@@ -31,27 +31,22 @@
     "properties": {
       "lang": {
         "type": "string",
-        "example": "en",
         "description": "Response language: 'en' (default) or 'pl'."
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based page index (default 0)."
       },
       "year": {
         "type": "number",
-        "example": 1990,
         "description": "Optional single year filter (e.g. 2023)."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Page size (default 20)."
       },
       "unit_level": {
         "type": "number",
-        "example": 6,
         "description": "Territorial unit level: 0 = Poland total (default), 2 = voivodeships, 5 = powiats, 6 = gminas."
       },
       "variable_id": {

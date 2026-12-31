@@ -1,9 +1,33 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-31T00:43:26Z",
+ "generated_at": "2026-12-31T12:31:37Z",
  "scope": "free",
- "count": 2,
+ "count": 3,
  "models": [
+  {
+   "name": "sandbase/upscale-image-air:free",
+   "display_name": "Image Upscale Air (RealPLKSR 4x) (free)",
+   "type": "image",
+   "vendor": "SandBase",
+   "description": "Free rate-limited tier of Image Upscale Air powered by 4xNomosWebPhoto_RealPLKSR. Fast, deterministic photo restoration and super-resolution up to 4K with JPEG, PNG, or WebP output. Switch to sandbase/upscale-image-air for higher throughput without free-tier limits.",
+   "tags": [
+    "image-to-image",
+    "upscaling"
+   ],
+   "modes": [
+    "async"
+   ],
+   "endpoint": "POST /v1/run",
+   "price": {
+    "model": "formula",
+    "usd_from": 0,
+    "usd_to": 0
+   },
+   "required_inputs": [
+    "input_url"
+   ],
+   "record": "catalog/models/sandbase/upscale-image-air~3Afree.json"
+  },
   {
    "name": "deepseek/deepseek-v4.1-flash-1214:free",
    "display_name": "DeepSeek: DeepSeek V4.1 Flash 1214 (free)",

@@ -36,7 +36,6 @@
       },
       "exchange": {
         "type": "string",
-        "example": "nse",
         "description": "Exchange."
       }
     }

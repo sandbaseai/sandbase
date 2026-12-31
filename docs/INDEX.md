@@ -1,6 +1,6 @@
 # SandBase model and API catalog
 
-8567 capabilities · generated 2026-12-31T00:43:26Z
+8568 capabilities · generated 2026-12-31T12:31:37Z
 
 Search by task or browse a range of IDs for parameters, prices and code examples.
 
@@ -10,7 +10,7 @@ Search by task or browse a range of IDs for parameters, prices and code examples
 
 [Browse by platform](platforms/README.md) · [Search offline](guides/offline-catalog.md) · [Data APIs with a shared allowance](browse/free-quota.md)
 
-[Compare text costs](https://sandbaseai.github.io/cli/text-cost/?input=1000&output=200#compare&catalog=2026-12-31T00%3A43%3A26Z) · [比较文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?input=1000&output=200#compare&catalog=2026-12-31T00%3A43%3A26Z) · 1,000 input + 200 output tokens per request. Edit both counts in the calculator.
+[Compare text costs](https://sandbaseai.github.io/cli/text-cost/?input=1000&output=200#compare&catalog=2026-12-31T12%3A31%3A37Z) · [比较文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?input=1000&output=200#compare&catalog=2026-12-31T12%3A31%3A37Z) · 1,000 input + 200 output tokens per request. Edit both counts in the calculator.
 
 Filter language models by capability. Counts exclude upcoming listings.
 
@@ -21,7 +21,7 @@ Filter language models by capability. Counts exclude upcoming listings.
 - [api](#api) (7678)
 - [audio](#audio) (171)
 - [embedding](#embedding) (2)
-- [image](#image) (255)
+- [image](#image) (256)
 - [llm](#llm) (134)
 - [video](#video) (327)
 
@@ -101,12 +101,12 @@ Filter language models by capability. Counts exclude upcoming listings.
 
 ## image
 
-[Search all image models](https://sandbaseai.github.io/cli/catalog/#filters=type=image) · [Compare USD per call (71 of 255)](https://sandbaseai.github.io/cli/catalog/#filters=type=image&sort=call)
+[Search all image models](https://sandbaseai.github.io/cli/catalog/#filters=type=image) · [Only IDs ending in `:free`](https://sandbaseai.github.io/cli/catalog/#filters=type=image&free=1) · [Compare USD per call (71 of 256)](https://sandbaseai.github.io/cli/catalog/#filters=type=image&sort=call)
 
 [Choose an image or video model](guides/media-selection.md) · [选择图片或视频模型](guides/media-selection.zh-CN.md)
 
 - [`alibaba/qwen-image-2` to `midjourney/midjourney-v7/upscale`](browse/image-1.md) (150)
-- [`midjourney/midjourney-v7/variation` to `z-image/turbo`](browse/image-2.md) (105)
+- [`midjourney/midjourney-v7/variation` to `z-image/turbo`](browse/image-2.md) (106)
 
 ## llm
 

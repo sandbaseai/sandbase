@@ -29,12 +29,10 @@
     "properties": {
       "dp": {
         "type": "number",
-        "example": 10,
         "description": "Decimal places from 0 to 11. Default 5."
       },
       "eod": {
         "type": "boolean",
-        "example": false,
         "description": "When true, return the closed session instead of the live bar. Default false."
       },
       "figi": {
@@ -47,7 +45,6 @@
       },
       "type": {
         "type": "string",
-        "example": "American Depositary Receipt",
         "description": "Asset class, used to disambiguate a ticker."
       },
       "cusip": {
@@ -65,7 +62,6 @@
       },
       "prepost": {
         "type": "boolean",
-        "example": false,
         "description": "Include US equity pre-market and post-market data. Twelve Data limits this to Pro and Venture plans and above, at 1min, 5min, 15min, and 30min. Default false."
       },
       "exchange": {
@@ -74,7 +70,6 @@
       },
       "interval": {
         "type": "string",
-        "example": "1min",
         "description": "Bar size. Defaults to 1day when omitted."
       },
       "mic_code": {
@@ -87,12 +82,10 @@
       },
       "rolling_period": {
         "type": "number",
-        "example": 10,
         "description": "Hours for the crypto rolling change. Integer from 1 to 168. Default 24."
       },
       "volume_time_period": {
         "type": "number",
-        "example": 10,
         "description": "Periods used for average volume. The published default is 9. No maximum is published; values above 10000 are refused here."
       }
     }

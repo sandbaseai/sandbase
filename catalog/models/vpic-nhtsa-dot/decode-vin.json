@@ -36,12 +36,10 @@
       },
       "extended": {
         "type": "boolean",
-        "example": false,
         "description": "Use DecodeVinValuesExtended, which adds NCSA mapping fields and additional error details."
       },
       "model_year": {
         "type": "number",
-        "example": 1900,
         "description": "Model year hint sent as vPIC's `modelyear`; improves partial decodes and disambiguates the 10th VIN character."
       }
     }

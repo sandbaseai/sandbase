@@ -33,7 +33,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Keep only the newest N items of the feed (the RSS endpoint has no size parameter and always carries the latest 40). Omit for the whole feed."
       }
     }

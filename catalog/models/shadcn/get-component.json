@@ -36,7 +36,6 @@
       },
       "style": {
         "type": "string",
-        "example": "new-york-v4",
         "description": "Registry style variant."
       }
     }

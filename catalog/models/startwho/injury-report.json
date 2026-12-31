@@ -29,7 +29,6 @@
     "properties": {
       "team": {
         "type": "string",
-        "example": "ARI",
         "description": "Keep only this team (abbreviation)."
       },
       "position": {

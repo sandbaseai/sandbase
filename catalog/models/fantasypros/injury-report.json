@@ -33,22 +33,18 @@
       },
       "week": {
         "type": "number",
-        "example": 10,
         "description": "NFL week. Omit for the site's current report."
       },
       "limit": {
         "type": "number",
-        "example": 100,
         "description": "Page size. Default 100."
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Skip this many matching entries (the previous page's next_offset)."
       },
       "season": {
         "type": "number",
-        "example": 2012,
         "description": "Season year; used with week. Omit for the current season."
       },
       "status": {
@@ -57,7 +53,6 @@
       },
       "position": {
         "type": "string",
-        "example": "QB",
         "description": "Keep only this position."
       }
     }

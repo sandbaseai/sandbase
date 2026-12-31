@@ -57,7 +57,6 @@
       },
       "geographies": {
         "type": "boolean",
-        "example": false,
         "description": "Also return the census codes and layers containing each match. false is a locations-only match."
       },
       "address_param": {

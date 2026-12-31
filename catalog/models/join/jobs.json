@@ -33,7 +33,6 @@
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page; pass next_page back here. A page past the last one is rejected as invalid_input."
       },
       "city_id": {
@@ -42,7 +41,6 @@
       },
       "page_size": {
         "type": "number",
-        "example": 20,
         "description": "Ads per page (the API accepted up to 50)."
       },
       "company_id": {

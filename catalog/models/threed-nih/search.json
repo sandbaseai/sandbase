@@ -29,17 +29,14 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page; pass the previous next_page."
       },
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "relevance needs a query and falls back to newest (highest id first) without one."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Limit."
       },
       "query": {
@@ -56,7 +53,6 @@
       },
       "category": {
         "type": "string",
-        "example": "Biomacromolecules",
         "description": "Category."
       },
       "collection": {
@@ -65,7 +61,6 @@
       },
       "human_data": {
         "type": "boolean",
-        "example": false,
         "description": "true: only models whose organism is Homo sapiens; false: exclude them."
       }
     }

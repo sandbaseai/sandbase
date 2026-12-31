@@ -60,6 +60,7 @@
       },
       "item_id": {
         "type": "string",
+        "example": "388071794887",
         "description": "The numeric eBay item identifier associated with a seller listing (typically extracted from /itm/ URLs), used paired with seller in reviews queries. Represents a specific listing, not a generalized catalog product ID or review entry ID."
       },
       "username": {

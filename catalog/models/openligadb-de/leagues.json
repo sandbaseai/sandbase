@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 100,
         "description": "Leagues to return."
       },
       "query": {
@@ -42,7 +41,6 @@
       },
       "season": {
         "type": "number",
-        "example": 1900,
         "description": "Season start year, such as 2026 for 2026/27; omit for every season."
       }
     }

@@ -33,7 +33,6 @@
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Page."
       },
       "slug": {
@@ -42,7 +41,6 @@
       },
       "sort": {
         "type": "string",
-        "example": "RELEVANCE_DESC",
         "description": "Sort id as the site lists it in sort_options (KEY_DIRECTION)."
       },
       "query": {
@@ -51,17 +49,14 @@
       },
       "locale": {
         "type": "string",
-        "example": "en-US",
         "description": "Storefront locale sent as the x-locale header (language-REGION, e.g. en-US, en-GB, de-DE, fr-CA). Selects currency, price, availability and the regional SKU. Verified live: en-US and en-GB. Pattern: ^[a-zA-Z]{2}-[a-zA-Z]{2}$."
       },
       "per_page": {
         "type": "number",
-        "example": 24,
         "description": "Search page size; listings use the site's fixed size."
       },
       "discounted_only": {
         "type": "boolean",
-        "example": false,
         "description": "Keep only rows whose price is below the list price."
       }
     }

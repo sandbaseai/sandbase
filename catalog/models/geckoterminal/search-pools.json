@@ -31,7 +31,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Page 1-10 (the public API refuses page > 10)."
       },
       "query": {
@@ -45,7 +44,6 @@
       },
       "max_results": {
         "type": "number",
-        "example": 20,
         "description": "Keep at most this many of the 20 rows the API serves per page (client-side trim; `served_count` and `next_page` still reflect the full page)."
       }
     }

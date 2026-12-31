@@ -36,7 +36,6 @@
       },
       "include_hidden": {
         "type": "boolean",
-        "example": false,
         "description": "Whether to include hidden/legacy triggers and actions (default false)."
       }
     }

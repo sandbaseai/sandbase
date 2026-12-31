@@ -36,12 +36,10 @@
       },
       "sort": {
         "type": "string",
-        "example": "RELEVANCE",
         "description": "Sort."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Limit."
       },
       "makes": {
@@ -49,9 +47,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Makes."
       },
       "start": {
@@ -70,12 +65,10 @@
       },
       "driver_age": {
         "type": "number",
-        "example": 30,
         "description": "Age used for the anonymous estimate; default 30. Prices may depend on age."
       },
       "vehicle_type": {
         "type": "string",
-        "example": "CAR",
         "description": "Vehicle type."
       }
     }

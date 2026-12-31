@@ -38,17 +38,14 @@
       },
       "section": {
         "type": "string",
-        "example": "How It Works",
         "description": "Heading text or anchor of the section to return, e.g. `How It Works` or `how-it-works`."
       },
       "language": {
         "type": "string",
-        "example": "en",
         "description": "Docs language. Defaults to `en`, or to the language named in the path or URL."
       },
       "max_chars": {
         "type": "number",
-        "example": 200,
         "description": "Cut `content` to this many characters. The whole page or section is returned when omitted."
       }
     }

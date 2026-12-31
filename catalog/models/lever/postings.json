@@ -31,7 +31,6 @@
     "properties": {
       "skip": {
         "type": "number",
-        "example": 0,
         "description": "Offset into the filtered list; pass `next_skip` from the previous page to continue."
       },
       "team": {
@@ -44,12 +43,10 @@
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Page size."
       },
       "region": {
         "type": "string",
-        "example": "us",
         "description": "Lever data center hosting the board: `us` (jobs.lever.co, api.lever.co) or `eu` (jobs.eu.lever.co, api.eu.lever.co). A board exists in exactly one region; the other answers not_found."
       },
       "company": {
@@ -71,7 +68,6 @@
       },
       "include_body": {
         "type": "boolean",
-        "example": false,
         "description": "Include the full description (`body`) on every item. Each body is roughly 5-15 KB."
       }
     }

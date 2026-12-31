@@ -29,7 +29,6 @@
     "properties": {
       "depth": {
         "type": "number",
-        "example": 3,
         "description": "Menu depth to request; defaults to 1."
       },
       "city_id": {

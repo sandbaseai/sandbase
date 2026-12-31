@@ -40,6 +40,7 @@
       },
       "comment_id": {
         "type": "string",
+        "example": "7706904781206881049",
         "description": "The comment whose replies you want: the id of a post_comments row."
       },
       "page_token": {

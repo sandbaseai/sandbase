@@ -49,7 +49,6 @@
       },
       "geographies": {
         "type": "boolean",
-        "example": false,
         "description": "Also return state, county, tract and block codes for each match."
       }
     }

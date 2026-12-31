@@ -31,7 +31,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Page number for designers, developers and apps; use next_page."
       },
       "collection": {

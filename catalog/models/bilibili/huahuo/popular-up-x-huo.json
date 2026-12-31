@@ -30,7 +30,6 @@
       "page": {
         "type": "integer",
         "title": "Page",
-        "example": 1,
         "description": "Page."
       },
       "rank_date": {
@@ -41,7 +40,6 @@
       "rank_date_type": {
         "type": "integer",
         "title": "Rank Date Type",
-        "example": 1,
         "description": "Rank date type."
       },
       "x_huo_industry_id": {

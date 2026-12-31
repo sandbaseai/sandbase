@@ -31,12 +31,10 @@
     "properties": {
       "lang": {
         "type": "string",
-        "example": "en",
         "description": "Language of the food descriptions searched and returned."
       },
       "limit": {
         "type": "number",
-        "example": 50,
         "description": "Rows per page."
       },
       "query": {
@@ -46,7 +44,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Rows to skip; the page's `next_offset` / continuation cursor."
       }
     }

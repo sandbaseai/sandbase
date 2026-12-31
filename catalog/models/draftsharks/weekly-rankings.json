@@ -31,17 +31,14 @@
     "properties": {
       "week": {
         "type": "number",
-        "example": 10,
         "description": "NFL week, 1-18 regular season and 19-23 playoffs. Omit for the current week."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Return only the top N players. Omit for the whole list."
       },
       "scoring": {
         "type": "string",
-        "example": "PPR",
         "description": "Scoring: standard (non-PPR), half PPR, full PPR or TE premium. Default PPR."
       },
       "position": {
@@ -51,7 +48,6 @@
       },
       "superflex": {
         "type": "boolean",
-        "example": false,
         "description": "Superflex league values. Changes the overall order and tiers; positional projections stay the same."
       }
     }

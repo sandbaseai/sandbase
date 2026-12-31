@@ -31,17 +31,14 @@
     "properties": {
       "year": {
         "type": "number",
-        "example": 2000,
         "description": "Calendar year to rank; defaults to the latest year in the current release (2024). Years outside the release are invalid_input."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Limit."
       },
       "order": {
         "type": "string",
-        "example": "desc",
         "description": "`desc` for highest first."
       },
       "program": {
@@ -51,12 +48,10 @@
       },
       "sort_by": {
         "type": "string",
-        "example": "total_spending",
         "description": "`total_beneficiaries` and `avg_spending_per_beneficiary` are Medicare only (Medicaid posts no patient counts). `avg_spending_per_unit_change` ranks the latest year against the year before, so it takes no other `year`; pair it with `min_total_spending` to skip small drugs."
       },
       "min_total_spending": {
         "type": "number",
-        "example": 10,
         "description": "Only drugs with at least this total spending in USD in `year`."
       }
     }

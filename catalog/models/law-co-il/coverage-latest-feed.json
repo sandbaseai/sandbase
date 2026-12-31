@@ -29,7 +29,6 @@
     "properties": {
       "section": {
         "type": "string",
-        "example": "computer-law",
         "description": "Section."
       }
     }

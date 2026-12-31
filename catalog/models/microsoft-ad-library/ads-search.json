@@ -29,12 +29,10 @@
     "properties": {
       "top": {
         "type": "number",
-        "example": 12,
         "description": "Ads per page, 1 to 24. The API defaults to 12."
       },
       "skip": {
         "type": "number",
-        "example": 0,
         "description": "Ads to skip, for the next page."
       },
       "endDate": {
@@ -51,6 +49,7 @@
       },
       "advertiserId": {
         "type": "string",
+        "example": "4295018816",
         "description": "Advertiser id from advertisers/search."
       },
       "countryCodes": {

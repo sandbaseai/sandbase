@@ -31,12 +31,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based results page. Continue with next_page and next_offset as a pair."
       },
       "site": {
         "type": "string",
-        "example": "wow",
         "description": "Forum site prefix on us.forums.blizzard.com. Known prefixes (robots.txt, 2026-09-22): wow, blizzard, blizzcon, d2r, d3, d4, diablo-immortal, hearthstone, heroes, overwatch, sc2, starcraft, warcraft3, warcraftrumble (en); d3, hearthstone, heroes, overwatch, sc2, warcraftrumble, wow (es); blizzard, d3, hearthstone, heroes, overwatch, sc2, warcraftrumble, wow (pt). Each locale/site pair is a separate Discourse forum with its own category, topic, post and user ids. Default `wow`. Pattern: ^[a-z0-9-]{1,32}$."
       },
       "after": {
@@ -45,7 +43,6 @@
       },
       "order": {
         "type": "string",
-        "example": "latest",
         "description": "latest (newest post first), likes (most liked post first; the site answers this order as recent posts then older posts, each sorted by likes, and the page is re-sorted so like_count is descending within the page), views, or latest_topic; default is the site's relevance order."
       },
       "query": {
@@ -59,12 +56,10 @@
       },
       "locale": {
         "type": "string",
-        "example": "en",
         "description": "Locale path prefix: en, es or pt. Default `en`. Locales are separate forums, not translations."
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Offset within the upstream page, default 0. Pass the prior next_offset together with next_page."
       },
       "category": {
@@ -73,7 +68,6 @@
       },
       "max_results": {
         "type": "number",
-        "example": 10,
         "description": "Maximum rows returned from this page window. Continue with both next_page and next_offset."
       }
     }

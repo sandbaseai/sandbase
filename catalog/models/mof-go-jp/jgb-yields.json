@@ -36,9 +36,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"1y\"]"
-        ],
         "description": "Tenors to return, e.g. [\"2y\", \"10y\", \"30y\"]. Omit for all 15."
       },
       "end_date": {
@@ -47,7 +44,6 @@
       },
       "page_size": {
         "type": "number",
-        "example": 250,
         "description": "Rows per page; next_cursor continues to older rows."
       },
       "start_date": {

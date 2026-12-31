@@ -31,12 +31,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page; pass `next_page` from the previous call."
       },
       "sort": {
         "type": "string",
-        "example": "popularity",
         "description": "Default popularity."
       },
       "author": {

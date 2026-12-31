@@ -34,12 +34,10 @@
       },
       "latitude": {
         "type": "number",
-        "example": 10,
         "description": "Latitude (WGS84) of the place; give with longitude."
       },
       "longitude": {
         "type": "number",
-        "example": 10,
         "description": "Longitude (WGS84) of the place; give with latitude."
       },
       "address_param": {
@@ -49,7 +47,6 @@
       },
       "max_distance_meters": {
         "type": "number",
-        "example": 10,
         "description": "How far from the point a lot may be (default 150)."
       }
     }

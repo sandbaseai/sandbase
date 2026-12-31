@@ -41,7 +41,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Limit."
       },
       "years": {
@@ -58,12 +57,10 @@
       },
       "difficulty": {
         "type": "string",
-        "example": "easy",
         "description": "NAEP's difficulty rating."
       },
       "item_format": {
         "type": "string",
-        "example": "selected_response",
         "description": "Only multiple-choice and other selected-response items, or short or extended written-answer items."
       },
       "content_area": {

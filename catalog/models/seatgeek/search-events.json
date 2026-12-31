@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page; use next_page from the previous call."
       },
       "sort": {
         "type": "string",
-        "example": "datetime_utc.asc",
         "description": "Result order. Default is the API's relevance order."
       },
       "query": {
@@ -47,12 +45,10 @@
       },
       "latitude": {
         "type": "number",
-        "example": 10,
         "description": "Centre of a radius search; requires longitude."
       },
       "per_page": {
         "type": "number",
-        "example": 20,
         "description": "Results per page; the API caps at 100."
       },
       "taxonomy": {
@@ -61,7 +57,6 @@
       },
       "venue_id": {
         "type": "number",
-        "example": 10,
         "description": "Numeric SeatGeek venue id."
       },
       "event_ids": {
@@ -73,7 +68,6 @@
       },
       "longitude": {
         "type": "number",
-        "example": 10,
         "description": "Longitude."
       },
       "start_date": {
@@ -82,12 +76,10 @@
       },
       "range_miles": {
         "type": "number",
-        "example": 10,
         "description": "Radius in miles around latitude/longitude (default 30 when a centre is given)."
       },
       "performer_id": {
         "type": "number",
-        "example": 10,
         "description": "Numeric SeatGeek performer id."
       },
       "performer_slug": {

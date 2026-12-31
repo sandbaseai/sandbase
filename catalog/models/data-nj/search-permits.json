@@ -37,7 +37,6 @@
       },
       "sort": {
         "type": "string",
-        "example": "issued_desc",
         "description": "issued_desc: newest permit date first; updated_desc: most recently processed by DCA first; valuation_desc: largest construction cost first."
       },
       "block": {
@@ -46,7 +45,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Rows per page."
       },
       "county": {
@@ -87,7 +85,6 @@
       },
       "min_valuation": {
         "type": "number",
-        "example": 10,
         "description": "Only permits whose construction cost (constcost) is at least this many USD."
       },
       "updated_since": {

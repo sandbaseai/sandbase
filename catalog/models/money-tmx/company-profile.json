@@ -31,7 +31,6 @@
     "properties": {
       "locale": {
         "type": "string",
-        "example": "en",
         "description": "Locale."
       },
       "symbol": {

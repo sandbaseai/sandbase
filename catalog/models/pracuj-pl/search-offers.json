@@ -33,17 +33,14 @@
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page number."
       },
       "sort": {
         "type": "string",
-        "example": "hybrid",
         "description": "Sort order: the site's default relevance blend (hybrid), newest first (date), best match (accuracy) or highest salary (salary). Omitted: the site default."
       },
       "remote": {
         "type": "boolean",
-        "example": false,
         "description": "true: only offers flagged as remote work (`rw`)."
       },
       "keyword": {
@@ -52,17 +49,14 @@
       },
       "language": {
         "type": "string",
-        "example": "pl",
         "description": "Language of the labels and summaries returned by the site."
       },
       "page_size": {
         "type": "number",
-        "example": 50,
         "description": "Groups per page; the site accepts up to 100."
       },
       "radius_km": {
         "type": "number",
-        "example": 0,
         "description": "Search radius around `city` in kilometres; the site offers 0, 10, 20, 30, 50 and 100 (default 30 when a city is given)."
       },
       "region_ids": {
@@ -74,7 +68,6 @@
       },
       "subservice": {
         "type": "string",
-        "example": "all",
         "description": "Pracuj.pl sub-site to search: all offers (www.pracuj.pl), IT (it.pracuj.pl), blue collar, sales or engineering."
       },
       "work_modes": {
@@ -82,19 +75,14 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"full-office\"]"
-        ],
         "description": "Work mode codes (`wm`)."
       },
       "employer_id": {
         "type": "number",
-        "example": 10,
         "description": "Restrict to one employer's offers (`eid`; the employer id from search or offer results)."
       },
       "with_salary": {
         "type": "boolean",
-        "example": false,
         "description": "true: only offers that display a salary (`hs`)."
       },
       "category_ids": {
@@ -127,7 +115,6 @@
       },
       "include_whole_poland": {
         "type": "boolean",
-        "example": false,
         "description": "With a city: also include offers advertised for the whole of Poland (the site's `iwhpl` switch)."
       }
     }

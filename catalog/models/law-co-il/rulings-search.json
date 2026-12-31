@@ -31,7 +31,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based results page (8 cards per page). Pass next_page from the previous response."
       },
       "query": {
@@ -45,12 +44,10 @@
       },
       "section": {
         "type": "string",
-        "example": "all",
         "description": "Restrict to one section; `all` searches every section. computer-law is the court rulings archive."
       },
       "time_frame": {
         "type": "string",
-        "example": "all",
         "description": "Time frame."
       }
     }

@@ -41,12 +41,10 @@
       },
       "sort": {
         "type": "string",
-        "example": "effective_desc",
         "description": "effective_desc: newest registrations first (default). expiration_asc: soonest expiry first. suspend_desc: latest suspension first. name_asc: business name A-Z. Ties break on the registration number."
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Limit."
       },
       "cursor": {
@@ -55,7 +53,6 @@
       },
       "status": {
         "type": "string",
-        "example": "active",
         "description": "active (default) is L&I status ACTIVE; inactive is every other status (expired, suspended, re-licensed, out of business, ...). Defaults to all when suspended_after is set."
       },
       "specialty": {

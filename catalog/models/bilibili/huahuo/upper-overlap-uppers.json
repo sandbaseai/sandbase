@@ -30,7 +30,6 @@
       "page": {
         "type": "integer",
         "title": "Page",
-        "example": 1,
         "description": "Page."
       },
       "upper_mid": {
@@ -42,7 +41,6 @@
       "fans_range": {
         "type": "string",
         "title": "Fans Range",
-        "example": "6",
         "description": "Fans range."
       }
     }

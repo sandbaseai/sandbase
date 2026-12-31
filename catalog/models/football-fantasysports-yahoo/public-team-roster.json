@@ -48,7 +48,6 @@
       },
       "include_stats": {
         "type": "boolean",
-        "example": false,
         "description": "Also return each player's raw stat lines (stat_id/value pairs) for the window; the fantasy points total is always included."
       }
     }

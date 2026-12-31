@@ -29,17 +29,14 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 0,
         "description": "Page."
       },
       "sort": {
         "type": "string",
-        "example": "desc",
         "description": "Sort."
       },
       "order": {
         "type": "string",
-        "example": "favorites",
         "description": "Order."
       }
     }

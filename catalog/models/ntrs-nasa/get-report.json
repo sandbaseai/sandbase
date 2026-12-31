@@ -29,6 +29,7 @@
     "properties": {
       "id": {
         "type": "string",
+        "example": "19830007081",
         "description": "NTRS citation id (digits), such as 19830007081, as a string or a number."
       },
       "url": {

@@ -43,12 +43,10 @@
       },
       "max_texts": {
         "type": "number",
-        "example": 20,
         "description": "How many rows (newest first) get their notice text fetched; one request per row."
       },
       "bundesland": {
         "type": "string",
-        "example": "BW",
         "description": "State code (see search_notices)."
       },
       "aktenzeichen": {

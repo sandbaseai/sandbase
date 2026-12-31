@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 500,
         "description": "Rows per page."
       },
       "table": {
@@ -45,7 +44,6 @@
       },
       "tax_year": {
         "type": "number",
-        "example": 1989,
         "description": "Four-digit tax year. Omitted: the latest year linked for the table."
       }
     }

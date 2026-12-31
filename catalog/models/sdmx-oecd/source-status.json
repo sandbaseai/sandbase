@@ -31,7 +31,6 @@
     "properties": {
       "key": {
         "type": "string",
-        "example": "+",
         "description": "Raw SDMX series key in dimension order (see structure_get); empty position = wildcard, `+` joins codes. Prefer `filters`, which cannot get the positions wrong. Pattern: ^(all|[A-Za-z0-9_@+.-]*)$."
       },
       "filters": {
@@ -51,7 +50,6 @@
       },
       "include_hash": {
         "type": "boolean",
-        "example": false,
         "description": "Download the CSV segment and return its canonical SHA-256 and size. Costs one data download; the segment must be under 50,000 observations."
       },
       "start_period": {

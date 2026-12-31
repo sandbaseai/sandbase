@@ -34,7 +34,6 @@
       },
       "section": {
         "type": "string",
-        "example": "business-and-industry",
         "description": "List the curated searches of one section."
       }
     }

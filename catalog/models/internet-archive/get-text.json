@@ -37,7 +37,6 @@
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "0-based leaf index whose text to return (the leaf a match reports)."
       },
       "query": {
@@ -47,7 +46,6 @@
       },
       "max_chars": {
         "type": "number",
-        "example": 1000,
         "description": "Cap on the full text length in characters; default 200,000. The output says when it was cut."
       },
       "identifier": {

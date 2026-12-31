@@ -58,7 +58,6 @@
       },
       "quantity": {
         "type": "number",
-        "example": 1,
         "description": "Systems ordered."
       },
       "software": {
@@ -74,7 +73,6 @@
       },
       "config_num": {
         "type": "number",
-        "example": 10,
         "description": "Configuration from product.configurations; defaults to the first configurable one."
       },
       "add_on_cards": {

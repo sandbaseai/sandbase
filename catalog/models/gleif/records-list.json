@@ -33,12 +33,10 @@
       },
       "filetype": {
         "type": "string",
-        "example": "rr",
         "description": "Only rr (Level 2) fits; lei2 and repex full copies are hand-offs from source_status."
       },
       "page_size": {
         "type": "number",
-        "example": 200,
         "description": "Page size."
       },
       "publication_id": {

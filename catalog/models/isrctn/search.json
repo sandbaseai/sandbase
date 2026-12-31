@@ -36,9 +36,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"PHASE1\"]"
-        ],
         "description": "Any of these phases; combined phases match both (PHASE2 matches Phase I/II, Phase II and Phase II/III)."
       },
       "title": {
@@ -54,9 +51,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"RECRUITING\"]"
-        ],
         "description": "Keep studies whose overall or recruitment status is any of these, computed as ISRCTN computes them (see overall_status and recruitment_status). The registry does not index computed statuses, so each page is filtered after fetching: total_count is null and a page can come back short with a next_page_token."
       },
       "country": {
@@ -73,7 +67,6 @@
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Studies per page."
       },
       "page_token": {
@@ -82,7 +75,6 @@
       },
       "study_type": {
         "type": "string",
-        "example": "INTERVENTIONAL",
         "description": "Primary study design."
       },
       "intervention": {

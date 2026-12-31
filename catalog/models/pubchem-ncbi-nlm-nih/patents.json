@@ -34,17 +34,14 @@
       },
       "kind": {
         "type": "string",
-        "example": "auto",
         "description": "How to read compound; auto guesses from its shape. Set smiles for short SMILES that read as formulas or names (\"CO\")."
       },
       "limit": {
         "type": "number",
-        "example": 50,
         "description": "Publications per page."
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Publications to skip, from next_offset."
       },
       "country": {
@@ -52,9 +49,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Keep publications from these offices: two-letter codes such as US, EP, WO, CN, JP, KR."
       },
       "compound": {

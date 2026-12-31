@@ -31,7 +31,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Result page, 24 products per page; pass the previous next_page."
       },
       "query": {

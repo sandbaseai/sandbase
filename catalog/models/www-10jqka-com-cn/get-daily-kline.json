@@ -36,7 +36,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 30,
         "description": "Maximum number of most recent trading days to return."
       }
     }

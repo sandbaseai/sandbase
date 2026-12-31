@@ -34,7 +34,6 @@
       },
       "sort": {
         "type": "string",
-        "example": "name",
         "description": "Sort."
       },
       "state": {
@@ -51,7 +50,6 @@
       },
       "page_size": {
         "type": "number",
-        "example": 25,
         "description": "Results per page (lda.gov caps pages at 25)."
       },
       "updated_after": {

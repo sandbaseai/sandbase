@@ -31,7 +31,6 @@
     "properties": {
       "after_txid": {
         "type": "string",
-        "example": "next_after_txid",
         "description": "Return the confirmed transactions older than this one; pass the previous page's `next_after_txid`. Pattern: ^[0-9a-fA-F]{64}$."
       },
       "address_param": {

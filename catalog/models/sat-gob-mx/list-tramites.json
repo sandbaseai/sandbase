@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Page."
       },
       "page_size": {
         "type": "number",
-        "example": 100,
         "description": "Page size."
       }
     }

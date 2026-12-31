@@ -36,7 +36,6 @@
       },
       "language": {
         "type": "string",
-        "example": "en",
         "description": "Page language: 'en' (default) or 'fr'. Every judgment is published in both official languages."
       }
     }

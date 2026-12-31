@@ -33,7 +33,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Experiences per page; defaults to 10."
       },
       "cursor": {
@@ -42,7 +41,6 @@
       },
       "user_id": {
         "type": "number",
-        "example": 10,
         "description": "User id."
       },
       "group_id": {

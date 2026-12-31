@@ -31,12 +31,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "One-based page number (default 1)."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum items to return from the page (default 24, max 24)."
       },
       "query": {

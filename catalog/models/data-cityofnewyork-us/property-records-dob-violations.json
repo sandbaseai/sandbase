@@ -36,12 +36,10 @@
       },
       "kind": {
         "type": "string",
-        "example": "dob",
         "description": "dob: DOB Violations (3h2n-5cm9); ecb: ECB/OATH violations (6bgk-3dad)."
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Violations per page (1-100, default 25)."
       },
       "cursor": {

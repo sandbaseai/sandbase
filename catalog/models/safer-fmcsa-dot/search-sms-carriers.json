@@ -36,7 +36,6 @@
       },
       "continuation": {
         "type": "string",
-        "example": "<page>:<total>",
         "description": "Opaque cursor from a previous call's meta.page.next_cursor (`<page>:<total>`); omit for page 1."
       }
     }

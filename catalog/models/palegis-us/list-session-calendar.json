@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum calendar items to return (default 25)."
       },
       "query": {
@@ -38,7 +37,6 @@
       },
       "chamber": {
         "type": "string",
-        "example": "senate",
         "description": "Legislative chamber ('senate' or 'house', default 'senate')."
       }
     }

@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum papers to return (default 20, max 100)."
       },
       "query": {
@@ -40,7 +39,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based item offset (default 0)."
       },
       "volume_id": {

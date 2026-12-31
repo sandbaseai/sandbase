@@ -29,12 +29,10 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 500,
         "description": "Rows to return."
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Rows to skip, for paging through the list."
       }
     }

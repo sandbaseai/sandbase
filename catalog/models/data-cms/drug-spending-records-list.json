@@ -36,7 +36,6 @@
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Source rows per page (default 1000, maximum 5000: the API silently caps larger sizes). Annual pages yield five records per row."
       },
       "continuation": {

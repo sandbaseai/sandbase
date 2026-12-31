@@ -33,6 +33,7 @@
       },
       "published_file_id": {
         "type": "string",
+        "example": "2023507013",
         "description": "Steam Workshop published file id, e.g. \"2009463077\". Use this or url. Pattern: ^[1-9][0-9]{0,19}$."
       }
     }

@@ -31,7 +31,6 @@
     "properties": {
       "take": {
         "type": "number",
-        "example": 10,
         "description": "Maximum package IDs to return (1 to 100, default 20)."
       },
       "prefix": {
@@ -41,7 +40,6 @@
       },
       "prerelease": {
         "type": "boolean",
-        "example": false,
         "description": "Include packages that only have prerelease versions. Defaults to false."
       }
     }

@@ -29,7 +29,6 @@
     "properties": {
       "feed": {
         "type": "string",
-        "example": "frontpage",
         "description": "frontpage (the site's front page) or popular (the Popular Deals list)."
       }
     }

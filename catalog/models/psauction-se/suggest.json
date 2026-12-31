@@ -36,7 +36,6 @@
       },
       "language": {
         "type": "string",
-        "example": "sv",
         "description": "Language."
       }
     }

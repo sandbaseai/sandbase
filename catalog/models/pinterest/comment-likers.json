@@ -31,6 +31,7 @@
     "properties": {
       "comment_id": {
         "type": "string",
+        "example": "5063403518780547656",
         "description": "The id of a comments row (a numeric string)."
       },
       "page_token": {

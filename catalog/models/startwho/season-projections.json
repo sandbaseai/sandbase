@@ -36,7 +36,6 @@
       },
       "scoring": {
         "type": "string",
-        "example": "PPR",
         "description": "Scoring format: standard, half-point PPR or full PPR. Default PPR."
       },
       "position": {

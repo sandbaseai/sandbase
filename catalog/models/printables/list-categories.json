@@ -29,12 +29,10 @@
     "properties": {
       "language": {
         "type": "string",
-        "example": "en",
         "description": "Language of names and descriptions (sent as accept-language)."
       },
       "include_descriptions": {
         "type": "boolean",
-        "example": false,
         "description": "Include each category's description text (roughly doubles the response)."
       }
     }

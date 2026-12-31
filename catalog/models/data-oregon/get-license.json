@@ -31,7 +31,6 @@
     "properties": {
       "source": {
         "type": "string",
-        "example": "ccb",
         "description": "`ccb`: Construction Contractors Board active licences (g77e-6bhs, daily). `bcd`: Building Codes Division active trade licences and certifications (vhbr-cuaq, monthly)."
       },
       "license_type": {

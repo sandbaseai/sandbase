@@ -33,17 +33,14 @@
       },
       "currency": {
         "type": "string",
-        "example": "EUR",
         "description": "Currency of the returned prices. Hetzner posts separate EUR and USD lists; USD prices are not a conversion."
       },
       "language": {
         "type": "string",
-        "example": "en",
         "description": "Language of the catalog export (affects country names)."
       },
       "cpu_vendor": {
         "type": "string",
-        "example": "AMD",
         "description": "Keep servers whose CPU name starts with this vendor."
       },
       "datacenter": {
@@ -52,17 +49,14 @@
       },
       "min_ram_gb": {
         "type": "number",
-        "example": 10,
         "description": "Keep servers whose largest RAM configuration is at least this many GB."
       },
       "instant_available": {
         "type": "boolean",
-        "example": false,
         "description": "When true, keep only servers Hetzner marks as instantly available."
       },
       "max_monthly_price": {
         "type": "number",
-        "example": 10,
         "description": "Keep servers whose base monthly price (in `currency`, excluding VAT) is at most this."
       }
     }

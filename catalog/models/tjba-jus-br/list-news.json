@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum number of news items to return (default 15, max 50)."
       },
       "category": {

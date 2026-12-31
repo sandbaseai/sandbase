@@ -29,17 +29,14 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 100,
         "description": "Maximum number of transactions to return (default 100)."
       },
       "ticker": {
         "type": "string",
-        "example": "AAPL",
         "description": "Ticker as Quiver spells it (NVDA, BRK.B). Case-insensitive. Pattern: ^[A-Za-z0-9.\\-]{1,12}$."
       },
       "transaction": {
         "type": "string",
-        "example": "Purchase",
         "description": "Transaction."
       }
     }

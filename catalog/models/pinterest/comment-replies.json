@@ -31,6 +31,7 @@
     "properties": {
       "comment_id": {
         "type": "string",
+        "example": "3985764495557214208",
         "description": "The id of a comments row (a numeric string). A row whose reply_count is 0 has no replies."
       },
       "page_token": {

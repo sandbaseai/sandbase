@@ -28,7 +28,6 @@
       "ep_id": {
         "type": "integer",
         "title": "Ep Id",
-        "example": 359441,
         "description": "Episode ID; provide either ep_id or season_id"
       },
       "season_id": {

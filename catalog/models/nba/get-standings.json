@@ -33,7 +33,6 @@
       },
       "season_type": {
         "type": "string",
-        "example": "Regular Season",
         "description": "stats.nba.com SeasonType. Default Regular Season."
       }
     }

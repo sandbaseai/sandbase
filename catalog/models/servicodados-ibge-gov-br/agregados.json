@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 50,
         "description": "Rows per page (default 50)."
       },
       "nivel": {
@@ -42,7 +41,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "next_offset from the previous page."
       },
       "assunto": {
@@ -56,7 +54,6 @@
       },
       "classificacao": {
         "type": "number",
-        "example": 10,
         "description": "Classification id the table must carry."
       },
       "periodicidade": {

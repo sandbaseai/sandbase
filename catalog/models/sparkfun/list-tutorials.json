@@ -36,12 +36,10 @@
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page number (default 1)."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum tutorials to return from the page (default 24, max 50)."
       },
       "continuation": {

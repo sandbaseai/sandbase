@@ -29,12 +29,10 @@
     "properties": {
       "year": {
         "type": "number",
-        "example": 2009,
         "description": "Optional historical calendar year (2009-2025); overrides window."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum completed reviews to return (default 25)."
       },
       "query": {
@@ -43,7 +41,6 @@
       },
       "window": {
         "type": "string",
-        "example": "30d",
         "description": "Time window when year is omitted: 30d (last 30 days, default) or ytd (year to date)."
       },
       "decision": {

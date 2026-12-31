@@ -31,11 +31,11 @@
     "properties": {
       "place_id": {
         "type": "string",
+        "example": "1501340733",
         "description": "Naver Place business id. Pattern: ^[0-9]{1,20}$."
       },
       "business_type": {
         "type": "string",
-        "example": "place",
         "description": "Place vertical (place works for every business). Pattern: ^[a-z]{1,30}$."
       }
     }

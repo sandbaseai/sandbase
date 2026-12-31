@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 50,
         "description": "Maximum number of funds to return (default 50)."
       },
       "query": {

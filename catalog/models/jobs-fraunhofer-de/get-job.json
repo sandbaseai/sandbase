@@ -33,6 +33,7 @@
       },
       "job_id": {
         "type": "string",
+        "example": "1443637233",
         "description": "Numeric posting id from a search row, jobmap record or posting URL. Pattern: ^[0-9]{6,12}$."
       }
     }

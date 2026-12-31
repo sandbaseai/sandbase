@@ -39,6 +39,7 @@
       },
       "place_menu_token": {
         "type": "string",
+        "example": "ErUBCndBRERiV2VZZjNGNUplMFdVWi1xcnpXU0tNUHViVmZnX1RyZ1ptTWFwdDAxTDFTSnFsOExGZGV0Z2VFWXFUNUo0Zm9yN2VGUGE1eldsQ1dVR250cXV0RVdjcEx5MFctbmJjMGIwaE84ZjVVck9wWG9zTjFUNE5uQRIWZTkweGE2TWhxYXprMmctZW9ZR2hEdxoiQUhOMEU3R0FMX3NDR0k4dVdIMmJNRXpjVnZ1MHU0NngxUQ",
         "description": "Parameter defines the Google Place Menu Token. It is returned in the [Google Search API](https://serpapi.com/search-api) response as knowledge_graph.place_menu_token when searching for a restaurant or place that has a menu on Google. For example, search for [Via Carota](https://www.google.com/search?q=via+carota) on Google to find a place with a menu token. Example token: ErYBCndBTW4zLXlRRDZPVllZblBYc3l0YWw5bzVzVVJvWnZyWk8xRFlQN2lxRFBka0JVZDVMTDIzanV5WV9WU0hTb2ZBamgwNVVFb1NmNDJFdmhhajRnalhSU05jcUYxUUhrNWMwVkZxWUUtczY0VjdPX1prRWN1UEh5VRIXTDM0TGFvMl9FYjJva2RVUG01M1lvQTQaIkFKS0xGbUkySGRFXzh2RmhyR0RiRG9NcTdJb3J2UUswSGc"
       }
     }

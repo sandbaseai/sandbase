@@ -36,17 +36,14 @@
       },
       "kubun": {
         "type": "number",
-        "example": 10,
         "description": "Restrict to one 区分."
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Limit."
       },
       "entity_type": {
         "type": "string",
-        "example": "person",
         "description": "Entity type."
       }
     }

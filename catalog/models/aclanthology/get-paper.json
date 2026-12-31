@@ -35,7 +35,6 @@
       },
       "include_bibtex": {
         "type": "boolean",
-        "example": false,
         "description": "When true (default), also fetch the per-paper .bib citation."
       }
     }

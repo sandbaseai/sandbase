@@ -33,7 +33,6 @@
       },
       "app_limit": {
         "type": "number",
-        "example": 10,
         "description": "How many of the vendor's apps to include, 0-50; default 10. Use `search` with vendor_id for the rest."
       },
       "vendor_id": {

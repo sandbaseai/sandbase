@@ -29,7 +29,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 0,
         "description": "Zero-based page; pass `next_page` from the previous result."
       },
       "title": {
@@ -43,12 +42,10 @@
       },
       "da_number": {
         "type": "string",
-        "example": "25-613",
         "description": "DA number without the prefix, e.g. `25-613` for DA-25-613. Pattern: ^[0-9]{1,2}-[0-9]{1,5}$."
       },
       "fcc_number": {
         "type": "string",
-        "example": "26-62",
         "description": "FCC number without the prefix, e.g. `26-62` for FCC-26-62. Pattern: ^[0-9]{1,2}-[0-9]{1,5}$."
       }
     }

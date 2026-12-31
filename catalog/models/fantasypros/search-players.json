@@ -36,7 +36,6 @@
       },
       "sport": {
         "type": "string",
-        "example": "NFL",
         "description": "Keep only players of this sport (the site searches every sport). Omit for all."
       }
     }

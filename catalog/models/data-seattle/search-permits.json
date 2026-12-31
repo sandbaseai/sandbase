@@ -33,17 +33,14 @@
       },
       "kind": {
         "type": "string",
-        "example": "building",
         "description": "Which SDCI dataset: building (Building Permits 76t5-zqzr: construction, additions, demolition, grading, roofing, shoreline and critical-area exemptions), trade (Trade Permits c87v-5hwh: mechanical, furnace, refrigeration, elevator, boiler, sign and fire sprinkler), electrical (Electrical Permits c4tj-daue) or land_use (Land Use Permits ht3q-kdvx: master use permits, design review and early design guidance, the land use decisions that precede building permits)."
       },
       "sort": {
         "type": "string",
-        "example": "issued_desc",
         "description": "Order, newest or largest first, missing values last. Defaults to issued_desc, or applied_desc when only application dates are filtered, or decided_desc (land_use only) when decision dates are filtered."
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Records per page."
       },
       "cursor": {
@@ -96,7 +93,6 @@
       },
       "min_valuation": {
         "type": "number",
-        "example": 10,
         "description": "Only permits whose estimated project cost is at least this many US dollars."
       },
       "related_land_use_permit": {

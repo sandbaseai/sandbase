@@ -37,17 +37,14 @@
       },
       "latitude": {
         "type": "number",
-        "example": 10,
         "description": "Point latitude for a distance filter (with longitude)."
       },
       "longitude": {
         "type": "number",
-        "example": 10,
         "description": "Point longitude for a distance filter (with latitude)."
       },
       "radius_nm": {
         "type": "number",
-        "example": 10,
         "description": "Distance filter radius in nautical miles. Default 50."
       }
     }

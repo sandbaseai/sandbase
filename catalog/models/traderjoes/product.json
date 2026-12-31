@@ -36,7 +36,6 @@
       },
       "store_code": {
         "type": "string",
-        "example": "701",
         "description": "Trader Joe's store code from stores. Pattern: ^[0-9]{1,5}$."
       }
     }

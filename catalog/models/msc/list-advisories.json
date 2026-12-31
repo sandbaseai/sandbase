@@ -29,7 +29,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 0,
         "description": "0-based page."
       },
       "date_to": {
@@ -42,7 +41,6 @@
       },
       "page_size": {
         "type": "number",
-        "example": 8,
         "description": "Page size."
       }
     }

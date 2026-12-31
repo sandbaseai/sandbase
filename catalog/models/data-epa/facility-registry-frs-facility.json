@@ -37,6 +37,7 @@
       },
       "registry_id": {
         "type": "string",
+        "example": "110030900997",
         "description": "FRS registry id, such as 110030900997. Pass this, or `program` with `program_id`. Pattern: ^[0-9]{12}$."
       }
     }

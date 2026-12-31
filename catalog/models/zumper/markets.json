@@ -29,12 +29,10 @@
     "properties": {
       "type": {
         "type": "string",
-        "example": "city",
         "description": "Keep only cities or only neighborhoods."
       },
       "limit": {
         "type": "number",
-        "example": 50,
         "description": "Rows per enumeration page (ignored with `query`)."
       },
       "query": {
@@ -43,7 +41,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Enumeration start row (ignored with `query`). Use `next_offset` from the previous call to continue."
       }
     }

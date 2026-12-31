@@ -35,7 +35,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum number of products to return (default 20, max 100)."
       },
       "query": {
@@ -45,7 +44,6 @@
       },
       "broad_category": {
         "type": "string",
-        "example": "video-games",
         "description": "Optional category filter, one of PriceCharting's category slugs. trading-cards covers every card category. Any other value is refused with invalid_input."
       }
     }

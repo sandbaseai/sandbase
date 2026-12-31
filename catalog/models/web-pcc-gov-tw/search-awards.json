@@ -29,7 +29,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Page."
       },
       "org_id": {
@@ -38,7 +37,6 @@
       },
       "status": {
         "type": "string",
-        "example": "awarded",
         "description": "awarded=決標公告 (default), not_awarded=無法決標, cancelled=撤銷公告."
       },
       "case_no": {
@@ -47,11 +45,11 @@
       },
       "category": {
         "type": "string",
-        "example": "all",
         "description": "Category."
       },
       "end_date": {
         "type": "string",
+        "example": "2026-10-04",
         "description": "Award-notice date window end, YYYY-MM-DD. Default: today in Asia/Taipei. Pattern: ^\\d{4}[-/]\\d{2}[-/]\\d{2}$."
       },
       "org_name": {
@@ -60,16 +58,15 @@
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Page size."
       },
       "start_date": {
         "type": "string",
+        "example": "2026-09-01",
         "description": "Award-notice date window start, YYYY-MM-DD. The site requires a window: when omitted, defaults to 7 days before end_date (a date_window_defaulted warning says which window was searched; the site's own form pre-fills today for both dates). Multi-year windows are accepted, e.g. 2024-01-01..2025-12-31. Pattern: ^\\d{4}[-/]\\d{2}[-/]\\d{2}$."
       },
       "tender_way": {
         "type": "string",
-        "example": "all",
         "description": "Tender way."
       },
       "bidder_name": {
@@ -87,7 +84,6 @@
       },
       "amount_range": {
         "type": "string",
-        "example": "all",
         "description": "採購級距: below_notice=未達公告金額, notice_to_audit=公告金額以上未達查核金額, audit_to_huge=查核金額以上未達巨額, huge=巨額."
       },
       "bidder_tax_id": {
@@ -101,12 +97,10 @@
       },
       "max_amount_twd": {
         "type": "number",
-        "example": 10,
         "description": "Max amount twd."
       },
       "min_amount_twd": {
         "type": "number",
-        "example": 10,
         "description": "決標金額 lower bound in TWD."
       }
     }

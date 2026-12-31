@@ -36,12 +36,10 @@
       },
       "rating": {
         "type": "number",
-        "example": 5,
         "description": "Only reviews with this star rating."
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Reviews per page (1-50)."
       },
       "location_id": {

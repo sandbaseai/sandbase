@@ -42,7 +42,6 @@
       },
       "locale": {
         "type": "string",
-        "example": "US",
         "description": "Amazon marketplace, for example `US`, `GB`, `DE`. Defaults to `US`."
       }
     }

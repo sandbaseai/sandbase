@@ -43,12 +43,10 @@
       },
       "max": {
         "type": "number",
-        "example": 10,
         "description": "Upper bound on the sort field: score for `sort: votes`, Unix seconds for `activity` or `creation`. Not accepted with `relevance`."
       },
       "min": {
         "type": "number",
-        "example": 10,
         "description": "Lower bound on the sort field: score for `sort: votes`, Unix seconds for `activity` or `creation`. Not accepted with `relevance`."
       },
       "url": {
@@ -61,7 +59,6 @@
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Pages above 25 need `key`: Stack Exchange serves deeper pages only with an application key (`access_denied` otherwise). Without one the last page reports partial coverage."
       },
       "site": {
@@ -71,12 +68,10 @@
       },
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "Defaults to `relevance`, or to `creation` when `fromdate` or `todate` is given so a date window reads as a timeline."
       },
       "order": {
         "type": "string",
-        "example": "desc",
         "description": "Order."
       },
       "title": {
@@ -85,7 +80,6 @@
       },
       "closed": {
         "type": "boolean",
-        "example": false,
         "description": "Closed."
       },
       "tagged": {
@@ -93,9 +87,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Every tag must be present on the question."
       },
       "todate": {
@@ -104,7 +95,6 @@
       },
       "accepted": {
         "type": "boolean",
-        "example": false,
         "description": "true: only questions with an accepted answer; false: only without."
       },
       "fromdate": {
@@ -113,7 +103,6 @@
       },
       "pagesize": {
         "type": "number",
-        "example": 10,
         "description": "Pagesize."
       },
       "nottagged": {
@@ -121,19 +110,14 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "None of these tags may be present."
       },
       "min_answers": {
         "type": "number",
-        "example": 10,
         "description": "Min answers."
       },
       "include_body": {
         "type": "boolean",
-        "example": false,
         "description": "true adds body_html/body_markdown to every question; off by default because bodies dominate the response size."
       }
     }

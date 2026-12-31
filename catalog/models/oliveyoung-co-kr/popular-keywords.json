@@ -29,7 +29,6 @@
     "properties": {
       "size": {
         "type": "number",
-        "example": 20,
         "description": "Size."
       }
     }

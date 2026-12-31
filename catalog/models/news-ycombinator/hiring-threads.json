@@ -29,17 +29,14 @@
     "properties": {
       "kind": {
         "type": "string",
-        "example": "who_is_hiring",
         "description": "Thread kind (default who_is_hiring)"
       },
       "year": {
         "type": "number",
-        "example": 2011,
         "description": "Only threads whose title month falls in this year"
       },
       "limit": {
         "type": "number",
-        "example": 12,
         "description": "Limit."
       },
       "cursor": {

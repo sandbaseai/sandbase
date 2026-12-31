@@ -39,6 +39,7 @@
       },
       "podcast_id": {
         "type": "string",
+        "example": "792544462",
         "description": "NetEase Cloud Music podcast ID, such as 792544462, or the podcast's link."
       }
     }

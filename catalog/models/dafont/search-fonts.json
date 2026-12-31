@@ -31,7 +31,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Page number (default 1)."
       },
       "query": {

@@ -31,17 +31,14 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Result page (45 primary tiles per page)."
       },
       "sort": {
         "type": "string",
-        "example": "best_match",
         "description": "Sort order as the site's `sort` parameter spells it. Only these three are honoured by samsclub.com (others fall back to relevance)."
       },
       "limit": {
         "type": "number",
-        "example": 45,
         "description": "Maximum number of items returned from this page after de-duplication."
       },
       "cat_id": {
@@ -51,12 +48,10 @@
       },
       "max_price": {
         "type": "number",
-        "example": 10,
         "description": "Upper price bound in USD (`max_price`)."
       },
       "min_price": {
         "type": "number",
-        "example": 10,
         "description": "Lower price bound in USD (`min_price`)."
       }
     }

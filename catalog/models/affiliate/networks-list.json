@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Page number, starting at 1."
       },
       "fields": {
         "type": "string",
-        "example": "id,name,logo_url",
         "description": "Comma-separated field names to keep in each record, for example `id,name,logo_url`. Omit for every field."
       },
       "search": {
@@ -43,7 +41,6 @@
       },
       "per_page": {
         "type": "number",
-        "example": 10,
         "description": "Networks per page, 1 to 100. Upstream default 100."
       }
     }

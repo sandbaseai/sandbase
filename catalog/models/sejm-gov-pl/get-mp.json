@@ -36,7 +36,6 @@
       },
       "term": {
         "type": "number",
-        "example": 10,
         "description": "Sejm parliamentary term number (default 10)."
       }
     }

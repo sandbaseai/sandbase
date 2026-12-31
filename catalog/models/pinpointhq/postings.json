@@ -33,7 +33,6 @@
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page over the (filtered) list; pass next_page back here."
       },
       "keyword": {
@@ -47,7 +46,6 @@
       },
       "per_page": {
         "type": "number",
-        "example": 50,
         "description": "Items per page."
       },
       "division_id": {

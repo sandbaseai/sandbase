@@ -33,6 +33,7 @@
       },
       "product_id": {
         "type": "string",
+        "example": "1201760458",
         "description": "OTTO product id, e.g. 1201760458 or CS00EO0AU (the last segment of a /p/ url). Pattern: ^[A-Za-z0-9]+$."
       },
       "variation_id": {

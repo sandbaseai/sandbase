@@ -37,27 +37,22 @@
       },
       "name": {
         "type": "string",
-        "example": "brave-search",
         "description": "Exact plugin name (case-insensitive), e.g. `brave-search`."
       },
       "tier": {
         "type": "string",
-        "example": "official",
         "description": "Tier."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Plugins per call, 1-100. Defaults to 25."
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Skip this many matching plugins (use `next_offset`)."
       },
       "category": {
         "type": "string",
-        "example": "desktop",
         "description": "Category."
       },
       "maintainer": {

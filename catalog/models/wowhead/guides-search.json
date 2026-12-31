@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Limit."
       },
       "query": {
@@ -38,17 +37,14 @@
       },
       "branch": {
         "type": "string",
-        "example": "forever",
         "description": "Omit for retail; forever selects WoW Forever."
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based offset; pass next_offset from the prior response."
       },
       "spec_id": {
         "type": "number",
-        "example": 10,
         "description": "Spec id."
       },
       "category": {
@@ -57,7 +53,6 @@
       },
       "class_id": {
         "type": "number",
-        "example": 10,
         "description": "Class id."
       }
     }

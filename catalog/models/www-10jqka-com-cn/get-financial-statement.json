@@ -37,7 +37,6 @@
       },
       "period": {
         "type": "string",
-        "example": "report",
         "description": "Reporting cadence: 'report' (cumulative), 'year' (annual), or 'simple' (single-quarter)."
       },
       "statement": {
@@ -47,12 +46,10 @@
       },
       "metrics_limit": {
         "type": "number",
-        "example": 40,
         "description": "Maximum line items to return."
       },
       "periods_limit": {
         "type": "number",
-        "example": 6,
         "description": "Number of most recent reporting periods to include per line item."
       }
     }

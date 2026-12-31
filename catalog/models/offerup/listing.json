@@ -33,17 +33,14 @@
       },
       "item_id": {
         "type": "number",
-        "example": 10,
         "description": "Numeric OfferUp item id (`item_id` in a `listing` or `seller_listings` result)."
       },
       "latitude": {
         "type": "number",
-        "example": 10,
         "description": "Optional device latitude; with longitude, OfferUp returns the distance to the listing."
       },
       "longitude": {
         "type": "number",
-        "example": 10,
         "description": "Longitude."
       },
       "listing_id": {

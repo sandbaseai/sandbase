@@ -31,7 +31,6 @@
     "properties": {
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "relevance, downloads (most downloaded), newest or oldest (by recording date), recently_added or title; default downloads."
       },
       "limit": {

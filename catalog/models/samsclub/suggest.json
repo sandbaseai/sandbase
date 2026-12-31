@@ -31,7 +31,6 @@
     "properties": {
       "num": {
         "type": "number",
-        "example": 8,
         "description": "Maximum number of query suggestions."
       },
       "term": {

@@ -32,7 +32,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Maximum items per list (weekly-ad items, online items, coupons)."
       },
       "query": {

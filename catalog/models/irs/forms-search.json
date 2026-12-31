@@ -29,17 +29,14 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "0-based; default 0."
       },
       "order": {
         "type": "string",
-        "example": "product_number",
         "description": "Default posted_date."
       },
       "query": {
         "type": "string",
-        "example": "1040",
         "description": "Product number or title fragment (`1040`, `Schedule C`, `publication 17`). Empty lists everything."
       },
       "cursor": {
@@ -48,17 +45,14 @@
       },
       "per_page": {
         "type": "number",
-        "example": 25,
         "description": "Default 25."
       },
       "descending": {
         "type": "boolean",
-        "example": false,
         "description": "Default: true for dates, false for product number and title."
       },
       "prior_year": {
         "type": "boolean",
-        "example": false,
         "description": "Search the prior-year picklist instead; default false."
       }
     }

@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum number of results to return (1-50)."
       },
       "query": {
@@ -39,12 +38,10 @@
       },
       "start": {
         "type": "number",
-        "example": 0,
         "description": "0-based offset for pagination."
       },
       "search_in": {
         "type": "string",
-        "example": "Baslik",
         "description": "Search in title ('Baslik') or full text ('Metin')."
       },
       "legislation_no": {
@@ -53,7 +50,6 @@
       },
       "legislation_type": {
         "type": "string",
-        "example": "Kanun",
         "description": "Legislation category."
       }
     }

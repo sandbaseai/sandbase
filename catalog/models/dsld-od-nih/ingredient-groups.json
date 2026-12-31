@@ -36,17 +36,14 @@
       },
       "method": {
         "type": "string",
-        "example": "by_keyword",
         "description": "Method."
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Zero-based offset of the first hit; pass `next_offset` from the previous page"
       },
       "page_size": {
         "type": "number",
-        "example": 20,
         "description": "Hits per page (1-100)"
       }
     }

@@ -33,12 +33,10 @@
       },
       "term": {
         "type": "number",
-        "example": 10,
         "description": "Sejm parliamentary term number (default 10)."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum items per page (default 50, max 100)."
       },
       "query": {
@@ -47,12 +45,10 @@
       },
       "active": {
         "type": "boolean",
-        "example": false,
         "description": "Optional filter by active mandate status."
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based item offset (default 0)."
       },
       "voivodeship": {

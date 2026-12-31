@@ -35,12 +35,10 @@
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based, 30 listings each. At most 600 pages can be read; narrow the filters to go further."
       },
       "sort": {
         "type": "string",
-        "example": "newest",
         "description": "Default newest. Promoted ads stay on top."
       },
       "fuels": {
@@ -48,9 +46,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"petrol\"]"
-        ],
         "description": "Cars only. Results match any."
       },
       "query": {
@@ -62,19 +57,14 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Cars only: willhaben model codes of this make, e.g. 2089 VW Arteon. Look them up with filter_values, filter car_models and the make as parent. For caravans, put the model in query."
       },
       "max_year": {
         "type": "number",
-        "example": 1900,
         "description": "First registration."
       },
       "min_year": {
         "type": "number",
-        "example": 1900,
         "description": "First registration."
       },
       "locations": {
@@ -82,19 +72,14 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "willhaben place codes, up to 10; results match any of them. States: 1 Burgenland, 2 Kärnten, 3 Niederösterreich, 4 Oberösterreich, 5 Salzburg, 6 Steiermark, 7 Tirol, 8 Vorarlberg, 900 Wien, 22000 outside Austria. District codes (e.g. 317 Mödling, 401 Linz) come from filter_values. A state together with a district inside it is refused."
       },
       "max_price": {
         "type": "number",
-        "example": 10,
         "description": "EUR, inclusive."
       },
       "min_price": {
         "type": "number",
-        "example": 10,
         "description": "EUR, inclusive."
       },
       "body_types": {
@@ -102,9 +87,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"compact\"]"
-        ],
         "description": "Cars only. Results match any."
       },
       "conditions": {
@@ -112,34 +94,26 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"new\"]"
-        ],
         "description": "Results match any. Caravans: new, used and demonstration only."
       },
       "seller_type": {
         "type": "string",
-        "example": "private",
         "description": "Who is selling."
       },
       "wheel_drive": {
         "type": "string",
-        "example": "front",
         "description": "Cars only."
       },
       "max_power_kw": {
         "type": "number",
-        "example": 10,
         "description": "Cars only."
       },
       "min_power_kw": {
         "type": "number",
-        "example": 10,
         "description": "Cars only. 1 kW is 1.36 PS."
       },
       "transmission": {
         "type": "string",
-        "example": "manual",
         "description": "Cars only."
       },
       "vehicle_type": {
@@ -152,24 +126,18 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"caravan\"]"
-        ],
         "description": "Caravans only: caravan is towed, the others are motorhomes. Results match any."
       },
       "last_48_hours": {
         "type": "boolean",
-        "example": false,
         "description": "true keeps only listings from the last 48 hours."
       },
       "max_mileage_km": {
         "type": "number",
-        "example": 10,
         "description": "Max mileage km."
       },
       "min_mileage_km": {
         "type": "number",
-        "example": 10,
         "description": "Min mileage km."
       }
     }

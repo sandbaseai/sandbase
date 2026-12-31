@@ -28,7 +28,6 @@
       "user_id": {
         "type": "string",
         "title": "User Id",
-        "example": "217867189",
         "description": "User ID"
       },
       "username": {

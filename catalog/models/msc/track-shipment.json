@@ -31,7 +31,6 @@
     "properties": {
       "mode": {
         "type": "string",
-        "example": "container_or_bl",
         "description": "MSC's tracking mode: container_or_bl (trackingMode 0, default) or booking (trackingMode 1)."
       },
       "tracking_number": {

@@ -29,7 +29,6 @@
     "properties": {
       "sort": {
         "type": "string",
-        "example": "alpha",
         "description": "Sort."
       },
       "cursor": {
@@ -38,7 +37,6 @@
       },
       "per_page": {
         "type": "number",
-        "example": 100,
         "description": "Per page."
       }
     }

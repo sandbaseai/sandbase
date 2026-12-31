@@ -29,7 +29,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page index; 10 rows per page."
       },
       "query": {
@@ -42,7 +41,6 @@
       },
       "tender_type": {
         "type": "string",
-        "example": "External",
         "description": "Tender type."
       }
     }

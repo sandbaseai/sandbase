@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum number of models to return (default 20, max 100)."
       },
       "query": {
@@ -46,17 +45,14 @@
       },
       "max_year": {
         "type": "number",
-        "example": 1950,
         "description": "Optional maximum publication year."
       },
       "min_year": {
         "type": "number",
-        "example": 1950,
         "description": "Optional minimum publication year."
       },
       "open_weights": {
         "type": "boolean",
-        "example": false,
         "description": "Optional filter for open-weight models."
       },
       "organization": {
@@ -65,7 +61,6 @@
       },
       "frontier_only": {
         "type": "boolean",
-        "example": false,
         "description": "When true, query the Frontier AI Models dataset instead of all Notable AI Models."
       }
     }

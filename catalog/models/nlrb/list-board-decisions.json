@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based page index (default 0)."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum items to return from the page (default 20, max 50)."
       },
       "query": {

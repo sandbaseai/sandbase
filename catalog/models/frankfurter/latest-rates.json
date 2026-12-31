@@ -33,7 +33,6 @@
       },
       "amount": {
         "type": "number",
-        "example": 10,
         "description": "Optional amount to convert (default 1.0)."
       },
       "symbols": {
@@ -41,9 +40,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Optional target 3-letter ISO 4217 currency codes."
       }
     }

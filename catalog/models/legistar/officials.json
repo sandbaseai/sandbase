@@ -35,7 +35,6 @@
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page; has_more says whether the next page exists."
       },
       "query": {
@@ -49,7 +48,6 @@
       },
       "body_id": {
         "type": "number",
-        "example": 10,
         "description": "Only office records of this body (BodyId from bodies)."
       },
       "active_on": {
@@ -58,12 +56,10 @@
       },
       "page_size": {
         "type": "number",
-        "example": 20,
         "description": "Records per page, 1 to 100."
       },
       "active_only": {
         "type": "boolean",
-        "example": false,
         "description": "false returns historical office records too."
       }
     }

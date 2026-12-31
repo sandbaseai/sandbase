@@ -31,7 +31,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page number (default 1)."
       },
       "category": {
@@ -41,7 +40,6 @@
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Items per page (default 20, max 100)."
       }
     }

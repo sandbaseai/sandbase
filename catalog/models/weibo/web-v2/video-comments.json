@@ -36,7 +36,6 @@
       "count": {
         "type": "integer",
         "title": "Count",
-        "example": 10,
         "description": "Requested comment count, 1–20"
       },
       "max_id": {

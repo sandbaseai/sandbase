@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Default 10."
       },
       "query": {

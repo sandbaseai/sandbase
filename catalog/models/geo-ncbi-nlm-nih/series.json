@@ -29,7 +29,6 @@
     "properties": {
       "url": {
         "type": "string",
-        "example": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE2034",
         "description": "GEO accession viewer URL, e.g. `https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE2034`. Exactly one of `accession` and `url`."
       },
       "accession": {
@@ -39,7 +38,6 @@
       },
       "sample_limit": {
         "type": "number",
-        "example": 500,
         "description": "Most samples to list (`samples_truncated` says when more exist)."
       }
     }

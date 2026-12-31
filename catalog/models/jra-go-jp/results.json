@@ -37,6 +37,7 @@
       },
       "race_id": {
         "type": "string",
+        "example": "2026112905050812",
         "description": "16-digit race_id from race_calendar or another function, e.g. 2026112905050812. Pattern: ^[0-9]{16}$."
       },
       "racecourse": {
@@ -45,7 +46,6 @@
       },
       "race_number": {
         "type": "number",
-        "example": 10,
         "description": "Race number on the day, 1-12."
       }
     }

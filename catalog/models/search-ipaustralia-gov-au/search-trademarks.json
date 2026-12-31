@@ -31,12 +31,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 0,
         "description": "0-based page (the site's p= parameter); 100 marks per page."
       },
       "sort": {
         "type": "string",
-        "example": "ID",
         "description": "Sort field exactly as the site's sortBy= value: ID (trade mark number), STATUS_PRIORITY,ID (status), TEXT_DESCRIPTION_EXACT,ID (words), PRIORITY_DATE,ID, RENEWAL_DUE_DATE,ID, IR_INDICATOR,ID (international registration). Omit for the site's default order."
       },
       "query": {
@@ -46,7 +44,6 @@
       },
       "descending": {
         "type": "boolean",
-        "example": false,
         "description": "Sort descending (the site's '-' prefix on sortBy)."
       }
     }

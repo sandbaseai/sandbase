@@ -52,7 +52,6 @@
       },
       "reviewed_only": {
         "type": "boolean",
-        "example": false,
         "description": "Only reviewed Swiss-Prot entries (default). false also returns unreviewed TrEMBL entries, which can be many per gene."
       }
     }

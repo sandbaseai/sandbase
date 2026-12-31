@@ -33,7 +33,6 @@
       },
       "include_opportunity_hash": {
         "type": "boolean",
-        "example": false,
         "description": "Also fetch every sitemap page and hash the opportunity landing set (8 x ~400 KB). Default false."
       }
     }

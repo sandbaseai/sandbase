@@ -36,6 +36,7 @@
       },
       "date": {
         "type": "string",
+        "example": "2027-09-15",
         "description": "Activity date, YYYY-MM-DD, today or later. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
       },
       "currency": {
@@ -48,7 +49,6 @@
       },
       "activity_id": {
         "type": "number",
-        "example": 10,
         "description": "Number after -t in an activity URL, e.g. 195566."
       },
       "participants": {

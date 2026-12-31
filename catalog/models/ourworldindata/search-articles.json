@@ -31,12 +31,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based pagination page (default 0)."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum articles to return (default 10)."
       },
       "query": {

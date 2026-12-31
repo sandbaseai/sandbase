@@ -36,7 +36,6 @@
       },
       "max_chars": {
         "type": "number",
-        "example": 500,
         "description": "Truncate body_text to this many characters (default 20000)."
       }
     }

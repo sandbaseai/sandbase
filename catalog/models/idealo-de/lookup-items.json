@@ -32,9 +32,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Offer keys."
       },
       "product_ids": {

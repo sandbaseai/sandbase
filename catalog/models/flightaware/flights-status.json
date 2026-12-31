@@ -52,12 +52,10 @@
       },
       "max_pages": {
         "type": "number",
-        "example": 1,
         "description": "Result sets to fetch in this call, from 1 to 10. One result set is up to 15 flights and is billed on its own. Defaults to 1."
       },
       "ident_type": {
         "type": "string",
-        "example": "designator",
         "description": "How to read ident. designator is a flight number. When omitted, an ident shaped like an airline code and flight number (B6615, JBU615, UA1) is looked up as a designator first, upper-cased; if that finds no flight it is looked up again the way FlightAware reads it by default, as a registration when it can, so a tail such as HL7601 or N12345 still resolves. Anything else, such as B-6615 or an fa_flight_id, gets FlightAware's default reading. return ident_type to skip the guess and the second lookup."
       }
     }

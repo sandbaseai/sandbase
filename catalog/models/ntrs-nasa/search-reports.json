@@ -29,12 +29,10 @@
     "properties": {
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "Order by relevance, or by publication date."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Reports per page."
       },
       "query": {
@@ -56,7 +54,6 @@
       },
       "report_type": {
         "type": "string",
-        "example": "technical_memorandum",
         "description": "Only this report type."
       },
       "continuation": {
@@ -65,7 +62,6 @@
       },
       "has_fulltext": {
         "type": "boolean",
-        "example": false,
         "description": "Only citations whose document NTRS hosts."
       },
       "published_to": {

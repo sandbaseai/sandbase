@@ -31,12 +31,10 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum results returned (default 50)."
       },
       "match": {
         "type": "string",
-        "example": "all",
         "description": "'all' (default) returns every match in relevance order; 'closest' only O*NET's closest matches."
       },
       "query": {

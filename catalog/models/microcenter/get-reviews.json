@@ -31,17 +31,14 @@
     "properties": {
       "sort": {
         "type": "string",
-        "example": "SubmissionTime:desc",
         "description": "Bazaarvoice sort; default SubmissionTime:desc."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Reviews per page; default 10."
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "0-based offset; default 0."
       },
       "product_id": {

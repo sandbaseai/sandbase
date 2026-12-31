@@ -29,7 +29,6 @@
     "properties": {
       "url": {
         "type": "string",
-        "example": "https://www.samsclub.com/club/<clubId>",
         "description": "A `https://www.samsclub.com/club/<clubId>` URL."
       },
       "club_id": {
@@ -39,7 +38,6 @@
       },
       "include_services": {
         "type": "boolean",
-        "example": false,
         "description": "Include the in-club services list with hours."
       }
     }

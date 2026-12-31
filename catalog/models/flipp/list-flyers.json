@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 100,
         "description": "Maximum flyers returned, in Flipp's priority order."
       },
       "category": {

@@ -36,7 +36,6 @@
       },
       "language": {
         "type": "string",
-        "example": "en",
         "description": "Page language: 'en' (default) or 'fr'. Many judgments are published in both official languages; some only in the language of the hearing."
       }
     }

@@ -29,12 +29,10 @@
     "properties": {
       "group": {
         "type": "string",
-        "example": "App Services",
         "description": "Exact group name as the catalog states it, e.g. `App Services`."
       },
       "limit": {
         "type": "number",
-        "example": 50,
         "description": "Limit."
       },
       "query": {

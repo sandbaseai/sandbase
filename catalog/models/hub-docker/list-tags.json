@@ -39,17 +39,14 @@
       },
       "ordering": {
         "type": "string",
-        "example": "last_updated",
         "description": "`last_updated` (newest first, Docker Hub's default), `-last_updated` (oldest first) or `name`."
       },
       "namespace": {
         "type": "string",
-        "example": "library",
         "description": "Docker Hub namespace: an organization or user name; `library` for Docker Official Images. Pattern: ^[a-z0-9]+(?:[._-][a-z0-9]+)*$."
       },
       "page_size": {
         "type": "number",
-        "example": 25,
         "description": "Records per page (Docker Hub clamps anything above 100 to 100)."
       },
       "repository": {

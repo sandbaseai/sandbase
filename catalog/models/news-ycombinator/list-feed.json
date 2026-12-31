@@ -36,7 +36,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Stories per page (1-50, default 20); each story costs one upstream item request"
       },
       "cursor": {

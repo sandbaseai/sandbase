@@ -29,12 +29,10 @@
     "properties": {
       "entry_year_end": {
         "type": "number",
-        "example": 2026,
         "description": "Latest entry year, inclusive (default 2026)"
       },
       "entry_year_start": {
         "type": "number",
-        "example": 2011,
         "description": "Earliest entry year, inclusive (default 2011, DSLD's first year)"
       }
     }

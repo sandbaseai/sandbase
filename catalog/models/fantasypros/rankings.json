@@ -31,27 +31,22 @@
     "properties": {
       "type": {
         "type": "string",
-        "example": "weekly",
         "description": "weekly: one game week (default). ros: rest of season. draft: preseason draft consensus (cheat sheet)."
       },
       "week": {
         "type": "number",
-        "example": 10,
         "description": "NFL regular-season week, weekly type only. Omit for the current week. A week the site has not published yet is a not_found failure, never another week's data."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Return only the top N ranked players. Omit for the whole list (the API always sends it in full)."
       },
       "season": {
         "type": "number",
-        "example": 2012,
         "description": "Season year. Omit for the current season as the site reports it."
       },
       "scoring": {
         "type": "string",
-        "example": "PPR",
         "description": "Scoring format: standard, half-point PPR or full PPR. Default PPR."
       },
       "position": {

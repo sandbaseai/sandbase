@@ -29,12 +29,10 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Items per page (default 20, max 100)."
       },
       "namespace": {
         "type": "number",
-        "example": 10,
         "description": "Optional MediaWiki namespace ID filter (0=works, 6=files)."
       },
       "continuation": {

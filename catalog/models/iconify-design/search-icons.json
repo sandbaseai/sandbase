@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum number of icons to return (default 32, max 100)."
       },
       "query": {
@@ -41,7 +40,6 @@
       },
       "start": {
         "type": "number",
-        "example": 10,
         "description": "0-based pagination offset (default 0)."
       },
       "prefix": {

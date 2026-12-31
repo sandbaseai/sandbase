@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum number of author records to return (1-50). Defaults to 10."
       },
       "query": {
@@ -41,7 +40,6 @@
       },
       "start": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based offset. Defaults to 0."
       }
     }

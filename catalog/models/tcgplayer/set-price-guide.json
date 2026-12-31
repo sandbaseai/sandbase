@@ -31,12 +31,10 @@
     "properties": {
       "rows": {
         "type": "number",
-        "example": 10,
         "description": "Rows per call, 1-500; default 100."
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Row offset; default 0."
       },
       "set_id": {
@@ -46,7 +44,6 @@
       },
       "product_type_id": {
         "type": "number",
-        "example": 1,
         "description": "1 Cards (default), 25 Sealed Products."
       }
     }

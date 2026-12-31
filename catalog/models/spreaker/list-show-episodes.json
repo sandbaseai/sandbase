@@ -29,12 +29,10 @@
     "properties": {
       "url": {
         "type": "string",
-        "example": "--",
         "description": "A www.spreaker.com/podcast/{slug}--{show_id} URL (the id after the final `--` is used)."
       },
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Page size, 1-100 (Spreaker caps pages at 100). Default 20."
       },
       "cursor": {
@@ -48,7 +46,6 @@
       },
       "sorting": {
         "type": "string",
-        "example": "newest",
         "description": "Order of the listing. Keep the same value when passing a cursor."
       }
     }

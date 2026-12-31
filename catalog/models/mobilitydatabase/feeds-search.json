@@ -29,7 +29,6 @@
     "properties": {
       "q": {
         "type": "string",
-        "example": "/v1/search",
         "description": "Full-text query over provider, feed name and location (`/v1/search`, GTFS schedule feeds only). Cannot be combined with the geographic or provider filters, which that endpoint ignores."
       },
       "bbox": {
@@ -38,12 +37,10 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Page size; default 20."
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Items to skip; default 0."
       },
       "status": {
@@ -51,9 +48,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"active\"]"
-        ],
         "description": "With `q` only: restrict the full-text search to these feed statuses; default active."
       },
       "provider": {
@@ -62,7 +56,6 @@
       },
       "is_official": {
         "type": "boolean",
-        "example": false,
         "description": "Only feeds the catalog marks as official (published by the agency itself)."
       },
       "country_code": {
@@ -79,7 +72,6 @@
       },
       "bounding_filter_method": {
         "type": "string",
-        "example": "completely_enclosed",
         "description": "How a feed's bounding box must relate to `bbox`; default partially_enclosed."
       }
     }

@@ -37,7 +37,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Entries to return (default 20)."
       },
       "since": {

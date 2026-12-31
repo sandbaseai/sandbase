@@ -31,12 +31,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page number (default 1)."
       },
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "Sort order."
       },
       "query": {
@@ -46,7 +44,6 @@
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Results per page (1-100, default 10)."
       },
       "published": {

@@ -44,12 +44,10 @@
       },
       "driver_age": {
         "type": "number",
-        "example": 30,
         "description": "Age used for the anonymous estimate; default 30. Prices may depend on age."
       },
       "include_quote": {
         "type": "boolean",
-        "example": false,
         "description": "When start/end are omitted, request an estimate for a three-day trip starting 21 days ahead at 10:00 pickup-local time. Explicit dates always request an estimate."
       }
     }

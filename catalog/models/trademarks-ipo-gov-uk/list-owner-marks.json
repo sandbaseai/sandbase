@@ -31,7 +31,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page; 20 marks per page."
       },
       "client_id": {

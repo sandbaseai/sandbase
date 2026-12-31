@@ -31,17 +31,14 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Page."
       },
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "Sort."
       },
       "page_size": {
         "type": "number",
-        "example": 48,
         "description": "Tiles per page (the site's nbResultsPerPage), 1-48."
       },
       "category_code": {

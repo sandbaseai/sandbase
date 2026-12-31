@@ -29,7 +29,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Page."
       },
       "search": {
@@ -38,7 +37,6 @@
       },
       "per_page": {
         "type": "number",
-        "example": 10,
         "description": "Per page."
       }
     }

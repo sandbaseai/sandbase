@@ -31,12 +31,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Page."
       },
       "sort": {
         "type": "string",
-        "example": "date",
         "description": "Sort."
       },
       "user": {
@@ -46,7 +44,6 @@
       },
       "per_page": {
         "type": "number",
-        "example": 25,
         "description": "Per page."
       }
     }

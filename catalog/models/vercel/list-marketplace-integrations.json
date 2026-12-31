@@ -33,12 +33,10 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Results per call, 1 to 500. Defaults to 50."
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Skip this many matches; pass the previous `next_offset` (also the continuation)."
       },
       "section": {

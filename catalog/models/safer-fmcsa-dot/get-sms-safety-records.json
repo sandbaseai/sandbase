@@ -31,7 +31,6 @@
     "properties": {
       "basic": {
         "type": "string",
-        "example": "all",
         "description": "Restrict the export to one BASIC (the site's Download focus). Default all. crash_indicator exports crashes only."
       },
       "continuation": {

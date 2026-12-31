@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page of 30 threads."
       },
       "sort": {
         "type": "string",
-        "example": "trending",
         "description": "trending: rising now (/trending); new: newest (/alles); hottest: highest temperature recently (/heisseste)."
       },
       "group": {

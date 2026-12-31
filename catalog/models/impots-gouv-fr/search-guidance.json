@@ -31,12 +31,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based results page number."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum number of results to return from the page."
       },
       "query": {

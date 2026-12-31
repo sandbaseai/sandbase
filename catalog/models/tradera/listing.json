@@ -33,7 +33,6 @@
       },
       "ship_to": {
         "type": "string",
-        "example": "SE",
         "description": "Country to price shipping and the buyer fee for: SE Sweden (default), NL Netherlands, DE Germany, DK Denmark, FR France. Tradera shows no prices for other countries, so they are refused. The language in url does not set it."
       },
       "listing_id": {

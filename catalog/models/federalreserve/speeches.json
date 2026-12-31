@@ -37,12 +37,10 @@
       },
       "kind": {
         "type": "string",
-        "example": "speech",
         "description": "`speech` (default) or `testimony`."
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Rows per page, 1-100 (default 25)."
       },
       "query": {
@@ -51,7 +49,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Rows to skip; pass the previous page's `next_offset` to continue."
       },
       "speaker": {

@@ -33,16 +33,15 @@
       },
       "limit": {
         "type": "number",
-        "example": 50,
         "description": "Limit."
       },
       "start": {
         "type": "number",
-        "example": 0,
         "description": "0-based offset into the thread, oldest first; pass `next_start` to continue."
       },
       "review_id": {
         "type": "string",
+        "example": "412989206",
         "description": "Numeric review (viewing) id from reviews[].review_id. Pattern: ^[0-9]+$."
       }
     }

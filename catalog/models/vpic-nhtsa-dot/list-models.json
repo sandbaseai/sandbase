@@ -36,7 +36,6 @@
       },
       "model_year": {
         "type": "number",
-        "example": 1900,
         "description": "Model year."
       },
       "vehicle_type": {

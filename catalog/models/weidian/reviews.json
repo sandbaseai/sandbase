@@ -31,6 +31,7 @@
     "properties": {
       "item_id": {
         "type": "string",
+        "example": "2586205997",
         "description": "Product number, such as 2586205997, or the product's weidian.com link."
       },
       "page_token": {

@@ -33,12 +33,10 @@
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Page number (1-based, default 1)."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Results per page (default 10)."
       },
       "title": {
@@ -47,7 +45,6 @@
       },
       "sort_by": {
         "type": "string",
-        "example": "score",
         "description": "Sort order (default 'score')."
       },
       "language": {

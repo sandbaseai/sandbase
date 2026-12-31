@@ -30,7 +30,6 @@
       "mode": {
         "type": "integer",
         "title": "Mode",
-        "example": 3,
         "description": "Sort: 3 hot, 2 time"
       },
       "ep_id": {
@@ -42,7 +41,6 @@
       "pagination_str": {
         "type": "string",
         "title": "Pagination Str",
-        "example": "{\"offset\":\"\"}",
         "description": "Pagination JSON; leave empty for the first page"
       }
     }

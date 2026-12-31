@@ -29,7 +29,6 @@
     "properties": {
       "page": {
         "type": "string",
-        "example": "all",
         "description": "`all› (default), `plans›, `api› or `agents›."
       }
     }

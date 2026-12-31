@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Page number (default 1)."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum number of vendors to return (default 20, max 100)."
       },
       "query": {

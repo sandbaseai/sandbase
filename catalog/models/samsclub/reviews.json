@@ -29,21 +29,19 @@
     "properties": {
       "url": {
         "type": "string",
-        "example": "/ip/<slug>/<usItemId>",
         "description": "A `/ip/<slug>/<usItemId>` or `/reviews/product/<usItemId>` URL."
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Page."
       },
       "sort": {
         "type": "string",
-        "example": "relevancy",
         "description": "Sort."
       },
       "us_item_id": {
         "type": "string",
+        "example": "7874202847",
         "description": "Pattern: ^[0-9]+$."
       }
     }

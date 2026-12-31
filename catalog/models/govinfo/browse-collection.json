@@ -31,7 +31,6 @@
     "properties": {
       "path": {
         "type": "string",
-        "example": "browse_path",
         "description": "`browse_path` of a node returned by the previous level, e.g. `2024/title18/partI`. Pattern: ^[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*$."
       },
       "collection": {

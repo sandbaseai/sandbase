@@ -33,7 +33,6 @@
     "properties": {
       "party": {
         "type": "string",
-        "example": "D",
         "description": "Optional party filter for the returned member vote positions."
       },
       "state": {

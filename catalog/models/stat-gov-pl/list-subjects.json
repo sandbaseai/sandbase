@@ -29,17 +29,14 @@
     "properties": {
       "lang": {
         "type": "string",
-        "example": "en",
         "description": "Response language: 'en' (default) or 'pl'."
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based page index (default 0)."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Page size (default 20)."
       },
       "parent_id": {

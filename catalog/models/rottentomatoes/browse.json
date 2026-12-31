@@ -36,7 +36,6 @@
       },
       "sort": {
         "type": "string",
-        "example": "popular",
         "description": "Order. top_box_office is for movies_in_theaters only; movies_coming_soon has no audience sorts. Default: the site's default (popular)."
       },
       "cursor": {
@@ -48,9 +47,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"action\"]"
-        ],
         "description": "Genre slugs."
       },
       "critics": {
@@ -58,9 +54,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"certified_fresh\"]"
-        ],
         "description": "Tomatometer filter; tv_series_browse has no certified_fresh."
       },
       "ratings": {
@@ -68,9 +61,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"g\"]"
-        ],
         "description": "Content ratings: g, pg, pg_13, r, nc_17, nr, ur for movies; tvy, tvy7, tvg, tvpg, tv14, tvma for tv_series_browse."
       },
       "audience": {
@@ -78,9 +68,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"verified_hot\"]"
-        ],
         "description": "Popcornmeter filter; not on movies_coming_soon; tv_series_browse has no verified_hot."
       },
       "affiliates": {
@@ -88,9 +75,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"fandango\"]"
-        ],
         "description": "Streaming services, for movies_at_home and tv_series_browse."
       }
     }

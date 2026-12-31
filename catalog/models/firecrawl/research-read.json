@@ -32,7 +32,6 @@
     "properties": {
       "k": {
         "type": "number",
-        "example": 4,
         "description": "Maximum results to return."
       },
       "query": {

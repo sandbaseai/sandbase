@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Default 25."
       },
       "query": {
@@ -43,7 +42,6 @@
       },
       "include_disabled": {
         "type": "boolean",
-        "example": false,
         "description": "Include retired codes."
       }
     }

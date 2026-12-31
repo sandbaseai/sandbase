@@ -31,7 +31,6 @@
     "properties": {
       "week": {
         "type": "number",
-        "example": 10,
         "description": "Regular-season NFL week 1-18 to check. Defaults to Sleeper's current NFL week."
       },
       "season": {

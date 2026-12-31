@@ -29,12 +29,10 @@
     "properties": {
       "latitude": {
         "type": "number",
-        "example": 10,
         "description": "Latitude."
       },
       "longitude": {
         "type": "number",
-        "example": 10,
         "description": "Longitude."
       },
       "location_id": {

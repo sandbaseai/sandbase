@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum items to return (default 15)."
       },
       "query": {
@@ -41,12 +40,10 @@
       },
       "portal": {
         "type": "string",
-        "example": "particuliers",
         "description": "Target portal: particuliers (default) or entreprendre (businesses)."
       },
       "type_filter": {
         "type": "string",
-        "example": "teleservice",
         "description": "Optional filter by online tool or form type."
       }
     }

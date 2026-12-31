@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum press releases to return (default 10, max 50)."
       },
       "query": {

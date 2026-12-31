@@ -32,7 +32,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum source titles returned (default 100); broad title searches such as 'pilot' match thousands of military titles."
       },
       "query": {
@@ -47,7 +46,6 @@
       },
       "military_branch": {
         "type": "string",
-        "example": "air_force",
         "description": "Military crosswalk only: restrict to one branch."
       }
     }

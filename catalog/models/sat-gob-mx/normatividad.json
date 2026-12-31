@@ -36,12 +36,10 @@
       },
       "section": {
         "type": "string",
-        "example": "rmf",
         "description": "Section."
       },
       "category": {
         "type": "string",
-        "example": "resolucion",
         "description": "resolucion: the resolution and its modifications; anexos; anticipadas: versiones anticipadas; compiladas: compiled texts."
       }
     }

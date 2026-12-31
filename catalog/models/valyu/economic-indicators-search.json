@@ -36,7 +36,6 @@
       },
       "max_num_results": {
         "type": "number",
-        "example": 5,
         "description": "How many results to return, 1 to 10. Default 5. The price is the same for any count."
       },
       "included_sources": {
@@ -44,9 +43,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Datasets to search, from valyu/valyu-bls, valyu/valyu-worldbank-indicators. Default: all of them."
       }
     }

@@ -33,7 +33,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Character offset into the text (default 0); the continuation cursor is the next offset."
       },
       "item_id": {
@@ -43,12 +42,10 @@
       },
       "language": {
         "type": "string",
-        "example": "en",
         "description": "Version to read: 'en' (default) or 'fr'. When that version is not published the other one is returned with a language_unavailable warning."
       },
       "max_chars": {
         "type": "number",
-        "example": 500,
         "description": "Most characters of text to return (default 30000)."
       }
     }

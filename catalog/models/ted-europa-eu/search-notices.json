@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page; page x limit may not exceed 15,000 (TED's window). Use scroll for deeper result sets."
       },
       "sort": {
         "type": "string",
-        "example": "newest",
         "description": "Order: publication number (newest first by default) or tender deadline."
       },
       "limit": {
@@ -44,12 +42,10 @@
       },
       "query": {
         "type": "string",
-        "example": "buyer-country=FRA AND classification-cpv=45000000",
         "description": "TED expert query (https://ted.europa.eu/en/search/expert-search syntax), e.g. `buyer-country=FRA AND classification-cpv=45000000`. AND-combined with the structured filters; a trailing `SORT BY` clause is honoured and conflicts with `sort`."
       },
       "scope": {
         "type": "string",
-        "example": "all",
         "description": "all: every notice since TED's online archive start; active: notices still open for tenders, meaning at least one lot's tender deadline is today or later (notices without a tender deadline, such as awards, are left out); latest: only the current OJ S issue."
       },
       "cursor": {
@@ -58,7 +54,6 @@
       },
       "scroll": {
         "type": "boolean",
-        "example": false,
         "description": "Use TED's scroll (ITERATION) mode: no 15,000-result window, follow `next_cursor`. Keep the same filters on every call."
       },
       "keywords": {
@@ -70,9 +65,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "CPV codes (8 digits, check digit optional). TED matches hierarchically: 72000000 also finds 72200000 and 72266000."
       },
       "deadline_to": {
@@ -99,7 +91,6 @@
       },
       "keywords_match": {
         "type": "string",
-        "example": "phrase",
         "description": "How keywords match: phrase is the default and needs the exact phrase; all needs every word anywhere in the notice; any needs at least one word. If a multi-word phrase search finds nothing, retry with keywords_match=all. In all and any, a double-quoted part still matches as a phrase."
       },
       "published_from": {

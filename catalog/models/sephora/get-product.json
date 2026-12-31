@@ -33,7 +33,6 @@
       },
       "sku_id": {
         "type": "string",
-        "example": "current_sku",
         "description": "Item (shade or size) to select as `current_sku`, e.g. `2764421`. Pattern: ^[0-9]{5,10}$."
       },
       "product_id": {

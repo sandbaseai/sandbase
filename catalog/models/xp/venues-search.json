@@ -37,7 +37,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Most results per page, 1 to 100. XP's default is 50."
       },
       "cursor": {

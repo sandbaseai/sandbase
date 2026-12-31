@@ -33,7 +33,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum products to return (default 20)."
       },
       "query": {
@@ -42,7 +41,6 @@
       },
       "category_id": {
         "type": "number",
-        "example": 10,
         "description": "Optional main_category_id filter."
       },
       "product_type": {

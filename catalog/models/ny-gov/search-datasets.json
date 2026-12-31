@@ -33,7 +33,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum datasets per page (default 20, max 100)."
       },
       "query": {
@@ -42,7 +41,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based result offset (default 0)."
       },
       "category": {

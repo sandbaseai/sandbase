@@ -33,11 +33,11 @@
       },
       "mode": {
         "type": "string",
-        "example": "rent",
         "description": "Transaction context when looking up by listing_id: rent or sale (default rent)."
       },
       "listing_id": {
         "type": "string",
+        "example": "893698455",
         "description": "Numeric QuintoAndar listing ID (e.g. 893698455). Pattern: ^[0-9]{5,15}$."
       }
     }

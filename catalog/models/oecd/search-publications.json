@@ -31,7 +31,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Page."
       },
       "query": {
@@ -44,29 +43,22 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"facets[].tags[].id\"]"
-        ],
         "description": "Tag ids from a previous result's `facets[].tags[].id`, for example `oecd-content-types:publications/reports` or `oecd-languages:en`."
       },
       "language": {
         "type": "string",
-        "example": "en",
         "description": "Interface language."
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Page size."
       },
       "max_publication_year": {
         "type": "number",
-        "example": 1900,
         "description": "Max publication year."
       },
       "min_publication_year": {
         "type": "number",
-        "example": 1900,
         "description": "Min publication year."
       }
     }

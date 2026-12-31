@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 0,
         "description": "0-based page."
       },
       "query": {
         "type": "string",
-        "example": "*",
         "description": "Search words; '*' matches everything."
       },
       "topic": {
@@ -43,7 +41,6 @@
       },
       "page_size": {
         "type": "number",
-        "example": 20,
         "description": "Items per page, 1 to 100. The portal's own minimum is 3; smaller pages are cut from a larger portal page."
       }
     }

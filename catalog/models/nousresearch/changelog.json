@@ -37,7 +37,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Releases to return, 1-10. Defaults to 5."
       },
       "version": {
@@ -46,7 +45,6 @@
       },
       "include_canary": {
         "type": "boolean",
-        "example": false,
         "description": "Include canary prereleases. Defaults to false."
       }
     }

@@ -29,7 +29,6 @@
     "properties": {
       "season": {
         "type": "number",
-        "example": 1920,
         "description": "Season year (e.g. 2026). Defaults to the current league calendar season."
       },
       "conference": {

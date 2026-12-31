@@ -31,7 +31,6 @@
     "properties": {
       "spec": {
         "type": "string",
-        "example": "balance",
         "description": "Optional spec slug of that class; druid balance/feral/restoration, hunter beast-mastery/marksmanship/survival, mage arcane/fire/frost, paladin holy/protection/retribution, priest discipline/holy/shadow, rogue assassination/combat/subtlety, shaman elemental/enhancement/restoration, warlock affliction/demonology/destruction, warrior arms/fury/protection."
       },
       "class": {
@@ -41,7 +40,6 @@
       },
       "level": {
         "type": "number",
-        "example": 10,
         "description": "Character level, 1-60: keeps the builds for the highest build level at or below it."
       }
     }

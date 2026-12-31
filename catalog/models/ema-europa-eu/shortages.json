@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Limit."
       },
       "query": {
@@ -46,7 +45,6 @@
       },
       "category": {
         "type": "string",
-        "example": "Human",
         "description": "Category."
       },
       "record_id": {

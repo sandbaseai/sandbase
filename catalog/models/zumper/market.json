@@ -36,12 +36,10 @@
       },
       "bedrooms": {
         "type": "string",
-        "example": "studio",
         "description": "Bedroom slice: studio, 1, 2, 3 or 4+ (API keys STUDIO, 1_BED, 2_BED, 3_BED, 4+_BED)."
       },
       "property_type": {
         "type": "string",
-        "example": "apartments",
         "description": "Property-type slice: apartments (AFR), condos (CFR), houses (HFR) or rooms (RFR)."
       }
     }

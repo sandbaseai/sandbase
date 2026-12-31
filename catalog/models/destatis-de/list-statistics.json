@@ -29,12 +29,10 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 50,
         "description": "Maximum statistics to return."
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Skip this many matching statistics (catalogue order, ascending code)."
       },
       "category": {

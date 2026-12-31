@@ -29,7 +29,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page number (default 1)."
       },
       "provider": {
@@ -38,7 +37,6 @@
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Results per page (default 10)."
       }
     }

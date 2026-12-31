@@ -31,17 +31,14 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page, default 1."
       },
       "type": {
         "type": "string",
-        "example": "all",
         "description": "all (default), movie or tv (series)."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Results per page, default 10."
       },
       "query": {

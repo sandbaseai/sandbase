@@ -29,17 +29,14 @@
     "properties": {
       "start": {
         "type": "number",
-        "example": 0,
         "description": "Offset of the first topic to return; pass next_start from the previous page."
       },
       "locale": {
         "type": "string",
-        "example": "en",
         "description": "Locale."
       },
       "edition": {
         "type": "string",
-        "example": "professional",
         "description": "Edition."
       },
       "chapter_id": {

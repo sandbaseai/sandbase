@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum stores returned, nearest first."
       },
       "postal_code": {
@@ -41,7 +40,6 @@
       },
       "radius_miles": {
         "type": "number",
-        "example": 50,
         "description": "Search radius in miles."
       }
     }

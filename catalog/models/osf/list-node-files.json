@@ -31,7 +31,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page number (default 1)."
       },
       "node_id": {
@@ -45,7 +44,6 @@
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Files per page (default 25)."
       }
     }

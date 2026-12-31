@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum maintenances to return (default 10)."
       },
       "query": {
@@ -38,7 +37,6 @@
       },
       "upcoming_only": {
         "type": "boolean",
-        "example": false,
         "description": "If true, fetch only upcoming scheduled maintenances (default false)."
       }
     }

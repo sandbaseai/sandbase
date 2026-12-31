@@ -29,37 +29,30 @@
     "properties": {
       "make": {
         "type": "string",
-        "example": "makes_models",
         "description": "Make as listed by `makes_models` (e.g. `BMW`); default `All`."
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page of 50 lots (default 1)."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Return at most this many lots from the page (the site always serves 50 per page; the rest of the page is dropped). Pagination is unaffected."
       },
       "query": {
         "type": "string",
-        "example": "search-type=typing",
         "description": "Free-text search (`search-type=typing`): make/model/type words, a VIN or a lot number. `auction_type`, `status`, `year_from`/`year_to`, `estimated_min`/`estimated_max`, `loss_type`, `fuel_type`, `body_style` and `order_by` may be combined with it (only the filters given are sent, none of the filter-mode defaults). `vehicle_type`, `make` and `model` cannot: the site ignores them on a typed query, so they are `invalid_input` here; put the words in `query` or use filter mode."
       },
       "status": {
         "type": "string",
-        "example": "All",
         "description": "Site status filter: All (default), Active (pre-bid open), Live (auction in progress), Ended (finished today), Fast-buy (Buy Now lots)."
       },
       "year_to": {
         "type": "number",
-        "example": 1900,
         "description": "Model year upper bound (default 2027)."
       },
       "order_by": {
         "type": "string",
-        "example": "date",
         "description": "Site sort key (filter mode); omitted means the site's default order (sale date)."
       },
       "fuel_type": {
@@ -72,7 +65,6 @@
       },
       "year_from": {
         "type": "number",
-        "example": 1900,
         "description": "Model year lower bound (default 1900)."
       },
       "body_style": {
@@ -81,17 +73,14 @@
       },
       "model_param": {
         "type": "string",
-        "example": "makes_models",
         "description": "Model as listed by `makes_models` (e.g. `3 Series`); default `All`. Requires `make`."
       },
       "auction_type": {
         "type": "string",
-        "example": "All",
         "description": "Source auction house (default All)."
       },
       "continuation": {
         "type": "string",
-        "example": "next_cursor",
         "description": "Continuation from a previous call (`next_cursor`): the next page number. Overrides `page`. Pattern: ^[0-9]{1,4}$."
       },
       "vehicle_type": {
@@ -100,12 +89,10 @@
       },
       "estimated_max": {
         "type": "number",
-        "example": 10,
         "description": "Upper bound of the site's estimated value (USD)."
       },
       "estimated_min": {
         "type": "number",
-        "example": 10,
         "description": "Lower bound of the site's estimated value (USD)."
       }
     }

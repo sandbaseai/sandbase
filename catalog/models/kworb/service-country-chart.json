@@ -32,12 +32,10 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 200,
         "description": "Limit."
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Offset."
       },
       "country": {

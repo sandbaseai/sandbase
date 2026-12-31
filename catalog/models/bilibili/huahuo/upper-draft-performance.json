@@ -30,7 +30,6 @@
       "day_range": {
         "type": "integer",
         "title": "Day Range",
-        "example": 3,
         "description": "Day range."
       },
       "upper_mid": {

@@ -33,7 +33,6 @@
     "properties": {
       "locale": {
         "type": "string",
-        "example": "en-GB",
         "description": "Site locale prefix; default en-GB."
       },
       "lounge_slug": {

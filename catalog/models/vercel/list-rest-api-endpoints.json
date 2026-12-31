@@ -29,7 +29,6 @@
     "properties": {
       "q": {
         "type": "string",
-        "example": "deployment events",
         "description": "Words, e.g. `deployment events` or `env`."
       },
       "group": {
@@ -38,7 +37,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Results per call, 1 to 500. Defaults to 25."
       },
       "method": {
@@ -47,7 +45,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Skip this many matches; pass the previous `next_offset` (also the continuation)."
       }
     }

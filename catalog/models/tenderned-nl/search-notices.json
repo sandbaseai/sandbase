@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 0,
         "description": "Zero-based page index."
       },
       "sort": {
         "type": "string",
-        "example": "publication_date",
         "description": "`relevance` only orders meaningfully with a `query`."
       },
       "query": {
@@ -47,9 +45,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"EU\"]"
-        ],
         "description": "EU europees (above EU threshold) or NL nationaal."
       },
       "cpv_codes": {
@@ -57,19 +52,14 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"72000000-5\"]"
-        ],
         "description": "CPV codes with check digit, e.g. `72000000-5`."
       },
       "page_size": {
         "type": "number",
-        "example": 20,
         "description": "Rows per page; the site rejects more than 100."
       },
       "closing_to": {
         "type": "string",
-        "example": "YYYY-MM-DD",
         "description": "Closing date upper bound `YYYY-MM-DD`. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
       },
       "nuts_codes": {
@@ -77,9 +67,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"NL32B\"]"
-        ],
         "description": "NUTS codes, e.g. `NL32B`; vocabulary from list_nuts_codes."
       },
       "procedures": {
@@ -87,24 +74,18 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"OPE\"]"
-        ],
         "description": "Procedure codes as used by the site (OPE openbaar, NOP niet-openbaar, CCD concurrentiegerichte dialoog, OMB onderhandeling met bekendmaking, OZB onderhandeling zonder bekendmaking, OHP onderhands, OH, INP innovatiepartnerschap, CA, APM, APE)."
       },
       "closing_from": {
         "type": "string",
-        "example": "YYYY-MM-DD",
         "description": "Closing date lower bound `YYYY-MM-DD`. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
       },
       "continuation": {
         "type": "string",
-        "example": "next_page",
         "description": "`next_page` of a previous call, as a string; overrides `page`. Pattern: ^[0-9]{1,6}$."
       },
       "published_to": {
         "type": "string",
-        "example": "YYYY-MM-DD",
         "description": "Publication date upper bound `YYYY-MM-DD` (inclusive). Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
       },
       "authority_ids": {
@@ -112,14 +93,10 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Contracting authority ids from lookup_contracting_authorities."
       },
       "closing_preset": {
         "type": "string",
-        "example": "VDG",
         "description": "Closing date preset: VDG today, MRN tomorrow, KM7 next 7 days, KM30 next 30 days, VMN this month, TKM next month, ONB unknown. Mutually exclusive with closing_from/closing_to."
       },
       "contract_types": {
@@ -127,14 +104,10 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"D\"]"
-        ],
         "description": "D diensten (services), L leveringen (supplies), W werken (works)."
       },
       "published_from": {
         "type": "string",
-        "example": "YYYY-MM-DD",
         "description": "Publication date lower bound `YYYY-MM-DD` (inclusive). Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
       },
       "authority_types": {
@@ -142,9 +115,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"cga\"]"
-        ],
         "description": "eForms buyer legal type codes as the site expects them (lowercase): cga central government, ra regional authority, body-pl body governed by public law, pub-undert public undertaking, ..."
       },
       "contract_natures": {
@@ -152,14 +122,10 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"OOP\"]"
-        ],
         "description": "Aard van de opdracht: OOP overheidsopdracht, OPD ontwerpwedstrijd, RAA raamovereenkomst, ERK erkenningsregeling, CCO concessie, PRV prijsvraag, IDY dynamisch aankoopsysteem."
       },
       "published_preset": {
         "type": "string",
-        "example": "VDG",
         "description": "Publication date preset: VDG today, GST yesterday, AF7 last 7 days, AF30 last 30 days. Mutually exclusive with published_from/published_to."
       },
       "publication_types": {
@@ -167,9 +133,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"VAK\"]"
-        ],
         "description": "VAK vooraankondiging (prior information), AAO aankondiging opdracht (contract notice), AGO gegunde opdracht (award), REC rectificatie, MAC marktconsultatie, VBE vrijwillige transparantie vooraf, AAW wijziging (modification). Note the site's own UI adds VBE whenever AAO is selected; this function sends exactly what you pass."
       }
     }

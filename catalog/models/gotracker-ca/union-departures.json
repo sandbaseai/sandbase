@@ -33,7 +33,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Most departures to return."
       }
     }

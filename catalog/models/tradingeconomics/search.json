@@ -31,7 +31,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 0,
         "description": "Zero-based page; use next_page from the previous call."
       },
       "query": {
@@ -45,7 +44,6 @@
       },
       "per_page": {
         "type": "number",
-        "example": 15,
         "description": "Per page."
       }
     }

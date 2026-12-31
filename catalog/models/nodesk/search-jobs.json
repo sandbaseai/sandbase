@@ -29,7 +29,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 0,
         "description": "Zero-based page index (Algolia page)."
       },
       "query": {
@@ -46,7 +45,6 @@
       },
       "hits_per_page": {
         "type": "number",
-        "example": 20,
         "description": "Hits per page."
       }
     }

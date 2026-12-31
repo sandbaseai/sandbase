@@ -31,7 +31,6 @@
     "properties": {
       "locale": {
         "type": "string",
-        "example": "en",
         "description": "Locale."
       },
       "prefix": {
@@ -41,7 +40,6 @@
       },
       "edition": {
         "type": "string",
-        "example": "professional",
         "description": "Edition."
       }
     }

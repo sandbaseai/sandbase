@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Number of jobs to return per request (1 to 50, default 20)."
       },
       "query": {
@@ -42,12 +41,10 @@
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Pagination offset (0 to 10000, default 0)."
       },
       "workplace_type": {
         "type": "string",
-        "example": "remote",
         "description": "Filter by workplace arrangement: remote, hybrid, or on-site."
       }
     }

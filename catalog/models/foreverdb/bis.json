@@ -32,7 +32,6 @@
     "properties": {
       "mode": {
         "type": "string",
-        "example": "pve",
         "description": "pve (default, raid stat weights), pvp, or leveling (ForeverDB's leveling weights: more Stamina and armor)."
       },
       "spec": {
@@ -47,7 +46,6 @@
       },
       "level": {
         "type": "number",
-        "example": 10,
         "description": "Character level, 1-60. Default: the beta level cap (30). Items above the cap are labelled Speculation by the site."
       }
     }

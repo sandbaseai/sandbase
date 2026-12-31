@@ -31,6 +31,7 @@
     "properties": {
       "url": {
         "type": "string",
+        "example": "7694297771116858393",
         "description": "Any season of the series: its series ID (a long digit string, the id on search and toplist rows) or a series link such as https://hongguoduanju.com/detail?series_id=<ID>."
       },
       "limit": {

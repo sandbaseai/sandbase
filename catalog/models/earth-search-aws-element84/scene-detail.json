@@ -36,7 +36,6 @@
       },
       "collection": {
         "type": "string",
-        "example": "sentinel-2-c1-l2a",
         "description": "Collection of the scene id; inferred from the id form when omitted."
       }
     }

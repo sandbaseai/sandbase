@@ -29,22 +29,18 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Entries per page (default 100)."
       },
       "scope": {
         "type": "string",
-        "example": "active",
         "description": "`active` (default): venues OpenReview lists as currently active; `all`: every venue group ever hosted."
       },
       "filter": {
         "type": "string",
-        "example": "ICLR.cc",
         "description": "Case-insensitive substring the venue id must contain, e.g. `ICLR.cc`, `2025`, `Workshop`."
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based offset into the filtered list; pass the previous page's `next_offset` to continue."
       }
     }

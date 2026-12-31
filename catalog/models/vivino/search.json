@@ -31,7 +31,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page of 24 wines; the index serves at most 42 pages."
       },
       "query": {
@@ -41,7 +40,6 @@
       },
       "ship_to": {
         "type": "string",
-        "example": "US",
         "description": "Ship-to market whose offers and prices are shown, as Vivino's market switch supports it. Default US (prices in USD). Currencies: USD for US; EUR for NL, BE, DE, FR, IT, ES and AT; DKK, SEK, CHF, GBP, CAD and AUD for DK, SE, CH, GB, CA and AU."
       }
     }

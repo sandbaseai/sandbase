@@ -29,17 +29,14 @@
     "properties": {
       "chart": {
         "type": "string",
-        "example": "top-playing-now",
         "description": "Which chart; defaults to top-playing-now (sorted by concurrent players)."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Experiences to return; defaults to 50."
       },
       "device": {
         "type": "string",
-        "example": "all",
         "description": "Device filter; defaults to all."
       },
       "country": {

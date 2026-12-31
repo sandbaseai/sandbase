@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page of 20 cards. Pages after the first replay the search session page 1 minted (two requests)."
       },
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "Sort."
       },
       "status": {
@@ -42,9 +40,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"upcoming\"]"
-        ],
         "description": "Status."
       },
       "keyword": {
@@ -56,9 +51,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "CPV codes (8 digits) as filters.cpv-codes."
       },
       "authority_name": {
@@ -70,14 +62,10 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"pa23Framework\"]"
-        ],
         "description": "Commercial tool type."
       },
       "open_to_other_authorities": {
         "type": "string",
-        "example": "Yes",
         "description": "Open to other authorities."
       }
     }

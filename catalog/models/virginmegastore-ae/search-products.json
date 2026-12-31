@@ -31,12 +31,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based results page (48 products per page)."
       },
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "Sort order. Anything but `relevance` needs a second request for the site's search id."
       },
       "query": {

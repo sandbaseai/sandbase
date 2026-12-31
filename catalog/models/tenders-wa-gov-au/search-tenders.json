@@ -29,22 +29,18 @@
     "properties": {
       "dcsp": {
         "type": "string",
-        "example": "any",
         "description": "Delivering Community Services in Partnership policy filter."
       },
       "type": {
         "type": "string",
-        "example": "Any",
         "description": "Request type, form values."
       },
       "match": {
         "type": "string",
-        "example": "exact",
         "description": "exact: the keywords as one phrase (form value exactMatch); any: any of the words (anyWord)."
       },
       "state": {
         "type": "string",
-        "example": "Open",
         "description": "Request state, using the form's own values (Open = Current, Early Advice = Future, NoOffsReceived = No Offers Received, AllOffsDeclined = All Offers Declined)."
       },
       "title": {
@@ -57,12 +53,10 @@
       },
       "region_id": {
         "type": "number",
-        "example": 10,
         "description": "Region id from lookups(regions), e.g. 7 = Perth Metropolitan; -1 or omitted = any."
       },
       "work_type": {
         "type": "string",
-        "example": "any",
         "description": "goods = Goods & Services, works = Works."
       },
       "unspsc_codes": {
@@ -70,9 +64,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Up to three UNSPSC codes (form fields unspscCode1..3)."
       },
       "tender_number": {
@@ -105,22 +96,18 @@
       },
       "issuing_business_id": {
         "type": "number",
-        "example": 10,
         "description": "Issuing agency id from lookups(issuing_agencies); -1 or omitted = any."
       },
       "public_authority_id": {
         "type": "number",
-        "example": 10,
         "description": "Public authority id from lookups(public_authorities); -1 or omitted = any."
       },
       "aboriginal_participation": {
         "type": "string",
-        "example": "any",
         "description": "Aboriginal Procurement Policy participation filter (form field app)."
       },
       "pre_qualification_level_id": {
         "type": "number",
-        "example": 10,
         "description": "Builder pre-qualification level id from lookups(pre_qualification_levels); -1 or omitted = any."
       }
     }

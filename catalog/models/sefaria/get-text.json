@@ -36,12 +36,10 @@
       },
       "language": {
         "type": "string",
-        "example": "both",
         "description": "both: Hebrew (or Aramaic) source and English side by side; hebrew or english: one side only."
       },
       "max_segments": {
         "type": "number",
-        "example": 200,
         "description": "At most this many segments; a whole book or tractate is cut here with truncated true."
       },
       "hebrew_version": {

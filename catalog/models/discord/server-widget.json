@@ -31,6 +31,7 @@
     "properties": {
       "server_id": {
         "type": "string",
+        "example": "267624335836053506",
         "description": "A Discord server's numeric ID, 17 to 20 digits, such as 267624335836053506. Only servers whose admins turned on the public widget can be read this way."
       }
     }

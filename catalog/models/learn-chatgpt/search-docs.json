@@ -36,7 +36,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Results to return (default 10)."
       },
       "cursor": {

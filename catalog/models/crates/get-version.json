@@ -29,7 +29,6 @@
     "properties": {
       "url": {
         "type": "string",
-        "example": "https://crates.io/crates/{name}",
         "description": "A pasted `https://crates.io/crates/{name}` URL (optionally `/{version}`); alternative to `name`."
       },
       "name": {

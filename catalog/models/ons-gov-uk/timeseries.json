@@ -38,17 +38,14 @@
       },
       "to_year": {
         "type": "number",
-        "example": 1800,
         "description": "Keep observations up to and including this year."
       },
       "frequency": {
         "type": "string",
-        "example": "all",
         "description": "Which observation lists to return."
       },
       "from_year": {
         "type": "number",
-        "example": 1800,
         "description": "Keep observations from this year on."
       },
       "dataset_id": {

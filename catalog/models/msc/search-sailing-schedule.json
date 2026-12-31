@@ -37,7 +37,6 @@
       },
       "language": {
         "type": "string",
-        "example": "en",
         "description": "Response language for labels (service names and messages stay as MSC posts them)."
       },
       "from_date": {
@@ -51,7 +50,6 @@
       },
       "include_port_calls": {
         "type": "boolean",
-        "example": false,
         "description": "Include every intermediate port call per leg (large)."
       }
     }

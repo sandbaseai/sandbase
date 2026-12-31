@@ -32,12 +32,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based results page; pass next_page from the previous call."
       },
       "order": {
         "type": "string",
-        "example": "relevance",
         "description": "Result order. Default relevance."
       },
       "query": {
@@ -52,12 +50,10 @@
       },
       "price_to": {
         "type": "number",
-        "example": 10,
         "description": "Maximum asking price in the site's currency."
       },
       "price_from": {
         "type": "number",
-        "example": 10,
         "description": "Minimum asking price in the site's currency."
       }
     }

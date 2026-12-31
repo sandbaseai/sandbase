@@ -31,12 +31,10 @@
     "properties": {
       "kind": {
         "type": "string",
-        "example": "prose_page",
         "description": "Only guide pages, API methods or API resources."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum results (default 10)."
       },
       "query": {

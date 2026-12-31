@@ -51,7 +51,6 @@
       },
       "open_only": {
         "type": "boolean",
-        "example": false,
         "description": "Drop places marked permanently or temporarily closed. Default false."
       },
       "max_latitude": {
@@ -76,7 +75,6 @@
       },
       "min_confidence": {
         "type": "number",
-        "example": 1,
         "description": "Drop places whose confidence is below this (0 to 1). 0.7 keeps mostly verified places."
       }
     }

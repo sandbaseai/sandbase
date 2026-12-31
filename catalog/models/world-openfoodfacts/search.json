@@ -33,17 +33,14 @@
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page; the service refuses to page past 10000 hits, so page * page_size must stay within 10000."
       },
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "`relevance` (default; score order), `popularity` (unique scans, descending) or `recent` (last edit, descending)."
       },
       "brand": {
         "type": "string",
-        "example": "coca-cola",
         "description": "Brand tag (`coca-cola`, `oatly`); lower-case slug. A prefix such as the `xx:` on the brand ids `suggest` returns is accepted and stripped."
       },
       "query": {
@@ -53,32 +50,26 @@
       },
       "facets": {
         "type": "boolean",
-        "example": false,
         "description": "When true, return facet counts for `brands_tags`, `nutrition_grades` and `countries_tags` (default false)."
       },
       "country": {
         "type": "string",
-        "example": "en:france",
         "description": "Selling country as a taxonomy id (`en:france`) or bare slug (`france`, `united-states`). Matched against the index's `countries` taxonomy."
       },
       "category": {
         "type": "string",
-        "example": "en:oat-milks",
         "description": "Category taxonomy id (`en:oat-milks`) or bare slug (`oat-milks`); `suggest` returns these ids."
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Hits per page, default 24."
       },
       "nova_group": {
         "type": "number",
-        "example": 4,
         "description": "Nova group."
       },
       "nutriscore_grade": {
         "type": "string",
-        "example": "a",
         "description": "Nutriscore grade."
       }
     }

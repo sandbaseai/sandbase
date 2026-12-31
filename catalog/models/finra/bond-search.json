@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Results per page (1-100)."
       },
       "query": {
@@ -41,7 +40,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Zero-based offset into the result list."
       }
     }

@@ -57,7 +57,6 @@
       },
       "page_size": {
         "type": "number",
-        "example": 500,
         "description": "Maximum rows per page. The Range window grows with it (about 512 bytes per requested row plus slack, at most 24 MiB); a page may hold fewer rows than requested when the window ends early, never more."
       },
       "continuation": {

@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Page number, starting at 1."
       },
       "fields": {
         "type": "string",
-        "example": "name,home_url,network,countries",
         "description": "Comma-separated merchant record fields to keep, for example `name,home_url,network,countries`. Omit for every field. Only names of returned fields work here: `countries_market` and `countries_origin` are filters, not fields, so ask for `countries` and keep the filter as its own option."
       },
       "search": {
@@ -43,12 +41,10 @@
       },
       "per_page": {
         "type": "number",
-        "example": 10,
         "description": "Merchants per page, 1 to 50. Defaults to 10 here; merchant records are large."
       },
       "countries": {
         "type": "string",
-        "example": "US,CA",
         "description": "Comma-separated ISO 3166-1 alpha-2 codes the merchant operates in, for example `US,CA`."
       },
       "currencies": {
@@ -61,17 +57,14 @@
       },
       "network_ids": {
         "type": "string",
-        "example": "network.id",
         "description": "Comma-separated numeric network IDs, as in a merchant's `network.id`."
       },
       "category_ids": {
         "type": "string",
-        "example": "cat_",
         "description": "Comma-separated `cat_` category IDs."
       },
       "canonical_ids": {
         "type": "string",
-        "example": "mer_",
         "description": "Comma-separated canonical `mer_` merchant IDs."
       },
       "category_name": {
@@ -96,27 +89,22 @@
       },
       "product_count_max": {
         "type": "number",
-        "example": 10,
         "description": "Only merchants with at most this many products."
       },
       "product_count_min": {
         "type": "number",
-        "example": 10,
         "description": "Only merchants with at least this many products."
       },
       "promotion_count_max": {
         "type": "number",
-        "example": 10,
         "description": "Only merchants with at most this many promotions."
       },
       "promotion_count_min": {
         "type": "number",
-        "example": 10,
         "description": "Only merchants with at least this many promotions."
       },
       "has_commissionable_url": {
         "type": "number",
-        "example": 1,
         "description": "`1` keeps only merchants with a stored commissionable URL template. Not a test for linkability: read providers[].template instead."
       }
     }

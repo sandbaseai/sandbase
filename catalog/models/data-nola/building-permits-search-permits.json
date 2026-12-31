@@ -29,12 +29,10 @@
     "properties": {
       "sort": {
         "type": "string",
-        "example": "issued_desc",
         "description": "issued_desc: newest issued first; applied_desc: newest application first; updated_desc: latest status change first; valuation_desc: largest construction value first. Ties break on permit number."
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Rows per page."
       },
       "owner": {
@@ -87,7 +85,6 @@
       },
       "min_valuation": {
         "type": "number",
-        "example": 10,
         "description": "Only permits whose construction value (constrval) is at least this many USD."
       },
       "updated_since": {

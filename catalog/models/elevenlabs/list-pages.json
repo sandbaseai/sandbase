@@ -33,17 +33,14 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Pages per call (default 100)."
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Start offset; use `next_offset` to continue."
       },
       "section": {
         "type": "string",
-        "example": "docs",
         "description": "`docs` for guides and product pages, `api` for API reference endpoints."
       }
     }

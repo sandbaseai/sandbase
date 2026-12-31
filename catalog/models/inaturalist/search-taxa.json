@@ -36,22 +36,18 @@
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page number (default 1)."
       },
       "rank": {
         "type": "string",
-        "example": "kingdom",
         "description": "Optional taxonomic rank filter."
       },
       "per_page": {
         "type": "number",
-        "example": 10,
         "description": "Results per page (default 10, max 30)."
       },
       "is_active": {
         "type": "boolean",
-        "example": false,
         "description": "When true, restrict to active taxa; when false, inactive taxa."
       }
     }

@@ -50,14 +50,10 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Answer ids."
       },
       "include_body": {
         "type": "boolean",
-        "example": false,
         "description": "Include body."
       }
     }

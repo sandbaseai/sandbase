@@ -29,7 +29,6 @@
     "properties": {
       "id": {
         "type": "number",
-        "example": 10,
         "description": "Project number from search_projects. Prefer url: Freelancer does not resolve every project number."
       },
       "url": {

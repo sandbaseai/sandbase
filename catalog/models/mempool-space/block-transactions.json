@@ -34,12 +34,10 @@
       },
       "height": {
         "type": "number",
-        "example": 10,
         "description": "Block height (0 = genesis). return `hash` or `height`, not both."
       },
       "start_index": {
         "type": "number",
-        "example": 10,
         "description": "Position of the first transaction (multiple of 25, default 0); pass the previous page's `next_start_index`."
       }
     }

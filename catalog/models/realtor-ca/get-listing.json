@@ -29,7 +29,6 @@
     "properties": {
       "url": {
         "type": "string",
-        "example": "https://www.realtor.ca/real-estate/{id}/{slug}",
         "description": "A REALTOR.ca listing URL (`https://www.realtor.ca/real-estate/{id}/{slug}` or `/immobilier/{id}/{slug}`)."
       },
       "listing_id": {

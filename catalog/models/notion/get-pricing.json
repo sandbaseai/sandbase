@@ -29,7 +29,6 @@
     "properties": {
       "include_features": {
         "type": "boolean",
-        "example": false,
         "description": "Include the feature comparison grid. Defaults to true."
       }
     }

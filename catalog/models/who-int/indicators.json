@@ -37,7 +37,6 @@
       },
       "page_size": {
         "type": "number",
-        "example": 100,
         "description": "Page size."
       }
     }

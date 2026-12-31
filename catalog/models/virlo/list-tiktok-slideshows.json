@@ -29,12 +29,10 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Rows per page (1-100)."
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Zero-based row offset; pass `next_offset` from the previous page to continue."
       },
       "region": {
@@ -51,7 +49,6 @@
       },
       "view_bucket": {
         "type": "string",
-        "example": "100M+",
         "description": "View bucket label, e.g. `100M+`, `50M-100M`, `10M-50M`; see `filters.view_bucket`."
       },
       "content_format": {

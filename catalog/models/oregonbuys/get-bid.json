@@ -29,7 +29,6 @@
     "properties": {
       "url": {
         "type": "string",
-        "example": "docId=",
         "description": "A pasted bidDetail.sda URL carrying `docId=`; used when `bid_number` is absent."
       },
       "bid_number": {

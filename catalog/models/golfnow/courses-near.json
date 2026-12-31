@@ -32,22 +32,18 @@
     "properties": {
       "date": {
         "type": "string",
-        "example": "YYYY-MM-DD",
         "description": "Play date, `YYYY-MM-DD`. Defaults to tomorrow (UTC). Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "0-based page (default 0)."
       },
       "holes": {
         "type": "string",
-        "example": "Any",
         "description": "`Any` (default), `9` or `18`."
       },
       "players": {
         "type": "number",
-        "example": 4,
         "description": "Number of players, 0 = any (default)."
       },
       "latitude": {
@@ -57,12 +53,10 @@
       },
       "time_max": {
         "type": "number",
-        "example": 10,
         "description": "Latest tee time as a half-hour slot: 48 = midnight (default 48)."
       },
       "time_min": {
         "type": "number",
-        "example": 10,
         "description": "Earliest tee time as a half-hour slot: 0 = midnight, 14 = 7:00 AM (default 0)."
       },
       "longitude": {
@@ -72,17 +66,14 @@
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Courses per page, 1-50 (default 20)."
       },
       "radius_miles": {
         "type": "number",
-        "example": 10,
         "description": "Search radius in miles, 1-255 (default 25)."
       },
       "hot_deals_only": {
         "type": "boolean",
-        "example": false,
         "description": "Only tee times the site flags as Hot Deals (default false)."
       }
     }

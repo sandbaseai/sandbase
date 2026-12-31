@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum number of articles to return (default 10)."
       },
       "query": {
@@ -42,7 +41,6 @@
       },
       "section": {
         "type": "string",
-        "example": "constitution",
         "description": "Section of the 1988 Constitution to search: 'constitution' (main text), 'adct' (Transitional Provisions), or 'all' (default)."
       }
     }

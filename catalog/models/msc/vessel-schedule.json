@@ -36,7 +36,6 @@
       },
       "language": {
         "type": "string",
-        "example": "en",
         "description": "Response language for labels (service names and messages stay as MSC posts them)."
       }
     }

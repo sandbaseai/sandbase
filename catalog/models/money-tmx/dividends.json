@@ -31,12 +31,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Page."
       },
       "batch": {
         "type": "number",
-        "example": 10,
         "description": "Items per page."
       },
       "symbol": {

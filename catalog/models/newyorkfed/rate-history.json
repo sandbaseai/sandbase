@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Number of most recent observations to return (default 10, max 100)."
       },
       "rate_type": {

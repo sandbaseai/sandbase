@@ -33,7 +33,6 @@
       },
       "max_chars": {
         "type": "number",
-        "example": 200,
         "description": "Truncate `content` to this many characters; the whole text is returned when omitted."
       },
       "model_param": {

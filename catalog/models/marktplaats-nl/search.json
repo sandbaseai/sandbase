@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Result page, 30 listings per page; pass next_page from the previous result. The site serves at most max_page pages."
       },
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "Result order from the site's sort menu: relevance (default), newest or oldest listing date, price low to high, price high to low."
       },
       "query": {
@@ -55,34 +53,26 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"new\"]"
-        ],
         "description": "Item condition (Nieuw, Zo goed als nieuw, Gebruikt, Refurbished, Niet werkend); several values match any of them. Same as filters {\"condition\": [...]}."
       },
       "max_price": {
         "type": "number",
-        "example": 10,
         "description": "Highest price in EUR."
       },
       "min_price": {
         "type": "number",
-        "example": 10,
         "description": "Lowest price in EUR."
       },
       "category_id": {
         "type": "number",
-        "example": 10,
         "description": "Top-level category id from a previous result's categories (an entry with parent_id null), e.g. 445 Fietsen en Brommers."
       },
       "distance_km": {
         "type": "number",
-        "example": 10,
         "description": "Only listings within this many km of postcode; needs postcode."
       },
       "subcategory_id": {
         "type": "number",
-        "example": 10,
         "description": "Subcategory id from categories (an entry whose parent_id is category_id); needs category_id."
       }
     }

@@ -34,7 +34,6 @@
       },
       "url": {
         "type": "string",
-        "example": "/news=383029",
         "description": "Alternatively, a wowhead.com news URL (`/news=383029`, `/news=383029/slug` or `/{branch}/news/{slug}-383029`)."
       }
     }

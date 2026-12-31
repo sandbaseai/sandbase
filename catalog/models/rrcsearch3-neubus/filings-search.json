@@ -32,17 +32,14 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Results page, from 1 (default 1)."
       },
       "match": {
         "type": "string",
-        "example": "exact",
         "description": "exact (default): records whose field equals company_name, case and punctuation included. contains: what the portal's own search returns for the text."
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Records per page (default 25)."
       },
       "profile_id": {
@@ -57,12 +54,10 @@
       },
       "company_field": {
         "type": "string",
-        "example": "applicant_name",
         "description": "The profile's field to match; required only on profiles 45 (applicant_name or operator_name) and 83 (first_operator or second_operator)."
       },
       "include_files": {
         "type": "boolean",
-        "example": false,
         "description": "List each record's files (default true); false returns index fields only and is faster."
       }
     }

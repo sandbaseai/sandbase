@@ -1,19 +1,19 @@
 # SandBase models and data APIs on SandBase · Pricing and examples
 
-3 models · 2 data APIs
+4 models · 2 data APIs
 
 Choose a category, then open an ID for pricing, inputs and code examples.
 
 - [Audio models (1)](#audio-models)
 - [Data APIs (2)](#data-apis)
-- [Image models (2)](#image-models)
+- [Image models (3)](#image-models)
 - [Quick start](#quick-start)
 
 ## Audio models
 
 | Endpoint | What it does | Price |
 |---|---|---|
-| [`sandbase/audio-to-midi`](../models/sandbase/audio-to-midi.md) | Transcribe a recording into a MIDI file. Select instruments, adjust timing quantization, preserve velocity and optionally return note data… | variable (reference: $2.4) |
+| [`sandbase/audio-to-midi`](../models/sandbase/audio-to-midi.md) | Transcribe a recording into a MIDI file. Select instruments, adjust timing quantization, preserve velocity and optionally return note data… | variable (reference: $0.1) |
 
 ## Data APIs
 
@@ -27,6 +27,7 @@ Choose a category, then open an ID for pricing, inputs and code examples.
 | Endpoint | What it does | Price |
 |---|---|---|
 | [`sandbase/upscale-image-air`](../models/sandbase/upscale-image-air.md) | Fast, deterministic photo restoration and super-resolution up to 4K powered by 4xNomosWebPhoto_RealPLKSR. Ideal for high-throughput,… | $0.002 per run |
+| [`sandbase/upscale-image-air:free`](../models/sandbase/upscale-image-air~3Afree.md) | Free rate-limited tier of Image Upscale Air powered by 4xNomosWebPhoto_RealPLKSR. Fast, deterministic photo restoration and… | $0 per run |
 | [`sandbase/upscale-image-pro`](../models/sandbase/upscale-image-pro.md) | Restore and upscale images up to 4K with SeedVR2-3B one-step diffusion super-resolution. Preserves fine texture and alpha transparency… | $0.008 per run |
 
 ## Quick start

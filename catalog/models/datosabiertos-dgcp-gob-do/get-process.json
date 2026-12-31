@@ -31,7 +31,6 @@
     "properties": {
       "item_limit": {
         "type": "number",
-        "example": 20,
         "description": "Maximum number of UNSPSC line items to return."
       },
       "process_code": {

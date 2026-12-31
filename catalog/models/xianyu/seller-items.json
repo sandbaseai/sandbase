@@ -38,6 +38,7 @@
       },
       "seller_id": {
         "type": "string",
+        "example": "3575855987",
         "description": "For seller_items, the Xianyu seller: a numeric seller ID (the seller_id returned by item_detail, also present on some search results) or a seller profile link https://www.goofish.com/personal?userId=<digits>. Returns the seller's items currently for sale; sold and delisted items are not returned. Any other format (nickname, item link, App share short link) is rejected with 422."
       },
       "page_token": {

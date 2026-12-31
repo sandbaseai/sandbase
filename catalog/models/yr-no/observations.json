@@ -37,7 +37,6 @@
       },
       "year": {
         "type": "number",
-        "example": 1800,
         "description": "Calendar year, daily rows with monthly summaries."
       },
       "period": {

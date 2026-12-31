@@ -31,6 +31,7 @@
     "properties": {
       "product_id": {
         "type": "string",
+        "example": "146972802",
         "description": "Product number, such as 146972802, or the product's wildberries.ru link."
       }
     }

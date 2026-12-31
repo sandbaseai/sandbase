@@ -47,7 +47,6 @@
       },
       "intrarregiao": {
         "type": "string",
-        "example": "regiao",
         "description": "Split the mesh into the localities of this level (e.g. municipio inside a state)."
       }
     }

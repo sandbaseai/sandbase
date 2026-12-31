@@ -29,17 +29,14 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based page."
       },
       "size": {
         "type": "string",
-        "example": "12 x 24",
         "description": "Exact size facet value as the site writes it, e.g. `12 x 24`."
       },
       "sort": {
         "type": "string",
-        "example": "most_popular",
         "description": "Storefront sort order."
       },
       "brand": {
@@ -60,17 +57,14 @@
       },
       "category": {
         "type": "string",
-        "example": "porcelain-tile",
         "description": "Category slug (cgid) such as `porcelain-tile` or `oak-wood`; filters on the product's primary category. Pattern: ^[a-z0-9][a-z0-9-]{0,80}$."
       },
       "store_id": {
         "type": "string",
-        "example": "store_price",
         "description": "Restrict to products available at this store and report its unit price as `store_price`. Pattern: ^[0-9]{1,4}$."
       },
       "hits_per_page": {
         "type": "number",
-        "example": 10,
         "description": "Hits per page."
       }
     }

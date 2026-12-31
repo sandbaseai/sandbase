@@ -46,17 +46,14 @@
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Page."
       },
       "sort": {
         "type": "string",
-        "example": "name",
         "description": "`name` (A to Z), or descending by `penalties` (5 years), `noncompliance_quarters`, `last_inspection` or `formal_actions`."
       },
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Limit."
       },
       "naics": {
@@ -64,9 +61,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "NAICS codes or prefixes of 2 to 6 digits, any of which may match; [\"31\", \"32\", \"33\"] is all manufacturing. A facility matches when any of its program records carries a matching code."
       },
       "state": {
@@ -80,27 +74,22 @@
       },
       "program": {
         "type": "string",
-        "example": "caa",
         "description": "Only facilities regulated under this program."
       },
       "latitude": {
         "type": "number",
-        "example": 10,
         "description": "Centre of a radius search; needs `longitude`."
       },
       "longitude": {
         "type": "number",
-        "example": 10,
         "description": "Longitude."
       },
       "compliance": {
         "type": "string",
-        "example": "in_violation",
         "description": "`in_violation`: currently in noncompliance; `significant_noncompliance`: one or more programs in SNC or high priority violation; `snc_in_multiple_programs`: more than one."
       },
       "major_only": {
         "type": "boolean",
-        "example": false,
         "description": "Only major facilities."
       },
       "program_id": {
@@ -109,7 +98,6 @@
       },
       "active_only": {
         "type": "boolean",
-        "example": false,
         "description": "Only facilities with an active permit."
       },
       "registry_id": {
@@ -118,32 +106,26 @@
       },
       "radius_miles": {
         "type": "number",
-        "example": 10,
         "description": "Radius around latitude/longitude, up to 100 miles."
       },
       "tri_reporter": {
         "type": "boolean",
-        "example": false,
         "description": "Only current Toxics Release Inventory reporters."
       },
       "penalty_within_months": {
         "type": "number",
-        "example": 10,
         "description": "A penalty within this many months."
       },
       "inspected_within_years": {
         "type": "number",
-        "example": 5,
         "description": "Inspected within this many years."
       },
       "formal_action_within_years": {
         "type": "number",
-        "example": 5,
         "description": "A formal enforcement action within this many years."
       },
       "min_noncompliance_quarters": {
         "type": "number",
-        "example": 10,
         "description": "At least this many of the last 12 quarters in noncompliance."
       }
     }

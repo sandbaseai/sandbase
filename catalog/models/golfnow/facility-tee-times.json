@@ -29,37 +29,30 @@
     "properties": {
       "url": {
         "type": "string",
-        "example": "/tee-times/facility/{id}-{slug}/search",
         "description": "A golfnow.com facility URL (`/tee-times/facility/{id}-{slug}/search` or `/tee-times/facility/{id}/tee-time/{teeTimeId}`) instead of `facility_id`."
       },
       "date": {
         "type": "string",
-        "example": "YYYY-MM-DD",
         "description": "Play date, `YYYY-MM-DD`. Defaults to tomorrow (UTC). Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
       },
       "holes": {
         "type": "string",
-        "example": "Any",
         "description": "`Any` (default), `9` or `18`."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Return at most this many tee times (earliest first). `total` still counts the whole day; default all."
       },
       "players": {
         "type": "number",
-        "example": 4,
         "description": "Number of players, 0 = any (default)."
       },
       "time_max": {
         "type": "number",
-        "example": 10,
         "description": "Latest tee time as a half-hour slot: 48 = midnight (default 48)."
       },
       "time_min": {
         "type": "number",
-        "example": 10,
         "description": "Earliest tee time as a half-hour slot: 0 = midnight, 14 = 7:00 AM (default 0)."
       },
       "facility_id": {
@@ -69,7 +62,6 @@
       },
       "hot_deals_only": {
         "type": "boolean",
-        "example": false,
         "description": "Only tee times the site flags as Hot Deals (default false)."
       }
     }

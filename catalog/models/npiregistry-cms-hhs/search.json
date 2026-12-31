@@ -34,7 +34,6 @@
       },
       "skip": {
         "type": "number",
-        "example": 0,
         "description": "Records to skip; pass next_skip from the previous page. NPPES allows at most 1200."
       },
       "limit": {
@@ -49,17 +48,14 @@
       },
       "last_name": {
         "type": "string",
-        "example": "*",
         "description": "Individual provider last name (NPI-1 only). Up to 100 ASCII characters (NPPES rejects accented letters; O'Brien, Smith-Jones and St. John are fine); one trailing `*` wildcard is allowed after at least two characters."
       },
       "first_name": {
         "type": "string",
-        "example": "*",
         "description": "Individual provider first name (NPI-1 only). Up to 100 ASCII characters (NPPES rejects accented letters; O'Brien, Smith-Jones and St. John are fine); one trailing `*` wildcard is allowed after at least two characters."
       },
       "postal_code": {
         "type": "string",
-        "example": "*",
         "description": "5- or 9-digit ZIP, or a prefix followed by `*` (e.g. 941*)."
       },
       "country_code": {
@@ -68,17 +64,14 @@
       },
       "address_purpose": {
         "type": "string",
-        "example": "location",
         "description": "Which address the city/state/postal_code filters apply to. Default: any."
       },
       "enumeration_type": {
         "type": "string",
-        "example": "individual",
         "description": "individual (NPI-1) or organization (NPI-2). Omit for both."
       },
       "organization_name": {
         "type": "string",
-        "example": "*",
         "description": "Organization legal name or other name (NPI-2 only); also matches Doing Business As names. Up to 100 ASCII characters (NPPES rejects accented letters; O'Brien, Smith-Jones and St. John are fine); one trailing `*` wildcard is allowed after at least two characters."
       },
       "taxonomy_description": {
@@ -88,7 +81,6 @@
       },
       "use_first_name_alias": {
         "type": "boolean",
-        "example": false,
         "description": "Also match common first-name aliases (Bob for Robert). Requires first_name. NPPES default is true."
       }
     }

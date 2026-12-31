@@ -33,7 +33,6 @@
       },
       "version": {
         "type": "number",
-        "example": 10,
         "description": "Version number. Leave out for the one Kaggle shows by default."
       },
       "notebook": {
@@ -43,12 +42,10 @@
       },
       "include_code": {
         "type": "boolean",
-        "example": false,
         "description": "false leaves out the source cells. Default true."
       },
       "include_versions": {
         "type": "boolean",
-        "example": false,
         "description": "true adds the list of public versions. Default false."
       }
     }

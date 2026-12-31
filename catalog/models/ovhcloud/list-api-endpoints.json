@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum endpoints to return (default 20)."
       },
       "query": {
@@ -38,12 +37,10 @@
       },
       "method": {
         "type": "string",
-        "example": "GET",
         "description": "Optional HTTP method filter."
       },
       "service": {
         "type": "string",
-        "example": "cloud",
         "description": "OVHcloud API service schema (default cloud)."
       }
     }

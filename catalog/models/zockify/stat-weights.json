@@ -29,7 +29,6 @@
     "properties": {
       "class": {
         "type": "string",
-        "example": "druid",
         "description": "Only presets for this class. Omit for every preset."
       }
     }

@@ -33,7 +33,6 @@
       },
       "notice_type": {
         "type": "string",
-        "example": "solicitation",
         "description": "Defaults to 'presolicitation' when the id starts with 'Pre-', else 'solicitation'; set it to override."
       },
       "solicitation_id": {

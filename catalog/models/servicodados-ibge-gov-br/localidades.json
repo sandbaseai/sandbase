@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 100,
         "description": "Items per page (default 100)."
       },
       "nivel": {
@@ -45,7 +44,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "next_offset from the previous page of the same query."
       },
       "parent_id": {
@@ -54,7 +52,6 @@
       },
       "parent_nivel": {
         "type": "string",
-        "example": "regioes",
         "description": "Level of the bounding parent (estados for municipios of a state, municipios for its distritos, regioes for its estados, ...)."
       }
     }

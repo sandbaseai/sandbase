@@ -36,7 +36,6 @@
       },
       "language": {
         "type": "string",
-        "example": "en",
         "description": "Page language: 'en' (default) or 'fr'. Recent decisions often exist only in English until the Court posts the French version."
       }
     }

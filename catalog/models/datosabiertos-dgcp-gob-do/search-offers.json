@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Page."
       },
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Limit."
       },
       "process_code": {
@@ -43,12 +41,10 @@
       },
       "supplier_rpe": {
         "type": "number",
-        "example": 10,
         "description": "Numeric supplier RPE identifier."
       },
       "buying_unit_code": {
         "type": "number",
-        "example": 10,
         "description": "Numeric buying unit code."
       }
     }

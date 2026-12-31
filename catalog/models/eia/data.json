@@ -65,7 +65,6 @@
       },
       "page_size": {
         "type": "number",
-        "example": 20,
         "description": "Rows per page; the API caps a page at 5000 rows."
       },
       "data_columns": {
@@ -73,9 +72,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"data_columns\"]"
-        ],
         "description": "Data columns to return, from the route's `data_columns`. Defaults to [\"value\"]."
       },
       "api_key_param": {

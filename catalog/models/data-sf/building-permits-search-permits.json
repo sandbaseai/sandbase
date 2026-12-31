@@ -33,12 +33,10 @@
       },
       "sort": {
         "type": "string",
-        "example": "issued_desc",
         "description": "issued_desc: newest issued first (unissued last); applied_desc: newest filed first; updated_desc: most recently added or changed first; valuation_desc: largest cost estimate first."
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Records per page."
       },
       "cursor": {
@@ -83,7 +81,6 @@
       },
       "min_valuation": {
         "type": "number",
-        "example": 10,
         "description": "Only permits whose DBI cost estimate is at least this many USD."
       },
       "updated_since": {

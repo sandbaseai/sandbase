@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page of 20 cards. Pages after the first replay the search session page 1 minted (two requests)."
       },
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "Sort."
       },
       "status": {
@@ -42,9 +40,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"active\"]"
-        ],
         "description": "Status."
       },
       "keyword": {
@@ -56,19 +51,14 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "CPV codes (8 digits) as filters.cpv-codes."
       },
       "value_max": {
         "type": "number",
-        "example": 10,
         "description": "Value max."
       },
       "value_min": {
         "type": "number",
-        "example": 10,
         "description": "Value min."
       },
       "authority_name": {
@@ -80,9 +70,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"publicAuthorityCentralGovernment\"]"
-        ],
         "description": "Authority type."
       }
     }

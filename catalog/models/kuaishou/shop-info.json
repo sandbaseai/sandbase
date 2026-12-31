@@ -31,6 +31,7 @@
     "properties": {
       "seller_id": {
         "type": "string",
+        "example": "1724232032",
         "description": "Shop ID, which is the seller's numeric user ID, such as 1724232032 (the seller_id of a product_detail or shopping_rank row), or the shop's app.kwaixiaodian.com link. An account without a shop returns an empty result."
       }
     }

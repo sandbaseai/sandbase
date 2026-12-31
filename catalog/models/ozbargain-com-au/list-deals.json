@@ -33,12 +33,10 @@
       },
       "feed": {
         "type": "string",
-        "example": "new",
         "description": "new: newest deals; frontpage: deals promoted to the front page; popular: most voted in the last 30 days."
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page; OzBargain challenges pages past 9."
       },
       "category": {

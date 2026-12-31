@@ -29,12 +29,10 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Limit."
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Pass the previous call's `next_offset` to continue."
       }
     }

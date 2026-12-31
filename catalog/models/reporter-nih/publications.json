@@ -31,12 +31,10 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Limit."
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Rows to skip; pass next_offset from the previous page. RePORTER pages no further than offset 9,999."
       },
       "core_project_num": {

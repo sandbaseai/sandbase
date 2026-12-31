@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum legislators to return (default 50)."
       },
       "party": {
@@ -42,7 +41,6 @@
       },
       "chamber": {
         "type": "string",
-        "example": "house",
         "description": "Legislative chamber ('house' or 'senate', default 'senate')."
       },
       "district": {

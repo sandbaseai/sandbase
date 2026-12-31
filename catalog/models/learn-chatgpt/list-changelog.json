@@ -33,7 +33,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Limit."
       },
       "since": {
@@ -46,12 +45,10 @@
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Offset."
       },
       "max_chars": {
         "type": "number",
-        "example": 100,
         "description": "Truncate each entry content to this many characters."
       }
     }

@@ -33,11 +33,11 @@
       },
       "listing_id": {
         "type": "string",
+        "example": "1724548750",
         "description": "Numeric listing id, the last path segment of a /v-... URL. Pattern: ^[0-9]{1,12}$."
       },
       "include_mileage_analysis": {
         "type": "boolean",
-        "example": false,
         "description": "Also fetch Kijiji's mileage benchmark for the vehicle (one extra request)."
       }
     }

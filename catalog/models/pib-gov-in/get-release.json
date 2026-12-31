@@ -36,12 +36,10 @@
       },
       "lang_id": {
         "type": "number",
-        "example": 10,
         "description": "Optional language ID (default 1 = English)."
       },
       "region_id": {
         "type": "number",
-        "example": 10,
         "description": "Optional region ID (default 3 = PIB Delhi)."
       }
     }

@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Page, 1 to 25."
       },
       "exploited_only": {
         "type": "boolean",
-        "example": false,
         "description": "Only advisories flagged as exploited in the wild."
       }
     }

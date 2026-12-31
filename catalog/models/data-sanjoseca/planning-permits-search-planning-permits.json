@@ -33,12 +33,10 @@
       },
       "sort": {
         "type": "string",
-        "example": "issued_desc",
         "description": "issued_desc: newest issued first; issued_asc: oldest first."
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Rows per page."
       },
       "cursor": {
@@ -47,7 +45,6 @@
       },
       "period": {
         "type": "string",
-        "example": "any",
         "description": "Which published list to read: any (default, both), last_30_days or days_60_to_180."
       },
       "zoning": {

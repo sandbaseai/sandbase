@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum records per page (default 20, max 200)."
       },
       "query": {
@@ -42,7 +41,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based result offset (default 0)."
       },
       "subject": {
@@ -51,12 +49,10 @@
       },
       "year_to": {
         "type": "number",
-        "example": 1900,
         "description": "Maximum publication year (inclusive)."
       },
       "year_from": {
         "type": "number",
-        "example": 1900,
         "description": "Minimum publication year (inclusive)."
       },
       "continuation": {
@@ -65,7 +61,6 @@
       },
       "peer_reviewed": {
         "type": "boolean",
-        "example": false,
         "description": "Filter by peer-reviewed status."
       },
       "publication_type": {

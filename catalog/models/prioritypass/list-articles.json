@@ -36,12 +36,10 @@
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page number; default 1. Use the continuation cursor for the next page."
       },
       "locale": {
         "type": "string",
-        "example": "en-GB",
         "description": "Site locale prefix; default en-GB."
       }
     }

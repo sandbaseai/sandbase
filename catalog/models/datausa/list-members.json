@@ -42,7 +42,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum members to return (default 60, max 500)."
       },
       "query": {

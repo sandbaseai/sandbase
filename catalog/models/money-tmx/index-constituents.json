@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 50,
         "description": "Limit."
       },
       "symbol": {

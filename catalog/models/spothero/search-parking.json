@@ -48,7 +48,6 @@
       },
       "oversize": {
         "type": "boolean",
-        "example": false,
         "description": "Search for an oversize vehicle (default false)."
       },
       "longitude": {
@@ -58,22 +57,18 @@
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Results per page (default 10, at most 25)."
       },
       "destination_id": {
         "type": "number",
-        "example": 10,
         "description": "SpotHero destination id (e.g. 2 United Center, 583 O'Hare); from `destination_id` fields of events, airports or a pasted `/search?kind=destination&id=` URL."
       },
       "show_unavailable": {
         "type": "boolean",
-        "example": false,
         "description": "Include facilities that cannot be booked for the window, with their `unavailable_reasons` (default false)."
       },
       "max_distance_meters": {
         "type": "number",
-        "example": 100,
         "description": "Search radius; SpotHero's default is used when omitted."
       }
     }

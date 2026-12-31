@@ -29,12 +29,10 @@
     "properties": {
       "buyer": {
         "type": "string",
-        "example": "Heather Swanson",
         "description": "Buyer name, e.g. `Heather Swanson` or `Swanson, Heather`. The form's Buyer menu lists buyers as `Last, First` by code; the name is resolved against it (exact name, or a unique match of all its words; the menu's code is accepted too). No match or several matches is `invalid_input` at `/buyer`."
       },
       "match": {
         "type": "string",
-        "example": "all",
         "description": "`all` (default): every filled criterion must match (the form's default). `any`: the site's Any/OR switch; the keyword is copied into the description, item description, bid number and alternate id fields, and a row matches when ANY filled criterion matches - so combining `any` with `status` or `type_code` returns every bid with that status or type, not the intersection. Use `any` for keyword-only quick searches and `all` when combining filters."
       },
       "cursor": {
@@ -43,17 +41,14 @@
       },
       "status": {
         "type": "string",
-        "example": "2BA",
         "description": "Status code: 2BA Approved, 2BCL Closed, 2BE Evaluated, 2BIA Intent To Award, 2BO Opened, 2BPO Bid to PO, 2BS Sent (open for responses)."
       },
       "keyword": {
         "type": "string",
-        "example": "match: any",
         "description": "Free text matched against the solicitation description (the form's Description field). With `match: any` it is also applied to the item description, bid number and alternate id, as the site's quick search does."
       },
       "type_code": {
         "type": "string",
-        "example": "NN",
         "description": "Solicitation type: NN Other Public Notice, SS Sole Source Notice, RI Request for Information, IB Invitation to Bid, EP Emergency Procurement, GS GSA Notice, SP Special Procurement Notice, 3Q Three Quote Process (Closed), RP Request for Proposal, RQ Request for Quote."
       },
       "bid_number": {
@@ -63,12 +58,10 @@
       },
       "organization": {
         "type": "string",
-        "example": "Department of Transportation",
         "description": "Organization name, e.g. `Department of Transportation`. The form's Organization menu lists about a thousand public bodies by code; the name is resolved against it (exact name, or a unique partial match such as `State Police`; the menu's code such as `25700` is accepted too). No match or several matches is `invalid_input` at `/organization` naming the candidates."
       },
       "category_code": {
         "type": "string",
-        "example": "08",
         "description": "Two-digit OregonBuys category, e.g. `08` Computers, Software, Supplies, and Services; `22` Public Works, Park Equipment, and Construction Services. Pattern: ^(0[1-9]|[12][0-9]|3[0-2])$."
       },
       "opening_date_to": {
@@ -77,7 +70,6 @@
       },
       "opening_date_from": {
         "type": "string",
-        "example": "opening_date_to",
         "description": "Bid opening date lower bound as the form takes it, MM/DD/YYYY. The site's form needs both bounds, so a window with only this bound is completed upstream with 12/31/2099 as the upper bound (`opening_date_to` stays null in `query`). Pattern: ^(0[1-9]|1[0-2])/(0[1-9]|[12][0-9]|3[01])/[0-9]{4}$."
       }
     }

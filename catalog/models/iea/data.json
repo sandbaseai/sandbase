@@ -35,9 +35,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Stats flow codes (TES, TFC, INDPROD, IMPORTS, EXPORTS, TOTIND, TOTTRANS, RESIDENT, ...; CO2: CO2FUEL, ELECHEAT, TOTTRANS, TOTIND, RESIDENT, ...) or price sectors (RESID, IND, TRANS, COMM, ELGEN). Not for MES."
       },
       "cursor": {
@@ -46,7 +43,6 @@
       },
       "year_to": {
         "type": "number",
-        "example": 1960,
         "description": "Year to."
       },
       "products": {
@@ -54,9 +50,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Stats product codes (TOTAL, COAL, NATGAS, ELECTR, MTOTOIL, COMRENEW, GEOTHERM, HEAT, TOTPRODS; CO2: COAL, OIL, GAS, OTHER, TOTAL), MES product names (Wind, Solar, Nuclear, Hydro, Coal, Natural gas, Net electricity production, ...) or price product codes (ELECTR, NATGAS, GASOLINE, DIESEL, LPG, KEROSENE, RESFUEL, COAL)."
       },
       "countries": {
@@ -71,17 +64,14 @@
       },
       "frequency": {
         "type": "string",
-        "example": "A",
         "description": "Must match the dataset (annual highlights: A; monthly electricity statistics and monthly oil prices: M)."
       },
       "page_size": {
         "type": "number",
-        "example": 20,
         "description": "Page size."
       },
       "year_from": {
         "type": "number",
-        "example": 1960,
         "description": "Year from."
       },
       "dataset_id": {
@@ -94,9 +84,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Data-browser indicators per dataset (see `dataset`.indicators): TESbySource, TFCbySource, TFCbySector, ElecGenByFuel, ElecConsBySector, CO2BySector, CO2Intensity; prices: PRICE, PRICE CONVERTED, HEATHOUSE, COOKING, SHOWER, CARS, PRICEMONTHLY. Cannot be combined with products/flows for stats datasets."
       }
     }

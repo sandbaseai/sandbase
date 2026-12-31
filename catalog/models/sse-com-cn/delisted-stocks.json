@@ -29,17 +29,14 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Page."
       },
       "board": {
         "type": "string",
-        "example": "main_board",
         "description": "main_board = STOCK_TYPE 1,2; star = 8."
       },
       "page_size": {
         "type": "number",
-        "example": 25,
         "description": "Page size."
       }
     }

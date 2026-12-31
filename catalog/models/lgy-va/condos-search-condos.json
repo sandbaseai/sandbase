@@ -35,7 +35,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 50,
         "description": "Maximum number of condo records to return in this page."
       },
       "county": {
@@ -44,7 +43,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Zero-based offset into the matching condo list."
       },
       "station": {
@@ -66,7 +64,6 @@
       },
       "approved_only": {
         "type": "boolean",
-        "example": false,
         "description": "When true, return only VA-approved condominiums."
       }
     }

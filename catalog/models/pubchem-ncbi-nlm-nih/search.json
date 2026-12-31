@@ -31,12 +31,10 @@
     "properties": {
       "kind": {
         "type": "string",
-        "example": "auto",
         "description": "How to read query; auto guesses from its shape (a formula is Hill order with counts, \"CO\" reads as a formula, so set smiles for methanol written that way)."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Compounds per page."
       },
       "query": {
@@ -46,7 +44,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Compounds to skip, from next_offset."
       }
     }

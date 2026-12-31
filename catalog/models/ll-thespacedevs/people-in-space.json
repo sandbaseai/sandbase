@@ -29,7 +29,6 @@
     "properties": {
       "include_non_human": {
         "type": "boolean",
-        "example": false,
         "description": "Also list non-human 'astronauts' the API marks in space, such as Starman."
       }
     }

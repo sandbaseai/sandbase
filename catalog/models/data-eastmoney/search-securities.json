@@ -31,7 +31,6 @@
     "properties": {
       "count": {
         "type": "number",
-        "example": 10,
         "description": "Maximum matches to return."
       },
       "query": {

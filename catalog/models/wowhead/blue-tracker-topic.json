@@ -34,7 +34,6 @@
       },
       "url": {
         "type": "string",
-        "example": "/blue-tracker/topic/{region}/{slug}-{id}",
         "description": "Alternatively, a wowhead.com Blue Tracker topic URL (`/blue-tracker/topic/{region}/{slug}-{id}`)."
       },
       "region": {

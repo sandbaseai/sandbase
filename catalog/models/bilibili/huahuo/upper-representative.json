@@ -30,7 +30,6 @@
       "type": {
         "type": "integer",
         "title": "Type",
-        "example": 2,
         "description": "Type."
       },
       "upper_mid": {

@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Limit."
       },
       "query": {
@@ -41,7 +40,6 @@
       },
       "locale": {
         "type": "string",
-        "example": "en-us",
         "description": "Support locale; the catalog language and country follow from it. Pattern: ^[a-z]{2}-[a-z]{2}$."
       }
     }

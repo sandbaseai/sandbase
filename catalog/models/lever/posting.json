@@ -33,7 +33,6 @@
       },
       "region": {
         "type": "string",
-        "example": "us",
         "description": "Lever data center hosting the board; defaults to `us`, or to the region of the pasted URL's host."
       },
       "company": {

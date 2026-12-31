@@ -35,12 +35,10 @@
       },
       "kind": {
         "type": "string",
-        "example": "building",
         "description": "Which dataset to rank: building (Building Permits; contractor named on about a sixth of permits), trade or electrical (contractor named on most permits)."
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Records per page."
       },
       "cursor": {
@@ -53,6 +51,7 @@
       },
       "issued_since": {
         "type": "string",
+        "example": "2025-01-01",
         "description": "First issue date, inclusive (YYYY-MM-DD). Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
       },
       "issued_until": {

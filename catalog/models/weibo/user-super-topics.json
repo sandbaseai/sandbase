@@ -35,6 +35,7 @@
       },
       "user_id": {
         "type": "string",
+        "example": "1195054531",
         "description": "Numeric Weibo UID, or a profile link that contains /u/<UID>. Nicknames are not accepted and return 422; look them up first with user_search. It returns the super topic about this account, at most one."
       }
     }

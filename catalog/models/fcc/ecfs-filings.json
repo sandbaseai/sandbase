@@ -29,17 +29,14 @@
     "properties": {
       "sort": {
         "type": "string",
-        "example": "date_disseminated,DESC",
         "description": "Sort."
       },
       "filer": {
         "type": "string",
-        "example": "filers.name",
         "description": "Filer name, matched by the API's `filers.name` field, e.g. `Verizon`."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Filings per page (the ECFS UI uses 25)."
       },
       "query": {
@@ -53,22 +50,18 @@
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Offset of the first filing; pass `next_offset` from the previous page."
       },
       "date_to": {
         "type": "string",
-        "example": "date_disseminated",
         "description": "Latest `date_disseminated` (inclusive), YYYY-MM-DD. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
       },
       "date_from": {
         "type": "string",
-        "example": "date_disseminated",
         "description": "Earliest `date_disseminated` (inclusive), YYYY-MM-DD. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
       },
       "actions_only": {
         "type": "boolean",
-        "example": false,
         "description": "Only Commission or bureau actions (`is_action:1`)."
       }
     }

@@ -31,6 +31,7 @@
     "properties": {
       "thread_id": {
         "type": "string",
+        "example": "4044782853829353152",
         "description": "The Pin's thread_id, carried by every Pin row (search, pin, board_pins and the other Pin lists), including rows with an e1_ ID."
       }
     }

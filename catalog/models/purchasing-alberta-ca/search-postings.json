@@ -37,7 +37,6 @@
       },
       "sort_by": {
         "type": "string",
-        "example": "post_date",
         "description": "Sort field (the only two the site offers)."
       },
       "statuses": {
@@ -45,14 +44,10 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Status codes from list_codes('opportunity-status'): OPEN, CLOSED, EVALUATION, SELECTION, AWARD, CANCELLED, UNAWARDABLE, EXPIRED. Any letter case; folded to the table's spelling."
       },
       "page_size": {
         "type": "number",
-        "example": 20,
         "description": "Rows per page."
       },
       "categories": {
@@ -60,14 +55,10 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Category codes from list_codes('opportunity-category'): SRV (services), GD (goods), CNST (construction). Any letter case; folded to the table's spelling."
       },
       "query_mode": {
         "type": "string",
-        "example": "standard",
         "description": "'standard' is the site's default keyword search; 'enhanced' adds the site's semantic matching (more, looser results)."
       },
       "post_date_to": {
@@ -79,9 +70,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "8-digit UNSPSC codes as strings (segment, family, class or commodity level), e.g. '77000000'. See search_unspsc_codes."
       },
       "close_date_to": {
@@ -93,14 +81,10 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Contracting organization display names exactly as the site spells them (facet values or list_organizations names), e.g. 'City of Calgary'."
       },
       "include_facets": {
         "type": "boolean",
-        "example": false,
         "description": "Return facet counts (status, category, organization, region, solicitation/opportunity/agreement type, UNSPSC) for the filtered result set. Organization and UNSPSC facets can be several hundred rows."
       },
       "post_date_from": {
@@ -109,7 +93,6 @@
       },
       "sort_direction": {
         "type": "string",
-        "example": "desc",
         "description": "Sort direction."
       },
       "agreement_types": {
@@ -117,9 +100,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Trade agreement codes from list_codes('trade-agreement'), e.g. TA-01 (not applicable), APC-TA-NWPTA. Any letter case; folded to the table's spelling."
       },
       "close_date_from": {
@@ -131,9 +111,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Region of delivery display names (facet values or list_codes('region-of-delivery') display values), e.g. 'Edmonton', 'Alberta'."
       },
       "opportunity_types": {
@@ -141,9 +118,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Posting type codes from list_codes('opportunity-posting-type'): OPEN-COMPETITIVE, LIMITED, NOTICE, INFORMATIONAL, UNDER-THRESHOLD, LIMITED-UNDER-THRESHOLD. Any letter case; folded to the table's spelling."
       },
       "solicitation_types": {
@@ -151,9 +125,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Solicitation type codes from list_codes('opportunity-solicitation-type'): RFP, ITB, RFQ, NRFP, NOA, ACAN, RFEI, NOI, NOS, NPP, SOW, PQR, RFQual, APC-NA. Any letter case; folded to the table's spelling."
       }
     }

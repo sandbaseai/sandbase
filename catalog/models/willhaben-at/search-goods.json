@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based, 30 listings each. At most 600 pages can be read; narrow the filters to go further."
       },
       "sort": {
         "type": "string",
-        "example": "newest",
         "description": "Default newest. Promoted ads stay on top."
       },
       "query": {
@@ -47,7 +45,6 @@
       },
       "delivery": {
         "type": "string",
-        "example": "pickup",
         "description": "Keep listings that offer this."
       },
       "locations": {
@@ -55,19 +52,14 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "willhaben place codes, up to 10; results match any of them. States: 1 Burgenland, 2 Kärnten, 3 Niederösterreich, 4 Oberösterreich, 5 Salzburg, 6 Steiermark, 7 Tirol, 8 Vorarlberg, 900 Wien, 22000 outside Austria. District codes (e.g. 317 Mödling, 401 Linz) come from filter_values. A state together with a district inside it is refused."
       },
       "max_price": {
         "type": "number",
-        "example": 10,
         "description": "EUR, inclusive; max_price 0 lists things given away."
       },
       "min_price": {
         "type": "number",
-        "example": 10,
         "description": "EUR, inclusive; max_price 0 lists things given away."
       },
       "attributes": {
@@ -75,9 +67,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "willhaben attribute codes, e.g. 5784 for the notebook brand Lenovo or 7294 for a 14-inch display. Look them up with filter_values, filter goods_attributes. Values of one attribute widen the search, different attributes narrow it."
       },
       "conditions": {
@@ -85,24 +74,18 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"new\"]"
-        ],
         "description": "Results match any."
       },
       "seller_type": {
         "type": "string",
-        "example": "private",
         "description": "Who is selling."
       },
       "last_48_hours": {
         "type": "boolean",
-        "example": false,
         "description": "true keeps only listings from the last 48 hours."
       },
       "buyer_protection": {
         "type": "boolean",
-        "example": false,
         "description": "true keeps only listings with PayLivery, willhaben's payment and shipping service."
       }
     }

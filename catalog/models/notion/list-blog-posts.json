@@ -33,12 +33,10 @@
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page. Defaults to 1."
       },
       "topic": {
         "type": "string",
-        "example": "notion-hq",
         "description": "Topic slug: `notion-hq`, `for-teams`, `tech`, `inspiration`, `podcast` or `first-block` (see `topics` in the output)."
       }
     }

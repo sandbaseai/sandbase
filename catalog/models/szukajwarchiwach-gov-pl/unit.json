@@ -33,7 +33,6 @@
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Page of scans, from 1. A page past the end is an error."
       },
       "unit_id": {
@@ -43,12 +42,10 @@
       },
       "object_id": {
         "type": "number",
-        "example": 10,
         "description": "With unit_id: also read this object of the unit."
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Scans per page, default 200."
       }
     }

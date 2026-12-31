@@ -42,7 +42,6 @@
       },
       "include_manifest": {
         "type": "boolean",
-        "example": false,
         "description": "Also fetch the registry manifest (one extra request) for exact byte sizes. Default true."
       }
     }

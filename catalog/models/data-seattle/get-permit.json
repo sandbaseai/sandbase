@@ -31,7 +31,6 @@
     "properties": {
       "kind": {
         "type": "string",
-        "example": "building",
         "description": "Dataset to look in. Optional: inferred from the permit number suffix (EL electrical; LU and EG land use; FR, RF, ME, CY, BP, SB and FS trade; anything else building)."
       },
       "permit_number": {

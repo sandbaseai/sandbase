@@ -33,7 +33,6 @@
       },
       "security_type": {
         "type": "string",
-        "example": "inv",
         "description": "inv investment grade, hy high yield, conv convertible."
       }
     }

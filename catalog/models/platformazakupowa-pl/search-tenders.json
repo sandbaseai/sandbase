@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Results per page."
       },
       "nuts3": {
@@ -37,9 +36,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"PL911\"]"
-        ],
         "description": "NUTS codes of the buyer locality (for example `PL911` Warsaw)."
       },
       "query": {
@@ -48,22 +44,18 @@
       },
       "active": {
         "type": "boolean",
-        "example": false,
         "description": "true: tenders still accepting offers; false: ended tenders."
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Zero-based offset; pass the previous call's `next_offset` to continue."
       },
       "sort_by": {
         "type": "string",
-        "example": "submitting_offers_deadline_asc",
         "description": "Sort order; default deadline ascending for active, descending for ended."
       },
       "provider": {
         "type": "string",
-        "example": "pz",
         "description": "Restrict to one index provider."
       },
       "cpv_codes": {
@@ -71,9 +63,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "CPV codes (8 digits)."
       },
       "deadline_to": {

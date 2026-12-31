@@ -38,7 +38,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Results per page."
       },
       "state": {
@@ -48,7 +47,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Results to skip; pass next_offset from the previous page."
       },
       "zip_code": {
@@ -57,7 +55,6 @@
       },
       "star_rating": {
         "type": "number",
-        "example": 1,
         "description": "Only facilities with exactly this star rating."
       }
     }

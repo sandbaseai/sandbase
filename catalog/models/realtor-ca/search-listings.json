@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page. The source serves at most 50 pages and 600 records per query (`page * page_size` may not exceed 600)."
       },
       "sort": {
         "type": "string",
-        "example": "newest",
         "description": "Site sort codes 6-D, 6-A, 1-A, 1-D."
       },
       "bounds": {
@@ -48,32 +46,26 @@
       },
       "beds_min": {
         "type": "number",
-        "example": 10,
         "description": "Minimum bedrooms (BedRange `N-0`)."
       },
       "location": {
         "type": "string",
-        "example": "City, PR",
         "description": "Place name as typed on the site (`City, PR`, a neighbourhood, a region). Geocoded with the site's SubAreaSearch; the first match's GeoId is searched, or its map viewport when the site gives the place no GeoId. Exactly one of `location`, `geo_id`, `bounds` or `mls_number`."
       },
       "baths_min": {
         "type": "number",
-        "example": 10,
         "description": "Minimum bathrooms (BathRange `N-0`)."
       },
       "page_size": {
         "type": "number",
-        "example": 25,
         "description": "Rows per page (RecordsPerPage)."
       },
       "price_max": {
         "type": "number",
-        "example": 10,
         "description": "Whole CAD; RentMax for `rent`, PriceMax otherwise."
       },
       "price_min": {
         "type": "number",
-        "example": 10,
         "description": "Whole CAD. For `rent` searches this is the monthly rent floor (RentMin), otherwise the asking price floor (PriceMin)."
       },
       "mls_number": {
@@ -82,17 +74,14 @@
       },
       "transaction": {
         "type": "string",
-        "example": "sale",
         "description": "`sale` (TransactionTypeId 2) or `rent` (3, residential rentals and commercial leases). Sold listings are behind sign-in on the site and are not available."
       },
       "building_type": {
         "type": "string",
-        "example": "house",
         "description": "Site building type (BuildingTypeId). Residential searches only."
       },
       "property_type": {
         "type": "string",
-        "example": "residential",
         "description": "Site property type (PropertySearchTypeId). The first eight are the residential group (PropertyTypeGroupID 1), the rest the commercial group (2). Ignored for `mls_number` lookups."
       }
     }

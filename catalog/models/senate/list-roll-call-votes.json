@@ -32,7 +32,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum number of votes to return (default 25, max 200)."
       },
       "query": {

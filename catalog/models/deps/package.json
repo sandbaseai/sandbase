@@ -37,7 +37,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Most recent versions to return (default 100, max 5000). The response says when it cut the list."
       },
       "system": {

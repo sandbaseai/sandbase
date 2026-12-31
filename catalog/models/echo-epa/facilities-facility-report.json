@@ -29,6 +29,7 @@
     "properties": {
       "id": {
         "type": "string",
+        "example": "110000382684",
         "description": "FRS registry id (12 digits) or a program system id such as OH0097039 (NPDES), OHD000817098 (RCRA) or MT0000153 (PWSID). Give id or url. Pattern: ^[A-Za-z0-9_-]{3,40}$."
       },
       "url": {

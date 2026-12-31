@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum listings to return (default 10, max 20)."
       },
       "query": {
@@ -38,7 +37,6 @@
       },
       "bedrooms": {
         "type": "number",
-        "example": 10,
         "description": "Optional exact bedroom count filter (0 matches studio flats)."
       },
       "location": {
@@ -47,22 +45,18 @@
       },
       "max_rent": {
         "type": "number",
-        "example": 10,
         "description": "Optional maximum monthly rent in GBP."
       },
       "min_rent": {
         "type": "number",
-        "example": 10,
         "description": "Optional minimum monthly rent in GBP."
       },
       "property_type": {
         "type": "string",
-        "example": "flat",
         "description": "Optional property type filter."
       },
       "available_only": {
         "type": "boolean",
-        "example": false,
         "description": "When true, exclude listings marked as let agreed."
       }
     }

@@ -29,7 +29,6 @@
     "properties": {
       "url": {
         "type": "string",
-        "example": "docId=",
         "description": "A pasted poSummary.sda URL carrying `docId=` (and optionally `releaseNbr=`); used when `po_number` is absent."
       },
       "po_number": {
@@ -39,7 +38,6 @@
       },
       "release_number": {
         "type": "string",
-        "example": "0",
         "description": "Release number (`releaseNbr`); 0 is the master blanket. Defaults to the URL's value, else 0. Pattern: ^[0-9]{1,6}$."
       }
     }

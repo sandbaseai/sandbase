@@ -36,12 +36,10 @@
       },
       "show_plan": {
         "type": "boolean",
-        "example": false,
         "description": "Include access.plan on each match. Default false."
       },
       "outputsize": {
         "type": "number",
-        "example": 10,
         "description": "Matches to return, from 1 to 120. Default 30. The credit is per request, not per match."
       }
     }

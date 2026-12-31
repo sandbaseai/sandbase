@@ -33,12 +33,10 @@
       },
       "sort": {
         "type": "string",
-        "example": "filed_desc",
         "description": "filed_desc: newest filed first; updated_desc: latest status change first. Ties break on case_id."
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Rows per page."
       },
       "stage": {
@@ -55,7 +53,6 @@
       },
       "status": {
         "type": "string",
-        "example": "open",
         "description": "Open or closed cases."
       },
       "filed_since": {

@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Page, from 1."
       },
       "sort": {
         "type": "string",
-        "example": "hot",
         "description": "hot (default), votes, updated, downloads or usability, highest or latest first. Kaggle's counts lag, so a few rows can be slightly out of order."
       },
       "query": {
@@ -43,12 +41,10 @@
       },
       "license": {
         "type": "string",
-        "example": "any",
         "description": "Keep this family of licenses. Default any."
       },
       "file_type": {
         "type": "string",
-        "example": "any",
         "description": "Keep datasets holding this kind of file. Default any."
       }
     }

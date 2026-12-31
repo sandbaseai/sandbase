@@ -48,7 +48,6 @@
       },
       "min_count": {
         "type": "number",
-        "example": 10,
         "description": "Keep only institutions with at least this many records in the segment. Default: all."
       }
     }

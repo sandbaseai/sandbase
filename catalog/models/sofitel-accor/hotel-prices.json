@@ -38,25 +38,24 @@
       },
       "adults": {
         "type": "number",
-        "example": 1,
         "description": "Adults."
       },
       "locale": {
         "type": "string",
-        "example": "en",
         "description": "Language of labels."
       },
       "date_in": {
         "type": "string",
+        "example": "2027-06-15",
         "description": "Check-in date, YYYY-MM-DD. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
       },
       "currency": {
         "type": "string",
-        "example": "USD",
         "description": "Pattern: ^[A-Z]{3}$."
       },
       "date_out": {
         "type": "string",
+        "example": "2027-06-16",
         "description": "Check-out date, after date_in. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
       },
       "room_code": {
@@ -65,7 +64,6 @@
       },
       "country_market": {
         "type": "string",
-        "example": "united-states-of-america",
         "description": "Accor country market slug (as sent by the site for the visitor's country). Pattern: ^[a-z0-9-]+$."
       }
     }

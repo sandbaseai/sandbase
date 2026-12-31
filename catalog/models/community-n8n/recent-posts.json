@@ -29,12 +29,10 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 50,
         "description": "How many of the newest posts to return (1-50)."
       },
       "include_html": {
         "type": "boolean",
-        "example": false,
         "description": "Also return each post's cooked HTML as `html`."
       }
     }

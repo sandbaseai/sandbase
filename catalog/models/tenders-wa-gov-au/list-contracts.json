@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Keep only the first N rows of the page as the site orders them; omit for the whole list. count is the rows returned, total the rows on the page."
       }
     }

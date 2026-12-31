@@ -42,7 +42,6 @@
       },
       "locale": {
         "type": "string",
-        "example": "en-us",
         "description": "Manual language/locale (Dell posts manuals in 30+ languages). Pattern: ^[a-z]{2}-[a-z]{2}$."
       },
       "book_id": {
@@ -57,7 +56,6 @@
       },
       "toc_max_depth": {
         "type": "number",
-        "example": 1,
         "description": "Deepest table-of-contents level to return: 0 = top-level chapters only, 1 (default) = chapters and their sections (the specification sections such as Keyboard or External ports and slots live at depth 1)."
       }
     }

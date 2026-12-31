@@ -29,22 +29,18 @@
     "properties": {
       "site": {
         "type": "string",
-        "example": "wow",
         "description": "Forum site prefix on us.forums.blizzard.com. Known prefixes (robots.txt, 2026-09-22): wow, blizzard, blizzcon, d2r, d3, d4, diablo-immortal, hearthstone, heroes, overwatch, sc2, starcraft, warcraft3, warcraftrumble (en); d3, hearthstone, heroes, overwatch, sc2, warcraftrumble, wow (es); blizzard, d3, hearthstone, heroes, overwatch, sc2, warcraftrumble, wow (pt). Each locale/site pair is a separate Discourse forum with its own category, topic, post and user ids. Default `wow`. Pattern: ^[a-z0-9-]{1,32}$."
       },
       "before": {
         "type": "number",
-        "example": 10,
         "description": "Only posts with an id below this one (the previous result's `next_before`)."
       },
       "locale": {
         "type": "string",
-        "example": "en",
         "description": "Locale path prefix: en, es or pt. Default `en`. Locales are separate forums, not translations."
       },
       "max_results": {
         "type": "number",
-        "example": 10,
         "description": "Trim to at most this many posts, 1-50 (default 50)."
       }
     }

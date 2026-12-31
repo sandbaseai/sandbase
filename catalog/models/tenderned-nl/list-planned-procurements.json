@@ -29,22 +29,18 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 0,
         "description": "Zero-based page index."
       },
       "query": {
         "type": "string",
-        "example": "search=",
         "description": "Free-text keyword (`search=`)."
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Rows per page (the site's UI uses 10; max 100)."
       },
       "continuation": {
         "type": "string",
-        "example": "next_page",
         "description": "`next_page` of a previous call, as a string; overrides `page`. Pattern: ^[0-9]{1,6}$."
       }
     }

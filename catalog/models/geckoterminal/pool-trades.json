@@ -32,7 +32,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 300,
         "description": "Rows to return of the up-to-300 served."
       },
       "network": {
@@ -47,7 +46,6 @@
       },
       "min_volume_usd": {
         "type": "number",
-        "example": 0,
         "description": "Only trades with volume_in_usd greater than this."
       }
     }

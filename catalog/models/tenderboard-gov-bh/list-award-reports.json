@@ -29,7 +29,6 @@
     "properties": {
       "year": {
         "type": "number",
-        "example": 2000,
         "description": "Keep only reports whose title names this year."
       }
     }

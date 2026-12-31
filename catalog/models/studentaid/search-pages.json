@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Maximum URLs to return (1-100)."
       },
       "query": {

@@ -31,6 +31,7 @@
     "properties": {
       "user_id": {
         "type": "string",
+        "example": "869812187",
         "description": "Numeric user id (869812187) or a https://jp.mercari.com/user/profile/{id} URL."
       }
     }

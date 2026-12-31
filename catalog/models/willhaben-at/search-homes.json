@@ -32,12 +32,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based, 30 listings each. At most 600 pages can be read; narrow the filters to go further."
       },
       "sort": {
         "type": "string",
-        "example": "newest",
         "description": "Default newest. price sorts by asking price or rent. Promoted ads stay on top."
       },
       "offer": {
@@ -54,9 +52,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"1\"]"
-        ],
         "description": "Results match any."
       },
       "home_type": {
@@ -69,19 +64,14 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "willhaben place codes, up to 10; results match any of them. States: 1 Burgenland, 2 Kärnten, 3 Niederösterreich, 4 Oberösterreich, 5 Salzburg, 6 Steiermark, 7 Tirol, 8 Vorarlberg, 900 Wien, 22000 outside Austria. District codes (e.g. 317 Mödling, 401 Linz) come from filter_values. Municipality codes also work here: they are the area_code of any home already found, e.g. 31723 Vösendorf. Results match any place in locations and postcodes; places inside one another are refused."
       },
       "max_price": {
         "type": "number",
-        "example": 10,
         "description": "EUR, inclusive: asking price for sale, monthly rent to rent."
       },
       "min_price": {
         "type": "number",
-        "example": 10,
         "description": "EUR, inclusive: asking price for sale, monthly rent to rent."
       },
       "postcodes": {
@@ -89,24 +79,18 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Austrian postcodes, up to 10, e.g. 2340 for Mödling. Results match any."
       },
       "max_area_m2": {
         "type": "number",
-        "example": 10,
         "description": "Living area."
       },
       "min_area_m2": {
         "type": "number",
-        "example": 10,
         "description": "Living area."
       },
       "last_48_hours": {
         "type": "boolean",
-        "example": false,
         "description": "true keeps only listings from the last 48 hours."
       }
     }

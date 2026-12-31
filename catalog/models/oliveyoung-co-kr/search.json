@@ -31,12 +31,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page; the upstream offset is (page-1)*page_size. The output's next_page / continuation gives the next value."
       },
       "sort": {
         "type": "string",
-        "example": "popular",
         "description": "Sort order as offered by the search page: popular (인기순, WEIGHT/DESC,RANK/DESC), sales (판매순), price_asc/price_desc (낮은/높은 가격순), reviews (리뷰 많은 순), discount (할인율순), newest (신상품순)."
       },
       "query": {
@@ -46,7 +44,6 @@
       },
       "page_size": {
         "type": "number",
-        "example": 24,
         "description": "Items per page (listnum). The site uses 24."
       },
       "brand_code": {

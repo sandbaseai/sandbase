@@ -33,6 +33,7 @@
       },
       "notice_id": {
         "type": "string",
+        "example": "122421-2026",
         "description": "Notice id, e.g. 090240-2026 (also accepted: 2026/S 000-090240)."
       }
     }

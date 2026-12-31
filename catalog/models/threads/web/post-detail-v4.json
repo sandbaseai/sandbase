@@ -28,7 +28,6 @@
       "url": {
         "type": "string",
         "title": "Url",
-        "example": "https://www.threads.com/@taylorswift/post/DPVUglOjOUu",
         "description": "Full post URL"
       },
       "post_id": {

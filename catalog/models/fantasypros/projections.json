@@ -31,12 +31,10 @@
     "properties": {
       "week": {
         "type": "number",
-        "example": 10,
         "description": "NFL week; 0 for the full-season projection. Omit for the current week. A week without projections yet is a not_found failure."
       },
       "season": {
         "type": "number",
-        "example": 2012,
         "description": "Season year. Omit for the current season."
       },
       "position": {

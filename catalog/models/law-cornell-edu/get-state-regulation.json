@@ -42,12 +42,10 @@
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Character offset into the section text (default 0); pass the previous call's next_offset to continue."
       },
       "max_chars": {
         "type": "number",
-        "example": 10,
         "description": "Characters of Markdown text to return (default 50000). Long sections (some CFR sections exceed 250,000 characters) are paged with offset."
       }
     }

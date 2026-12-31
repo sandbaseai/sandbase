@@ -33,17 +33,14 @@
       },
       "mode": {
         "type": "string",
-        "example": "rent",
         "description": "Transaction mode: rent or sale (default rent)."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum listings to return from the page (default 24)."
       },
       "bedrooms": {
         "type": "number",
-        "example": 4,
         "description": "Optional minimum bedroom count (1 to 4); the site returns listings with this many bedrooms or more."
       },
       "location": {
@@ -53,17 +50,14 @@
       },
       "max_price": {
         "type": "number",
-        "example": 100,
         "description": "Optional maximum price in BRL: the sale price in sale mode, the total monthly cost (rent plus fees) in rent mode."
       },
       "min_price": {
         "type": "number",
-        "example": 100,
         "description": "Optional minimum price in BRL: the sale price in sale mode, the total monthly cost (rent plus fees) in rent mode."
       },
       "property_type": {
         "type": "string",
-        "example": "apartamento",
         "description": "Optional property type filter."
       }
     }

@@ -31,7 +31,6 @@
     "properties": {
       "url": {
         "type": "string",
-        "example": "https://www.wongnai.com/restaurants/120309Dg-ข้าวซอยกะโหล้ง",
         "description": "A wongnai.com restaurant URL to read the public id from, e.g. `https://www.wongnai.com/restaurants/120309Dg-ข้าวซอยกะโหล้ง` (any sub page works). Pass exactly one of `public_id` or `url`."
       },
       "item_id": {

@@ -31,7 +31,6 @@
     "properties": {
       "date": {
         "type": "string",
-        "example": "current",
         "description": "'current' or YYYY-MM-DD (point in time, not after the title's latest_issue_date from titles). Pattern: ^(current|[0-9]{4}-[0-9]{2}-[0-9]{2})$."
       },
       "part": {
@@ -45,7 +44,6 @@
       },
       "max_depth": {
         "type": "number",
-        "example": 10,
         "description": "Deepest level to return relative to the root (0 = root only, 1 = root and its direct children)."
       }
     }

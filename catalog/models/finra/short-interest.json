@@ -31,12 +31,10 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 24,
         "description": "Records per page (24 is about one year)."
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Offset."
       },
       "symbol": {

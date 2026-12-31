@@ -33,7 +33,6 @@
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page of 10 reviews, newest first."
       },
       "slug": {

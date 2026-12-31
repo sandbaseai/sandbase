@@ -29,7 +29,6 @@
     "properties": {
       "party": {
         "type": "string",
-        "example": "D",
         "description": "Optional party affiliation filter (D, R, or I)."
       },
       "query": {

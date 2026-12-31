@@ -31,6 +31,7 @@
     "properties": {
       "comment_id": {
         "type": "string",
+        "example": "7713421738310550306",
         "description": "The ID of a top-level Toutiao comment, the id of a comments row (digits only)."
       },
       "page_token": {

@@ -29,12 +29,10 @@
     "properties": {
       "tier": {
         "type": "string",
-        "example": "Standard",
         "description": "Processing tier."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum rows (default 100)."
       },
       "category": {

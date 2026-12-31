@@ -29,7 +29,6 @@
     "properties": {
       "dp": {
         "type": "number",
-        "example": 10,
         "description": "Decimal places from 0 to 11. Default 5."
       },
       "figi": {
@@ -42,7 +41,6 @@
       },
       "type": {
         "type": "string",
-        "example": "American Depositary Receipt",
         "description": "Asset class, used to disambiguate a ticker."
       },
       "cusip": {
@@ -60,7 +58,6 @@
       },
       "prepost": {
         "type": "boolean",
-        "example": false,
         "description": "Include US equity pre-market and post-market data. Twelve Data limits this to Pro and Venture plans and above, at 1min, 5min, 15min, and 30min. Default false."
       },
       "exchange": {

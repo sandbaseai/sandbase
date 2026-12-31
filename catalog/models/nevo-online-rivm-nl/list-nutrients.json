@@ -29,7 +29,6 @@
     "properties": {
       "lang": {
         "type": "string",
-        "example": "nl",
         "description": "Lang."
       }
     }

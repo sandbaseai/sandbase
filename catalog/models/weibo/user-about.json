@@ -31,6 +31,7 @@
     "properties": {
       "user_id": {
         "type": "string",
+        "example": "1749127163",
         "description": "Numeric Weibo UID, or a profile link containing /u/<UID>. Nicknames are not accepted; find the UID with user_search first. Use profile for the display name and follower count."
       }
     }

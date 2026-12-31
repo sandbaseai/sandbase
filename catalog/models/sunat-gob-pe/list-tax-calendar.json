@@ -29,7 +29,6 @@
     "properties": {
       "year": {
         "type": "number",
-        "example": 2020,
         "description": "Tax calendar year (default 2026)."
       }
     }

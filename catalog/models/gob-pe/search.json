@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page number (sheet parameter)."
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Maximum number of results to return from the page (1-25)."
       },
       "query": {
@@ -43,7 +41,6 @@
       },
       "content_type": {
         "type": "string",
-        "example": "normas",
         "description": "Optional content type filter. Omit to search across all content types."
       }
     }

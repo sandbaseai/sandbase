@@ -32,7 +32,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Page of 100, from 1."
       },
       "country": {

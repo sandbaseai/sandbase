@@ -31,27 +31,22 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Limit."
       },
       "order": {
         "type": "string",
-        "example": "$order",
         "description": "SoQL `$order`, e.g. `ticket_created DESC`."
       },
       "where": {
         "type": "string",
-        "example": "$where",
         "description": "SoQL `$where`, e.g. `state = 'AZ'`."
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Offset."
       },
       "select": {
         "type": "string",
-        "example": "$select",
         "description": "SoQL `$select`, e.g. `id, state, issue`."
       },
       "dataset_id": {

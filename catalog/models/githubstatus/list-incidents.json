@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum incidents to return (default 10)."
       },
       "query": {
@@ -38,17 +37,14 @@
       },
       "impact": {
         "type": "string",
-        "example": "none",
         "description": "Optional incident impact filter."
       },
       "status": {
         "type": "string",
-        "example": "investigating",
         "description": "Optional incident status filter."
       },
       "unresolved_only": {
         "type": "boolean",
-        "example": false,
         "description": "If true, fetch only currently unresolved incidents (default false)."
       }
     }

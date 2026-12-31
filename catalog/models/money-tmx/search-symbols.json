@@ -36,7 +36,6 @@
       },
       "include_alternate_venues": {
         "type": "boolean",
-        "example": false,
         "description": "Keep `:CC` and alternative-trading-system listings (OMEGA, PURE, CXD, CHIX, CXB, CX2, ALPHA, LYNX, ...) of the same security."
       }
     }

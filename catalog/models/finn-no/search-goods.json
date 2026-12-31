@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based. FINN serves at most 50 pages per search; narrow the filters to go further."
       },
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "Default relevance. closest needs a radius."
       },
       "query": {
@@ -46,9 +44,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "FINN brand ids from filter_values, e.g. 630 for Acer. Many sellers leave the brand blank, so a brand name in query finds more."
       },
       "category": {
@@ -57,12 +52,10 @@
       },
       "latitude": {
         "type": "number",
-        "example": 10,
         "description": "Centre of a radius search; needs longitude and radius_km."
       },
       "shipping": {
         "type": "boolean",
-        "example": false,
         "description": "true keeps only items that can be sent with Fiks ferdig."
       },
       "locations": {
@@ -70,29 +63,22 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "FINN place codes, up to 10; results match any of them. Counties: 0.22042 Agder, 0.20003 Akershus, 0.20007 Buskerud, 0.20020 Finnmark, 0.22034 Innlandet, 0.20015 Møre og Romsdal, 0.20018 Nordland, 0.20061 Oslo, 0.20012 Rogaland, 0.20506 Svalbard, 0.20009 Telemark, 0.20019 Troms, 0.20016 Trøndelag, 0.20008 Vestfold, 0.22046 Vestland, 0.20002 Østfold. Municipalities and districts (e.g. 1.20061.20507 for Bygdøy - Frogner) come from filter_values. Not combinable with a radius."
       },
       "longitude": {
         "type": "number",
-        "example": 10,
         "description": "Centre of a radius search, e.g. 10.75."
       },
       "max_price": {
         "type": "number",
-        "example": 10,
         "description": "NOK, inclusive."
       },
       "min_price": {
         "type": "number",
-        "example": 10,
         "description": "NOK, inclusive."
       },
       "radius_km": {
         "type": "number",
-        "example": 10,
         "description": "Radius around latitude and longitude, in kilometres."
       },
       "conditions": {
@@ -100,24 +86,18 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"new\"]"
-        ],
         "description": "FINN's five grades: new unopened, like new, good, visibly used, needs repair."
       },
       "trade_type": {
         "type": "string",
-        "example": "for_sale",
         "description": "Default: all three."
       },
       "seller_type": {
         "type": "string",
-        "example": "private",
         "description": "Seller type."
       },
       "published_today": {
         "type": "boolean",
-        "example": false,
         "description": "true keeps only listings published today."
       }
     }

@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Result page, 40 products per page."
       },
       "sort": {
         "type": "string",
-        "example": "popularity",
         "description": "Result order (Tweakers' sort menu): most viewed, price low to high, price high to low, user score, newest or oldest available. Default is Tweakers' own order."
       },
       "query": {
@@ -48,17 +46,14 @@
       },
       "max_price": {
         "type": "number",
-        "example": 10,
         "description": "Highest price in whole euros (Tweakers' `pa`)."
       },
       "min_price": {
         "type": "number",
-        "example": 10,
         "description": "Lowest price in whole euros (Tweakers' `pi`)."
       },
       "category_id": {
         "type": "number",
-        "example": 10,
         "description": "Pricewatch category id from `categories` (or a category filter value). Reads that category's listing, which offers its specification filters."
       }
     }

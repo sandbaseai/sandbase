@@ -31,12 +31,10 @@
     "properties": {
       "top": {
         "type": "number",
-        "example": 3,
         "description": "Advertisers per page, 1 to 24. The API defaults to 3."
       },
       "skip": {
         "type": "number",
-        "example": 0,
         "description": "Advertisers to skip, for the next page."
       },
       "searchText": {

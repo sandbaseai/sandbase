@@ -37,7 +37,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Releases per page (default 10)."
       },
       "since": {
@@ -46,7 +45,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Matched releases to skip."
       },
       "product": {

@@ -37,7 +37,6 @@
       },
       "namespace": {
         "type": "string",
-        "example": "library",
         "description": "Docker Hub namespace: an organization or user name; `library` for Docker Official Images. Pattern: ^[a-z0-9]+(?:[._-][a-z0-9]+)*$."
       },
       "repository": {

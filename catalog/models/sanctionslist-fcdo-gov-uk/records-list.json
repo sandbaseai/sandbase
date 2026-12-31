@@ -37,17 +37,14 @@
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Records per page (default 100)."
       },
       "entity_type": {
         "type": "string",
-        "example": "person",
         "description": "Individual -> person, Entity -> organization, Ship -> vessel."
       },
       "designation_source": {
         "type": "string",
-        "example": "UK",
         "description": "Records designated by the UK or by the UN; records marked UK|UN match either."
       }
     }

@@ -33,22 +33,18 @@
       },
       "tier": {
         "type": "string",
-        "example": "T1",
         "description": "Restrict to one tier: T1 (NMS Tier 1), T2 (other NMS) or OTCE (OTC equities)."
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Limit."
       },
       "venue": {
         "type": "string",
-        "example": "ats",
         "description": "ats for alternative trading systems, non_ats for other OTC (e.g. wholesaler) volume."
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Offset."
       },
       "symbol": {

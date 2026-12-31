@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Page size (1-50)."
       },
       "cursor": {
@@ -42,7 +41,6 @@
       },
       "ordering": {
         "type": "string",
-        "example": "-likes_count",
         "description": "Site ordering key; a leading minus means descending. Must stay the same across pages of one listing."
       },
       "category_id": {

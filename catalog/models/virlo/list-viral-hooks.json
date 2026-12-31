@@ -29,12 +29,10 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum hooks per category; all when omitted."
       },
       "category": {
         "type": "string",
-        "example": "authority-expertise-hooks",
         "description": "Hook category slug to keep, e.g. `authority-expertise-hooks`. Pattern: ^[a-z0-9][a-z0-9-]{0,63}$."
       }
     }

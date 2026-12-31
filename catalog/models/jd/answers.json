@@ -39,6 +39,7 @@
       },
       "question_id": {
         "type": "string",
+        "example": "101942965",
         "description": "The ID of a JD.com question, the id of a questions row (digits only). answers returns every answer JD shows under it, the seller's included, up to 10 per page; question_answers returns only the seller answers. Any other form returns 422."
       }
     }

@@ -39,6 +39,7 @@
       },
       "post_ids": {
         "type": "string",
+        "example": "117711464952153091",
         "description": "1 to 20 numeric post IDs, as an array or separated by commas."
       }
     }

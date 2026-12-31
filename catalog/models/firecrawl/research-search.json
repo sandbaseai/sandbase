@@ -31,7 +31,6 @@
     "properties": {
       "k": {
         "type": "number",
-        "example": 40,
         "description": "Maximum results to return."
       },
       "to": {
@@ -44,7 +43,6 @@
       },
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "relevance (default) or date_desc, which returns the newest of the most relevant papers."
       },
       "query": {

@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page; use `next_page` from the previous result."
       },
       "sort": {
         "type": "string",
-        "example": "popular",
         "description": "Order; the site default is `popular`."
       },
       "query": {
@@ -44,7 +42,6 @@
       },
       "capability": {
         "type": "string",
-        "example": "cloud",
         "description": "Restrict to models carrying this capability badge."
       }
     }

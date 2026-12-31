@@ -39,7 +39,6 @@
       },
       "period": {
         "type": "string",
-        "example": "both",
         "description": "Period."
       },
       "country": {

@@ -29,12 +29,10 @@
     "properties": {
       "kind": {
         "type": "string",
-        "example": "dungeon",
         "description": "Kind."
       },
       "level": {
         "type": "number",
-        "example": 10,
         "description": "Keep only instances whose level range includes this level."
       }
     }

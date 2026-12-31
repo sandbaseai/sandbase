@@ -33,12 +33,10 @@
       },
       "sort": {
         "type": "string",
-        "example": "TIME",
         "description": "Sort."
       },
       "type": {
         "type": "string",
-        "example": "ARCHIVE",
         "description": "ARCHIVE = past broadcasts (default)."
       },
       "limit": {

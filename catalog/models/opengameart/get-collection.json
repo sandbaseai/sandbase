@@ -29,7 +29,6 @@
     "properties": {
       "nid": {
         "type": "number",
-        "example": 10,
         "description": "Nid."
       },
       "url": {

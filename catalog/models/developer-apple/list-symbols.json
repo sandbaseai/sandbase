@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 200,
         "description": "Symbols per page."
       },
       "cursor": {
@@ -45,7 +44,6 @@
       },
       "language": {
         "type": "string",
-        "example": "swift",
         "description": "Interface language tree. `occ` (Objective-C) exists only for frameworks that expose it; otherwise `not_found` with the available languages named."
       }
     }

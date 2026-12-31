@@ -57,7 +57,6 @@
       },
       "full_content": {
         "type": "boolean",
-        "example": false,
         "description": "Also return each page's main text as content. Default false. Tens of kilobytes per page; enable only when the pages will be read rather than cited."
       },
       "jurisdiction": {

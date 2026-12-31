@@ -44,12 +44,10 @@
       },
       "in_stock_only": {
         "type": "boolean",
-        "example": false,
         "description": "When true, return only in-stock variants."
       },
       "variant_limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum variants to return (default 50)."
       }
     }

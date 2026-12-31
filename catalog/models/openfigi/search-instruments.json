@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Maximum number of instruments to return from the page (default 20, max 100)."
       },
       "query": {

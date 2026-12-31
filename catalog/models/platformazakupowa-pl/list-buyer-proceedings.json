@@ -33,12 +33,10 @@
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Page."
       },
       "sort": {
         "type": "string",
-        "example": "asc",
         "description": "Order by end date."
       },
       "query": {
@@ -47,7 +45,6 @@
       },
       "status": {
         "type": "string",
-        "example": "active",
         "description": "`active` (default) or `ended`."
       },
       "buyer_slug": {

@@ -29,37 +29,30 @@
     "properties": {
       "url": {
         "type": "string",
-        "example": "https://psauction.se/auction/{number}/{slug}",
         "description": "A psauction.se auction URL, `https://psauction.se/auction/{number}/{slug}` or `/auction/ended/{number}/{slug}` (which implies ended)."
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Page."
       },
       "sort": {
         "type": "string",
-        "example": "default",
         "description": "Sort."
       },
       "ended": {
         "type": "boolean",
-        "example": false,
         "description": "Read the closed results (`/items/ended`) instead of the open lots."
       },
       "limit": {
         "type": "number",
-        "example": 50,
         "description": "Limit."
       },
       "language": {
         "type": "string",
-        "example": "sv",
         "description": "Language."
       },
       "sort_dir": {
         "type": "string",
-        "example": "asc",
         "description": "Sort dir."
       },
       "auction_number": {

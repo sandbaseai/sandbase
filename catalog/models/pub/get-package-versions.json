@@ -38,7 +38,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Maximum number of recent versions to return (1-100)."
       }
     }

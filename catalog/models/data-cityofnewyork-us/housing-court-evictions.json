@@ -41,7 +41,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Records per page (1-100, default 25)."
       },
       "cursor": {
@@ -62,7 +61,6 @@
       },
       "property_type": {
         "type": "string",
-        "example": "residential",
         "description": "Only residential or only commercial premises."
       },
       "executed_since": {

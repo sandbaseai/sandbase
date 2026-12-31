@@ -31,17 +31,14 @@
     "properties": {
       "chain": {
         "type": "string",
-        "example": "sol",
         "description": "Chain slug as gmgn.ai uses it in its URLs (sol, eth, base, bsc, tron, monad). Default sol."
       },
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Messages per page."
       },
       "continuation": {
         "type": "string",
-        "example": "next_continuation",
         "description": "Opaque cursor from a previous call's `next_continuation`; omit for the first page."
       },
       "address_param": {

@@ -38,7 +38,6 @@
       },
       "include_related": {
         "type": "boolean",
-        "example": false,
         "description": "Also fetch /gerelateerd: the other publications of the same procedure."
       }
     }

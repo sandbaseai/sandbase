@@ -29,7 +29,6 @@
     "properties": {
       "url": {
         "type": "string",
-        "example": "www.",
         "description": "Product detail URL on ravenol-shop.de (with or without `www.`, query ignored), e.g. https://www.ravenol-shop.de/turbinenoel/ravenol-turbo-oil-t46. Either `url` or `article_id`."
       },
       "article_id": {

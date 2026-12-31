@@ -35,6 +35,7 @@
       },
       "channel_id": {
         "type": "string",
+        "example": "4379553934581913",
         "description": "The channel or sub-channel to read: the id of a video_channels row or of an item in its sub_channels, such as 4379553934581913 for food. A value that is not all digits returns 422."
       },
       "page_token": {

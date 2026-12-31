@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Results per page."
       },
       "query": {
@@ -45,12 +44,10 @@
       },
       "organism": {
         "type": "string",
-        "example": "9606",
         "description": "Restrict to an organism: an NCBI taxonomy ID (`9606` for human, `10090` mouse, `562` E. coli with all strains) or a name (`Homo sapiens`, `human`)."
       },
       "reviewed": {
         "type": "boolean",
-        "example": false,
         "description": "true: only reviewed Swiss-Prot entries (curated, the usual choice); false: only unreviewed TrEMBL entries. Omit for both."
       }
     }

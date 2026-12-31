@@ -36,7 +36,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum number of documents to return (default 20)."
       },
       "doc_type": {

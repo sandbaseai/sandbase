@@ -33,7 +33,6 @@
       },
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "relevance, downloads (most downloaded), newest or oldest (by recording date), recently_added or title; default relevance with a query, downloads without."
       },
       "limit": {
@@ -51,9 +50,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"by\"]"
-        ],
         "description": "Keep only items declaring one of these licences."
       },
       "collection": {
@@ -67,7 +63,6 @@
       },
       "commercial_use": {
         "type": "boolean",
-        "example": false,
         "description": "true keeps only items with a declared licence that is not NC. Items with no licence are dropped because their rights are unknown. false applies no filter."
       }
     }

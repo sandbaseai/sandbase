@@ -29,7 +29,6 @@
     "properties": {
       "level": {
         "type": "number",
-        "example": 4,
         "description": "Keep only advisories at this level: 1 exercise normal precautions, 2 exercise increased caution, 3 reconsider travel, 4 do not travel."
       },
       "query": {

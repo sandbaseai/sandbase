@@ -41,6 +41,7 @@
       },
       "developer_id": {
         "type": "string",
+        "example": "5700313618786177705",
         "description": "A developer's numeric ID (the developer_id from profile, such as 5700313618786177705) or a developer page link. Give either this or developer_name, not both."
       },
       "developer_name": {

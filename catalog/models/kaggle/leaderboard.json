@@ -33,12 +33,10 @@
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Page, from 1."
       },
       "board": {
         "type": "string",
-        "example": "private",
         "description": "private is the final result, public the one shown while a competition runs. Default is private when there is one, else public."
       },
       "competition": {
@@ -48,7 +46,6 @@
       },
       "with_writeup": {
         "type": "boolean",
-        "example": false,
         "description": "true keeps only teams with a published solution report-up. Default false."
       }
     }

@@ -31,7 +31,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Page, 1 to 25 (Patchstack serves at most 500 results)."
       },
       "query": {
@@ -41,7 +40,6 @@
       },
       "exploited_only": {
         "type": "boolean",
-        "example": false,
         "description": "Only advisories flagged as exploited in the wild."
       }
     }

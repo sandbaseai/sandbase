@@ -29,12 +29,10 @@
     "properties": {
       "q": {
         "type": "string",
-        "example": "ai gateway",
         "description": "Words that must all appear in the title, e.g. `ai gateway`."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Results per call, 1 to 100. Defaults to 10."
       },
       "since": {
@@ -47,7 +45,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Skip this many matches; pass the previous `next_offset` (also the continuation)."
       }
     }

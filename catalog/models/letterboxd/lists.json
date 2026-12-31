@@ -34,12 +34,10 @@
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page of twelve lists."
       },
       "sort": {
         "type": "string",
-        "example": "popular",
         "description": "popular = list popularity; updated = when updated (the page's default); name; newest/oldest = when published."
       },
       "imdb_id": {

@@ -29,27 +29,22 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Page."
       },
       "sort": {
         "type": "string",
-        "example": "default",
         "description": "Sort key as the site names it; `real_endtime` is closing soonest."
       },
       "limit": {
         "type": "number",
-        "example": 48,
         "description": "Page size; 48 is the site default, 144 the largest the API accepts."
       },
       "query": {
         "type": "string",
-        "example": "params[freeText]",
         "description": "Free text (`params[freeText]`), e.g. `svets`. Optional: without it the search lists every matching lot."
       },
       "language": {
         "type": "string",
-        "example": "sv",
         "description": "Swedish (psauction.se) or English (psauction.com) texts; prices stay in SEK."
       },
       "location": {
@@ -58,22 +53,18 @@
       },
       "shipping": {
         "type": "string",
-        "example": "none",
         "description": "Shipping."
       },
       "sort_dir": {
         "type": "string",
-        "example": "asc",
         "description": "Sort dir."
       },
       "hide_ended": {
         "type": "boolean",
-        "example": false,
         "description": "Exclude closed lots (default true, as the site does)."
       },
       "auction_type": {
         "type": "string",
-        "example": "divestment",
         "description": "Avyttring, Konkurs, Avveckling or Outlet."
       },
       "item_type_ids": {
@@ -85,7 +76,6 @@
       },
       "only_no_reserve": {
         "type": "boolean",
-        "example": false,
         "description": "Only lots without a reserve price."
       }
     }

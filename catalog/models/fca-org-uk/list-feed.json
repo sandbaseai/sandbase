@@ -29,12 +29,10 @@
     "properties": {
       "feed": {
         "type": "string",
-        "example": "news",
         "description": "FCA RSS feed to read: 'news' (default), 'publications', or 'warnings' (unauthorised/clone firm alerts)."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum number of items to return (default 10)."
       },
       "query": {

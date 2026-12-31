@@ -31,12 +31,10 @@
     "properties": {
       "skip": {
         "type": "number",
-        "example": 10,
         "description": "Number of results to skip for pagination (default 0)."
       },
       "take": {
         "type": "number",
-        "example": 10,
         "description": "Maximum results per page (1 to 100, default 20)."
       },
       "query": {
@@ -46,12 +44,10 @@
       },
       "prerelease": {
         "type": "boolean",
-        "example": false,
         "description": "Include prerelease versions in results. Defaults to false."
       },
       "package_type": {
         "type": "string",
-        "example": "Dependency",
         "description": "Optional NuGet package type filter."
       }
     }

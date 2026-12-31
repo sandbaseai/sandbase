@@ -37,7 +37,6 @@
       },
       "locale": {
         "type": "string",
-        "example": "en",
         "description": "Careers-site locale path segment; only the locales the employer enabled resolve (hirasmus, impruvon: en). Default en; a pasted url's locale wins. Pattern: ^[a-z]{2}(-[A-Za-z]{2})?$."
       },
       "employer": {

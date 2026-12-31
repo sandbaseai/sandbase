@@ -33,7 +33,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum records to return (default 10)."
       },
       "query": {
@@ -42,7 +41,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Pagination offset (default 0)."
       },
       "postal_code": {

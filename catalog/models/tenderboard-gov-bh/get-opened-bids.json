@@ -31,17 +31,14 @@
     "properties": {
       "source": {
         "type": "string",
-        "example": "New",
         "description": "Source."
       },
       "bid_type": {
         "type": "string",
-        "example": "1",
         "description": "Bid type."
       },
       "envelope": {
         "type": "string",
-        "example": "TQ/PB/PQ",
         "description": "Envelope."
       },
       "tender_id": {

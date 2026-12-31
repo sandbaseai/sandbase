@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 100,
         "description": "Maximum rows to return after filtering (1-100)."
       },
       "ranking": {
@@ -41,7 +40,6 @@
       },
       "platform": {
         "type": "string",
-        "example": "tiktok",
         "description": "Keep only posts from this platform (filtered client-side over the full ranking)."
       }
     }

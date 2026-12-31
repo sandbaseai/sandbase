@@ -36,17 +36,14 @@
       },
       "page_size": {
         "type": "number",
-        "example": 500,
         "description": "Page size."
       },
       "fiscal_year": {
         "type": "number",
-        "example": 1983,
         "description": "Fiscal year. fmr/safmr: 2018 or later (the file published for that year, the newest `_revised` file winning); income_limits: 2020 or later; fmr_history: the year column group to unpivot (FY1983 onwards; default the newest year in the file). Omitted: the current publication."
       },
       "continuation": {
         "type": "string",
-        "example": "publication_id|file_url|fiscal_year|offset",
         "description": "next_cursor of the previous page (`publication_id|file_url|fiscal_year|offset`)."
       }
     }

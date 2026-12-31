@@ -37,17 +37,14 @@
       },
       "qtd": {
         "type": "number",
-        "example": 10,
         "description": "Items per page (default 10)."
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Page number (1-based); next_page from the previous call."
       },
       "tipo": {
         "type": "string",
-        "example": "noticia",
         "description": "Tipo."
       },
       "busca": {
@@ -56,12 +53,10 @@
       },
       "destaque": {
         "type": "boolean",
-        "example": false,
         "description": "Only highlighted items."
       },
       "produto_id": {
         "type": "number",
-        "example": 10,
         "description": "Product id from /api/v1/produtos (9173 = PNAD Continua); upstream `idproduto`."
       }
     }

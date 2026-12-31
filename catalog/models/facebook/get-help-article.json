@@ -29,6 +29,7 @@
     "properties": {
       "id": {
         "type": "string",
+        "example": "112167992830700",
         "description": "Numeric article id, e.g. 112167992830700. Pattern: ^[0-9]{5,20}$."
       },
       "url": {
@@ -37,7 +38,6 @@
       },
       "max_chars": {
         "type": "number",
-        "example": 200,
         "description": "Cut content to this many characters. The whole article is returned when omitted."
       }
     }

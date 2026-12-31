@@ -31,6 +31,7 @@
     "properties": {
       "post_id": {
         "type": "string",
+        "example": "10707741591",
         "description": "Post number, such as 10707741591, or the post's tieba.baidu.com link."
       },
       "page_token": {

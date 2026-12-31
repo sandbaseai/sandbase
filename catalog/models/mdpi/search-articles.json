@@ -29,12 +29,10 @@
     "properties": {
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "relevance (default with a query; needs one) or newest."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Articles per page (default 10)."
       },
       "query": {
@@ -44,7 +42,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Results to skip (default 0)."
       },
       "journal": {

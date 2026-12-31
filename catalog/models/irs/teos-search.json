@@ -31,7 +31,6 @@
     "properties": {
       "by": {
         "type": "string",
-        "example": "name",
         "description": "Default: `ein` when the query is nine digits, else `name`."
       },
       "city": {
@@ -40,12 +39,10 @@
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "0-based page; default 0."
       },
       "rows": {
         "type": "number",
-        "example": 25,
         "description": "Page size; default 25."
       },
       "query": {
@@ -67,7 +64,6 @@
       },
       "database": {
         "type": "string",
-        "example": "all",
         "description": "Default `all` (searchAll)."
       }
     }

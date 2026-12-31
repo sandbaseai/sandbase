@@ -31,7 +31,6 @@
     "properties": {
       "week": {
         "type": "number",
-        "example": 10,
         "description": "NFL week; 19 to 22 are the playoff rounds. Omit for the current week."
       },
       "limit": {
@@ -41,7 +40,6 @@
       },
       "scoring": {
         "type": "string",
-        "example": "PPR",
         "description": "Scoring format: standard, half-point PPR or full PPR. Default PPR."
       },
       "position": {

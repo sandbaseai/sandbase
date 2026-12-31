@@ -36,27 +36,22 @@
       },
       "group": {
         "type": "string",
-        "example": "permit_type",
         "description": "SoQL $group, e.g. `permit_type` (with an aggregate in select)."
       },
       "limit": {
         "type": "number",
-        "example": 100,
         "description": "Rows per page (1-1000). A page is also cut at about 1 MB of row data; continue from next_offset."
       },
       "order": {
         "type": "string",
-        "example": "issue_date DESC",
         "description": "SoQL $order, e.g. `issue_date DESC`. Defaults to the row id `:id` for stable paging (none for aggregates)."
       },
       "where": {
         "type": "string",
-        "example": "issue_date >= '2024-01-01' AND permit_type = 'PERMIT - NEW CONSTRUCTION'",
         "description": "SoQL $where without the keyword. String literals in single quotes ('O''Hare' escapes a quote). E.g. `issue_date >= '2024-01-01' AND permit_type = 'PERMIT - NEW CONSTRUCTION'`, `within_circle(location, 41.88, -87.63, 500)`."
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Row offset (next_offset of the previous page)."
       },
       "portal": {
@@ -65,7 +60,6 @@
       },
       "select": {
         "type": "string",
-        "example": "permit_, permit_type, issue_date",
         "description": "SoQL $select without the keyword: columns, aliases, aggregates. E.g. `permit_, permit_type, issue_date` or `permit_type, count(*) AS n`."
       },
       "dataset_id": {

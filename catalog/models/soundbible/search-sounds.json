@@ -37,7 +37,6 @@
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Listing page, 9 sounds each; default 1."
       },
       "query": {
@@ -46,12 +45,10 @@
       },
       "license": {
         "type": "string",
-        "example": "CC-BY-3.0",
         "description": "Keep only sounds under this licence. Choosing CC-BY-NC-3.0 or personal-use-only implies include_restricted."
       },
       "listing": {
         "type": "string",
-        "example": "free",
         "description": "Browse listing when no query or tag is given: free (all sounds, newest first; default) or royalty_free (the site's Creative Commons and public domain section)."
       },
       "continuation": {
@@ -60,7 +57,6 @@
       },
       "include_restricted": {
         "type": "boolean",
-        "example": false,
         "description": "Also return personal-use-only and noncommercial sounds (flagged license.restricted). Default false."
       }
     }

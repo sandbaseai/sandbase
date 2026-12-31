@@ -36,12 +36,10 @@
       },
       "max_attributes": {
         "type": "number",
-        "example": 10,
         "description": "Maximum number of attributes to include when include_attributes is true (default 25)."
       },
       "include_attributes": {
         "type": "boolean",
-        "example": false,
         "description": "Whether to fetch category product attributes (default true)."
       }
     }

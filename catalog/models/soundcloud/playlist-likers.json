@@ -35,6 +35,7 @@
       },
       "playlist_id": {
         "type": "string",
+        "example": "801471273",
         "description": "The numeric ID of a playlist or album, the id on search_playlists, search_albums or artist_playlists rows."
       }
     }

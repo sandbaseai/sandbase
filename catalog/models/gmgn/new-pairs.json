@@ -29,22 +29,18 @@
     "properties": {
       "chain": {
         "type": "string",
-        "example": "sol",
         "description": "Chain slug as gmgn.ai uses it in its URLs (sol, eth, base, bsc, tron, monad). Default sol."
       },
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Maximum pairs."
       },
       "period": {
         "type": "string",
-        "example": "1h",
         "description": "Look-back window."
       },
       "exclude_honeypots": {
         "type": "boolean",
-        "example": false,
         "description": "Apply the site's not_honeypot filter."
       }
     }

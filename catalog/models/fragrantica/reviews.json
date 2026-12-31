@@ -33,12 +33,10 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Reviews to return, default 50."
       },
       "section": {
         "type": "string",
-        "example": "newest",
         "description": "Default newest."
       },
       "perfume_id": {

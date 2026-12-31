@@ -31,6 +31,7 @@
     "properties": {
       "organizer_id": {
         "type": "string",
+        "example": "3598289939",
         "description": "The organizer's numeric ID, the organizer_id on event rows, or an eventbrite.com/o/ link."
       }
     }

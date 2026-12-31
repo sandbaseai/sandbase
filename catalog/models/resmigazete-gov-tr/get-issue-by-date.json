@@ -31,11 +31,11 @@
     "properties": {
       "date": {
         "type": "string",
+        "example": "2026-12-16",
         "description": "Publication date in YYYY-MM-DD format (e.g. '2026-12-16'). Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
       },
       "mukerrer": {
         "type": "number",
-        "example": 10,
         "description": "Optional supplementary (mükerrer) issue number (e.g. 1)."
       }
     }

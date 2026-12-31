@@ -31,7 +31,6 @@
     "properties": {
       "count": {
         "type": "number",
-        "example": 10,
         "description": "Items per page (default 10)."
       },
       "query": {
@@ -41,7 +40,6 @@
       },
       "start": {
         "type": "number",
-        "example": 10,
         "description": "0-based offset; pass the previous result's `next_start`."
       }
     }

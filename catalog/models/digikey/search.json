@@ -36,7 +36,6 @@
       },
       "category_id": {
         "type": "number",
-        "example": 10,
         "description": "A category_id from the categories of an earlier search, e.g. 786 for embedded evaluation boards."
       }
     }

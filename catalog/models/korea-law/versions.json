@@ -42,7 +42,6 @@
       },
       "type": {
         "type": "string",
-        "example": "national_law",
         "description": "What name is: national_law (acts, decrees, ministry rules; the default), administrative_rule (고시, 훈령, 예규, 공고) or local_ordinance (조례, 규칙). Leave out with id or url."
       }
     }

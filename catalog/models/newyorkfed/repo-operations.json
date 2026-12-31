@@ -29,12 +29,10 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Number of most recent operations to return (default 5, max 50)."
       },
       "operation_type": {
         "type": "string",
-        "example": "all",
         "description": "Operation type filter (default all)."
       }
     }

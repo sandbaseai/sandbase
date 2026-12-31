@@ -33,7 +33,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum recent versions to return, newest first (1 to 200, default 20)."
       },
       "package_id": {
@@ -43,7 +42,6 @@
       },
       "include_prerelease": {
         "type": "boolean",
-        "example": false,
         "description": "Include prerelease versions in the returned versions list. Defaults to false."
       }
     }

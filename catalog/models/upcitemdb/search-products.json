@@ -40,7 +40,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Result offset (default 0)."
       },
       "category": {
@@ -49,7 +48,6 @@
       },
       "match_mode": {
         "type": "number",
-        "example": 1,
         "description": "0 for loose match (default), 1 for strict match."
       }
     }

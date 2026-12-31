@@ -42,17 +42,14 @@
       },
       "level": {
         "type": "number",
-        "example": 10,
         "description": "Character level, 1-60. Default 30, the beta level cap."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Items to return, best first. Default 10."
       },
       "preset": {
         "type": "string",
-        "example": "stat_weights",
         "description": "Stat weight preset id from `stat_weights` (for example `war-fury`, `war-prot`). Default: the class's first preset."
       }
     }

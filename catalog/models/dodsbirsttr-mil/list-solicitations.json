@@ -29,17 +29,14 @@
     "properties": {
       "year": {
         "type": "number",
-        "example": 1983,
         "description": "Keep only cycles of this program year."
       },
       "status": {
         "type": "string",
-        "example": "active",
         "description": "Which list to return; default active."
       },
       "program": {
         "type": "string",
-        "example": "SBIR",
         "description": "Keep only this program."
       }
     }

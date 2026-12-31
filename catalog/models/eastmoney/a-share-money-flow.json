@@ -31,7 +31,6 @@
     "properties": {
       "days": {
         "type": "number",
-        "example": 10,
         "description": "Trading days of daily flow, newest last; defaults to 20."
       },
       "symbol": {

@@ -29,12 +29,10 @@
     "properties": {
       "week": {
         "type": "number",
-        "example": 10,
         "description": "NFL week. Omit for the current week."
       },
       "season": {
         "type": "number",
-        "example": 2012,
         "description": "Season year; used with week. Omit for the current season."
       }
     }

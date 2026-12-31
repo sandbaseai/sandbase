@@ -36,7 +36,6 @@
       "end_time": {
         "type": "integer",
         "title": "End Time",
-        "example": 1735775999,
         "description": "End time in Unix seconds"
       },
       "end_cursor": {
@@ -47,13 +46,11 @@
       "start_time": {
         "type": "integer",
         "title": "Start Time",
-        "example": 1735689600,
         "description": "Start time in Unix seconds"
       },
       "exact_match": {
         "type": "boolean",
         "title": "Exact Match",
-        "example": false,
         "description": "Match the exact phrase"
       }
     }

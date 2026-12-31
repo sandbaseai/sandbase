@@ -33,12 +33,10 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum records, 1-30. Defaults to 30."
       },
       "state": {
         "type": "string",
-        "example": "all",
         "description": "Which incidents to keep. Defaults to `all`."
       }
     }

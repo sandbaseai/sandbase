@@ -29,12 +29,10 @@
     "properties": {
       "year": {
         "type": "number",
-        "example": 2000,
         "description": "Optional 4-digit year filter (e.g. 2026)."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum press releases to return (default 25, max 100)."
       },
       "query": {
@@ -43,7 +41,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based pagination offset (default 0)."
       }
     }

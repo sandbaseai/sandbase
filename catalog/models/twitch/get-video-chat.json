@@ -31,6 +31,7 @@
     "properties": {
       "video_id": {
         "type": "string",
+        "example": "2969406777",
         "description": "Numeric video (VOD) id, as in `www.twitch.tv/videos/<id>`. Pattern: ^[0-9]{1,20}$."
       },
       "offset_seconds": {

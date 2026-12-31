@@ -31,6 +31,7 @@
     "properties": {
       "item_id": {
         "type": "string",
+        "example": "100270865468",
         "description": "The JD.com product whose Q&A you want: the digit string or https://item.jd.com/<digits>.html without a query or fragment. A product that does not exist returns an empty result."
       },
       "page_token": {

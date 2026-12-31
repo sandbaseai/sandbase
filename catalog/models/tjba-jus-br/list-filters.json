@@ -33,7 +33,6 @@
       },
       "catalog": {
         "type": "string",
-        "example": "all",
         "description": "Which reference catalog to fetch (default all)."
       }
     }

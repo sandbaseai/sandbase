@@ -31,7 +31,6 @@
     "properties": {
       "year": {
         "type": "number",
-        "example": 1997,
         "description": "Florida Statutes edition year (default 2025)."
       },
       "section": {

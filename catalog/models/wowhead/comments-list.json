@@ -36,12 +36,10 @@
       },
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Limit."
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based offset; pass next_offset from the prior response."
       }
     }

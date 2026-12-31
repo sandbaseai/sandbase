@@ -31,12 +31,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Page."
       },
       "sort": {
         "type": "string",
-        "example": "newest",
         "description": "Sort."
       },
       "query": {
@@ -50,27 +48,22 @@
       },
       "status": {
         "type": "string",
-        "example": "all",
         "description": "Notice phase filter (editais only), as on the PNCP portal: receiving_proposals = open for bids, under_evaluation = bidding closed and under judgment, closed = concluded (encerradas), all = no filter."
       },
       "modality": {
         "type": "number",
-        "example": 10,
         "description": "PNCP modality code: 1 Leilão eletrônico, 2 Diálogo competitivo, 3 Concurso, 4 Concorrência eletrônica, 5 Concorrência presencial, 6 Pregão eletrônico, 7 Pregão presencial, 8 Dispensa, 9 Inexigibilidade, 10 Manifestação de interesse, 11 Pré-qualificação, 12 Credenciamento, 13 Leilão presencial, 14 Inaplicabilidade."
       },
       "page_size": {
         "type": "number",
-        "example": 20,
         "description": "Page size."
       },
       "document_type": {
         "type": "string",
-        "example": "edital",
         "description": "edital = tender notice, ata = price-registration minutes, contrato = signed contract."
       },
       "government_level": {
         "type": "string",
-        "example": "federal",
         "description": "Government level."
       }
     }

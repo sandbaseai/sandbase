@@ -32,12 +32,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page of 30 results. Default 1."
       },
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "Result order. relevance (default), most_recent (newest first), last_updated, top_rated, trending (last 7 days)."
       },
       "query": {

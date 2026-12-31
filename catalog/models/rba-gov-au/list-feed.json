@@ -29,12 +29,10 @@
     "properties": {
       "feed": {
         "type": "string",
-        "example": "media-releases",
         "description": "RBA RSS feed slug (default 'media-releases')."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum number of feed items to return (default 15)."
       }
     }

@@ -31,12 +31,10 @@
     "properties": {
       "type": {
         "type": "string",
-        "example": "user",
         "description": "Defaults to user."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Results per page; defaults to 10."
       },
       "query": {

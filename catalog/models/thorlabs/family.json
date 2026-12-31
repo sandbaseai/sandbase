@@ -38,7 +38,6 @@
       },
       "currency": {
         "type": "string",
-        "example": "USD",
         "description": "Price currency; the catalogue prices every part in these seven currencies."
       }
     }

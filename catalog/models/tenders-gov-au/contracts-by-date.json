@@ -42,7 +42,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 100,
         "description": "Maximum contract records to return in this call (the API page holds up to 100 releases)."
       },
       "cursor": {
@@ -51,7 +50,6 @@
       },
       "date_type": {
         "type": "string",
-        "example": "contractPublished",
         "description": "Which contract date the window applies to (the API's DateType path segment)."
       }
     }

@@ -31,7 +31,6 @@
     "properties": {
       "rows": {
         "type": "number",
-        "example": 10,
         "description": "Number of results (1-200, default 10)."
       },
       "query": {
@@ -41,7 +40,6 @@
       },
       "start": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based offset (default 0)."
       }
     }

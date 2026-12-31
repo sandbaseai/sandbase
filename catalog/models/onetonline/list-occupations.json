@@ -29,17 +29,14 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Page size (default 100)."
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based offset (next_offset of the previous page)."
       },
       "job_zone": {
         "type": "number",
-        "example": 5,
         "description": "Only occupations in this Job Zone (zones 1 and 2 are listed together by O*NET)."
       },
       "job_family": {

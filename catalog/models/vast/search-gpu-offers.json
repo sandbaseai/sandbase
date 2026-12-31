@@ -29,12 +29,10 @@
     "properties": {
       "sort": {
         "type": "string",
-        "example": "price_asc",
         "description": "Sort order (default 'price_asc')."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum number of offers to return (default 20, max 100)."
       },
       "gpu_name": {
@@ -43,27 +41,22 @@
       },
       "num_gpus": {
         "type": "number",
-        "example": 10,
         "description": "Optional exact number of GPUs per instance."
       },
       "offer_type": {
         "type": "string",
-        "example": "on-demand",
         "description": "Rental type: 'on-demand' (default) or 'bid' (interruptible)."
       },
       "verified_only": {
         "type": "boolean",
-        "example": false,
         "description": "Restrict to verified hosts only (default true)."
       },
       "min_gpu_ram_gb": {
         "type": "number",
-        "example": 10,
         "description": "Optional minimum VRAM per GPU in GB."
       },
       "max_price_per_hour": {
         "type": "number",
-        "example": 10,
         "description": "Optional maximum total hourly price in USD."
       }
     }

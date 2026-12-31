@@ -34,7 +34,6 @@
       },
       "height": {
         "type": "number",
-        "example": 10,
         "description": "Block height (0 = genesis). return `hash` or `height`, not both."
       }
     }

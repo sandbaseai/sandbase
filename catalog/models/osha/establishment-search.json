@@ -58,7 +58,6 @@
       },
       "status": {
         "type": "string",
-        "example": "open",
         "description": "Status."
       },
       "opened_to": {
@@ -67,7 +66,6 @@
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Default 25."
       },
       "opened_from": {
@@ -79,9 +77,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"accident\"]"
-        ],
         "description": "Keep only inspections of these DOL types (insp_type A to N). fatality_catastrophe (M) and accident (A) are the accident investigations; complaint (B) and referral (C) are unprogrammed; planned (H) is programmed. Default all types."
       }
     }

@@ -33,6 +33,7 @@
       },
       "horse_id": {
         "type": "string",
+        "example": "2012102013",
         "description": "10-digit JRA horse id, e.g. 2012102013. Pattern: ^[0-9]{10}$."
       }
     }

@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Page, from 1. With query Kaggle stops at page 500."
       },
       "sort": {
         "type": "string",
-        "example": "hot",
         "description": "hot (default), newest, recent_comments or votes. Pinned topics come first in any order. Not with query."
       },
       "query": {
@@ -47,7 +45,6 @@
       },
       "category": {
         "type": "string",
-        "example": "all",
         "description": "Part of the site, when none of the three above is given. With competition only writeups works, which keeps solution reports; hackathons refuse it, since Kaggle keeps theirs elsewhere. Not with query."
       },
       "benchmark": {

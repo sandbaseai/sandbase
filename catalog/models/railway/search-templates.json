@@ -33,22 +33,18 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum records, 1-200. Defaults to 25."
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Records to skip; pass the previous call's continuation. Defaults to 0."
       },
       "status": {
         "type": "string",
-        "example": "verified",
         "description": "Keep only `verified` or `unverified` templates (Railway's verified badge); `validated` is read as `verified`. Railway no longer posts validation health, so `degraded` and `unvalidated` are refused: pass `verified` instead."
       },
       "verified": {
         "type": "boolean",
-        "example": false,
         "description": "Keep only templates with (true) or without (false) Railway's verified badge."
       }
     }

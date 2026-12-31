@@ -38,12 +38,10 @@
       },
       "max_chars": {
         "type": "number",
-        "example": 500,
         "description": "Budget for section Markdown (default 100000); the abstract, figures, tables and metadata are always returned."
       },
       "include_references": {
         "type": "boolean",
-        "example": false,
         "description": "Also return the reference list (default false; reference_count is always returned)."
       }
     }

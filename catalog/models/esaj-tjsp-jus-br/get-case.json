@@ -33,7 +33,6 @@
       },
       "foro": {
         "type": "number",
-        "example": 10,
         "description": "processo.foro for a first-instance codigo (from search_cases foro_code). Optional: show.do answers without it."
       },
       "codigo": {
@@ -42,7 +41,6 @@
       },
       "instance": {
         "type": "string",
-        "example": "first",
         "description": "Which instance's record to read. Overridden by the application in url when url is given."
       },
       "case_number": {

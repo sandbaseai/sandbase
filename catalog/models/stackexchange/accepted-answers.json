@@ -39,17 +39,14 @@
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Pages above 25 need `key`: Stack Exchange serves deeper pages only with an application key (`access_denied` otherwise). Without one the last page reports partial coverage."
       },
       "site": {
         "type": "string",
-        "example": "stackoverflow",
         "description": "Stack Exchange site API parameter, e.g. stackoverflow, superuser, math, askubuntu, english, physics. Use `sites` to list them. Pattern: ^[a-z0-9]+(\\.[a-z0-9]+)*$."
       },
       "sort": {
         "type": "string",
-        "example": "votes",
         "description": "Sort."
       },
       "tagged": {
@@ -64,12 +61,10 @@
       },
       "pagesize": {
         "type": "number",
-        "example": 10,
         "description": "Pagesize."
       },
       "include_body": {
         "type": "boolean",
-        "example": false,
         "description": "Include body."
       }
     }

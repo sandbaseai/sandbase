@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 0,
         "description": "Page."
       },
       "court": {
         "type": "string",
-        "example": "supreme",
         "description": "Restrict to one court (the site's Source filter). Omit for all courts."
       },
       "title": {
@@ -43,17 +41,14 @@
       },
       "published": {
         "type": "boolean",
-        "example": false,
         "description": "true: published/citable list; false: unpublished/non-citable list."
       },
       "case_number": {
         "type": "string",
-        "example": "S126387",
         "description": "Case number filter, e.g. `S126387` or `A174838`."
       },
       "items_per_page": {
         "type": "number",
-        "example": 50,
         "description": "Items per page."
       }
     }

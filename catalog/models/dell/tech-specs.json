@@ -31,7 +31,6 @@
     "properties": {
       "locale": {
         "type": "string",
-        "example": "en-us",
         "description": "Storefront the offer id belongs to. Pattern: ^[a-z]{2}-[a-z]{2}$."
       },
       "offer_id": {

@@ -43,6 +43,7 @@
       },
       "location_id": {
         "type": "string",
+        "example": "1095776834684111",
         "description": "Location ID for location_posts: the id inside location on a post returned by another action."
       }
     }

@@ -38,7 +38,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 100,
         "description": "Comments per page (1-200, default 100)"
       },
       "cursor": {
@@ -47,7 +46,6 @@
       },
       "max_depth": {
         "type": "number",
-        "example": 10,
         "description": "Deepest reply level to include (1 = direct replies only). Default: unlimited."
       }
     }

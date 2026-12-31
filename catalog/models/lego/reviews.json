@@ -31,27 +31,22 @@
     "properties": {
       "sort": {
         "type": "string",
-        "example": "MOST_RELEVANT",
         "description": "Gateway ProductReviewSortOptions value. MOST_RELEVANT is the one the site itself uses; the others are passed through and rejected by the gateway if it does not know them."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Limit."
       },
       "locale": {
         "type": "string",
-        "example": "en-US",
         "description": "Storefront locale sent as the x-locale header (language-REGION, e.g. en-US, en-GB, de-DE, fr-CA). Selects currency, price, availability and the regional SKU. Verified live: en-US and en-GB. Pattern: ^[a-zA-Z]{2}-[a-zA-Z]{2}$."
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Offset."
       },
       "has_photos": {
         "type": "boolean",
-        "example": false,
         "description": "Only reviews with customer photos. The site returns no statistics in that mode."
       },
       "product_code": {

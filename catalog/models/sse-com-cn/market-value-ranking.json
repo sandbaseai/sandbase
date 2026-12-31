@@ -33,12 +33,10 @@
       },
       "board": {
         "type": "string",
-        "example": "main_board",
         "description": "LIST_BOARD 1 or 2."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Top N (1-100)."
       }
     }

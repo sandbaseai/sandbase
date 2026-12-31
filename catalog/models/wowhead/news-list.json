@@ -29,17 +29,14 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page number. A page past `total_pages` is `not_found`."
       },
       "type": {
         "type": "number",
-        "example": 10,
         "description": "News type id filter (24 = Forever, 1 = Live, 2 = PTR, 3 = Beta, 8 = Classic, 23 = Seasonal, 10 = TBC, 17 = Wrath, 21 = Cata, 22 = Mists, 20 = WoW, 6 = Diablo, 16 = Diablo IV, ...)."
       },
       "branch": {
         "type": "string",
-        "example": "ptr",
         "description": "Game branch path prefix. Omit for the retail (live) site."
       }
     }

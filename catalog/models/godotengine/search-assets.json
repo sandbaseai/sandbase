@@ -29,7 +29,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Page."
       },
       "sort": {
@@ -50,7 +49,6 @@
       },
       "max_results": {
         "type": "number",
-        "example": 10,
         "description": "Max results."
       },
       "godot_version": {

@@ -29,12 +29,10 @@
     "properties": {
       "q": {
         "type": "string",
-        "example": "budget_tokens",
         "description": "Case-insensitive text an item must contain, e.g. `budget_tokens`."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Entries per page (default 10)."
       },
       "since": {
@@ -43,7 +41,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Matched entries to skip."
       }
     }

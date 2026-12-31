@@ -31,7 +31,6 @@
     "properties": {
       "year": {
         "type": "number",
-        "example": 2016,
         "description": "Even state election year, 2016 to 2026. Defaults to 2026."
       },
       "office": {

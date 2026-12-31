@@ -31,7 +31,6 @@
     "properties": {
       "locale": {
         "type": "string",
-        "example": "en-us",
         "description": "Pricing locale; en-us (USD) and en-gb (GBP) verified. Pattern: ^[a-z]{2,3}-[a-z]{2}$."
       },
       "product": {
@@ -45,7 +44,6 @@
       },
       "pricing_type": {
         "type": "string",
-        "example": "OOW",
         "description": "OOW = out-of-warranty price, AC+ = AppleCare+ service fee."
       }
     }

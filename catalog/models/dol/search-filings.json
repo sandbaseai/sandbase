@@ -35,7 +35,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 50,
         "description": "Records per page."
       },
       "state": {
@@ -48,17 +47,14 @@
       },
       "program": {
         "type": "string",
-        "example": "lca",
         "description": "lca: H-1B, H-1B1 and E-3 labor condition applications. perm: permanent labor certifications. pw: prevailing wage determinations."
       },
       "quarter": {
         "type": "number",
-        "example": 4,
         "description": "Fiscal quarter of the file. Default: the newest for the fiscal year."
       },
       "variant": {
         "type": "string",
-        "example": "new_form",
         "description": "Layout variant where OFLC published two files for one period."
       },
       "employer": {
@@ -72,7 +68,6 @@
       },
       "fiscal_year": {
         "type": "number",
-        "example": 2020,
         "description": "Federal fiscal year (October to September). Default: the newest published."
       }
     }

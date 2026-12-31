@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Starts at 1. A page past the end is an error."
       },
       "year_to": {
         "type": "number",
-        "example": 10,
         "description": "Keep units whose dates begin by this year."
       },
       "fonds_id": {
@@ -44,17 +42,14 @@
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Rows per page, default 50."
       },
       "series_id": {
         "type": "number",
-        "example": 10,
         "description": "From fonds."
       },
       "year_from": {
         "type": "number",
-        "example": 10,
         "description": "Keep units whose dates reach this year or later."
       },
       "title_contains": {

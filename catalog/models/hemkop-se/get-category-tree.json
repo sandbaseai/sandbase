@@ -29,7 +29,6 @@
     "properties": {
       "max_depth": {
         "type": "number",
-        "example": 3,
         "description": "How many levels to include; default 1 (top-level departments only). 3 returns the whole tree (several hundred rows)."
       }
     }

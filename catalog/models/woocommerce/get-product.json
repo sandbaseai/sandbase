@@ -29,7 +29,6 @@
     "properties": {
       "id": {
         "type": "number",
-        "example": 10,
         "description": "Product (or variation) id."
       },
       "sku": {

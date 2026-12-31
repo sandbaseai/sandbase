@@ -36,7 +36,6 @@
       },
       "max_ranges": {
         "type": "number",
-        "example": 10,
         "description": "Maximum CIDR IP ranges to return (default 50)."
       }
     }

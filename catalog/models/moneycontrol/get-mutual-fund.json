@@ -36,7 +36,6 @@
       },
       "max_holdings": {
         "type": "number",
-        "example": 25,
         "description": "Top holdings to return; 0 skips the portfolio call."
       }
     }

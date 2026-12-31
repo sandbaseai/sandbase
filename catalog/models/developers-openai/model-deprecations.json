@@ -29,12 +29,10 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum rows (default 100)."
       },
       "status": {
         "type": "string",
-        "example": "all",
         "description": "Default all."
       },
       "model_param": {

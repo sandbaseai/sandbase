@@ -36,12 +36,10 @@
       },
       "locale": {
         "type": "string",
-        "example": "en",
         "description": "Locale."
       },
       "room_type": {
         "type": "string",
-        "example": "ALL",
         "description": "Room type."
       }
     }

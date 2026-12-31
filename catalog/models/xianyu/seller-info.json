@@ -31,6 +31,7 @@
     "properties": {
       "seller_id": {
         "type": "string",
+        "example": "3575855987",
         "description": "The Xianyu seller: a numeric seller ID (the seller_id returned by item_detail and seller_items) or a seller profile link https://www.goofish.com/personal?userId=<digits>. Other forms return 422; a seller that does not exist returns an empty result."
       }
     }

@@ -33,12 +33,10 @@
       },
       "temporal": {
         "type": "string",
-        "example": "daily",
         "description": "Temporal."
       },
       "community": {
         "type": "string",
-        "example": "AG",
         "description": "POWER user community: AG agroclimatology (default; the units the other functions use), RE renewable energy, SB sustainable buildings."
       }
     }

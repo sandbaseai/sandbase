@@ -37,12 +37,10 @@
       },
       "qtd": {
         "type": "number",
-        "example": 10,
         "description": "Items per page (default 10)."
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Page."
       },
       "produto": {

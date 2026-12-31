@@ -29,12 +29,10 @@
     "properties": {
       "sexo": {
         "type": "string",
-        "example": "F",
         "description": "Sexo."
       },
       "decada": {
         "type": "number",
-        "example": 1930,
         "description": "Birth decade start year, a multiple of 10 (1930..2000)."
       },
       "localidade": {

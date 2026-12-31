@@ -32,7 +32,6 @@
     "properties": {
       "sort": {
         "type": "string",
-        "example": "best_match",
         "description": "Sort order as OfferUp names it: best_match, -posted (newest first), distance (closest first), price (low to high), -price (high to low)."
       },
       "query": {
@@ -50,9 +49,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"NEW\"]"
-        ],
         "description": "Condition filter values as OfferUp's condition filter names them (BROKEN is shown as `For parts`)."
       },
       "longitude": {
@@ -62,12 +58,10 @@
       },
       "price_max": {
         "type": "number",
-        "example": 10,
         "description": "Maximum price in whole US dollars."
       },
       "price_min": {
         "type": "number",
-        "example": 10,
         "description": "Minimum price in whole US dollars."
       },
       "category_id": {
@@ -80,7 +74,6 @@
       },
       "radius_miles": {
         "type": "number",
-        "example": 30,
         "description": "Search radius in miles; the values OfferUp's distance filter offers. 50 is OfferUp's maximum."
       }
     }

@@ -29,17 +29,14 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Maximum number of soil map units to return."
       },
       "latitude": {
         "type": "number",
-        "example": 10,
         "description": "WGS84 latitude in decimal degrees (must be paired with longitude)."
       },
       "longitude": {
         "type": "number",
-        "example": 10,
         "description": "WGS84 longitude in decimal degrees (must be paired with latitude)."
       },
       "areasymbol": {

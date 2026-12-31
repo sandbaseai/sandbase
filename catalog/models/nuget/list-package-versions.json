@@ -38,7 +38,6 @@
       },
       "include_prerelease": {
         "type": "boolean",
-        "example": false,
         "description": "Include prerelease versions. Defaults to true."
       }
     }

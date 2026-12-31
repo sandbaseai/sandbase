@@ -29,12 +29,10 @@
     "properties": {
       "year": {
         "type": "number",
-        "example": 2003,
         "description": "Year to list (default 2026 for ordinary_law/decree; optional filter for complementary_law/provisional_measure)."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum number of acts to return (default 25)."
       },
       "query": {
@@ -43,7 +41,6 @@
       },
       "act_type": {
         "type": "string",
-        "example": "ordinary_law",
         "description": "Legislative act category (default 'ordinary_law')."
       }
     }

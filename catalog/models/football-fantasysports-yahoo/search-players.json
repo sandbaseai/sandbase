@@ -31,7 +31,6 @@
     "properties": {
       "count": {
         "type": "number",
-        "example": 25,
         "description": "Maximum results returned (the API answers with every match; extra rows are dropped)."
       },
       "query": {

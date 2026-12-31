@@ -29,12 +29,10 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum agency codes to return (default 25)."
       },
       "status": {
         "type": "string",
-        "example": "pending",
         "description": "Feed to summarize: pending (default) or completed_30d."
       }
     }

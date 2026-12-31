@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Page."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Limit."
       },
       "query": {

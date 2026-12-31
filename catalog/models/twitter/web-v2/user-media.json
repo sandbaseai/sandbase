@@ -33,7 +33,6 @@
       "rest_id": {
         "type": "string",
         "title": "Rest Id",
-        "example": "44196397",
         "description": "User rest ID"
       },
       "screen_name": {

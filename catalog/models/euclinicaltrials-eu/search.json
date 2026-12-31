@@ -29,7 +29,6 @@
     "properties": {
       "sort": {
         "type": "string",
-        "example": "newest_decision",
         "description": "Order by authorisation decision date. CTIS serves the first 10,000 trials of either order."
       },
       "phase": {
@@ -37,9 +36,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"PHASE1\"]"
-        ],
         "description": "Any of these phases; integrated phases match both (PHASE2 matches Phase I/II, Phase II and Phase II/III)."
       },
       "query": {
@@ -51,9 +47,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"UNDER_EVALUATION\"]"
-        ],
         "description": "Overall trial status is any of these. Recruiting trials are AUTHORISED_RECRUITING (authorised, recruitment not started) and ONGOING_RECRUITING."
       },
       "product": {
@@ -70,7 +63,6 @@
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Trials per page."
       },
       "decided_to": {
@@ -87,7 +79,6 @@
       },
       "has_results": {
         "type": "boolean",
-        "example": false,
         "description": "true keeps trials with results submitted to CTIS, false keeps the rest."
       },
       "decided_from": {
@@ -96,7 +87,6 @@
       },
       "rare_disease": {
         "type": "boolean",
-        "example": false,
         "description": "true keeps trials on a rare disease, false keeps the rest."
       },
       "started_from": {
@@ -108,14 +98,10 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"AT\"]"
-        ],
         "description": "Trials in any of these EU/EEA countries (ISO 3166-1 alpha-2)."
       },
       "orphan_designation": {
         "type": "boolean",
-        "example": false,
         "description": "true keeps trials of a product with an EU orphan designation."
       }
     }

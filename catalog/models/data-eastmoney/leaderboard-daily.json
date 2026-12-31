@@ -31,16 +31,15 @@
     "properties": {
       "date": {
         "type": "string",
+        "example": "2026-09-24",
         "description": "Trading day, YYYY-MM-DD (China trading calendar). Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page number (datacenter pageNumber)."
       },
       "order": {
         "type": "string",
-        "example": "asc",
         "description": "Order."
       },
       "date_to": {
@@ -49,12 +48,10 @@
       },
       "sort_by": {
         "type": "string",
-        "example": "SECURITY_CODE",
         "description": "Datacenter column to sort by."
       },
       "page_size": {
         "type": "number",
-        "example": 50,
         "description": "Rows per page (datacenter pageSize), 1-500."
       }
     }

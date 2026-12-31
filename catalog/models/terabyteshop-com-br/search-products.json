@@ -31,12 +31,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page; pass next_page from the previous result."
       },
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Products per page (1-50; the API accepts up to 200 but outputs are kept small)."
       },
       "query": {

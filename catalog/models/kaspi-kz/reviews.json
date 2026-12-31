@@ -35,27 +35,22 @@
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "0-based page; defaults to 0."
       },
       "sort": {
         "type": "string",
-        "example": "DATE",
         "description": "Defaults to POPULARITY."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Reviews per page; defaults to 10."
       },
       "filter": {
         "type": "string",
-        "example": "COMMENT",
         "description": "Defaults to COMMENT."
       },
       "with_summary": {
         "type": "boolean",
-        "example": false,
         "description": "Include the rating summary and group counts (default true)."
       }
     }

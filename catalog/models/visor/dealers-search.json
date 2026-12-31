@@ -37,12 +37,10 @@
       },
       "type": {
         "type": "string",
-        "example": "franchise",
         "description": "Dealer type."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Page size. Defaults to 50; maximum 100."
       },
       "state": {
@@ -51,7 +49,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based page offset. Defaults to 0."
       },
       "country": {

@@ -31,6 +31,7 @@
     "properties": {
       "seller_id": {
         "type": "string",
+        "example": "428519868712155904",
         "description": "A numeric seller ID (the seller_id returned by item_detail and seller_items), or a seller profile link with userUid=. Other forms are rejected before any charge."
       }
     }

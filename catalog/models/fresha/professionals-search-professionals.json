@@ -52,7 +52,6 @@
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Professionals per page, 1-20 (default 20)."
       }
     }

@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Recalls per page."
       },
       "title": {

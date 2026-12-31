@@ -31,12 +31,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Starts at 1. A page past the end is an error. The site can repeat a row on two pages and leave another out, less often with a larger page_size."
       },
       "sort": {
         "type": "string",
-        "example": "default",
         "description": "default is the site's relevance order."
       },
       "query": {
@@ -49,34 +47,26 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"public_domain\"]"
-        ],
         "description": "Keep these copyright labels; results match any. Records with public_domain or held_by_archive may be reused. Records with archive_holds_no_rights or restricted may not be copied, changed or passed on. Most records carry no label and are then left out."
       },
       "year_to": {
         "type": "number",
-        "example": 10,
         "description": "Keep records whose dates begin by this year."
       },
       "material": {
         "type": "string",
-        "example": "files",
         "description": "Keep one kind of material. civil_registers returns entries of the civil register index."
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Rows per page, default 50."
       },
       "year_from": {
         "type": "number",
-        "example": 10,
         "description": "Keep records whose dates reach this year or later."
       },
       "with_scans": {
         "type": "boolean",
-        "example": false,
         "description": "true keeps only records with scans online."
       },
       "archive_ids": {

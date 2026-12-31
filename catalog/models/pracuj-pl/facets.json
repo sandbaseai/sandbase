@@ -40,19 +40,14 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"categories\"]"
-        ],
         "description": "Dimensions to count by."
       },
       "radius_km": {
         "type": "number",
-        "example": 0,
         "description": "Radius km."
       },
       "subservice": {
         "type": "string",
-        "example": "all",
         "description": "Subservice."
       }
     }

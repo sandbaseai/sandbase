@@ -53,7 +53,6 @@
       },
       "per_page": {
         "type": "number",
-        "example": 10,
         "description": "Rows per page (the site's RecordsPerPage choices)."
       },
       "last_name": {
@@ -70,7 +69,6 @@
       },
       "exact_prefix": {
         "type": "boolean",
-        "example": false,
         "description": "The site's 'Search Names Beginning with Exactly What You Typed' checkbox (SearchPartName=True). In the recorded samples it did not change the result set."
       },
       "license_type": {
@@ -84,7 +82,6 @@
       },
       "include_historic": {
         "type": "boolean",
-        "example": false,
         "description": "SearchHistoric=Y: also return licenses that are no longer current."
       }
     }

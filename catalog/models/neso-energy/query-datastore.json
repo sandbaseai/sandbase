@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum rows to return (default 25, max 500)."
       },
       "query": {
@@ -40,7 +39,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based pagination offset (default 0)."
       },
       "resource_id": {

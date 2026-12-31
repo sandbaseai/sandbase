@@ -37,7 +37,6 @@
       },
       "idiom": {
         "type": "string",
-        "example": "es",
         "description": "Language variant requested from the CMS; `es` is the only one the site posts for most agencies."
       },
       "agency": {

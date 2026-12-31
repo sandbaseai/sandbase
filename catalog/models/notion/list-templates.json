@@ -29,7 +29,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page of a category. Defaults to 1."
       },
       "locale": {

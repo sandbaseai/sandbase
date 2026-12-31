@@ -31,12 +31,10 @@
     "properties": {
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "Defaults to relevance. favorited puts the most favorited first."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Items per page; defaults to 30."
       },
       "query": {

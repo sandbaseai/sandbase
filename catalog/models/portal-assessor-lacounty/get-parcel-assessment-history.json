@@ -35,7 +35,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum rows to return, most recent first (1-500). Default: all rows."
       }
     }

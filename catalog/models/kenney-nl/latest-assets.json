@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Return only the first N feed items (newest first). Omit for the whole feed."
       }
     }

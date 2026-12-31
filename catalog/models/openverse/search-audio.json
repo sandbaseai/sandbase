@@ -33,7 +33,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Results per page; default 10. Anonymous access allows at most 20."
       },
       "query": {
@@ -46,9 +45,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"shortest\"]"
-        ],
         "description": "Keep only these lengths: shortest (under 30 s), short (30 s to 2 min), medium (2 to 10 min), long (over 10 min)."
       },
       "source": {
@@ -56,9 +52,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Keep only these collections (names from list_sources): freesound for sound effects and samples, jamendo for music, wikimedia_audio for Wikimedia Commons."
       },
       "license": {
@@ -66,9 +59,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"by\"]"
-        ],
         "description": "Keep only these licences."
       },
       "category": {
@@ -76,9 +66,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"audiobook\"]"
-        ],
         "description": "Keep only these categories. Mostly set on Jamendo music; most Freesound sound effects are uncategorised, so prefer source: freesound for sound effects."
       },
       "extension": {
@@ -86,9 +73,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Keep only these file types, e.g. wav, mp3, flac, ogg (matches the original or the preview)."
       },
       "continuation": {
@@ -97,12 +81,10 @@
       },
       "commercial_use": {
         "type": "boolean",
-        "example": false,
         "description": "true keeps only licences that allow commercial use (drops every NC licence). false applies no filter."
       },
       "modification_allowed": {
         "type": "boolean",
-        "example": false,
         "description": "true keeps only licences that allow remixing (drops ND licences). false applies no filter."
       }
     }

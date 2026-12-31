@@ -40,17 +40,14 @@
       },
       "sort": {
         "type": "string",
-        "example": "desc",
         "description": "desc (newest first, default) or asc (oldest first)."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum observations to return. Defaults to 100; maximum 200."
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based offset into the filtered timeline. Defaults to 0."
       },
       "source_class": {

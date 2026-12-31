@@ -31,12 +31,10 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Sections per page (default 50, max 250)."
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based result offset (default 0)."
       },
       "chapter": {

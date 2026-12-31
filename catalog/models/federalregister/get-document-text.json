@@ -31,12 +31,10 @@
     "properties": {
       "format": {
         "type": "string",
-        "example": "text",
         "description": "`text` (default): plain text; `html`: the body HTML fragment; `xml`: GPO Federal Register XML."
       },
       "max_chars": {
         "type": "number",
-        "example": 1000,
         "description": "Truncate the returned content to this many characters (default 20000)."
       },
       "document_number": {

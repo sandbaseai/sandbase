@@ -33,6 +33,7 @@
     "properties": {
       "to": {
         "type": "string",
+        "example": "2027-06-20",
         "description": "Last day of the window (inclusive), at most 62 days after from. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
       },
       "rid": {
@@ -42,21 +43,19 @@
       },
       "from": {
         "type": "string",
+        "example": "2027-06-14",
         "description": "First day of the window, YYYY-MM-DD. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
       },
       "adults": {
         "type": "number",
-        "example": 1,
         "description": "Adults."
       },
       "locale": {
         "type": "string",
-        "example": "en",
         "description": "Locale."
       },
       "country_market": {
         "type": "string",
-        "example": "united-states-of-america",
         "description": "Pattern: ^[a-z0-9-]+$."
       }
     }

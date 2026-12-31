@@ -29,7 +29,6 @@
     "properties": {
       "realm_id": {
         "type": "number",
-        "example": 1,
         "description": "Site realm: 1 IronPlanet (default), 21 TruckPlanet, 22 GovPlanet, 3 Europe, 2 Australia, 23 GovPlanet EU, 71 SalvageSale."
       }
     }

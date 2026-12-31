@@ -31,11 +31,11 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 500,
         "description": "Records per page (RePORTER maximum 500)."
       },
       "since": {
         "type": "string",
+        "example": "2026-10-01",
         "description": "First date_added day, inclusive (YYYY-MM-DD, 2011-01-01 or later). Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
       },
       "until": {
@@ -44,7 +44,6 @@
       },
       "fiscal_year": {
         "type": "number",
-        "example": 1985,
         "description": "Federal fiscal year of the award records (October to September), e.g. 2025."
       },
       "continuation": {

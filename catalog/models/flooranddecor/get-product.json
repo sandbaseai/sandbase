@@ -35,6 +35,7 @@
       },
       "product_id": {
         "type": "string",
+        "example": "100944073",
         "description": "Floor & Decor product id: the numeric SKU at the end of a product URL (e.g. 100944073) or an alphanumeric collection id (e.g. VENATO101). Pattern: ^[A-Za-z0-9_-]{3,40}$."
       }
     }

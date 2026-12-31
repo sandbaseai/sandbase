@@ -29,7 +29,6 @@
     "properties": {
       "case_id": {
         "type": "number",
-        "example": 10,
         "description": "Case id from a search record, e.g. 204130."
       },
       "case_number": {

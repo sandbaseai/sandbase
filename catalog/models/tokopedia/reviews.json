@@ -39,6 +39,7 @@
       },
       "product_id": {
         "type": "string",
+        "example": "100520424370",
         "description": "A product number such as 100520424370, the id on product rows."
       }
     }

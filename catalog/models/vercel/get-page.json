@@ -38,17 +38,14 @@
       },
       "section": {
         "type": "string",
-        "example": "Handle a request",
         "description": "Heading text or anchor of the section to return, e.g. `Handle a request` or `handle-a-request`."
       },
       "max_chars": {
         "type": "number",
-        "example": 200,
         "description": "Cut `content` to this many characters. The whole page or section is returned when omitted."
       },
       "include_tables": {
         "type": "boolean",
-        "example": false,
         "description": "Also return every Markdown table in the returned scope as structured rows (`tables`). Defaults to false."
       }
     }

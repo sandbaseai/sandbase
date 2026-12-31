@@ -34,17 +34,14 @@
       },
       "kind": {
         "type": "string",
-        "example": "auto",
         "description": "How to read compound; auto guesses from its shape. Set smiles for short SMILES that read as formulas or names (\"CO\")."
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Targets per page."
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Targets to skip, from next_offset."
       },
       "compound": {

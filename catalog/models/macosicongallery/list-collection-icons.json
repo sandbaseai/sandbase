@@ -33,7 +33,6 @@
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Page number; use next_page from the previous call."
       },
       "slug": {

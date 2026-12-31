@@ -50,7 +50,6 @@
       },
       "radius_m": {
         "type": "number",
-        "example": 10,
         "description": "Search radius in meters, 1 to 2000. Default 500."
       },
       "longitude": {
@@ -60,12 +59,10 @@
       },
       "open_only": {
         "type": "boolean",
-        "example": false,
         "description": "Drop places marked permanently or temporarily closed. Default false."
       },
       "min_confidence": {
         "type": "number",
-        "example": 1,
         "description": "Drop places whose confidence is below this (0 to 1). 0.7 keeps mostly verified places."
       }
     }

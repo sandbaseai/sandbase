@@ -33,12 +33,10 @@
       },
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "Sort."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Limit."
       },
       "query": {
@@ -52,7 +50,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Zero-based offset; pass `next_offset` from the previous page."
       },
       "dataset_id": {
@@ -65,7 +62,6 @@
       },
       "content_type": {
         "type": "string",
-        "example": "timeseries",
         "description": "Restrict to one content type (the index's own type names)."
       }
     }

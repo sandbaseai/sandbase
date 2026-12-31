@@ -42,9 +42,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Return only these campsite ids."
       },
       "campground_id": {

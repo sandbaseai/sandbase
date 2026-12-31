@@ -31,12 +31,10 @@
     "properties": {
       "type": {
         "type": "string",
-        "example": "item",
         "description": "`item` (default) or `property`."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Results per page, 1-50 (default 10)."
       },
       "query": {
@@ -46,7 +44,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based offset of the first result: the `next_offset` of the previous page (default 0)."
       },
       "language": {

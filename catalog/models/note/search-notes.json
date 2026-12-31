@@ -31,7 +31,6 @@
     "properties": {
       "size": {
         "type": "number",
-        "example": 10,
         "description": "Size."
       },
       "query": {
@@ -41,7 +40,6 @@
       },
       "start": {
         "type": "number",
-        "example": 0,
         "description": "Start."
       },
       "continuation": {

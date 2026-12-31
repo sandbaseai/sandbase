@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Page."
       },
       "limit": {
         "type": "number",
-        "example": 30,
         "description": "Rows per page; the site offers 30, 50 or 100."
       },
       "query": {

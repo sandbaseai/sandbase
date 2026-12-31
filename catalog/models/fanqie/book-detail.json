@@ -31,6 +31,7 @@
     "properties": {
       "book_id": {
         "type": "string",
+        "example": "7654593151348247614",
         "description": "Novel number, such as 7654593151348247614, or the novel's fanqienovel.com link."
       }
     }

@@ -29,17 +29,14 @@
     "properties": {
       "q": {
         "type": "string",
-        "example": "incident report",
         "description": "Text to match in the title, slug or description, e.g. `incident report`."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum records, 1-300. Defaults to 50."
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Records to skip; pass the previous call's continuation. Defaults to 0."
       },
       "category": {

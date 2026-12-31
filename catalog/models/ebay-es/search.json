@@ -31,12 +31,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Results page, 1-based"
       },
       "sort": {
         "type": "string",
-        "example": "best_match",
         "description": "Sort order"
       },
       "query": {
@@ -46,12 +44,10 @@
       },
       "condition": {
         "type": "string",
-        "example": "new",
         "description": "Condition."
       },
       "buying_format": {
         "type": "string",
-        "example": "buy_it_now",
         "description": "Buying format."
       }
     }

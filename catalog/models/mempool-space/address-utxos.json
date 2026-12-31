@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 100,
         "description": "Rows to return (1..500, default 100)."
       },
       "address_param": {

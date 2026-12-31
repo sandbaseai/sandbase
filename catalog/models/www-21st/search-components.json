@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Maximum number of components to return (1-60)."
       },
       "query": {

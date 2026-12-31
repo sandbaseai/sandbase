@@ -33,12 +33,10 @@
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Result page, 15 listings per page."
       },
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "Order of results; Funda's default is relevance."
       },
       "areas": {
@@ -53,12 +51,10 @@
       },
       "price_max": {
         "type": "number",
-        "example": 10,
         "description": "Highest asking price in EUR (rent: per month)."
       },
       "price_min": {
         "type": "number",
-        "example": 10,
         "description": "Lowest asking price in EUR (rent: per month)."
       },
       "object_type": {
@@ -66,9 +62,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"house\"]"
-        ],
         "description": "Limit to houses and/or apartments."
       },
       "availability": {
@@ -76,29 +69,22 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"available\"]"
-        ],
         "description": "available, negotiations (under bid or option) and/or unavailable (sold or rented). Funda's default is available and negotiations."
       },
       "bedrooms_min": {
         "type": "number",
-        "example": 10,
         "description": "Bedrooms min."
       },
       "offering_type": {
         "type": "string",
-        "example": "buy",
         "description": "Homes for sale (buy, the default) or for rent."
       },
       "floor_area_min": {
         "type": "number",
-        "example": 10,
         "description": "Smallest living area in m²."
       },
       "published_within_days": {
         "type": "number",
-        "example": 1,
         "description": "Only listings published in the last 1, 3, 5, 10 or 30 days."
       }
     }

@@ -29,12 +29,10 @@
     "properties": {
       "q": {
         "type": "string",
-        "example": "flash› or ",
         "description": "Substring of the model id or description, e.g. `flash› or `speech recognition›."
       },
       "include_deprecated": {
         "type": "boolean",
-        "example": false,
         "description": "Include deprecated models (default true)."
       }
     }

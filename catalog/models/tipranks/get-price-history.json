@@ -33,7 +33,6 @@
       },
       "days": {
         "type": "number",
-        "example": 10,
         "description": "Calendar days back from today (default 30)."
       },
       "ticker": {

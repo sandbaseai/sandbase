@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum items to return (default 20, max 50)."
       },
       "query": {
@@ -38,7 +37,6 @@
       },
       "section": {
         "type": "string",
-        "example": "presidential-actions",
         "description": "White House RSS section to list (defaults to presidential-actions)."
       }
     }

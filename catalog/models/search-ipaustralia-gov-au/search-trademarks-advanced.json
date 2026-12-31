@@ -33,17 +33,14 @@
       },
       "kind": {
         "type": "string",
-        "example": "WORD",
         "description": "Kind of mark (kind=)."
       },
       "page": {
         "type": "number",
-        "example": 0,
         "description": "0-based page (the site's p= parameter); 100 marks per page."
       },
       "sort": {
         "type": "string",
-        "example": "ID",
         "description": "Sort field exactly as the site's sortBy= value: ID (trade mark number), STATUS_PRIORITY,ID (status), TEXT_DESCRIPTION_EXACT,ID (words), PRIORITY_DATE,ID, RENEWAL_DUE_DATE,ID, IR_INDICATOR,ID (international registration). Omit for the site's default order."
       },
       "party": {
@@ -55,14 +52,10 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Up to four single words (wv[i]/wt[i]). The register indexes word constituents one word at a time ('Say Hello' is indexed as SAY and HELLO), so a multi-word value such as a business name is split into one term per word, AND-combined; at most four words in total across all terms (invalid_input beyond that). For a free-text phrase use search_trademarks."
       },
       "status": {
         "type": "string",
-        "example": "PENDING_REGISTERED_REFUSED",
         "description": "Status group (status=)."
       },
       "classes": {
@@ -92,7 +85,6 @@
       },
       "mark_type": {
         "type": "string",
-        "example": "CERTIFICATION",
         "description": "Special mark type (type=): certification, collective or defensive marks."
       },
       "owner_acn": {
@@ -101,12 +93,10 @@
       },
       "class_mode": {
         "type": "string",
-        "example": "A",
         "description": "Class matching (ct=): A = associated classes, current (site default); S = single class only; P = associated classes, pre-2012 scheme."
       },
       "descending": {
         "type": "boolean",
-        "example": false,
         "description": "Sort descending (the site's '-' prefix on sortBy)."
       },
       "image_terms": {
@@ -114,9 +104,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Up to four image-description terms (iv[i]/it[i]), e.g. 'koala'."
       },
       "search_record": {
@@ -125,12 +112,10 @@
       },
       "image_operator": {
         "type": "string",
-        "example": "AND",
         "description": "How several image terms combine (ieOp[i] and irOp)."
       },
       "words_operator": {
         "type": "string",
-        "example": "AND",
         "description": "How several word terms combine (weOp[i] and wrOp)."
       },
       "endorsement_text": {

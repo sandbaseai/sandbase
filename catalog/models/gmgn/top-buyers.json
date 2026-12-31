@@ -31,7 +31,6 @@
     "properties": {
       "chain": {
         "type": "string",
-        "example": "sol",
         "description": "Chain slug as gmgn.ai uses it in its URLs (sol, eth, base, bsc, tron, monad). Default sol."
       },
       "address_param": {

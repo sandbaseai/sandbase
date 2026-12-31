@@ -31,22 +31,18 @@
     "properties": {
       "size": {
         "type": "number",
-        "example": 20,
         "description": "Sites per page (1-100)."
       },
       "start": {
         "type": "number",
-        "example": 0,
         "description": "Offset; use `next_start` from the previous page."
       },
       "end_date": {
         "type": "string",
-        "example": "start_date",
         "description": "Departure date YYYY-MM-DD, after `start_date`. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
       },
       "start_date": {
         "type": "string",
-        "example": "end_date",
         "description": "Arrival date YYYY-MM-DD; with `end_date`, adds per-site availability for the stay. Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
       },
       "campground_id": {

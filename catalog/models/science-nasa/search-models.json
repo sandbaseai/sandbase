@@ -33,32 +33,26 @@
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Result page, from 1. Default 1."
       },
       "sort": {
         "type": "string",
-        "example": "title",
         "description": "title (A-Z) or newest (most recently published first). Default title when browsing, the site relevance order when q is set."
       },
       "format": {
         "type": "string",
-        "example": "3ds",
         "description": "File format tag."
       },
       "category": {
         "type": "string",
-        "example": "model",
         "description": "model (3D model), printable (3D printable) or image (image or texture)."
       },
       "per_page": {
         "type": "number",
-        "example": 10,
         "description": "Results per page, 1-50. Default 20."
       },
       "collection": {
         "type": "string",
-        "example": "lunar",
         "description": "Catalog collection."
       }
     }

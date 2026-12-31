@@ -31,12 +31,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Result page, 25 per page (default 1); the next page number is the continuation cursor."
       },
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "'relevance' (default) or 'date' (newest first)."
       },
       "query": {
@@ -50,7 +48,6 @@
       },
       "language": {
         "type": "string",
-        "example": "en",
         "description": "Page language: 'en' (default) or 'fr'. Every judgment is published in both official languages."
       },
       "date_from": {

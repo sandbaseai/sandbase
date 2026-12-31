@@ -31,17 +31,14 @@
     "properties": {
       "sort": {
         "type": "string",
-        "example": "desc",
         "description": "Order by nutrient amount."
       },
       "limit": {
         "type": "number",
-        "example": 50,
         "description": "Limit."
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Offset."
       },
       "nutrient_id": {
@@ -51,12 +48,10 @@
       },
       "food_group_id": {
         "type": "number",
-        "example": 0,
         "description": "CNF food group id from `list_food_groups`; 0 (default) searches all food groups."
       },
       "include_trace": {
         "type": "boolean",
-        "example": false,
         "description": "Also list foods whose recorded amount is zero (by default only foods with a positive amount are listed)."
       }
     }

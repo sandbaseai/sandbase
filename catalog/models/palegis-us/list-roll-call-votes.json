@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum roll call votes to return (default 25)."
       },
       "query": {
@@ -38,7 +37,6 @@
       },
       "chamber": {
         "type": "string",
-        "example": "house",
         "description": "Legislative chamber ('house' or 'senate', default 'house')."
       }
     }

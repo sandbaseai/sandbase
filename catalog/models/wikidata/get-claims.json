@@ -45,7 +45,6 @@
       },
       "include_labels": {
         "type": "boolean",
-        "example": false,
         "description": "Resolve labels for every property and entity value the statements reference (statement properties, item values, qualifier properties and values) with extra batched `wbgetentities` calls (default true). Set false to save requests on very large statement sets."
       }
     }

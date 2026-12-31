@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 50,
         "description": "Maximum notices to return (1-200)."
       },
       "query": {

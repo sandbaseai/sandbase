@@ -44,12 +44,10 @@
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page number, 9 cards per page. Use `next_page` from the previous output."
       },
       "order": {
         "type": "string",
-        "example": "DESC",
         "description": "Publication order; DESC is newest first."
       },
       "agency": {

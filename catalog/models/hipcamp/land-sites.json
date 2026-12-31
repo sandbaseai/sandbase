@@ -31,12 +31,10 @@
     "properties": {
       "pets": {
         "type": "number",
-        "example": 0,
         "description": "Pets."
       },
       "adults": {
         "type": "number",
-        "example": 1,
         "description": "Adults."
       },
       "arrive": {
@@ -49,7 +47,6 @@
       },
       "children": {
         "type": "number",
-        "example": 0,
         "description": "Children."
       },
       "masked_id": {
@@ -59,7 +56,6 @@
       },
       "include_unmatched": {
         "type": "boolean",
-        "example": false,
         "description": "Also return sites that do not match the party or dates (is_exact_match false)."
       }
     }

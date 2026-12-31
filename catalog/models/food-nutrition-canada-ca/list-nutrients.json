@@ -29,7 +29,6 @@
     "properties": {
       "lang": {
         "type": "string",
-        "example": "en",
         "description": "Lang."
       },
       "query": {
@@ -38,7 +37,6 @@
       },
       "group_id": {
         "type": "number",
-        "example": 10,
         "description": "Keep only nutrients of this CNF nutrient group (1 Proximates, 2 Other Carbohydrates, 3 Minerals, 4 Vitamins, 5 Amino Acids, 6 Lipids, 7 Other components)."
       }
     }

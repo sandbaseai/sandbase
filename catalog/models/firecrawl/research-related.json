@@ -32,12 +32,10 @@
     "properties": {
       "k": {
         "type": "number",
-        "example": 40,
         "description": "Maximum results to return."
       },
       "mode": {
         "type": "string",
-        "example": "similar",
         "description": "Citation relationship. Defaults to similar."
       },
       "anchor": {
@@ -54,7 +52,6 @@
       },
       "rerank": {
         "type": "boolean",
-        "example": false,
         "description": "Apply additional reranking."
       },
       "paperId": {

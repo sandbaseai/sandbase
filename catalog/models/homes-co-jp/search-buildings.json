@@ -31,12 +31,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Result page, 1-based (the site's ?page= parameter)."
       },
       "sort": {
         "type": "string",
-        "example": "recommend",
         "description": "Site sort order: recommend (おすすめ順), newdate (更新順), period (newest built first), address (grouped by address)."
       },
       "keyword": {
@@ -46,7 +44,6 @@
       },
       "open_only": {
         "type": "boolean",
-        "example": false,
         "description": "Only buildings with a current listing (the site's 募集中のみ switch, cond[open]=1)."
       }
     }

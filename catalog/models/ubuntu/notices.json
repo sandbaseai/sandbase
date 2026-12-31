@@ -37,17 +37,14 @@
       },
       "days": {
         "type": "number",
-        "example": 10,
         "description": "Only notices published in the last N days (UTC, today included). Mutually exclusive with published_from."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Results per page, default 10 (Ubuntu's maximum is 20)."
       },
       "order": {
         "type": "string",
-        "example": "newest",
         "description": "Default newest."
       },
       "query": {

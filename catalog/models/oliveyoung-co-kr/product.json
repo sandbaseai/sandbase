@@ -38,7 +38,6 @@
       },
       "include_ingredients": {
         "type": "boolean",
-        "example": false,
         "description": "Also fetch the product information disclosure (ingredients, usage, manufacturer, country of origin)."
       }
     }

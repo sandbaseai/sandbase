@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum number of clusters to return (default 20, max 100)."
       },
       "owner": {
@@ -54,7 +53,6 @@
       },
       "min_h100_equivalents": {
         "type": "number",
-        "example": 10,
         "description": "Optional minimum H100-equivalent compute threshold."
       }
     }

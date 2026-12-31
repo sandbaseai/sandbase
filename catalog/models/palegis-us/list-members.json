@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum members to return (default 50)."
       },
       "party": {
@@ -42,7 +41,6 @@
       },
       "chamber": {
         "type": "string",
-        "example": "senate",
         "description": "Legislative chamber ('senate' or 'house', default 'senate')."
       },
       "district": {

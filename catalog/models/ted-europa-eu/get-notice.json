@@ -36,9 +36,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Additional TED field names to return raw under `extra` (see the field list in TED's API documentation), e.g. winner-size, received-submissions-type-val. An unknown name is invalid_input."
       },
       "publication_number": {

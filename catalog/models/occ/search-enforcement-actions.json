@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum rows to return from the page (default 25)."
       },
       "query": {
@@ -38,7 +37,6 @@
       },
       "active_only": {
         "type": "boolean",
-        "example": false,
         "description": "Restrict results to active enforcement actions only."
       },
       "start_date_max": {
@@ -51,17 +49,14 @@
       },
       "individual_only": {
         "type": "boolean",
-        "example": false,
         "description": "Restrict results to individual actions only."
       },
       "terminated_only": {
         "type": "boolean",
-        "example": false,
         "description": "Restrict results to terminated enforcement actions only."
       },
       "institution_only": {
         "type": "boolean",
-        "example": false,
         "description": "Restrict results to institution actions only."
       }
     }

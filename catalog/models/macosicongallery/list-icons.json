@@ -29,12 +29,10 @@
     "properties": {
       "year": {
         "type": "number",
-        "example": 2000,
         "description": "Only icons the gallery files under this year (2011 onward)."
       },
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Icons per page."
       },
       "query": {
@@ -43,7 +41,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Matching icons to skip; use next_offset from the previous page."
       },
       "designer": {

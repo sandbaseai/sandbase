@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum number of URLs to return (default 20, max 50)."
       },
       "query": {
@@ -38,7 +37,6 @@
       },
       "section": {
         "type": "string",
-        "example": "page",
         "description": "Optional section filter ('page' or 'blog')."
       }
     }

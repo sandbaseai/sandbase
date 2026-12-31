@@ -31,7 +31,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page; use next_page from the previous call."
       },
       "query": {
@@ -41,7 +40,6 @@
       },
       "per_page": {
         "type": "number",
-        "example": 20,
         "description": "Results per page; the API caps at 100."
       }
     }

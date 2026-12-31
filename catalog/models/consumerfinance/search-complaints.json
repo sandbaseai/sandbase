@@ -29,12 +29,10 @@
     "properties": {
       "sort": {
         "type": "string",
-        "example": "created_date_desc",
         "description": "Sort order (defaults to created_date_desc)."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum complaints per page (default 20, max 100)."
       },
       "query": {
@@ -47,7 +45,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based result offset (frm parameter)."
       },
       "company": {
@@ -64,7 +61,6 @@
       },
       "has_narrative": {
         "type": "boolean",
-        "example": false,
         "description": "When true, return only complaints with public consumer narratives."
       },
       "date_received_max": {

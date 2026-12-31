@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Sales to return, 1-25; default 25."
       },
       "product_id": {
@@ -41,7 +40,6 @@
       },
       "listing_type": {
         "type": "string",
-        "example": "All",
         "description": "Restrict to listings with or without photos; default All."
       }
     }

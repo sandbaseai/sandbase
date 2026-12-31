@@ -31,7 +31,6 @@
     "properties": {
       "rows": {
         "type": "number",
-        "example": 25,
         "description": "Rows."
       },
       "query": {
@@ -41,12 +40,10 @@
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Zero-based offset of the first result; the continuation cursor is the next offset."
       },
       "status": {
         "type": "string",
-        "example": "Current",
         "description": "Restrict to documents with this DRS status."
       }
     }

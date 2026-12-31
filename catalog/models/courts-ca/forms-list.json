@@ -29,7 +29,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 0,
         "description": "Zero-based page index (`?page=N`)."
       }
     }

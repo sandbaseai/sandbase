@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page of 15 rows; `next_page` in the output gives the next one."
       },
       "sort": {
         "type": "string",
-        "example": "close_date_asc",
         "description": "Sort order, mapped to the site's `OrderBy` options. Default: closing soonest first."
       },
       "keyword": {

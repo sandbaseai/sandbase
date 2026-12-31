@@ -29,12 +29,10 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum trends to return after filtering; all when omitted."
       },
       "source": {
         "type": "string",
-        "example": "radar",
         "description": "`radar` reads only the topical radar (not_found while it is on its empty fallback); `formats` reads the reusable sounds and formats on virlo.ai/trends. Omit for the radar, falling back to the formats while the radar is empty."
       },
       "status": {

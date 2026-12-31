@@ -38,17 +38,14 @@
       },
       "sort": {
         "type": "string",
-        "example": "popularity",
         "description": "Sort order; the site's default is popularity."
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Zero-based offset; the site pages in steps of 44. return next_offset from the previous page."
       },
       "brand_id": {
         "type": "number",
-        "example": 10,
         "description": "Restrict to one brand id (Philips = 12)."
       }
     }

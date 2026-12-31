@@ -33,7 +33,6 @@
       },
       "sort": {
         "type": "string",
-        "example": "score",
         "description": "MakerWorld orderBy: score (relevance), hotScore (trending), newUploads, downloadCount, likeCount."
       },
       "limit": {
@@ -43,7 +42,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Result offset; pass next_offset from the previous page."
       },
       "keyword": {

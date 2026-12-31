@@ -29,7 +29,6 @@
     "properties": {
       "category": {
         "type": "string",
-        "example": "all",
         "description": "Which disclosure category to return (default 'all')."
       }
     }

@@ -41,7 +41,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Records per page (1-100, default 25)."
       },
       "cursor": {

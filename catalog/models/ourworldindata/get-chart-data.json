@@ -36,12 +36,10 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum rows to return (default 100)."
       },
       "end_year": {
         "type": "number",
-        "example": 10,
         "description": "Optional inclusive maximum year filter."
       },
       "countries": {
@@ -49,14 +47,10 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Optional list of ISO-3 country codes or OWID entity names (e.g. ['USA', 'CHN'])."
       },
       "start_year": {
         "type": "number",
-        "example": 10,
         "description": "Optional inclusive minimum year filter."
       }
     }

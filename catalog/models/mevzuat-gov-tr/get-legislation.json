@@ -31,12 +31,10 @@
     "properties": {
       "tertip": {
         "type": "number",
-        "example": 5,
         "description": "Düstur tertip number (default 5)."
       },
       "max_chars": {
         "type": "number",
-        "example": 20000,
         "description": "Maximum characters of plain text to return."
       },
       "mevzuat_no": {
@@ -46,7 +44,6 @@
       },
       "mevzuat_tur": {
         "type": "number",
-        "example": 1,
         "description": "Numeric legislation type (1 = Kanun)."
       }
     }

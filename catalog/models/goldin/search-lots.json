@@ -33,12 +33,10 @@
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page. Default 1."
       },
       "sort": {
         "type": "string",
-        "example": "Featured",
         "description": "Result order (the site's queryType; the labels on goldin.co/buy): Featured = Lowest Lot #, Highest_Bids = Highest Price, Lowest_Bids = Lowest Price, Most_Bids, Least_Bids, Most_Recent_Bids = Recent Bids, Ending_Soonest, Recently_Started = Newest Listed, Highest_Lot_Number, Most_Views. Default Featured."
       },
       "keyword": {
@@ -50,19 +48,14 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Category facet values as the site spells them, e.g. [\"Sport\"]."
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Lots per page, 1-240 (the site offers 24, 48, 96, 240). Default 24."
       },
       "sold_only": {
         "type": "boolean",
-        "example": false,
         "description": "Only completed, sold lots (show_only=Sold); current_price is then the hammer price. Default false."
       },
       "auction_id": {
@@ -74,14 +67,10 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Sub-category facet values, e.g. [\"Basketball\"]."
       },
       "marketplace_only": {
         "type": "boolean",
-        "example": false,
         "description": "Only fixed-price marketplace items (auctionType=Fixed_Price). Default false."
       }
     }

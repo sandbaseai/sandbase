@@ -29,17 +29,14 @@
     "properties": {
       "cvss": {
         "type": "string",
-        "example": "low",
         "description": "Optional CVSS severity filter."
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Page number (default 1)."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum number of CVEs to return from the page (default 20, max 50)."
       },
       "query": {

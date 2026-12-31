@@ -29,7 +29,6 @@
     "properties": {
       "zipcode": {
         "type": "string",
-        "example": "98101",
         "description": "US ZIP code OfferUp's taxonomy request is scoped to (the site sends the visitor's ZIP). Pattern: ^[0-9]{5}$."
       },
       "parent_id": {
@@ -38,7 +37,6 @@
       },
       "include_l3": {
         "type": "boolean",
-        "example": false,
         "description": "Include level-3 leaf categories."
       }
     }

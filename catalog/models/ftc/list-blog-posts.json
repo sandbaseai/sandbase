@@ -29,12 +29,10 @@
     "properties": {
       "blog": {
         "type": "string",
-        "example": "business",
         "description": "FTC blog feed (default business)."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum posts per page (default 20, max 100)."
       },
       "query": {
@@ -43,7 +41,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based result offset (default 0)."
       },
       "continuation": {

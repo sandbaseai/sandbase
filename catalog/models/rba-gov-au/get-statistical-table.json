@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Number of most recent observations to return, newest first (default 12)."
       },
       "table": {
@@ -44,9 +43,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Optional list of RBA Series IDs to include (e.g. ['FIRMMCRT', 'FIRMMCRI'])."
       }
     }

@@ -31,12 +31,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page number (default 1)."
       },
       "order": {
         "type": "string",
-        "example": "published_date",
         "description": "Optional sort field."
       },
       "query": {
@@ -46,17 +44,14 @@
       },
       "item_type": {
         "type": "number",
-        "example": 10,
         "description": "Optional Figshare item_type ID (e.g. 1=figure, 3=dataset, 9=software)."
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Results per page (default 10)."
       },
       "order_direction": {
         "type": "string",
-        "example": "asc",
         "description": "Optional sort direction."
       }
     }

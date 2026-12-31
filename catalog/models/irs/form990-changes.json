@@ -31,12 +31,10 @@
     "properties": {
       "form": {
         "type": "string",
-        "example": "ALL",
         "description": "Filter by form family (OBJECT_ID digits 9-13). 990PF carries Part XV grants; 990 may carry Schedule I."
       },
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Filings per page; each costs one Range request."
       },
       "cursor": {

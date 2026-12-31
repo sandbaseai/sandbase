@@ -55,7 +55,6 @@
       },
       "pageNumber": {
         "type": "number",
-        "example": 1,
         "description": "Page number, from 1."
       }
     }

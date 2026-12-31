@@ -31,7 +31,6 @@
     "properties": {
       "kind": {
         "type": "string",
-        "example": "speech",
         "description": "`speech` or `testimony`; optional, inferred from a URL or by trying both."
       },
       "slug": {

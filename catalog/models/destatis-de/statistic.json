@@ -36,7 +36,6 @@
       },
       "include_description": {
         "type": "boolean",
-        "example": false,
         "description": "Include the statistic's long description (quality report) in German and English."
       }
     }

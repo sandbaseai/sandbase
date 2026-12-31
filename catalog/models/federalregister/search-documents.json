@@ -29,22 +29,18 @@
     "properties": {
       "rin": {
         "type": "string",
-        "example": "1653-AB01",
         "description": "Regulation Identifier Number (e.g. `1653-AB01`). Pattern: ^[0-9]{4}-[A-Z0-9]{4}$."
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Page number; the site caps every query at 50 pages, narrow by date to go deeper."
       },
       "term": {
         "type": "string",
-        "example": "|",
         "description": "Full-text search term; the site's boolean grammar (`|`, `-`, quotes) is passed through."
       },
       "order": {
         "type": "string",
-        "example": "relevance",
         "description": "Sort order; the site defaults to relevance for a term and newest otherwise."
       },
       "types": {
@@ -52,9 +48,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"RULE\"]"
-        ],
         "description": "RULE (final rule), PRORULE (proposed rule), NOTICE, PRESDOCU."
       },
       "cursor": {
@@ -63,7 +56,6 @@
       },
       "neural": {
         "type": "boolean",
-        "example": false,
         "description": "Use the site's semantic (neural) ranking instead of keyword matching. Counts and order differ between the two modes; default false for determinism."
       },
       "topics": {
@@ -71,9 +63,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "CFR indexing topic slugs (`aircraft`, `air-pollution-control`)."
       },
       "agencies": {
@@ -81,19 +70,14 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"federal-aviation-administration\"]"
-        ],
         "description": "Agency slugs (`federal-aviation-administration`); see `agencies`."
       },
       "cfr_part": {
         "type": "string",
-        "example": "107",
         "description": "CFR part or part range (`107`, `1-50`). Pattern: ^[0-9]+(-[0-9]+)?$."
       },
       "per_page": {
         "type": "number",
-        "example": 10,
         "description": "Results per page (default 20)."
       },
       "sections": {
@@ -101,19 +85,14 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "federalregister.gov sections: business-and-industry, environment, health-and-public-welfare, money, science-and-technology, world."
       },
       "cfr_title": {
         "type": "number",
-        "example": 10,
         "description": "CFR title affected; required when `cfr_part` is set."
       },
       "docket_id": {
         "type": "string",
-        "example": "ICEB-2026-0100",
         "description": "Agency docket number (e.g. `ICEB-2026-0100`)."
       },
       "presidents": {
@@ -121,24 +100,18 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"donald-trump\"]"
-        ],
         "description": "Signing president slugs (`donald-trump`, `joe-biden`, `barack-obama`, ...)."
       },
       "near_within": {
         "type": "number",
-        "example": 10,
         "description": "Miles from `near_location` (default 25 on the site)."
       },
       "significant": {
         "type": "boolean",
-        "example": false,
         "description": "Deemed significant under EO 12866 (true) or not (false)."
       },
       "near_location": {
         "type": "string",
-        "example": "City, ST",
         "description": "Location search: ZIP code or `City, ST`."
       },
       "comment_date_to": {
@@ -171,7 +144,6 @@
       },
       "publication_date_year": {
         "type": "number",
-        "example": 1994,
         "description": "Published in this year."
       },
       "presidential_document_types": {
@@ -179,9 +151,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"determination\"]"
-        ],
         "description": "Presidential document subtype; only meaningful with `types: [\"PRESDOCU\"]`."
       }
     }

@@ -147,7 +147,7 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`sandbase-ai/speech-to-text`](../models/sandbase-ai/speech-to-text.md) | ~0.048 | async | Transcribes long audio recordings with the NVIDIA Canary speech recognition model. It returns the transcript with… |
 | [`sandbase-ai/speech-to-text/turbo`](../models/sandbase-ai/speech-to-text/turbo.md) | ~0.048 | async | A faster variant of the NVIDIA Canary speech-to-text model for long recordings. It returns the transcript with… |
 | [`sandbase-ai/zonos-2`](../models/sandbase-ai/zonos-2.md) | ~0.01 | async | Zonos 2 by Zyphra clones a voice from a short reference clip and speaks new text in that voice across many languages,… |
-| [`sandbase/audio-to-midi`](../models/sandbase/audio-to-midi.md) | ~2.4 | async | Transcribe a recording into a MIDI file. Select instruments, adjust timing quantization, preserve velocity and… |
+| [`sandbase/audio-to-midi`](../models/sandbase/audio-to-midi.md) | ~0.1 | async | Transcribe a recording into a MIDI file. Select instruments, adjust timing quantization, preserve velocity and… |
 | [`sonilo/1.1/text-to-music`](../models/sonilo/1.1/text-to-music.md) | examples: 0.0025–1.5 | async | Sonilo 1.1 Text to Music generates an instrumental music track up to 10 minutes long from a text description of style,… |
 | [`sonilo/1.1/text-to-sound-effects`](../models/sonilo/1.1/text-to-sound-effects.md) | examples: 0.0018–0.324 | async | Sonilo 1.1 Text to Sound Effects generates a sound effect or ambience from 0.5 to 180 seconds long from a text… |
 | [`sonilo/1.1/video-to-music`](../models/sonilo/1.1/video-to-music.md) | ~0.27 | async | Sonilo 1.1 Video to Music scores a video with a matching music track that follows its pacing and scene changes,… |

@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page index; pass the previous result's `next_page` to continue."
       },
       "sort": {
         "type": "string",
-        "example": "KO",
         "description": "KO: Korean name order (default). RE: most recently registered first."
       },
       "query": {

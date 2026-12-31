@@ -29,17 +29,14 @@
     "properties": {
       "sort": {
         "type": "string",
-        "example": "score",
         "description": "score (relevance), price or created_time (listing time)."
       },
       "order": {
         "type": "string",
-        "example": "desc",
         "description": "Sort direction."
       },
       "status": {
         "type": "string",
-        "example": "on_sale",
         "description": "Restrict to one sale status. Omitted: the site's default (on sale and in-trade listings)."
       },
       "keyword": {
@@ -49,7 +46,6 @@
       },
       "brand_id": {
         "type": "number",
-        "example": 10,
         "description": "Mercari brand id (e.g. 15487 任天堂)."
       },
       "condition": {
@@ -57,24 +53,18 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"new\"]"
-        ],
         "description": "Item conditions to include: new 新品、未使用, like_new 未使用に近い, good 目立った傷や汚れなし, fair やや傷や汚れあり, poor 傷や汚れあり, bad 全体的に状態が悪い. Omitted: all."
       },
       "page_size": {
         "type": "number",
-        "example": 120,
         "description": "Rows per page; the site's own page is 120."
       },
       "price_max": {
         "type": "number",
-        "example": 10,
         "description": "Maximum price in yen (0 or omitted: no ceiling)."
       },
       "price_min": {
         "type": "number",
-        "example": 10,
         "description": "Minimum price in yen."
       },
       "seller_id": {
@@ -83,7 +73,6 @@
       },
       "category_id": {
         "type": "number",
-        "example": 10,
         "description": "Mercari category id (e.g. 7002 Nintendo Switch); ids come from search rows, `item` category_path and `suggest`."
       },
       "continuation": {

@@ -35,12 +35,10 @@
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based."
       },
       "sort": {
         "type": "string",
-        "example": "name",
         "description": "Default name."
       },
       "brand": {
@@ -50,12 +48,10 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Perfumes per page, default 100."
       },
       "gender": {
         "type": "string",
-        "example": "male",
         "description": "Gender."
       }
     }

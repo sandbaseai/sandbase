@@ -31,7 +31,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based result page; the site serves at most 5 pages of 15."
       },
       "query": {
@@ -41,12 +40,10 @@
       },
       "locale": {
         "type": "string",
-        "example": "en-us",
         "description": "Site locale in path form (en-us, en-gb, de-de). Converted to the search API's en_US form. Pattern: ^[a-z]{2,3}-[a-z]{2}$."
       },
       "doctype": {
         "type": "string",
-        "example": "all",
         "description": "Result type filter as the site names it: support-articles (knowledge base), DOCUMENTATIONS (user guides), DISCUSSIONS (community threads)."
       },
       "product": {
@@ -55,7 +52,6 @@
       },
       "include_archived": {
         "type": "boolean",
-        "example": false,
         "description": "Include archived articles."
       }
     }

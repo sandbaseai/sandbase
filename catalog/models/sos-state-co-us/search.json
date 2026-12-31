@@ -36,7 +36,6 @@
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based results page (about 20 rows per page). Each page costs a fresh search session on the site."
       }
     }

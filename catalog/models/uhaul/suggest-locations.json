@@ -36,7 +36,6 @@
       },
       "max_results": {
         "type": "number",
-        "example": 15,
         "description": "Maximum suggestions to ask for (the site form uses 15)."
       }
     }

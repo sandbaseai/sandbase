@@ -29,7 +29,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Page."
       },
       "query": {
@@ -38,22 +37,18 @@
       },
       "item_type": {
         "type": "number",
-        "example": 10,
         "description": "Item type."
       },
       "page_size": {
         "type": "number",
-        "example": 20,
         "description": "Page size."
       },
       "asset_class": {
         "type": "number",
-        "example": 10,
         "description": "Asset class."
       },
       "auction_mode": {
         "type": "number",
-        "example": 10,
         "description": "Auction mode."
       }
     }

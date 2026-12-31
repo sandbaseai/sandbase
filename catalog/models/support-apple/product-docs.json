@@ -32,7 +32,6 @@
     "properties": {
       "locale": {
         "type": "string",
-        "example": "en-us",
         "description": "Pattern: ^[a-z]{2,3}-[a-z]{2}$."
       },
       "category": {

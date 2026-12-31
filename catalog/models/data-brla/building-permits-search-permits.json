@@ -37,12 +37,10 @@
       },
       "sort": {
         "type": "string",
-        "example": "issued_desc",
         "description": "issued_desc: newest issued first; applied_desc: newest application first; valuation_desc: largest projectvalue first. Ties break on newest permit id."
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Rows per page (1-100)."
       },
       "cursor": {
@@ -91,7 +89,6 @@
       },
       "min_valuation": {
         "type": "number",
-        "example": 10,
         "description": "Only permits whose projectvalue is at least this many USD."
       }
     }

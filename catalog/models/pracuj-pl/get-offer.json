@@ -29,12 +29,10 @@
     "properties": {
       "url": {
         "type": "string",
-        "example": ",oferta,{id}",
         "description": "A pracuj.pl offer URL containing `,oferta,{id}`. Give either `offer_id` or `url`."
       },
       "language": {
         "type": "string",
-        "example": "pl",
         "description": "Language of the dictionary labels; the posting text is in the language the employer wrote it."
       },
       "offer_id": {

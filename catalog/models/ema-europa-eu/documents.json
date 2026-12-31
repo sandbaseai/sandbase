@@ -29,12 +29,10 @@
     "properties": {
       "type": {
         "type": "string",
-        "example": "product-information",
         "description": "Only this document type, e.g. assessment-report or product-information."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Limit."
       },
       "query": {
@@ -47,7 +45,6 @@
       },
       "language": {
         "type": "string",
-        "example": "bg",
         "description": "Adds translation_url, the document in this EU/EEA language, e.g. de."
       },
       "published_to": {

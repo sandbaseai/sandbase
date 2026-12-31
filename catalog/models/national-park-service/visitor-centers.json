@@ -33,12 +33,10 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Results per page, 1 to 50. Default 10."
       },
       "start": {
         "type": "number",
-        "example": 0,
         "description": "Zero-based offset of the first result, for paging."
       },
       "parkCode": {

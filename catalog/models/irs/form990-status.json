@@ -29,7 +29,6 @@
     "properties": {
       "year": {
         "type": "number",
-        "example": 2000,
         "description": "Filing year (the OBJECT_ID's first four digits, the directory under /pub/epostcard/990/xml/). Omitted: the latest year on the downloads page."
       }
     }

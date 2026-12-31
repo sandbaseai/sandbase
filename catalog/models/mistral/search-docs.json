@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum docs pages to return (default 25, max 100)."
       },
       "query": {
@@ -38,7 +37,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based pagination offset (default 0)."
       },
       "section": {
@@ -47,7 +45,6 @@
       },
       "search_page_text": {
         "type": "boolean",
-        "example": false,
         "description": "Also search full page text even when titles, paths or summaries already match (default false). Page text is searched automatically when nothing in the index matches. Body matches are listed after index matches."
       }
     }

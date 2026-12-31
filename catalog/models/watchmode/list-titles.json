@@ -36,7 +36,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Result offset; pass the previous page's `next_offset`."
       },
       "regions": {
@@ -44,24 +43,18 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"US\"]"
-        ],
         "description": "ISO country codes the offers must belong to (default `[\"US\"]`)."
       },
       "sort_by": {
         "type": "string",
-        "example": "relevance_desc",
         "description": "Sort by."
       },
       "year_low": {
         "type": "number",
-        "example": 1870,
         "description": "Year low."
       },
       "page_size": {
         "type": "number",
-        "example": 25,
         "description": "Page size."
       },
       "providers": {
@@ -73,12 +66,10 @@
       },
       "year_high": {
         "type": "number",
-        "example": 1870,
         "description": "Year high."
       },
       "title_type": {
         "type": "string",
-        "example": "movies",
         "description": "Catalogue slice (default `movies`)."
       }
     }

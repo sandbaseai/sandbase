@@ -31,7 +31,6 @@
     "properties": {
       "year": {
         "type": "number",
-        "example": 1000,
         "description": "Publication year of the item (meta_year)."
       },
       "limit": {

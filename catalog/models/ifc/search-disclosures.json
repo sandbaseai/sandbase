@@ -29,12 +29,10 @@
     "properties": {
       "skip": {
         "type": "number",
-        "example": 10,
         "description": "Number of records to skip for pagination (default 0)."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum number of disclosure records to return (default 10, max 50)."
       },
       "query": {
@@ -59,7 +57,6 @@
       },
       "project_type": {
         "type": "string",
-        "example": "Investment",
         "description": "Optional project type filter: Investment or Advisory."
       }
     }

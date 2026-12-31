@@ -29,7 +29,6 @@
     "properties": {
       "url": {
         "type": "string",
-        "example": "venue_id",
         "description": "A venue page URL, https://openreview.net/group?id={venue_id}. Exactly one of `venue_id` or `url`."
       },
       "venue_id": {

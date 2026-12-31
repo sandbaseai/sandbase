@@ -53,32 +53,26 @@
       },
       "cvss_max": {
         "type": "number",
-        "example": 10,
         "description": "Cvss max."
       },
       "cvss_min": {
         "type": "number",
-        "example": 10,
         "description": "Cvss min."
       },
       "epss_max": {
         "type": "number",
-        "example": 10,
         "description": "Epss max."
       },
       "epss_min": {
         "type": "number",
-        "example": 10,
         "description": "EPSS lower bound in percent."
       },
       "exploited": {
         "type": "boolean",
-        "example": false,
         "description": "true: only exploited records; false: only non-exploited."
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Records per page, default 20."
       },
       "updated_to": {

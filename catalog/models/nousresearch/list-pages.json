@@ -37,17 +37,14 @@
       },
       "group": {
         "type": "string",
-        "example": "Core Features",
         "description": "Case-insensitive part of a navigation group name, e.g. `Core Features` or `Reference`."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Pages per call, 1-500. Defaults to 100."
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Skip this many matching pages (use `next_offset`)."
       }
     }

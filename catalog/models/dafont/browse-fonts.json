@@ -29,17 +29,14 @@
     "properties": {
       "feed": {
         "type": "string",
-        "example": "top",
         "description": "Listing feed: 'top' (default), 'new', or 'category'."
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Page number (default 1)."
       },
       "category_id": {
         "type": "number",
-        "example": 100,
         "description": "Required when feed is 'category' (e.g. 501 for Sans serif, 101 for Cartoon)."
       }
     }

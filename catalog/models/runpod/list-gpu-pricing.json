@@ -29,7 +29,6 @@
     "properties": {
       "cloud": {
         "type": "string",
-        "example": "community",
         "description": "Optional cloud tier availability filter."
       },
       "query": {
@@ -38,7 +37,6 @@
       },
       "min_memory_gb": {
         "type": "number",
-        "example": 10,
         "description": "Optional minimum GPU VRAM in GB."
       }
     }

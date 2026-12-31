@@ -42,7 +42,6 @@
       },
       "max_chars": {
         "type": "number",
-        "example": 200,
         "description": "Truncate content to this many characters; the full body is returned when omitted."
       }
     }

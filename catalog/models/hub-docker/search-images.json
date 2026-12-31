@@ -29,17 +29,14 @@
     "properties": {
       "sort": {
         "type": "string",
-        "example": "pull_count",
         "description": "Sort key; omit for Docker Hub's relevance order."
       },
       "type": {
         "type": "string",
-        "example": "image",
         "description": "Catalog type filter as the Hub UI sends it: `image`, `extension`, `plugin`, `dhi`, `model`, `sbx_kit`, `compose`, `helm`. Observed with results: `image`, `extension`, `dhi`."
       },
       "order": {
         "type": "string",
-        "example": "asc",
         "description": "Sort direction (used with `sort`); Docker Hub defaults to `desc`."
       },
       "query": {
@@ -52,9 +49,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"official\"]"
-        ],
         "description": "Badge filter; several values are OR-ed."
       },
       "cursor": {
@@ -63,7 +57,6 @@
       },
       "page_size": {
         "type": "number",
-        "example": 25,
         "description": "Hits per page."
       },
       "categories": {
@@ -71,9 +64,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"list_categories\"]"
-        ],
         "description": "Category slugs from `list_categories` (e.g. `databases-and-storage`)."
       },
       "architectures": {
@@ -81,9 +71,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"amd64\"]"
-        ],
         "description": "CPU architecture filter: `amd64`, `arm64`, `arm`, `386`, `ppc64le`, `s390x`, `riscv64`, `mips64le`."
       },
       "operating_systems": {
@@ -91,9 +78,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"linux\"]"
-        ],
         "description": "Operating system filter."
       }
     }

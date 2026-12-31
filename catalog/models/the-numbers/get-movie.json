@@ -36,7 +36,6 @@
       },
       "history": {
         "type": "string",
-        "example": "weekend",
         "description": "Domestic history to include in box_office_history. Default weekend; daily can be several hundred rows."
       }
     }

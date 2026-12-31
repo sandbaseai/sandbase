@@ -34,37 +34,30 @@
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page number (the site's pageNumber)."
       },
       "sort": {
         "type": "string",
-        "example": "TopSellers",
         "description": "Sort order (the site's sortOption values)."
       },
       "team_id": {
         "type": "number",
-        "example": 10,
         "description": "Fanatics team id (the t- segment), e.g. 3356 = Atlanta Hawks; from list_teams."
       },
       "league_id": {
         "type": "number",
-        "example": 10,
         "description": "Fanatics league/org id (the o- segment), e.g. 23 = NBA, 25 = NFL, 19 = MLB, 5 = College."
       },
       "page_size": {
         "type": "number",
-        "example": 24,
         "description": "Products per page (the site's pageSize). The storefront UI offers 24, 48, 72 and 96."
       },
       "department_id": {
         "type": "number",
-        "example": 10,
         "description": "Fanatics department id (the d- segment), e.g. 8019 = Sweatshirts; from a facet option of type d."
       },
       "include_facets": {
         "type": "boolean",
-        "example": false,
         "description": "Include the site's facet groups (leagues, departments, players, brands, price bands) with their option URLs. Set false for a smaller result when only the products matter."
       }
     }

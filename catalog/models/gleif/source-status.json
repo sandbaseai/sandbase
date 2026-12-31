@@ -29,7 +29,6 @@
     "properties": {
       "filetype": {
         "type": "string",
-        "example": "lei2",
         "description": "Restrict to one filetype (posts/{filetype}/latest). Default: all three."
       }
     }

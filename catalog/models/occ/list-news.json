@@ -29,12 +29,10 @@
     "properties": {
       "feed": {
         "type": "string",
-        "example": "news",
         "description": "OCC RSS feed to read: news (default), speeches, testimony, or publications."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum items to return (default 10, max 50)."
       },
       "query": {

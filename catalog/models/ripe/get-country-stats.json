@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 5,
         "description": "Number of most recent historical snapshots to include (default 5, max 30)."
       },
       "country": {

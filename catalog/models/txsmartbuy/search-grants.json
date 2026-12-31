@@ -29,7 +29,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page; 24 rows per page (fixed by the site). Use next_page from the previous call."
       },
       "keyword": {
@@ -42,7 +41,6 @@
       },
       "include_expired": {
         "type": "boolean",
-        "example": false,
         "description": "Also return postings whose deadline has passed (the site's expired=yes)."
       },
       "activity_category_id": {

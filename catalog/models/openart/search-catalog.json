@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum number of results to return (default 20)."
       },
       "query": {
@@ -38,7 +37,6 @@
       },
       "category": {
         "type": "string",
-        "example": "blog",
         "description": "Catalog section to search (default 'blog')."
       }
     }

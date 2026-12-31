@@ -33,12 +33,10 @@
       },
       "limit": {
         "type": "number",
-        "example": 50,
         "description": "Page size applied locally (default 50)."
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Zero-based position in the filtered, sorted list; pass `next_offset` from the previous page."
       },
       "closing_to": {

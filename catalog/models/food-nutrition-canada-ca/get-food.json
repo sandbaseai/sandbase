@@ -33,12 +33,10 @@
       },
       "lang": {
         "type": "string",
-        "example": "en",
         "description": "Language of the description, nutrient names, measure, refuse, yield and source texts."
       },
       "measure": {
         "type": "string",
-        "example": "value_per_measure",
         "description": "One of the food's measure names as the CNF writes them (e.g. '250ml', '100ml diced', '1 slice'); spaces, commas and case are ignored. Adds `value_per_measure` to every nutrient row and sets `selected_measure`."
       },
       "food_code": {

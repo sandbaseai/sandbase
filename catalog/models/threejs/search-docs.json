@@ -35,7 +35,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum results to return (default 20)."
       },
       "query": {
@@ -45,7 +44,6 @@
       },
       "category": {
         "type": "string",
-        "example": "Core",
         "description": "Optional Three.js docs category filter."
       }
     }

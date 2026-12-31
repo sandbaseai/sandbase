@@ -37,6 +37,7 @@
       },
       "comment_id": {
         "type": "string",
+        "example": "322086901329",
         "description": "The top-level comment's numeric ID, the id of a dynamic_comments row. A comment or dynamic that does not exist returns an empty result."
       },
       "page_token": {

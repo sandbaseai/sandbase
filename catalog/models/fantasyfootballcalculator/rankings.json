@@ -31,12 +31,10 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Return only the top N. Omit for everything the page lists: the whole table for dynasty, rookie and positions with under 50 players, the site's top 50 for other season-long pages (reported as partial coverage)."
       },
       "format": {
         "type": "string",
-        "example": "ppr",
         "description": "standard (non-PPR), ppr, half-ppr or 2qb weekly rankings with projections; dynasty or rookie (dynasty rookie) rankings. 2qb projections use standard scoring. Default ppr."
       },
       "position": {

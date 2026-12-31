@@ -31,6 +31,7 @@
     "properties": {
       "url": {
         "type": "string",
+        "example": "2135567616778997761",
         "description": "A Zhuanzhuan item link such as https://m.zhuanzhuan.com/u/streamline_detail/new-goods-detail?infoId=2134947309816189953, the item number alone (the item_id on search and seller_items rows), or a whole shared message. Other forms are rejected before any charge."
       },
       "limit": {

@@ -36,7 +36,6 @@
       },
       "radius_miles": {
         "type": "number",
-        "example": 10,
         "description": "Default 50 (the UI offers 5-100)."
       }
     }

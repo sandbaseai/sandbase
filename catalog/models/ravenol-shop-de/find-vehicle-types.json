@@ -36,12 +36,10 @@
       },
       "max_results": {
         "type": "number",
-        "example": 50,
         "description": "Rows to return (the site answers every match on one page), 1-200. Default 50."
       },
       "vehicle_category_id": {
         "type": "number",
-        "example": 1,
         "description": "Oil finder vehicle category id; 1 = PKW (passenger cars). Default 1."
       }
     }

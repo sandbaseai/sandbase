@@ -29,7 +29,6 @@
     "properties": {
       "bundesland": {
         "type": "string",
-        "example": "BW",
         "description": "Restrict `courts` to this state's insolvency courts (the form's dependent court list); omitted: every insolvency court nationwide with `bundesland` null."
       }
     }

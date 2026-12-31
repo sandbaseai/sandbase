@@ -38,12 +38,10 @@
       },
       "portal": {
         "type": "string",
-        "example": "particuliers",
         "description": "Portal to resolve id against (default particuliers)."
       },
       "max_chars": {
         "type": "number",
-        "example": 200,
         "description": "Maximum body characters to return (default 12000)."
       }
     }

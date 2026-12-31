@@ -34,7 +34,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum number of assets to return (default 50, max 500)."
       },
       "status": {

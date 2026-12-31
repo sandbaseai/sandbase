@@ -31,7 +31,6 @@
     "properties": {
       "facet": {
         "type": "string",
-        "example": "m.free",
         "description": "Optional single facet as itch.io names it: m.free, m.paid, m.demo, or p.windows, p.osx, p.linux, p.android, p.ios, p.web."
       },
       "query": {

@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Destinations returned, best match first (default 10)."
       },
       "query": {

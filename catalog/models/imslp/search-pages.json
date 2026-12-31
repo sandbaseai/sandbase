@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Results per page (default 20, max 100)."
       },
       "query": {
@@ -41,12 +40,10 @@
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based result offset (default 0)."
       },
       "namespace": {
         "type": "number",
-        "example": 10,
         "description": "Optional MediaWiki namespace ID (0=works/main, 14=categories/composers)."
       },
       "continuation": {

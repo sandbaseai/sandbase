@@ -29,7 +29,6 @@
     "properties": {
       "grade": {
         "type": "number",
-        "example": 10,
         "description": "Grade 4, 8 or 12 (arts 8, economics 12, technology-engineering-literacy 8); long-term trend subjects use student ages 9, 13 or 17."
       },
       "subject": {

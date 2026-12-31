@@ -33,12 +33,10 @@
       },
       "year": {
         "type": "number",
-        "example": 1800,
         "description": "Vintage year, with `wine_id` or `url`. Omit for the wine across all vintages."
       },
       "ship_to": {
         "type": "string",
-        "example": "US",
         "description": "Ship-to market whose offers and prices are shown, as Vivino's market switch supports it. Default US (prices in USD). Currencies: USD for US; EUR for NL, BE, DE, FR, IT, ES and AT; DKK, SEK, CHF, GBP, CAD and AUD for DK, SE, CH, GB, CA and AU."
       },
       "wine_id": {
@@ -48,7 +46,6 @@
       },
       "vintage_id": {
         "type": "number",
-        "example": 10,
         "description": "Vivino vintage id (from `explore` rows)."
       }
     }

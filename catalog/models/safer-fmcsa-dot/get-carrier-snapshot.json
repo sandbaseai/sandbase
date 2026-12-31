@@ -29,7 +29,6 @@
     "properties": {
       "mc_mx_number": {
         "type": "string",
-        "example": "MC-138328",
         "description": "MC or MX docket number, digits with an optional MC-/MX- prefix (`MC-138328` or `138328`). One of usdot_number or mc_mx_number."
       },
       "usdot_number": {

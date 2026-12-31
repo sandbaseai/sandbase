@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Maximum ads to return (1-100), in Virlo's order."
       }
     }

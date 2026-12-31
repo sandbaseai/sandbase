@@ -31,7 +31,6 @@
     "properties": {
       "take": {
         "type": "number",
-        "example": 50,
         "description": "Maximum matches returned, latest first."
       },
       "round": {
@@ -45,12 +44,10 @@
       },
       "sub_event": {
         "type": "string",
-        "example": "MS",
         "description": "Men/Women Singles, Men/Women/Mixed Doubles, Men/Women/Mixed Team."
       },
       "include_scores": {
         "type": "boolean",
-        "example": false,
         "description": "Embed the shaped match card under `match`; false returns the index only."
       }
     }

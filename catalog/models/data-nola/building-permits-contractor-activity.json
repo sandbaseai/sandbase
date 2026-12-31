@@ -31,12 +31,10 @@
     "properties": {
       "sort": {
         "type": "string",
-        "example": "permits_desc",
         "description": "permits_desc (permit count) or valuation_desc (total construction value)."
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Rows per page."
       },
       "cursor": {
@@ -53,6 +51,7 @@
       },
       "issued_since": {
         "type": "string",
+        "example": "2025-01-01",
         "description": "Window start, YYYY-MM-DD (inclusive). Pattern: ^[0-9]{4}-[0-9]{2}-[0-9]{2}$."
       },
       "issued_until": {

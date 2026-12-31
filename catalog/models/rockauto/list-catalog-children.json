@@ -33,7 +33,6 @@
       },
       "year": {
         "type": "string",
-        "example": "2015",
         "description": "Model year, e.g. `2015`. Requires `make`. Pattern: ^[0-9]{4}$."
       },
       "carcode": {
@@ -42,7 +41,6 @@
       },
       "category": {
         "type": "string",
-        "example": "Brake & Wheel Hub",
         "description": "Part category label as listed, e.g. `Brake & Wheel Hub`. Requires `carcode`."
       },
       "model_param": {

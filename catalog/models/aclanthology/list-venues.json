@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum venues to return (default 50, max 100)."
       },
       "query": {
@@ -38,7 +37,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based item offset (default 0)."
       },
       "continuation": {

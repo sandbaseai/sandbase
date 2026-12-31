@@ -33,7 +33,6 @@
       },
       "period": {
         "type": "string",
-        "example": "month",
         "description": "Which overview table: 每日概况 (day), 每周概况 (week), 每月概况 (month) or 每年概况 (year)."
       },
       "end_date": {

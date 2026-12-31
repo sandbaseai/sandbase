@@ -33,7 +33,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Limit."
       },
       "month": {
@@ -50,12 +49,10 @@
       },
       "thread_id": {
         "type": "number",
-        "example": 10,
         "description": "HN item id of a Who is hiring? thread"
       },
       "remote_only": {
         "type": "boolean",
-        "example": false,
         "description": "Keep only posts whose header says remote"
       }
     }

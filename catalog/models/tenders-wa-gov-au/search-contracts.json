@@ -29,7 +29,6 @@
     "properties": {
       "dcsp": {
         "type": "string",
-        "example": "any",
         "description": "Dcsp."
       },
       "title": {
@@ -38,7 +37,6 @@
       },
       "vet_act": {
         "type": "string",
-        "example": "any",
         "description": "Vocational Education and Training Act filter (form field vetAct)."
       },
       "keywords": {
@@ -47,7 +45,6 @@
       },
       "min_value": {
         "type": "number",
-        "example": 10,
         "description": "Minimum contract value in AUD (form field value)."
       },
       "reference": {
@@ -56,12 +53,10 @@
       },
       "region_id": {
         "type": "number",
-        "example": 10,
         "description": "From lookups(regions); -1 or omitted = any."
       },
       "work_type": {
         "type": "string",
-        "example": "any",
         "description": "Work type."
       },
       "unspsc_codes": {
@@ -69,9 +64,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Unspsc codes."
       },
       "award_date_to": {
@@ -100,17 +92,14 @@
       },
       "issuing_business_id": {
         "type": "number",
-        "example": 10,
         "description": "From lookups(issuing_agencies); -1 or omitted = any."
       },
       "public_authority_id": {
         "type": "number",
-        "example": 10,
         "description": "From lookups(public_authorities); -1 or omitted = any."
       },
       "aboriginal_participation": {
         "type": "string",
-        "example": "any",
         "description": "Aboriginal participation."
       }
     }

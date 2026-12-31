@@ -33,22 +33,18 @@
       },
       "sort": {
         "type": "string",
-        "example": "bm asc",
         "description": "Sort key as the site encodes it: `bm asc` Best Match, `p asc`/`p desc` price, `d asc` closest to the exit IP (not reproducible), `ad asc`/`ad desc` ending sooner/later, `yr desc` year (newest first)."
       },
       "realm_id": {
         "type": "number",
-        "example": 10,
         "description": "Alternatively a realm (1 IronPlanet, 21 TruckPlanet, 22 GovPlanet, ...; see `list_upcoming_auctions`): lists the lots of its soonest upcoming auction. Ignored when `sale_group_id` or `url` is given."
       },
       "page_size": {
         "type": "number",
-        "example": 20,
         "description": "Items per page (`prows`)."
       },
       "continuation": {
         "type": "string",
-        "example": "next_offset",
         "description": "Continuation cursor: the `next_offset` of the previous page as a decimal string. Pattern: ^[0-9]{1,7}$."
       },
       "sale_group_id": {

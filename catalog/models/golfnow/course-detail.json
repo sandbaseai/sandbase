@@ -29,7 +29,6 @@
     "properties": {
       "url": {
         "type": "string",
-        "example": "/courses/{productReviewId}-{slug}-details",
         "description": "A golfnow.com course URL (`/courses/{productReviewId}-{slug}-details`) or facility URL (`/tee-times/facility/{id}-{slug}/search`)."
       },
       "facility_id": {
@@ -39,7 +38,6 @@
       },
       "product_review_id": {
         "type": "number",
-        "example": 10,
         "description": "The course page key (`productReviewId` / `reviewId` from `search_courses`, `courses_near`, `course_reviews`); may be negative."
       }
     }

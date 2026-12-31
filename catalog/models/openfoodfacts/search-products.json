@@ -31,7 +31,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page number."
       },
       "query": {
@@ -41,7 +40,6 @@
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Number of products per page (1-50)."
       },
       "continuation": {

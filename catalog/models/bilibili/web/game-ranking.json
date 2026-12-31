@@ -28,13 +28,11 @@
       "page_num": {
         "type": "integer",
         "title": "Page Num",
-        "example": 1,
         "description": "One-based page number"
       },
       "page_size": {
         "type": "integer",
         "title": "Page Size",
-        "example": 20,
         "description": "Items per page"
       },
       "ranking_type": {

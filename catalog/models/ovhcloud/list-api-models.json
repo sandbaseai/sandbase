@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum models to return (default 20)."
       },
       "query": {
@@ -38,7 +37,6 @@
       },
       "service": {
         "type": "string",
-        "example": "cloud",
         "description": "OVHcloud API service schema (default cloud)."
       }
     }

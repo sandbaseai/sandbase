@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 5,
         "description": "Maximum suggestions per type."
       },
       "query": {

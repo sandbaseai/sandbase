@@ -38,12 +38,10 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Articles to return (default 20)."
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Articles to skip (default 0)."
       }
     }

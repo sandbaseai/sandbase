@@ -31,7 +31,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Page."
       },
       "board": {
@@ -41,7 +40,6 @@
       },
       "status": {
         "type": "string",
-        "example": "listed",
         "description": "listed = the site's default status family (COMPANY_STATUS 2,4,5,7,8); suspended = 5 only."
       },
       "industry": {
@@ -54,12 +52,10 @@
       },
       "page_size": {
         "type": "number",
-        "example": 25,
         "description": "Page size."
       },
       "stock_code": {
         "type": "string",
-        "example": "not_found",
         "description": "Restrict to one 6-digit stock code; an unknown code is `not_found`."
       }
     }

@@ -38,12 +38,10 @@
       },
       "sort": {
         "type": "string",
-        "example": "permits_desc",
         "description": "Order of municipalities."
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Rows per page."
       },
       "county": {

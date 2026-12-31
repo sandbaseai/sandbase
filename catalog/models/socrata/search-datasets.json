@@ -32,19 +32,14 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Portal tags; with `domain` these are the portal's own tags (e.g. `permits`)."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Limit."
       },
       "query": {
         "type": "string",
-        "example": "building permits",
         "description": "Free-text search over dataset names, descriptions, columns and tags, e.g. `building permits`, `restaurant inspections`, `311`."
       },
       "domain": {
@@ -53,12 +48,10 @@
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Result offset (next_offset of the previous page). The Discovery API stops at 10000 results."
       },
       "region": {
         "type": "string",
-        "example": "us",
         "description": "Discovery API region for an all-portal search (us: US/Canada/most portals; eu: European portals such as opendata.rdw.nl). With `domain` it is only the first region tried."
       },
       "category": {

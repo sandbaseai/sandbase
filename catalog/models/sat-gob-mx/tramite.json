@@ -38,7 +38,6 @@
       },
       "entity": {
         "type": "string",
-        "example": "3040AGRCRP",
         "description": "CMS entity code naming the static JSON file, e.g. `3040AGRCRP` or `RPFAE612`. Returned by search, list_* and detail functions. Pattern: ^[A-Z0-9]{4,40}$."
       }
     }

@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum number of acts to return (default 15)."
       },
       "query": {
@@ -38,7 +37,6 @@
       },
       "series": {
         "type": "string",
-        "example": "SG",
         "description": "Official Gazette series code: 'SG' (Serie Generale, default), 'S1' (Corte Costituzionale), 'S2' (Unione Europea), 'S3' (Regioni), 'S4' (Concorsi ed esami), or 'S5' (Contratti Pubblici)."
       }
     }

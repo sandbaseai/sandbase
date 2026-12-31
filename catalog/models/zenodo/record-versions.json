@@ -42,7 +42,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Versions per page; default 25."
       },
       "continuation": {

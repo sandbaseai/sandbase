@@ -31,6 +31,7 @@
     "properties": {
       "advertiserId": {
         "type": "string",
+        "example": "4295350120",
         "description": "Advertiser id from advertisers/search, such as 4295350120."
       }
     }

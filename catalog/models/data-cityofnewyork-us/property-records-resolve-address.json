@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 5,
         "description": "Candidate matches per page (1-10, default 5)."
       },
       "address_param": {

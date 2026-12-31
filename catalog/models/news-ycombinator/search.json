@@ -29,17 +29,14 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 0,
         "description": "0-based page (default 0); page * hits_per_page must stay below 1000"
       },
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "relevance (Algolia ranking, default when a query is given) or date (newest first, default otherwise)"
       },
       "type": {
         "type": "string",
-        "example": "story",
         "description": "Restrict to one Algolia tag"
       },
       "query": {
@@ -48,12 +45,10 @@
       },
       "since": {
         "type": "number",
-        "example": 10,
         "description": "created_at_i >= this Unix time"
       },
       "until": {
         "type": "number",
-        "example": 10,
         "description": "created_at_i <= this Unix time"
       },
       "author": {
@@ -62,22 +57,18 @@
       },
       "story_id": {
         "type": "number",
-        "example": 10,
         "description": "Only items belonging to this story (comments of a thread)"
       },
       "min_points": {
         "type": "number",
-        "example": 10,
         "description": "Min points."
       },
       "min_comments": {
         "type": "number",
-        "example": 10,
         "description": "Min comments."
       },
       "hits_per_page": {
         "type": "number",
-        "example": 20,
         "description": "Hits per page."
       }
     }

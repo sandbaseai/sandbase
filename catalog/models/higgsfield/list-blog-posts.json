@@ -33,12 +33,10 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Posts to return (default 20)."
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Matching posts to skip (default 0)."
       },
       "category": {

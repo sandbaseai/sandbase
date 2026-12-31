@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Limit."
       },
       "month": {
@@ -46,7 +45,6 @@
       },
       "orphan": {
         "type": "boolean",
-        "example": false,
         "description": "true: only designated orphan medicines."
       },
       "ema_product_number": {

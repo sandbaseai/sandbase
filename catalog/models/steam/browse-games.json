@@ -34,27 +34,22 @@
       },
       "start": {
         "type": "number",
-        "example": 0,
         "description": "Zero-based offset into the result list; use next_start from the previous page."
       },
       "filter": {
         "type": "string",
-        "example": "free",
         "description": "free: only free items; discounted: only items with an active discount of at least min_discount_percent."
       },
       "country": {
         "type": "string",
-        "example": "US",
         "description": "ISO 3166-1 alpha-2 storefront country (cc); prices and currency follow it. Default US. Pattern: ^[A-Za-z]{2}$."
       },
       "language": {
         "type": "string",
-        "example": "english",
         "description": "Steam language name for localized text, e.g. english, german, french. Default english. Pattern: ^[a-z]{2,20}$."
       },
       "min_discount_percent": {
         "type": "number",
-        "example": 1,
         "description": "Only with filter discounted: minimum active discount percentage. Default 1."
       }
     }

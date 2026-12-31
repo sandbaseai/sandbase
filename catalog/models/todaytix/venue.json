@@ -38,7 +38,6 @@
       },
       "location_id": {
         "type": "number",
-        "example": 10,
         "description": "TodayTix city id the venue is listed under (defaults to 1, New York; London venues need 2, etc.). Used for the region prefix of `url` and the site's `location` parameter."
       }
     }

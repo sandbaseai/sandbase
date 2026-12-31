@@ -36,12 +36,10 @@
       },
       "language": {
         "type": "string",
-        "example": "de",
         "description": "Language of the search index to query (labels are always returned in both)."
       },
       "operator": {
         "type": "string",
-        "example": "AND",
         "description": "How several words combine."
       },
       "region_variable": {

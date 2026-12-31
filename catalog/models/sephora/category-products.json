@@ -31,17 +31,14 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Page."
       },
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "Sort."
       },
       "page_size": {
         "type": "number",
-        "example": 24,
         "description": "Page size."
       },
       "category_id": {

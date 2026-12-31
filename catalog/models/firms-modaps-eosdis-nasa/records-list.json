@@ -32,7 +32,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 1000,
         "description": "Maximum rows per page. Rows left in the fetched byte range are re-read on the next page."
       },
       "cursor": {
@@ -41,7 +40,6 @@
       },
       "region": {
         "type": "string",
-        "example": "Global",
         "description": "Default Global. landsat only posts Canada and USA_contiguous_and_Hawaii."
       },
       "sensor": {
@@ -56,12 +54,10 @@
       },
       "page_bytes": {
         "type": "number",
-        "example": 4194304,
         "description": "Bytes fetched per page (one Range request). Default 4 MiB."
       },
       "summary_only": {
         "type": "boolean",
-        "example": false,
         "description": "Count the rows of the page without returning them (records is empty)."
       }
     }

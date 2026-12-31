@@ -29,7 +29,6 @@
     "properties": {
       "kind": {
         "type": "string",
-        "example": "leyes",
         "description": "`leyes`: federal laws in force (index.htm). `reglamentos`: regulations of federal laws in force (regla.htm)."
       },
       "query": {

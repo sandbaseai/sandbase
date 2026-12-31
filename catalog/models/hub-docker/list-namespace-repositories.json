@@ -35,7 +35,6 @@
       },
       "ordering": {
         "type": "string",
-        "example": "last_updated",
         "description": "`last_updated`: most recently pushed first. Omit for Docker Hub's default order."
       },
       "namespace": {
@@ -45,7 +44,6 @@
       },
       "page_size": {
         "type": "number",
-        "example": 25,
         "description": "Records per page (Docker Hub clamps anything above 100 to 100)."
       }
     }

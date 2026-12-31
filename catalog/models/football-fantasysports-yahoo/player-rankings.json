@@ -29,22 +29,18 @@
     "properties": {
       "sdir": {
         "type": "string",
-        "example": "1",
         "description": "Sort direction as the site encodes it (sdir)."
       },
       "sort": {
         "type": "string",
-        "example": "AR_S",
         "description": "Rank column to sort by: PR_W / PR_N4W / PR_S projected (this week / next 4 weeks / season), AR_LW / AR_L4W / AR_S actual (last week / last 4 weeks / season)."
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Row offset; the page serves 25 rows. Use next_offset from the previous page."
       },
       "status": {
         "type": "string",
-        "example": "ALL",
         "description": "Availability in this league: ALL, A (available), FA (free agents), W (waivers), T (taken), K (keepers), STATE_IR (available, IR eligible). Watch list (WL) needs a login and is not supported."
       },
       "nfl_team": {
@@ -53,7 +49,6 @@
       },
       "position": {
         "type": "string",
-        "example": "O",
         "description": "Position tab: O (all offense), QB, WR, RB, TE, K, DEF... as the league's player list offers. Pattern: ^[A-Z][A-Z/]{0,5}$."
       },
       "league_id": {

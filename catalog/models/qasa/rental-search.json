@@ -36,42 +36,34 @@
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Page."
       },
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Limit."
       },
       "firsthand": {
         "type": "boolean",
-        "example": false,
         "description": "Firsthand."
       },
       "furnished": {
         "type": "boolean",
-        "example": false,
         "description": "Furnished."
       },
       "min_rooms": {
         "type": "number",
-        "example": 10,
         "description": "Minimum whole room count; the source filter accepts integers only."
       },
       "pets_allowed": {
         "type": "boolean",
-        "example": false,
         "description": "Pets allowed."
       },
       "student_home": {
         "type": "boolean",
-        "example": false,
         "description": "Student home."
       },
       "max_monthly_cost": {
         "type": "number",
-        "example": 10,
         "description": "Max monthly cost."
       }
     }

@@ -29,17 +29,14 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 500,
         "description": "Rows per page. Default 500; 5000 returns any chapter in one page (chapter 99, the largest, has about 3,350 rows)."
       },
       "chapter": {
         "type": "string",
-        "example": "01",
         "description": "Chapter to start at, `01`..`99` (two digits). Default `01`. Not with `continuation`. Pattern: ^[0-9]{2}$."
       },
       "continuation": {
         "type": "string",
-        "example": "next_cursor",
         "description": "`next_cursor` from the previous page; pins the revision, chapter and row offset."
       }
     }

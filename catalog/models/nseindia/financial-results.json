@@ -31,12 +31,10 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Maximum rows to return."
       },
       "period": {
         "type": "string",
-        "example": "Quarterly",
         "description": "Result period."
       },
       "symbol": {

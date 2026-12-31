@@ -29,12 +29,10 @@
     "properties": {
       "year": {
         "type": "number",
-        "example": 1918,
         "description": "Optional publication year."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Results per page (default 20, max 100)."
       },
       "title": {
@@ -43,7 +41,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based result offset (default 0)."
       },
       "keyword": {

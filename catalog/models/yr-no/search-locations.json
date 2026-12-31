@@ -29,12 +29,10 @@
     "properties": {
       "lat": {
         "type": "number",
-        "example": 10,
         "description": "Lat."
       },
       "lon": {
         "type": "number",
-        "example": 10,
         "description": "Lon."
       },
       "query": {
@@ -44,7 +42,6 @@
       },
       "language": {
         "type": "string",
-        "example": "en",
         "description": "Text language for names and descriptions: en (English), nb (Bokmål), nn (Nynorsk), sme (Northern Sami)."
       }
     }

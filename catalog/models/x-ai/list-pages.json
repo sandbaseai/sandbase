@@ -37,12 +37,10 @@
       },
       "prefix": {
         "type": "string",
-        "example": "developers/model-capabilities",
         "description": "Docs path prefix, e.g. `developers/model-capabilities`."
       },
       "section": {
         "type": "string",
-        "example": "Grok Bot",
         "description": "Section name from llms.txt, case-insensitive, e.g. `Grok Bot`."
       }
     }

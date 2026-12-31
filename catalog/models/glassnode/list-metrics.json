@@ -31,12 +31,10 @@
     "properties": {
       "tier": {
         "type": "number",
-        "example": 3,
         "description": "Keep entries of this plan tier only: 1 free (guest session), 2 advanced, 3 professional."
       },
       "type": {
         "type": "string",
-        "example": "metric",
         "description": "Keep API-backed metrics or Studio workbench presets only."
       },
       "asset": {
@@ -50,7 +48,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 100,
         "description": "Limit."
       },
       "query": {
@@ -59,7 +56,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Number of matching entries to skip; use `next_offset` from the previous page."
       }
     }

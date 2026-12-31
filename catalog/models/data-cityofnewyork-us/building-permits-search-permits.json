@@ -37,12 +37,10 @@
       },
       "sort": {
         "type": "string",
-        "example": "issued_desc",
         "description": "issued_desc (default): newest issue date first. applied_desc (bis): newest filing first. updated_desc (dob_now): most recently added or changed first. valuation_desc (dob_now): largest estimated job cost first."
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Rows per page."
       },
       "cursor": {
@@ -51,7 +49,6 @@
       },
       "source": {
         "type": "string",
-        "example": "dob_now",
         "description": "dob_now (default): DOB NOW: Build – Approved Permits (rbx6-tga4), every permit issued through DOB NOW since 2016 except electrical, elevator and limited alteration, about 1 million rows. bis: DOB Permit Issuance (ipu4-2q9a), legacy BIS permits since 1989, about 4 million rows, still updated for permits that stay in BIS."
       },
       "status": {
@@ -96,7 +93,6 @@
       },
       "min_valuation": {
         "type": "number",
-        "example": 10,
         "description": "source dob_now only: estimated job cost of at least this many USD."
       },
       "updated_since": {

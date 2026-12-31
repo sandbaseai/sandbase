@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Page, from 1."
       },
       "sort": {
         "type": "string",
-        "example": "hot",
         "description": "hot (default), votes, comments, newest, recently_run, views, or by public score: score_high from the highest number, score_low from the lowest, whichever is better for the metric. Scores sort only with competition and without query. Kaggle's counts lag, so a few rows can be slightly out of order."
       },
       "query": {

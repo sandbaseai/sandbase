@@ -31,7 +31,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Result page (default 1); pass the previous next_page. Each further page costs one more upstream request, so pages stop at 10."
       },
       "query": {

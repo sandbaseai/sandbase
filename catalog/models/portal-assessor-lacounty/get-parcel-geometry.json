@@ -35,7 +35,6 @@
       },
       "include_geometry": {
         "type": "boolean",
-        "example": false,
         "description": "Return the parcel polygon rings (WGS84 lon/lat). Default false."
       }
     }

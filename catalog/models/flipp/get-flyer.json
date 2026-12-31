@@ -34,7 +34,6 @@
       },
       "flyer_id": {
         "type": "number",
-        "example": 10,
         "description": "Flyer id from search_deals or list_flyers."
       },
       "merchant": {

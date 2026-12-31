@@ -31,7 +31,6 @@
     "properties": {
       "build": {
         "type": "string",
-        "example": "https://talentsforever.com/warrior/60/30305213132515201-050501--10",
         "description": "Optional Talents Forever calculator link or path (`https://talentsforever.com/warrior/60/30305213132515201-050501--10`) of the same class, in the link generation the site writes today (its last segment, `-12` on 2026-12-16; the site bumps it with every patch that moves a talent). A link of an older generation is `invalid_input` (`older_code`): open it on talentsforever.com and copy it again."
       },
       "class": {

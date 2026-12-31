@@ -29,12 +29,10 @@
     "properties": {
       "grade": {
         "type": "number",
-        "example": 10,
         "description": "Client-side: keep postings whose grade range includes this grade, e.g. 13 for GS-13."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Results per call, default 25."
       },
       "cursor": {
@@ -51,6 +49,7 @@
       },
       "opened_to": {
         "type": "string",
+        "example": "2025-01-31",
         "description": "Announcement opened on or before this date. Pattern: ^\\s*[0-9]{4}-[0-9]{2}-[0-9]{2}\\s*$."
       },
       "closed_from": {
@@ -63,11 +62,11 @@
       },
       "opened_from": {
         "type": "string",
+        "example": "2025-01-01",
         "description": "Announcement opened on or after this date (YYYY-MM-DD). Pattern: ^\\s*[0-9]{4}-[0-9]{2}-[0-9]{2}\\s*$."
       },
       "remote_only": {
         "type": "boolean",
-        "example": false,
         "description": "Client-side: keep postings listing 'Anywhere in the U.S. (remote job)'."
       },
       "title_contains": {
@@ -89,7 +88,6 @@
       },
       "accepting_applications": {
         "type": "boolean",
-        "example": false,
         "description": "Keep postings whose status is Accepting applications. Also asks USAJOBS only for postings closing today or later (closed_from defaults to today), so it counts as a server-side filter."
       },
       "hiring_department_code": {

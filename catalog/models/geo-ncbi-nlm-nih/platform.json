@@ -29,7 +29,6 @@
     "properties": {
       "url": {
         "type": "string",
-        "example": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL96",
         "description": "GEO accession viewer URL, e.g. `https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL96`. Exactly one of `accession` and `url`."
       },
       "accession": {

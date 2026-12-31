@@ -33,11 +33,11 @@
       },
       "size": {
         "type": "number",
-        "example": 10,
         "description": "Reviews per page (the page loads 10)."
       },
       "place_id": {
         "type": "string",
+        "example": "1501340733",
         "description": "Naver Place business id. Pattern: ^[0-9]{1,20}$."
       },
       "continuation": {
@@ -46,7 +46,6 @@
       },
       "business_type": {
         "type": "string",
-        "example": "place",
         "description": "Place vertical (place works for every business; restaurant, cafe ... as the page uses). Pattern: ^[a-z]{1,30}$."
       }
     }

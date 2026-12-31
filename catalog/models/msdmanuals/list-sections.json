@@ -29,12 +29,10 @@
     "properties": {
       "locale": {
         "type": "string",
-        "example": "en",
         "description": "Site locale (URL prefix and content language). en is served without a prefix."
       },
       "edition": {
         "type": "string",
-        "example": "professional",
         "description": "professional = MSD Manual Professional Version; home = Consumer Version."
       }
     }

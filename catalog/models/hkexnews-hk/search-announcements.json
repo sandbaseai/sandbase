@@ -45,7 +45,6 @@
       },
       "sort_by": {
         "type": "string",
-        "example": "date",
         "description": "Sort field; default date."
       },
       "t2gcode": {
@@ -58,17 +57,14 @@
       },
       "language": {
         "type": "string",
-        "example": "en",
         "description": "Language of titles and category labels: en (default) or zh (Traditional Chinese)."
       },
       "stock_id": {
         "type": "number",
-        "example": 10,
         "description": "HKEXnews stock_id from lookup_stock. Mutually exclusive with stock_code."
       },
       "ascending": {
         "type": "boolean",
-        "example": false,
         "description": "Sort ascending instead of the default descending."
       },
       "from_date": {

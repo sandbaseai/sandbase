@@ -33,7 +33,6 @@
       },
       "kind": {
         "type": "string",
-        "example": "fileData",
         "description": "Dataset kind when using dataset_id (default fileData)."
       },
       "dataset_id": {

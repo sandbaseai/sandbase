@@ -29,17 +29,14 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Number of releases to return (default 5, max 25)."
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based offset (default 0)."
       },
       "stream": {
         "type": "string",
-        "example": "LTS",
         "description": "Optional release stream filter (LTS, TECH, BETA, or ALPHA)."
       },
       "version": {

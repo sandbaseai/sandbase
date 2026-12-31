@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum components to return (default 50)."
       },
       "query": {
@@ -38,7 +37,6 @@
       },
       "status": {
         "type": "string",
-        "example": "operational",
         "description": "Optional component status filter."
       }
     }

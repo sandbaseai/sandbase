@@ -29,7 +29,6 @@
     "properties": {
       "type_code": {
         "type": "string",
-        "example": "MINISTRY",
         "description": "MINISTRY (Government of Alberta departments), ABC (agencies, boards, commissions), CROWN (Crown corporations), INDIG (Indigenous organizations), MASH (municipalities, academic institutions, school boards, health)."
       },
       "name_contains": {
@@ -38,7 +37,6 @@
       },
       "include_inactive": {
         "type": "boolean",
-        "example": false,
         "description": "Also return organizations the site flags inactive."
       }
     }

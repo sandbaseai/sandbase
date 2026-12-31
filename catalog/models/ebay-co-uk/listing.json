@@ -33,6 +33,7 @@
       },
       "item_id": {
         "type": "string",
+        "example": "396404635803",
         "description": "eBay item number (9-15 digits), e.g. \"820380322815\" Pattern: ^[0-9]{9,15}$."
       }
     }

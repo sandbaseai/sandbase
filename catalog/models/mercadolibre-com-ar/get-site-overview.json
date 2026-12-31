@@ -29,7 +29,6 @@
     "properties": {
       "include_payment_methods": {
         "type": "boolean",
-        "example": false,
         "description": "Whether to fetch payment methods alongside site metadata (default true)."
       }
     }

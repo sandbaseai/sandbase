@@ -31,7 +31,6 @@
     "properties": {
       "lang": {
         "type": "string",
-        "example": "nl",
         "description": "Label language for the food name, nutrient groups and nutrient names."
       },
       "nevo_code": {

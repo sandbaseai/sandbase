@@ -30,7 +30,6 @@
       "page": {
         "type": "integer",
         "title": "Page",
-        "example": 1,
         "description": "Page."
       },
       "x_huo_industry_id": {

@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 0,
         "description": "Zero-based page; pass next_page from the previous call."
       },
       "type": {
         "type": "string",
-        "example": "Lot",
         "description": "Restrict to one record type (Algolia `type` facet)."
       },
       "query": {
@@ -47,7 +45,6 @@
       },
       "available": {
         "type": "boolean",
-        "example": false,
         "description": "true: only records still open for bidding or buy; false: only closed ones. Lots and Buy Now items carry the index's available flag; Auction records do not (open sales have no value), so with type Auction the flag is derived from the sale's end date (true: ends in the future, i.e. the live calendar; false: already ended). Without type, available:true covers lots and Buy Now items only."
       },
       "department": {
@@ -56,7 +53,6 @@
       },
       "hits_per_page": {
         "type": "number",
-        "example": 20,
         "description": "Hits per page."
       }
     }

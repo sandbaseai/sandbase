@@ -40,9 +40,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Required language codes (pl, en, de, ...)."
       },
       "categories": {
@@ -50,24 +47,18 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Category keys from job_categories (python, javascript, devops, data, ...)."
       },
       "min_salary": {
         "type": "number",
-        "example": 10,
         "description": "Minimum monthly salary in PLN."
       },
       "with_salary": {
         "type": "boolean",
-        "example": false,
         "description": "Only offers that post a salary."
       },
       "keyword_type": {
         "type": "string",
-        "example": "any",
         "description": "What `keyword` matches; default any. Needs keyword."
       },
       "working_times": {
@@ -75,14 +66,10 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"full_time\"]"
-        ],
         "description": "Working times."
       },
       "city_radius_km": {
         "type": "number",
-        "example": 10,
         "description": "Radius around `city` in km. Needs city."
       },
       "workplace_types": {
@@ -90,9 +77,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"remote\"]"
-        ],
         "description": "Remote eligibility (the API's remoteWorkOptions)."
       },
       "employment_types": {
@@ -100,9 +84,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"b2b\"]"
-        ],
         "description": "Employment types."
       },
       "experience_levels": {
@@ -110,14 +91,10 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"intern\"]"
-        ],
         "description": "Experience levels."
       },
       "published_since_days": {
         "type": "number",
-        "example": 1,
         "description": "Only offers published within the last N days."
       }
     }

@@ -29,12 +29,10 @@
     "properties": {
       "number": {
         "type": "number",
-        "example": 10,
         "description": "Bill number (e.g. 1 for LB1)."
       },
       "prefix": {
         "type": "string",
-        "example": "LB",
         "description": "Bill prefix (LB or LR, default LB when using number)."
       },
       "document_id": {
@@ -44,7 +42,6 @@
       },
       "legislature": {
         "type": "number",
-        "example": 90,
         "description": "Legislature number (e.g. 109, default 109)."
       }
     }

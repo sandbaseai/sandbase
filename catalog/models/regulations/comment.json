@@ -29,7 +29,6 @@
     "properties": {
       "url": {
         "type": "string",
-        "example": "comment_id",
         "description": "A pasted https://www.regulations.gov/comment/{commentId} URL; alternative to `comment_id`."
       },
       "comment_id": {

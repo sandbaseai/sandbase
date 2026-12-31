@@ -31,11 +31,11 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based history page (about 20 rows per page, oldest first)."
       },
       "entity_id": {
         "type": "string",
+        "example": "20201707433",
         "description": "11-digit Colorado SOS ID number. Pattern: ^[0-9]{11}$."
       }
     }

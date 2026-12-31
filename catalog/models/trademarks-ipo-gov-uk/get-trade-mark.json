@@ -31,7 +31,6 @@
     "properties": {
       "domain": {
         "type": "string",
-        "example": "1",
         "description": "Register domain as the site encodes it: 1 national UK mark (default), 23 comparable UK mark derived from an EU trade mark (UK009 numbers), 4 UK mark registered at WIPO, 2 international registration designating the UK."
       },
       "number": {

@@ -33,7 +33,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Badges per page; defaults to 25."
       },
       "cursor": {
@@ -47,7 +46,6 @@
       },
       "universe_id": {
         "type": "number",
-        "example": 10,
         "description": "Universe id, as returned by charts and search."
       }
     }

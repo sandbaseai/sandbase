@@ -29,7 +29,6 @@
     "properties": {
       "url": {
         "type": "string",
-        "example": "https://op.gg/lol/summoners/na/Ablazeolive-NA1",
         "description": "An op.gg profile URL such as `https://op.gg/lol/summoners/na/Ablazeolive-NA1`; alternative to `region` + `riot_id`."
       },
       "region": {

@@ -45,12 +45,10 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Results per page, 1 to 50 (default 10)."
       },
       "order": {
         "type": "string",
-        "example": "relevance",
         "description": "relevance (default with q; needs q), newest (default without q), oldest (by public timestamp, the last public change) or most_viewed."
       },
       "taxon": {
@@ -58,9 +56,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "GOV.UK topic taxonomy content ids (the finder's level_one_taxon / level_two_taxon); matches the taxon and everything below it."
       },
       "cursor": {
@@ -72,9 +67,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Person slugs, e.g. keir-starmer (the people[] finder filter)."
       },
       "supergroup": {
@@ -82,9 +74,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"news_and_communications\"]"
-        ],
         "description": "Content purpose supergroups (any of them), the groupings behind the GOV.UK finders: news_and_communications, guidance_and_regulation, policy_and_engagement (policy papers and consultations), research_and_statistics, transparency (transparency and FOI releases), services."
       },
       "organisation": {
@@ -92,9 +81,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Organisation slugs (any of them), e.g. department-for-energy-security-and-net-zero, hm-revenue-customs, office-for-product-safety-and-standards. list_organisations returns slugs."
       },
       "document_type": {
@@ -102,9 +88,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "GOV.UK document types to include (any of them), e.g. consultation_outcome, closed_consultation, open_consultation, guidance, detailed_guide, policy_paper, news_story, press_release, official_statistics, research, product_safety_alert_report_recall. An unknown type matches nothing."
       },
       "topical_event": {
@@ -112,9 +95,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Topical event slugs."
       },
       "world_location": {
@@ -122,9 +102,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "World location slugs, e.g. ukraine."
       }
     }

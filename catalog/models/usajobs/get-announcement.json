@@ -33,7 +33,6 @@
       },
       "include_text": {
         "type": "boolean",
-        "example": false,
         "description": "Also read the announcement text (default true; one extra request)."
       },
       "control_number": {

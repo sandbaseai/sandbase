@@ -44,7 +44,6 @@
       },
       "parent_nivel": {
         "type": "string",
-        "example": "secoes",
         "description": "List only the children of this parent level."
       }
     }

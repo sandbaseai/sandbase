@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 100,
         "description": "Only with `query`: maximum rows returned."
       },
       "query": {
@@ -38,7 +37,6 @@
       },
       "model_year": {
         "type": "number",
-        "example": 1900,
         "description": "Only with `manufacturer`: makes that manufacturer reported for this model year."
       },
       "manufacturer": {

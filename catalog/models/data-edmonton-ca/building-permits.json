@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Records per page."
       },
       "cursor": {
@@ -70,7 +69,6 @@
       },
       "min_construction_value": {
         "type": "number",
-        "example": 10,
         "description": "Only permits with a construction value at or above this amount (CAD)."
       }
     }

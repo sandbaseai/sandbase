@@ -33,12 +33,10 @@
       },
       "sort": {
         "type": "string",
-        "example": "price",
         "description": "price: by offer price (idealo default); total_price: by price including shipping; base_price: by unit price."
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Offer offset (multiples of 20). Use next_offset from the previous page; an offset past the end of the list is refused (idealo would repeat the first page)."
       },
       "shop_id": {
@@ -47,7 +45,6 @@
       },
       "condition": {
         "type": "string",
-        "example": "new",
         "description": "new: idealo's default list of new offers; used: the \"B-Ware & Gebraucht\" list; any: new offers followed by used ones, one offset space (offsets below the new total read new offers). Each offer carries its condition."
       },
       "product_id": {
@@ -57,7 +54,6 @@
       },
       "only_available": {
         "type": "boolean",
-        "example": false,
         "description": "Only offers idealo marks as available (includeFilters=64)."
       }
     }

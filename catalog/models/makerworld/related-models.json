@@ -36,7 +36,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Offset."
       },
       "design_id": {

@@ -37,7 +37,6 @@
       },
       "lead": {
         "type": "string",
-        "example": "epa",
         "description": "Lead."
       },
       "name": {
@@ -47,17 +46,14 @@
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Page."
       },
       "sort": {
         "type": "string",
-        "example": "settlement_date",
         "description": "Descending by `settlement_date`, `filed_date` or `federal_penalty`."
       },
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Limit."
       },
       "naics": {
@@ -65,9 +61,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Primary NAICS codes or prefixes, any of which may match."
       },
       "state": {
@@ -80,12 +73,10 @@
       },
       "statute": {
         "type": "string",
-        "example": "caa",
         "description": "Statute."
       },
       "category": {
         "type": "string",
-        "example": "judicial",
         "description": "`judicial` (civil judicial, through DOJ) or `administrative_formal` (penalty orders, consent agreements)."
       },
       "date_from": {
@@ -97,9 +88,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"case\"]"
-        ],
         "description": "Where `name` is matched; all three by default."
       },
       "registry_id": {
@@ -108,7 +96,6 @@
       },
       "federal_penalty_over": {
         "type": "number",
-        "example": 10,
         "description": "Total federal penalty above this many US dollars."
       }
     }

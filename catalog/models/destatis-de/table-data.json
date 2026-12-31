@@ -31,12 +31,10 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 500,
         "description": "Maximum cells to return."
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Skip this many matching cells (row-major cube order: last variable in `dimension_order` varies fastest)."
       },
       "filters": {
@@ -49,7 +47,6 @@
       },
       "omit_missing": {
         "type": "boolean",
-        "example": false,
         "description": "Drop cells whose value is replaced by a sign (not yet available, none, unknown, ...)."
       }
     }

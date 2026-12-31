@@ -33,12 +33,10 @@
       },
       "page": {
         "type": "number",
-        "example": 0,
         "description": "Zero-based page."
       },
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "Sort."
       },
       "brand": {
@@ -47,7 +45,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 24,
         "description": "Products per page."
       },
       "query": {

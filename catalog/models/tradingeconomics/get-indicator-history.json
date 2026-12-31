@@ -55,12 +55,10 @@
       },
       "include_forecast": {
         "type": "boolean",
-        "example": false,
         "description": "Include Trading Economics model forecasts."
       },
       "include_consensus": {
         "type": "boolean",
-        "example": false,
         "description": "Include the pre-release consensus per reference period and the consensus_vs_actual join."
       }
     }

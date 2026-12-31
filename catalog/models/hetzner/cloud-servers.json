@@ -29,12 +29,10 @@
     "properties": {
       "category": {
         "type": "string",
-        "example": "dedicated",
         "description": "dedicated = `Dedicated - General Purpose` (CCX), shared = `Shared - Regular Performance` (CPX)."
       },
       "currency": {
         "type": "string",
-        "example": "EUR",
         "description": "Currency."
       },
       "location": {
@@ -43,12 +41,10 @@
       },
       "min_vcpus": {
         "type": "number",
-        "example": 10,
         "description": "Min vcpus."
       },
       "max_monthly_price": {
         "type": "number",
-        "example": 10,
         "description": "Keep types with at least one returned location at or under this monthly price."
       }
     }

@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum indicators to return (default 20)."
       },
       "query": {
@@ -38,12 +37,10 @@
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "0-based pagination offset (default 0)."
       },
       "frequency": {
         "type": "string",
-        "example": "A",
         "description": "Optional frequency filter: A annual, Q quarterly, M monthly. Omit for all frequencies."
       }
     }

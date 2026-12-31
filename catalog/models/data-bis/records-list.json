@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 500,
         "description": "Records per page."
       },
       "cursor": {

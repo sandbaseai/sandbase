@@ -46,7 +46,6 @@
       },
       "page_size": {
         "type": "number",
-        "example": 200,
         "description": "Page size."
       },
       "publication_id": {

@@ -29,7 +29,6 @@
     "properties": {
       "dataset": {
         "type": "string",
-        "example": "sdwa",
         "description": "`sdwa` (SDWA_latest_downloads.zip), `system_search` (SDWA_system_search_download.zip), `sdwa_all_fields`, `echo_exporter`, `npdes`, `rcra`, `icis_air`, `frs`, `case_downloads`, or any `.zip` file name listed at https://echo.epa.gov/files/echodownloads/."
       }
     }

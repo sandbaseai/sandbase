@@ -29,12 +29,10 @@
     "properties": {
       "sort": {
         "type": "string",
-        "example": "release_date_asc",
         "description": "Sort."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Limit."
       },
       "query": {
@@ -43,12 +41,10 @@
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Offset."
       },
       "release_type": {
         "type": "string",
-        "example": "upcoming",
         "description": "Release type."
       }
     }

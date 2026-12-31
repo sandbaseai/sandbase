@@ -31,7 +31,6 @@
     "properties": {
       "domain": {
         "type": "string",
-        "example": "1",
         "description": "Register domain as the site encodes it (see get_trade_mark)."
       },
       "number": {

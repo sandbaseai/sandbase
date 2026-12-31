@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Page size, 1-50."
       },
       "query": {
@@ -41,12 +40,10 @@
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Zero-based result offset; return next_offset from the previous page."
       },
       "brand_id": {
         "type": "number",
-        "example": 10,
         "description": "Restrict to one brand id from filters.brands (Philips = 12)."
       }
     }

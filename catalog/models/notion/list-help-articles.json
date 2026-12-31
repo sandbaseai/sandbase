@@ -29,17 +29,14 @@
     "properties": {
       "q": {
         "type": "string",
-        "example": "database views",
         "description": "Words that must all appear in the slug, e.g. `database views`."
       },
       "kind": {
         "type": "string",
-        "example": "article",
         "description": "Only articles or only guides."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Page size, 1-500. Defaults to 50."
       },
       "since": {
@@ -52,7 +49,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Records to skip. Defaults to 0."
       }
     }

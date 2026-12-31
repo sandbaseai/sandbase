@@ -34,7 +34,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Articles per page when `article` is not given."
       },
       "cursor": {
@@ -48,7 +47,6 @@
       },
       "doc_url": {
         "type": "string",
-        "example": "doc_url",
         "description": "Exact .doc URL from list_laws (`doc_url`) or law_reforms (`current_text.doc_url`). Either `code` or `doc_url` is required. Pattern: ^https://www\\.diputados\\.gob\\.mx/LeyesBiblio/[A-Za-z0-9_./-]+\\.doc$."
       }
     }

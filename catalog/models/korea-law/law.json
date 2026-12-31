@@ -46,12 +46,10 @@
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "For long texts; whole articles, up to about 120,000 characters a page."
       },
       "type": {
         "type": "string",
-        "example": "national_law",
         "description": "What name is: national_law (acts, decrees, ministry rules; the default), administrative_rule (고시, 훈령, 예규, 공고) or local_ordinance (조례, 규칙). Leave out with id or url."
       },
       "articles": {
@@ -66,7 +64,6 @@
       },
       "supplementary_provisions": {
         "type": "boolean",
-        "example": false,
         "description": "true: also return the supplementary provisions (부칙) of every amendment, with transition rules. Default false."
       }
     }

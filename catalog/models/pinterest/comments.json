@@ -33,6 +33,7 @@
       },
       "thread_id": {
         "type": "string",
+        "example": "3270831804748028928",
         "description": "The thread_id from a Pin row (rows with an e1_ ID carry it too). Pass either this or url; it saves a lookup, so it is faster."
       },
       "page_token": {

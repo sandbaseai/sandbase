@@ -36,7 +36,6 @@
       },
       "include_solicitation": {
         "type": "boolean",
-        "example": false,
         "description": "Also fetch and parse the current solicitation page. Default true."
       }
     }

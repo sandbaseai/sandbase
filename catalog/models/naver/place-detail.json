@@ -33,6 +33,7 @@
       },
       "place_id": {
         "type": "string",
+        "example": "1501340733",
         "description": "Naver Place business id (e.g. 1501340733). Pattern: ^[0-9]{1,20}$."
       }
     }

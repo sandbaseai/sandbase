@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum pending reviews to return (default 25)."
       },
       "query": {
@@ -46,7 +45,6 @@
       },
       "economically_significant": {
         "type": "boolean",
-        "example": false,
         "description": "Optional filter for economically significant rules."
       }
     }

@@ -30,7 +30,6 @@
       "page_num": {
         "type": "integer",
         "title": "Page Num",
-        "example": 1,
         "description": "One-based page number"
       },
       "page_size": {

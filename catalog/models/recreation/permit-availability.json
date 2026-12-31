@@ -43,9 +43,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"{permit_id}{nn}\"]"
-        ],
         "description": "Return only these division ids (`{permit_id}{nn}`)."
       }
     }

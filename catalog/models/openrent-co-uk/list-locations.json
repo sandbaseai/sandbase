@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum location entries to return (default 20, max 100)."
       },
       "query": {
@@ -38,7 +37,6 @@
       },
       "category": {
         "type": "string",
-        "example": "all",
         "description": "Optional property category filter."
       }
     }

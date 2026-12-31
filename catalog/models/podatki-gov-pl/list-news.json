@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page of `limit` items (default 1)."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Items per page, 1 to 50 (default 20); the site serves exactly this page size."
       },
       "query": {

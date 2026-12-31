@@ -33,7 +33,6 @@
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page; 32 cards per page. Defaults to 1."
       },
       "slug": {

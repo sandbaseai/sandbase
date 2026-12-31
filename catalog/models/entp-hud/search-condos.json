@@ -37,12 +37,10 @@
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page of 25 rows (the site's fixed window). Fails with not_found past the last page."
       },
       "sort": {
         "type": "string",
-        "example": "condo_name",
         "description": "The site's Sorted By option."
       },
       "state": {
@@ -55,7 +53,6 @@
       },
       "status": {
         "type": "string",
-        "example": "all",
         "description": "Approval status filter (the site's Status list: All, Approved, Expired, Rejected, Withdrawn)."
       },
       "condo_id": {
@@ -69,7 +66,6 @@
       },
       "search_type": {
         "type": "string",
-        "example": "both",
         "description": "The site's Search Type: `project` returns the initial submission (phase 001) of each project, `submission` the later phases (002 and up), `both` everything."
       },
       "status_date_to": {

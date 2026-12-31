@@ -36,7 +36,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Number of articles already received; pass the previous `next_offset`."
       }
     }

@@ -29,7 +29,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page number (10 rows per page). Use next_page from the previous result."
       },
       "tags": {
@@ -37,9 +36,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Facet tag ids from a previous page's facets[].options[].tag_id, e.g. xljb_部门规章 (效力级别), ywfl_国内贸易 (主题分类), fwdw_条法司 (发布机构), fbsj_2019 (公开年份), gwxs_部令 (公文形式), sxzt_现行有效 (时效状态)."
       },
       "query": {
@@ -48,12 +44,10 @@
       },
       "source": {
         "type": "string",
-        "example": "all",
         "description": "Source type as the site names it: all (default), swfg 商务法规 laws and regulations, wg 文告 gazette (legacy /article/*.shtml URLs that get_regulation cannot read), blgg 部令公告 ministerial orders and announcements."
       },
       "search_in": {
         "type": "string",
-        "example": "title",
         "description": "title: match the document title (default). content: full-text match; the source caps content results at 100 and returns a snippet per row."
       }
     }

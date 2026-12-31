@@ -33,7 +33,6 @@
       },
       "currency": {
         "type": "string",
-        "example": "USD",
         "description": "Currency."
       },
       "part_number": {

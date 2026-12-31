@@ -36,12 +36,10 @@
       },
       "start": {
         "type": "number",
-        "example": 0,
         "description": "Offset; use the previous call's next_start."
       },
       "page_size": {
         "type": "number",
-        "example": 20,
         "description": "Page size."
       }
     }

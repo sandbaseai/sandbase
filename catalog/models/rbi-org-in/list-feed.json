@@ -29,12 +29,10 @@
     "properties": {
       "feed": {
         "type": "string",
-        "example": "notifications",
         "description": "Official RBI RSS feed to read (default 'notifications')."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum number of feed items to return (default 10, max 50)."
       },
       "query": {

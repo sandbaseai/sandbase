@@ -31,7 +31,6 @@
     "properties": {
       "sexo": {
         "type": "string",
-        "example": "F",
         "description": "Restrict to a sex."
       },
       "nomes": {
@@ -46,7 +45,6 @@
       },
       "group_by": {
         "type": "string",
-        "example": "UF",
         "description": "`UF` splits the frequency by state (one item per UF with populacao, frequencia and proporcao)."
       },
       "localidade": {

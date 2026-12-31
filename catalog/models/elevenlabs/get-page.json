@@ -38,12 +38,10 @@
       },
       "section": {
         "type": "string",
-        "example": "Models overview",
         "description": "Heading text or anchor, e.g. `Models overview`."
       },
       "max_chars": {
         "type": "number",
-        "example": 200,
         "description": "Truncate `content`; whole text when omitted."
       }
     }

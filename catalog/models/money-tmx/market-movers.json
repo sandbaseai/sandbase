@@ -29,12 +29,10 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Limit."
       },
       "sort_by": {
         "type": "string",
-        "example": "volume",
         "description": "Sort by."
       }
     }

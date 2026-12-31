@@ -31,7 +31,6 @@
     "properties": {
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "Sort."
       },
       "query": {

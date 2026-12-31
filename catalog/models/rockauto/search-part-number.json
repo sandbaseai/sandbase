@@ -31,7 +31,6 @@
     "properties": {
       "parttype": {
         "type": "string",
-        "example": "1684",
         "description": "Part type id, e.g. `1684`. Pattern: ^[0-9]{1,10}$."
       },
       "part_name": {
@@ -40,7 +39,6 @@
       },
       "part_group": {
         "type": "string",
-        "example": "Brake & Wheel Hub",
         "description": "Part group (category) label, e.g. `Brake & Wheel Hub`."
       },
       "part_number": {
@@ -50,7 +48,6 @@
       },
       "manufacturer": {
         "type": "string",
-        "example": "BECK/ARNLEY",
         "description": "Exact manufacturer name from the site's list, e.g. `BECK/ARNLEY`."
       }
     }

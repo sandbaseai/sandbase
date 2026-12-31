@@ -40,7 +40,6 @@
       },
       "max_articles": {
         "type": "number",
-        "example": 10,
         "description": "Maximum number of articles to return (default 50)."
       }
     }

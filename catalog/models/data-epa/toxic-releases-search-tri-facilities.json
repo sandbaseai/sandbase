@@ -42,7 +42,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Results per page, 1 to 100."
       },
       "naics": {
@@ -60,12 +59,10 @@
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Results to skip; pass the previous page's `next_offset`."
       },
       "active_only": {
         "type": "boolean",
-        "example": false,
         "description": "Leave out facilities TRI marks closed."
       },
       "parent_company": {

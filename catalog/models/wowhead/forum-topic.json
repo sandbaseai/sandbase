@@ -34,12 +34,10 @@
       },
       "url": {
         "type": "string",
-        "example": "/forums/topic/{slug}-{id}",
         "description": "Alternatively, a topic URL (`/forums/topic/{slug}-{id}`, `/forums/topic/{id}`, legacy `/forums&topic={id}`); its `?page=` is honored."
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page; overrides the URL's page. A page past `total_pages` is `not_found`."
       }
     }

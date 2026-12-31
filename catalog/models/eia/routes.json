@@ -29,7 +29,6 @@
     "properties": {
       "path": {
         "type": "string",
-        "example": "electricity/retail-sales",
         "description": "Route path such as `electricity/retail-sales`. Omit or null for the top-level route list. Pattern: ^/?[a-z0-9_-]+(/[a-z0-9_-]+)*/?$|^/?$."
       },
       "cursor": {
@@ -38,7 +37,6 @@
       },
       "page_size": {
         "type": "number",
-        "example": 500,
         "description": "Child routes per page (the API returns all children at once; pages are cut here)."
       },
       "api_key_param": {

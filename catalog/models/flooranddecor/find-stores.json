@@ -36,7 +36,6 @@
       },
       "radius_miles": {
         "type": "number",
-        "example": 10,
         "description": "Search radius in miles; the site's selector offers 25 to 300."
       }
     }

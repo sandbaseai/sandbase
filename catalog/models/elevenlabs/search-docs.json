@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Results to return (default 10)."
       },
       "query": {
@@ -41,7 +40,6 @@
       },
       "section": {
         "type": "string",
-        "example": "docs",
         "description": "`docs` for guides and product pages, `api` for API reference endpoints."
       }
     }

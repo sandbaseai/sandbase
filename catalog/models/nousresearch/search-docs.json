@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum hits, 1-20. Defaults to 10."
       },
       "query": {
@@ -41,7 +40,6 @@
       },
       "language": {
         "type": "string",
-        "example": "en",
         "description": "Docs language. Defaults to `en`."
       }
     }

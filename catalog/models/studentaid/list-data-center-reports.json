@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Maximum report files to return (1-100)."
       },
       "query": {
@@ -38,12 +37,10 @@
       },
       "section": {
         "type": "string",
-        "example": "student/portfolio",
         "description": "Data Center subpage path (e.g. student/portfolio, student/title-iv, student/application-volume, student/default)."
       },
       "file_type": {
         "type": "string",
-        "example": "xls",
         "description": "Optional file extension filter."
       }
     }

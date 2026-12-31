@@ -31,12 +31,10 @@
     "properties": {
       "chain": {
         "type": "string",
-        "example": "sol",
         "description": "Chain slug as gmgn.ai uses it in its URLs (sol, eth, base, bsc, tron, monad). Default sol."
       },
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Maximum tokens (and wallets) to return; the site returns up to about 60 of each."
       },
       "query": {
@@ -46,7 +44,6 @@
       },
       "include_wallets": {
         "type": "boolean",
-        "example": false,
         "description": "Also return wallet matches."
       }
     }

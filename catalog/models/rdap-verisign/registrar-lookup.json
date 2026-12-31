@@ -31,7 +31,6 @@
     "properties": {
       "tld": {
         "type": "string",
-        "example": "com",
         "description": "Registry base path to query; the registrar record is the same under both."
       },
       "iana_id": {

@@ -41,7 +41,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Licences per page."
       },
       "county": {
@@ -54,12 +53,10 @@
       },
       "source": {
         "type": "string",
-        "example": "ccb",
         "description": "`ccb`: Construction Contractors Board active licences (g77e-6bhs, daily). `bcd`: Building Codes Division active trade licences and certifications (vhbr-cuaq, monthly)."
       },
       "specialty": {
         "type": "string",
-        "example": "Residential General",
         "description": "Case-insensitive substring. ccb: endorsement name (`Residential General`, `Home Inspector`). bcd: profession (Electrical, Plumbing, Boiler, Elevator, Prefab, Certification, Combo License, RV and Manuf Dwellings)."
       },
       "issued_since": {
@@ -68,7 +65,6 @@
       },
       "license_type": {
         "type": "string",
-        "example": "Plumbing Contractor",
         "description": "Case-insensitive substring. ccb: endorsement code, e.g. RGC (residential general), RSC (residential specialty), CGC1/CGC2 (commercial general), CSC1/CSC2, RLC, LBPR (lead-based paint), OCHI (home inspector), OCLS (locksmith). bcd: licence type, e.g. `Plumbing Contractor`, `JP-Journeyman Plumber`, `C-Electrical Contractor`."
       },
       "expires_after": {
@@ -77,7 +73,6 @@
       },
       "license_number": {
         "type": "string",
-        "example": "28417",
         "description": "Licence number, exact (CCB `28417` or `5001OCLS`, BCD `26-45C`); case-insensitive. Pattern: ^[A-Za-z0-9-]+$."
       }
     }

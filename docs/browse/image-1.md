@@ -2,7 +2,7 @@
 
 Page 1 of 2 · [All image ranges](../INDEX.md#image) · [Next page](image-2.md)
 
-[Search all image models](https://sandbaseai.github.io/cli/catalog/#filters=type=image) · [Compare USD per call (71 of 255)](https://sandbaseai.github.io/cli/catalog/#filters=type=image&sort=call)
+[Search all image models](https://sandbaseai.github.io/cli/catalog/#filters=type=image) · [Only IDs ending in `:free`](https://sandbaseai.github.io/cli/catalog/#filters=type=image&free=1) · [Compare USD per call (71 of 256)](https://sandbaseai.github.io/cli/catalog/#filters=type=image&sort=call)
 
 [Choose an image or video model](../guides/media-selection.md) · [选择图片或视频模型](../guides/media-selection.zh-CN.md)
 

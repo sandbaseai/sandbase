@@ -31,17 +31,14 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page of reviews."
       },
       "sort": {
         "type": "string",
-        "example": "DESC",
         "description": "DESC (newest first, default) or ASC."
       },
       "rating": {
         "type": "number",
-        "example": 0,
         "description": "Only reviews with this many stars (1-5); 0 or omitted = all."
       },
       "product_id": {
@@ -51,7 +48,6 @@
       },
       "with_media": {
         "type": "boolean",
-        "example": false,
         "description": "Only reviews with photos/videos."
       }
     }

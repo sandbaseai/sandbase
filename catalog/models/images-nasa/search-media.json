@@ -56,9 +56,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Terms to match in the keywords field."
       },
       "location": {
@@ -67,22 +64,18 @@
       },
       "year_end": {
         "type": "number",
-        "example": 1900,
         "description": "Year end."
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Page size."
       },
       "media_type": {
         "type": "string",
-        "example": "audio",
         "description": "Media type to return; defaults to audio."
       },
       "year_start": {
         "type": "number",
-        "example": 1900,
         "description": "Year start."
       },
       "continuation": {
@@ -95,7 +88,6 @@
       },
       "include_files": {
         "type": "boolean",
-        "example": false,
         "description": "Resolve preview_url/download_url for audio and video hits (one manifest request per hit). Images always carry them."
       }
     }

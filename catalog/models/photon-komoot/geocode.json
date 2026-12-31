@@ -31,22 +31,18 @@
     "properties": {
       "lat": {
         "type": "number",
-        "example": 10,
         "description": "Optional latitude bias."
       },
       "lon": {
         "type": "number",
-        "example": 10,
         "description": "Optional longitude bias."
       },
       "lang": {
         "type": "string",
-        "example": "default",
         "description": "Preferred result language."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum number of results (default 5)."
       },
       "query": {

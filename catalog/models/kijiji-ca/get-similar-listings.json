@@ -31,11 +31,11 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "1 to 20, default 10."
       },
       "listing_id": {
         "type": "string",
+        "example": "1724548750",
         "description": "Pattern: ^[0-9]{1,12}$."
       }
     }

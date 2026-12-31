@@ -33,7 +33,6 @@
       },
       "agency": {
         "type": "string",
-        "example": "all",
         "description": "SDMX agency id, e.g. OECD.CTP.TPS, OECD.SDD.STES, OECD.SDD.TPS, or `all` (1,550 flows, ~570 KB upstream). Pattern: ^(all|[A-Za-z0-9_.]{1,64})$."
       },
       "cursor": {
@@ -42,7 +41,6 @@
       },
       "page_size": {
         "type": "number",
-        "example": 100,
         "description": "Page size."
       }
     }

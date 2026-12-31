@@ -31,22 +31,18 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page; default 1."
       },
       "size": {
         "type": "number",
-        "example": 10,
         "description": "Listings per page, 1-50; default 10."
       },
       "sort": {
         "type": "string",
-        "example": "price+shipping",
         "description": "Sort field; default price+shipping."
       },
       "order": {
         "type": "string",
-        "example": "asc",
         "description": "Sort order; default asc."
       },
       "language": {
@@ -54,9 +50,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Language names, e.g. English, Japanese."
       },
       "printing": {
@@ -64,9 +57,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Printing names, e.g. Normal, Holofoil, Reverse Holofoil, Foil."
       },
       "condition": {
@@ -74,9 +64,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Condition names as the source spells them, e.g. Near Mint, Lightly Played, Unopened."
       },
       "product_id": {

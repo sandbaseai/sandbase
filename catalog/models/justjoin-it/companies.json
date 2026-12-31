@@ -33,7 +33,6 @@
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Page number; default 1."
       },
       "cities": {
@@ -41,9 +40,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Cities."
       },
       "industry": {
@@ -52,7 +48,6 @@
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Default 20."
       },
       "company_type": {
@@ -61,12 +56,10 @@
       },
       "shuffle_seed": {
         "type": "number",
-        "example": 10,
         "description": "Seed the previous page returned, for a stable order across pages."
       },
       "actively_recruiting": {
         "type": "boolean",
-        "example": false,
         "description": "Actively recruiting."
       }
     }

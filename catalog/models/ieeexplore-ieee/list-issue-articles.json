@@ -32,7 +32,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Page."
       },
       "issue_number": {
@@ -42,7 +41,6 @@
       },
       "rows_per_page": {
         "type": "number",
-        "example": 25,
         "description": "Rows per page."
       },
       "publication_number": {

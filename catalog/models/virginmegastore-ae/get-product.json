@@ -29,7 +29,6 @@
     "properties": {
       "url": {
         "type": "string",
-        "example": "/p/{code}",
         "description": "A virginmegastore.ae product URL containing `/p/{code}`; used when `product_code` is absent."
       },
       "product_code": {

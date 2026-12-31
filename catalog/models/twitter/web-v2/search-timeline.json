@@ -41,13 +41,11 @@
       "need_format": {
         "type": "boolean",
         "title": "Need Format",
-        "example": false,
         "description": "twitter / Whether to format the response into the simplified / twitter / web structure (default False returns raw X GraphQL)"
       },
       "search_type": {
         "type": "string",
         "title": "Search Type",
-        "example": "Top",
         "description": "Search type"
       }
     }

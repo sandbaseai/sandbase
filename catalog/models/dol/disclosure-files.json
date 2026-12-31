@@ -33,12 +33,10 @@
       },
       "program": {
         "type": "string",
-        "example": "lca",
         "description": "Only this program."
       },
       "fiscal_year": {
         "type": "number",
-        "example": 2008,
         "description": "Only this fiscal year."
       }
     }

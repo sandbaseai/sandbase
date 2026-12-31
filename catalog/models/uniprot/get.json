@@ -29,7 +29,6 @@
     "properties": {
       "url": {
         "type": "string",
-        "example": "https://www.uniprot.org/uniprotkb/P04637/entry",
         "description": "UniProtKB entry URL, e.g. `https://www.uniprot.org/uniprotkb/P04637/entry`. Exactly one of `accession` and `url`."
       },
       "accession": {
@@ -39,12 +38,10 @@
       },
       "include_sequence": {
         "type": "boolean",
-        "example": false,
         "description": "Also return the amino-acid sequence in `sequence.value`."
       },
       "include_references": {
         "type": "boolean",
-        "example": false,
         "description": "Also return the entry's cited references in `references`: every paper or submission UniProt cites, with PubMed ID and DOI, so that `PubMed` and `Ref.N` evidence can be joined to its full citation. Off by default: heavily studied entries cite hundreds."
       }
     }

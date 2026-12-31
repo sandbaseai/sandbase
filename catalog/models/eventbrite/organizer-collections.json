@@ -35,6 +35,7 @@
       },
       "organizer_id": {
         "type": "string",
+        "example": "33700555037",
         "description": "Number of the organizer, such as 33700555037, or the organizer's eventbrite.com link."
       }
     }

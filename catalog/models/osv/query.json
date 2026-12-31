@@ -55,7 +55,6 @@
       },
       "include_details": {
         "type": "boolean",
-        "example": false,
         "description": "Add each record's full Markdown description (`details`); off by default to keep answers small."
       }
     }

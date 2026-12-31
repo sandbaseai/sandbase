@@ -29,7 +29,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Starts at 1. A page past the end is an error."
       },
       "place": {
@@ -43,17 +42,14 @@
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Rows per page, default 50."
       },
       "voivodeship": {
         "type": "string",
-        "example": "Berlin",
         "description": "Voivodeship of 1975 to 1998 the place lay in, or the country for places abroad."
       },
       "denomination": {
         "type": "string",
-        "example": "adwentyści",
         "description": "The site's own word, e.g. mojżeszowe (Jewish), rzymskokatolickie (Roman Catholic), urząd stanu cywilnego (civil registry office)."
       },
       "fonds_reference": {

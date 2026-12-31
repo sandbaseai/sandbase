@@ -4,13 +4,13 @@
 
 [Platform directory](../../../docs/platforms/sandbase.md) · [Browse by type](../../../docs/INDEX.md#audio) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sandbase%2Faudio-to-midi#inspect)
 
-**Price:** variable (reference: $2.4) · **Modes:** async
+**Price:** variable (reference: $0.1) · **Modes:** async
 
 Transcribe a recording into a MIDI file. Select instruments, adjust timing quantization, preserve velocity and optionally return note data or separated tracks.
 
 ## Pricing
 
-- Usage-based. Billed per call from metered usage; the reference price is typical. Reference: **$2.4**
+- Usage-based. Billed per call from metered usage; the reference price is typical. Reference: **$0.1**
 
 ## Call it
 
@@ -138,7 +138,7 @@ Poll GET /v1/run/{id} until a terminal status. On success, download outputs[0].u
 
 ### Pricing
 
-$0.08 per minute of source audio, prorated by duration. A 3-minute recording costs $0.24. The worker reports the decoded audio duration. When this is unavailable, the server uses the probed input duration. If the duration cannot be determined, the 30-minute maximum applies ($2.40). Estimates can show this maximum before processing.
+$0.10 per minute of source audio, prorated by duration. A 3-minute recording costs $0.30. The worker reports the decoded audio duration. When this is unavailable, the server uses the probed input duration. If the duration cannot be determined, the 30-minute maximum applies ($3.00). Estimates can show this maximum before processing.
 
 ---
 Machine-readable: [`catalog/models/sandbase/audio-to-midi.json`](../../../catalog/models/sandbase/audio-to-midi.json) · Store page: https://www.sandbase.ai/model/sandbase/audio-to-midi

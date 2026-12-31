@@ -31,6 +31,7 @@
     "properties": {
       "date": {
         "type": "string",
+        "example": "2026-12-15",
         "description": "The day, a Beijing-time date YYYY-MM-DD from a year ago to 60 days ahead; days after today give the presale box office so far."
       },
       "sort": {

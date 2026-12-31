@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 500,
         "description": "Rows per page. Every page costs one full member read, so prefer large pages."
       },
       "state": {

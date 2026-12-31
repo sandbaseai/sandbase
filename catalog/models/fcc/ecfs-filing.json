@@ -29,7 +29,6 @@
     "properties": {
       "url": {
         "type": "string",
-        "example": "id_submission",
         "description": "A pasted https://www.fcc.gov/ecfs/search/search-filings/filing/{id} or /ecfs/document/{id}/{n} URL; alternative to `id_submission`."
       },
       "id_submission": {

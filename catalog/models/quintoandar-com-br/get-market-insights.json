@@ -31,7 +31,6 @@
     "properties": {
       "mode": {
         "type": "string",
-        "example": "rent",
         "description": "Market mode: rent or sale (default rent)."
       },
       "location": {

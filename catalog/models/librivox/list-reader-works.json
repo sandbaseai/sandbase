@@ -33,12 +33,10 @@
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page (default 1); pass next_page to continue."
       },
       "sort": {
         "type": "string",
-        "example": "alpha",
         "description": "alpha (default) or catalog_date (newest first)"
       },
       "reader_id": {
@@ -48,7 +46,6 @@
       },
       "project_type": {
         "type": "string",
-        "example": "either",
         "description": "either (default), solo or group (collaborative) projects"
       }
     }

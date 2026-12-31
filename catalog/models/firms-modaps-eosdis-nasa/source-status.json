@@ -29,17 +29,14 @@
     "properties": {
       "region": {
         "type": "string",
-        "example": "Global",
         "description": "File region stem (from /api/coordinates/all). Default Global."
       },
       "sensor": {
         "type": "string",
-        "example": "suomi-npp-viirs-c2",
         "description": "File family (path segment under /data/active_fire/). Omitted: every sensor that posts the region (landsat only posts Canada and USA_contiguous_and_Hawaii)."
       },
       "window": {
         "type": "string",
-        "example": "24h",
         "description": "Rolling window of the file. Omitted: all three."
       }
     }

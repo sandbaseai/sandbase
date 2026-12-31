@@ -34,7 +34,6 @@
       },
       "language": {
         "type": "string",
-        "example": "english",
         "description": "Steam language name for localized text, e.g. english, german, french. Default english. Pattern: ^[a-z]{2,20}$."
       }
     }

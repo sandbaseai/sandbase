@@ -33,7 +33,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Projects per page, default 20."
       },
       "query": {
@@ -42,7 +41,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Results to skip; use next_offset from the previous page."
       },
       "skills": {
@@ -50,9 +48,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Skill names, slugs or ids from Freelancer.com's skill list, e.g. ['HTML', 'css'] or ['wordpress']. A project matches if it has any of them."
       },
       "languages": {
@@ -60,34 +55,26 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Two-letter codes of the language the project is posted in, e.g. ['de'] for German-language projects."
       },
       "budget_max": {
         "type": "number",
-        "example": 10,
         "description": "US dollars. Fixed-price projects whose budget range starts at or below this amount (ranges overlap; a $30-$250 project matches 250)."
       },
       "budget_min": {
         "type": "number",
-        "example": 10,
         "description": "US dollars. Fixed-price projects whose budget range reaches at least this amount."
       },
       "project_type": {
         "type": "string",
-        "example": "any",
         "description": "Fixed-price, hourly, or both (default). Contests are never included."
       },
       "hourly_rate_max": {
         "type": "number",
-        "example": 10,
         "description": "US dollars per hour, for hourly projects; overlap semantics like budget_max."
       },
       "hourly_rate_min": {
         "type": "number",
-        "example": 10,
         "description": "US dollars per hour, for hourly projects; overlap semantics like budget_min."
       }
     }

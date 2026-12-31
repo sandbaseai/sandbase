@@ -31,12 +31,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based result page; the site serves 50 hits per page and at most 50 pages."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Return at most this many hits from the page (the site renders about 50 per page, occasionally a few more with promoted hits); omitted returns every rendered hit. Pagination is unaffected."
       },
       "query": {
@@ -46,7 +44,6 @@
       },
       "locale": {
         "type": "string",
-        "example": "uae-en",
         "description": "Storefront and language ({country}-{lang}). uae-en and uae-ar are verified; the Saudi and Egypt storefronts answered 403/429 to the runner's US exits during development and are best-effort."
       },
       "filters": {
@@ -55,22 +52,18 @@
       },
       "sort_by": {
         "type": "string",
-        "example": "popularity",
         "description": "Sort key as the site names it; omitted means the site default (popularity)."
       },
       "sort_dir": {
         "type": "string",
-        "example": "asc",
         "description": "Sort direction; the site default is desc."
       },
       "max_price": {
         "type": "number",
-        "example": 10,
         "description": "Upper price bound in the storefront currency (rendered as f[price][max])."
       },
       "min_price": {
         "type": "number",
-        "example": 10,
         "description": "Lower price bound in the storefront currency (rendered as f[price][min])."
       }
     }

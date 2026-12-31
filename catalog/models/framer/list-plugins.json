@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum plugins to return (default 25, max 64)."
       },
       "query": {

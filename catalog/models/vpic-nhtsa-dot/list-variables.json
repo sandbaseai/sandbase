@@ -29,7 +29,6 @@
     "properties": {
       "variable": {
         "type": "string",
-        "example": "143",
         "description": "Variable ID (`143`) or exact name (`Error Code`). Omit for the full dictionary."
       }
     }

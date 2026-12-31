@@ -43,12 +43,10 @@
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page; has_more says whether the next page exists."
       },
       "sort": {
         "type": "string",
-        "example": "date_desc",
         "description": "Ordering. Defaults to modified_desc with modified_since, otherwise date_desc; date_asc with from lists upcoming meetings first."
       },
       "client": {
@@ -58,12 +56,10 @@
       },
       "body_id": {
         "type": "number",
-        "example": 10,
         "description": "Only meetings of this body (BodyId from bodies)."
       },
       "page_size": {
         "type": "number",
-        "example": 20,
         "description": "Records per page, 1 to 100."
       },
       "modified_since": {

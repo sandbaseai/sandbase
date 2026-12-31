@@ -1,0 +1,213 @@
+{
+  "name": "sandbase/upscale-image-air:free",
+  "display_name": "Image Upscale Air (RealPLKSR 4x) (free)",
+  "type": "image",
+  "vendor": "SandBase",
+  "vendor_slug": "sandbase",
+  "description": "Free rate-limited tier of Image Upscale Air powered by 4xNomosWebPhoto_RealPLKSR. Fast, deterministic photo restoration and super-resolution up to 4K with JPEG, PNG, or WebP output. Switch to sandbase/upscale-image-air for higher throughput without free-tier limits.",
+  "tags": [
+    "image-to-image",
+    "upscaling"
+  ],
+  "capabilities": [
+    "image-to-image",
+    "upscaling"
+  ],
+  "modes": [
+    "async"
+  ],
+  "default_mode": "async",
+  "endpoints": {
+    "run": "POST /v1/run",
+    "get_run": "GET /v1/run/{id}"
+  },
+  "input_schema": {
+    "type": "object",
+    "required": [
+      "input_url"
+    ],
+    "properties": {
+      "input_url": {
+        "type": "string",
+        "title": "Source image",
+        "format": "uri",
+        "pattern": "^https?://",
+        "description": "Source image file or public HTTP(S) URL (JPEG, PNG, or WebP, up to 64 MiB and 64 MP)."
+      },
+      "upscale_mode": {
+        "enum": [
+          "factor",
+          "target"
+        ],
+        "type": "string",
+        "title": "Upscale mode",
+        "default": "factor",
+        "description": "Sizing mode: 'factor' scales by upscale_factor; 'target' scales the shorter side to target_resolution. When omitted, defaults to 'target' if only target_resolution is provided, otherwise 'factor'."
+      },
+      "output_format": {
+        "enum": [
+          "jpg",
+          "png",
+          "webp"
+        ],
+        "type": "string",
+        "title": "Output format",
+        "default": "jpg",
+        "description": "Output image encoding format."
+      },
+      "output_quality": {
+        "type": "integer",
+        "title": "Output quality",
+        "default": 95,
+        "maximum": 100,
+        "minimum": 1,
+        "description": "Compression quality (1–100) for JPEG and WebP outputs."
+      },
+      "upscale_factor": {
+        "type": "number",
+        "title": "Upscale factor",
+        "default": 2,
+        "maximum": 16,
+        "minimum": 0.01,
+        "description": "Scale multiplier applied when upscale_mode is 'factor' (output capped at 4096x4096 pixels and 8192 px per side)."
+      },
+      "target_resolution": {
+        "enum": [
+          "720p",
+          "1080p",
+          "1440p",
+          "2k",
+          "2160p",
+          "4k"
+        ],
+        "type": "string",
+        "title": "Target resolution",
+        "default": "1080p",
+        "description": "Target shorter-side resolution tier used when upscale_mode is 'target' (2k maps to 1440p; 4k maps to 2160p)."
+      }
+    }
+  },
+  "response_schema": {
+    "type": "object",
+    "title": "GenerationResponse",
+    "required": [
+      "id",
+      "status"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "description": "Unique identifier for the generation task."
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message if the task failed. Empty on success."
+      },
+      "model": {
+        "type": "string",
+        "description": "Model ID used for the prediction."
+      },
+      "status": {
+        "enum": [
+          "pending",
+          "running",
+          "completed",
+          "failed",
+          "timeout"
+        ],
+        "type": "string",
+        "description": "Status of the task: pending, running, completed, failed, or timeout."
+      },
+      "outputs": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "title": "OutputItem",
+          "required": [
+            "url"
+          ],
+          "properties": {
+            "url": {
+              "type": "string",
+              "format": "uri",
+              "description": "Download URL for the upscaled image."
+            },
+            "meta": {
+              "type": "object",
+              "description": "Output metadata including width, height, seed, inference_s, and total_s."
+            },
+            "content_type": {
+              "type": "string",
+              "description": "MIME type of the upscaled image (image/jpeg, image/png, or image/webp)."
+            }
+          }
+        },
+        "description": "Array of generated content. Empty when status is not completed."
+      }
+    }
+  },
+  "pricing": {
+    "currency": "USD",
+    "model": "formula",
+    "formula": "0",
+    "formula_variables": [],
+    "reference_price": 0,
+    "price_examples": [
+      {
+        "params": {},
+        "usd": 0
+      }
+    ]
+  },
+  "examples": [
+    {
+      "input": {
+        "input_url": "https://static.sandbase.ai/examples/27f868dc-5efc-4e7d-a925-4db7bd567e02/input/292f4f0e-1214-4f16-813a-2494a0841271.jpg",
+        "output_format": "jpg",
+        "output_quality": 95,
+        "target_resolution": "4k",
+        "upscale_mode": "target"
+      },
+      "output": [
+        {
+          "content_type": "image/jpeg",
+          "meta": {
+            "height": 2160,
+            "inference_s": 0.777,
+            "seed": 42,
+            "total_s": 3.3264,
+            "width": 3840
+          },
+          "url": "https://static.sandbase.ai/examples/27f868dc-5efc-4e7d-a925-4db7bd567e02/output/36cfaa3c-0368-42e0-8689-ec3e34fbd886.jpg"
+        }
+      ],
+      "default": true
+    },
+    {
+      "input": {
+        "input_url": "https://static.sandbase.ai/examples/09f4e6a7-1d45-4bfe-98ff-5991d8950abe/input/877d5691-c1c1-4a69-a9b1-1898699d8452.jpg",
+        "output_format": "png",
+        "upscale_factor": 2,
+        "upscale_mode": "factor"
+      },
+      "output": [
+        {
+          "content_type": "image/png",
+          "meta": {
+            "height": 1080,
+            "inference_s": 0.3884,
+            "seed": 42,
+            "total_s": 3.1215,
+            "width": 1920
+          },
+          "url": "https://static.sandbase.ai/examples/09f4e6a7-1d45-4bfe-98ff-5991d8950abe/output/566270d8-0de6-4a95-bee1-48bdf585109c.png"
+        }
+      ]
+    }
+  ],
+  "readme": "# Image Upscale Air (RealPLKSR 4x) (free)\n\nFree rate-limited tier of Image Upscale Air powered by `4xNomosWebPhoto_RealPLKSR` (CC-BY-4.0, Philip Hofmann). Submit an image file or accessible URL for fast, deterministic photo restoration and super-resolution up to 4K with alpha transparency preserved.\n\n## Request\n\n```json\n{\n  \"model\": \"sandbase/upscale-image-air:free\",\n  \"input_url\": \"https://example.org/photo.jpg\",\n  \"upscale_mode\": \"target\",\n  \"target_resolution\": \"4k\",\n  \"output_format\": \"jpg\",\n  \"output_quality\": 95\n}\n```\n\nUse `POST /v1/run` and pass model parameters at the top level. Keep the `:free` suffix in the API `model` field.\n\n## Parameters\n\n| Field | Type | Default | Notes |\n|---|---|---|---|\n| `input_url` | image file or URL, required | — | JPEG, PNG, or WebP, up to 64 MiB and 64 MP. |\n| `upscale_mode` | `factor` / `target` | inferred | Scales by `upscale_factor` or shorter-side `target_resolution`. |\n| `upscale_factor` | number `0.01`–`16` | `2` | Multiplier when `upscale_mode` is `factor`. |\n| `target_resolution` | `720p` / `1080p` / `1440p` / `2k` / `2160p` / `4k` | `1080p` | Shorter-side tier when `upscale_mode` is `target`. |\n| `output_format` | `jpg` / `png` / `webp` | `jpg` | Output image format. |\n| `output_quality` | integer `1`–`100` | `95` | JPEG/WebP compression quality. |\n\n## Result\n\nPoll `GET /v1/run/{id}` until a terminal status. On success, download `outputs[0].url`, check `outputs[0].content_type`, and read `outputs[0].meta` for `width`, `height`, `inference_s`, and `total_s`.\n\n## Limits\n\n- Subject to SandBase free-model per-minute and daily (UTC) rate limits by account tier.\n- One image per request; maximum input 64 MiB / 64 MP.\n- Output dimensions are even-aligned and capped at 16.78 MP (`4096x4096`) and 8192 px per side.\n- For production workloads without free-tier rate limits, switch to `sandbase/upscale-image-air` ($0.002/image).\n\n## Billing\n\n$0.00 per image (free tier, subject to account-tier rate limits).\n\n| Request | Price |\n|---|---|\n| One image | $0.00 |\n\n## Also on SandBase\n\nRelated: `sandbase/upscale-image-air` (paid high-throughput tier, $0.002/image), `sandbase/upscale-image-pro` (SeedVR2-3B diffusion restoration, $0.008/image).\n",
+  "cover_url": "https://static.sandbase.ai/admin-assets/2026/12/c715886f-a889-4181-8896-c0654ce5fb4b.jpg",
+  "page_url": "https://www.sandbase.ai/model/sandbase/upscale-image-air:free",
+  "published_at": "2026-12-31T00:00:00Z",
+  "created_at": "2026-12-31T03:41:37.357Z"
+}

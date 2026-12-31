@@ -29,12 +29,10 @@
     "properties": {
       "plan_set": {
         "type": "string",
-        "example": "tier_1",
         "description": "tier_1 (default, US and other tier-1 countries), tier_2, tier_3, or mcp (plans offered for Higgsfield MCP/CLI)."
       },
       "billing_period": {
         "type": "string",
-        "example": "monthly",
         "description": "monthly (default) or annual."
       }
     }

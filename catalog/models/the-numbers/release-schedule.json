@@ -29,17 +29,14 @@
     "properties": {
       "year": {
         "type": "number",
-        "example": 1900,
         "description": "Calendar year; omit for upcoming releases from today."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Rows to return, default 200; truncated says when more matched."
       },
       "month": {
         "type": "number",
-        "example": 10,
         "description": "Keep only releases in this month."
       }
     }

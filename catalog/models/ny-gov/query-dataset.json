@@ -40,7 +40,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum rows per page (default 20, max 1000)."
       },
       "order": {
@@ -57,7 +56,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based row offset (default 0)."
       },
       "select": {

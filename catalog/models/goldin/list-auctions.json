@@ -29,22 +29,18 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page over the returned list. Default 1."
       },
       "order": {
         "type": "string",
-        "example": "asc",
         "description": "Sort by end date. Default asc."
       },
       "status": {
         "type": "string",
-        "example": "Active",
         "description": "The site's status filter. Default Active."
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Default 50."
       }
     }

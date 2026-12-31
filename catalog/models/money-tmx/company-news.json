@@ -31,17 +31,14 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Page."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Items per page."
       },
       "locale": {
         "type": "string",
-        "example": "en",
         "description": "Locale."
       },
       "symbol": {

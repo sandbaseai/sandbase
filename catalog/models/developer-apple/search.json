@@ -36,7 +36,6 @@
       },
       "category": {
         "type": "string",
-        "example": "documentation",
         "description": "Optional filter, the same values the search page's tabs return (`filterCategory`). Omit for all content."
       }
     }

@@ -29,12 +29,10 @@
     "properties": {
       "url": {
         "type": "string",
-        "example": "topic_id",
         "description": "Topic URL, https://community.n8n.io/t/{slug}/{id}[/{post}]. Mutually exclusive with `topic_id`."
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based chunk of posts (20 per chunk)."
       },
       "topic_id": {
@@ -44,7 +42,6 @@
       },
       "include_html": {
         "type": "boolean",
-        "example": false,
         "description": "Also return each post's cooked HTML as `html`."
       }
     }

@@ -29,12 +29,10 @@
     "properties": {
       "event": {
         "type": "string",
-        "example": "MS",
         "description": "Event."
       },
       "limit": {
         "type": "number",
-        "example": 100,
         "description": "Limit."
       },
       "country": {
@@ -43,12 +41,10 @@
       },
       "category": {
         "type": "string",
-        "example": "SEN",
         "description": "Category."
       },
       "age_group": {
         "type": "string",
-        "example": "U19",
         "description": "Youth lists only."
       }
     }

@@ -29,7 +29,6 @@
     "properties": {
       "position": {
         "type": "string",
-        "example": "all",
         "description": "Position."
       }
     }

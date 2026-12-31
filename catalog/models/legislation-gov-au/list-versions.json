@@ -31,12 +31,10 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum versions per page ($top, default 20, max 100)."
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based item offset ($skip, default 0)."
       },
       "title_id": {

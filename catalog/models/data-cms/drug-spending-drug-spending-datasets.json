@@ -29,7 +29,6 @@
     "properties": {
       "dataset": {
         "type": "string",
-        "example": "part_d_annual",
         "description": "Dataset key: part_d_annual (Medicare Part D Spending by Drug), part_d_quarterly (Medicare Quarterly Part D Spending by Drug), part_b_annual (Medicare Part B Spending by Drug), part_b_quarterly (Medicare Quarterly Part B Spending by Drug), medicaid_annual (Medicaid Spending by Drug), part_d_geography (Medicare Part D Prescribers - by Geography and Drug)."
       }
     }

@@ -29,7 +29,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page; 24 rows per page (fixed by the site). Use next_page from the previous call."
       },
       "status": {
@@ -50,7 +49,6 @@
       },
       "notice_type": {
         "type": "string",
-        "example": "solicitation",
         "description": "Which ESBD list to search: solicitations (default) or pre-solicitation notices."
       },
       "posted_from": {
@@ -67,7 +65,6 @@
       },
       "include_presolicitations": {
         "type": "boolean",
-        "example": false,
         "description": "Solicitation list only: also include pre-solicitation notices (the site's includePreSolicitation flag)."
       }
     }

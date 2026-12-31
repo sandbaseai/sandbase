@@ -31,12 +31,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based results page number."
       },
       "sort": {
         "type": "string",
-        "example": "top",
         "description": "Optional sort order."
       },
       "query": {

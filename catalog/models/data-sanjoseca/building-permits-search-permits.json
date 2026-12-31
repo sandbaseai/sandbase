@@ -33,12 +33,10 @@
       },
       "sort": {
         "type": "string",
-        "example": "issued_desc",
         "description": "issued_desc: newest issued first; valuation_desc: largest declared valuation first."
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Rows per page."
       },
       "cursor": {
@@ -47,7 +45,6 @@
       },
       "status": {
         "type": "string",
-        "example": "any",
         "description": "Which published list to read. any (default): Active, Expired and permits issued in the last 30 days, each permit once. active: issued and not finaled or expired (includes under inspection); under_inspection: active permits with inspections under way; expired; issued_last_30_days: every permit issued in the last 30 days whatever its state, the list to poll for new permits. Finaled permits older than 30 days are not published."
       },
       "parcel_id": {
@@ -80,7 +77,6 @@
       },
       "min_valuation": {
         "type": "number",
-        "example": 10,
         "description": "Only permits whose declared valuation is at least this many USD."
       }
     }

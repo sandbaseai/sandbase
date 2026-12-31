@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum pages to return (default 25, max 200)."
       },
       "query": {
@@ -38,7 +37,6 @@
       },
       "section": {
         "type": "string",
-        "example": "docs",
         "description": "Optional top-level section filter (default all)."
       }
     }

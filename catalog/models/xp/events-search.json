@@ -33,12 +33,10 @@
       },
       "sort": {
         "type": "string",
-        "example": "start_datetime",
         "description": "Order by start time; prefix - for descending."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Most results per page, 1 to 100. XP's default is 50."
       },
       "title": {
@@ -58,9 +56,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Events at these venues, vnu_ ids from venues/search. At most 100."
       },
       "event_type": {
@@ -80,9 +75,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Events with any of these performers, prf_ ids from performers/search. At most 100."
       },
       "start_datetime_to": {

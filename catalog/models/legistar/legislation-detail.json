@@ -40,9 +40,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"sponsors\"]"
-        ],
         "description": "Sections to fetch (one extra request each). Defaults to all three; sections not requested are null."
       },
       "matter_id": {

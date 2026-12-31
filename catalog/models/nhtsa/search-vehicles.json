@@ -31,7 +31,6 @@
     "properties": {
       "max": {
         "type": "number",
-        "example": 10,
         "description": "Page size."
       },
       "query": {
@@ -41,7 +40,6 @@
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Zero-based offset; pass next_offset to continue."
       }
     }

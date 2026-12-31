@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Page, from 1."
       },
       "sort": {
         "type": "string",
-        "example": "default",
         "description": "default is Kaggle's own order. newest and oldest go by start, teams and reward from the most, deadline from the latest deadline."
       },
       "query": {
@@ -43,12 +41,10 @@
       },
       "status": {
         "type": "string",
-        "example": "any",
         "description": "active is open for submissions, completed is over. Default any."
       },
       "category": {
         "type": "string",
-        "example": "featured",
         "description": "Kind of competition. Community competitions are found only with this or with query."
       }
     }

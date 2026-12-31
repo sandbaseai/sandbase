@@ -31,7 +31,6 @@
     "properties": {
       "year": {
         "type": "number",
-        "example": 1900,
         "description": "Model year filter (vehicles only), e.g. 2026."
       },
       "dataset": {
@@ -41,12 +40,10 @@
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Records per page, 1 to 5000 (default 5000)."
       },
       "continuation": {
         "type": "string",
-        "example": "next_cursor",
         "description": "Opaque cursor from the previous page (`next_cursor`); it carries dataset, year, offset and publication id."
       }
     }

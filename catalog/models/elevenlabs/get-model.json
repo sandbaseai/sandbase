@@ -36,7 +36,6 @@
       },
       "max_chars": {
         "type": "number",
-        "example": 200,
         "description": "Truncate `content›; whole section when omitted."
       }
     }

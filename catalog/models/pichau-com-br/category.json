@@ -33,7 +33,6 @@
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page number; 36 products per page."
       },
       "path": {
@@ -43,12 +42,10 @@
       },
       "sort": {
         "type": "string",
-        "example": "price-asc",
         "description": "Sort order: price-asc, price-desc, name-asc or name-desc; omitted = the site's default order."
       },
       "limit": {
         "type": "number",
-        "example": 36,
         "description": "Return at most this many of the page's 36 cards (the page is fetched whole; items_on_page reports its size). Default 36."
       },
       "filters": {
@@ -57,7 +54,6 @@
       },
       "include_facets": {
         "type": "boolean",
-        "example": false,
         "description": "Include the facets (aggregations) block; false to keep the answer small."
       }
     }

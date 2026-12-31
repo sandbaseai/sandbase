@@ -33,12 +33,10 @@
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page."
       },
       "per_page": {
         "type": "number",
-        "example": 20,
         "description": "Items per page (the API accepts 6 to 40)."
       },
       "topic_id": {

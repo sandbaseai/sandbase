@@ -28,7 +28,6 @@
       "page": {
         "type": "integer",
         "title": "Page",
-        "example": 1,
         "description": "Page."
       },
       "category": {

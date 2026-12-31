@@ -31,7 +31,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Result page, 10 bills per page."
       },
       "keyword": {
@@ -41,7 +40,6 @@
       },
       "session_year": {
         "type": "string",
-        "example": "20252026",
         "description": "Session as the site codes it: two consecutive years, e.g. '20252026' (default), '20232024', down to '19992000'. Pattern: ^(19|20)[0-9]{2}(20)[0-9]{2}$."
       }
     }

@@ -31,12 +31,10 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Reviews per page."
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Index of the first review to return."
       },
       "entity_id": {

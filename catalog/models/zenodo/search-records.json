@@ -33,17 +33,14 @@
       },
       "sort": {
         "type": "string",
-        "example": "bestmatch",
         "description": "Default bestmatch with a query, newest without. newest/oldest order by deposit date; mostrecent is an alias for newest."
       },
       "type": {
         "type": "string",
-        "example": "publication",
         "description": "Resource type."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Results per page; default 10. Anonymous access allows at most 25."
       },
       "query": {
@@ -60,12 +57,10 @@
       },
       "access_right": {
         "type": "string",
-        "example": "open",
         "description": "Keep only records with this access right."
       },
       "all_versions": {
         "type": "boolean",
-        "example": false,
         "description": "true returns every version as its own result; default false returns the latest version of each record."
       },
       "continuation": {

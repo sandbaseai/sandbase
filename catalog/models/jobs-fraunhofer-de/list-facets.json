@@ -29,7 +29,6 @@
     "properties": {
       "locale": {
         "type": "string",
-        "example": "de_DE",
         "description": "de_DE lists German-language postings and labels (Bayern); en_US the English ones (Bavaria)."
       }
     }

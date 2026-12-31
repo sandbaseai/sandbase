@@ -31,7 +31,6 @@
     "properties": {
       "size": {
         "type": "number",
-        "example": 10,
         "description": "Default 8."
       },
       "keyword": {

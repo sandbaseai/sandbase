@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page number; the site serves 10 rows per page."
       },
       "sort": {
         "type": "string",
-        "example": "default",
         "description": "Site sort order (sortingType 0, 1, 2, 4, 5)."
       },
       "query": {
@@ -43,7 +41,6 @@
       },
       "scope": {
         "type": "string",
-        "example": "published",
         "description": "published: tenders currently open for buy/bidding (GetCurrentPublicTenderByPage). archived: closed tenders (GetArchivedTenderByPage)."
       },
       "ministry": {
@@ -52,7 +49,6 @@
       },
       "tender_type": {
         "type": "string",
-        "example": "External",
         "description": "External: tenders issued by the Tender Board (BTB). Internal: tenders issued by the purchasing authorities themselves. Omitted means both."
       }
     }

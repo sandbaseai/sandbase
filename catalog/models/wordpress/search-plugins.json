@@ -33,7 +33,6 @@
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based results page (default 1)."
       },
       "query": {
@@ -42,12 +41,10 @@
       },
       "browse": {
         "type": "string",
-        "example": "popular",
         "description": "Browse curated feed when query/tag is omitted (default 'popular')."
       },
       "per_page": {
         "type": "number",
-        "example": 10,
         "description": "Number of plugins per page (default 10, max 50)."
       }
     }

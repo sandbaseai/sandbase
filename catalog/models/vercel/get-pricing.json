@@ -29,7 +29,6 @@
     "properties": {
       "q": {
         "type": "string",
-        "example": "active cpu",
         "description": "Words that must all appear in the row's group, section, feature or description, e.g. `active cpu`."
       },
       "group": {
@@ -38,7 +37,6 @@
       },
       "include_faqs": {
         "type": "boolean",
-        "example": false,
         "description": "Include the pricing FAQs. Defaults to true."
       }
     }

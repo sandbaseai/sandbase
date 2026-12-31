@@ -31,7 +31,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Page."
       },
       "query": {
@@ -41,17 +40,14 @@
       },
       "locale": {
         "type": "string",
-        "example": "en",
         "description": "Locale."
       },
       "edition": {
         "type": "string",
-        "example": "professional",
         "description": "Edition."
       },
       "page_size": {
         "type": "number",
-        "example": 20,
         "description": "Hits per page (the site uses 20)."
       }
     }

@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum entries to return (default 25, max 100)."
       },
       "query": {
@@ -38,7 +37,6 @@
       },
       "order_type": {
         "type": "string",
-        "example": "all",
         "description": "Filter by document type (default 'all')."
       }
     }

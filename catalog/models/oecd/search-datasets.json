@@ -33,22 +33,18 @@
       },
       "start": {
         "type": "number",
-        "example": 0,
         "description": "Offset of the first dataset; use `next_start` from the previous page."
       },
       "topic": {
         "type": "string",
-        "example": "topic_facets[].value",
         "description": "Topic facet value from a previous result's `topic_facets[].value` or `datasets[].topics[].value`, for example `0|Economy#ECO#`."
       },
       "language": {
         "type": "string",
-        "example": "en",
         "description": "Catalogue language."
       },
       "page_size": {
         "type": "number",
-        "example": 20,
         "description": "Datasets per page (1-50)."
       }
     }

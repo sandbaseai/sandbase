@@ -31,12 +31,10 @@
     "properties": {
       "seed": {
         "type": "number",
-        "example": 0,
         "description": "Paging seed; 0 for the first page, then next_seed."
       },
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Limit."
       },
       "nav_key": {

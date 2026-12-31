@@ -35,7 +35,6 @@
       },
       "size": {
         "type": "number",
-        "example": 10,
         "description": "Maximum number of options; default 10."
       },
       "prefix": {
@@ -48,9 +47,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"category\"]"
-        ],
         "description": "Taxonomies to complete in; default `category` and `brand`."
       }
     }

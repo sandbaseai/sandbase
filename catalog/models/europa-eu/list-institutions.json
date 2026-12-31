@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based pagination index (default 0)."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum number of institutions to return (default 20)."
       },
       "query": {

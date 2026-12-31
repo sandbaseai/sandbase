@@ -40,12 +40,10 @@
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page; pass next_page from a previous response."
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Rows per page; defaults to 50."
       }
     }

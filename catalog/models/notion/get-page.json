@@ -42,7 +42,6 @@
       },
       "max_chars": {
         "type": "number",
-        "example": 10,
         "description": "Cut `content` to this many characters; `chars` still reports the full length."
       }
     }

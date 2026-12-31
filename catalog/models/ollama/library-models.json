@@ -29,7 +29,6 @@
     "properties": {
       "sort": {
         "type": "string",
-        "example": "popular",
         "description": "Order; the site default is `popular`."
       },
       "filter": {

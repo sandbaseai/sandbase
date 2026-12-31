@@ -31,17 +31,14 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 200,
         "description": "Rows to return from the 200-row chart (client-side slice; the page has no pagination)."
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Zero-based row offset into the chart; pass the previous call's next_cursor as an integer."
       },
       "period": {
         "type": "string",
-        "example": "daily",
         "description": "Period."
       },
       "country": {

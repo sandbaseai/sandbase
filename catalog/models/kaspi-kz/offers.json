@@ -35,12 +35,10 @@
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "0-based page; defaults to 0."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Offers per page; defaults to 10."
       },
       "city_id": {

@@ -33,7 +33,6 @@
       },
       "supported_only": {
         "type": "boolean",
-        "example": false,
         "description": "If true, return only currently supported PostgreSQL major versions."
       }
     }

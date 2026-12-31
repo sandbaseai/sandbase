@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 50,
         "description": "Events per page."
       },
       "cursor": {
@@ -42,17 +41,14 @@
       },
       "latitude": {
         "type": "number",
-        "example": 10,
         "description": "Circle center latitude; requires longitude and max_radius_km."
       },
       "order_by": {
         "type": "string",
-        "example": "time",
         "description": "Newest first (time), oldest first, largest first (magnitude) or smallest first."
       },
       "longitude": {
         "type": "number",
-        "example": 10,
         "description": "Circle center longitude."
       },
       "event_type": {
@@ -65,52 +61,42 @@
       },
       "alert_level": {
         "type": "string",
-        "example": "green",
         "description": "Only events with this PAGER alert level."
       },
       "max_depth_km": {
         "type": "number",
-        "example": 10,
         "description": "Max depth km."
       },
       "max_latitude": {
         "type": "number",
-        "example": 10,
         "description": "Rectangle north edge."
       },
       "min_depth_km": {
         "type": "number",
-        "example": 10,
         "description": "Min depth km."
       },
       "min_latitude": {
         "type": "number",
-        "example": 10,
         "description": "Rectangle south edge. Rectangle edges may be given in any subset; do not combine with the circle."
       },
       "max_longitude": {
         "type": "number",
-        "example": 10,
         "description": "Rectangle east edge."
       },
       "max_magnitude": {
         "type": "number",
-        "example": 10,
         "description": "Max magnitude."
       },
       "max_radius_km": {
         "type": "number",
-        "example": 10,
         "description": "Circle radius in kilometres."
       },
       "min_longitude": {
         "type": "number",
-        "example": 10,
         "description": "Rectangle west edge; values beyond +/-180 let a rectangle cross the antimeridian."
       },
       "min_magnitude": {
         "type": "number",
-        "example": 10,
         "description": "Min magnitude."
       }
     }

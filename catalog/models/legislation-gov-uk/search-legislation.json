@@ -29,32 +29,26 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page of 20 results; the continuation cursor is the next page number."
       },
       "sort": {
         "type": "string",
-        "example": "published",
         "description": "`published` orders by publication date, newest first (the site's What's New listing). Omit for the site's default relevance/title order."
       },
       "text": {
         "type": "string",
-        "example": "nationally significant infrastructure project",
         "description": "Full-text search words, e.g. `nationally significant infrastructure project`."
       },
       "type": {
         "type": "string",
-        "example": "primary+secondary",
         "description": "Legislation type code (`ukpga`, `ukla`, `asp`, `asc`, `anaw`, `nia`, `uksi`, `wsi`, `ssi`, `nisr`, `eur`, `eudn`, `eudr`, ...) or family: `all`, `primary`, `secondary`, `primary+secondary` (default). Pattern: ^[a-z]{2,9}(\\+[a-z]{2,9})?$."
       },
       "year": {
         "type": "number",
-        "example": 1200,
         "description": "Calendar year of the legislation."
       },
       "title": {
         "type": "string",
-        "example": "Planning Act",
         "description": "Words that must appear in the title, e.g. `Planning Act`."
       }
     }

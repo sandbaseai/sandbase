@@ -31,12 +31,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Page number, 24 offers per page."
       },
       "sort": {
         "type": "string",
-        "example": "best_selling",
         "description": "Sort."
       },
       "category": {
@@ -46,7 +44,6 @@
       },
       "in_stock_only": {
         "type": "boolean",
-        "example": false,
         "description": "Drop sold-out offers (default true)."
       }
     }

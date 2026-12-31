@@ -31,22 +31,18 @@
     "properties": {
       "chain": {
         "type": "string",
-        "example": "sol",
         "description": "Chain slug as gmgn.ai uses it in its URLs (sol, eth, base, bsc, tron, monad). Default sol."
       },
       "limit": {
         "type": "number",
-        "example": 100,
         "description": "Number of candles."
       },
       "metric": {
         "type": "string",
-        "example": "price",
         "description": "price: USD price candles; market_cap: USD market-cap candles."
       },
       "resolution": {
         "type": "string",
-        "example": "1m",
         "description": "Resolution."
       },
       "address_param": {

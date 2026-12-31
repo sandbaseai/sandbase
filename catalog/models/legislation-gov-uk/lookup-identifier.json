@@ -35,7 +35,6 @@
       },
       "year": {
         "type": "number",
-        "example": 1200,
         "description": "Year."
       },
       "title": {
@@ -45,7 +44,6 @@
       },
       "number": {
         "type": "number",
-        "example": 10,
         "description": "Number."
       }
     }

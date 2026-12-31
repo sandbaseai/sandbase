@@ -47,17 +47,14 @@
       },
       "answers_page": {
         "type": "number",
-        "example": 1,
         "description": "Pages above 25 need `key`: Stack Exchange serves deeper pages only with an application key (`access_denied` otherwise). Without one the last page reports partial coverage."
       },
       "answers_sort": {
         "type": "string",
-        "example": "votes",
         "description": "Answers sort."
       },
       "answers_pagesize": {
         "type": "number",
-        "example": 30,
         "description": "0 returns the question only."
       }
     }

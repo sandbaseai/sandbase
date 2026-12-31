@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum number of results per page (1-100)."
       },
       "query": {
@@ -41,22 +40,18 @@
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Zero-based result offset for pagination."
       },
       "status": {
         "type": "string",
-        "example": "all",
         "description": "Filter by registration status: all, active (ingeschreven), or deregistered (uitgeschreven)."
       },
       "branch_type": {
         "type": "string",
-        "example": "all",
         "description": "Filter by establishment type: all, main (hoofdvestiging), branch (nevenvestiging), or legal_entity (geenVestiging)."
       },
       "include_expired_names": {
         "type": "boolean",
-        "example": false,
         "description": "Include matches on expired trade names (vervallenHandelsnamen)."
       }
     }

@@ -31,7 +31,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Page."
       },
       "query": {
@@ -41,7 +40,6 @@
       },
       "page_size": {
         "type": "number",
-        "example": 20,
         "description": "Page size."
       }
     }

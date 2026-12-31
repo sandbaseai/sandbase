@@ -31,22 +31,18 @@
     "properties": {
       "chain": {
         "type": "string",
-        "example": "sol",
         "description": "Chain slug as gmgn.ai uses it in its URLs (sol, eth, base, bsc, tron, monad). Default sol."
       },
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Holders to return (1-100)."
       },
       "sort_by": {
         "type": "string",
-        "example": "amount_percentage",
         "description": "Server-side order; the site rejects other columns (usd_value, cost) with 400."
       },
       "direction": {
         "type": "string",
-        "example": "desc",
         "description": "Direction."
       },
       "address_param": {

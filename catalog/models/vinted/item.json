@@ -38,6 +38,7 @@
       },
       "item_id": {
         "type": "string",
+        "example": "11340260091",
         "description": "The number in the listing URL, e.g. \"6689775155\"; requires domain. Pattern: ^[0-9]{1,15}$."
       }
     }

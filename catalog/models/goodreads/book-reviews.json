@@ -36,12 +36,10 @@
       },
       "sort": {
         "type": "string",
-        "example": "default",
         "description": "default (Goodreads' community order, as on the book page), newest or oldest."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Reviews per page, default 30."
       },
       "cursor": {
@@ -50,7 +48,6 @@
       },
       "rating": {
         "type": "number",
-        "example": 5,
         "description": "Only reviews with this many stars."
       },
       "search": {

@@ -31,12 +31,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page of 24 hits; at most 42."
       },
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "`relevance` (site default), `price_asc` or `price_desc` by lowest price."
       },
       "query": {

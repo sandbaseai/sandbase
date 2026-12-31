@@ -35,7 +35,6 @@
       },
       "page_size": {
         "type": "number",
-        "example": 20,
         "description": "Page size."
       },
       "product_id": {

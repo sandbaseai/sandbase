@@ -53,7 +53,6 @@
       },
       "page_size": {
         "type": "number",
-        "example": 100,
         "description": "Page size."
       },
       "end_period": {
@@ -73,7 +72,6 @@
       },
       "last_n_observations": {
         "type": "number",
-        "example": 10,
         "description": "Last n observations."
       }
     }

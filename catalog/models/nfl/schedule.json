@@ -29,12 +29,10 @@
     "properties": {
       "week": {
         "type": "number",
-        "example": 10,
         "description": "Week number. Defaults to the current league week (required when `season` is not the current season)."
       },
       "season": {
         "type": "number",
-        "example": 1920,
         "description": "Season year (e.g. 2026). Defaults to the current league calendar season."
       },
       "season_type": {

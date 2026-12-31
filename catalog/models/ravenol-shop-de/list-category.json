@@ -36,12 +36,10 @@
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based listing page. Default 1."
       },
       "per_page": {
         "type": "number",
-        "example": 15,
         "description": "Products per page: one of the shop's page sizes 15, 30, 45, 60. Default 15."
       }
     }

@@ -33,6 +33,7 @@
       },
       "user_id": {
         "type": "string",
+        "example": "166215742",
         "description": "Numeric OfferUp user id (`seller.user_id` in `listing`, `ownerId` on the site), as a string or integer. Pattern: ^[0-9]{1,12}$."
       }
     }

@@ -29,7 +29,6 @@
     "properties": {
       "url": {
         "type": "string",
-        "example": "https://www.freep.nl/opdracht/<slug>",
         "description": "An assignment page URL, `https://www.freep.nl/opdracht/<slug>` (query string and fragment ignored). Exactly one of `slug` and `url`."
       },
       "slug": {

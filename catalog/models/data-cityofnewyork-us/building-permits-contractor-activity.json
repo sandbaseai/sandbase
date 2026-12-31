@@ -33,12 +33,10 @@
       },
       "sort": {
         "type": "string",
-        "example": "permits_desc",
         "description": "permits_desc (default): most permits first. valuation_desc (dob_now only): largest total estimated job cost first."
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Rows per page."
       },
       "cursor": {
@@ -47,7 +45,6 @@
       },
       "source": {
         "type": "string",
-        "example": "dob_now",
         "description": "dob_now (default): DOB NOW: Build – Approved Permits (rbx6-tga4), every permit issued through DOB NOW since 2016 except electrical, elevator and limited alteration, about 1 million rows. bis: DOB Permit Issuance (ipu4-2q9a), legacy BIS permits since 1989, about 4 million rows, still updated for permits that stay in BIS."
       },
       "borough": {

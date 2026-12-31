@@ -33,7 +33,6 @@
       },
       "language": {
         "type": "string",
-        "example": "en",
         "description": "Text language for names and descriptions: en (English), nb (Bokmål), nn (Nynorsk), sme (Northern Sami)."
       },
       "location_id": {

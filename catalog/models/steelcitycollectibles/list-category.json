@@ -33,12 +33,10 @@
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Result page, 1-based. Use `next_page` from the previous output to continue."
       },
       "sort": {
         "type": "string",
-        "example": "new",
         "description": "Sort order (the site's keys). Omitted: the site's default order."
       },
       "filters": {

@@ -29,7 +29,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page; 24 rows per page (fixed by the site). Use next_page from the previous call."
       },
       "keyword": {

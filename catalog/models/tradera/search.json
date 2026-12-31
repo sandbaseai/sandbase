@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Default 1."
       },
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "Leave out for Tradera's own order: relevance, or newest in some categories. Price orders use price_sek."
       },
       "query": {
@@ -44,37 +42,30 @@
       },
       "status": {
         "type": "string",
-        "example": "active",
         "description": "Default active. unsold is closed without a sale."
       },
       "max_price": {
         "type": "number",
-        "example": 10,
         "description": "SEK, inclusive. Compared with price_sek, as min_price."
       },
       "min_price": {
         "type": "number",
-        "example": 10,
         "description": "SEK, inclusive. Compared with price_sek, also for sold listings, so sold_price_sek can fall outside."
       },
       "category_id": {
         "type": "number",
-        "example": 10,
         "description": "A Tradera category number, e.g. 302393 for laptops, from categories."
       },
       "seller_type": {
         "type": "string",
-        "example": "private",
         "description": "Leave out for both."
       },
       "buyer_region": {
         "type": "string",
-        "example": "sweden",
         "description": "Where the buyer is. eu keeps sellers who sell to the EU or everywhere, international those who sell everywhere. Default sweden keeps all."
       },
       "listing_type": {
         "type": "string",
-        "example": "auction",
         "description": "auction and fixed_price both include auctions with a buy-now price. contact_only is adverts, mostly vehicles. Leave out for all."
       }
     }

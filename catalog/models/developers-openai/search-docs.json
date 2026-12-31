@@ -31,12 +31,10 @@
     "properties": {
       "site": {
         "type": "string",
-        "example": "api",
         "description": "api (default): developers.openai.com and platform.openai.com hits; all: every host the server indexes."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Hits requested from the server (default 10). Filtering by site can return fewer."
       },
       "query": {

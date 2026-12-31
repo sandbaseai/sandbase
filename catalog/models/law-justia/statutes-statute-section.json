@@ -50,12 +50,10 @@
       },
       "include_html": {
         "type": "boolean",
-        "example": false,
         "description": "Also return the section's inner HTML."
       },
       "max_requests": {
         "type": "number",
-        "example": 16,
         "description": "Upper bound on Justia pages fetched while resolving code/section."
       }
     }

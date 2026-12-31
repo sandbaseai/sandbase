@@ -34,17 +34,14 @@
       },
       "kind": {
         "type": "string",
-        "example": "auto",
         "description": "How to read compound; auto guesses from its shape. Set smiles for short SMILES that read as formulas or names (\"CO\")."
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Rows per page."
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Rows to skip, from next_offset."
       },
       "target": {
@@ -53,7 +50,6 @@
       },
       "outcome": {
         "type": "string",
-        "example": "active",
         "description": "Keep rows with this outcome."
       },
       "compound": {
@@ -62,7 +58,6 @@
       },
       "assay_type": {
         "type": "string",
-        "example": "confirmatory",
         "description": "Keep rows from assays of this type."
       }
     }

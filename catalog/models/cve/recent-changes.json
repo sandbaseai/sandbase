@@ -37,17 +37,14 @@
       },
       "hours": {
         "type": "number",
-        "example": 10,
         "description": "Window ending now, in hours. Default 24. Mutually exclusive with from/to."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Rows per page, default 100."
       },
       "change": {
         "type": "string",
-        "example": "all",
         "description": "all (default), new (newly published) or updated."
       },
       "cursor": {

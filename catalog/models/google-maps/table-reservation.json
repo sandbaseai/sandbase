@@ -47,6 +47,7 @@
       },
       "reservation_token": {
         "type": "string",
+        "example": "tiKXhaRLr-0",
         "description": "Parameter defines the reservation token of the place. It's returned as reservation_token, along with a ready-to-use serpapi_google_maps_table_reservation_link, for places with a \"Reserve a table\" button in the [local results](https://serpapi.com/maps-local-results) and [place results](https://serpapi.com/maps-place-results) of [Google Maps API](https://serpapi.com/google-maps-api), the [local results](https://serpapi.com/local-results) of [Google Local API](https://serpapi.com/google-local-api), and the [local results](https://serpapi.com/local-pack) and [knowledge graph](https://serpapi.com/knowledge-graph) of [Google Search API](https://serpapi.com/search-api). It can also be found in the Google Maps \"Reserve a table\" URL. For example, the reservation token for the URL https://www.google.com/maps/reserve/v/dine/c/P4ZcZa8maDw is P4ZcZa8maDw."
       }
     }

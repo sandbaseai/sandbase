@@ -41,7 +41,6 @@
       },
       "category": {
         "type": "string",
-        "example": "video",
         "description": "Only this catalog (fetches one page instead of two)."
       }
     }

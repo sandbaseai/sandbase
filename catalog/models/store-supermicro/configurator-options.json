@@ -36,7 +36,6 @@
       },
       "config_num": {
         "type": "number",
-        "example": 10,
         "description": "Configuration (chassis layout) from product.configurations; defaults to the first configurable one."
       }
     }

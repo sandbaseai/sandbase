@@ -29,7 +29,6 @@
     "properties": {
       "feed": {
         "type": "string",
-        "example": "hot",
         "description": "hot (popular now), newest, or staff_picks (DealNews creator picks)."
       }
     }

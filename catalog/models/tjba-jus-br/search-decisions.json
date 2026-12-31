@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page number (default 1)."
       },
       "sort": {
         "type": "string",
-        "example": "publication_date",
         "description": "Sort order: publication_date (default, newest first) or relevance."
       },
       "query": {
@@ -47,12 +45,10 @@
       },
       "acordaos": {
         "type": "boolean",
-        "example": false,
         "description": "Include collegiate rulings / acordaos (default true)."
       },
       "per_page": {
         "type": "number",
-        "example": 10,
         "description": "Decisions per page (default 10, max 50)."
       },
       "class_ids": {
@@ -79,7 +75,6 @@
       },
       "appeals_panel": {
         "type": "boolean",
-        "example": false,
         "description": "Include appeals panel (Turmas Recursais) decisions (default true)."
       },
       "rapporteur_ids": {
@@ -87,19 +82,14 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Optional rapporteur IDs (from list_filters)."
       },
       "second_instance": {
         "type": "boolean",
-        "example": false,
         "description": "Include 2nd-instance (Segundo Grau) decisions (default true)."
       },
       "monocratic_decisions": {
         "type": "boolean",
-        "example": false,
         "description": "Include single-judge monocratic decisions (default true)."
       }
     }

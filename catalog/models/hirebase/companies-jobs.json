@@ -31,12 +31,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Page number, from 1. Pages can overlap; deduplicate by _id."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Jobs per page, 1 to 100. Defaults to 10. Each job returned costs 2 credits."
       },
       "job_board": {

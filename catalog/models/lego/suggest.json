@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 6,
         "description": "Maximum text suggestions and maximum product suggestions, each."
       },
       "query": {
@@ -41,7 +40,6 @@
       },
       "locale": {
         "type": "string",
-        "example": "en-US",
         "description": "Storefront locale sent as the x-locale header (language-REGION, e.g. en-US, en-GB, de-DE, fr-CA). Selects currency, price, availability and the regional SKU. Verified live: en-US and en-GB. Pattern: ^[a-zA-Z]{2}-[a-zA-Z]{2}$."
       }
     }

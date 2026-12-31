@@ -31,12 +31,10 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 50,
         "description": "Maximum rows returned (newest first)."
       },
       "months": {
         "type": "number",
-        "example": 3,
         "description": "Look-back window in months."
       },
       "symbol": {

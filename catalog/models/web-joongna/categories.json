@@ -33,7 +33,6 @@
       },
       "parent_id": {
         "type": "number",
-        "example": 10,
         "description": "List the categories directly under this one, e.g. 6 for phones and tablets. Leave out for the top level."
       }
     }

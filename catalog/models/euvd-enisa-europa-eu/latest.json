@@ -29,7 +29,6 @@
     "properties": {
       "feed": {
         "type": "string",
-        "example": "latest",
         "description": "Which dashboard, default latest."
       }
     }

@@ -33,12 +33,10 @@
       },
       "top": {
         "type": "number",
-        "example": 10,
         "description": "Return the most popular articles published in the last N days instead of the newest."
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Page number, from 1 (default 1)."
       },
       "per_page": {

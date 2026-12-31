@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Maximum number of members to return (default 20)."
       },
       "query": {

@@ -33,17 +33,14 @@
       },
       "page": {
         "type": "number",
-        "example": 0,
         "description": "0-based result page. Pages above 0 need the searchResult module and one extra request."
       },
       "sort": {
         "type": "string",
-        "example": "RELEVANCE_DESC",
         "description": "Sort order. Anything but RELEVANCE_DESC goes through the searchResult module (one extra request)."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Return at most this many tiles of the page."
       },
       "query": {
@@ -53,7 +50,6 @@
       },
       "price_to": {
         "type": "number",
-        "example": 10,
         "description": "Upper price bound in EUR (searchResult module)."
       },
       "filter_ids": {
@@ -61,14 +57,10 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Category filter ids to pre-apply (from promoted_filters or filter_groups), e.g. [\"10219210\"]. Requires category_id."
       },
       "price_from": {
         "type": "number",
-        "example": 10,
         "description": "Lower price bound in EUR (searchResult module)."
       },
       "category_id": {
@@ -77,7 +69,6 @@
       },
       "include_filter_groups": {
         "type": "boolean",
-        "example": false,
         "description": "Also return the full filter groups (manufacturer, attributes) with hit counts. Large."
       }
     }

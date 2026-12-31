@@ -38,12 +38,10 @@
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Records per call. Default 25. A call reads whole award dates (and up to 12 upstream requests), so it can return fewer records with a next_cursor."
       },
       "include_abstract": {
         "type": "boolean",
-        "example": false,
         "description": "Include abstractText (2-6 KB per award). Default true."
       }
     }

@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 100,
         "description": "Maximum items per block."
       },
       "entity": {
@@ -41,7 +40,6 @@
       },
       "section": {
         "type": "string",
-        "example": "faq",
         "description": "Return only this block; all four when omitted."
       }
     }

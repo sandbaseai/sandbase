@@ -29,17 +29,14 @@
     "properties": {
       "type": {
         "type": "string",
-        "example": "songs",
         "description": "Type."
       },
       "limit": {
         "type": "number",
-        "example": 250,
         "description": "Limit."
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Offset."
       },
       "country": {

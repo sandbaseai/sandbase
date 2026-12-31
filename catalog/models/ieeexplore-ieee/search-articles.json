@@ -33,12 +33,10 @@
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page number; pass next_page from the previous result to continue."
       },
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "Sort."
       },
       "query": {
@@ -48,7 +46,6 @@
       },
       "year_to": {
         "type": "number",
-        "example": 1800,
         "description": "Latest publication year (inclusive). Defaults to 2100 when only year_from is given."
       },
       "author_id": {
@@ -57,7 +54,6 @@
       },
       "year_from": {
         "type": "number",
-        "example": 1800,
         "description": "Earliest publication year (inclusive). Defaults to 1800 when only year_to is given."
       },
       "content_types": {
@@ -65,14 +61,10 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"Journals\"]"
-        ],
         "description": "Restrict to these content types (site facet ContentType)."
       },
       "rows_per_page": {
         "type": "number",
-        "example": 25,
         "description": "Rows per page."
       }
     }

@@ -36,7 +36,6 @@
       },
       "levels": {
         "type": "number",
-        "example": 6,
         "description": "Levels below the top (or below parent) to include; default 2."
       },
       "parent": {

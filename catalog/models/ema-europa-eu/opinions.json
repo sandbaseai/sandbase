@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Limit."
       },
       "query": {
@@ -46,17 +45,14 @@
       },
       "outcome": {
         "type": "string",
-        "example": "positive",
         "description": "Outcome."
       },
       "pending": {
         "type": "boolean",
-        "example": false,
         "description": "true: only initial opinions awaiting the European Commission decision or under re-examination."
       },
       "category": {
         "type": "string",
-        "example": "Human",
         "description": "Category."
       },
       "date_from": {
@@ -65,7 +61,6 @@
       },
       "procedure": {
         "type": "string",
-        "example": "initial",
         "description": "Procedure."
       },
       "ema_product_number": {

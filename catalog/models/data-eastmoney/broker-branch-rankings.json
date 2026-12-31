@@ -29,17 +29,14 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page number (datacenter pageNumber)."
       },
       "cycle": {
         "type": "string",
-        "example": "1m",
         "description": "Statistics window: 1m, 3m, 6m or 1y (datacenter STATISTICS_CYCLE 01/02/03/04)."
       },
       "page_size": {
         "type": "number",
-        "example": 50,
         "description": "Rows per page (datacenter pageSize), 1-500."
       }
     }

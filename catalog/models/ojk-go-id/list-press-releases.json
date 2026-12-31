@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum items to return (default 10)."
       },
       "query": {
@@ -38,7 +37,6 @@
       },
       "language": {
         "type": "string",
-        "example": "en",
         "description": "Language edition: en (default) or id."
       }
     }

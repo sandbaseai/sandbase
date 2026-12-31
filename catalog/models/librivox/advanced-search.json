@@ -29,7 +29,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page (default 1); pass next_page to continue."
       },
       "title": {
@@ -47,7 +46,6 @@
       },
       "status": {
         "type": "string",
-        "example": "all",
         "description": "Project status (default all)"
       },
       "genre_id": {
@@ -60,12 +58,10 @@
       },
       "sort_order": {
         "type": "string",
-        "example": "alpha",
         "description": "alpha (default) or catalog_date (newest first)"
       },
       "project_type": {
         "type": "string",
-        "example": "either",
         "description": "either (default), solo or group (collaborative) projects"
       },
       "recorded_language": {

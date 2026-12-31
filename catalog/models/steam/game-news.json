@@ -41,17 +41,14 @@
       },
       "before": {
         "type": "number",
-        "example": 10,
         "description": "Only items posted before this unix time (seconds); use next_before from the previous page."
       },
       "max_length": {
         "type": "number",
-        "example": 500,
         "description": "Maximum characters of contents per item; 0 returns full contents. Default 500."
       },
       "official_only": {
         "type": "boolean",
-        "example": false,
         "description": "Only steam_community_announcements (developer posts), dropping third-party feeds. Default false."
       }
     }

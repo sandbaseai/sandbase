@@ -29,27 +29,22 @@
     "properties": {
       "chain": {
         "type": "string",
-        "example": "sol",
         "description": "Chain slug as gmgn.ai uses it in its URLs (sol, eth, base, bsc, tron, monad). Default sol."
       },
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Maximum tokens."
       },
       "period": {
         "type": "string",
-        "example": "1h",
         "description": "Ranking window."
       },
       "sort_by": {
         "type": "string",
-        "example": "swaps",
         "description": "Ranking field."
       },
       "direction": {
         "type": "string",
-        "example": "desc",
         "description": "Direction."
       }
     }

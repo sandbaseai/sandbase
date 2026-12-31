@@ -29,7 +29,6 @@
     "properties": {
       "meter_id": {
         "type": "string",
-        "example": "meterId eq",
         "description": "Billing meter GUID (`meterId eq`). Pattern: ^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$."
       },
       "sku_name": {
@@ -38,7 +37,6 @@
       },
       "price_type": {
         "type": "string",
-        "example": "Consumption",
         "description": "`priceType eq`: Consumption (salary-as-you-go, spot, low priority), DevTestConsumption or Reservation. Omit for all types. Narrow a Reservation listing with a product or SKU filter."
       },
       "arm_sku_name": {
@@ -60,7 +58,6 @@
       },
       "currency_code": {
         "type": "string",
-        "example": "USD",
         "description": "Billing currency (`currencyCode`), ISO 4217. Default USD; EUR verified. Pattern: ^[A-Z]{3}$."
       },
       "service_family": {
@@ -74,7 +71,6 @@
       },
       "include_savings_plan": {
         "type": "boolean",
-        "example": false,
         "description": "Request api-version 2023-01-01-preview, which adds `savings_plan` (1 Year / 3 Years) to eligible Consumption rows."
       },
       "product_name_contains": {
@@ -83,7 +79,6 @@
       },
       "primary_meter_region_only": {
         "type": "boolean",
-        "example": false,
         "description": "return `meterRegion='primary'`: only rows where the region is the meter's primary region."
       }
     }

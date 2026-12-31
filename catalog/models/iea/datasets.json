@@ -37,12 +37,10 @@
       },
       "license": {
         "type": "string",
-        "example": "any",
         "description": "cc_by: retrievable CC BY 4.0 datasets; paid: commercial and non-CC account-gated products (refused by `data`); any: both."
       },
       "page_size": {
         "type": "number",
-        "example": 20,
         "description": "Page size."
       }
     }

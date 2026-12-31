@@ -36,12 +36,10 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Default 10."
       },
       "lookback_hours": {
         "type": "number",
-        "example": 10,
         "description": "Default 24."
       }
     }

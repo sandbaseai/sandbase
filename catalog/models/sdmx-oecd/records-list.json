@@ -31,7 +31,6 @@
     "properties": {
       "key": {
         "type": "string",
-        "example": "+",
         "description": "Raw SDMX series key in dimension order (see structure_get); empty position = wildcard, `+` joins codes. Prefer `filters`, which cannot get the positions wrong. Pattern: ^(all|[A-Za-z0-9_@+.-]*)$."
       },
       "cursor": {
@@ -54,7 +53,6 @@
       },
       "page_size": {
         "type": "number",
-        "example": 1000,
         "description": "Page size."
       },
       "end_period": {

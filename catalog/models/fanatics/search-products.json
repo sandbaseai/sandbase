@@ -31,12 +31,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page number (the site's pageNumber)."
       },
       "sort": {
         "type": "string",
-        "example": "TopSellers",
         "description": "Sort order (the site's sortOption values)."
       },
       "query": {
@@ -46,12 +44,10 @@
       },
       "page_size": {
         "type": "number",
-        "example": 24,
         "description": "Products per page (the site's pageSize). The storefront UI offers 24, 48, 72 and 96."
       },
       "include_facets": {
         "type": "boolean",
-        "example": false,
         "description": "Include the site's facet groups (leagues, departments, players, brands, price bands) with their option URLs. Set false for a smaller result when only the products matter."
       }
     }

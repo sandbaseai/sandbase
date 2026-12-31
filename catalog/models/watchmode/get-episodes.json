@@ -31,12 +31,10 @@
     "properties": {
       "include_sources": {
         "type": "boolean",
-        "example": false,
         "description": "Attach each episode's current-region offers (default true)."
       },
       "include_unaired": {
         "type": "boolean",
-        "example": false,
         "description": "Include episodes that have not aired yet (default true)."
       },
       "combined_title_id": {

@@ -33,17 +33,14 @@
       },
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "Default relevance with a query, otherwise downloads."
       },
       "type": {
         "type": "string",
-        "example": "hdris",
         "description": "Asset type; default all."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Assets per page; default 20."
       },
       "query": {

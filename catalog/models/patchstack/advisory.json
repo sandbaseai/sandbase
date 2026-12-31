@@ -33,7 +33,6 @@
       },
       "kind": {
         "type": "string",
-        "example": "plugin",
         "description": "plugin (default), theme, or core for WordPress itself."
       },
       "product_slug": {

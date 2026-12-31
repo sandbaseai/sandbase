@@ -33,6 +33,7 @@
       },
       "game_id": {
         "type": "string",
+        "example": "0022600144",
         "description": "10-digit nba.com game id (0022600144), as returned by list_games and list_player_box_scores. Pattern: ^[0-9]{10}$."
       }
     }

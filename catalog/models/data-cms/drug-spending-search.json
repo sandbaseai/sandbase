@@ -36,12 +36,10 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Drugs returned per program, largest latest-year spending first."
       },
       "program": {
         "type": "string",
-        "example": "part_d",
         "description": "Search one program; omit to search all three. `part_d`: Medicare Part D, prescriptions patients take themselves. `part_b`: Medicare Part B, drugs given in doctors' offices and hospital outpatient departments, by HCPCS code. `medicaid`: Medicaid outpatient prescriptions."
       }
     }

@@ -31,7 +31,6 @@
     "properties": {
       "scoring": {
         "type": "string",
-        "example": "PPR",
         "description": "Scoring format used to pick the outlook and table values; default PPR."
       },
       "player_id": {
@@ -41,7 +40,6 @@
       },
       "max_updates": {
         "type": "number",
-        "example": 5,
         "description": "How many recent expert updates to return (the site gives about ten). Default 5."
       }
     }

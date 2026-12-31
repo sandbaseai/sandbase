@@ -2,7 +2,7 @@
 
 Page 2 of 2 · [All image ranges](../INDEX.md#image) · [Previous page](image-1.md)
 
-[Search all image models](https://sandbaseai.github.io/cli/catalog/#filters=type=image) · [Compare USD per call (71 of 255)](https://sandbaseai.github.io/cli/catalog/#filters=type=image&sort=call)
+[Search all image models](https://sandbaseai.github.io/cli/catalog/#filters=type=image) · [Only IDs ending in `:free`](https://sandbaseai.github.io/cli/catalog/#filters=type=image&free=1) · [Compare USD per call (71 of 256)](https://sandbaseai.github.io/cli/catalog/#filters=type=image&sort=call)
 
 [Choose an image or video model](../guides/media-selection.md) · [选择图片或视频模型](../guides/media-selection.zh-CN.md)
 
@@ -48,6 +48,7 @@ Snapshot prices in USD. ~ marks a reference price. [Check current pricing](https
 | [`recraft/remove-background`](../models/recraft/remove-background.md) | example: 0.01 | async | Recraft Remove Background cuts the subject out of a raster or vector image and returns it on a transparent background.… |
 | [`sandbase-ai/cat-vton`](../models/sandbase-ai/cat-vton.md) | 0.00125 / call | async | CatVTON is a virtual try-on model. It dresses the person in a photo with a garment from a second image, with controls… |
 | [`sandbase/upscale-image-air`](../models/sandbase/upscale-image-air.md) | example: 0.002 | async | Fast, deterministic photo restoration and super-resolution up to 4K powered by 4xNomosWebPhoto_RealPLKSR. Ideal for… |
+| [`sandbase/upscale-image-air:free`](../models/sandbase/upscale-image-air~3Afree.md) | example: 0 | async | Free rate-limited tier of Image Upscale Air powered by 4xNomosWebPhoto_RealPLKSR. Fast, deterministic photo… |
 | [`sandbase/upscale-image-pro`](../models/sandbase/upscale-image-pro.md) | example: 0.008 | async | Restore and upscale images up to 4K with SeedVR2-3B one-step diffusion super-resolution. Preserves fine texture and… |
 | [`speridlabs/idol`](../models/speridlabs/idol.md) | 0.1 / call | async | Idol by Sperid Labs turns a single image of an object into a 3D Gaussian splat (PLY) with a GLB point-cloud preview. |
 | [`tencent/hunyuan-3d/3.0/image-to-3d`](../models/tencent/hunyuan-3d/3.0/image-to-3d.md) | examples: 0.45–0.9 | async | Hunyuan 3d V3 is Tencent's image-to-3D AI model. Transform photographs into production-ready 3D meshes with accurate… |

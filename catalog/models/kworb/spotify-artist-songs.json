@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Return only the first N songs (page order: total streams descending)."
       },
       "spotify_artist_id": {

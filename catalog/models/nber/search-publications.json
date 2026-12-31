@@ -29,7 +29,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page number (default 1)."
       },
       "query": {
@@ -42,12 +41,10 @@
       },
       "per_page": {
         "type": "number",
-        "example": 10,
         "description": "Results per page (default 20, max 100)."
       },
       "content_type": {
         "type": "string",
-        "example": "working_paper",
         "description": "NBER content type (default book)."
       },
       "continuation": {

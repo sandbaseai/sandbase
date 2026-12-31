@@ -29,7 +29,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 50,
         "description": "Maximum hashtags to return (1-200), from the top of the ranking."
       }
     }

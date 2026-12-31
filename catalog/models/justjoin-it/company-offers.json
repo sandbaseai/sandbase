@@ -33,12 +33,10 @@
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "Default 1."
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Default 20."
       },
       "company_slug": {

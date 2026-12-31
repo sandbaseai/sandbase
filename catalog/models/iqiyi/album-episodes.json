@@ -31,6 +31,7 @@
     "properties": {
       "album_id": {
         "type": "string",
+        "example": "106741901",
         "description": "The show's numeric album ID, the album_id on search_suggest, toplist or library rows."
       },
       "page_token": {

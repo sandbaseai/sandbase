@@ -31,7 +31,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page; has_more says whether the next page exists."
       },
       "type": {
@@ -49,12 +48,10 @@
       },
       "page_size": {
         "type": "number",
-        "example": 20,
         "description": "Records per page, 1 to 100."
       },
       "active_only": {
         "type": "boolean",
-        "example": false,
         "description": "Only bodies flagged active."
       }
     }

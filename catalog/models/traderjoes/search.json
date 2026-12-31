@@ -31,7 +31,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Page."
       },
       "query": {
@@ -41,12 +40,10 @@
       },
       "page_size": {
         "type": "number",
-        "example": 24,
         "description": "Page size."
       },
       "store_code": {
         "type": "string",
-        "example": "701",
         "description": "Trader Joe's store code from stores. Pattern: ^[0-9]{1,5}$."
       }
     }

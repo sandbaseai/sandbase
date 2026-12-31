@@ -36,7 +36,6 @@
       },
       "quarters": {
         "type": "number",
-        "example": 5,
         "description": "Number of recent quarter-ends."
       }
     }

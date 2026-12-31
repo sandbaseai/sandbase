@@ -29,7 +29,6 @@
     "properties": {
       "lang": {
         "type": "string",
-        "example": "en",
         "description": "Language edition of the list: en (default), fr, ar, ru, sp (Spanish), ch (Chinese). The router's own codes; es and zh are not accepted upstream. Reference numbers and DATAIDs are the same in every edition, the publication id is not."
       },
       "dataid": {

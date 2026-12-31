@@ -36,7 +36,6 @@
       },
       "include_outcomes": {
         "type": "boolean",
-        "example": false,
         "description": "Also fetch the Project Outcomes Report. Default false."
       }
     }

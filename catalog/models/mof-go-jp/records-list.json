@@ -29,12 +29,10 @@
     "properties": {
       "file": {
         "type": "string",
-        "example": "asset_freeze",
         "description": "asset_freeze = shisantouketsu{date}.csv (persons and organizations); vessels = ekimukisei_IMOnumber_{date}.csv (ships under the service-transaction restriction, identified by IMO number only)."
       },
       "kubun": {
         "type": "number",
-        "example": 10,
         "description": "区分 (program number) to keep, e.g. 29 = ロシア連邦(個人). Unknown numbers return an empty page."
       },
       "cursor": {
@@ -43,12 +41,10 @@
       },
       "page_size": {
         "type": "number",
-        "example": 100,
         "description": "Page size."
       },
       "entity_type": {
         "type": "string",
-        "example": "person",
         "description": "Keep only 個人 (person) or 団体 (organization). Not applicable to the vessel file."
       }
     }

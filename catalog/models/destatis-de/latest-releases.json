@@ -29,12 +29,10 @@
     "properties": {
       "type": {
         "type": "string",
-        "example": "NEUE_STATISTIKEN",
         "description": "Keep one release type: new statistics, updated statistics, new tables."
       },
       "limit": {
         "type": "number",
-        "example": 100,
         "description": "Limit."
       },
       "statistic_code": {

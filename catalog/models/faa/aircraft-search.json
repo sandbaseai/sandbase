@@ -29,7 +29,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Result page (50 rows each); the continuation cursor is the next page number."
       },
       "owner_name": {
@@ -38,7 +37,6 @@
       },
       "sort_option": {
         "type": "number",
-        "example": 1,
         "description": "Registry sort option: 1 N-number (default), 2 serial number, 3 manufacturer/model, 4 owner name; 5 (owner state) is accepted by the name search only."
       },
       "serial_number": {

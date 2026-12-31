@@ -33,12 +33,10 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum models returned (default 200)."
       },
       "featured_only": {
         "type": "boolean",
-        "example": false,
         "description": "Only the featured models."
       }
     }

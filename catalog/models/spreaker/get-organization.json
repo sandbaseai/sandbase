@@ -29,7 +29,6 @@
     "properties": {
       "url": {
         "type": "string",
-        "example": "--",
         "description": "A www.spreaker.com/organization/{slug}--{organization_id} URL (the id after the final `--` is used)."
       },
       "organization_id": {

@@ -33,7 +33,6 @@
       },
       "sort": {
         "type": "string",
-        "example": "newest",
         "description": "Ordering: newest (referencedate desc), or by title, work location or institute."
       },
       "query": {
@@ -46,12 +45,10 @@
       },
       "locale": {
         "type": "string",
-        "example": "de_DE",
         "description": "UI locale of the page. Rows mix both posting languages regardless of locale; facet labels are locale-specific."
       },
       "language": {
         "type": "string",
-        "example": "de",
         "description": "Posting language facet (lang)."
       },
       "location": {
@@ -60,7 +57,6 @@
       },
       "startrow": {
         "type": "number",
-        "example": 0,
         "description": "Offset of the first row (0, 25, 50, ...). The continuation cursor of the previous page is the next startrow."
       },
       "institute": {

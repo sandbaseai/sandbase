@@ -32,12 +32,10 @@
     "properties": {
       "length": {
         "type": "number",
-        "example": 10,
         "description": "Most bytes to return (default and maximum 5242880)."
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "First byte to return (default 0); pass the previous answer's next_offset."
       },
       "file_id": {

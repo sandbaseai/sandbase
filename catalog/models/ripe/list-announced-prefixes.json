@@ -36,12 +36,10 @@
       },
       "limit": {
         "type": "number",
-        "example": 50,
         "description": "Maximum number of prefixes to return (default 50, max 200)."
       },
       "offset": {
         "type": "number",
-        "example": 0,
         "description": "Number of prefixes to skip for pagination."
       }
     }

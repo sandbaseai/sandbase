@@ -29,12 +29,10 @@
     "properties": {
       "mode": {
         "type": "string",
-        "example": "rent",
         "description": "Optional filter to cities supporting rent or sale search."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum cities to return (default 50)."
       },
       "query": {

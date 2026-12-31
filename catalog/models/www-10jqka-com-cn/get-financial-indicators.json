@@ -41,7 +41,6 @@
       },
       "periods_limit": {
         "type": "number",
-        "example": 8,
         "description": "Number of most recent reporting periods to include per metric."
       }
     }

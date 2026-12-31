@@ -36,17 +36,14 @@
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Results page, from 1, about 45 products each. Sorts other than best_match and newest reach 9 pages."
       },
       "rating": {
         "type": "string",
-        "example": "3.5",
         "description": "Lowest average review score."
       },
       "sort_by": {
         "type": "string",
-        "example": "best_match",
         "description": "Order of results."
       },
       "store_id": {
@@ -55,17 +52,14 @@
       },
       "condition": {
         "type": "string",
-        "example": "used",
         "description": "used keeps only used products."
       },
       "price_max": {
         "type": "number",
-        "example": 10,
         "description": "Highest tax-included price in yen."
       },
       "price_min": {
         "type": "number",
-        "example": 10,
         "description": "Lowest tax-included price in yen."
       },
       "category_id": {
@@ -78,7 +72,6 @@
       },
       "is_free_shipping": {
         "type": "boolean",
-        "example": false,
         "description": "true keeps products that ship free."
       },
       "excluded_keywords": {
@@ -87,7 +80,6 @@
       },
       "is_next_day_delivery": {
         "type": "boolean",
-        "example": false,
         "description": "true keeps products marked for next-day delivery. Not with the price-with-shipping sorts."
       }
     }

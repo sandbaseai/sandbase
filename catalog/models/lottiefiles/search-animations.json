@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Number of animations to return (default 20, max 50)."
       },
       "query": {

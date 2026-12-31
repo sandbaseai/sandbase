@@ -47,7 +47,6 @@
       },
       "appendix": {
         "type": "boolean",
-        "example": false,
         "description": "Look in the title's appendix instead of the main title."
       }
     }

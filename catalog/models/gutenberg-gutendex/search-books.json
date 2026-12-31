@@ -29,17 +29,14 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page number (default 1; Gutendex returns up to 32 per page)."
       },
       "sort": {
         "type": "string",
-        "example": "popular",
         "description": "Result ordering (default popular). ascending and descending are by book id on Gutendex; the gutenberg.org fallback orders descending by release date, which can differ slightly from id order, and refuses ascending."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum books to return from the page (default 10, max 32)."
       },
       "query": {
@@ -56,7 +53,6 @@
       },
       "copyright": {
         "type": "boolean",
-        "example": false,
         "description": "Filter by copyright status (false for public-domain works). Gutendex only: the gutenberg.org fallback refuses it."
       },
       "languages": {
@@ -64,9 +60,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Two-letter ISO 639-1 language codes, as a comma-separated string or a list, e.g. en, en,fr or [\"de\"]. The gutenberg.org fallback takes one language only."
       }
     }

@@ -32,7 +32,6 @@
     "properties": {
       "basis": {
         "type": "string",
-        "example": "consolidated",
         "description": "Basis."
       },
       "sc_id": {
@@ -42,7 +41,6 @@
       },
       "years": {
         "type": "number",
-        "example": 5,
         "description": "Years."
       },
       "statement": {

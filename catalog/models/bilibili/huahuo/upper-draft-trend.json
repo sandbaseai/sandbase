@@ -36,7 +36,6 @@
       "trend_type": {
         "type": "integer",
         "title": "Trend Type",
-        "example": 3,
         "description": "Trend type."
       }
     }

@@ -41,14 +41,10 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"largest_contentful_paint\"]"
-        ],
         "description": "Metrics to return. Omit for every available metric, which also adds the form_factors device split. Use round_trip_time for network latency; CrUX has no connection-type filter."
       },
       "formFactor": {
         "type": "string",
-        "example": "PHONE",
         "description": "Device class: PHONE, DESKTOP, or TABLET. Omit to aggregate across all devices."
       }
     }

@@ -33,12 +33,10 @@
       },
       "sort": {
         "type": "string",
-        "example": "received_desc",
         "description": "received_desc: newest received first; hearing_desc or hearing_asc by hearing day; decided_desc: newest decision first. Rows without the sort day come last."
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Rows per page."
       },
       "cursor": {
@@ -59,7 +57,6 @@
       },
       "appeal_type": {
         "type": "string",
-        "example": "zoning",
         "description": "Zoning or building code appeal."
       },
       "neighborhood": {

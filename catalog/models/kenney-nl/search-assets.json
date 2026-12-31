@@ -33,12 +33,10 @@
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page number; take it from the previous page's `next_page`."
       },
       "sort": {
         "type": "string",
-        "example": "release",
         "description": "Sort order: release date, latest change (site default without a keyword), popularity, download count, file quantity, or name. Omit to keep the site default (relevance when `query` is set)."
       },
       "query": {
@@ -51,7 +49,6 @@
       },
       "category": {
         "type": "string",
-        "example": "2D",
         "description": "Category facet, exactly as the site spells it."
       }
     }

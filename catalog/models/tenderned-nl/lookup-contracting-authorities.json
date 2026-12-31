@@ -29,7 +29,6 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 0,
         "description": "Zero-based page index."
       },
       "query": {
@@ -39,12 +38,10 @@
       },
       "page_size": {
         "type": "number",
-        "example": 20,
         "description": "Rows per page; the site rejects more than 100."
       },
       "continuation": {
         "type": "string",
-        "example": "next_page",
         "description": "`next_page` of a previous call, as a string; overrides `page`. Pattern: ^[0-9]{1,6}$."
       }
     }

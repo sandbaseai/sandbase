@@ -29,22 +29,18 @@
     "properties": {
       "year": {
         "type": "number",
-        "example": 1980,
         "description": "Release year (basis released) or calendar year (basis earned); omit for all-time."
       },
       "basis": {
         "type": "string",
-        "example": "released",
         "description": "released (default): movies released in year ranked by total gross; earned: domestic gross taken during year, needs year and market domestic."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Rows to return, default 100."
       },
       "market": {
         "type": "string",
-        "example": "worldwide",
         "description": "Default worldwide."
       }
     }

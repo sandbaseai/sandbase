@@ -33,17 +33,14 @@
       },
       "language": {
         "type": "string",
-        "example": "en",
         "description": "Text language for names and descriptions: en (English), nb (Bokmål), nn (Nynorsk), sme (Northern Sami)."
       },
       "location_id": {
         "type": "string",
-        "example": "<source>-<number>",
         "description": "Yr location id `<source>-<number>` (e.g. 1-73738 Blindern, 1-92416 Bergen, 2-2950159 Berlin). Station ids `5-<MET station number>` (e.g. 5-18700) pin observations to that station. Pattern: ^[0-9]+-[0-9]+$."
       },
       "include_content": {
         "type": "boolean",
-        "example": false,
         "description": "Include the warning text blocks."
       }
     }

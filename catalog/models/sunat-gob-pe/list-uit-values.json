@@ -29,12 +29,10 @@
     "properties": {
       "year": {
         "type": "number",
-        "example": 1990,
         "description": "Optional specific year to filter (e.g. 2026)."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum rows to return (default 25)."
       }
     }

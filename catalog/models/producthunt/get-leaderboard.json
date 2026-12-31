@@ -33,12 +33,10 @@
       },
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Limit."
       },
       "topic": {
         "type": "string",
-        "example": "artificial-intelligence",
         "description": "Topic slug like `artificial-intelligence` or a https://www.producthunt.com/topics/... URL."
       },
       "cursor": {
@@ -47,7 +45,6 @@
       },
       "period": {
         "type": "string",
-        "example": "daily",
         "description": "Period."
       }
     }

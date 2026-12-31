@@ -33,12 +33,10 @@
       },
       "sort": {
         "type": "string",
-        "example": "issued_desc",
         "description": "issued_desc: newest certificate first; valuation_desc: largest permit valuation first."
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Records per page."
       },
       "cursor": {
@@ -51,7 +49,6 @@
       },
       "min_units": {
         "type": "number",
-        "example": 10,
         "description": "Only certificates for buildings with at least this many residential dwelling units."
       },
       "parcel_id": {
@@ -84,7 +81,6 @@
       },
       "min_valuation": {
         "type": "number",
-        "example": 10,
         "description": "Only certificates whose permit valuation is at least this many US dollars."
       },
       "license_number": {

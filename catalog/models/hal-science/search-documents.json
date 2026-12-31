@@ -31,12 +31,10 @@
     "properties": {
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "Result ordering. Defaults to relevance."
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum number of documents to return (1-50). Defaults to 10."
       },
       "query": {
@@ -46,7 +44,6 @@
       },
       "start": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based result offset for pagination. Defaults to 0."
       },
       "domain": {
@@ -59,7 +56,6 @@
       },
       "open_access_only": {
         "type": "boolean",
-        "example": false,
         "description": "When true, restrict results to open-access documents with full text."
       }
     }

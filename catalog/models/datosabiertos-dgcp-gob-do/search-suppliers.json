@@ -34,12 +34,10 @@
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "Page."
       },
       "limit": {
         "type": "number",
-        "example": 20,
         "description": "Limit."
       },
       "region": {

@@ -36,7 +36,6 @@
       },
       "include_periodos": {
         "type": "boolean",
-        "example": false,
         "description": "Also fetch /periodos and return every period id (monthly tables have hundreds)."
       },
       "localidades_nivel": {

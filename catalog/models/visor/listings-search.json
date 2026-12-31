@@ -41,7 +41,6 @@
       },
       "sort": {
         "type": "string",
-        "example": "days_on_market",
         "description": "Sort order. Use field names with optional - for descending, for example price or -price. Defaults to days_on_market (newest listings first) for active listings and to most recently sold first for sold listings. listed_at sorts by the first time Visor observed the listing. discount (or discount_from_msrp) returns best discount from MSRP first. distance (or distance_miles) requires postal_code or latitude and longitude. sold_date requires sold inventory."
       },
       "trim": {
@@ -58,7 +57,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Page size. Defaults to 50; maximum 100."
       },
       "state": {
@@ -75,12 +73,10 @@
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based page offset. Defaults to 0."
       },
       "radius": {
         "type": "number",
-        "example": 10,
         "description": "Maximum distance from the search origin, in miles. Requires postal_code or latitude and longitude. Maximum 500."
       },
       "version": {
@@ -93,17 +89,14 @@
       },
       "latitude": {
         "type": "number",
-        "example": 10,
         "description": "Search origin latitude for sort=distance, distance_miles, and radius filtering."
       },
       "max_msrp": {
         "type": "number",
-        "example": 10,
         "description": "Maximum combined MSRP in whole dollars."
       },
       "min_msrp": {
         "type": "number",
-        "example": 10,
         "description": "Minimum combined MSRP in whole dollars."
       },
       "spec_ref": {
@@ -132,17 +125,14 @@
       },
       "longitude": {
         "type": "number",
-        "example": 10,
         "description": "Search origin longitude for sort=distance, distance_miles, and radius filtering."
       },
       "max_price": {
         "type": "number",
-        "example": 10,
         "description": "Maximum listed price in whole dollars."
       },
       "min_price": {
         "type": "number",
-        "example": 10,
         "description": "Minimum listed price in whole dollars."
       },
       "drivetrain": {
@@ -159,12 +149,10 @@
       },
       "max_mileage": {
         "type": "number",
-        "example": 10,
         "description": "Maximum odometer mileage."
       },
       "min_mileage": {
         "type": "number",
-        "example": 10,
         "description": "Minimum odometer mileage."
       },
       "model_param": {
@@ -181,7 +169,6 @@
       },
       "price_basis": {
         "type": "string",
-        "example": "advertised",
         "description": "Price that min_price, max_price, and price sorts use: advertised (default, price) or selected (selected_price)."
       },
       "vin_pattern": {
@@ -202,7 +189,6 @@
       },
       "include_fees": {
         "type": "string",
-        "example": "true",
         "description": "Whether selected_price counts dealer fees; default true."
       },
       "listed_after": {
@@ -267,7 +253,6 @@
       },
       "include_add_ons": {
         "type": "string",
-        "example": "true",
         "description": "Whether selected_price counts dealer add-ons; default true."
       },
       "original_market": {
@@ -292,7 +277,6 @@
       },
       "inventory_status": {
         "type": "string",
-        "example": "active",
         "description": "Inventory mode. active is the default; sold searches historical sold inventory (note: sold can include cars on hold at retailers such as CarMax)."
       },
       "options_packages": {
@@ -305,7 +289,6 @@
       },
       "sold_within_days": {
         "type": "number",
-        "example": 10,
         "description": "Positive integer day window for sold inventory, for example 30. Cannot be combined with snapshot_date."
       },
       "assembly_location": {
@@ -330,17 +313,14 @@
       },
       "include_incentives": {
         "type": "string",
-        "example": "true",
         "description": "Whether selected_price counts incentives every buyer gets; default true."
       },
       "max_days_on_market": {
         "type": "number",
-        "example": 10,
         "description": "Maximum days on market."
       },
       "min_days_on_market": {
         "type": "number",
-        "example": 10,
         "description": "Minimum days on market."
       },
       "availability_status": {

@@ -31,7 +31,6 @@
     "properties": {
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum number of structure records to return (1-50). Defaults to 10."
       },
       "query": {
@@ -41,7 +40,6 @@
       },
       "start": {
         "type": "number",
-        "example": 10,
         "description": "Zero-based offset. Defaults to 0."
       },
       "country": {
@@ -50,7 +48,6 @@
       },
       "structure_type": {
         "type": "string",
-        "example": "institution",
         "description": "Optional HAL structure type filter."
       }
     }

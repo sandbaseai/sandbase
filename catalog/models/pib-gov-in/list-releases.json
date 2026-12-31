@@ -33,7 +33,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Maximum releases to return (default 20, max 100)."
       },
       "query": {
@@ -42,7 +41,6 @@
       },
       "lang_id": {
         "type": "number",
-        "example": 10,
         "description": "Language ID (default 1 = English; 2 = Hindi; 3 = Urdu)."
       },
       "ministry": {
@@ -51,7 +49,6 @@
       },
       "region_id": {
         "type": "number",
-        "example": 10,
         "description": "PIB regional office ID from PIB's region selector (default 3 = PIB Delhi; 48 = National, 1 = Mumbai, 5 = Hyderabad, 6 = Chennai, 17 = Chandigarh, 19 = Kolkata, 20 = Bengaluru, 22 = Ahmedabad, 37 = Lucknow; others: 21, 23, 24, 30-36, 38-46)."
       }
     }

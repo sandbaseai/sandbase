@@ -29,7 +29,6 @@
     "properties": {
       "lang": {
         "type": "string",
-        "example": "en",
         "description": "Language of display names and descriptions; default en."
       }
     }

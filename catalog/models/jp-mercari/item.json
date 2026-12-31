@@ -38,7 +38,6 @@
       },
       "language": {
         "type": "string",
-        "example": "ja",
         "description": "Language of the site's own labels (condition, category, shipping). Seller-written title and description stay as written."
       }
     }

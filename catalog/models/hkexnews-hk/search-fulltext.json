@@ -29,12 +29,10 @@
     "properties": {
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page; default 1."
       },
       "sort": {
         "type": "string",
-        "example": "relevance",
         "description": "relevance (default; the site's rank) or date (last modified, newest first)."
       },
       "keyword": {
@@ -51,12 +49,10 @@
       },
       "file_type": {
         "type": "string",
-        "example": "pdf",
         "description": "Restrict to PDF (default), HTML documents, or all."
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Results per page; default 10."
       },
       "none_words": {

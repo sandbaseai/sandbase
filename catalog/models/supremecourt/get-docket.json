@@ -36,7 +36,6 @@
       },
       "max_proceedings": {
         "type": "number",
-        "example": 10,
         "description": "Maximum number of proceeding entries to return. Defaults to 100."
       }
     }

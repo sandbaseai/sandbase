@@ -30,31 +30,26 @@
       "page": {
         "type": "integer",
         "title": "Page",
-        "example": 1,
         "description": "One-based page number"
       },
       "cpm_type": {
         "type": "integer",
         "title": "Cpm Type",
-        "example": 1,
         "description": "CPM traffic scope: 1=all, 2=organic"
       },
       "cpm_cycle": {
         "type": "integer",
         "title": "Cpm Cycle",
-        "example": 3,
         "description": "CPM window: 1=7, 2=15, 3=30 days"
       },
       "panel_type": {
         "type": "integer",
         "title": "Panel Type",
-        "example": 0,
         "description": "Industry strategy panel; values match search_upper"
       },
       "marketing_target": {
         "type": "integer",
         "title": "Marketing Target",
-        "example": 1,
         "description": "Marketing objective; values match search_upper"
       },
       "nickname_or_mids": {
@@ -66,13 +61,11 @@
       "play_median_cycle": {
         "type": "integer",
         "title": "Play Median Cycle",
-        "example": 3,
         "description": "Median-view window: 1=7, 2=15, 3=30 days"
       },
       "play_median_traffic_type": {
         "type": "integer",
         "title": "Play Median Traffic Type",
-        "example": 1,
         "description": "Median-view traffic scope: 1=all, 2=organic"
       }
     }

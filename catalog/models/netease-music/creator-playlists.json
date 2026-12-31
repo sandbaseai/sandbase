@@ -31,6 +31,7 @@
     "properties": {
       "user_id": {
         "type": "string",
+        "example": "1402401358",
         "description": "NetEase Cloud Music user ID, such as 1402401358, or the link of the user's page. Playlist rows carry it as creator_id."
       },
       "page_token": {

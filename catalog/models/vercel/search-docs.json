@@ -29,7 +29,6 @@
     "properties": {
       "q": {
         "type": "string",
-        "example": "streaming functions",
         "description": "Keywords, e.g. `streaming functions` or `custom domain dns`."
       },
       "group": {
@@ -38,17 +37,14 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Results per call, 1 to 100. Defaults to 10."
       },
       "offset": {
         "type": "number",
-        "example": 10,
         "description": "Skip this many matches; pass the previous `next_offset` (also the continuation)."
       },
       "page_type": {
         "type": "string",
-        "example": "How-to",
         "description": "Sitemap page type: `How-to`, `Conceptual`, `Reference` or `Tutorial` (case-insensitive)."
       }
     }

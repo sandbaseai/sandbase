@@ -33,22 +33,18 @@
       },
       "page": {
         "type": "number",
-        "example": 10,
         "description": "1-based page number (default 1)."
       },
       "order": {
         "type": "string",
-        "example": "desc",
         "description": "Sort direction (default desc)."
       },
       "order_by": {
         "type": "string",
-        "example": "observed_on",
         "description": "Sort field (default created_at)."
       },
       "per_page": {
         "type": "number",
-        "example": 10,
         "description": "Results per page (default 10, max 30)."
       },
       "taxon_id": {
@@ -58,7 +54,6 @@
       },
       "quality_grade": {
         "type": "string",
-        "example": "research",
         "description": "Observation verification grade."
       }
     }

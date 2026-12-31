@@ -33,17 +33,14 @@
       },
       "page": {
         "type": "number",
-        "example": 1,
         "description": "1-based page; `next_page` of the previous result."
       },
       "sort": {
         "type": "string",
-        "example": "NO_ORDER",
         "description": "NO_ORDER is HiBid's default relevance order; LOT_NUMBER for catalog order within an auction; TIME_LEFT for lots closing soonest."
       },
       "miles": {
         "type": "number",
-        "example": 10,
         "description": "Radius around zip in miles. Requires zip."
       },
       "query": {
@@ -56,27 +53,22 @@
       },
       "status": {
         "type": "string",
-        "example": "OPEN",
         "description": "OPEN: lots accepting bids now (default). ALL: open, upcoming and closed lots of current auctions. TOP: HiBid's featured 'top lots' ranking."
       },
       "country": {
         "type": "string",
-        "example": "United States",
         "description": "Country name as HiBid spells it."
       },
       "archived": {
         "type": "boolean",
-        "example": false,
         "description": "Search HiBid's archive of completed auctions (results carry price_realized). Requires auction_id: the archive is only served per auction."
       },
       "page_size": {
         "type": "number",
-        "example": 25,
         "description": "Page size."
       },
       "auction_id": {
         "type": "string",
-        "example": "search_auctions",
         "description": "Restrict to one auction (HiBid eventId, from `search_auctions` or a /catalog/{id} URL). Pattern: ^[0-9]{1,12}$."
       },
       "category_id": {
@@ -85,7 +77,6 @@
       },
       "shipping_offered": {
         "type": "boolean",
-        "example": false,
         "description": "Only lots the auctioneer ships."
       }
     }

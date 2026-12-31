@@ -41,7 +41,6 @@
       },
       "since": {
         "type": "number",
-        "example": 10,
         "description": "Optional Unix timestamp (seconds) to return candles since."
       },
       "interval": {

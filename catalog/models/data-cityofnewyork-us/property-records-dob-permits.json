@@ -36,7 +36,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 25,
         "description": "Permits per page (1-100, default 25)."
       },
       "cursor": {

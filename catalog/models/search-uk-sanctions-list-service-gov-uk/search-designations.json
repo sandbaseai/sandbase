@@ -29,12 +29,10 @@
     "properties": {
       "exact": {
         "type": "boolean",
-        "example": false,
         "description": "Exact phrase matching (what the site does for a quoted query). Default false."
       },
       "fuzzy": {
         "type": "boolean",
-        "example": false,
         "description": "Fuzzy matching (the site's 'Include similar spellings' option). Default false."
       },
       "query": {
@@ -46,19 +44,14 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Regime short names as listed by list_filters().regimes[].value, e.g. [\"Russia\"] or [\"Iran\", \"Syria\"]. Unknown values are rejected as invalid_input."
       },
       "page_size": {
         "type": "number",
-        "example": 50,
         "description": "Hits per page. The site's own UI uses 50; up to 1000 was accepted during reconnaissance."
       },
       "continuation": {
         "type": "string",
-        "example": "next_continuation",
         "description": "The `next_continuation` of a previous page (the 0-based page number to fetch). return the same query and filters. Pattern: ^\\d{1,6}$."
       },
       "designated_to": {
@@ -74,9 +67,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"Entity\"]"
-        ],
         "description": "Designation types to include."
       },
       "sanctions_imposed": {
@@ -84,9 +74,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[]"
-        ],
         "description": "Measures as listed by list_filters().sanctions_imposed[].value, e.g. [\"Travel Ban\", \"Asset freeze\"]. The API needs each measure as its full option object, so the program looks them up in the live vocabulary; unknown values are rejected as invalid_input."
       },
       "designation_sources": {
@@ -94,9 +81,6 @@
         "items": {
           "type": "string"
         },
-        "example": [
-          "[\"UK\"]"
-        ],
         "description": "Designation sources to include: UK autonomous, UN, or designations made under both."
       }
     }

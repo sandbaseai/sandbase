@@ -41,7 +41,6 @@
       },
       "limit": {
         "type": "number",
-        "example": 10,
         "description": "Results per page, 1 to 50 (default 10)."
       },
       "cursor": {
@@ -54,12 +53,10 @@
       },
       "alert_type": {
         "type": "string",
-        "example": "product-recall",
         "description": "Notice type."
       },
       "risk_level": {
         "type": "string",
-        "example": "serious",
         "description": "Risk level the notice states."
       }
     }

@@ -48,17 +48,14 @@
       },
       "oversize": {
         "type": "boolean",
-        "example": false,
         "description": "Oversize."
       },
       "page_size": {
         "type": "number",
-        "example": 10,
         "description": "Results per page (default 10, at most 25)."
       },
       "show_unavailable": {
         "type": "boolean",
-        "example": false,
         "description": "Include facilities that cannot be booked for the window (sold out, blacked out), with their `unavailable_reasons` (default false)."
       }
     }
