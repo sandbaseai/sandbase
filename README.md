@@ -42,6 +42,8 @@ npx -y @sandbaseai/cli@latest catalog --client codex
 
 Omit `--client codex` to list supported clients. [Connect one client](https://github.com/sandbaseai/cli/blob/main/handbook/first-client.md) · [Check pricing and troubleshoot](https://github.com/sandbaseai/cli/blob/main/handbook/price-check.md)
 
+**Free access** · [Find a free DeepSeek model](https://sandbaseai.github.io/cli/free-models/) and keep the `:free` suffix in its ID. For data APIs, [check which endpoints share your organization’s free quota](https://sandbaseai.github.io/cli/api-quota/).
+
 | How you want to use SandBase | Start with |
 |---|---|
 | **Choose by task** | [Choose a media model](docs/guides/media-selection.md) · [Build semantic search](docs/guides/semantic-search.md) |
