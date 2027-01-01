@@ -154,7 +154,8 @@ class CatalogSearchTest(unittest.TestCase):
         data["models"][0]["name"] = "bing/reverse-image"
         data["models"][1]["name"] = "google/lens"
         path.write_text(json.dumps(data), encoding="utf-8")
-        for term, expected in [("必应 以图搜图", "bing/reverse-image"), ("谷歌识图", "google/lens")]:
+        for term, expected in [("必应 以图搜图", "bing/reverse-image"), ("谷歌识图", "google/lens"),
+                               ("必应反向图片搜索", "bing/reverse-image"), ("谷歌反向图像搜索", "google/lens")]:
             result = self.invoke("--search", term)
             self.assertIn(expected, result.stdout)
             self.assertIn("1 of 2", result.stdout)
