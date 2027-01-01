@@ -157,11 +157,17 @@ def support_report(path):
     if not isinstance(report, dict):
         raise ValueError
     error = report.get("error")
-    if isinstance(error, dict) and "free_model_trace" in error:
-        if ("model" in report or "utc" in report or
-                error.get("code") not in ("INSUFFICIENT_BALANCE", "TOOL_ERROR")):
+    if isinstance(error, dict) and ("free_model_trace" in error or "upstream_trace" in error):
+        if "model" in report or "utc" in report or ("free_model_trace" in error and "upstream_trace" in error):
             raise ValueError
-        report = error["free_model_trace"]
+        if "upstream_trace" in error:
+            if error.get("code") != "UPSTREAM":
+                raise ValueError
+            report = error["upstream_trace"]
+        else:
+            if error.get("code") not in ("INSUFFICIENT_BALANCE", "TOOL_ERROR"):
+                raise ValueError
+            report = error["free_model_trace"]
         if not isinstance(report, dict):
             raise ValueError
     elif "model" not in report:
@@ -215,7 +221,7 @@ def main():
         try:
             trace = support_report(args.support_report)
         except (OSError, ValueError, RecursionError):
-            parser.fail("Use SDK request time and ID fields, check_free_chat.py JSON or a CLI error with free_model_trace. To paste it, use --support-report -. No request sent.")
+            parser.fail("Use SDK request time and ID fields, check_free_chat.py JSON or a CLI error with free_model_trace or upstream_trace. To paste it, use --support-report -. No request sent.")
         print(json.dumps(trace))
         return 0
     if not args.send and not args.check_key:

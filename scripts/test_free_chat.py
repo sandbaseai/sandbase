@@ -106,7 +106,13 @@ class FreeChatTests(unittest.TestCase):
         terminal = io.TextIOWrapper(io.BytesIO((data + "\n").encode()))
         with patch.object(sys, "stdin", terminal), patch.object(terminal, "isatty", return_value=True), patch.object(sys, "stderr", io.StringIO()):
             self.assertEqual(chat.support_report("-"), trace)
-        for bad in [dict(error=error, model=chat.MODELS[0]), dict(error=dict(error, code="AUTH_FAILED")),
+        upstream = dict(code="UPSTREAM", upstream_trace=trace, message="private")
+        data = json.dumps(dict(error=upstream, run_id="private"))
+        result = subprocess.run(command, input=data, capture_output=True, text=True, check=True, encoding="utf-8")
+        self.assertEqual(json.loads(result.stdout), trace)
+        self.assertEqual(result.stderr, "")
+        for bad in [dict(error=dict(upstream, code="AUTH_FAILED")), dict(error=dict(error, upstream_trace=trace)),
+                    dict(error=dict(upstream, upstream_trace=None)), dict(error=error, model=chat.MODELS[0]), dict(error=dict(error, code="AUTH_FAILED")),
                     dict(error=dict(error, free_model_trace=None)), dict(error=error, raw="x" * 65536)]:
             result = subprocess.run(command, input=json.dumps(bad), capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(result.returncode, 2)
