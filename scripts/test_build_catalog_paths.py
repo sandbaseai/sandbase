@@ -668,7 +668,8 @@ class BrowseIndexTest(unittest.TestCase):
         for vendor, count in Counter(row["vendor"] for row in rows).items():
             query = quote(f'platform:"{vendor}"', safe="")
             link = f"[Search {count}](https://sandbaseai.github.io/cli/catalog/#filters=q={query})"
-            self.assertEqual(directory.count(link), 1, vendor)
+            chinese = f"[中文搜索](https://sandbaseai.github.io/cli/zh/catalog/#filters=q={query})"
+            self.assertEqual(directory.count(f"{link} · {chinese}"), 1, vendor)
 
     def test_platform_category_shortcuts_match_snapshot(self):
         from build_catalog import platform_category
