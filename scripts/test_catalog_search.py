@@ -27,11 +27,33 @@ class CatalogSearchTest(unittest.TestCase):
     def invoke(self, *args):
         return subprocess.run([sys.executable, str(self.script), *args], text=True, capture_output=True, encoding="utf-8")
 
+    def test_archive_and_utf8_bom(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        path.write_bytes(b"\xef\xbb\xbf" + path.read_bytes())
+        self.assertIn("exa/search", self.invoke("--search", "exa").stdout)
+        path.write_bytes(b"PK\x03\x04")
+        self.assertIn("Extract the ZIP", self.invoke("--search", "exa").stderr)
+
+    def test_wrong_index_explains_recovery_without_traceback(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        row = data["models"][0]
+        for bad, reason in [(row, "single model"), (dict(data, scope="free"), "free subset"),
+                            (dict(data, count=3), "incomplete"), (dict(data, models=[row, row]), "Duplicate"),
+                            (dict(data, models=[row, None]), "Invalid model")]:
+            path.write_text(json.dumps(bad), encoding="utf-8")
+            result = self.invoke("--search", "exa")
+            self.assertEqual(result.returncode, 2)
+            self.assertIn(reason, result.stderr)
+            self.assertIn("catalog/index.json", result.stderr)
+            self.assertNotIn("Traceback", result.stderr)
+
     def test_github_headings_keep_duplicate_names_and_respect_availability(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text(encoding="utf-8"))
         data["models"] += [dict(data["models"][1], name="demo/alternative", display_name="Exa Search API"),
                            dict(data["models"][1], name="demo/planned", status="coming_soon")]
+        data["count"] = len(data["models"])
         path.write_text(json.dumps(data), encoding="utf-8")
         heading = "# Exa Search API: pricing, parameters and code examples"
         result = self.invoke("--search", heading).stdout

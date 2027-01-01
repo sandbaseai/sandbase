@@ -350,7 +350,10 @@ def load(path: str, remote: bool):
             if resp.headers.get("Content-Encoding", "").lower() == "gzip":
                 return json.loads(gzip.decompress(data))
             return json.loads(data)
-    return json.loads((REPO / path).read_text(encoding="utf-8"))
+    with (REPO / path).open("rb") as source:
+        if path == "catalog/index.json" and source.peek(4).startswith(b"PK\x03\x04"):
+            raise ValueError("Extract the ZIP before opening the catalog")
+        return json.load(source)
 
 
 READ_ERRORS = (OSError, EOFError, zlib.error, http.client.HTTPException, ValueError)
@@ -375,9 +378,36 @@ def remote_free_index():
     return None
 
 
+def validate_index(data):
+    if not isinstance(data, dict):
+        raise ValueError("Expected a catalog object")
+    if data.get("scope") == "free":
+        raise ValueError("This is the free subset, not the full index")
+    if "name" in data and "models" not in data:
+        raise ValueError("This is a single model record")
+    rows = data.get("models")
+    if (not isinstance(rows, list) or not rows or data.get("count") != len(rows)
+            or not isinstance(data.get("generated_at"), str)):
+        raise ValueError("Missing or incomplete model list")
+    ids = set()
+    for row in rows:
+        if (not isinstance(row, dict)
+                or not all(isinstance(row.get(k), str) for k in ("name", "type", "vendor", "description"))
+                or not isinstance(row.get("display_name") or "", str)
+                or not isinstance(row.get("tags"), list) or not all(isinstance(tag, str) for tag in row["tags"])
+                or not isinstance(row.get("price"), dict)):
+            raise ValueError("Invalid model entry")
+        if not row["name"].strip() or row["name"] in ids:
+            raise ValueError("Duplicate or blank model ID")
+        ids.add(row["name"])
+
+
 def read_catalog(path, remote, parser):
     try:
-        return load(path, remote)
+        data = load(path, remote)
+        if path == "catalog/index.json":
+            validate_index(data)
+        return data
     except READ_ERRORS as exc:
         if remote and sys.stderr.isatty():
             print(file=sys.stderr)
@@ -1065,6 +1095,8 @@ def main():
                 ap.error("Ambiguous MCP tool name. Inspect the exact model ID instead.")
             print(tool)
             return
+        if not isinstance(model.get("record"), str) or not model["record"].strip():
+            ap.error("Missing record path in catalog/index.json. Use a complete checkout or retry with --remote.")
         rec = read_catalog(model["record"], a.remote, ap)
         if a.field is not None:
             schema = rec.get("input_schema") or {}
