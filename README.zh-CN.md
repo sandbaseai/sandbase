@@ -103,8 +103,9 @@ printf 'SandBase API key: ' >&2 && IFS= read -rs SANDBASE_API_KEY && printf '\n'
 
 创建一个 Agent，交给它任务，拿到结果。每个 Agent 都能在自己的沙箱里搜索目录中的 <!-- n:total -->8,568<!-- /n:total --> 个模型和 API，自主调用已上线的工具。Agent 和沙箱免费，只为 Agent 用到的模型和 API 付费。
 
+先[安装 Python SDK](sdk/python/README.md)（Python 3.9+），再在同一终端设置 `SANDBASE_API_KEY`（[Bash / Zsh](https://sandbaseai.github.io/cli/zh/api-key/#shell) · [PowerShell](https://sandbaseai.github.io/cli/zh/api-key/#powershell)）。
+
 ```python
-# pip install "git+https://github.com/sandbaseai/sandbase#subdirectory=sdk/python"
 from sandbase import SandBase
 
 sb = SandBase()  # 读取 SANDBASE_API_KEY
@@ -113,10 +114,13 @@ agent = sb.create_agent(
     "deepseek/deepseek-v4-flash",
     instructions="你是我的研究助理，需要实时数据时使用 SandBase 工具。",
 )
+print("Agent ID:", agent["id"], flush=True)
 
 reply = sb.run_agent(agent["id"], "今天 X 上大家怎么讨论 AI Agent？")
 print(reply["output"])
 ```
+
+每次运行完整示例都会新建 Agent。要复用它，保留初始化代码，跳过创建步骤，在 `sb.run_agent` 中把 `agent["id"]` 换成上次输出的 ID 字符串。每次调用都会开启新会话。
 
 Agent 可以发现 X API、读取输入 Schema 和价格，并调用它来生成带来源链接的回答。结果和完成时间取决于所选模型与上游服务。
 

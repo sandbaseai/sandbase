@@ -108,8 +108,9 @@ For HTTP 401, [check which key is active](https://sandbaseai.github.io/cli/api-k
 
 Create an agent, give it a job, get the answer. Each agent works in its own sandbox, searches the catalog of <!-- n:total -->8,568<!-- /n:total --> models and APIs, and calls available tools on its own. Agents and sandboxes are free. You pay only for the models and APIs your agent uses.
 
+First [install the Python SDK](sdk/python/README.md) with Python 3.9+ and set `SANDBASE_API_KEY` in the same terminal ([Bash / Zsh](https://sandbaseai.github.io/cli/api-key/#shell) · [PowerShell](https://sandbaseai.github.io/cli/api-key/#powershell)).
+
 ```python
-# pip install "git+https://github.com/sandbaseai/sandbase#subdirectory=sdk/python"
 from sandbase import SandBase
 
 sb = SandBase()  # reads SANDBASE_API_KEY
@@ -118,6 +119,7 @@ agent = sb.create_agent(
     "deepseek/deepseek-v4-flash",
     instructions="You are my research agent. Use SandBase tools for live data.",
 )
+print("Agent ID:", agent["id"], flush=True)
 
 reply = sb.run_agent(
     agent["id"],
@@ -125,6 +127,8 @@ reply = sb.run_agent(
 )
 print(reply["output"])
 ```
+
+Running the full example creates a new agent each time. To reuse one, initialize `sb`, skip creation, and pass the saved ID as a string in place of `agent["id"]` in `sb.run_agent`. Each run starts a new session.
 
 The agent can discover an X API, inspect its schema and price, and call it to answer with source links. Results and completion time depend on the selected model and upstream services.
 
