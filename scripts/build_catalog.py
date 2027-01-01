@@ -1780,8 +1780,16 @@ def write_browse_index(index: dict, model_paths: dict, priced_models) -> None:
             name: f"{base}text-cost/?model={quote(name, safe='')}&{counts}#catalog={stamp}"
             for name in priced_models
         }
-    lines += filters
-    lines += [f"- [{t}](#{t}) ({len(rows)})" for t, rows in by_type.items()]
+    zh_types = {"api": "数据 API", "llm": "语言模型", "embedding": "嵌入模型",
+                "image": "图像模型", "audio": "音频模型", "video": "视频模型"}
+    lines += ["| Browse by ID | Count | Search online | 中文搜索 |", "| --- | ---: | --- | --- |"]
+    for kind, rows in by_type.items():
+        label = BROWSE_TYPES.get(kind, kind)
+        route = "catalog/#filters=type=" + quote(kind, safe="")
+        site = "https://sandbaseai.github.io/cli/"
+        lines.append(f"| [{kind}](#{kind}) | {len(rows):,} | "
+                     f"[Search {label}]({site}{route}) | [{zh_types.get(kind, kind)}]({site}zh/{route}) |")
+    lines += ["", *filters]
     size = 150
     for t, rows in by_type.items():
         slug = safe_model_component(t)
