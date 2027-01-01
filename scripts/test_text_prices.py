@@ -170,6 +170,23 @@ class TextPrices(unittest.TestCase):
             self.assertNotIn("private-value", result.stderr)
             self.assertEqual("import_catalog.py --show exa/search --json" in result.stderr, "exa/search" in value)
 
+    def test_pasted_token_groups_match_plain_counts(self):
+        command = [sys.executable, str(build.ROOT / "examples/python/estimate_text.py")]
+        for options in (["alibaba/qwen3.7-flash"], ["--compare", "qwen"]):
+            def run(prompt, output):
+                return subprocess.run(command + options + ["--input", prompt, "--output", output],
+                                      capture_output=True, text=True, encoding="utf-8")
+            plain = run("32000", "1000")
+            self.assertEqual(plain.returncode, 0, plain.stderr)
+            for separator in (",", "，", " ", "\u00a0", "\u202f"):
+                actual = run(f"３２{separator}０００", f"1{separator}000")
+                self.assertEqual(actual.stdout, plain.stdout)
+                self.assertEqual(actual.returncode, 0, actual.stderr)
+            for invalid in ("32K", "32,00", "32.000", "1,000 000", "0,100", "3.2万"):
+                bad = run(invalid, "0")
+                self.assertEqual(bad.returncode, 2)
+                self.assertFalse(bad.stdout)
+
     def test_invalid_option_values_stay_private(self):
         command = [sys.executable, str(build.ROOT / "examples/python/estimate_text.py")]
         for flag in ("--input", "--output", "--key", "--in"):
@@ -235,7 +252,7 @@ class TextPrices(unittest.TestCase):
         for bad in [url + "&lang=go&lang=js#compare", url + "&lang=invalid#compare",
                     url + "&shell=bash#compare", url + "&python=py&python=py#compare",
                     url + "&client=bad%2Fid#compare", url + "&model=" + name + "#filter=unrelated-private", url + "&input=20#compare", url + "&model=private%E7%BD", url + "&model=private%2",
-                    url.replace("&output=0", "") + "#compare", url.replace("10", "1e2") + "#compare", url + "&key=secret#compare", url + "#compare&filter=a&filter=b", url + "#compare&filter=", url + "#compare&fitler=free",
+                    url.replace("&output=0", "") + "#compare", url.replace("10", "1e2") + "#compare", url.replace("10", "1%2C000") + "#compare", url + "&key=secret#compare", url + "#compare&filter=a&filter=b", url + "#compare&filter=", url + "#compare&fitler=free",
                     url.replace("github.io", "example.org") + "#compare", url + "#compare&filter=%0Asecret",
                     url + "#compare&catalog=bad", "https://[broken"]:
             result = subprocess.run(command + [bad], capture_output=True, text=True, encoding="utf-8")
