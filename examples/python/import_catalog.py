@@ -541,15 +541,14 @@ def inspection_query(text, parser=None):
         model = re.sub(r"~([\dA-F]{2})", lambda m: chr(int(m[1], 16)), urllib.parse.unquote(doc[1] or doc[2]))
     elif value.startswith("https://sandbaseai.github.io/cli/"):
         url = urllib.parse.urlsplit(value)
-        allowed = {"model", "client", "shell", "python"}
+        allowed = {"model", "client", "shell", "python", "lang"}
         estimate = url.path in ("/cli/text-cost/", "/cli/zh/text-cost/")
         inspection = url.path in ("/cli/", "/cli/zh/") and url.fragment == "inspect"
         if estimate or inspection:
-            allowed.update(("input", "output", "lang"))
+            allowed.update(("input", "output"))
         elif url.path in ("/cli/sdk-offline/", "/cli/zh/sdk-offline/"):
             if url.fragment not in ("", "examples"):
                 return text
-            allowed.add("lang")
         elif url.path in ("/cli/api-quota/", "/cli/zh/api-quota/"):
             if url.fragment not in ("", "inspect", "eligibility", "remaining", "exhausted", "examples", "chat"):
                 return text
