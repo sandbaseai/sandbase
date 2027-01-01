@@ -640,6 +640,27 @@ class BrowseIndexTest(unittest.TestCase):
                     self.assertIn('"model": "demo/c"', page)
                     self.assertIn("#filters=q=demo%2Fc", page)
 
+    def test_category_links_reach_each_platform_once(self):
+        from build_catalog import readme_categories, platform_stems
+        rows = json.loads((ROOT / "catalog/index.json").read_text(encoding="utf-8"))["models"]
+        cfg = json.loads((ROOT / "config/categories.json").read_text(encoding="utf-8"))
+        groups = readme_categories([r for r in rows if r["type"] == "api"], cfg)
+        stems = platform_stems(row["vendor"] for row in rows)
+        expected = {stems[v]: cat for cat, counts in groups.items() for v in counts}
+        directory = (ROOT / "docs/platforms/README.md").read_text(encoding="utf-8")
+        seen = []
+        for section in directory.split('<a name="category-')[1:]:
+            cat = section.split('"')[0]
+            self.assertIn(f"](#category-{cat})", directory)
+            for stem in re.findall(r"^\| .*?\]\(([^)]+)\.md\) \|", section, re.M):
+                self.assertEqual(expected.get(stem, "models"), cat, stem)
+                seen.append(stem)
+        self.assertCountEqual(seen, stems.values())
+        for file in ("README.md", "README.zh-CN.md"):
+            readme = (ROOT / file).read_text(encoding="utf-8")
+            links = re.findall(r"docs/platforms/README.md#category-([a-z]+)", readme)
+            self.assertCountEqual(links, set(expected.values()))
+
     def test_platform_search_links_match_vendor_counts(self):
         from collections import Counter
         rows = json.loads((ROOT / "catalog/index.json").read_text(encoding="utf-8"))["models"]
