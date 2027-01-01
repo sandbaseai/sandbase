@@ -493,6 +493,14 @@ def offline_inspection(value):
         return match
 
 
+def search_text(value):
+    # Fold keyboard variants only for local search, never for links or executable input.
+    if "://" in value or re.match(r'(?:platform:"|sandbase |npx |python3 |py -3 )', value, re.I):
+        return value
+    text = re.sub(r"[Ａ-Ｚａ-ｚ０-９／：．＿－]", lambda m: chr(ord(m[0]) - 0xFEE0), value)
+    return re.sub(r"[Bb]\s+站", "b站", text.replace("\u200b", "")).strip()
+
+
 def inspection_query(text, parser=None):
     """Extract only a catalog ID. Never execute a command or follow a pasted URL."""
     value = join_command_lines(text.strip())
@@ -1116,7 +1124,7 @@ def main():
             print("Additional rules apply. Use --show with --json to inspect input_schema.")
         return
 
-    text = (a.search or "").strip()
+    text = search_text((a.search or "").strip())
     exact_platform = re.match(r'platform:"([^"]+)"(?:\s+|$)', text, re.IGNORECASE)
     # Resolve only standalone aliases here so "谷歌地图 评论" stays a task query.
     platform_name = exact_platform[1] if exact_platform else PLATFORM_ALIASES.get(text.casefold())

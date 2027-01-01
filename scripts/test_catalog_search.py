@@ -1201,6 +1201,14 @@ class CatalogSearchTest(unittest.TestCase):
         wrong_type = self.invoke("--search", "demo/cht:free", "--type", "video")
         self.assertNotIn("Did you mean", wrong_type.stderr)
 
+    def test_search_keyboard_variants(self):
+        for term, canonical in [("提取 B 站字幕", "提取b站字幕"), ("Ｂ站字幕", "b站字幕"),
+                                ("免费ＡＰＩ", "免费API"), ("ｅｘａ／ｓｅａｒｃｈ", "exa/search"),
+                                ("exa/\u200bsearch", "exa/search")]:
+            self.assertEqual(self.invoke("--search", term, "--json").stdout,
+                             self.invoke("--search", canonical, "--json").stdout, term)
+        self.assertNotEqual(self.invoke("--show", "ｅｘａ／ｓｅａｒｃｈ").returncode, 0)
+
     def test_video_transcripts(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -1211,13 +1219,14 @@ class CatalogSearchTest(unittest.TestCase):
                                             ("other/events-transcript", "Other", "Earnings call"),
                                             ("xiaohongshu/note-comment", "Xiaohongshu", "Note Comments"),
                                             ("xiaohongshu/search-note", "Xiaohongshu", "Note Search"),
-                                            ("xiaohongshu/note-detail", "Xiaohongshu", "Note Details")]]
+                                            ("xiaohongshu/note-detail", "Xiaohongshu", "Note Details"),
+                                            ("bilibili/video-caption", "Bilibili", "Video Captions")]]
         data.update(models=rows, count=len(rows))
         path.write_text(json.dumps(data), encoding="utf-8")
-        for term, expected in [("抖音视频转文字", [0]), ("YouTube字幕", [1]), ("视频提取字幕", [0, 1]),
-                               ("提取抖音视频字幕", [0]), ("extract YouTube subtitles", [1]),
+        for term, expected in [("抖音视频转文字", [0]), ("YouTube字幕", [1]), ("视频提取字幕", [0, 1, 7]),
+                               ("ＹｏｕＴｕｂｅ 字幕", [1]), ("提取抖音视频字幕", [0]), ("extract YouTube subtitles", [1]),
                                ("小红书笔记评论", [4]), ("小红书搜索笔记", [5]), ("小红书 笔记详情", [6]),
-                               ("video to text", [0, 1]), ('platform:"YouTube" 字幕', [1])]:
+                               ("提取 B 站字幕", [7]), ("video to text", [0, 1, 7]), ('platform:"YouTube" 字幕', [1])]:
             result = self.invoke("--search", term, "--json")
             self.assertEqual([r["name"] for r in json.loads(result.stdout)["models"]],
                              [rows[i]["name"] for i in expected], term)
