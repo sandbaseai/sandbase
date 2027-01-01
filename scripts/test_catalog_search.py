@@ -508,6 +508,18 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertNotIn("demo/tool", out)
         self.assertIn("--price-sort input", self.invoke("--type", "embedding", "--price-sort", "output").stderr)
 
+        for locale in ("", "zh/"):
+            link = f"https://sandbaseai.github.io/cli/{locale}catalog/#filters=type=embedding&sort=output"
+            for flags in ([], ["--price-sort", "output"]):
+                result = self.invoke("--search", link, *flags, "--json")
+                hint = json.loads(result.stdout)["hint"]
+                self.assertIn("sort=output to sort=input", hint)
+                self.assertEqual("--price-sort input" in hint, bool(flags))
+                self.assertIn(hint, result.stderr)
+                fixed = self.invoke("--search", link.replace("sort=output", "sort=input"),
+                                    *(["--price-sort", "input"] if flags else []), "--json")
+                self.assertEqual([m["name"] for m in json.loads(fixed.stdout)["models"]], ["demo/tool"])
+
     def test_price_order_keeps_units_separate_and_preserves_zero_and_ties(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text(encoding="utf-8"))
@@ -1125,6 +1137,11 @@ class CatalogSearchTest(unittest.TestCase):
             self.assertIn("Did you mean exa/search?", result.stderr)
             self.assertEqual("Remove --price-sort" in result.stderr, unit == "input")
             self.assertEqual(json.loads(result.stdout)["models"], [])
+
+        link = "https://sandbaseai.github.io/cli/catalog/#filters=q=exa%2Fserch&sort=input"
+        hint = json.loads(self.invoke("--search", link, "--json").stdout)["hint"]
+        self.assertIn("Remove sort=input and its adjacent &", hint)
+        self.assertNotIn("--price-sort", hint)
 
         data["models"][0].update(name="exa/serrch", price={"usd_per_million_tokens": {"input": 1}})
         path.write_text(json.dumps(data), encoding="utf-8")
