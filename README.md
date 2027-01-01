@@ -102,7 +102,7 @@ py -3 examples/python/import_catalog.py --search "web search exa" --limit 3
 py -3 examples/python/import_catalog.py --show exa/search
 ```
 
-Look for `exa/search` in the results and `Required inputs: query` near the end of the details.
+Look for `exa/search` in the results and `Required inputs: query` near the end of the details. Append `--field numResults` to the second command to see the default and allowed range for the number of results.
 
 The `--show` output lists the ID, modes, endpoints, snapshot price and parameters. An asterisk marks required inputs. After signing in, run `sandbase inspect exa/search` to [check the current price](https://sandbaseai.github.io/cli/#inspect) or [verify your key with Python](sdk/python/README.md).
 
