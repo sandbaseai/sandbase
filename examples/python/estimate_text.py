@@ -12,6 +12,25 @@ from urllib.parse import parse_qsl, unquote, urlsplit
 TABLE = Path(__file__).resolve().parents[2] / "catalog/text-prices.json"
 
 
+def command_reference(text):
+    """Read one model or tool argument as text. Never execute a pasted command."""
+    text = re.sub(r"[ \t][\\^\x60]\r?\n[ \t]*", " ", text)
+    offline = re.fullmatch(r"(?:python3|py -3) examples/python/import_catalog\.py --show "
+                           r"([A-Za-z0-9][A-Za-z0-9._:/-]*)(?: --json)?", text)
+    if offline:
+        return offline[1]
+    inspect = re.fullmatch(
+        r"(?:sandbase(?:\.cmd)?|npx(?:\.cmd)? (?:--registry=https://registry\.npmjs\.org )?"
+        r"-y @sandbaseai/cli@latest)[ \t]+inspect([ \t][^\r\n]+)", text)
+    if not inspect:
+        return None
+    args = re.sub(r"[ \t]--client(?:=|[ \t]+)[a-z0-9][a-z0-9-]{0,47}(?=[ \t]|$)", "", inspect[1], count=1)
+    match = re.fullmatch(
+        r"[ \t]+(?:(?:--json|-j)[ \t]+)?(?:--name(?:[ \t]+|=)|-n[ \t]*)?"
+        r"""(["']?)([A-Za-z0-9][A-Za-z0-9._:/-]*)\1(?:[ \t]+(?:--json|-j))?""", args.rstrip())
+    return match[2] if match else None
+
+
 def validate_counts(prompt, completion):
     if not 1 <= prompt <= 100000000 or not 0 <= completion <= 100000000:
         raise ValueError("Use 1–100000000 input tokens and 0–100000000 output tokens.")
@@ -181,18 +200,10 @@ def main():
     if unknown:
         parser.error("Unknown argument. Use full option names and quote calculator links. See --help.")
     stamp = None
-    # A client selects local credentials, not a different text price.
     value = (args.model or "").strip()
-    if re.match(r"(?:sandbase(?:\.cmd)?|npx(?:\.cmd)? -y @sandbaseai/cli@latest) inspect ", value):
-        value = re.sub(r" --client(?:=| )[a-z0-9][a-z0-9-]{0,47}(?= |$)", "", value, count=1)
-    command = re.fullmatch(
-        r"(?:(?:sandbase(?:\.cmd)?|npx(?:\.cmd)? -y @sandbaseai/cli@latest) inspect|(?:python3|py -3)"
-        r" examples/python/import_catalog\.py --show) ([A-Za-z0-9][A-Za-z0-9._:/-]*)(?: --json)?",
-        value,
-    )
-    if command:
-        args.model = command[1]
-    value = (args.model or "").strip()
+    reference = command_reference(value)
+    if reference:
+        args.model = value = reference
     doc = re.fullmatch(
         r"https://(?:github\.com/sandbaseai/sandbase/blob/|raw\.githubusercontent\.com/sandbaseai/sandbase/(?:refs/heads/)?)"
         r"(?:main|[0-9a-fA-F]{40})/(?:docs/models/([^\s?#\\]+)\.md|catalog/models/([^\s?#\\]+)\.json)(?:\?plain=1)?(?:#[^\s]*)?",
