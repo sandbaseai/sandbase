@@ -46,7 +46,10 @@ Check the Python example locally with the same tool name. The checker prints the
 
 ```sh
 python3 -I examples/python/check_example.py sandbase_exa_search
+python3 -I examples/python/check_example.py "https://github.com/sandbaseai/sandbase/blob/main/docs/models/exa/search.md#call-it" --language js
 ```
+
+The second command uses Node.js to check the local JavaScript example for the linked ID. You can also paste a quoted command such as "sandbase inspect exa/search". The checker never fetches the link or runs the pasted command.
 
 Pass an MCP tool name or a complete `sandbase inspect` command to `--search` or `--show`. For example, [look up sandbase_bing_reverse_image](https://sandbaseai.github.io/cli/catalog/#filters=q=sandbase_bing_reverse_image) to find `bing/reverse-image`. Underscores can represent different punctuation. If several IDs match, list them with `--search` and pass the exact ID to `--show`.
 
