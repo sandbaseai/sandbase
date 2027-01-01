@@ -1963,6 +1963,8 @@ def write_llms_txt(index: dict) -> None:
         "",
         "## Practical guides",
         "",
+        "- Preview Codex setup without signing in or changing settings with `npx -y @sandbaseai/cli@latest catalog --client codex` (Node.js 20+, first use may download the CLI). [Choose another client](https://sandbaseai.github.io/cli/#connect) · [选择其他客户端](https://sandbaseai.github.io/cli/zh/#connect)",
+        "- [Data API HTTP 503 recovery](https://sandbaseai.github.io/cli/api-quota/#http-503) · [数据 API 503 排障](https://sandbaseai.github.io/cli/zh/api-quota/#http-503). Check run history before resubmitting. A request ID is for support and cannot replace a run ID.",
         "- [Connect one client and verify access](https://raw.githubusercontent.com/sandbaseai/cli/main/handbook/first-client.md) · [连接单个客户端并验证授权](https://raw.githubusercontent.com/sandbaseai/cli/main/handbook/first-client.zh-CN.md)",
         "- [Estimate costs from prices and remaining quota](https://raw.githubusercontent.com/sandbaseai/cli/main/handbook/price-check.md) · [根据单价和剩余额度估算费用](https://raw.githubusercontent.com/sandbaseai/cli/main/handbook/price-check.zh-CN.md)",
         "- [Choose a media model by input and output](https://raw.githubusercontent.com/sandbaseai/sandbase/main/docs/guides/media-selection.md) · [按输入和输出选择多媒体模型](https://raw.githubusercontent.com/sandbaseai/sandbase/main/docs/guides/media-selection.zh-CN.md)",

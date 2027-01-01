@@ -536,6 +536,10 @@ class AssistantIndexTest(unittest.TestCase):
             build_catalog.write_llms_txt({"count": 1, "models": [{"vendor": "demo", "type": "llm"}]})
             guide = (Path(directory) / "llms.txt").read_text(encoding="utf-8")
             self.assertIn("`record`", guide)
+            self.assertIn("catalog --client codex", guide)
+            for locale in ("", "zh/"):
+                self.assertIn(f"/cli/{locale}#connect", guide)
+                self.assertIn(f"/cli/{locale}api-quota/#http-503", guide)
             self.assertIn("POST /v1/embeddings", guide)
             for repo, folder, names in (
                 ("cli", "handbook", ("first-client", "price-check")),
