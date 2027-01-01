@@ -786,19 +786,20 @@ class BrowseIndexTest(unittest.TestCase):
             name = row["name"]
             self.assertIn(f"](../models/{stems[name]}.md)", text)
             suffix = "api-quota/?model=" + quote(name, safe="")
-            self.assertIn("/cli/" + suffix + ")", text)
+            entry = next(line for line in text.splitlines() if line.startswith(f"| [`{name}`]"))
+            for prefix in ("", "zh/"):
+                self.assertIn("/cli/" + prefix + suffix + ")", entry)
             doc = (ROOT / f"docs/models/{stems[name]}.md").read_text(encoding="utf-8")
             for prefix in ("", "zh/"):
                 self.assertIn("/cli/" + prefix + suffix + ")", doc)
             stem = vendors[row.get("vendor") or "Other"]
             self.assertIn(f'<a name="quota-{stem}"></a>', text)
             self.assertIn(f"free-quota.md#quota-{stem}", (ROOT / f"docs/platforms/{stem}.md").read_text(encoding="utf-8"))
-            line = next(line for line in text.splitlines() if line.startswith(f"| [`{name}`]"))
-            self.assertIn(md_escape(row["display_name"]), line)
+            self.assertIn(md_escape(row["display_name"]), entry)
             query = quote(row["vendor"] + " free API", safe="")
             self.assertIn(f"/cli/zh/catalog/#filters=q={query})", text)
             for field in row.get("required_inputs") or []:
-                self.assertIn(f"`{field}`", line)
+                self.assertIn(f"`{field}`", entry)
 
     def test_browse_pages_cover_all_models_once(self):
         import tempfile

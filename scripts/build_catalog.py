@@ -1735,6 +1735,8 @@ def quota_directory(index: dict, model_paths: dict) -> str:
     daily = (index.get("free_quota") or {}).get("daily_calls_per_org")
     allowance = (f"Your organization shares {daily} free calls per day across all eligible APIs."
                  if type(daily) is int and daily > 0 else "Your organization shares one daily allowance across eligible APIs.")
+    allowance_zh = (f"同一组织每天共享 {daily} 次免费调用" if type(daily) is int and daily > 0
+                    else "同一组织的所有适用接口共享每日免费额度")
     lines = ["# Data APIs with a shared free quota by platform", "",
              f"{count} endpoints across {len(groups)} platforms · snapshot {index['generated_at']}", "",
              "Choose a platform, then open an endpoint for its schema and code examples. "
@@ -1742,6 +1744,7 @@ def quota_directory(index: dict, model_paths: dict) -> str:
              allowance + " Extra calls may be billed at the listed rate. "
              "Check the current price with `sandbase inspect app-store/search` (replace the example ID) "
              "and check remaining calls with `sandbase balance`.", "",
+             f"{allowance_zh}，超额可能按标价收费。下表列出每次调用的美元标价。点击「查额度」查看该接口的适用条件和剩余额度查询方法。", "",
              "[Check eligibility and remaining calls](https://sandbaseai.github.io/cli/api-quota/) · "
              "[查询额度](https://sandbaseai.github.io/cli/zh/api-quota/) · "
              "[All platforms](../platforms/README.md)", ""]
@@ -1760,10 +1763,12 @@ def quota_directory(index: dict, model_paths: dict) -> str:
             required = ", ".join(f"`{md_escape(field)}`" for field in row.get("required_inputs") or []) or "—"
             price = row["price"].get("usd_per_call")
             rate = format(price, ".12g") if type(price) in (float, int) else "See pricing"
-            quota_url = "https://sandbaseai.github.io/cli/api-quota/?model=" + quote(name, safe="")
+            quota_path = "api-quota/?model=" + quote(name, safe="")
             title = row.get("display_name")
             label = "<br>" + md_escape(title) if title and title != name else ""
-            lines.append(f"| [`{name}`](../models/{model_paths[name]}.md){label} | {required} | {rate} · [Check quota]({quota_url}) |")
+            lines.append(f"| [`{name}`](../models/{model_paths[name]}.md){label} | {required} | {rate} · "
+                         f"[Check quota](https://sandbaseai.github.io/cli/{quota_path}) · "
+                         f"[查额度](https://sandbaseai.github.io/cli/zh/{quota_path}) |")
         lines.append("")
     return "\n".join(lines)
 
