@@ -1505,6 +1505,25 @@ def readme_platform_examples(counts: Counter, aliases: dict, locale: str) -> str
     return ("、" if locale == "zh/" else ", ").join(examples)
 
 
+def readme_categories(apis, cfg):
+    """Keep each platform search link scoped to one category, even for mixed catalogs."""
+    owner = {v: cat for cat, vs in cfg["vendors"].items() for v in vs}
+    tag_category = {tag: cat for cat, tags in cfg["tags"].items() for tag in tags}
+    matches = defaultdict(set)
+    for row in apis:
+        vendor = row["vendor"]
+        if vendor not in owner:
+            matches[vendor].update(tag_category[t] for t in row.get("tags", []) if t in tag_category)
+    for vendor, categories in matches.items():
+        if len(categories) == 1:
+            owner[vendor] = next(iter(categories))
+    groups = {cat: Counter() for cat in cfg["order"]}
+    for row in apis:
+        vendor = row["vendor"]
+        groups[owner.get(vendor, "more")][vendor] += 1
+    return groups
+
+
 def update_readme_counts(index: dict):
     def exact(n: int) -> str:
         return f"{n:,}"
@@ -1534,10 +1553,7 @@ def update_readme_counts(index: dict):
 
     # What's inside: AI models by type, data APIs by category with the busiest platforms as examples
     alias = cfg.get("display", {})
-    owner = {v: cat for cat, vs in cfg["vendors"].items() for v in vs}
-    cats: dict[str, Counter] = {c: Counter() for c in cfg["order"]}
-    for v, n in vendors.items():
-        cats[owner.get(v, "more")][v] += n
+    cats = readme_categories(apis, cfg)
     types_en, types_zh = [], []
     for kind, (label_en, label_zh) in ai.items():
         if not by_type[kind]:

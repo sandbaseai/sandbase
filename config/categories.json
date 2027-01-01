@@ -1,5 +1,5 @@
 {
-  "_comment": "Groups data-API vendors for the README 'What's inside' table. Unlisted vendors count under 'More'.",
+  "_comment": "README categories use explicit vendor assignments first, then unambiguous API tags. Unknown or conflicting vendors stay under Other data APIs.",
   "order": [
     "social",
     "search",
@@ -7,6 +7,9 @@
     "finance",
     "business",
     "local",
+    "public",
+    "developer",
+    "sports",
     "more"
   ],
   "labels": {
@@ -31,12 +34,24 @@
       "公司、人物与招聘"
     ],
     "local": [
-      "Travel, local & weather",
-      "出行、本地生活与天气"
+      "Travel, weather & listings",
+      "出行、天气与本地信息"
     ],
     "more": [
       "Other data APIs",
       "其他数据 API"
+    ],
+    "public": [
+      "Public records, health & research",
+      "公共记录、健康与研究"
+    ],
+    "developer": [
+      "Developer tools & AI resources",
+      "开发工具与 AI 资源"
+    ],
+    "sports": [
+      "Sports & esports",
+      "体育与电竞"
     ]
   },
   "vendors": {
@@ -85,7 +100,9 @@
       "IMDb",
       "Ximalaya",
       "China Social Media",
-      "Hybrid"
+      "Hybrid",
+      "Particle",
+      "Google News"
     ],
     "search": [
       "DataForSEO",
@@ -122,7 +139,8 @@
       "Unsplash",
       "Foreplay",
       "TikTok Ads Library",
-      "Vela Breakout"
+      "Vela Breakout",
+      "Internet Archive"
     ],
     "commerce": [
       "1688",
@@ -224,7 +242,8 @@
       "SEC EDGAR",
       "EDINET",
       "BOSS Zhipin",
-      "Upwork"
+      "Upwork",
+      "Company Registry"
     ],
     "local": [
       "Booking.com",
@@ -246,7 +265,13 @@
       "Open-Meteo",
       "AccuWeather",
       "IQAir",
-      "Weather Underground"
+      "Weather Underground",
+      "Natural Hazards"
+    ],
+    "developer": [
+      "MCP Registry",
+      "Vulnerabilities",
+      "Namecheap"
     ]
   },
   "display": {
@@ -255,5 +280,56 @@
     "BFL": "Black Forest Labs",
     "Z-Ai": "Zhipu",
     "Moonshotai": "Moonshot"
+  },
+  "tags": {
+    "social": [
+      "social-media",
+      "influencers",
+      "media",
+      "entertainment"
+    ],
+    "finance": [
+      "finance",
+      "stocks",
+      "crypto",
+      "economic-data",
+      "market-data"
+    ],
+    "commerce": [
+      "ecommerce",
+      "product-data",
+      "company-reviews"
+    ],
+    "business": [
+      "business-registry",
+      "company-data",
+      "jobs"
+    ],
+    "local": [
+      "places",
+      "travel",
+      "listings"
+    ],
+    "search": [
+      "search",
+      "seo",
+      "ads"
+    ],
+    "public": [
+      "public-records",
+      "research",
+      "intellectual-property",
+      "screening",
+      "health"
+    ],
+    "developer": [
+      "developer",
+      "package-registry",
+      "security",
+      "gen-ai"
+    ],
+    "sports": [
+      "sports"
+    ]
   }
 }
