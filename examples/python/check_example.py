@@ -32,7 +32,7 @@ def lookup(name):
     catalog = runpy.run_path(str(Path(__file__).resolve().with_name("import_catalog.py")))
     catalog["validate_index"](index)
     name = name.strip()
-    if not re.fullmatch(r"[A-Za-z0-9._:/-]+", name) or name.startswith("https://"):
+    if not re.fullmatch(r"[A-Za-z0-9._:/-]+", name) or name.startswith(("https://", "docs/models/", "catalog/models/")):
         # Under -I, load only our sibling parser. Never fetch or execute pasted input.
         parse = catalog["inspection_query"]
         name = parse(name)

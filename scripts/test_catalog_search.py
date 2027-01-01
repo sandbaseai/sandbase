@@ -394,7 +394,8 @@ class CatalogSearchTest(unittest.TestCase):
                 self.assertNotIn("secret", result.stderr)
 
     def test_inspection_paste(self):
-        for value in ("https://sandbaseai.github.io/cli/zh/text-cost/?model=exa%2Fsearch&input=1000&output=0&lang=go#filter=exa&catalog=2026-12-28T00%3A45%3A04Z",
+        for value in ("docs/models/exa/search.md", "catalog/models/exa/search.json",
+                      "https://sandbaseai.github.io/cli/zh/text-cost/?model=exa%2Fsearch&input=1000&output=0&lang=go#filter=exa&catalog=2026-12-28T00%3A45%3A04Z",
                       "https://github.com/sandbaseai/sandbase/blob/58410f894685e208cc0464e8b2973499026e33f4/docs/models/exa/search.md#pricing",
                       "https://github.com/sandbaseai/sandbase/blob/main/catalog/models/exa/search.json#L1",
                       "https://raw.githubusercontent.com/sandbaseai/sandbase/refs/heads/main/catalog/models/exa/search.json#L1",
