@@ -259,3 +259,37 @@ func TestResumeAfterDisconnectedPoll(t *testing.T) {
 		t.Fatalf("expected recovery without resubmission: run=%+v err=%v", done, err)
 	}
 }
+
+func TestSendRollingTurnPage(t *testing.T) {
+	var posts atomic.Int32
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.Method + " " + r.URL.Path {
+		case "GET /v1/agents/sessions/ses_test/turns":
+			if posts.Load() == 0 {
+				w.Write([]byte(`{"data":[{"id":"t2","status":"completed"},{"id":"t1"}]}`))
+			} else {
+				w.Write([]byte(`{"data":[{"id":"t3","status":"completed"},{"id":"t2"}]}`))
+			}
+		case "POST /v1/agents/sessions/ses_test/events":
+			posts.Add(1)
+			w.Write([]byte("{}"))
+		case "GET /v1/agents/sessions/ses_test/items":
+			w.Write([]byte(`{"data":[]}`))
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer server.Close()
+	c, err := NewClient("demo")
+	if err != nil {
+		t.Fatal(err)
+	}
+	c.BaseURL = server.URL
+	result, err := c.Send(context.Background(), "ses_test", "next")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if result.Turn["id"] != "t3" || posts.Load() != 1 {
+		t.Fatalf("turn %v, posts %d", result.Turn, posts.Load())
+	}
+}

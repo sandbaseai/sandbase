@@ -220,3 +220,20 @@ test("resume after a polling failure preserves HTTP details or the network cause
     assert.equal(posts, 1);
   }
 });
+
+test("send ignores stale history and detects a new turn on a full page", async () => {
+  const path = "/v1/agents/sessions/ses_test";
+  let reads = 0, posts = 0;
+  const sb = new SandBase({ apiKey: "demo", fetch: fakeFetch({
+    [`GET ${path}/turns`]: () => {
+      const latest = ++reads < 3 ? 20 : 21;
+      return { body: { data: Array.from({ length: 20 }, (_, i) => ({ id: String(latest - i), status: "completed" })) } };
+    },
+    [`POST ${path}/events`]: () => { posts++; return { body: {} }; },
+    [`GET ${path}`]: () => ({ body: { status: "running" } }),
+    [`GET ${path}/items`]: () => ({ body: { data: [] } }),
+  }) });
+  const result = await sb.send("ses_test", "next", { intervalMs: 1, timeoutMs: 500 });
+  assert.equal(result.turn.id, "21");
+  assert.equal(posts, 1);
+});

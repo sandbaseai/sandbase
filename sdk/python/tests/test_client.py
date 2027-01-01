@@ -20,6 +20,16 @@ class Response(io.BytesIO):
 
 
 class ClientTests(unittest.TestCase):
+    def test_send_with_full_turn_page(self):
+        client = SandBase("demo")
+        def page(latest):
+            return {"data": [{"id": str(i), "status": "completed"} for i in range(latest, latest - 20, -1)]}
+
+        with patch.object(client, "request", side_effect=[page(20), {}, page(21), {"data": []}]) as request:
+            result = client.send("ses_test", "next")
+        self.assertEqual(result["turn"]["id"], "21")
+        self.assertEqual([call.args[0] for call in request.call_args_list], ["GET", "POST", "GET", "GET"])
+
     def test_official_version_prefix(self):
         with patch.dict("os.environ", {"SANDBASE_BASE_URL": "https://api.sandbase.ai/v1/"}):
             with patch("urllib.request.urlopen", return_value=Response({})) as http:
