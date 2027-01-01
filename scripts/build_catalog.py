@@ -1162,8 +1162,8 @@ def write_platform_pages(records: dict[str, dict], generated_at: str) -> int:
     labels = {**cfg["labels"], "models": ["Model-only providers", "仅提供模型的平台"]}
     order = [cat for cat in [*cfg["order"], "models"] if sections[cat]]
     index = ["# Platforms", "", f"{len(groups):,} platforms and model makers in the SandBase catalog. Counts include upcoming listings.", "",
-             "Each platform appears once. Search counts include all its models and APIs.", "",
-             "点击平台名称查看文档，或选择中文搜索。数量包含该平台的模型和 API，包括即将上线的条目。", "",
+             "Select a platform for pricing and examples, or [search by task](https://sandbaseai.github.io/cli/catalog/) across all platforms.", "",
+             "点击平台名称查看价格和示例，或[按任务搜索所有平台](https://sandbaseai.github.io/cli/zh/catalog/)。数量包含即将上线的条目。", "",
              "[Browse data APIs with a shared daily allowance](../browse/free-quota.md)", "",
              "| Category | Platforms |", "|---|---:|"]
     for cat in order:
@@ -1829,6 +1829,13 @@ def write_browse_index(index: dict, model_paths: dict, priced_models) -> None:
         "[Browse by platform](platforms/README.md) · [Search offline](guides/offline-catalog.md) · "
         "[Data APIs with a shared allowance](browse/free-quota.md)", "",
     ]
+    if "bing/reverse-image" in model_paths:
+        stem = model_paths["bing/reverse-image"]
+        lines += [
+            f"[Bing reverse image search](models/{stem}.md) · "
+            "[Check the example offline without a key](https://sandbaseai.github.io/cli/sdk-offline/?model=bing%2Freverse-image#examples) · "
+            "[离线检查必应以图搜图示例，无需密钥](https://sandbaseai.github.io/cli/zh/sdk-offline/?model=bing%2Freverse-image#examples)", "",
+        ]
     filters = capability_links(by_type.get("llm", []))
     estimates = {}
     if priced_models:
