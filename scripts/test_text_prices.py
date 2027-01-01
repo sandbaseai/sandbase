@@ -60,6 +60,17 @@ class TextPrices(unittest.TestCase):
         self.assertIn("--input 31998", hint(32000, 32000, 2))
         self.assertIn("Reduce both", hint(32000, 32001, 32001))
 
+    def test_inspect_command_references(self):
+        parse = runpy.run_path(str(build.ROOT / "examples/python/estimate_text.py"))["command_reference"]
+        for text in ['sandbase inspect --name "a/b:free" -j',
+                     "sandbase.cmd inspect --client codex --json --name='a/b:free'",
+                     "sandbase inspect \x60\r\n  -na/b:free",
+                     "npx.cmd -y @sandbaseai/cli@latest inspect ^\n -n a/b:free",
+                     "npx --registry=https://registry.npmjs.org -y @sandbaseai/cli@latest inspect \\\n a/b:free"]:
+            self.assertEqual(parse(text), "a/b:free")
+        for args in ["--name 'a/b", "-na/b -n c/d", "a/b\nsandbase inspect c/d", "a/b; echo private"]:
+            self.assertIsNone(parse("sandbase inspect " + args))
+
     def test_empty_comparison_recovery(self):
         main = runpy.run_path(str(build.ROOT / "examples/python/estimate_text.py"))["main"]
         models = {"a/b": {"context": 100}, "a/c": {"context": 110}, "other/d": {"context": None}}
