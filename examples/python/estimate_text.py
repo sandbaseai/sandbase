@@ -17,12 +17,21 @@ def validate_counts(prompt, completion):
         raise ValueError("Use 1–100000000 input tokens and 0–100000000 output tokens.")
 
 
+def context_hint(limit, prompt, completion):
+    excess = prompt + completion - limit
+    hint = f"Reduce the combined count by at least {excess} token{'s' if excess != 1 else ''}."
+    if prompt < limit:
+        return hint + f" With the same input, use at most --output {limit - prompt}."
+    if completion < limit:
+        return hint + f" With the same output, use at most --input {limit - completion}."
+    return hint + " Reduce both counts to leave room for input and output."
+
+
 def breakdown(model, prompt, completion):
     validate_counts(prompt, completion)
     if model.get("context") and prompt + completion > model["context"]:
-        excess = prompt + completion - model["context"]
         raise ValueError(f"Input plus output exceeds the catalog context of {model['context']} tokens. "
-                         f"Reduce the combined count by at least {excess} token{'s' if excess != 1 else ''}.")
+                         + context_hint(model["context"], prompt, completion))
     threshold, incoming, outgoing = next(t for t in reversed(model["tiers"]) if prompt >= t[0])
     input_micro = prompt * Decimal(str(incoming))
     output_micro = completion * Decimal(str(outgoing))
@@ -234,9 +243,8 @@ def main():
                 parser.error("No matching text prices. Use --list to find IDs or retry --compare without a filter.")
             query = args.compare.strip().casefold()
             limit = max(model["context"] for name, model in table["models"].items() if query in name.casefold())
-            excess = args.input + args.output - limit
             parser.error(f"All matches exceed their context limits. Largest matching context: {limit} tokens. "
-                         f"Reduce combined input and output by at least {excess} tokens.")
+                         + context_hint(limit, args.input, args.output))
         print(f"Uncached text · {table['generated_at']} · {len(rows)} estimates · {excluded} over context")
         print(usage)
         print("USD per request | model | input tier from (tokens)")

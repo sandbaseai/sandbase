@@ -54,11 +54,17 @@ class TextPrices(unittest.TestCase):
             else:
                 self.assertNotIn("next tier", result.getvalue())
 
+    def test_context_recovery_preserves_one_count_when_possible(self):
+        hint = runpy.run_path(str(build.ROOT / "examples/python/estimate_text.py"))["context_hint"]
+        self.assertIn("at least 1 token. With the same input, use at most --output 1.", hint(32000, 31999, 2))
+        self.assertIn("--input 31998", hint(32000, 32000, 2))
+        self.assertIn("Reduce both", hint(32000, 32001, 32001))
+
     def test_empty_comparison_recovery(self):
         main = runpy.run_path(str(build.ROOT / "examples/python/estimate_text.py"))["main"]
         models = {"a/b": {"context": 100}, "a/c": {"context": 110}, "other/d": {"context": None}}
         data = json.dumps({"generated_at": "test", "models": models})
-        for query, hints in [("A/", ["110 tokens", "at least 3 tokens"]), ("private-value", ["--list", "without a filter"])]:
+        for query, hints in [("A/", ["110 tokens", "at least 3 tokens", "--output 11"]), ("private-value", ["--list", "without a filter"])]:
             error = io.StringIO()
             with patch("pathlib.Path.read_text", return_value=data), redirect_stderr(error), patch.object(
                 sys, "argv", ["estimate_text.py", "--compare", query, "--input", "99", "--output", "14"]
