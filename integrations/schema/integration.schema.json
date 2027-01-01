@@ -65,9 +65,17 @@
     },
     "input_schema": {
       "type": "object",
-      "description": "JSON Schema of the request fields callers send next to `model`.",
+      "description": "Caller inputs only. The top-level model field is reserved for the SandBase route.",
       "required": ["type", "properties"],
-      "properties": { "type": { "const": "object" }, "properties": { "type": "object", "minProperties": 1 } }
+      "properties": {
+        "type": { "const": "object" },
+        "properties": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "not": { "const": "model" } }
+        },
+        "required": { "type": "array", "items": { "not": { "const": "model" } } }
+      }
     },
     "output_example": { "description": "A real, redacted response body. No personal data." },
     "pricing": {
