@@ -1,6 +1,6 @@
 {
  "catalog_version": "1",
- "generated_at": "2026-12-31T12:31:37Z",
+ "generated_at": "2027-01-01T00:48:15Z",
  "base_url": "https://api.sandbase.ai",
  "count": 8568,
  "counts_by_type": {
@@ -184906,9 +184906,8 @@
    ],
    "endpoint": "POST /v1/run",
    "price": {
-    "model": "formula",
-    "usd_from": 0,
-    "usd_to": 0
+    "model": "free",
+    "usd_per_call": 0
    },
    "required_inputs": [
     "input_url"

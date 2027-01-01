@@ -4,14 +4,13 @@
 
 [Platform directory](../../../docs/platforms/sandbase.md) · [Browse by type](../../../docs/INDEX.md#image) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=sandbase%2Fupscale-image-air%3Afree#inspect)
 
-**Price:** $0 per run · **Modes:** async
+**Price:** free · **Modes:** async
 
 Free rate-limited tier of Image Upscale Air powered by 4xNomosWebPhoto_RealPLKSR. Fast, deterministic photo restoration and super-resolution up to 4K with JPEG, PNG, or WebP output. Switch to sandbase/upscale-image-air for higher throughput without free-tier limits.
 
 ## Pricing
 
-- **$0 per run** (USD)
-- Formula: `0`
+- **Free**
 
 ## Call it
 

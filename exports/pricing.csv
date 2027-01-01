@@ -6394,7 +6394,7 @@ sandbase-ai/zonos-2,audio,SandBase AI,formula,,,,0.01,0.01,,async,POST /v1/run
 sandbase/audio-to-midi,audio,SandBase,usage_based,,,,0.1,0.1,,async,POST /v1/run
 sandbase/image-to-prompt,api,SandBase,formula,,,,0.003,0.003,,sync,POST /v1/run
 sandbase/upscale-image-air,image,SandBase,formula,,,,0.002,0.002,,async,POST /v1/run
-sandbase/upscale-image-air:free,image,SandBase,formula,,,,0,0,,async,POST /v1/run
+sandbase/upscale-image-air:free,image,SandBase,free,0,,,,,,async,POST /v1/run
 sandbase/upscale-image-pro,image,SandBase,formula,,,,0.008,0.008,,async,POST /v1/run
 sandbase/video-to-prompt,api,SandBase,formula,,,,0.01,0.01,,sync,POST /v1/run
 sanity/get-doc,api,Sanity Documentation,formula,,,,0.002,0.002,,sync,POST /v1/run

@@ -299,7 +299,7 @@ Open [`examples/http/sandbase.http`](examples/http/sandbase.http) and click *Sen
 ## What's inside
 
 <!-- inside:en -->
-Catalog snapshot · 2026-12-31 UTC · Includes 2 marked “Coming soon”
+Catalog snapshot · 2027-01-01 UTC · Includes 2 marked “Coming soon”
 
 | Category | Count | Includes |
 |---|---|---|

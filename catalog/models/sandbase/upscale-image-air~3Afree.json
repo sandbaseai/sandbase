@@ -148,16 +148,8 @@
   },
   "pricing": {
     "currency": "USD",
-    "model": "formula",
-    "formula": "0",
-    "formula_variables": [],
-    "reference_price": 0,
-    "price_examples": [
-      {
-        "params": {},
-        "usd": 0
-      }
-    ]
+    "model": "free",
+    "per_call": 0
   },
   "examples": [
     {
