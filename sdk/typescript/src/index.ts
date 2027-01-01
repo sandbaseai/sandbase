@@ -47,6 +47,8 @@ export class SandBaseError extends Error {
   retryAtUtc?: string;
   /** Resume interrupted polling with client.wait(error.runId). */
   runId?: string;
+  /** Check this session before sending more input after a turn error. */
+  sessionId?: string;
   runStatus?: string;
 
   constructor(message: string, status?: number, body?: unknown,
@@ -255,6 +257,18 @@ export class SandBase {
   }
 
   private async finishTurn(sessionId: string, previousTurns: Array<{ id: string }>, opts: WaitOptions): Promise<AgentTurnResult> {
+    try {
+      return await this.pollTurn(sessionId, previousTurns, opts);
+    } catch (cause) {
+      const error = cause instanceof SandBaseError ? cause :
+        new SandBaseError("Agent polling interrupted. Check the session before sending more input.");
+      if (error !== cause) Object.defineProperty(error, "cause", { value: cause });
+      error.sessionId = sessionId;
+      throw error;
+    }
+  }
+
+  private async pollTurn(sessionId: string, previousTurns: Array<{ id: string }>, opts: WaitOptions): Promise<AgentTurnResult> {
     const deadline = Date.now() + (opts.timeoutMs ?? 900_000);
     let interval = opts.intervalMs ?? 2000;
     for (;;) {

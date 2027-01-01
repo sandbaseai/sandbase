@@ -265,3 +265,33 @@ test("send reads across tool calls without including the previous answer", async
   } });
   assert.equal((await sb.send("ses_test", "next")).output, "start\nend");
 });
+
+test("agent polling preserves session ID and cause without resubmitting", async () => {
+  for (const failure of [new TypeError("network"), new SandBaseError("busy", 503)]) {
+    const sb = new SandBase({ apiKey: "demo" });
+    const methods = [];
+    sb.request = async method => {
+      methods.push(method);
+      if (method === "POST") return { id: "ses_test" };
+      throw failure;
+    };
+    await assert.rejects(sb.runAgent("agt_test", "hello"), error => {
+      assert.ok(error instanceof SandBaseError);
+      assert.equal(error.sessionId, "ses_test");
+      assert.equal(error.runId, undefined);
+      assert.equal(failure instanceof SandBaseError ? error : error.cause, failure);
+      return true;
+    });
+    assert.deepEqual(methods, ["POST", "GET"]);
+  }
+});
+
+test("session ID is attached after submission, including a follow-up timeout", async () => {
+  const sb = new SandBase({ apiKey: "demo" });
+  sb.request = async () => { throw new SandBaseError("rejected", 400); };
+  await assert.rejects(sb.runAgent("agt_test", "hello"), e => e.status === 400 && !e.sessionId);
+  const methods = [];
+  sb.request = async method => { methods.push(method); return {}; };
+  await assert.rejects(sb.send("ses_test", "next", { timeoutMs: 0 }), { sessionId: "ses_test" });
+  assert.deepEqual(methods, ["GET", "POST", "GET", "GET"]);
+});

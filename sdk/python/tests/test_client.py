@@ -20,6 +20,28 @@ class Response(io.BytesIO):
 
 
 class ClientTests(unittest.TestCase):
+    def test_agent_session_recovery(self):
+        for failure in (OSError("network"), SandBaseError("busy", 503, request_id="trace")):
+            with patch.object(self.client, "request", side_effect=[{"id": "ses_test"}, failure]) as request:
+                with self.assertRaises(SandBaseError) as caught:
+                    self.client.run_agent("agt_test", "hello")
+                error = caught.exception
+                self.assertEqual(error.session_id, "ses_test")
+                self.assertIsNone(error.run_id)
+                self.assertIs(error if isinstance(failure, SandBaseError) else error.__cause__, failure)
+                self.assertEqual([call.args[0] for call in request.call_args_list], ["POST", "GET"])
+
+    def test_session_id_only_after_submission(self):
+        with patch.object(self.client, "request", side_effect=SandBaseError("rejected", 400)):
+            with self.assertRaises(SandBaseError) as caught:
+                self.client.run_agent("agt_test", "hello")
+            self.assertIsNone(caught.exception.session_id)
+        with patch.object(self.client, "request", side_effect=[{}, {}, {}, {"status": "running"}]) as request:
+            with self.assertRaises(SandBaseError) as caught:
+                self.client.send("ses_test", "next", timeout=0)
+            self.assertEqual(caught.exception.session_id, "ses_test")
+            self.assertEqual([call.args[0] for call in request.call_args_list], ["GET", "POST", "GET", "GET"])
+
     def test_paged_output_stops_at_user(self):
         def message(text):
             return {"type": "message", "role": "assistant", "content": [{"type": "output_text", "text": text}]}

@@ -111,8 +111,11 @@ For LLM streaming, use an OpenAI-compatible client with base URL `https://api.sa
 const agent = await sb.createAgent({ model: "deepseek/deepseek-v4-flash", instructions: "Answer briefly." });
 const r = await sb.runAgent(agent.id, "What is 2+2?");   // { sessionId, status, output, turn }
 const r2 = await sb.send(r.sessionId, "And times 10?");
-const run = await sb.invokeService("svc_...", "What is 7+7?");   // run.output is the final answer
 ```
+
+After submission, `runAgent` and `send` attach `sessionId` to a `SandBaseError` if waiting fails. In your catch block, save `error.sessionId` when present and read the [session status](https://www.sandbase.ai/docs/agents/sessions#status-and-failures) with `await sb.request("GET", "/v1/agents/sessions/" + error.sessionId)`. A timeout does not cancel the turn. Calling `send` again submits new input.
+
+To invoke an existing HTTP Service separately, use `await sb.invokeService(serviceId, "What is 7+7?")`.
 
 ## Sandboxes
 

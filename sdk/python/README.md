@@ -132,8 +132,11 @@ Every model's fields and price: [index](../../catalog/index.json) → `record` o
 agent = sb.create_agent("deepseek/deepseek-v4-flash", "Answer in one short sentence.")
 r = sb.run_agent(agent["id"], "What is 2+2?")      # {"session_id", "status", "output", "turn"}
 r2 = sb.send(r["session_id"], "And times 10?")       # follow-up in the same Session
-run = sb.invoke_service("svc_...", "What is 7+7?")   # Service Run; run["output"] is the final answer
 ```
+
+After submission, `run_agent` and `send` attach `session_id` to a `SandBaseError` if waiting fails. In your exception handler, save `error.session_id` when present and read the [session status](https://www.sandbase.ai/docs/agents/sessions#status-and-failures) with `sb.request("GET", f"/v1/agents/sessions/{error.session_id}")`. A timeout does not cancel the turn. Calling `send` again submits new input.
+
+To invoke an existing HTTP Service separately, use `sb.invoke_service(service_id, "What is 7+7?")`.
 
 ## Sandboxes
 
