@@ -436,7 +436,7 @@ class CatalogSearchTest(unittest.TestCase):
         lookup = runpy.run_path(str(self.script))["inspection_query"]
         for locale in ("", "zh/"):
             link = f"https://sandbaseai.github.io/cli/{locale}free-models/?model=demo%2Fchat%3Afree&lang=go"
-            for section in ("", "#http-401", "#http-402", "#http-429", "#http-503", "#reply"):
+            for section in ("", "#http-401", "#http-402", "#http-429", "#http-503", "#trace-reader", "#reply"):
                 self.assertEqual(lookup(link + section), "demo/chat:free")
             for invalid in (link.replace("%3Afree", ""), link.replace("%3Afree", "%3Afree-preview"),
                             link + "&model=demo/paid", link + "#unknown", link + "&extra=private"):
@@ -1477,7 +1477,7 @@ class CatalogSearchTest(unittest.TestCase):
 
     def test_quota_sections_keep_a_single_model(self):
         base = "https://sandbaseai.github.io/cli/zh/api-quota/?model=exa%2Fsearch&python=py&shell=cmd&client=codex&lang=go"
-        for section in ("eligibility", "remaining", "exhausted", "examples", "chat"):
+        for section in ("eligibility", "remaining", "exhausted", "http-503", "trace-reader", "examples", "chat"):
             result = self.invoke("--show", base + "#" + section, "--tool-name")
             self.assertEqual(result.stdout.strip(), "sandbase_exa_search", result.stderr)
         for link in (base + "#unknown", base + "&model=demo/tool#remaining",
