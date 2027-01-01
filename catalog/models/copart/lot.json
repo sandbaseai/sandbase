@@ -33,7 +33,7 @@
       },
       "lot_number": {
         "type": "string",
-        "example": "51042006",
+        "example": "78960146",
         "description": "Copart lot number, e.g. `58179006`. Pattern: ^[0-9]{5,10}$."
       }
     }

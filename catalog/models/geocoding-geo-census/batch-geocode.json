@@ -36,10 +36,38 @@
       "addresses": {
         "type": "array",
         "items": {
-          "type": "string"
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "description": "Your own identifier, echoed in the result."
+            },
+            "zip": {
+              "type": "string",
+              "description": "ZIP code."
+            },
+            "city": {
+              "type": "string",
+              "description": "City."
+            },
+            "state": {
+              "type": "string",
+              "description": "Two-letter state code."
+            },
+            "street": {
+              "type": "string",
+              "description": "Street address."
+            }
+          }
         },
         "example": [
-          "[]"
+          {
+            "id": "1",
+            "zip": "20500",
+            "city": "Washington",
+            "state": "DC",
+            "street": "1600 Pennsylvania Ave NW"
+          }
         ],
         "description": "1 to 1,000 addresses."
       },

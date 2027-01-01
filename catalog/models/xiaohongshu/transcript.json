@@ -31,7 +31,7 @@
     "properties": {
       "url": {
         "type": "string",
-        "example": "https://www.xiaohongshu.com/explore/6aa7a3f600000000110335f8?xsec_token=YByFNzoKupps8B3qI774Gx7XGxfHpq4QWEvxU4zsD8454%3D",
+        "example": "https://www.xiaohongshu.com/explore/6b0e984c000000003400da12?xsec_token=YBgSdQG_tDze3krpuWIlfZVOkOgXudAQYuv33TqOd5pDA=",
         "description": "The video note: a note link (/explore/<note ID> or /discovery/item/<note ID>), a Xiaohongshu share link, or the 24-character note ID. Use the full link and keep its xsec_token: links from user_posts carry it. Without it, a note that needs a login to view usually returns 422 xsec_token_required, which is not charged: pass the link that user_posts returned for the note instead."
       },
       "preset": {

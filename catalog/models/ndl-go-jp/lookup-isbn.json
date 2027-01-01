@@ -31,6 +31,7 @@
     "properties": {
       "isbn": {
         "type": "string",
+        "example": "410209704X",
         "description": "ISBN-10 or ISBN-13 (hyphens optional, e.g. 9784297105082)."
       }
     }

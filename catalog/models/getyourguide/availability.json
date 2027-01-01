@@ -32,6 +32,7 @@
     "properties": {
       "url": {
         "type": "string",
+        "example": "https://www.getyourguide.com/rome-l33/colosseum-roman-forum-palatine-hill-guided-tour-t195566/",
         "description": "Activity page on www.getyourguide.com, e.g. https://www.getyourguide.com/rome-l33/colosseum-roman-forum-palatine-hill-guided-tour-t195566/. Give this or activity_id."
       },
       "date": {
@@ -45,6 +46,7 @@
       },
       "language": {
         "type": "string",
+        "example": "en",
         "description": "Guide language code offered by the activity, e.g. de. Default: the one GetYourGuide preselects, returned as language."
       },
       "activity_id": {
@@ -54,10 +56,23 @@
       "participants": {
         "type": "array",
         "items": {
-          "type": "string"
+          "type": "object",
+          "properties": {
+            "count": {
+              "type": "number",
+              "description": "Number of people in this category."
+            },
+            "category": {
+              "type": "string",
+              "description": "Participant category, e.g. Adult or Child."
+            }
+          }
         },
         "example": [
-          "[]"
+          {
+            "count": 2,
+            "category": "Adult"
+          }
         ],
         "description": "The whole party, each category once, e.g. [{\"category\": \"Adult\", \"count\": 2}, {\"category\": \"Child\", \"count\": 1}]."
       }

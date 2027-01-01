@@ -38,6 +38,10 @@
         "items": {
           "type": "string"
         },
+        "example": [
+          "com.google.android.youtube",
+          "com.google.android.gm"
+        ],
         "description": "The apps for bulk_metrics (1 to 20) or keyword_intersection (2 to 10), as an array or a comma-separated string of Android package names, the value after ?id= in a Play Store link, such as com.spotify.music. Only the US store is covered. On bulk_metrics each app gets one row and an app without data is left out; on keyword_intersection each row is one keyword they all rank for. Any other count is rejected before the call runs."
       },
       "country": {

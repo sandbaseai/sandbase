@@ -1,14 +1,14 @@
 {
  "catalog_version": "1",
- "generated_at": "2027-01-01T03:16:02Z",
+ "generated_at": "2027-01-01T12:32:56Z",
  "base_url": "https://api.sandbase.ai",
- "count": 8568,
+ "count": 8569,
  "counts_by_type": {
   "api": 7678,
   "video": 327,
   "image": 256,
   "audio": 171,
-  "llm": 134,
+  "llm": 135,
   "embedding": 2
  },
  "models": [
@@ -187707,6 +187707,32 @@
    "record": "catalog/models/deepseek/deepseek-v4.1-flash.json"
   },
   {
+   "name": "deepseek/deepseek-v4.1-flash-1017",
+   "display_name": "DeepSeek: DeepSeek V4.1 Flash 1017",
+   "type": "llm",
+   "vendor": "DeepSeek",
+   "description": "DeepSeek V4.1 Flash 1017 is the October 17, 2026 snapshot of DeepSeek V4.1 Flash, keeping the same 552B-parameter mixture-of-experts Causal Encoder-Decoder architecture and native visual understanding. It is served by DeepSeek under the deepseek-flash API model name. DeepSeek…",
+   "tags": [
+    "chat",
+    "vision",
+    "reasoning",
+    "structured_output",
+    "function_calling"
+   ],
+   "modes": [
+    "sync"
+   ],
+   "endpoint": "POST /v1/chat/completions",
+   "price": {
+    "model": "per_token",
+    "usd_per_million_tokens": {
+     "input": 0.3,
+     "output": 1.2
+    }
+   },
+   "record": "catalog/models/deepseek/deepseek-v4.1-flash-1017.json"
+  },
+  {
    "name": "deepseek/deepseek-v4.1-flash-1214",
    "display_name": "DeepSeek: DeepSeek V4.1 Flash 1214",
    "type": "llm",
@@ -190516,11 +190542,17 @@
    "endpoint": "POST /v1/run",
    "price": {
     "model": "formula",
-    "usd_from": 0.136,
-    "usd_to": 1.68
+    "usd_from": 0.28,
+    "usd_to": 2.33199
    },
    "required_inputs": [
     "image"
+   ],
+   "input_rules": [
+    {
+     "en": "Only set dynamic_range with resolution=4k.",
+     "zh": "仅 resolution=4k 时可设置 dynamic_range。"
+    }
    ],
    "record": "catalog/models/alibaba/happywan/prime/image-to-video.json"
   },
@@ -190541,6 +190573,9 @@
     "model": "formula",
     "usd_reference": 0.7
    },
+   "required_inputs": [
+    "prompt"
+   ],
    "input_rules": [
     {
      "en": "Provide at least one nonempty array: images, videos or audios.",
@@ -190607,14 +190642,6 @@
     {
      "en": "With image or end_image, omit images, videos and audios or leave those arrays empty.",
      "zh": "传入 image 或 end_image 时，请省略 images、videos 和 audios，或使用空数组。"
-    },
-    {
-     "en": "Only set dynamic_range with resolution=4k.",
-     "zh": "仅 resolution=4k 时可设置 dynamic_range。"
-    },
-    {
-     "en": "At 4k, omit image and end_image.",
-     "zh": "分辨率为 4k 时，请省略 image 和 end_image。"
     },
     {
      "en": "At 4k, use mp4 if setting output_format.",
@@ -190700,6 +190727,9 @@
     "model": "formula",
     "usd_reference": 0.5
    },
+   "required_inputs": [
+    "prompt"
+   ],
    "input_rules": [
     {
      "en": "Provide at least one nonempty array: images, videos or audios.",

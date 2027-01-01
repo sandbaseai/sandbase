@@ -29,7 +29,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "google-play/bulk-metrics", "app_ids": ["com.spotify.music", "com.soundcloud.android"]}'
+  -d '{"model": "google-play/bulk-metrics", "app_ids": ["com.google.android.youtube"]}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -37,7 +37,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('google-play/bulk-metrics', {'app_ids': ['com.spotify.music', 'com.soundcloud.android']})
+result = SandBase().run('google-play/bulk-metrics', {'app_ids': ['com.google.android.youtube']})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -48,8 +48,7 @@ import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("google-play/bulk-metrics", {
   "app_ids": [
-    "com.spotify.music",
-    "com.soundcloud.android"
+    "com.google.android.youtube"
   ]
 });
 console.log(result.output ?? result.outputs ?? result);
@@ -78,7 +77,7 @@ func main() {
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
 	result, err := c.Run(ctx, "google-play/bulk-metrics", sandbase.Params{
-		"app_ids": []any{"com.spotify.music", "com.soundcloud.android"},
+		"app_ids": []any{"com.google.android.youtube"},
 	})
 	if err != nil {
 		log.Fatal(err)

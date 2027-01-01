@@ -29,7 +29,7 @@
     "properties": {
       "id": {
         "type": "string",
-        "example": "22545480",
+        "example": "22553876",
         "description": "Numeric deal id, e.g. 22376190. Pattern: ^\\s*[0-9]{1,10}\\s*$."
       },
       "url": {

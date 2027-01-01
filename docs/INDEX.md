@@ -1,6 +1,6 @@
 # SandBase model and API catalog
 
-8568 capabilities · generated 2027-01-01T03:16:02Z
+8569 capabilities · generated 2027-01-01T12:32:56Z
 
 Search by task or browse a range of IDs for parameters, prices and code examples.
 
@@ -16,16 +16,16 @@ Search by task or browse a range of IDs for parameters, prices and code examples
 | [audio](#audio) | 171 | [Search audio models](https://sandbaseai.github.io/cli/catalog/#filters=type=audio) | [音频模型](https://sandbaseai.github.io/cli/zh/catalog/#filters=type=audio) |
 | [embedding](#embedding) | 2 | [Search embedding models](https://sandbaseai.github.io/cli/catalog/#filters=type=embedding) | [嵌入模型](https://sandbaseai.github.io/cli/zh/catalog/#filters=type=embedding) |
 | [image](#image) | 256 | [Search image models](https://sandbaseai.github.io/cli/catalog/#filters=type=image) | [图像模型](https://sandbaseai.github.io/cli/zh/catalog/#filters=type=image) |
-| [llm](#llm) | 134 | [Search language models](https://sandbaseai.github.io/cli/catalog/#filters=type=llm) | [语言模型](https://sandbaseai.github.io/cli/zh/catalog/#filters=type=llm) |
+| [llm](#llm) | 135 | [Search language models](https://sandbaseai.github.io/cli/catalog/#filters=type=llm) | [语言模型](https://sandbaseai.github.io/cli/zh/catalog/#filters=type=llm) |
 | [video](#video) | 327 | [Search video models](https://sandbaseai.github.io/cli/catalog/#filters=type=video) | [视频模型](https://sandbaseai.github.io/cli/zh/catalog/#filters=type=video) |
 
-[Compare text costs](https://sandbaseai.github.io/cli/text-cost/?input=1000&output=200#compare&catalog=2027-01-01T03%3A16%3A02Z) · [比较文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?input=1000&output=200#compare&catalog=2027-01-01T03%3A16%3A02Z) · 1,000 input + 200 output tokens per request. Edit both counts in the calculator.
+[Compare text costs](https://sandbaseai.github.io/cli/text-cost/?input=1000&output=200#compare&catalog=2027-01-01T12%3A32%3A56Z) · [比较文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?input=1000&output=200#compare&catalog=2027-01-01T12%3A32%3A56Z) · 1,000 input + 200 output tokens per request. Edit both counts in the calculator.
 
 Filter language models by capability. Counts exclude upcoming listings.
 
-[Reasoning (117)](https://sandbaseai.github.io/cli/catalog/#filters=q=reasoning%20models) · [Vision (110)](https://sandbaseai.github.io/cli/catalog/#filters=q=vision%20models) · [Tool calling (117)](https://sandbaseai.github.io/cli/catalog/#filters=q=tool%20calling) · [Structured output (116)](https://sandbaseai.github.io/cli/catalog/#filters=q=structured%20output) · [Audio input (19)](https://sandbaseai.github.io/cli/catalog/#filters=q=audio%20input%20models)
+[Reasoning (118)](https://sandbaseai.github.io/cli/catalog/#filters=q=reasoning%20models) · [Vision (111)](https://sandbaseai.github.io/cli/catalog/#filters=q=vision%20models) · [Tool calling (118)](https://sandbaseai.github.io/cli/catalog/#filters=q=tool%20calling) · [Structured output (117)](https://sandbaseai.github.io/cli/catalog/#filters=q=structured%20output) · [Audio input (19)](https://sandbaseai.github.io/cli/catalog/#filters=q=audio%20input%20models)
 
-[推理 (117)](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=%E6%8E%A8%E7%90%86) · [视觉 (110)](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=%E8%A7%86%E8%A7%89) · [函数调用 (117)](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=%E5%87%BD%E6%95%B0%E8%B0%83%E7%94%A8) · [结构化输出 (116)](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=%E7%BB%93%E6%9E%84%E5%8C%96%E8%BE%93%E5%87%BA) · [音频输入 (19)](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=%E9%9F%B3%E9%A2%91%E8%BE%93%E5%85%A5)
+[推理 (118)](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=%E6%8E%A8%E7%90%86) · [视觉 (111)](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=%E8%A7%86%E8%A7%89) · [函数调用 (118)](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=%E5%87%BD%E6%95%B0%E8%B0%83%E7%94%A8) · [结构化输出 (117)](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=%E7%BB%93%E6%9E%84%E5%8C%96%E8%BE%93%E5%87%BA) · [音频输入 (19)](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=%E9%9F%B3%E9%A2%91%E8%BE%93%E5%85%A5)
 
 
 ## api
@@ -113,11 +113,11 @@ Filter language models by capability. Counts exclude upcoming listings.
 
 ## llm
 
-[Search all language models](https://sandbaseai.github.io/cli/catalog/#filters=type=llm) · [Only IDs ending in `:free`](https://sandbaseai.github.io/cli/catalog/#filters=type=llm&free=1) · [Compare USD per 1M input tokens (132 of 134)](https://sandbaseai.github.io/cli/catalog/#filters=type=llm&sort=input) · [Compare USD per 1M output tokens (132 of 134)](https://sandbaseai.github.io/cli/catalog/#filters=type=llm&sort=output)
+[Search all language models](https://sandbaseai.github.io/cli/catalog/#filters=type=llm) · [Only IDs ending in `:free`](https://sandbaseai.github.io/cli/catalog/#filters=type=llm&free=1) · [Compare USD per 1M input tokens (133 of 135)](https://sandbaseai.github.io/cli/catalog/#filters=type=llm&sort=input) · [Compare USD per 1M output tokens (133 of 135)](https://sandbaseai.github.io/cli/catalog/#filters=type=llm&sort=output)
 
 [Test a free DeepSeek chat request](guides/free-chat.md) · [测试 DeepSeek 免费聊天请求](guides/free-chat.zh-CN.md)
 
-- [`alibaba/qwen3-32b` to `z-ai/glm-5.5`](browse/llm-1.md) (134)
+- [`alibaba/qwen3-32b` to `z-ai/glm-5.5`](browse/llm-1.md) (135)
 
 ## video
 

@@ -25,7 +25,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "osv/query-batch", "queries": ["[]"]}'
+  -d '{"model": "osv/query-batch", "queries": [{"name": "next", "version": "15.0.0-canary.1", "ecosystem": "npm"}]}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('osv/query-batch', {'queries': ['[]']})
+result = SandBase().run('osv/query-batch', {'queries': [{'name': 'next', 'version': '15.0.0-canary.1', 'ecosystem': 'npm'}]})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -44,7 +44,11 @@ import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("osv/query-batch", {
   "queries": [
-    "[]"
+    {
+      "name": "next",
+      "version": "15.0.0-canary.1",
+      "ecosystem": "npm"
+    }
   ]
 });
 console.log(result.output ?? result.outputs ?? result);
@@ -73,7 +77,11 @@ func main() {
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
 	result, err := c.Run(ctx, "osv/query-batch", sandbase.Params{
-		"queries": []any{"[]"},
+		"queries": []any{map[string]any{
+			"name": "next",
+			"version": "15.0.0-canary.1",
+			"ecosystem": "npm",
+		}},
 	})
 	if err != nil {
 		log.Fatal(err)

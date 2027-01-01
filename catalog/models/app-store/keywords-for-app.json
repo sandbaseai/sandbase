@@ -35,6 +35,7 @@
       },
       "app_id": {
         "type": "string",
+        "example": "324684580",
         "description": "Apple's numeric app ID, such as 324684580, or the app's apps.apple.com link, from which the digits after id are taken. A Bundle ID such as com.example.app is not accepted and is rejected before the call runs."
       },
       "country": {

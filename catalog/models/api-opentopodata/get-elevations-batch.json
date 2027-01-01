@@ -36,10 +36,23 @@
       "locations": {
         "type": "array",
         "items": {
-          "type": "string"
+          "type": "object",
+          "properties": {
+            "lat": {
+              "type": "number",
+              "description": "Latitude in decimal degrees."
+            },
+            "lon": {
+              "type": "number",
+              "description": "Longitude in decimal degrees."
+            }
+          }
         },
         "example": [
-          "[]"
+          {
+            "lat": 37.7749,
+            "lon": -122.4194
+          }
         ],
         "description": "List of 1 to 100 latitude/longitude coordinate objects."
       },

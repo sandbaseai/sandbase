@@ -25,7 +25,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "vpic-nhtsa-dot/decode-vin-batch", "vins": ["[]"]}'
+  -d '{"model": "vpic-nhtsa-dot/decode-vin-batch", "vins": [{"vin": "1HGCM82633A004352"}]}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('vpic-nhtsa-dot/decode-vin-batch', {'vins': ['[]']})
+result = SandBase().run('vpic-nhtsa-dot/decode-vin-batch', {'vins': [{'vin': '1HGCM82633A004352'}]})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -44,7 +44,9 @@ import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("vpic-nhtsa-dot/decode-vin-batch", {
   "vins": [
-    "[]"
+    {
+      "vin": "1HGCM82633A004352"
+    }
   ]
 });
 console.log(result.output ?? result.outputs ?? result);
@@ -73,7 +75,9 @@ func main() {
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
 	result, err := c.Run(ctx, "vpic-nhtsa-dot/decode-vin-batch", sandbase.Params{
-		"vins": []any{"[]"},
+		"vins": []any{map[string]any{
+			"vin": "1HGCM82633A004352",
+		}},
 	})
 	if err != nil {
 		log.Fatal(err)

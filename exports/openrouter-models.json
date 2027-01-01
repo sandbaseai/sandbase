@@ -517,6 +517,18 @@
    }
   },
   {
+   "id": "deepseek/deepseek-v4.1-flash-1017",
+   "name": "DeepSeek: DeepSeek V4.1 Flash 1017",
+   "description": "DeepSeek V4.1 Flash 1017 is the October 17, 2026 snapshot of DeepSeek V4.1 Flash, keeping the same 552B-parameter mixture-of-experts Causal Encoder-Decoder architecture and native visual understanding. It is served by DeepSeek under the deepseek-flash API model name. DeepSeek positions V4.1 Flash for agentic coding and long-context work. Use this model to pin the October 1017 version.",
+   "context_length": 1048576,
+   "pricing": {
+    "prompt": "0.0000003",
+    "completion": "0.0000012",
+    "request": "0",
+    "image": "0"
+   }
+  },
+  {
    "id": "deepseek/deepseek-v4.1-flash-1214",
    "name": "DeepSeek: DeepSeek V4.1 Flash 1214",
    "description": "DeepSeek V4.1 Flash 1214 is the December 14, 2026 checkpoint of DeepSeek V4.1 Flash, keeping the same 552B-parameter mixture-of-experts Causal Encoder-Decoder architecture and native visual understanding. It is tuned for coding agents and computer use: it can call independent tools in parallel within one turn, and DeepSeek reports large gains over the October 1017 checkpoint on agentic benchmarks such as Terminal-Bench. Use this model to pin the 1214 version.",

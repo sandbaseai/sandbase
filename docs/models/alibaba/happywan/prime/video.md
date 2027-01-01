@@ -21,8 +21,6 @@ Formula: see the JSON record.
 **Input combinations**
 
 - With image or end_image, omit images, videos and audios or leave those arrays empty.
-- Only set dynamic_range with resolution=4k.
-- At 4k, omit image and end_image.
 - At 4k, use mp4 if setting output_format.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
@@ -113,7 +111,7 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 | `duration` | enum |  | Output duration in seconds (2-45), or `auto` to let the model pick a length from the prompt and inputs. `auto` is pre-authorized at 45 seconds and billed on the actual output length. one of: `auto`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10`, `11`, `12` …; default `5` |
 | `end_image` | string |  | URL of the image used as the last frame (JPEG, PNG, BMP, WebP, HEIC, HEIF, TIFF, or GIF; up to 30MB; Base64 data URIs accepted). Cannot be combined with `images`, `videos`, or `audios`.  |
 | `resolution` | string |  | Output video resolution. one of: `480p`, `720p`, `1080p`, `4k`; default `"720p"` |
-| `aspect_ratio` | string |  | Output aspect ratio. Omit to let the model choose: 16:9 for text-only requests, otherwise matching the input image. one of: `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16` |
+| `aspect_ratio` | string |  | Output aspect ratio. Omit to let the model choose: 16:9 for text-only requests, otherwise matching the input image. `UHD` and `DCI` require `4k`. one of: `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16`, `UHD`, `DCI` |
 | `dynamic_range` | string |  | 4K only. Omit or use default for SDR. Select hdr for HDR. 4K supports MP4 output only. one of: `sdr`, `hdr`, `default` |
 | `output_format` | string |  | Container of the generated video. one of: `mp4`, `mov`; default `"mp4"` |
 | `generate_audio` | boolean |  | Generate a synchronized audio track. Pricing is the same either way. default `true` |
@@ -151,7 +149,7 @@ Mixing frames and references is rejected with a 400 before anything is billed. A
 | `duration` | 2–45 or `auto` | 5 | `auto` lets the model pick the length. |
 | `resolution` | `480p` / `720p` / `1080p` / `4k` | `720p` | Sets the per-second rate. |
 | `dynamic_range` | `sdr` / `hdr` | — | Optional for `4k`. Omit or pass `default` for SDR. Omit at other resolutions. |
-| `aspect_ratio` | `adaptive` / `21:9` / `16:9` / `4:3` / `1:1` / `3:4` / `9:16` | `adaptive` | `adaptive` follows the prompt and inputs. |
+| `aspect_ratio` | `adaptive` / `21:9` / `16:9` / `4:3` / `1:1` / `3:4` / `9:16` / `UHD` / `DCI` | `adaptive` | `adaptive` follows the prompt and inputs. `UHD` (16:9) and `DCI` (17:9) require `4k`. |
 | `generate_audio` | boolean | true | Native dialogue, music, and effects. Same price on or off. |
 
 ### DashScope compatible API
@@ -203,7 +201,7 @@ DashScope calls bill exactly like `alibaba/happywan/prime/video` on `/v1/run`, a
 
 ### Billing
 
-For 4K output through `/v1/run`, set `"resolution": "4k"`. SDR is the default. Add `"dynamic_range": "hdr"` for HDR. Output is MP4. Omit `image` and `end_image` for 4K. The DashScope-compatible endpoint supports up to 1080P.
+For 4K output through `/v1/run`, set `"resolution": "4k"`. SDR is the default. Add `"dynamic_range": "hdr"` for HDR. Output is MP4. The DashScope-compatible endpoint supports up to 1080P.
 
 4K output costs $0.466398 per second for SDR and $0.537065 per second for HDR. Video input costs $0.279839 per second for either 4K mode.
 

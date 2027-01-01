@@ -4,39 +4,41 @@
 
 [Platform directory](../../../../../docs/platforms/alibaba.md) · [Browse by type](../../../../../docs/INDEX.md#video) · [Check current pricing with the CLI](https://sandbaseai.github.io/cli/?model=alibaba%2Fhappywan%2Fprime%2Fimage-to-video#inspect)
 
-**Price:** $0.136–$1.68 per run in these examples (actual price may fall outside this range) · **Modes:** async
+**Price:** $0.28–$2.33199 per run in these examples (actual price may fall outside this range) · **Modes:** async
 
 HappyWan Prime - animate still images into dynamic videos with AI. Transform photos into cinematic clips with natural motion, camera movement, and optional audio generation.
 
 ## Pricing
 
-- Depends on parameters (`params.duration`, `params.resolution`, `usage.duration`).
+- Depends on parameters (`params.duration`, `params.dynamic_range`, `params.resolution`, `usage.duration`).
 
 | parameters | USD |
 |---|---|
-| duration=2, resolution="480p" | 0.136 * |
-| duration=2, resolution="720p" | 0.28 * |
-| duration=2, resolution="1080p" | 0.56 * |
-| duration=3, resolution="480p" | 0.204 * |
-| duration=3, resolution="720p" | 0.42 * |
-| duration=3, resolution="1080p" | 0.84 * |
-| duration=4, resolution="480p" | 0.272 * |
-| duration=4, resolution="720p" | 0.56 * |
-| duration=4, resolution="1080p" | 1.12 * |
-| duration=5, resolution="480p" | 0.34 * |
-| duration=5, resolution="720p" | 0.7 * |
-| duration=5, resolution="1080p" | 1.4 * |
-| duration=6, resolution="480p" | 0.408 * |
-| duration=6, resolution="720p" | 0.84 * |
-| duration=6, resolution="1080p" | 1.68 * |
+| defaults | 0.7 * |
+| duration=2 | 0.28 * |
+| duration=3 | 0.42 * |
+| duration=4 | 0.56 * |
+| duration=5 | 0.7 * |
+| duration=6 | 0.84 * |
+| dynamic_range="sdr" | 0.7 * |
+| dynamic_range="hdr" | 0.7 * |
+| dynamic_range="default" | 0.7 * |
+| resolution="480p" | 0.34 * |
+| resolution="720p" | 0.7 * |
+| resolution="1080p" | 1.4 * |
+| resolution="4k" | 2.33199 * |
 
 \* estimate: assumes output duration equals requested duration.
 
-Formula: `Math.round(usage.duration ?? ((params.duration ?? 5) == "auto" ? 45.0 : (params.duration ?? 5))) * ((params.resolution ?? "720p") == "1080p" ? 0.28 : (params.resolution ?? "720p") == "480p" ? 0.068 : 0.14)`
+Formula: `Math.round(usage.duration ?? ((params.duration ?? 5) == "auto" ? 45.0 : (params.duration ?? 5))) * ((params.resolution ?? "720p") == "4k" ? ((params.dynamic_range ?? "sdr") == "hdr" ? 0.537065 : 0.466398) : (params.resolution ?? "720p") == "1080p" ? 0.28 : (params.resolution ?? "720p") == "480p" ? 0.068 : 0.14)`
 
 ## Call it
 
 [Set your API key](https://sandbaseai.github.io/cli/api-key/?model=alibaba%2Fhappywan%2Fprime%2Fimage-to-video#format) and [check authentication](https://sandbaseai.github.io/cli/api-key/?model=alibaba%2Fhappywan%2Fprime%2Fimage-to-video#sdk) first. Choose one example. Live calls may use quota or credits.
+
+**Input combinations**
+
+- Only set dynamic_range with resolution=4k.
 
 Modes: async (default `async`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
@@ -122,8 +124,9 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID -H "Authorization: Bearer $SANDBASE_
 | `prompt` | string |  | Text prompt describing the motion to generate. Optional when media is provided.  |
 | `duration` | enum |  | Output duration in seconds (2-45), or `auto` to let the model pick a length from the prompt and inputs. `auto` is pre-authorized at 45 seconds and billed on the actual output length. one of: `auto`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `10`, `11`, `12` …; default `5` |
 | `end_image` | string |  | URL of the image used as the last frame (JPEG, PNG, BMP, WebP, HEIC, HEIF, TIFF, or GIF; up to 30MB; Base64 data URIs accepted). Cannot be combined with `images`, `videos`, or `audios`.  |
-| `resolution` | string |  | Output video resolution tier. one of: `480p`, `720p`, `1080p`; default `"720p"` |
-| `aspect_ratio` | string |  | Output aspect ratio. Omit to match the input image. one of: `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16` |
+| `resolution` | string |  | Output video resolution tier. one of: `480p`, `720p`, `1080p`, `4k`; default `"720p"` |
+| `aspect_ratio` | string |  | Output aspect ratio. Omit to match the input image. `UHD` and `DCI` require `4k`. one of: `21:9`, `16:9`, `4:3`, `1:1`, `3:4`, `9:16`, `UHD`, `DCI` |
+| `dynamic_range` | string |  | 4K only. Omit or use default for SDR. Select hdr for HDR. 4K supports MP4 output only. one of: `sdr`, `hdr`, `default` |
 | `generate_audio` | boolean |  | Generate a synchronized audio track. Pricing is the same either way. default `true` |
 
 ## Details
@@ -140,11 +143,16 @@ Prime is the faster HappyWan tier: the same inputs and output quality as standar
 | `image` | image URL, required | — | First frame. JPEG/PNG/BMP/WebP/HEIC/HEIF/TIFF/GIF, 240–8000px per side, ≤30MB. |
 | `end_image` | image URL | — | Last frame; needs `image`. |
 | `duration` | 2–45 or `auto` | 5 | `auto` lets the model pick the length. |
-| `resolution` | `480p` / `720p` / `1080p` | `720p` | Sets the per-second rate. |
-| `aspect_ratio` | `adaptive` / `21:9` / `16:9` / `4:3` / `1:1` / `3:4` / `9:16` | `adaptive` | `adaptive` follows the prompt and inputs. |
+| `resolution` | `480p` / `720p` / `1080p` / `4k` | `720p` | Sets the per-second rate. |
+| `dynamic_range` | `sdr` / `hdr` | — | Optional for `4k`. Omit or pass `default` for SDR. Omit at other resolutions. |
+| `aspect_ratio` | `adaptive` / `21:9` / `16:9` / `4:3` / `1:1` / `3:4` / `9:16` / `UHD` / `DCI` | `adaptive` | `adaptive` follows the prompt and inputs. `UHD` (16:9) and `DCI` (17:9) require `4k`. |
 | `generate_audio` | boolean | true | Native dialogue, music, and effects. Same price on or off. |
 
 ### Billing
+
+For 4K output through `/v1/run`, set `"resolution": "4k"`. SDR is the default. Add `"dynamic_range": "hdr"` for HDR. Output is MP4.
+
+4K output costs $0.466398 per second for SDR and $0.537065 per second for HDR.
 
 You pay for output seconds only: $0.068 at 480p, $0.14 at 720p, $0.28 at 1080p. Input images, audio, and video are not metered.
 

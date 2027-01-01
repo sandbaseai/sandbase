@@ -25,7 +25,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "api-opentopodata/get-elevations-batch", "locations": ["[]"]}'
+  -d '{"model": "api-opentopodata/get-elevations-batch", "locations": [{"lat": 37.7749, "lon": -122.4194}]}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('api-opentopodata/get-elevations-batch', {'locations': ['[]']})
+result = SandBase().run('api-opentopodata/get-elevations-batch', {'locations': [{'lat': 37.7749, 'lon': -122.4194}]})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -44,7 +44,10 @@ import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("api-opentopodata/get-elevations-batch", {
   "locations": [
-    "[]"
+    {
+      "lat": 37.7749,
+      "lon": -122.4194
+    }
   ]
 });
 console.log(result.output ?? result.outputs ?? result);
@@ -73,7 +76,10 @@ func main() {
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
 	result, err := c.Run(ctx, "api-opentopodata/get-elevations-batch", sandbase.Params{
-		"locations": []any{"[]"},
+		"locations": []any{map[string]any{
+			"lat": 37.7749,
+			"lon": -122.4194,
+		}},
 	})
 	if err != nil {
 		log.Fatal(err)

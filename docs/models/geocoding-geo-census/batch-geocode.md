@@ -25,7 +25,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "geocoding-geo-census/batch-geocode", "addresses": ["[]"]}'
+  -d '{"model": "geocoding-geo-census/batch-geocode", "addresses": [{"id": "1", "zip": "20500", "city": "Washington", "state": "DC", "street": "1600 Pennsylvania Ave NW"}]}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('geocoding-geo-census/batch-geocode', {'addresses': ['[]']})
+result = SandBase().run('geocoding-geo-census/batch-geocode', {'addresses': [{'id': '1', 'zip': '20500', 'city': 'Washington', 'state': 'DC', 'street': '1600 Pennsylvania Ave NW'}]})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -44,7 +44,13 @@ import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("geocoding-geo-census/batch-geocode", {
   "addresses": [
-    "[]"
+    {
+      "id": "1",
+      "zip": "20500",
+      "city": "Washington",
+      "state": "DC",
+      "street": "1600 Pennsylvania Ave NW"
+    }
   ]
 });
 console.log(result.output ?? result.outputs ?? result);
@@ -73,7 +79,13 @@ func main() {
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
 	result, err := c.Run(ctx, "geocoding-geo-census/batch-geocode", sandbase.Params{
-		"addresses": []any{"[]"},
+		"addresses": []any{map[string]any{
+			"id": "1",
+			"zip": "20500",
+			"city": "Washington",
+			"state": "DC",
+			"street": "1600 Pennsylvania Ave NW",
+		}},
 	})
 	if err != nil {
 		log.Fatal(err)

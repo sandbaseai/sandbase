@@ -15,7 +15,7 @@ The curl command below sends a live request and may incur charges.
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "ndl-go-jp/lookup-isbn", "isbn": "9784297105082"}'
+  -d '{"model": "ndl-go-jp/lookup-isbn", "isbn": "410209704X"}'
 ```
 
 [Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

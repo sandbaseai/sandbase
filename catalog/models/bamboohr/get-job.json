@@ -32,7 +32,7 @@
     "properties": {
       "job_id": {
         "type": "string",
-        "example": "406",
+        "example": "452",
         "description": "BambooHR job opening ID (e.g. 117). Pattern: ^[a-zA-Z0-9]+$."
       },
       "company": {

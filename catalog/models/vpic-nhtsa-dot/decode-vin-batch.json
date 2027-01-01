@@ -32,10 +32,22 @@
       "vins": {
         "type": "array",
         "items": {
-          "type": "string"
+          "type": "object",
+          "properties": {
+            "vin": {
+              "type": "string",
+              "description": "VIN, e.g. 1HGCM82633A004352."
+            },
+            "model_year": {
+              "type": "number",
+              "description": "Optional model year, for VINs shorter than 17 characters."
+            }
+          }
         },
         "example": [
-          "[]"
+          {
+            "vin": "1HGCM82633A004352"
+          }
         ],
         "description": "Vins."
       }

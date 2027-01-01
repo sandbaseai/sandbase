@@ -35,6 +35,7 @@
       },
       "app_id": {
         "type": "string",
+        "example": "324684580",
         "description": "Specifies Apple's numeric app identifier, such as the digits after id in an application link. You can also pass a full App Store app URL, and the platform will extract the numeric ID. Do not pass a Bundle ID in com.example.app format."
       },
       "country": {

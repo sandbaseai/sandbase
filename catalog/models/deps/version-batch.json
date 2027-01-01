@@ -36,10 +36,28 @@
       "versions": {
         "type": "array",
         "items": {
-          "type": "string"
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Package name exactly as the registry spells it, e.g. puppeteer."
+            },
+            "system": {
+              "type": "string",
+              "description": "Ecosystem: npm, pypi, go, maven, cargo, nuget or rubygems (either case)."
+            },
+            "version": {
+              "type": "string",
+              "description": "Version string exactly as published."
+            }
+          }
         },
         "example": [
-          "[]"
+          {
+            "name": "next",
+            "system": "npm",
+            "version": "15.0.0-canary.1"
+          }
         ],
         "description": "Between 1 and 100 version keys."
       }

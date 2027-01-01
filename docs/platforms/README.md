@@ -107,6 +107,7 @@
 | [Visor](visor.md) | [Search 14](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Visor%22) | data API |
 | [AAA](aaa.md) | [Search 13](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22AAA%22) | data API |
 | [Banco Central do Brasil](banco-central-do-brasil.md) | [Search 13](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Banco%20Central%20do%20Brasil%22) | data API |
+| [DeepSeek](deepseek.md) | [Search 13](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22DeepSeek%22) | LLM |
 | [GMGN](gmgn.md) | [Search 13](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22GMGN%22) | data API |
 | [IRS](irs.md) | [Search 13](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22IRS%22) | data API |
 | [MarketBeat](marketbeat.md) | [Search 13](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22MarketBeat%22) | data API |
@@ -117,7 +118,6 @@
 | [Baidu](baidu.md) | [Search 12](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Baidu%22) | data API |
 | [Best Buy](best-buy.md) | [Search 12](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Best%20Buy%22) | data API |
 | [Bybit](bybit.md) | [Search 12](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Bybit%22) | data API |
-| [DeepSeek](deepseek.md) | [Search 12](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22DeepSeek%22) | LLM |
 | [eBay](ebay.md) | [Search 12](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22eBay%22) | data API |
 | [Epic Games Store](epic-games-store.md) | [Search 12](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Epic%20Games%20Store%22) | data API |
 | [Etsy](etsy.md) | [Search 12](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Etsy%22) | data API |

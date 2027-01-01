@@ -29,7 +29,7 @@
     "properties": {
       "id": {
         "type": "string",
-        "example": "urn:oid:2.49.0.1.840.0.54c55d6453185bf21e82229f097e92614ee6ff6c.001.1",
+        "example": "urn:oid:2.49.0.1.840.0.c451ea218693126867f7b78e0a05a96c3fe9dd67.001.1",
         "description": "CAP identifier, e.g. urn:oid:2.49.0.1.840.0.9e766ef59956321185e90b57796fe623a623b014.001.1. Pattern: ^urn:oid:[0-9][0-9.]*(\\.[0-9a-f]+)?\\.[0-9]+\\.[0-9]+$."
       },
       "url": {

@@ -257,7 +257,7 @@ alibaba/happy-horse/reference-to-video,video,Alibaba,formula,,,,0.42,1.92,,async
 alibaba/happy-horse/text-to-video,video,Alibaba,formula,,,,0.42,1.92,,async,POST /v1/run
 alibaba/happy-horse/video-edit,video,Alibaba,formula,,,,1.4,1.4,,async,POST /v1/run
 alibaba/happywan/image-to-video,video,Alibaba,formula,,,,0.1,1.2,,async,POST /v1/run
-alibaba/happywan/prime/image-to-video,video,Alibaba,formula,,,,0.136,1.68,,async,POST /v1/run
+alibaba/happywan/prime/image-to-video,video,Alibaba,formula,,,,0.28,2.33199,,async,POST /v1/run
 alibaba/happywan/prime/reference-to-video,video,Alibaba,formula,,,,0.7,0.7,,async,POST /v1/run
 alibaba/happywan/prime/text-to-video,video,Alibaba,formula,,,,0.28,2.33199,,async,POST /v1/run
 alibaba/happywan/prime/video,video,Alibaba,formula,,,,0.7,0.7,,async,POST /v1/run
@@ -2043,6 +2043,7 @@ deepseek/deepseek-v4-flash-vision-exp,llm,DeepSeek,per_token,,0.3,1.2,,,,sync,PO
 deepseek/deepseek-v4-pro,llm,DeepSeek,per_token,,1.32,3.96,,,,sync,POST /v1/chat/completions
 deepseek/deepseek-v4-pro-0813,llm,DeepSeek,per_token,,1.32,3.96,,,,sync,POST /v1/chat/completions
 deepseek/deepseek-v4.1-flash,llm,DeepSeek,per_token,,0.3,1.2,,,,sync,POST /v1/chat/completions
+deepseek/deepseek-v4.1-flash-1017,llm,DeepSeek,per_token,,0.3,1.2,,,,sync,POST /v1/chat/completions
 deepseek/deepseek-v4.1-flash-1214,llm,DeepSeek,per_token,,0.3,1.2,,,,sync,POST /v1/chat/completions
 deepseek/deepseek-v4.1-flash-1214:free,llm,DeepSeek,per_token,,0,0,,,,sync,POST /v1/chat/completions
 deepseek/deepseek-v4.1-flash-economy,llm,DeepSeek,per_token,,0.3,1.2,,,,sync,POST /v1/chat/completions

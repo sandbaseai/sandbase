@@ -38,6 +38,10 @@
         "items": {
           "type": "string"
         },
+        "example": [
+          "324684580",
+          "389801252"
+        ],
         "description": "The apps for bulk_metrics (1 to 20) or keyword_intersection (2 to 10), as an array or a comma-separated string of Apple numeric IDs, the digits after id in an app link, such as 324684580. Only the US store is covered. On bulk_metrics each app gets one row and an app without data is left out; on keyword_intersection each row is one keyword they all rank for. Any other count is rejected before the call runs."
       },
       "country": {

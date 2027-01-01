@@ -25,7 +25,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "bybit/tickers", "items": ["[]"]}'
+  -d '{"model": "bybit/tickers", "items": [{"symbol": "KORUUSDT", "category": "future"}, {"symbol": "BTCUSDT", "category": "spot"}]}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('bybit/tickers', {'items': ['[]']})
+result = SandBase().run('bybit/tickers', {'items': [{'symbol': 'KORUUSDT', 'category': 'future'}, {'symbol': 'BTCUSDT', 'category': 'spot'}]})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -44,7 +44,14 @@ import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("bybit/tickers", {
   "items": [
-    "[]"
+    {
+      "symbol": "KORUUSDT",
+      "category": "future"
+    },
+    {
+      "symbol": "BTCUSDT",
+      "category": "spot"
+    }
   ]
 });
 console.log(result.output ?? result.outputs ?? result);
@@ -73,7 +80,13 @@ func main() {
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
 	result, err := c.Run(ctx, "bybit/tickers", sandbase.Params{
-		"items": []any{"[]"},
+		"items": []any{map[string]any{
+			"symbol": "KORUUSDT",
+			"category": "future",
+		}, map[string]any{
+			"symbol": "BTCUSDT",
+			"category": "spot",
+		}},
 	})
 	if err != nil {
 		log.Fatal(err)

@@ -25,7 +25,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "bamboohr/get-job", "company": "armstrongfluidtechnology", "job_id": "406"}'
+  -d '{"model": "bamboohr/get-job", "company": "armstrongfluidtechnology", "job_id": "452"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('bamboohr/get-job', {'company': 'armstrongfluidtechnology', 'job_id': '406'})
+result = SandBase().run('bamboohr/get-job', {'company': 'armstrongfluidtechnology', 'job_id': '452'})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -44,7 +44,7 @@ import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("bamboohr/get-job", {
   "company": "armstrongfluidtechnology",
-  "job_id": "406"
+  "job_id": "452"
 });
 console.log(result.output ?? result.outputs ?? result);
 ```
@@ -73,7 +73,7 @@ func main() {
 	defer cancel()
 	result, err := c.Run(ctx, "bamboohr/get-job", sandbase.Params{
 		"company": "armstrongfluidtechnology",
-		"job_id": "406",
+		"job_id": "452",
 	})
 	if err != nil {
 		log.Fatal(err)

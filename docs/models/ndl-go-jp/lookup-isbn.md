@@ -25,7 +25,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "ndl-go-jp/lookup-isbn", "isbn": "9784297105082"}'
+  -d '{"model": "ndl-go-jp/lookup-isbn", "isbn": "410209704X"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('ndl-go-jp/lookup-isbn', {'isbn': '9784297105082'})
+result = SandBase().run('ndl-go-jp/lookup-isbn', {'isbn': '410209704X'})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -43,7 +43,7 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("ndl-go-jp/lookup-isbn", {
-  "isbn": "9784297105082"
+  "isbn": "410209704X"
 });
 console.log(result.output ?? result.outputs ?? result);
 ```
@@ -71,7 +71,7 @@ func main() {
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
 	result, err := c.Run(ctx, "ndl-go-jp/lookup-isbn", sandbase.Params{
-		"isbn": "9784297105082",
+		"isbn": "410209704X",
 	})
 	if err != nil {
 		log.Fatal(err)

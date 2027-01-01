@@ -32,10 +32,32 @@
       "queries": {
         "type": "array",
         "items": {
-          "type": "string"
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "description": "Package name."
+            },
+            "purl": {
+              "type": "string",
+              "description": "Alternatively a package URL, e.g. pkg:npm/lodash@4.17.15."
+            },
+            "version": {
+              "type": "string",
+              "description": "Version to check."
+            },
+            "ecosystem": {
+              "type": "string",
+              "description": "Package ecosystem, e.g. npm, PyPI or Maven."
+            }
+          }
         },
         "example": [
-          "[]"
+          {
+            "name": "next",
+            "version": "15.0.0-canary.1",
+            "ecosystem": "npm"
+          }
         ],
         "description": "1-100 queries."
       }

@@ -109,8 +109,7 @@
         ],
         "type": "string",
         "title": "Aspect Ratio",
-        "default": "16:9",
-        "description": "Output aspect ratio. Defaults to 16:9."
+        "description": "Output aspect ratio. Omit to let the model choose from the prompt."
       },
       "generate_audio": {
         "type": "boolean",

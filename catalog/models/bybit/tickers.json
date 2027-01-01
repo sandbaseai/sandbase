@@ -32,10 +32,27 @@
       "items": {
         "type": "array",
         "items": {
-          "type": "string"
+          "type": "object",
+          "properties": {
+            "symbol": {
+              "type": "string",
+              "description": "Symbol, e.g. BTCUSDT for spot or KORUUSDT for a future."
+            },
+            "category": {
+              "type": "string",
+              "description": "Market category: spot, future or option."
+            }
+          }
         },
         "example": [
-          "[]"
+          {
+            "symbol": "KORUUSDT",
+            "category": "future"
+          },
+          {
+            "symbol": "BTCUSDT",
+            "category": "spot"
+          }
         ],
         "description": "Items."
       }

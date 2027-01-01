@@ -1,5 +1,5 @@
 {
- "generated_at": "2027-01-01T03:16:02Z",
+ "generated_at": "2027-01-01T12:32:56Z",
  "models": {
   "alibaba/qwen3-32b": {
    "tiers": [
@@ -498,6 +498,17 @@
    ],
    "context": 1048576,
    "doc": "docs/models/deepseek/deepseek-v4.1-flash.md"
+  },
+  "deepseek/deepseek-v4.1-flash-1017": {
+   "tiers": [
+    [
+     0,
+     0.3,
+     1.2
+    ]
+   ],
+   "context": 1048576,
+   "doc": "docs/models/deepseek/deepseek-v4.1-flash-1017.md"
   },
   "deepseek/deepseek-v4.1-flash-1214": {
    "tiers": [
