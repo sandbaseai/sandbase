@@ -33,7 +33,8 @@ class CheckExampleTests(unittest.TestCase):
                 checker["snippet"](value, "python")
 
     def test_pasted_references_use_the_local_snapshot(self):
-        for value in ("https://github.com/sandbaseai/sandbase/blob/main/docs/models/exa/search.md#call-it",
+        for value in ("docs/models/exa/search.md", "catalog/models/exa/search.json",
+                      "https://github.com/sandbaseai/sandbase/blob/main/docs/models/exa/search.md#call-it",
                       "https://sandbaseai.github.io/cli/zh/sdk-offline/?model=exa%2Fsearch&lang=go#examples",
                       "npx.cmd -y @sandbaseai/cli@latest inspect sandbase_exa_search --client codex",
                       "sandbase inspect exa/search --json", "  「exa/search」  "):

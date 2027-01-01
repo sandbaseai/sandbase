@@ -234,6 +234,7 @@ class TextPrices(unittest.TestCase):
                 self.assertEqual(result.stdout, run(model).stdout)
                 path = model.replace(":", "~3A")
                 for url in (f"https://github.com/sandbaseai/sandbase/blob/main/docs/models/{path}.md#call-it",
+                            f"docs/models/{path}.md", f"catalog/models/{path}.json",
                             f"https://raw.githubusercontent.com/sandbaseai/sandbase/refs/heads/main/catalog/models/{path}.json"):
                     self.assertEqual(run(url).stdout, result.stdout)
         self.assertNotEqual(run("https://github.com/other/sandbase/blob/main/docs/models/" + name + ".md").returncode, 0)
