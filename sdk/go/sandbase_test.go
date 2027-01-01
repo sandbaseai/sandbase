@@ -123,7 +123,10 @@ func TestHTTPDiagnostics(t *testing.T) {
 	}{
 		{"102f487c-e4a3-49d1-8087-eeb508c1cc59", "0", true},
 		{"unexpected response", "-1", false},
-		{"aaaaaaaaaaaaaaaa", "tomorrow", false},
+		{"AAAAAAAAAAAAAAAAB", "-1", false},
+		{"1234-AAAAAAAAAAAAAAAAB", "-1", false},
+		{"aaaaaaaaaaaaaaaB", "-1", false},
+		{"aaaaaaaaaaaaaaaaB", "tomorrow", false},
 	} {
 		var calls int32
 		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -133,7 +136,7 @@ func TestHTTPDiagnostics(t *testing.T) {
 			w.WriteHeader(503)
 			_, _ = w.Write([]byte("private-response"))
 		}))
-		client, _ := NewClient("aaaaaaaaaaaaaaaa")
+		client, _ := NewClient("aaaaaaaaaaaaaaaaB")
 		client.BaseURL = srv.URL
 		err := client.Do(context.Background(), "POST", "/v1/run", nil, nil)
 		srv.Close()

@@ -148,7 +148,10 @@ func (c *Client) DoWithHeaders(ctx context.Context, method, path string, headers
 	}
 	if resp.StatusCode >= 300 {
 		failure := &Error{StatusCode: resp.StatusCode, Body: string(raw), RequestUTC: started.UTC().Format(time.RFC3339)}
-		if id := resp.Header.Get("X-Request-ID"); requestIDPattern.MatchString(id) && id != c.APIKey {
+		// Reject trace IDs that contain the key or occur within it, ignoring case.
+		id := resp.Header.Get("X-Request-ID")
+		key, folded := strings.ToLower(c.APIKey), strings.ToLower(id)
+		if requestIDPattern.MatchString(id) && !strings.Contains(key, folded) && !strings.Contains(folded, key) {
 			failure.RequestID = id
 		}
 		if delay := resp.Header.Get("Retry-After"); retryDelayPattern.MatchString(delay) {
