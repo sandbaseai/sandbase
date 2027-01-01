@@ -706,7 +706,7 @@ def inspection_query(text, parser=None):
             if url.fragment not in ("", "examples"):
                 return text
         elif url.path in ("/cli/api-quota/", "/cli/zh/api-quota/"):
-            if url.fragment not in ("", "inspect", "eligibility", "remaining", "exhausted", "http-503", "trace-reader", "examples", "chat"):
+            if url.fragment not in ("", "inspect", "main", "eligibility", "remaining", "exhausted", "http-503", "trace-reader", "examples", "chat"):
                 return text
         elif url.path not in ("/cli/", "/cli/zh/") or url.fragment not in ("", "inspect", "preview"):
             return text
