@@ -1670,8 +1670,10 @@ def browse_row(r: dict, model_paths: dict, estimate_url=None) -> str:
         ps = pr.get("model") or ""
     if pr.get("text_tiers"):
         ps += f" (base tier, changes at {pr['text_tiers'][1][0]:,} input tokens)"
+    model_query = "?model=" + quote(r["name"], safe="")
+    ps = f"[{ps or 'Check price'}](https://sandbaseai.github.io/cli/{model_query}#inspect)"
     if pr.get("free_quota"):
-        ps += " (free quota)"
+        ps += f" · [Free quota](https://sandbaseai.github.io/cli/api-quota/{model_query})"
     if estimate_url:
         ps += f" · [Estimate]({estimate_url})"
     detail = ", ".join(r["modes"])
@@ -1862,7 +1864,7 @@ def write_browse_index(index: dict, model_paths: dict, priced_models) -> None:
                 legend.append("Token prices show input / output per million tokens.")
             if any("usd_reference" in row["price"] for row in page):
                 legend.append("~ marks a reference price.")
-            legend.append("[Check current pricing](https://sandbaseai.github.io/cli/#inspect) before running a request.")
+            legend.append("Select a price to get the CLI command for checking current pricing and inputs before a call.")
             content = [
                 f"# SandBase {BROWSE_TYPES.get(t, t)} · {span}", "", links, "", search, "",
                 *catalog_tutorial(t, "../"),
