@@ -18,3 +18,14 @@ class CheckExampleTests(unittest.TestCase):
         for value in ("../exa/search", "exa/sear", "https://example.org"):
             with self.assertRaisesRegex(ValueError, "Unknown catalog ID"):
                 checker["snippet"](value, "python")
+
+    def test_tool_names_resolve_only_unique_records(self):
+        for name, tool in (("exa/search", "sandbase_exa_search"),
+                           ("deepseek/deepseek-v4.1-flash:free", "sandbase_deepseek_deepseek_v4_1_flash_free")):
+            self.assertEqual(checker["snippet"](tool, "python"), checker["snippet"](name, "python"))
+        rows = [{"name": "demo/a-b"}, {"name": "demo/a_b", "status": "coming_soon"}]
+        with self.assertRaisesRegex(ValueError, "Ambiguous MCP tool name"):
+            checker["resolve"]("sandbase_demo_a_b", rows)
+        with self.assertRaisesRegex(ValueError, "Unknown MCP tool name"):
+            checker["resolve"]("sandbase_demo_unknown", rows)
+        self.assertEqual(checker["resolve"]("demo/a-b", rows), rows[0])

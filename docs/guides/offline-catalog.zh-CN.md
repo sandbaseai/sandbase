@@ -89,6 +89,12 @@ python3 examples/python/import_catalog.py --search "https://sandbaseai.github.io
 python3 examples/python/import_catalog.py --show sandbase_exa_search --json
 ```
 
+用同一个工具名检查 Python 示例。脚本只做静态检查，并显示对应的目录 ID。若工具名匹配多条记录，请改用完整 ID。
+
+```sh
+python3 -I examples/python/check_example.py sandbase_exa_search
+```
+
 也可以把完整的 MCP 工具名或 `sandbase inspect` 命令交给 `--search` 或 `--show`。例如，[在目录查询 sandbase_bing_reverse_image](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=sandbase_bing_reverse_image) 会找到 `bing/reverse-image`。不要直接把下划线替换成斜杠。如果工具名对应多个 ID，先用 `--search` 列出候选项，再把完整 ID 传给 `--show`。
 
 反过来，已知模型 ID 时，运行下面的命令即可得到 MCP 工具名。此例只输出一行 `sandbase_bing_reverse_image`。条目尚未上线或工具名有重名时，脚本会报错。

@@ -42,6 +42,12 @@ To see parameter types, examples and pricing together, use the MCP tool name fro
 python3 examples/python/import_catalog.py --show sandbase_exa_search --json
 ```
 
+Check the Python example locally with the same tool name. The checker prints the matching catalog ID without running the example. If the name matches multiple records, use the exact ID.
+
+```sh
+python3 -I examples/python/check_example.py sandbase_exa_search
+```
+
 Pass an MCP tool name or a complete `sandbase inspect` command to `--search` or `--show`. For example, [look up sandbase_bing_reverse_image](https://sandbaseai.github.io/cli/catalog/#filters=q=sandbase_bing_reverse_image) to find `bing/reverse-image`. Underscores can represent different punctuation. If several IDs match, list them with `--search` and pass the exact ID to `--show`.
 
 To get the MCP tool name from a model ID, use the command below. It prints just `sandbase_bing_reverse_image` for this example. Upcoming or ambiguous entries return an error instead of a tool name.

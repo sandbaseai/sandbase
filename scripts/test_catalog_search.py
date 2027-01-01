@@ -344,7 +344,8 @@ class CatalogSearchTest(unittest.TestCase):
         command = "py -3 -I examples/python/check_example.py exa/search --language go"
         link = "https://sandbaseai.github.io/cli/zh/sdk-offline/?lang=js&model=exa%2Fsearch&python=py#examples"
         for option in ("--search", "--show"):
-            for value in (command, link, "python3 -I examples/python/check_example.py exa/search"):
+            for value in (command, command.replace("exa/search", "sandbase_exa_search"), link,
+                          "python3 -I examples/python/check_example.py exa/search"):
                 self.assertIn("exa/search", self.invoke(option, value).stdout)
             for value in (command + " && echo private", link.replace("lang=js", "lang=js&lang=go")):
                 result = self.invoke(option, value)

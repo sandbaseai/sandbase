@@ -500,10 +500,10 @@ def inspection_query(text, parser=None):
     check = re.match(r"(?:python3|py -3) -I examples/python/check_example\.py(?: |$)", value)
     if check:
         match = re.fullmatch(r"(\S+)(?: --language (?:python|js|go))?", value[check.end():])
-        if match and valid_model_id(match[1]):
+        if match and (valid_model_id(match[1]) or TOOL_NAME.fullmatch(match[1])):
             return match[1]
         if parser:
-            parser.error("Paste only the catalog ID or a complete offline example check command.")
+            parser.error("Paste only the catalog ID, MCP tool name or a complete offline example check command.")
         return text
     if re.match(r"(?:python3|py -3) examples/python/import_catalog\.py(?: |$)", value):
         match = offline_inspection(value)
