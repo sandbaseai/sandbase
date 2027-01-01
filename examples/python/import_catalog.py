@@ -698,7 +698,7 @@ def inspection_query(text, parser=None):
         inspection = url.path in ("/cli/", "/cli/zh/") and url.fragment == "inspect"
         free_guide = url.path in ("/cli/free-models/", "/cli/zh/free-models/")
         if free_guide:
-            if url.fragment not in ("", "http-401", "http-402", "http-429", "http-503", "reply"):
+            if url.fragment not in ("", "http-401", "http-402", "http-429", "http-503", "trace-reader", "reply"):
                 return text
         elif estimate or inspection:
             allowed.update(("input", "output"))
@@ -706,7 +706,7 @@ def inspection_query(text, parser=None):
             if url.fragment not in ("", "examples"):
                 return text
         elif url.path in ("/cli/api-quota/", "/cli/zh/api-quota/"):
-            if url.fragment not in ("", "inspect", "eligibility", "remaining", "exhausted", "examples", "chat"):
+            if url.fragment not in ("", "inspect", "eligibility", "remaining", "exhausted", "http-503", "trace-reader", "examples", "chat"):
                 return text
         elif url.path not in ("/cli/", "/cli/zh/") or url.fragment not in ("", "inspect", "preview"):
             return text
