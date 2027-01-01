@@ -1201,6 +1201,14 @@ class CatalogSearchTest(unittest.TestCase):
         wrong_type = self.invoke("--search", "demo/cht:free", "--type", "video")
         self.assertNotIn("Did you mean", wrong_type.stderr)
 
+    def test_markdown_catalog_links(self):
+        import runpy
+        parse = runpy.run_path(str(self.script))["inspection_query"]
+        self.assertEqual(parse("[`exa/search`](../models/exa/search.md)"), "exa/search")
+        self.assertEqual(parse("[demo/chat:free](docs/models/demo/chat~3Afree.md)"), "demo/chat:free")
+        for text in ("[demo/chat:free](models/demo/chat.md)", "[exa/search](https://example.org/models/exa/search.md)"):
+            self.assertEqual(parse(text), text)
+
     def test_pasted_search_ids(self):
         expected = self.invoke("--search", "exa/search", "--json")
         self.assertIn("exa/search", expected.stdout)
