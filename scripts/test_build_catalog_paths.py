@@ -95,6 +95,16 @@ class ParameterPatternTests(unittest.TestCase):
 
 
 class ReadmePlatformTests(unittest.TestCase):
+    def test_overview_counts_cover_the_snapshot(self):
+        index = json.loads((ROOT / "catalog/index.json").read_text(encoding="utf-8"))
+        api_count = sum(row["type"] == "api" for row in index["models"])
+        for file, lang in (("README.md", "en"), ("README.zh-CN.md", "zh")):
+            body = (ROOT / file).read_text(encoding="utf-8")
+            section = body.split(f"<!-- inside:{lang} -->")[1].split(f"<!-- /inside:{lang} -->")[0]
+            counts = [int(value.replace(",", "")) for value in re.findall(r"^\|[^|]+\| ([0-9,]+) \|", section, re.M)]
+            self.assertEqual(counts[0], len(index["models"]) - api_count)
+            self.assertEqual(sum(counts[1:]), api_count)
+
     def test_platform_links_use_exact_vendor_and_localized_api_filter(self):
         from collections import Counter
         from build_catalog import readme_platform_examples
@@ -104,7 +114,7 @@ class ReadmePlatformTests(unittest.TestCase):
             self.assertIn(f"[Alias](https://sandbaseai.github.io/cli/{locale}catalog/"
                           "#filters=q=platform%3A%22A%20%26%20B%22&type=api)", row)
             self.assertEqual(row.count("&type=api"), 3)
-            self.assertTrue(row.endswith(", Four"))
+            self.assertNotIn("Four", row)
         for vendor in ('a"b', 'x' * 256):
             self.assertEqual(readme_platform_examples(Counter([vendor]), {}, ""), vendor)
 

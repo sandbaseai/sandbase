@@ -1495,14 +1495,14 @@ def nice(n: int) -> str:
 
 def readme_platform_examples(counts: Counter, aliases: dict, locale: str) -> str:
     examples = []
-    for rank, (vendor, _) in enumerate(counts.most_common(10)):
+    for vendor, _ in counts.most_common(3):
         label = aliases.get(vendor, vendor)
         query = f'platform:"{vendor}"'
-        if rank < 3 and '"' not in vendor and len(query.encode("utf-16-le")) <= 512:
+        if '"' not in vendor and len(query.encode("utf-16-le")) <= 512:
             url = f"https://sandbaseai.github.io/cli/{locale}catalog/#filters=q={quote(query, safe='')}&type=api"
             label = f"[{label}]({url})"
         examples.append(label)
-    return ", ".join(examples)
+    return ("、" if locale == "zh/" else ", ").join(examples)
 
 
 def update_readme_counts(index: dict):
@@ -1533,9 +1533,7 @@ def update_readme_counts(index: dict):
           " · <b>沙箱免费</b> · <b>Agent 免费</b>")
 
     # What's inside: AI models by type, data APIs by category with the busiest platforms as examples
-    media_vendors = Counter(m["vendor"] for m in models if m["type"] in ai)
     alias = cfg.get("display", {})
-    top_media = ", ".join(alias.get(v, v) for v, _ in media_vendors.most_common(8))
     owner = {v: cat for cat, vs in cfg["vendors"].items() for v in vs}
     cats: dict[str, Counter] = {c: Counter() for c in cfg["order"]}
     for v, n in vendors.items():
@@ -1548,8 +1546,8 @@ def update_readme_counts(index: dict):
         route = f"catalog/#filters=type={kind}"
         types_en.append(f"[{total} {label_en}](https://sandbaseai.github.io/cli/{route})")
         types_zh.append(f"[{label_zh} {total}](https://sandbaseai.github.io/cli/zh/{route})")
-    rows_en = [f"| **AI models** | {exact(n_ai)} | {', '.join(types_en)} · {top_media}, … |"]
-    rows_zh = [f"| **AI 模型** | {exact(n_ai)} | {'、'.join(types_zh)} · {top_media} 等 |"]
+    rows_en = [f"| **AI models** | {exact(n_ai)} | {', '.join(types_en)} |"]
+    rows_zh = [f"| **AI 模型** | {exact(n_ai)} | {'、'.join(types_zh)} |"]
     for c in cfg["order"]:
         cnt = cats[c]
         if not cnt:
@@ -1557,15 +1555,15 @@ def update_readme_counts(index: dict):
         examples_en = readme_platform_examples(cnt, alias, "")
         examples_zh = readme_platform_examples(cnt, alias, "zh/")
         en_label, zh_label = cfg["labels"][c]
-        rows_en.append(f"| {en_label} | {exact(sum(cnt.values()))} | {examples_en}, … |")
-        rows_zh.append(f"| {zh_label} | {exact(sum(cnt.values()))} | {examples_zh} 等 |")
-    table_en = "\n".join(["| Category | Count | Includes |", "|---|---|---|", *rows_en])
-    table_zh = "\n".join(["| 类别 | 数量 | 包括 |", "|---|---|---|", *rows_zh])
+        rows_en.append(f"| {en_label} | {exact(sum(cnt.values()))} | {examples_en} |")
+        rows_zh.append(f"| {zh_label} | {exact(sum(cnt.values()))} | {examples_zh} |")
+    table_en = "\n".join(["| Category | Count | Model types or sample platforms |", "|---|---:|---|", *rows_en])
+    table_zh = "\n".join(["| 类别 | 数量 | 模型类型或代表平台 |", "|---|---:|---|", *rows_zh])
 
     date = index["generated_at"][:10]
     planned = sum(planned_model(m) for m in models)
-    note_en = f"Catalog snapshot · {date} UTC"
-    note_zh = f"目录快照 · {date} UTC"
+    note_en = f"{exact(n_ai)} AI models · {exact(len(apis))} data APIs · {date} UTC"
+    note_zh = f"{exact(n_ai)} 个 AI 模型 · {exact(len(apis))} 个数据 API · {date} UTC"
     if planned:
         note_en += f" · Includes {planned:,} marked “Coming soon”"
         note_zh += f" · 含 {planned:,} 条即将上线的记录"
