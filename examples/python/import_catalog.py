@@ -498,7 +498,15 @@ def search_text(value):
     if "://" in value or re.match(r'(?:platform:"|sandbase |npx |python3 |py -3 )', value, re.I):
         return value
     text = re.sub(r"[Ａ-Ｚａ-ｚ０-９／：．＿－]", lambda m: chr(ord(m[0]) - 0xFEE0), value)
-    return re.sub(r"[Bb]\s+站", "b站", text.replace("\u200b", "")).strip()
+    text = re.sub(r"[Bb]\s+站", "b站", text.replace("\u200b", "")).strip()
+    # Strip prose only around a single valid reference. A dot may be part of the ID.
+    candidate = re.sub(r"^(?:模型 *ID|model +ID|API +ID) *: *", "", text, flags=re.I)
+    candidate = candidate.rstrip("。，、,；;！!？?").strip()
+    if candidate.startswith("**") and candidate.endswith("**"):
+        candidate = candidate[2:-2].strip()
+    if len(candidate) > 2 and candidate[0] + candidate[-1] in ('``', '""', "''", "“”", "‘’", "「」"):
+        candidate = candidate[1:-1].strip()
+    return candidate if valid_model_id(candidate) or TOOL_NAME.fullmatch(candidate) else text
 
 
 def inspection_query(text, parser=None):
