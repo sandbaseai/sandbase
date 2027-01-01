@@ -1271,13 +1271,17 @@ def render_md(rec: dict, platform: str) -> str:
         summary = "Base tier · " + summary + " · see input thresholds below"
     if summary:
         lines += [f"**Price:** {summary} · **Modes:** {', '.join(rec.get('modes') or ['sync'])}", ""]
-    if rec["type"] == "llm" and n.endswith(":free"):
+    if n.endswith(":free"):
         lines += ["**Free model eligibility.** Keep the exact `:free` suffix. Removing it can select a paid model. "
                   "Check workspace eligibility and usage limits before calling.", ""]
         section = FREE_CHAT_SECTIONS.get(n)
         if section:
             lines += [f"[Preview offline and troubleshoot HTTP 402](../../docs/guides/free-chat.md#{section}) · "
                       f"[离线预览与 HTTP 402 排查](../../docs/guides/free-chat.zh-CN.md#{section})", ""]
+        else:
+            lookup = "free-models/?model=" + quote(n, safe="") + "#http-402"
+            lines += [f"[Check pricing and troubleshoot HTTP 402](https://sandbaseai.github.io/cli/{lookup}) · "
+                      f"[核对价格与排查 HTTP 402](https://sandbaseai.github.io/cli/zh/{lookup})", ""]
     if rec.get("description"):
         lines += [rec["description"], ""]
     lines += ["## Pricing", ""]

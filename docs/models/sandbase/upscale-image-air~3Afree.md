@@ -6,6 +6,10 @@
 
 **Price:** free · **Modes:** async
 
+**Free model eligibility.** Keep the exact `:free` suffix. Removing it can select a paid model. Check workspace eligibility and usage limits before calling.
+
+[Check pricing and troubleshoot HTTP 402](https://sandbaseai.github.io/cli/free-models/?model=sandbase%2Fupscale-image-air%3Afree#http-402) · [核对价格与排查 HTTP 402](https://sandbaseai.github.io/cli/zh/free-models/?model=sandbase%2Fupscale-image-air%3Afree#http-402)
+
 Free rate-limited tier of Image Upscale Air powered by 4xNomosWebPhoto_RealPLKSR. Fast, deterministic photo restoration and super-resolution up to 4K with JPEG, PNG, or WebP output. Switch to sandbase/upscale-image-air for higher throughput without free-tier limits.
 
 ## Pricing

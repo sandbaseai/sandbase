@@ -536,6 +536,19 @@ class FreeIndexTest(unittest.TestCase):
                 self.assertNotIn("Free model eligibility", generated)
                 self.assertNotIn("free-chat.md#", generated)
 
+    def test_free_image_preserves_suffix_in_billing_help(self):
+        import build_catalog
+        name = "sandbase/upscale-image-air:free"
+        record = json.loads((ROOT / catalog_record_path(name)).read_text(encoding="utf-8"))
+        page = ROOT / "docs/models" / (model_file_stem(name) + ".md")
+        for text in (page.read_text(encoding="utf-8"), build_catalog.render_md(record, "sandbase")):
+            self.assertLess(text.index("Removing it can select a paid model"), text.index("## Call it"))
+            self.assertNotIn("free-chat.md#", text)
+            for lang in ("", "zh/"):
+                self.assertIn(f"https://sandbaseai.github.io/cli/{lang}free-models/?model={quote(name, safe='')}#http-402", text)
+        paid = json.loads((ROOT / catalog_record_path(name[:-5])).read_text(encoding="utf-8"))
+        self.assertNotIn("Free model eligibility", build_catalog.render_md(paid, "sandbase"))
+
     def test_free_index_matches_published_rows(self):
         import build_catalog
         from tempfile import TemporaryDirectory
