@@ -126,7 +126,9 @@ Agent 可以发现 X API、读取输入 Schema 和价格，并调用它来生成
 
 新建的 Agent 默认自带 SandBase 工具（discover、inspect、run），不需要配置。如果自己设置 `mcp_connections`，这个列表会替换默认值：要保留 SandBase 工具，就把 `{"connection_id": "builtin:sandbase", "server_label": "sandbase_builtin"}` 一起写进去；只想要纯对话、不带工具，就传 `[]`。
 
-用 `sb.send(reply["session_id"], "...")` 继续对话。调好之后可以部署成 HTTP Service 或定时任务。Agent 兼容 OpenAI Agents API，也可以直接用 OpenAI 官方 SDK。
+要继续同一段对话，请将**会话 ID** 传给 `sb.send(reply["session_id"], "...")`。保存这个 ID，稍后就能继续对话。查看运行状态或排查失败原因，请参阅[会话指南](https://www.sandbase.ai/docs/zh-CN/agents/sessions#status-and-failures)。
+
+也可以把 Agent 部署成 HTTP Service（`sb.invoke_service(...)`）或设置定时任务。TypeScript 和 Go 分别提供 `runAgent` 和 `RunAgent`。使用 OpenAI 官方 SDK 时，请参考 [Python 示例](examples/agents/python/openai_agents.py)。
 
 | | 你的 Agent 得到什么 | 价格 |
 |---|---|---|

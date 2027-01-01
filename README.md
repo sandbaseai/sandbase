@@ -151,7 +151,9 @@ mcp_connections=[]
 The built-in entry must use `server_label: "sandbase_builtin"`. Any other label returns `400`.
 </details>
 
-Keep the conversation going with `sb.send(reply["session_id"], "...")`. When the agent is ready, deploy it as an [HTTP Service](https://www.sandbase.ai/docs/agents/services) (`sb.invoke_service(...)`) or put it on a [Schedule](https://www.sandbase.ai/docs/agents/schedules). Agents follow the OpenAI Agents API, so the official OpenAI SDK works as well (`client.beta.agents`, [example](examples/agents/python/openai_agents.py)). TypeScript and Go have the same helpers: `runAgent` and `RunAgent`.
+To continue the same conversation, pass the **session ID** to `sb.send(reply["session_id"], "...")`. Save that ID to resume later. Use the [Sessions guide](https://www.sandbase.ai/docs/agents/sessions#status-and-failures) to check the run status or diagnose a failure.
+
+You can also deploy the agent as an HTTP Service (`sb.invoke_service(...)`) or schedule it. TypeScript and Go provide `runAgent` and `RunAgent`. For the official OpenAI SDK, see the [Python example](examples/agents/python/openai_agents.py).
 
 ## What your agent gets
 
