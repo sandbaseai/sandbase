@@ -1432,7 +1432,9 @@ def main():
             sources.append("--price-sort")
         if a.json and not (a.search or a.type or a.free_only):
             sources.append("--json")
-        restore_prices = f"Remove {' and '.join(sources)} to see all {len(priced)} matching results without comparing prices."
+        remove_sort = "Remove " + " and ".join(sources)
+        target = "the matching result" if len(priced) == 1 else f"all {len(priced)} matching results"
+        restore_prices = f"{remove_sort} to see {target} without comparing prices."
         unit = "call" if a.price_sort == "call" else f"million {a.price_sort} tokens"
         if a.price_sort != "call" and any(row["price"].get("text_tiers") for row in rows):
             print("Sorted by base rates. Longer inputs can change the rate for the entire request.", file=sys.stderr)
@@ -1456,7 +1458,11 @@ def main():
             tip = "These matches are not available yet. " + restore_prices
         elif a.price_sort and priced and all(row["type"] == "embedding" and unit_price(row, "input") is not None
                                             for _, row in priced):
-            tip = "These embeddings are billed by input tokens. Use --price-sort input."
+            tip = "These embeddings are billed by input tokens."
+            if link_sort_source:
+                tip += f" In the shared link, change sort={a.price_sort} to sort=input."
+            if sort_from_flag:
+                tip += f" Replace --price-sort {a.price_sort} with --price-sort input."
         elif a.price_sort and priced:
             tip = restore_prices
         else:
@@ -1473,14 +1479,15 @@ def main():
                     if comparable_ids:
                         similar = [name for name in similar if name in comparable_ids]
                     else:
-                        price_hint = " Remove --price-sort to see the suggested IDs."
+                        price_hint = f" {remove_sort} to see the suggested IDs."
                 suggested_ids = similar
                 tip = "Did you mean " + ", ".join(similar) + "?" + price_hint
         if free_only and a.type == "api":
             tip += (" The :free suffix does not indicate data API quota eligibility."
                     " After signing in, check free_api_quota.remaining with sandbase balance --json.")
         scope = "Free index" if subset else "Catalog"
-        print(f"No matches. {tip} {scope} types: {types or 'none'}", file=sys.stderr)
+        reason = "No comparable prices." if a.price_sort and priced else "No matches."
+        print(f"{reason} {tip} {scope} types: {types or 'none'}", file=sys.stderr)
     if a.json:
         # Keep the snapshot date and pre-limit match count alongside the displayed results.
         models = []
