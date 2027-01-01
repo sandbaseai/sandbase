@@ -25,7 +25,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "nhtsa/vehicle-complaints", "make": "TOYOTA", "model_param": "CAMRY", "model_year": 1949}'
+  -d '{"model": "nhtsa/vehicle-complaints", "make": "TOYOTA", "model_param": "CAMRY", "model_year": 2020}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('nhtsa/vehicle-complaints', {'make': 'TOYOTA', 'model_param': 'CAMRY', 'model_year': 1949})
+result = SandBase().run('nhtsa/vehicle-complaints', {'make': 'TOYOTA', 'model_param': 'CAMRY', 'model_year': 2020})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -45,7 +45,7 @@ import { SandBase } from "./dist/index.js";
 const result = await new SandBase().run("nhtsa/vehicle-complaints", {
   "make": "TOYOTA",
   "model_param": "CAMRY",
-  "model_year": 1949
+  "model_year": 2020
 });
 console.log(result.output ?? result.outputs ?? result);
 ```
@@ -75,7 +75,7 @@ func main() {
 	result, err := c.Run(ctx, "nhtsa/vehicle-complaints", sandbase.Params{
 		"make": "TOYOTA",
 		"model_param": "CAMRY",
-		"model_year": 1949,
+		"model_year": 2020,
 	})
 	if err != nil {
 		log.Fatal(err)

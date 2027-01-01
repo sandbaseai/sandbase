@@ -46,7 +46,7 @@
       },
       "model_year": {
         "type": "number",
-        "example": 1949,
+        "example": 2020,
         "description": "Model year."
       },
       "model_param": {

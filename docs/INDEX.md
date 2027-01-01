@@ -1,6 +1,6 @@
 # SandBase model and API catalog
 
-8568 capabilities · generated 2027-01-01T00:48:15Z
+8568 capabilities · generated 2027-01-01T03:16:02Z
 
 Search by task or browse a range of IDs for parameters, prices and code examples.
 
@@ -10,7 +10,7 @@ Search by task or browse a range of IDs for parameters, prices and code examples
 
 [Browse by platform](platforms/README.md) · [Search offline](guides/offline-catalog.md) · [Data APIs with a shared allowance](browse/free-quota.md)
 
-[Compare text costs](https://sandbaseai.github.io/cli/text-cost/?input=1000&output=200#compare&catalog=2027-01-01T00%3A48%3A15Z) · [比较文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?input=1000&output=200#compare&catalog=2027-01-01T00%3A48%3A15Z) · 1,000 input + 200 output tokens per request. Edit both counts in the calculator.
+[Compare text costs](https://sandbaseai.github.io/cli/text-cost/?input=1000&output=200#compare&catalog=2027-01-01T03%3A16%3A02Z) · [比较文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?input=1000&output=200#compare&catalog=2027-01-01T03%3A16%3A02Z) · 1,000 input + 200 output tokens per request. Edit both counts in the calculator.
 
 Filter language models by capability. Counts exclude upcoming listings.
 
