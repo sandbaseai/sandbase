@@ -204,6 +204,12 @@ Check `StatusCode` on `*sandbase.Error`. For support, record the client-side req
 - **401** — [Check the key source and workspace](https://sandbaseai.github.io/cli/api-key/#http-401). CLI sign-in does not configure SDK credentials.
 - **402** — Check the exact model ID, current pricing and workspace eligibility.
 - **429** — Observe the rate limit and any server-provided delay.
-- **503** — Check run history before resubmitting work. A failed response does not guarantee that a submission was never accepted.
+- **503** — The service was unavailable for this request. If you submitted work, check its status before retrying.
 
 HTTP errors use a short message. Read `Body` explicitly for response details and keep it private. Use keyed struct literals when constructing errors. The new fields change positional literals and JSON serialization now omits the body. The SDK does not automatically repeat the failed submission. [Troubleshoot a free chat request](../../docs/guides/free-chat.md#read-the-diagnostic-report).
+
+### Recover from HTTP 503 without submitting twice
+
+- **Have a run ID?** Use `client.Get(ctx, runID)` to read the existing run once. If a status check failed, retry that check after the server's suggested delay. Do not submit a second job.
+- **Missing the run ID?** In the same workspace, [check recent runs with the CLI](https://github.com/sandbaseai/cli#recover-after-an-interruption) using `sandbase runs list`. A missing entry alone does not prove the submission failed.
+- **Repeated upstream errors?** Record the exact model or API ID, UTC time and `RequestID` if available. This request ID is for support, not a run ID. Keep credentials, headers and request bodies private.
