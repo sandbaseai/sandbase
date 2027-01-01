@@ -152,12 +152,42 @@ From the repository root you can also use the bundled example. This starts anoth
 
 ## Agents
 
+Reuse an existing agent ID to avoid creating another agent. In a function returning `error`, with `c`, `ctx` and `agentID` already set, use:
+
 ```go
-a, _ := c.CreateAgent(ctx, sandbase.Params{"model": "deepseek/deepseek-v4-flash", "instructions": "Answer briefly."})
-res, _ := c.RunAgent(ctx, a.ID, "What is 2+2?")    // res.SessionID, res.Output
-next, _ := c.Send(ctx, res.SessionID, "And times 10?")
-run, _ := c.InvokeService(ctx, "svc_...", "What is 7+7?") // run.Output
+res, err := c.RunAgent(ctx, agentID, "What is 2+2?")
+if err != nil {
+    return err
+}
+fmt.Println(res.SessionID, res.Output)
+next, err := c.Send(ctx, res.SessionID, "And times 10?")
+if err != nil {
+    return err
+}
+fmt.Println(next.Output)
+return nil
 ```
+
+**Recover after a timeout.** A canceled wait does not stop the agent. Check the [session status](https://www.sandbase.ai/docs/agents/sessions#status-and-failures) before sending more input. Both `RunAgent` and `Send` submit new work.
+
+**Source build only (not in v0.2.3).** If waiting fails after submission, the error includes the session ID. In the error handler, use a fresh context for a read-only check:
+
+```go
+var sessionErr *sandbase.SessionError
+if errors.As(err, &sessionErr) {
+    check, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+    defer cancel()
+    var status map[string]any
+    path := "/v1/agents/sessions/" + sessionErr.SessionID
+    if checkErr := c.Do(check, "GET", path, nil, &status); checkErr != nil {
+        return fmt.Errorf("checking session %s: %w", sessionErr.SessionID, checkErr)
+    }
+    fmt.Println(sessionErr.SessionID, status["status"])
+}
+return err
+```
+
+Use `errors.Is` for context errors and `errors.As` for the underlying `*sandbase.Error`. Direct type assertions do not unwrap a `SessionError`.
 
 Example: `AGENT_ID=agt_... go run ./examples/agent "your task"` (omit `AGENT_ID` to create a small Agent).
 

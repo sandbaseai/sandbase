@@ -22,6 +22,19 @@ type Agent struct {
 	ProjectionStatus string `json:"projection_status,omitempty"`
 }
 
+// SessionError identifies a session after RunAgent or Send submitted input
+// successfully but could not return a completed turn. Check it before retrying.
+type SessionError struct {
+	SessionID string
+	Err       error `json:"-"`
+}
+
+func (e *SessionError) Error() string {
+	return fmt.Sprintf("sandbase: session %s: %v (check the session before resubmitting)", e.SessionID, e.Err)
+}
+
+func (e *SessionError) Unwrap() error { return e.Err }
+
 // AgentTurnResult is the outcome of RunAgent / Send.
 type AgentTurnResult struct {
 	SessionID string         `json:"session_id"`
@@ -150,6 +163,14 @@ func (c *Client) turns(ctx context.Context, sessionID string) ([]turn, error) {
 }
 
 func (c *Client) finishTurn(ctx context.Context, sessionID string, previous []turn) (*AgentTurnResult, error) {
+	result, err := c.pollTurn(ctx, sessionID, previous)
+	if err != nil {
+		return nil, &SessionError{SessionID: sessionID, Err: err}
+	}
+	return result, nil
+}
+
+func (c *Client) pollTurn(ctx context.Context, sessionID string, previous []turn) (*AgentTurnResult, error) {
 	interval := 2 * time.Second
 	for {
 		turns, err := c.turns(ctx, sessionID)
@@ -181,7 +202,7 @@ func (c *Client) finishTurn(ctx context.Context, sessionID string, previous []tu
 			return nil, err
 		}
 		if s.Status == "failed" {
-			return nil, fmt.Errorf("sandbase: session %s failed: %v", sessionID, s.Failure)
+			return nil, fmt.Errorf("session failed: %v", s.Failure)
 		}
 		if err := sleepCtx(ctx, interval); err != nil {
 			return nil, err
