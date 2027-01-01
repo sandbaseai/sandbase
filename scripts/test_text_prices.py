@@ -78,7 +78,7 @@ class TextPrices(unittest.TestCase):
             ("--compare", ["--compare=private-filter", "--input", "1", "--output", "0", "--compare"]),
         ]:
             with self.subTest(option=option):
-                result = subprocess.run([sys.executable, str(script), *args], text=True, capture_output=True)
+                result = subprocess.run([sys.executable, str(script), *args], text=True, capture_output=True, encoding="utf-8")
                 self.assertEqual(result.returncode, 2)
                 self.assertEqual(result.stdout, "")
                 self.assertIn(f"Pass {option} only once", result.stderr)
@@ -164,7 +164,7 @@ class TextPrices(unittest.TestCase):
         script = build.ROOT / "examples/python/estimate_text.py"
         for value in ("exa/search", "sandbase inspect exa/search", "unknown/private-value"):
             result = subprocess.run([sys.executable, str(script), value, "--input", "10", "--output", "0"],
-                                    capture_output=True, text=True)
+                                    capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(result.returncode, 2)
             self.assertEqual(result.stdout, "")
             self.assertNotIn("private-value", result.stderr)
@@ -173,7 +173,7 @@ class TextPrices(unittest.TestCase):
     def test_invalid_option_values_stay_private(self):
         command = [sys.executable, str(build.ROOT / "examples/python/estimate_text.py")]
         for flag in ("--input", "--output", "--key", "--in"):
-            result = subprocess.run(command + [flag, "synthetic-private-value"], capture_output=True, text=True)
+            result = subprocess.run(command + [flag, "synthetic-private-value"], capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(result.returncode, 2)
             self.assertNotIn("synthetic-private-value", result.stdout + result.stderr)
             self.assertIn("--help", result.stderr)
@@ -184,7 +184,7 @@ class TextPrices(unittest.TestCase):
         command = [sys.executable, str(build.ROOT / "examples/python/estimate_text.py")]
         def run(model):
             return subprocess.run(command + [model, "--input", "1000", "--output", "200"],
-                                  capture_output=True, text=True)
+                                  capture_output=True, text=True, encoding="utf-8")
         for suffix in ("", "-1214"):
             name = "deepseek/deepseek-v4.1-flash" + suffix
             for slug, model in [(name, name), (name + "-free", name + ":free")]:
@@ -200,23 +200,23 @@ class TextPrices(unittest.TestCase):
 
     def test_inspection_round_trip(self):
         command = [sys.executable, str(build.ROOT / "examples/python/estimate_text.py")]
-        name = next(iter(json.loads((build.ROOT / "catalog/text-prices.json").read_text())["models"]))
-        expected = subprocess.check_output(command + [name, "--input", "1000", "--output", "0"], text=True)
+        name = next(iter(json.loads((build.ROOT / "catalog/text-prices.json").read_text(encoding="utf-8"))["models"]))
+        expected = subprocess.check_output(command + [name, "--input", "1000", "--output", "0"], text=True, encoding="utf-8")
         for locale in ("", "zh/"):
             url = ("https://sandbaseai.github.io/cli/" + locale + "?model=" + quote(name, safe="")
                    + "&input=1000&output=0&python=py&shell=cmd&client=codex#inspect")
-            self.assertEqual(subprocess.check_output(command + [url], text=True), expected)
+            self.assertEqual(subprocess.check_output(command + [url], text=True, encoding="utf-8"), expected)
             for bad in (url.replace("#inspect", "#preview"), url.replace("&output=0", ""),
                         url.replace("&input=1000", "&input=0"), url.replace("&shell=cmd", "&input=5"),
                         url.replace("&python=py", "&extra=secret"), url.replace("#inspect", "#inspect&compare")):
-                result = subprocess.run(command + [bad], capture_output=True, text=True)
+                result = subprocess.run(command + [bad], capture_output=True, text=True, encoding="utf-8")
                 self.assertEqual(result.returncode, 2)
                 self.assertFalse(result.stdout)
                 self.assertNotIn("secret", result.stderr)
 
     def test_shared_links(self):
         command = [sys.executable, str(build.ROOT / "examples/python/estimate_text.py")]
-        name = next(iter(json.loads((build.ROOT / "catalog/text-prices.json").read_text())["models"]))
+        name = next(iter(json.loads((build.ROOT / "catalog/text-prices.json").read_text(encoding="utf-8"))["models"]))
         base = "https://sandbaseai.github.io/cli/"
         for locale in ("", "zh/"):
             url = base + locale + "text-cost/?input=10&output=0"
@@ -226,10 +226,10 @@ class TextPrices(unittest.TestCase):
                 ("&python=py&client=claude-code#compare", ["--compare"]),
                 ("&model=" + name, [name]), ("#compare", ["--compare"]),
                 ("&model=" + name + "#compare&filter=" + name.replace("/", "%2F"), ["--compare", name])]:
-                actual = subprocess.check_output(command + [url + suffix], text=True)
-                expected = subprocess.check_output(command + options + ["--input", "10", "--output", "0"], text=True)
+                actual = subprocess.check_output(command + [url + suffix], text=True, encoding="utf-8")
+                expected = subprocess.check_output(command + options + ["--input", "10", "--output", "0"], text=True, encoding="utf-8")
                 self.assertEqual(actual, expected)
-        old = subprocess.run(command + [url + "#compare&catalog=2020-01-01T00%3A00%3A00Z"], capture_output=True, text=True)
+        old = subprocess.run(command + [url + "#compare&catalog=2020-01-01T00%3A00%3A00Z"], capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(old.returncode, 0)
         self.assertIn("Snapshot changed", old.stderr)
         for bad in [url + "&shell=bash#compare", url + "&python=py&python=py#compare",
@@ -237,7 +237,7 @@ class TextPrices(unittest.TestCase):
                     url.replace("&output=0", "") + "#compare", url.replace("10", "1e2") + "#compare", url + "&key=secret#compare", url + "#compare&filter=a&filter=b", url + "#compare&filter=", url + "#compare&fitler=free",
                     url.replace("github.io", "example.org") + "#compare", url + "#compare&filter=%0Asecret",
                     url + "#compare&catalog=bad", "https://[broken"]:
-            result = subprocess.run(command + [bad], capture_output=True, text=True)
+            result = subprocess.run(command + [bad], capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(result.returncode, 2)
             self.assertFalse(result.stdout)
             self.assertNotIn("secret", result.stderr)
@@ -246,10 +246,10 @@ class TextPrices(unittest.TestCase):
 
     def test_list_prices(self):
         command = [sys.executable, str(build.ROOT / "examples/python/estimate_text.py"), "--list"]
-        ids = sorted(json.loads((build.ROOT / "catalog/text-prices.json").read_text())["models"])
-        self.assertEqual(subprocess.check_output(command, text=True).splitlines(), ids)
+        ids = sorted(json.loads((build.ROOT / "catalog/text-prices.json").read_text(encoding="utf-8"))["models"])
+        self.assertEqual(subprocess.check_output(command, text=True, encoding="utf-8").splitlines(), ids)
         query = ids[0].split("/")[0].upper()
-        self.assertEqual(subprocess.check_output(command + [query], text=True).splitlines(),
+        self.assertEqual(subprocess.check_output(command + [query], text=True, encoding="utf-8").splitlines(),
                          [name for name in ids if query.lower() in name.lower()])
         for extra in [["no-such-model!"], ["--output", "0"]]:
             result = subprocess.run(command + extra, capture_output=True)
@@ -257,19 +257,19 @@ class TextPrices(unittest.TestCase):
             self.assertFalse(result.stdout)
 
     def test_snapshot_matches_published_records(self):
-        table = json.loads((build.ROOT / "catalog/text-prices.json").read_text())
-        index = json.loads((build.ROOT / "catalog/index.json").read_text())
+        table = json.loads((build.ROOT / "catalog/text-prices.json").read_text(encoding="utf-8"))
+        index = json.loads((build.ROOT / "catalog/index.json").read_text(encoding="utf-8"))
         self.assertEqual(table["generated_at"], index["generated_at"])
         expected = {}
         for row in index["models"]:
             if row["type"] != "llm" or row.get("status") == "coming_soon":
                 continue
-            record = json.loads((build.ROOT / row["record"]).read_text())
+            record = json.loads((build.ROOT / row["record"]).read_text(encoding="utf-8"))
             tiers = build.text_rates(record["pricing"])
             self.assertEqual(row["price"].get("text_tiers"), tiers if len(tiers) > 1 else None)
             self.assertEqual(build.catalog_price(record), row["price"])
             doc = row["record"].replace("catalog/models/", "docs/models/").removesuffix(".json") + ".md"
-            page = (build.ROOT / doc).read_text()
+            page = (build.ROOT / doc).read_text(encoding="utf-8")
             if tiers:
                 expected[row["name"]] = {"context": record.get("context_length"), "tiers": tiers, "doc": doc}
                 self.assertIn("## Call it", page)

@@ -44,7 +44,7 @@ class CurlExampleTests(unittest.TestCase):
 
     def invoke(self, *args):
         return subprocess.run(["bash", str(SCRIPT), *args], env=self.env, text=True,
-                              capture_output=True, timeout=6)
+                              capture_output=True, timeout=6, encoding="utf-8")
 
     def test_no_params(self):
         result = self.invoke("example")

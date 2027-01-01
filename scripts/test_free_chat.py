@@ -48,17 +48,17 @@ class FreeChatTests(unittest.TestCase):
             key = "a" * 32  # synthetic request-ID-shaped value
             for value in (None, "secret", key, "12345678-1234-1234-1234-123456789abc"):
                 report = dict(model=chat.MODELS[0], utc=utc, request_id=value, status=402, raw="secret")
-                path.write_text(json.dumps(report))
+                path.write_text(json.dumps(report), encoding="utf-8")
                 result = subprocess.run(command, capture_output=True, text=True,
-                                        env={**os.environ, "SANDBASE_API_KEY": key}, check=True)
+                                        env={**os.environ, "SANDBASE_API_KEY": key}, check=True, encoding="utf-8")
                 expected = {"utc": utc}
                 if value and value.startswith("1234"):
                     expected["request_id"] = value
                 self.assertEqual(json.loads(result.stdout), expected)
                 self.assertEqual(result.stderr, "")
             for content in ("secret", "[]", json.dumps(dict(model=chat.MODELS[0], utc=utc+"secret"))):
-                path.write_text(content)
-                result = subprocess.run(command, capture_output=True, text=True)
+                path.write_text(content, encoding="utf-8")
+                result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8")
                 self.assertEqual(result.returncode, 2)
                 self.assertNotIn("secret", result.stdout + result.stderr)
             self.assertEqual(subprocess.run(command + ["--send"], capture_output=True).returncode, 2)
@@ -70,15 +70,15 @@ class FreeChatTests(unittest.TestCase):
         for model in chat.MODELS:
             report = json.dumps(dict(trace, model=model, status=402, extra="private"))
             result = subprocess.run(command, input=report + "\r\n", capture_output=True, text=True, check=True,
-                                    env={**os.environ, "SANDBASE_API_KEY": ""})
+                                    env={**os.environ, "SANDBASE_API_KEY": ""}, encoding="utf-8")
             self.assertEqual(json.loads(result.stdout), trace)
             self.assertEqual(result.stderr, "")
         for data in ("", "private", report + "\n" + report, report + " " * 65536):
-            result = subprocess.run(command, input=data, capture_output=True, text=True)
+            result = subprocess.run(command, input=data, capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(result.returncode, 2)
             self.assertEqual(result.stdout, "")
             self.assertNotIn("private", result.stderr)
-        result = subprocess.run(command + ["--send"], input=report, text=True, capture_output=True)
+        result = subprocess.run(command + ["--send"], input=report, text=True, capture_output=True, encoding="utf-8")
         self.assertEqual(result.returncode, 2)
 
     def test_sdk_support_fields(self):
@@ -86,11 +86,11 @@ class FreeChatTests(unittest.TestCase):
         for timestamp, identifier in (("request_utc", "request_id"), ("requestUtc", "requestId"),
                                       ("RequestUTC", "RequestID")):
             fields = {timestamp: "2026-12-29T14:55:23Z", identifier: "123456789abcdef0"}
-            result = subprocess.run(command, input=json.dumps(fields), capture_output=True, text=True, check=True)
+            result = subprocess.run(command, input=json.dumps(fields), capture_output=True, text=True, check=True, encoding="utf-8")
             self.assertEqual(json.loads(result.stdout), {"utc": "2026-12-29T14:55:23+00:00",
                                                          "request_id": fields[identifier]})
             for bad in ({**fields, "body": "private"}, {timestamp: "2026-02-30T14:55:23Z"}):
-                result = subprocess.run(command, input=json.dumps(bad), capture_output=True, text=True)
+                result = subprocess.run(command, input=json.dumps(bad), capture_output=True, text=True, encoding="utf-8")
                 self.assertEqual(result.returncode, 2)
                 self.assertNotIn("private", result.stderr + result.stdout)
 
@@ -99,7 +99,7 @@ class FreeChatTests(unittest.TestCase):
         error = dict(code="INSUFFICIENT_BALANCE", free_model_trace=dict(trace, raw="private"), hint="private")
         command = [sys.executable, chat.__file__, "--support-report", "-"]
         data = json.dumps(dict(error=error), indent=2)
-        result = subprocess.run(command, input=data, capture_output=True, text=True, check=True)
+        result = subprocess.run(command, input=data, capture_output=True, text=True, check=True, encoding="utf-8")
         self.assertEqual(json.loads(result.stdout), trace)
         self.assertEqual(result.stderr, "")
         terminal = io.TextIOWrapper(io.BytesIO((data + "\n").encode()))
@@ -107,7 +107,7 @@ class FreeChatTests(unittest.TestCase):
             self.assertEqual(chat.support_report("-"), trace)
         for bad in [dict(error=error, model=chat.MODELS[0]), dict(error=dict(error, code="AUTH_FAILED")),
                     dict(error=dict(error, free_model_trace=None)), dict(error=error, raw="x" * 65536)]:
-            result = subprocess.run(command, input=json.dumps(bad), capture_output=True, text=True)
+            result = subprocess.run(command, input=json.dumps(bad), capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(result.returncode, 2)
             self.assertEqual(result.stdout, "")
             self.assertNotIn("private", result.stderr)
@@ -139,7 +139,7 @@ class FreeChatTests(unittest.TestCase):
             for stream in (False, True):
                 args = command + ["--model", model] + (["--stream"] if stream else [])
                 preview = subprocess.run(args, capture_output=True, text=True, check=True,
-                                         env=dict(os.environ, SANDBASE_API_KEY="mock-secret"))
+                                         env=dict(os.environ, SANDBASE_API_KEY="mock-secret"), encoding="utf-8")
                 notice, body = preview.stdout.split("\n", 1)
                 self.assertIn("Preview only", notice)
                 self.assertNotIn("mock-secret", preview.stdout + preview.stderr)

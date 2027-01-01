@@ -120,6 +120,9 @@ class SingleValue(argparse.Action):
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False, exit_on_error=False)
     parser.add_argument("model", nargs="?", help="exact model ID, quoted inspect or offline lookup command, or store or Sandbase GitHub record URL with token counts, or a quoted calculator or CLI inspection link with counts")
     parser.add_argument("--input", action=SingleValue, type=int, help="uncached text input tokens")

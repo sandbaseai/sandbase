@@ -1505,7 +1505,7 @@ def update_readme_counts(index: dict):
     def exact(n: int) -> str:
         return f"{n:,}"
 
-    cfg = json.loads((ROOT / "config" / "categories.json").read_text())
+    cfg = json.loads((ROOT / "config" / "categories.json").read_text(encoding="utf-8"))
     models = index["models"]
     by_type = Counter(m["type"] for m in models)
     ai = {

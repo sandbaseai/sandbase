@@ -9,6 +9,7 @@ on:
       - 'examples/python/check_free_chat.py'
       - 'examples/python/import_catalog.py'
       - 'examples/python/estimate_text.py'
+      - 'scripts/**'
       - 'docs/guides/offline-catalog*.md'
       - 'docs/guides/free-chat*.md'
       - '.github/workflows/python-windows.yml'
@@ -144,3 +145,21 @@ jobs:
           if ($LASTEXITCODE) { throw 'Could not parse the comparison URL' }
           $direct = py -3 examples/python/estimate_text.py --compare deepseek --input 31000 --output 50
           if ($LASTEXITCODE -or (Compare-Object $ranking $direct -SyncWindow 0)) { throw 'Filtered comparison changed' }
+
+  scripts-encoding:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            /scripts/
+            /examples/
+          sparse-checkout-cone-mode: false
+      - name: Check scripts and examples specify UTF-8 encoding
+        shell: pwsh
+        env:
+          PYTHONUTF8: '0'
+        run: |
+          py -3 -m unittest discover -s scripts -p "test_encoding.py" -v
+          if ($LASTEXITCODE) { throw 'UTF-8 encoding check failed' }

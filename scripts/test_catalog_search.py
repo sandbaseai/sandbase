@@ -22,17 +22,17 @@ class CatalogSearchTest(unittest.TestCase):
         for row in rows:
             row.update(type="api", tags=["web"], vendor="Example", price={}, record="missing.json")
         (root / "catalog").mkdir()
-        (root / "catalog/index.json").write_text(json.dumps(dict(models=rows, count=2, generated_at="test")))
+        (root / "catalog/index.json").write_text(json.dumps(dict(models=rows, count=2, generated_at="test")), encoding="utf-8")
 
     def invoke(self, *args):
-        return subprocess.run([sys.executable, str(self.script), *args], text=True, capture_output=True)
+        return subprocess.run([sys.executable, str(self.script), *args], text=True, capture_output=True, encoding="utf-8")
 
     def test_github_headings_keep_duplicate_names_and_respect_availability(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         data["models"] += [dict(data["models"][1], name="demo/alternative", display_name="Exa Search API"),
                            dict(data["models"][1], name="demo/planned", status="coming_soon")]
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         heading = "# Exa Search API: pricing, parameters and code examples"
         result = self.invoke("--search", heading).stdout
         self.assertIn("exa/search", result)
@@ -98,26 +98,26 @@ class CatalogSearchTest(unittest.TestCase):
 
     def test_embedding_tasks(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         data["models"][0].update(type="embedding", name="demo/vector")
         data["models"][1].update(type="audio", name="demo/audio-embeddings", tags=["embedding"])
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         for query in ("文本向量", "向量模型", "语义搜索", "text embeddings", "semantic search", "demo embedding models"):
             result = self.invoke("--search", query)
             self.assertIn("demo/vector", result.stdout)
             self.assertNotIn("demo/audio-embeddings", result.stdout)
 
         data["models"][1].update(type="embedding", name="other/vector", description="demo-compatible")
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         result = self.invoke("--search", "文本向量 demo")
         self.assertIn("demo/vector", result.stdout)
         self.assertNotIn("other/vector", result.stdout)
 
     def test_wechat_channels(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         data["models"][0]["name"] = "wechat-channels/v2/video-detail"
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         for term in ("微信视频号", "视频号详情"):
             result = self.invoke("--search", term)
             self.assertIn("wechat-channels/v2/video-detail", result.stdout)
@@ -125,10 +125,10 @@ class CatalogSearchTest(unittest.TestCase):
 
     def test_chinese_image_search(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         data["models"][0]["name"] = "bing/reverse-image"
         data["models"][1]["name"] = "google/lens"
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         for term, expected in [("必应 以图搜图", "bing/reverse-image"), ("谷歌识图", "google/lens")]:
             result = self.invoke("--search", term)
             self.assertIn(expected, result.stdout)
@@ -136,13 +136,13 @@ class CatalogSearchTest(unittest.TestCase):
 
     def test_place_reviews_and_shopping_queries(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         data["models"] = [dict(data["models"][0], name=name,
                                tags=["maps"] if name.startswith("google-maps/") else ["ecommerce"]) for name in (
             "google-maps/reviews", "google-maps/reviews-profile", "amazon/search", "amazon/product", "channel3/search",
             "amazon/reviews", "etsy/reviews", "amazon-de/reviews", "amazon/search-products")]
         data["count"] = len(data["models"])
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         for term, ids in [("谷歌地图 评论", ["google-maps/reviews"]), ("地图评价", ["google-maps/reviews"]),
                           ("商品搜索", ["amazon/search", "channel3/search", "amazon/search-products"]),
                           ("亚马逊商品搜索", ["amazon/search", "amazon/search-products"]),
@@ -153,19 +153,19 @@ class CatalogSearchTest(unittest.TestCase):
 
     def test_read_pages_and_ask_questions(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         for row, name in zip(data["models"], ("exa/contents", "exa/answer")):
             row["name"] = name
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         for term, expected in [("网页全文", "exa/contents"), ("网页 内容提取", "exa/contents"), ("联网问答", "exa/answer")]:
             result = self.invoke("--search", term)
             self.assertEqual([line.split()[0] for line in result.stdout.splitlines()[1:]], [expected])
 
     def test_exa_is_not_exact(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         data["models"][0]["description"] = "Web search by exact phrase"
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         result = self.invoke("--search", "web search exa")
         self.assertIn("exa/search", result.stdout)
         self.assertNotIn("demo/tool", result.stdout)
@@ -187,12 +187,12 @@ class CatalogSearchTest(unittest.TestCase):
 
     def test_media_filters(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         media = ["audio", "image", "video"]
         for kind in media:
             data["models"].append(dict(data["models"][0], type=kind, name="media/" + kind, tags=["upscaling"]))
         data["count"] = len(data["models"])
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         for kind in ["multimodal", *media]:
             command = self.invoke("--search", "sandbase discover --type=" + kind)
             self.assertEqual(command.returncode, 0, command.stderr)
@@ -223,10 +223,10 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertNotIn("unmatched", empty.stdout)
         self.assertIn("No matches", empty.stderr)
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         data["models"][0].update(status="coming_soon", price={"usd_per_call": 0})
         data["models"][1]["price"] = {"free_quota": True, "usd_per_call": 0.02}
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         upcoming = json.loads(self.invoke("--type", "api", "--json").stdout)["models"][0]
         self.assertEqual(upcoming["status"], "coming_soon")
         self.assertNotIn("price", upcoming)
@@ -236,9 +236,9 @@ class CatalogSearchTest(unittest.TestCase):
 
     def test_type_only_search_paste(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         data["models"][0]["type"] = "embedding"
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         for query in ("npx --registry=https://registry.npmjs.org -y @sandbaseai/cli@latest search -t embedding",
                       "sandbase.cmd discover --type=embedding -j", "sandbase search -tembedding --limit=1"):
             result = self.invoke("--search", query)
@@ -251,11 +251,11 @@ class CatalogSearchTest(unittest.TestCase):
 
     def test_plain_platform_names_prioritize_owners_over_mentions(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         for term, vendor in [("谷歌", "Google"), ("亚马逊", "Amazon"), ("必应", "Bing"), ("苹果商店", "App Store")]:
             data["models"][0]["tags"] = [vendor.lower()]
             data["models"][1]["vendor"] = vendor
-            path.write_text(json.dumps(data))
+            path.write_text(json.dumps(data), encoding="utf-8")
             exact = self.invoke("--search", term).stdout
             self.assertIn("exa/search", exact)
             self.assertNotIn("demo/tool", exact)
@@ -264,10 +264,10 @@ class CatalogSearchTest(unittest.TestCase):
 
     def test_exact_platform_search(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         for row, vendor in zip(data["models"], ["App store", "App Store"]):
             row["vendor"] = vendor
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         for query in ('platform:"App Store"', 'platform:"App Store" search',
                       "https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22App%20Store%22"):
             result = self.invoke("--search", query)
@@ -279,7 +279,7 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertIn('platform:"App store"', ambiguous.stderr)
         self.assertIn("0 of 2", ambiguous.stdout)
         data["models"][0]["vendor"] = "Other"
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         for query in ('platform:"app   STORE"', 'platform:"苹果商店" search'):
             result = self.invoke("--search", query)
             self.assertIn("exa/search", result.stdout)
@@ -324,7 +324,7 @@ class CatalogSearchTest(unittest.TestCase):
                 self.assertEqual(self.invoke("--search", cmd + suffix).returncode, 2)
 
     def test_sdk_example_paste(self):
-        (self.script.parents[2] / "missing.json").write_text(json.dumps({"name": "exa/search"}))
+        (self.script.parents[2] / "missing.json").write_text(json.dumps({"name": "exa/search"}), encoding="utf-8")
         command = "py -3 -I examples/python/check_example.py exa/search --language go"
         link = "https://sandbaseai.github.io/cli/zh/sdk-offline/?lang=js&model=exa%2Fsearch&python=py#examples"
         for option in ("--search", "--show"):
@@ -336,7 +336,7 @@ class CatalogSearchTest(unittest.TestCase):
                 self.assertNotIn("private", result.stderr)
 
     def test_offline_command_paste(self):
-        (self.script.parents[2] / "missing.json").write_text(json.dumps({"name": "exa/search"}))
+        (self.script.parents[2] / "missing.json").write_text(json.dumps({"name": "exa/search"}), encoding="utf-8")
         for launcher in ("python3", "py -3"):
             for name in ("exa/search", "sandbase_exa_search"):
                 command = f"{launcher} examples/python/import_catalog.py --show {name} --json"
@@ -417,7 +417,7 @@ class CatalogSearchTest(unittest.TestCase):
                 self.assertEqual(self.invoke(option, base + suffix).returncode, 2)
 
     def test_show_single_catalog_link_without_dropping_filters(self):
-        (self.script.parents[2] / "missing.json").write_text(json.dumps({"name": "exa/search"}))
+        (self.script.parents[2] / "missing.json").write_text(json.dumps({"name": "exa/search"}), encoding="utf-8")
         for lang in ("", "zh/"):
             base = "https://sandbaseai.github.io/cli/" + lang + "catalog/?client=cursor&shell=cmd&python=py#filters="
             for query in ("exa%2Fsearch", "sandbase_exa_search"):
@@ -449,10 +449,10 @@ class CatalogSearchTest(unittest.TestCase):
 
     def test_shared_links_match_the_web_first_page_without_changing_plain_search(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         data["models"] = [dict(data["models"][0], name=f"demo/{i}") for i in range(24)]
         data["count"] = len(data["models"])
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         plain = self.invoke("--type", "api")
         self.assertEqual(len(plain.stdout.splitlines()[1:]), 20)
         for lang in ("", "zh/"):
@@ -482,10 +482,10 @@ class CatalogSearchTest(unittest.TestCase):
 
     def test_embedding_input_only(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         for row, kind in zip(data["models"], ("embedding", "llm")):
             row.update(type=kind, price={"usd_per_million_tokens": {"input": 1, "output": 0}})
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         self.assertIn("demo/tool", self.invoke("--price-sort", "input").stdout)
         out = self.invoke("--price-sort", "output").stdout
         self.assertIn("exa/search", out)
@@ -494,7 +494,7 @@ class CatalogSearchTest(unittest.TestCase):
 
     def test_price_order_keeps_units_separate_and_preserves_zero_and_ties(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         prices = [
             {"usd_per_call": 2}, {"usd_reference": 0.01}, {"usd_per_call": 0},
             {"usd_per_call": 2}, {"usd_from": 0.001, "usd_to": 1},
@@ -506,7 +506,7 @@ class CatalogSearchTest(unittest.TestCase):
         data["models"] = [dict(data["models"][0], name=f"demo/{i}", price=price)
                           for i, price in enumerate(prices)]
         data["count"] = len(prices)
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         self.assertIn("--show demo/1", self.invoke("--limit", "2").stderr)
         self.assertNotIn("usd_reference", self.invoke("--limit", "1").stderr)
         self.assertNotIn("usd_reference", self.invoke("--price-sort", "call").stderr)
@@ -672,10 +672,10 @@ class CatalogSearchTest(unittest.TestCase):
 
     def test_task_tags_outrank_description_and_allow_mixed_language(self):
         index_path = self.script.parents[2] / "catalog/index.json"
-        index = json.loads(index_path.read_text())
+        index = json.loads(index_path.read_text(encoding="utf-8"))
         index["models"][0].update(description="Convert text-to-image prompts", tags=["image-to-prompt"])
         index["models"][1].update(tags=["text-to-image"], type="image")
-        index_path.write_text(json.dumps(index))
+        index_path.write_text(json.dumps(index), encoding="utf-8")
         for query in (
             "画图", "绘图", "生图", "AI绘画", "AI画图",
             "AI生图", "AI绘图", "绘画", "作图", "AI 绘画",
@@ -689,11 +689,11 @@ class CatalogSearchTest(unittest.TestCase):
 
     def test_chinese_data_queries_are_scoped_to_apis(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         data["models"][0]["type"] = "image"
         for row in data["models"]:
             row["description"] = "Air quality, weather forecast, exchange rates, earthquakes and moon phases"
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         for query in ("空气质量 接口", "天气预报API", "汇率查询", "地震", "月相 API"):
             result = self.invoke("--search", query)
             self.assertIn("exa/search", result.stdout, query)
@@ -702,34 +702,34 @@ class CatalogSearchTest(unittest.TestCase):
 
     def test_chinese_travel_queries(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         for query, endpoint in (("航班动态 API", "flight-status"), ("机票查询", "google-flights/search"),
                                 ("逆地理编码", "reverse-geocode"), ("邮编查询", "lookup-postal-code"),
                                 ("谷歌翻译", "google/translate")):
             data["models"][0].update(name="demo/" + endpoint, type="api")
-            path.write_text(json.dumps(data))
+            path.write_text(json.dumps(data), encoding="utf-8")
             self.assertIn("demo/" + endpoint, self.invoke("--search", query).stdout)
         data["models"][0].update(name="geocoding-geo-census/geocode")
         data["models"][1].update(name="openstreetmap/geocode")
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         rows = json.loads(self.invoke("--search", "地址转经纬度", "--json").stdout)["models"]
         self.assertEqual([r["name"] for r in rows], ["openstreetmap/geocode", "geocoding-geo-census/geocode"])
 
     def test_data_search_prioritizes_endpoint_over_incidental_weather_tags(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         data["models"][0].update(name="other/archive", tags=["weather"], description="Weather forecast archive")
         data["models"][1].update(name="demo/forecast", vendor="Demo", display_name="Demo Weather Forecast")
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         for phrase in ("天气预报", "weather forecast"):
             page = json.loads(self.invoke("--search", phrase, "--json").stdout)
             self.assertEqual([row["name"] for row in page["models"]], ["demo/forecast", "other/archive"])
 
     def test_web_search_phrases_respect_type_filter(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         data["models"][1]["tags"] = ["web-search"]
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         for query in ("Web search", "Web search API", "搜网页", "搜索网页", "联网搜索", "搜网页 Example", "网页搜索接口",
                       "网络搜索 API", "联网搜索API", "Exa 搜索", "Exa Search API", "Exa联网搜索接口"):
             result = self.invoke("--search", query)
@@ -739,7 +739,7 @@ class CatalogSearchTest(unittest.TestCase):
 
     def test_search_distinguishes_examples_from_estimates_and_preserves_json(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         row = data["models"][0]
         row.update(type="video", name="demo/clip", required_inputs=["image", "audio"])
         for price, expected in [
@@ -748,7 +748,7 @@ class CatalogSearchTest(unittest.TestCase):
             ({"usd_reference": 0.2}, "Estimate $0.2"),
         ]:
             row["price"] = {"model": "formula", **price}
-            path.write_text(json.dumps(data))
+            path.write_text(json.dumps(data), encoding="utf-8")
             result = self.invoke("--search", "demo/clip")
             self.assertIn(expected + " | Required: image, audio", result.stdout)
             record = json.loads(self.invoke("--search", "demo/clip", "--json").stdout)["models"][0]
@@ -757,7 +757,7 @@ class CatalogSearchTest(unittest.TestCase):
 
     def test_terminal_pricing_preserves_billing_rules_and_json(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         row = data["models"][0]
         rates = {"model": "per_token", "usd_per_million_tokens": {"input": 1, "output": 3}}
         for price, expected in [
@@ -772,7 +772,7 @@ class CatalogSearchTest(unittest.TestCase):
             (dict(rates, usd_per_million_tokens={"input": 0.2}), "$0.2 per 1M input tokens"),
         ]:
             row.update(price=price, required_inputs=["query"])
-            path.write_text(json.dumps(data))
+            path.write_text(json.dumps(data), encoding="utf-8")
             result = self.invoke("--search", "demo/tool")
             self.assertIn(expected, result.stdout)
             self.assertIn("Required: query", result.stdout)
@@ -782,11 +782,11 @@ class CatalogSearchTest(unittest.TestCase):
 
     def test_chinese_family_tasks_without_spaces(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         data["models"][0].update(name="alibaba/wan/demo", type="video", tags=["image-to-video"])
         data["models"][1].update(name="alibaba/happywan/demo", type="video", tags=["image-to-video"],
                                  description="Compatible with alibaba/wan/demo")
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         for term in ("通义万相图生视频", "通义万相 图生视频", "万相视频"):
             result = self.invoke("--search", term)
             self.assertIn("alibaba/wan/demo", result.stdout)
@@ -794,45 +794,45 @@ class CatalogSearchTest(unittest.TestCase):
 
     def test_chinese_media_categories_match_type_without_text(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         for term, kind in [("视频", "video"), ("图片模型", "image"), ("音频", "audio")]:
             data["models"][0].update(name="demo/neutral", type=kind, tags=[])
             data["models"][1].update(name="demo/other", type="api", description=term)
-            path.write_text(json.dumps(data))
+            path.write_text(json.dumps(data), encoding="utf-8")
             result = self.invoke("--search", term)
             self.assertIn("demo/neutral", result.stdout)
             self.assertNotIn("demo/other", result.stdout)
 
     def test_image_tasks_exclude_incidental_mentions(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         for term, tag in [("图像分割", "segmentation"), ("虚拟试衣", "virtual-try-on"),
                           ("视角调整", "viewpoint-change"), ("扩图", "outpaint")]:
             data["models"][0].update(name="demo/outpaint", type="image", tags=[tag])
             data["models"][1].update(name="demo/other", type="image", tags=[], description=tag)
-            path.write_text(json.dumps(data))
+            path.write_text(json.dumps(data), encoding="utf-8")
             result = self.invoke("--search", term)
             self.assertIn("demo/outpaint", result.stdout)
             self.assertNotIn("demo/other", result.stdout)
 
     def test_audio_tasks_exclude_incidental_mentions(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         for term, tag in [("录音降噪", "audio-denoising"), ("声音克隆", "voice-cloning"),
                           ("人声分离", "stem-separation"), ("视频配音", "dubbing")]:
             data["models"][0].update(name="demo/match", type="audio", tags=[tag])
             data["models"][1].update(name="demo/other", type="audio", tags=[], description=tag)
-            path.write_text(json.dumps(data))
+            path.write_text(json.dumps(data), encoding="utf-8")
             result = self.invoke("--search", term)
             self.assertIn("demo/match", result.stdout)
             self.assertNotIn("demo/other", result.stdout)
 
     def test_spoken_audio_and_transcription_have_opposite_directions(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         for row, task in zip(data["models"], ("speech-to-text", "text-to-speech")):
             row.update(name="demo/" + task, type="audio", tags=[task])
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         for query in ("录音转文字", "录音转文本", "录音转写", "recording transcription", "transcribe recording"):
             self.assertEqual(self.invoke("--search", query).stdout, self.invoke("--search", "speech-to-text").stdout)
         for query in ("speech to text", "audio transcription", "语音 转文本", "speech to text Example",
@@ -847,10 +847,10 @@ class CatalogSearchTest(unittest.TestCase):
 
     def test_reverse_search_requires_an_image_input(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         for row, name in zip(data["models"], ("google/lens", "douyin/search/image-search")):
             row.update(name=name, type="api", tags=[], description="visual search")
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         for query in ("以图搜图", "反向搜图", "reverse image search", "visual search", "Search by image"):
             result = self.invoke("--search", query)
             self.assertIn("google/lens", result.stdout)
@@ -858,10 +858,10 @@ class CatalogSearchTest(unittest.TestCase):
 
     def test_image_sources_and_products_are_distinct(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         for row, name in zip(data["models"], ("bing/reverse-image", "1688/search/by-image")):
             row.update(name=name, type="api", tags=[], description="image-source-search product-image-search")
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         for term in ("图片溯源", "find image source", "Bing 识图", "以图找同款", "search products by image"):
             expected = "1688/search/by-image" if term in ("以图找同款", "search products by image") else "bing/reverse-image"
             result = json.loads(self.invoke("--search", term, "--json").stdout)
@@ -869,32 +869,32 @@ class CatalogSearchTest(unittest.TestCase):
 
     def test_3d_modeling_distinguishes_animation_and_generation(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         mesh, motion = data["models"]
         mesh.update(type="image", name="tencent/hunyuan-3d/demo", tags=["multiview-to-3d"])
         motion.update(type="image", name="demo/motion", description="multiview-to-3d", tags=["text-to-3d", "character-animation"])
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         for term in ("混元 3D", "3D建模", "3D modeling", "多图转3D", "Hunyuan3D 3D建模", "混元3D建模", "腾讯混元 3D 建模", "Hunyuan 3D modeling"):
             page = json.loads(self.invoke("--search", term, "--json").stdout)
             self.assertEqual([row["name"] for row in page["models"]], [mesh["name"]], term)
 
     def test_cutout_ignores_background_mentions_in_upscaler_copy(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         cutout, upscale = data["models"]
         cutout.update(type="image", name="demo/remove-bg", tags=["image-to-image"])
         upscale.update(type="image", name="demo/upscale", description="remove backgrounds", tags=["upscaling"])
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         for term in ("一键抠图", "去背景", "照片去背景", "background remover", "remove bg", "remove background"):
             page = json.loads(self.invoke("--search", term, "--json").stdout)
             self.assertEqual([row["name"] for row in page["models"]], [cutout["name"]], term)
 
     def test_upscaling_does_not_mix_media(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         for row, kind in zip(data["models"], ("image", "video")):
             row.update(name="demo/" + kind, type=kind, tags=["upscaling"])
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         for query, kind, other in (
                 ("图片放大", "image", "video"), ("视频放大", "video", "image"),
                 ("图片变清晰", "image", "video"), ("照片 画质增强", "image", "video"),
@@ -934,7 +934,7 @@ class CatalogSearchTest(unittest.TestCase):
     def test_field_filter(self):
         props = {"min_price": {"type": "integer"}, "max_price": {"type": "integer"}, "query": {}}
         rec = {"name": "exa/search", "input_schema": {"required": ["query"], "properties": props}}
-        (self.script.parents[2] / "missing.json").write_text(json.dumps(rec))
+        (self.script.parents[2] / "missing.json").write_text(json.dumps(rec), encoding="utf-8")
         for term in ("MIN price", "min-price", "min_price"):
             result = json.loads(self.invoke("--show", "exa/search", "--field", term, "--json").stdout)
             self.assertEqual(result["fields"], {"min_price": props["min_price"]})
@@ -955,7 +955,7 @@ class CatalogSearchTest(unittest.TestCase):
             self.assertIn("Did you mean --field max_price?", failure.stderr)
             self.assertNotIn(typo, failure.stderr)
         props.update({"start_date": {}, "start_rate": {}})
-        (self.script.parents[2] / "missing.json").write_text(json.dumps(rec))
+        (self.script.parents[2] / "missing.json").write_text(json.dumps(rec), encoding="utf-8")
         for term in ("quryxyz", "start_late"):
             failure = self.invoke("--show", "exa/search", "--field", term)
             self.assertIn("Remove --field", failure.stderr)
@@ -971,16 +971,16 @@ class CatalogSearchTest(unittest.TestCase):
     def test_trip_input_guidance(self):
         root = self.script.parents[2]
         path = root / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         for name, example, round_trip in (("google-flights/search", "CDG", True), ("naver/flights", "ICN", True),
                                           ("skyscanner/flights", "95673577", False), ("omio/search", "376217", False)):
             data["models"][1]["name"] = name
-            path.write_text(json.dumps(data))
+            path.write_text(json.dumps(data), encoding="utf-8")
             fields = ["departure_id", "arrival_id", "outbound_date", "return_date"]
             if round_trip:
                 fields.append("type")
             record = {"name": name, "input_schema": {"properties": dict.fromkeys(fields, {})}}
-            (root / "missing.json").write_text(json.dumps(record))
+            (root / "missing.json").write_text(json.dumps(record), encoding="utf-8")
             output = self.invoke("--show", name).stdout
             self.assertIn(example, output)
             self.assertIn("YYYY-MM-DD", output)
@@ -1002,18 +1002,18 @@ class CatalogSearchTest(unittest.TestCase):
     def test_required_inputs_and_missing_schema(self):
         record = self.script.parents[2] / "missing.json"
         record.write_text(json.dumps({"name": "exa/search", "input_schema": {
-            "properties": {"query": {}, "limit": {}}, "required": ["query"], "anyOf": [{}]}}))
+            "properties": {"query": {}, "limit": {}}, "required": ["query"], "anyOf": [{}]}}), encoding="utf-8")
         output = self.invoke("--show", "exa/search").stdout
         self.assertIn("Required inputs: query", output)
         self.assertIn("query*, limit", output)
         self.assertIn("Additional rules", output)
         record.write_text(json.dumps({"name": "exa/search", "input_schema": {
             "properties": {"audio": {"type": "string", "description": "MP3 up to 250 MB."}},
-            "required": ["audio"]}}))
+            "required": ["audio"]}}), encoding="utf-8")
         self.assertIn("Audio input: MP3 up to 250 MB.", self.invoke("--show", "exa/search").stdout)
         keys = ["reference_image_urls", "video", "video_id"]
         record.write_text(json.dumps({"name": "exa/search", "input_schema": {
-            "properties": {k: {"description": k + " hint"} for k in keys}, "required": keys}}))
+            "properties": {k: {"description": k + " hint"} for k in keys}, "required": keys}}), encoding="utf-8")
         output = self.invoke("--show", "exa/search").stdout
         self.assertIn("Image input: reference_image_urls hint", output)
         self.assertIn("Video input: video hint", output)
@@ -1022,7 +1022,7 @@ class CatalogSearchTest(unittest.TestCase):
             "garment_image_url": {"type": "string", "description": "Garment photo."},
             "duration": {"description": "Seconds.", "default": 5, "enum": list(range(3, 11))},
             "resolution": {"type": "string", "default": "720p", "enum": ["720p", "1080p"]},
-            "generate_audio": {"type": "boolean", "default": False, "description": "Toggle audio."}}}}))
+            "generate_audio": {"type": "boolean", "default": False, "description": "Toggle audio."}}}}), encoding="utf-8")
         output = self.invoke("--show", "exa/search").stdout
         self.assertIn("Additional garment_image_url", output)
         self.assertIn("Image input: Garment photo.", output)
@@ -1031,17 +1031,17 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertIn('Default "720p"', output)
         self.assertIn("Default false · Toggle audio.", output)
         self.assertNotIn("Audio input: Toggle audio.", output)
-        record.write_text(json.dumps({"name": "exa/search"}))
+        record.write_text(json.dumps({"name": "exa/search"}), encoding="utf-8")
         output = self.invoke("--show", "exa/search").stdout
         self.assertIn("No parameter list", output)
         self.assertNotIn("parameters: \n", output)
 
     def test_suggestions_restore_published_case_without_selecting_a_model(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         data["models"][0]["name"] = "Exa/Search:free"
         data["models"][1]["name"] = "Exa/Search"
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         for mode, query in [("--show", "EXA/SEARCH"), ("--show", "EXA/SERACH"),
                             ("--search", "EXA/SERACH")]:
             result = self.invoke(mode, query)
@@ -1054,10 +1054,10 @@ class CatalogSearchTest(unittest.TestCase):
 
     def test_show_excludes_weak_and_unrelated_suggestions(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         for name, typo in (("exa/answer", "exa/serch"), ("v2ex/search", "exaa/search")):
             data["models"][0]["name"] = name
-            path.write_text(json.dumps(data))
+            path.write_text(json.dumps(data), encoding="utf-8")
             result = self.invoke("--show", typo, "--json")
             self.assertEqual(result.returncode, 2)
             self.assertEqual(result.stdout, "")
@@ -1072,10 +1072,10 @@ class CatalogSearchTest(unittest.TestCase):
                 self.assertNotIn("exa/search", result.stdout)
         self.assertNotIn("Did you mean", self.invoke("--search", "eax/search", "--type", "llm").stderr)
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         for name in ("eax/other", "eaz/search"):
             data["models"][0]["name"] = name
-            path.write_text(json.dumps(data))
+            path.write_text(json.dumps(data), encoding="utf-8")
             for mode in ("--show", "--search"):
                 self.assertNotIn("Did you mean", self.invoke(mode, "eax/search").stderr)
 
@@ -1101,9 +1101,9 @@ class CatalogSearchTest(unittest.TestCase):
 
     def test_typo_suggestions_respect_price_units_and_zero_rates(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         data["models"][1]["price"] = {"usd_per_call": 0}
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         for unit in ("input", "call"):
             result = self.invoke("--search", "exa/serch", "--price-sort", unit, "--json")
             self.assertIn("Did you mean exa/search?", result.stderr)
@@ -1111,17 +1111,17 @@ class CatalogSearchTest(unittest.TestCase):
             self.assertEqual(json.loads(result.stdout)["models"], [])
 
         data["models"][0].update(name="exa/serrch", price={"usd_per_million_tokens": {"input": 1}})
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         result = self.invoke("--search", "exa/serch", "--price-sort", "call")
         self.assertIn("Did you mean exa/search?", result.stderr)
         self.assertNotIn("exa/serrch", result.stderr)
 
     def test_spoken_id_precedes_incidental_matches(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         data["models"][0].update(name="wechat-mp/account-basic-info", tags=["article", "search"])
         data["models"][1].update(name="wechat-mp/article-search")
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         page = json.loads(self.invoke("--search", "WeChat MP article search", "--json").stdout)
         self.assertEqual([row["name"] for row in page["models"]],
                          ["wechat-mp/article-search", "wechat-mp/account-basic-info"])
@@ -1144,10 +1144,10 @@ class CatalogSearchTest(unittest.TestCase):
 
     def test_typo_suggestions_keep_free_and_type_filters(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         data["models"][0].update(name="demo/chat:free", type="llm")
         data["models"][1].update(name="demo/chat:free-preview", type="llm")
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         for mode in ("--show", "--search"):
             result = self.invoke(mode, "demo/cht:free")
             self.assertIn("Did you mean demo/chat:free?", result.stderr)
@@ -1158,7 +1158,7 @@ class CatalogSearchTest(unittest.TestCase):
 
     def test_quota_tasks_keep_platform_and_ignore_metrics_in_descriptions(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         rows = data["models"]
         rows[0].update(name="douyin/video-comments", vendor="Douyin", price={"free_quota": True})
         rows[1].update(name="douyin/video-metrics", vendor="Douyin", price={"free_quota": True},
@@ -1166,7 +1166,7 @@ class CatalogSearchTest(unittest.TestCase):
         rows.extend([dict(rows[0], vendor="Other", name="other/video-comments", description="Douyin"),
                      dict(rows[0], name="douyin/paid-comments", price={})])
         data["count"] = len(rows)
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         for q in ("抖音免费接口评论", "Douyin free API 视频评论", "抖音 免费 API 评论"):
             result = self.invoke("--search", q)
             self.assertIn("douyin/video-comments", result.stdout)
@@ -1180,7 +1180,7 @@ class CatalogSearchTest(unittest.TestCase):
         rows.extend(dict(rows[0], name="douyin/" + name) for name in
                     ("hot-comment-tokens", "check-allow-comment-with-pic", "video-sub-comment", "item-report-comments"))
         data["count"] = len(rows)
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         for term, names in [("抖音评论", ["video-comments", "paid-comments", "video-sub-comment", "item-report-comments"]),
                             ("抖音评论回复", ["video-sub-comment"]), ("抖音评论热词", ["hot-comment-tokens"])]:
             page = json.loads(self.invoke("--search", term, "--json").stdout)
@@ -1188,11 +1188,11 @@ class CatalogSearchTest(unittest.TestCase):
 
     def test_shared_api_quota_is_separate_from_free_models(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         data["models"][1]["vendor"] = "Douyin"
         data["models"][1]["price"]["free_quota"] = True
         data["models"][0]["price"]["free_quota"] = "false"
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         for query in ("exa free APIs", "抖音 免费 API", "免费API抖音", "抖音免费API", "抖音免费接口", "免费额度抖音",
                       "Free quota APIs", "free API quota", "free quota", "Douyin free API allowance", "免费额度API", "免费配额", "免费 API 额度", "抖音免费配额API",
                       "free APIs", "free data APIs", "free search API", "免费搜索接口", "免费 搜索 API", "免费数据接口", "免费 API", "免费接口", "free api exa", "免费API exa/search",
@@ -1204,21 +1204,21 @@ class CatalogSearchTest(unittest.TestCase):
         for vendor, term in (("Bing Maps", "必应地图免费接口"), ("App Store", "免费额度苹果商店"),
                              ("Toutiao", "今日头条免费API")):
             data["models"][1]["vendor"] = vendor
-            path.write_text(json.dumps(data))
+            path.write_text(json.dumps(data), encoding="utf-8")
             self.assertIn("exa/search", self.invoke("--search", term).stdout, term)
         data["models"][1]["vendor"] = "Douyin"
         data["models"][0].update(price={"free_quota": True}, description="mentions Douyin")
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         self.assertNotIn("demo/tool", self.invoke("--search", "Douyin free API").stdout)
         self.assertIn("separate limits", self.invoke("--search", "free api", "--free-only").stderr)
         self.assertIn("0 of 2", self.invoke("--search", "free api", "--type", "llm").stdout)
 
     def test_capabilities_require_all_tags(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         data["models"][0].update(type="llm", tags=["vision"], description="reasoning function_calling")
         data["models"][1].update(name="demo/chat:free", type="llm", tags=["vision", "reasoning", "function_calling"])
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         for query in ("推理 视觉", "免费推理", "工具调用", "视觉模型 函数调用",
                       "tool calling", "function calling", "free reasoning models", "free vision models", "vision models tool calling"):
             result = self.invoke("--search", query)
@@ -1228,10 +1228,10 @@ class CatalogSearchTest(unittest.TestCase):
 
     def test_planned_models_are_discoverable_but_not_capability_matches(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         data["models"][0].update(type="llm", tags=["vision"], status="coming_soon")
         data["models"][1].update(type="llm", tags=["vision", "coming-soon"])
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         for query in ("视觉", "vision models"):
             self.assertIn("0 of 2", self.invoke("--search", query).stdout)
         for name in ("demo/tool", "exa/search"):
@@ -1242,10 +1242,10 @@ class CatalogSearchTest(unittest.TestCase):
 
     def test_free_suffix_excludes_paid_lookalikes(self):
         path = self.script.parents[2] / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         data["models"][0].update(name="demo/chat:free-preview", description="Free models :free 免费模型")
         data["models"][1].update(name="demo/chat:free", type="llm")
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         for query in ("免费模型", "免费", "免费模型 demo", "free models", ":free",
                       "demo/chat:free", "免费聊天", "免费对话模型", "免费 聊天", "free chat", "demo free models",
                       "free llm", "Free LLMs", "免费大模型", "免费 大模型", "免费语言模型", "免费LLM", "demo free LLMs", "free chat models", "free language model"):
@@ -1301,12 +1301,12 @@ class CatalogSearchTest(unittest.TestCase):
     def test_mcp_tool_names_match_forward_only(self):
         root = self.script.parents[2]
         path = root / "catalog/index.json"
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         name = "demo/v1.2/chat-test:free"
         tool = "sandbase_demo_v1_2_chat_test_free"
         data["models"][0]["name"] = name
-        path.write_text(json.dumps(data))
-        (root / "missing.json").write_text(json.dumps({"name": name}))
+        path.write_text(json.dumps(data), encoding="utf-8")
+        (root / "missing.json").write_text(json.dumps({"name": name}), encoding="utf-8")
         printed = self.invoke("--show", name, "--tool-name", "--free-only")
         self.assertEqual(printed.stdout, tool + "\n")
         self.assertEqual(printed.stderr, "")
@@ -1318,7 +1318,7 @@ class CatalogSearchTest(unittest.TestCase):
             result = self.invoke("--show", value, "--json", "--free-only")
             self.assertEqual(json.loads(result.stdout)["name"], name)
         data["models"][1]["name"] = "demo/v1_2/chat_test_free"
-        path.write_text(json.dumps(data))
+        path.write_text(json.dumps(data), encoding="utf-8")
         rows = self.invoke("--search", tool).stdout
         for row in data["models"]:
             self.assertIn(row["name"], rows)
@@ -1341,7 +1341,7 @@ class CatalogSearchTest(unittest.TestCase):
     def test_tool_lookup_and_machine_readable_record(self):
         record = {"name": "exa/search", "input_schema": {"required": ["query"]},
                   "pricing": {"currency": "USD"}, "description": "搜索"}
-        (self.script.parents[2] / "missing.json").write_text(json.dumps(record))
+        (self.script.parents[2] / "missing.json").write_text(json.dumps(record), encoding="utf-8")
         for name in ("exa/search", " sandbase_exa_search ",
                      "https://sandbaseai.github.io/cli/?model=exa%2Fsearch#inspect",
                      "https://sandbaseai.github.io/cli/zh/api-quota/?model=exa%2Fsearch",

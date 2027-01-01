@@ -789,6 +789,9 @@ class SingleValue(argparse.Action):
 
 
 def main():
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser(
         allow_abbrev=False, exit_on_error=False,
         description="Search the local catalog or inspect a single model without signing in.",

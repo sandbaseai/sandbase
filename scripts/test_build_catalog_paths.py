@@ -227,7 +227,7 @@ class ModelPathTests(unittest.TestCase):
             cwd=ROOT,
             capture_output=True,
             text=True,
-            check=False,
+            check=False, encoding="utf-8",
         )
         self.assertEqual(result.returncode, 0, result.stderr)
         details = json.loads(result.stdout.split("\nparameters:", 1)[0])
@@ -239,7 +239,7 @@ class RequiredInputsTest(unittest.TestCase):
         from build_catalog import TRAVEL_SEARCHES, sample_body, snippets_run, travel_date
 
         for name in TRAVEL_SEARCHES:
-            rec = json.loads((ROOT / "catalog/models" / (name + ".json")).read_text())
+            rec = json.loads((ROOT / "catalog/models" / (name + ".json")).read_text(encoding="utf-8"))
             body = {"model": name, **sample_body(rec)}
             if name in {"google-flights/search", "naver/flights"}:
                 self.assertEqual(body["type"], "2")
@@ -258,7 +258,7 @@ class RequiredInputsTest(unittest.TestCase):
         coords = {"latitude": "52.52", "longitude": "13.41"}
         for endpoint, field, value in (("forecast", "current", "temperature_2m,wind_speed_10m"),
                                        ("air-quality", "hourly", "pm10,pm2_5")):
-            rec = json.loads((ROOT / "catalog/models/open-meteo" / f"{endpoint}.json").read_text())
+            rec = json.loads((ROOT / "catalog/models/open-meteo" / f"{endpoint}.json").read_text(encoding="utf-8"))
             self.assertEqual(sample_body(rec)[field], value)
             for invalid in ({field: value}, {**coords, field: value, "unknown": 1}, {**coords, field: []}):
                 with patch("build_catalog.documented_body", return_value=invalid):
@@ -301,7 +301,7 @@ class RequiredInputsTest(unittest.TestCase):
         from build_catalog import sample_body, required_summary
         for name, expected in [("channel3/search", {"query": "running shoes"}),
                                ("google-maps/reviews", {"place_id": "<place_id>"})]:
-            rec = json.loads((ROOT / "catalog/models" / (name + ".json")).read_text())
+            rec = json.loads((ROOT / "catalog/models" / (name + ".json")).read_text(encoding="utf-8"))
             self.assertEqual(sample_body(rec), expected)
             summary = required_summary(rec)
             self.assertNotIn("required_inputs", summary)
@@ -322,7 +322,7 @@ class RequiredInputsTest(unittest.TestCase):
         self.assertEqual(rec["examples"][0]["input"]["url"], archive)
         rec["input_schema"]["properties"]["url"]["example"] = "https://example.org/other"
         self.assertEqual(sample_body(rec)["url"], archive)
-        exa = json.loads((ROOT / "catalog/models/exa/contents.json").read_text())
+        exa = json.loads((ROOT / "catalog/models/exa/contents.json").read_text(encoding="utf-8"))
         self.assertEqual(sample_body(exa)["ids"], exa["input_schema"]["properties"]["ids"]["example"])
         self.assertTrue(sample_body(exa)["text"])
 
@@ -412,12 +412,12 @@ class RequiredInputsTest(unittest.TestCase):
                 for child in value:
                     check(child, field["items"], path + "[]")
 
-        for row in json.loads((ROOT / "catalog/index.json").read_text())["models"]:
+        for row in json.loads((ROOT / "catalog/index.json").read_text(encoding="utf-8"))["models"]:
             if row["type"] in ("embedding", "llm"):
                 continue
-            record = json.loads((ROOT / row["record"]).read_text())
+            record = json.loads((ROOT / row["record"]).read_text(encoding="utf-8"))
             doc = (ROOT / row["record"].replace("catalog/", "docs/", 1)).with_suffix(".md")
-            section = doc.read_text().split("## Call it\n", 1)[1]
+            section = doc.read_text(encoding="utf-8").split("## Call it\n", 1)[1]
             command = section.split("```bash\n", 1)[1].split("\n```", 1)[0]
             args = shlex.split(command)
             body = json.loads(args[args.index("-d") + 1])
@@ -435,16 +435,16 @@ class RequiredInputsTest(unittest.TestCase):
 
     def test_index_matches_record_requirements(self):
         from build_catalog import input_rules
-        index = json.loads((ROOT / "catalog/index.json").read_text())
+        index = json.loads((ROOT / "catalog/index.json").read_text(encoding="utf-8"))
         for row in index["models"]:
-            record = json.loads((ROOT / row["record"]).read_text())
+            record = json.loads((ROOT / row["record"]).read_text(encoding="utf-8"))
             required = (record.get("input_schema") or {}).get("required") or None
             self.assertEqual(row.get("required_inputs"), required, row["name"])
             rules = input_rules(record.get("input_schema") or {})
             self.assertEqual(row.get("input_rules", []), rules, row["name"])
             if rules:
                 doc = (ROOT / row["record"].replace("catalog/", "docs/", 1)).with_suffix(".md")
-                quickstart = doc.read_text().split("## Call it", 1)[1].split("```bash", 1)[0]
+                quickstart = doc.read_text(encoding="utf-8").split("## Call it", 1)[1].split("```bash", 1)[0]
                 for rule in rules:
                     self.assertIn(rule["en"], quickstart)
                     self.assertTrue(rule["zh"])
@@ -453,9 +453,9 @@ class RequiredInputsTest(unittest.TestCase):
 class AssistantIndexTest(unittest.TestCase):
     def test_exa_search_preview_before_live_examples(self):
         import build_catalog
-        record = json.loads((ROOT / "catalog/models/exa/search.json").read_text())
+        record = json.loads((ROOT / "catalog/models/exa/search.json").read_text(encoding="utf-8"))
         link = "https://sandbaseai.github.io/cli/?model=exa%2Fsearch#preview"
-        for page in (build_catalog.render_md(record, "exa"), (ROOT / "docs/models/exa/search.md").read_text()):
+        for page in (build_catalog.render_md(record, "exa"), (ROOT / "docs/models/exa/search.md").read_text(encoding="utf-8")):
             self.assertLess(page.index(link), page.index("## Call it"))
         self.assertNotIn(link, build_catalog.render_md(dict(record, name="exa/other"), "exa"))
 
@@ -473,15 +473,15 @@ class AssistantIndexTest(unittest.TestCase):
         self.assertEqual(build_catalog.build_record(raw, review)["input_schema"], upstream)
 
     def test_embedding_routes(self):
-        spec = json.loads((ROOT / "openapi/sandbase.openapi.json").read_text())
+        spec = json.loads((ROOT / "openapi/sandbase.openapi.json").read_text(encoding="utf-8"))
         schema = spec["paths"]["/v1/embeddings"]["post"]["requestBody"]["content"]["application/json"]["schema"]
         self.assertEqual(set(schema["required"]), {"model", "input"})
-        index = json.loads((ROOT / "catalog/index.json").read_text())
+        index = json.loads((ROOT / "catalog/index.json").read_text(encoding="utf-8"))
         names = {r["name"] for r in index["models"] if r["type"] == "embedding" and r.get("status") != "coming_soon"}
         self.assertEqual(set(schema["properties"]["model"]["examples"]), names)
         for row in index["models"]:
             if row["name"] in names:
-                record = json.loads((ROOT / row["record"]).read_text())
+                record = json.loads((ROOT / row["record"]).read_text(encoding="utf-8"))
                 self.assertIn("input", row["required_inputs"])
                 self.assertEqual(record["input_schema"]["required"], row["required_inputs"])
                 self.assertIn("input", record["input_schema"]["properties"])
@@ -495,7 +495,7 @@ class AssistantIndexTest(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as directory, patch.object(build_catalog, "OUT", Path(directory)):
             build_catalog.write_llms_txt({"count": 1, "models": [{"vendor": "demo", "type": "llm"}]})
-            guide = (Path(directory) / "llms.txt").read_text()
+            guide = (Path(directory) / "llms.txt").read_text(encoding="utf-8")
             self.assertIn("`record`", guide)
             self.assertIn("POST /v1/embeddings", guide)
             for repo, folder, names in (
@@ -538,7 +538,7 @@ class FreeIndexTest(unittest.TestCase):
         import build_catalog
         from tempfile import TemporaryDirectory
         from unittest.mock import patch
-        index = json.loads((ROOT / "catalog/index.json").read_text())
+        index = json.loads((ROOT / "catalog/index.json").read_text(encoding="utf-8"))
         with TemporaryDirectory() as directory, patch.object(build_catalog, "OUT", Path(directory)):
             output = Path(directory) / "catalog/free.json"
             output.parent.mkdir()
@@ -546,7 +546,7 @@ class FreeIndexTest(unittest.TestCase):
             self.assertEqual(output.read_bytes(), (ROOT / "catalog/free.json").read_bytes())
             index["models"] = [{"name": "a:free-preview"}, {"name": "b", "free_quota": 100}]
             build_catalog.write_free_index(index)
-            self.assertEqual(json.loads(output.read_text())["models"], [])
+            self.assertEqual(json.loads(output.read_text(encoding="utf-8"))["models"], [])
 
 
 class BrowseIndexTest(unittest.TestCase):
@@ -586,7 +586,7 @@ class BrowseIndexTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, patch.object(build_catalog, "OUT", Path(tmp)):
             for count in (2, 3):
                 build_catalog.write_platform_pages({r["name"]: r for r in rows[:count]}, "test")
-                page = (Path(tmp) / "docs/platforms/demo.md").read_text()
+                page = (Path(tmp) / "docs/platforms/demo.md").read_text(encoding="utf-8")
                 self.assertEqual(page.count("**Coming soon**"), 2)
                 self.assertIn(f"{count - 2} available · 2 coming soon", page)
                 if count == 2:
@@ -598,7 +598,7 @@ class BrowseIndexTest(unittest.TestCase):
 
     def test_platform_search_links_match_vendor_counts(self):
         from collections import Counter
-        rows = json.loads((ROOT / "catalog/index.json").read_text())["models"]
+        rows = json.loads((ROOT / "catalog/index.json").read_text(encoding="utf-8"))["models"]
         directory = (ROOT / "docs/platforms/README.md").read_text(encoding="utf-8")
         for vendor, count in Counter(row["vendor"] for row in rows).items():
             query = quote(f'platform:"{vendor}"', safe="")
@@ -609,7 +609,7 @@ class BrowseIndexTest(unittest.TestCase):
         from build_catalog import platform_category
         root = ROOT / "docs/platforms"
         directory = (root / "README.md").read_text(encoding="utf-8")
-        rows = json.loads((ROOT / "catalog/index.json").read_text())["models"]
+        rows = json.loads((ROOT / "catalog/index.json").read_text(encoding="utf-8"))["models"]
         kinds = {row["name"]: row["type"] for row in rows}
         for page in root.glob("*.md"):
             content = page.read_text(encoding="utf-8")
@@ -632,14 +632,14 @@ class BrowseIndexTest(unittest.TestCase):
     def test_platform_index_reaches_every_model_once(self):
         import shlex
         root = ROOT / "docs/platforms"
-        pages = re.findall(r"\]\(([^/)]+\.md)\)", (root / "README.md").read_text())
+        pages = re.findall(r"\]\(([^/)]+\.md)\)", (root / "README.md").read_text(encoding="utf-8"))
         self.assertEqual(len(pages), len(set(pages)))
         from build_catalog import planned_model
-        index = json.loads((ROOT / "catalog/index.json").read_text())
+        index = json.loads((ROOT / "catalog/index.json").read_text(encoding="utf-8"))
         upcoming = {row["name"] for row in index["models"] if planned_model(row)}
         names = []
         for page in pages:
-            content = (root / page).read_text()
+            content = (root / page).read_text(encoding="utf-8")
             rows = re.findall(r"\[`([^`]+)`\]\(\.\./models/([^)]+)\)", content)
             available = [name for name, _ in rows if name not in upcoming]
             if available:
@@ -726,7 +726,7 @@ class BrowseIndexTest(unittest.TestCase):
                 self.assertIn("/cli/" + prefix + suffix + ")", doc)
             stem = vendors[row.get("vendor") or "Other"]
             self.assertIn(f'<a name="quota-{stem}"></a>', text)
-            self.assertIn(f"free-quota.md#quota-{stem}", (ROOT / f"docs/platforms/{stem}.md").read_text())
+            self.assertIn(f"free-quota.md#quota-{stem}", (ROOT / f"docs/platforms/{stem}.md").read_text(encoding="utf-8"))
             line = next(line for line in text.splitlines() if line.startswith(f"| [`{name}`]"))
             self.assertIn(md_escape(row["display_name"]), line)
             query = quote(row["vendor"] + " free API", safe="")
