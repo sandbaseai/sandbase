@@ -120,7 +120,7 @@ Use the official E2B SDK (`npm install e2b`) with `E2B_API_URL=https://sandbox.s
 
 ## Diagnose an HTTP failure
 
-Check `status` on `SandBaseError`. For support, record the client-side request start time (`requestUtc`) and `requestId` when present. The SDK accepts request IDs of 16–64 hexadecimal characters or hyphens. The optional `retryAfterSeconds` field reports a numeric `Retry-After` header of up to nine digits in seconds. Zero is valid. A date or missing value leaves the field unset.
+Check `status` on `SandBaseError`. For support, record the client-side request start time (`requestUtc`) and `requestId` when present. The SDK accepts request IDs of 16–64 hexadecimal characters or hyphens. The optional `retryAfterSeconds` field reports a numeric `Retry-After` header of up to nine digits in seconds. Zero is valid. For a standard GMT HTTP date, read `retryAtUtc` instead (for example, `2015-10-21T07:28:00Z`). Missing or malformed values leave both fields unset. The SDK does not automatically retry the request.
 
 - **401** — [Check the key source and workspace](https://sandbaseai.github.io/cli/api-key/#http-401). CLI sign-in does not configure SDK credentials.
 - **402** — Check the exact model ID, current pricing and workspace eligibility.

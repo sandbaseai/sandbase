@@ -123,6 +123,10 @@ func TestHTTPDiagnostics(t *testing.T) {
 	}{
 		{"102f487c-e4a3-49d1-8087-eeb508c1cc59", "0", true},
 		{"unexpected response", "-1", false},
+		{"unexpected response", "Wed, 21 Oct 2015 07:28:00 GMT", false},
+		{"unexpected response", "Fri, 31 Feb 2023 07:28:00 GMT", false},
+		{"unexpected response", "Thu, 21 Oct 2015 07:28:00 GMT", false},
+		{"unexpected response", "Wed, 21 Oct 2015 07:28:00 GMT private", false},
 		{"AAAAAAAAAAAAAAAAB", "-1", false},
 		{"1234-AAAAAAAAAAAAAAAAB", "-1", false},
 		{"aaaaaaaaaaaaaaaB", "-1", false},
@@ -149,6 +153,13 @@ func TestHTTPDiagnostics(t *testing.T) {
 		}
 		if failure.Error() != "sandbase: HTTP 503: Service unavailable. Check run history before resubmitting." {
 			t.Fatal("unexpected public message")
+		}
+		wantDate := ""
+		if tc.delay == "Wed, 21 Oct 2015 07:28:00 GMT" {
+			wantDate = "2015-10-21T07:28:00Z"
+		}
+		if failure.RetryAtUTC != wantDate {
+			t.Fatal("unexpected retry date")
 		}
 		if tc.valid {
 			if failure.RequestID != tc.id || failure.RetryAfterSeconds == nil || *failure.RetryAfterSeconds != 0 {

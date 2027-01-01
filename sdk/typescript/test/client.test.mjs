@@ -117,6 +117,10 @@ test("HTTP diagnostics keep raw response text out of logs and never retry", asyn
   for (const [id, delay, valid] of [
     ["102f487c-e4a3-49d1-8087-eeb508c1cc59", "0", true],
     ["unexpected response", "-1", false],
+    ["unexpected response", "Wed, 21 Oct 2015 07:28:00 GMT", false],
+    ["unexpected response", "Fri, 31 Feb 2023 07:28:00 GMT", false],
+    ["unexpected response", "Thu, 21 Oct 2015 07:28:00 GMT", false],
+    ["unexpected response", "Wed, 21 Oct 2015 07:28:00 GMT private", false],
     ["AAAAAAAAAAAAAAAAB", "-1", false],
     ["1234-AAAAAAAAAAAAAAAAB", "-1", false],
     ["aaaaaaaaaaaaaaaB", "-1", false],
@@ -133,6 +137,7 @@ test("HTTP diagnostics keep raw response text out of logs and never retry", asyn
       assert.equal(new Date(e.requestUtc).toISOString(), e.requestUtc.replace("Z", ".000Z"));
       assert.equal(e.requestId, valid ? id : undefined);
       assert.equal(e.retryAfterSeconds, valid ? 0 : undefined);
+      assert.equal(e.retryAtUtc, delay === "Wed, 21 Oct 2015 07:28:00 GMT" ? "2015-10-21T07:28:00Z" : undefined);
       assert.match(e.message, /Service unavailable/);
       assert.doesNotMatch(String(e) + JSON.stringify(e), /private-response|aaaaaaaaaaaaaaaa/);
       return true;
