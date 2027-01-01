@@ -1364,11 +1364,12 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertIn("Ambiguous MCP", result.stderr)
 
     def test_quota_sections_keep_a_single_model(self):
-        base = "https://sandbaseai.github.io/cli/zh/api-quota/?model=exa%2Fsearch&python=py&shell=cmd&client=codex"
+        base = "https://sandbaseai.github.io/cli/zh/api-quota/?model=exa%2Fsearch&python=py&shell=cmd&client=codex&lang=go"
         for section in ("eligibility", "remaining", "exhausted", "examples", "chat"):
             result = self.invoke("--show", base + "#" + section, "--tool-name")
             self.assertEqual(result.stdout.strip(), "sandbase_exa_search", result.stderr)
         for link in (base + "#unknown", base + "&model=demo/tool#remaining",
+                     base + "&lang=js", base.replace("lang=go", "lang=invalid"),
                      base.replace("api-quota/", "") + "#remaining"):
             self.assertEqual(self.invoke("--show", link, "--tool-name").returncode, 2)
 
