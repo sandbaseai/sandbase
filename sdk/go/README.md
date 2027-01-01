@@ -5,12 +5,14 @@ No dependencies beyond the standard library. Go 1.21+.
 In a new project, run `go mod init example.com/my-sandbase-app` first.
 
 ```bash
-go get github.com/sandbaseai/sandbase/sdk/go@v0.2.3
+go get github.com/sandbaseai/sandbase/sdk/go@v0.3.0
 ```
 
 If `go get` times out at `proxy.golang.org`, [use the SDK from a release ZIP](#go-get-timeout).
 
-When upgrading, use keyed `sandbase.Error` literals. v0.2.3 adds `RequestUTC` and `RetryAtUTC`. It also preserves the last run ID when polling fails so you can resume with `Wait`.
+**Upgrading to v0.3.0** — After an agent submission succeeds, errors while waiting for the result now wrap the cause in [`*sandbase.SessionError`](#agents). Replace direct type assertions with `errors.As` and direct context error comparisons with `errors.Is`. Submission errors are unchanged.
+
+When upgrading, use keyed `sandbase.Error` literals. v0.2.3 added `RequestUTC` and `RetryAtUTC`. It also preserves the last run ID when polling fails so you can resume with `Wait`.
 
 Upgrading from v0.1.0? HTTP error messages and JSON now omit the raw body. See [error handling](#diagnose-an-http-failure) for the new fields. A run with status `timeout` now returns an error.
 
@@ -28,20 +30,20 @@ No output and exit code zero mean the checks passed. This does not run the examp
 
 ## Go get timeout
 
-If GitHub is reachable, download the [Go v0.2.3 source ZIP](https://github.com/sandbaseai/sandbase/archive/refs/tags/sdk/go/v0.2.3.zip) and extract it. The archive contains the full repository. With Go 1.21+ installed, you can now test the SDK offline without an API key or changes to your global proxy settings.
+If GitHub is reachable, download the [Go v0.3.0 source ZIP](https://github.com/sandbaseai/sandbase/archive/refs/tags/sdk/go/v0.3.0.zip) and extract it. The archive contains the full repository. With Go 1.21+ installed, you can now test the SDK offline without an API key or changes to your global proxy settings.
 
-Open a terminal in the folder **containing** `sandbase-sdk-go-v0.2.3`. Run these commands in Bash, Zsh or PowerShell to create a separate demo project.
+Open a terminal in the folder **containing** `sandbase-sdk-go-v0.3.0`. Run these commands in Bash, Zsh or PowerShell to create a separate demo project.
 
 ```sh
 mkdir sandbase-demo
 cd sandbase-demo
 go mod init example.com/my-sandbase-app
-go work init . ../sandbase-sdk-go-v0.2.3/sdk/go
+go work init . ../sandbase-sdk-go-v0.3.0/sdk/go
 go list -mod=readonly github.com/sandbaseai/sandbase/sdk/go
 go test github.com/sandbaseai/sandbase/sdk/go
 ```
 
-Expect the package path and an `ok` test result. If Go cannot find the SDK, check that `../sandbase-sdk-go-v0.2.3/sdk/go/go.mod` exists and `go env GOWORK` points to the demo’s `go.work`.
+Expect the package path and an `ok` test result. If Go cannot find the SDK, check that `../sandbase-sdk-go-v0.3.0/sdk/go/go.mod` exists and `go env GOWORK` points to the demo’s `go.work`.
 
 Save a Go example as `main.go` in `sandbase-demo` and run `go build .` to compile without sending a request. Keep the extracted folder in place while using this workspace. The local reference lives in `go.work` only. For a standalone project or CI, use the versioned `go get` command above when module downloads are available.
 
@@ -170,7 +172,7 @@ return nil
 
 **Recover after a timeout.** A canceled wait does not stop the agent. Check the [session status](https://www.sandbase.ai/docs/agents/sessions#status-and-failures) before sending more input. Both `RunAgent` and `Send` submit new work.
 
-**Source build only (not in v0.2.3).** If waiting fails after submission, the error includes the session ID. In the error handler, use a fresh context for a read-only check:
+**Go SDK v0.3.0 and later.** If waiting fails after submission, the error includes the session ID. In the error handler, use a fresh context for a read-only check:
 
 ```go
 var sessionErr *sandbase.SessionError
