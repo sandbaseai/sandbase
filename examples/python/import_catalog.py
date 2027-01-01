@@ -544,7 +544,11 @@ def inspection_query(text, parser=None):
         allowed = {"model", "client", "shell", "python", "lang"}
         estimate = url.path in ("/cli/text-cost/", "/cli/zh/text-cost/")
         inspection = url.path in ("/cli/", "/cli/zh/") and url.fragment == "inspect"
-        if estimate or inspection:
+        free_guide = url.path in ("/cli/free-models/", "/cli/zh/free-models/")
+        if free_guide:
+            if url.fragment not in ("", "http-401", "http-402", "http-429", "http-503", "reply"):
+                return text
+        elif estimate or inspection:
             allowed.update(("input", "output"))
         elif url.path in ("/cli/sdk-offline/", "/cli/zh/sdk-offline/"):
             if url.fragment not in ("", "examples"):
@@ -578,6 +582,8 @@ def inspection_query(text, parser=None):
                 if not re.fullmatch(r"[0-9]{1,9}", count) or not (1 if key == "input" else 0) <= int(count) <= 100000000:
                     return text
         model = fields["model"][0]
+        if free_guide and not model.endswith(":free"):
+            return text
         if url.fragment == "preview" and model != "exa/search":
             return text
     else:

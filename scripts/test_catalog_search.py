@@ -406,6 +406,17 @@ class CatalogSearchTest(unittest.TestCase):
                     self.assertIn("examples/python/estimate_text.py", result.stderr)
                     self.assertNotIn(base, result.stderr)
 
+    def test_free_guide_lookup(self):
+        import runpy
+        lookup = runpy.run_path(str(self.script))["inspection_query"]
+        for locale in ("", "zh/"):
+            link = f"https://sandbaseai.github.io/cli/{locale}free-models/?model=demo%2Fchat%3Afree&lang=go"
+            for section in ("", "#http-401", "#http-402", "#http-429", "#http-503", "#reply"):
+                self.assertEqual(lookup(link + section), "demo/chat:free")
+            for invalid in (link.replace("%3Afree", ""), link.replace("%3Afree", "%3Afree-preview"),
+                            link + "&model=demo/paid", link + "#unknown", link + "&extra=private"):
+                self.assertEqual(lookup(invalid), invalid)
+
     def test_store_urls_preserve_the_free_and_paid_ids(self):
         import runpy
         inspection_query = runpy.run_path(str(self.script))["inspection_query"]
