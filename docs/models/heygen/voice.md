@@ -1,4 +1,4 @@
-# HeyGen Voice API: pricing, parameters and code examples
+# HeyGen Voice API (heygen/voice): pricing, parameters and code examples
 
 `heygen/voice` · audio model · HeyGen · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

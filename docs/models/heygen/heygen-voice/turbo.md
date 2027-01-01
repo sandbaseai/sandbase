@@ -1,4 +1,4 @@
-# HeyGen Voice Turbo API: pricing, parameters and code examples
+# HeyGen Voice Turbo API (heygen/heygen-voice/turbo): pricing, parameters and code examples
 
 `heygen/heygen-voice/turbo` · audio model · HeyGen · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

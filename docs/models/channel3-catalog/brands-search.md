@@ -1,4 +1,4 @@
-# Channel3 Brands Search API: pricing, parameters and code examples
+# Channel3 Brands Search API (channel3-catalog/brands-search): pricing, parameters and code examples
 
 `channel3-catalog/brands-search` · data API · Channel3 · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

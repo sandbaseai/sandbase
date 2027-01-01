@@ -1,4 +1,4 @@
-# TikTok Shop Product Reviews API: pricing, parameters and code examples
+# TikTok Shop Product Reviews API (tiktok-shop/product-reviews): pricing, parameters and code examples
 
 `tiktok-shop/product-reviews` · data API · TikTok Shop · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

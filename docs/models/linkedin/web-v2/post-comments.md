@@ -1,4 +1,4 @@
-# LinkedIn Post Comments API: pricing, parameters and code examples
+# LinkedIn Post Comments API (linkedin/web-v2/post-comments): pricing, parameters and code examples
 
 `linkedin/web-v2/post-comments` · data API · LinkedIn · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

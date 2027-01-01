@@ -282,10 +282,12 @@ def is_upcoming(row):
     return row.get("status") == "coming_soon" or "coming-soon" in (row.get("tags") or [])
 
 
-def catalog_heading(row):
+def catalog_heading(row, distinguish=False):
     title = " ".join((row.get("display_name") or "").casefold().split())
     if not title.endswith(" api"):
         title += " api"
+    if distinguish:
+        title += " (" + row["name"].casefold() + ")"
     return title + (": availability" if is_upcoming(row) else ": pricing, parameters and code examples")
 
 
@@ -1158,7 +1160,7 @@ def main():
         words.pop()
     # Keep the task in "free search API" and its Chinese equivalents.
     phrase = " ".join(words)
-    heading = re.fullmatch(r"(?:# )?(.+ api: (?:availability|pricing, parameters and code examples))", phrase)
+    heading = re.fullmatch(r"(?:# )?(.+ api( \([a-z0-9._:/-]+\))?: (?:availability|pricing, parameters and code examples))", phrase)
     if heading:
         words = []
     elif re.fullmatch(r"exa *(?:search *(?:apis?|接口)|(?:网页|网络|联网)?搜索 *(?:apis?|接口)?)", phrase):
@@ -1292,7 +1294,7 @@ def main():
     index = subset or read_catalog("catalog/index.json", a.remote, ap)
     rows = index["models"]
     if heading:
-        rows = [row for row in rows if catalog_heading(row) == heading[1]]
+        rows = [row for row in rows if catalog_heading(row, bool(heading[2])) == heading[1]]
     platform_tip = ""
     if platform_name:
         names = {row["vendor"] for row in rows}

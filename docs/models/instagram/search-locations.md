@@ -1,4 +1,4 @@
-# Instagram Location Search API: pricing, parameters and code examples
+# Instagram Location Search API (instagram/search-locations): pricing, parameters and code examples
 
 `instagram/search-locations` · data API · Instagram · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

@@ -1,4 +1,4 @@
-# Bluesky User Search API: pricing, parameters and code examples
+# Bluesky User Search API (bluesky/search-users): pricing, parameters and code examples
 
 `bluesky/search-users` · data API · Bluesky · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

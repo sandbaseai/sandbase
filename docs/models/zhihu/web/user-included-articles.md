@@ -1,4 +1,4 @@
-# Zhihu User Included Articles API: pricing, parameters and code examples
+# Zhihu User Included Articles API (zhihu/web/user-included-articles): pricing, parameters and code examples
 
 `zhihu/web/user-included-articles` · data API · Zhihu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

@@ -1,4 +1,4 @@
-# Snapchat Spotlight Video Details API: pricing, parameters and code examples
+# Snapchat Spotlight Video Details API (snapchat/video): pricing, parameters and code examples
 
 `snapchat/video` · data API · Snapchat · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

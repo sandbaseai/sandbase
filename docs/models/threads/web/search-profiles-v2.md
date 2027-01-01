@@ -1,4 +1,4 @@
-# Threads Profile Search API: pricing, parameters and code examples
+# Threads Profile Search API (threads/web/search-profiles-v2): pricing, parameters and code examples
 
 `threads/web/search-profiles-v2` · data API · Threads · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

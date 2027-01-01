@@ -1,4 +1,4 @@
-# TikTok Shop Product Search API: pricing, parameters and code examples
+# TikTok Shop Product Search API (tiktok/shop/search-products): pricing, parameters and code examples
 
 `tiktok/shop/search-products` · data API · TikTok · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

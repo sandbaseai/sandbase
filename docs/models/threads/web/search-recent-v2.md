@@ -1,4 +1,4 @@
-# Threads Recent Content Search API: pricing, parameters and code examples
+# Threads Recent Content Search API (threads/web/search-recent-v2): pricing, parameters and code examples
 
 `threads/web/search-recent-v2` · data API · Threads · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

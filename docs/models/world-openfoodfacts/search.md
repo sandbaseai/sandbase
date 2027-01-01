@@ -1,4 +1,4 @@
-# Open Food Facts Product Search API: pricing, parameters and code examples
+# Open Food Facts Product Search API (world-openfoodfacts/search): pricing, parameters and code examples
 
 `world-openfoodfacts/search` · data API · Open Food Facts · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

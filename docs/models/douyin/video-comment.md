@@ -1,4 +1,4 @@
-# Douyin Video Comments API: pricing, parameters and code examples
+# Douyin Video Comments API (douyin/video-comment): pricing, parameters and code examples
 
 `douyin/video-comment` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

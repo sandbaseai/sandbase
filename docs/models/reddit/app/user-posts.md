@@ -1,4 +1,4 @@
-# Reddit User Posts API: pricing, parameters and code examples
+# Reddit User Posts API (reddit/app/user-posts): pricing, parameters and code examples
 
 `reddit/app/user-posts` · data API · Reddit · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

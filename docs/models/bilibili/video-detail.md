@@ -1,4 +1,4 @@
-# Bilibili Video Details API: pricing, parameters and code examples
+# Bilibili Video Details API (bilibili/video-detail): pricing, parameters and code examples
 
 `bilibili/video-detail` · data API · Bilibili · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

@@ -1,4 +1,4 @@
-# YouTube Video Captions API: pricing, parameters and code examples
+# YouTube Video Captions API (youtube/web-v2/video-captions): pricing, parameters and code examples
 
 `youtube/web-v2/video-captions` · data API · YouTube · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

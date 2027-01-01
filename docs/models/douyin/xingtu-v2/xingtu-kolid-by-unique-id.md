@@ -1,4 +1,4 @@
-# Douyin Xingtu KOL ID by Unique ID API: pricing, parameters and code examples
+# Douyin Xingtu KOL ID by Unique ID API (douyin/xingtu-v2/xingtu-kolid-by-unique-id): pricing, parameters and code examples
 
 `douyin/xingtu-v2/xingtu-kolid-by-unique-id` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

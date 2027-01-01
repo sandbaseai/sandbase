@@ -1,4 +1,4 @@
-# LinkedIn User Profile API: pricing, parameters and code examples
+# LinkedIn User Profile API (linkedin/web-v2/user-profile): pricing, parameters and code examples
 
 `linkedin/web-v2/user-profile` · data API · LinkedIn · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

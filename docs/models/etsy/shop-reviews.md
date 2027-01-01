@@ -1,4 +1,4 @@
-# Etsy Shop Reviews API: pricing, parameters and code examples
+# Etsy Shop Reviews API (etsy/shop-reviews): pricing, parameters and code examples
 
 `etsy/shop-reviews` · data API · Etsy · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

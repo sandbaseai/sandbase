@@ -1,4 +1,4 @@
-# TikTok Trending Hashtags API: pricing, parameters and code examples
+# TikTok Trending Hashtags API (tiktok/trending-hashtags): pricing, parameters and code examples
 
 `tiktok/trending-hashtags` · data API · TikTok · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

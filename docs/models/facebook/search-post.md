@@ -1,4 +1,4 @@
-# Facebook Post Search API: pricing, parameters and code examples
+# Facebook Post Search API (facebook/search-post): pricing, parameters and code examples
 
 `facebook/search-post` · data API · Facebook · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

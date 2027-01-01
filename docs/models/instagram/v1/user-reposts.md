@@ -1,4 +1,4 @@
-# Instagram User Reposts API: pricing, parameters and code examples
+# Instagram User Reposts API (instagram/v1/user-reposts): pricing, parameters and code examples
 
 `instagram/v1/user-reposts` · data API · Instagram · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

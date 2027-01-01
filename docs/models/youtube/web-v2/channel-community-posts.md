@@ -1,4 +1,4 @@
-# YouTube Channel Community Posts API: pricing, parameters and code examples
+# YouTube Channel Community Posts API (youtube/web-v2/channel-community-posts): pricing, parameters and code examples
 
 `youtube/web-v2/channel-community-posts` · data API · YouTube · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
