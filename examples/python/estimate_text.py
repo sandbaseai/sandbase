@@ -68,6 +68,9 @@ def compare(models, prompt, completion, query=""):
     return sorted(rows), excluded
 
 
+TOOL_NAME = re.compile(r"sandbase_[a-z0-9]+(?:_[a-z0-9]+)*")
+
+
 def parse_link(link, supplied_counts=(None, None)):
     """Read a public calculator or inspection link locally. Never request or echo the URL."""
     url = urlsplit(link.strip())
@@ -93,12 +96,12 @@ def parse_link(link, supplied_counts=(None, None)):
             or not re.fullmatch(r"[a-z0-9-]{1,48}", query.get("client", "default"))):
         raise ValueError
     if catalog:
-        # A directory search can have several results. Only accept a single exact ID.
+        # A directory search can have several results. Only accept a single exact ID or tool.
         match = re.fullmatch(r"filters=q=([A-Za-z0-9._:/%-]+)", url.fragment)
         if not match or "model" in query:
             raise ValueError
         name = unquote(match[1], errors="strict")
-        if len(name) > 160 or not re.fullmatch(r"[A-Za-z0-9._-]+/[A-Za-z0-9._:/-]+", name):
+        if len(name) > 160 or not (TOOL_NAME.fullmatch(name) or re.fullmatch(r"[A-Za-z0-9._-]+/[A-Za-z0-9._:/-]+", name)):
             raise ValueError
         query["model"] = name
         if not ({"input", "output"} & query.keys()):
@@ -196,7 +199,7 @@ def main():
         try:
             args.model, args.compare, args.input, args.output, stamp = parse_link(args.model, (args.input, args.output))
         except ValueError:
-            parser.error("Quote the full link. For a catalog link, use one exact model ID. Supply input and output once each, in the link or as --input and --output for a catalog ID.")
+            parser.error("Quote the full link. For a catalog link, use one exact model ID or MCP tool name. Supply input and output once each, in the link or as --input and --output for a catalog ID.")
     counts = (args.model, args.input, args.output)
     if args.list is not None:
         if args.compare is not None or any(value is not None for value in counts):
@@ -252,10 +255,10 @@ def main():
     name = args.model.strip()
     if len(name) > 2 and name[0] + name[-1] in ('``', '""', "''", "“”", "‘’", "「」"):
         name = name[1:-1]
-    if re.fullmatch(r"sandbase_[a-z0-9]+(?:_[a-z0-9]+)*", name):
+    if TOOL_NAME.fullmatch(name):
         name = table.get("tools", {}).get(name)
         if not isinstance(name, str) or name not in table["models"]:
-            parser.error("No unique text price for this MCP tool. Use --list to find the exact model ID.")
+            parser.error("No unique text price for this MCP tool. Search the full catalog with import_catalog.py --search or use --list for text models.")
     model = table["models"].get(name)
     if not model:
         hint = "No supported text price."
