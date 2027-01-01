@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import tempfile
@@ -9,11 +10,32 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 
 
-def snippet(name, language):
+def resolve(name, rows):
+    for row in rows:
+        if row["name"] == name:
+            return row
+    # Keep this standalone under python -I, matching import_catalog.tool_name.
+    if re.fullmatch(r"sandbase_[a-z0-9]+(?:_[a-z0-9]+)*", name):
+        matches = [row for row in rows
+                   if "sandbase_" + re.sub(r"[^a-z0-9]+", "_", row["name"].lower()).rstrip("_") == name]
+        if len(matches) > 1:
+            raise ValueError("Ambiguous MCP tool name. Use the exact catalog ID instead.")
+        if matches:
+            return matches[0]
+        raise ValueError("Unknown MCP tool name. Use import_catalog.py --search to find an exact ID.")
+    raise ValueError("Unknown catalog ID. Use import_catalog.py --search to find an exact ID.")
+
+
+def lookup(name):
     index = json.loads((ROOT / "catalog/index.json").read_text(encoding="utf-8"))
-    record = next((row["record"] for row in index["models"] if row["name"] == name), None)
-    if not record:
-        raise ValueError("Unknown catalog ID. Use import_catalog.py --search to find an exact ID.")
+    return resolve(name, index["models"])
+
+
+def snippet(name, language):
+    return read_example(lookup(name)["record"], language)
+
+
+def read_example(record, language):
     relative = Path(record).relative_to("catalog/models").with_suffix(".md")
     base = (ROOT / "docs/models").resolve()
     path = (base / relative).resolve()
@@ -47,17 +69,18 @@ def check(code, language):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("model", nargs="?", default="exa/search", help="exact catalog ID (default: exa/search)")
+    parser.add_argument("model", nargs="?", default="exa/search", help="exact catalog ID or MCP tool name (default: exa/search)")
     parser.add_argument("--language", choices=("python", "js", "go"), default="python",
                         help="Python syntax (default), JavaScript syntax with Node.js, or Go vet")
     args = parser.parse_args()
     try:
-        check(snippet(args.model, args.language), args.language)
+        row = lookup(args.model)
+        check(read_example(row["record"], args.language), args.language)
     except FileNotFoundError as error:
         parser.error(f"Missing {error.filename}. Check the extracted repository and language tools.")
     except (ValueError, OSError, SyntaxError, subprocess.CalledProcessError) as error:
         parser.error(str(error))
-    print(f"OK · {args.model} · {args.language} · static check only")
+    print(f"OK · {row['name']} · {args.language} · static check only")
 
 
 if __name__ == "__main__":
