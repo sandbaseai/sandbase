@@ -813,6 +813,7 @@ class BrowseIndexTest(unittest.TestCase):
             prices = json.loads((ROOT / "catalog/text-prices.json").read_text(encoding="utf-8"))
             build_catalog.write_browse_index(index, stems, prices["models"])
             estimates = []
+            rows = {row["name"]: row for row in index["models"]}
             docs = Path(directory) / "docs"
             summary = (docs / "INDEX.md").read_text(encoding="utf-8")
             navigation = summary.split("\n## ", 1)[0]
@@ -868,6 +869,14 @@ class BrowseIndexTest(unittest.TestCase):
                 for sibling in re.findall(r"\]\(([^/)]+\.md)\)", text):
                     self.assertTrue((page.parent / sibling).is_file(), sibling)
                 for line in text.splitlines():
+                    if line.startswith("| [`"):
+                        name = line.split("`")[1]
+                        row = rows[name]
+                        query = "?model=" + quote(name, safe="")
+                        self.assertEqual(f"](https://sandbaseai.github.io/cli/{query}#inspect)" in line,
+                                         not build_catalog.planned_model(row), name)
+                        self.assertEqual(f"[Free quota](https://sandbaseai.github.io/cli/api-quota/{query})" in line,
+                                         bool(row["price"].get("free_quota")), name)
                     match = re.search(r"\[Estimate\]\(([^)]+)\)", line)
                     if match:
                         link = urlsplit(match[1])
