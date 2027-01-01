@@ -34,10 +34,12 @@
 | **在平台上使用** | [快速入门 · 网页操作](https://www.sandbase.ai/docs/zh-CN/getting-started/quickstart#use-on-website)，浏览模型或 API，填写输入并查看结果 |
 | **通过 API 使用** | [快速入门 · API 调用](https://www.sandbase.ai/docs/zh-CN/getting-started/quickstart#call-api)，创建 Key，再选择 [Python SDK](sdk/python/README.md)、[TypeScript SDK](sdk/typescript/README.md) 或 [Go SDK](sdk/go/) |
 | **通过 Agent 使用** | [快速入门 · AI 工具接入](https://www.sandbase.ai/docs/zh-CN/getting-started/quickstart#use-in-ai-tool)和 [CLI / MCP](https://github.com/sandbaseai/cli) |
-| **客户端安装与排错** | [全部客户端接入方式](https://sandbaseai.github.io/cli/zh/guides/) · [Codex](https://sandbaseai.github.io/cli/zh/guides/codex/) · [Claude Code](https://sandbaseai.github.io/cli/zh/guides/claude-code/) · [Cursor](https://sandbaseai.github.io/cli/zh/guides/cursor/) · [Gemini CLI](https://sandbaseai.github.io/cli/zh/guides/gemini-cli/) · [MiniMax Code](https://sandbaseai.github.io/cli/zh/guides/minimax-code/) · [OpenClaw](https://sandbaseai.github.io/cli/zh/guides/openclaw/) · [Hermes](https://sandbaseai.github.io/cli/zh/guides/hermes/) · [排查密钥错误与 HTTP 401](https://sandbaseai.github.io/cli/zh/api-key/) |
+| **连接客户端** | [全部客户端接入方式](https://sandbaseai.github.io/cli/zh/guides/) · [Codex](https://sandbaseai.github.io/cli/zh/guides/codex/) · [Claude Code](https://sandbaseai.github.io/cli/zh/guides/claude-code/) · [Cursor](https://sandbaseai.github.io/cli/zh/guides/cursor/) · [Gemini CLI](https://sandbaseai.github.io/cli/zh/guides/gemini-cli/) · [MiniMax Code](https://sandbaseai.github.io/cli/zh/guides/minimax-code/) · [OpenClaw](https://sandbaseai.github.io/cli/zh/guides/openclaw/) · [Hermes](https://sandbaseai.github.io/cli/zh/guides/hermes/) |
 | **CLI 安装失败** | [GitHub 下载超时、npm E404 或权限不足时的安装方法（macOS 和 Linux）](https://sandbaseai.github.io/cli/zh/#resume) · [Windows PowerShell 安装与权限排障](https://sandbaseai.github.io/cli/zh/windows/) |
-| **无需密钥，离线测试 SDK** | [Python · JavaScript · Go](https://sandbaseai.github.io/cli/zh/sdk-offline/) |
-| **排查 HTTP 错误（英文）** | [Python](sdk/python/README.md#diagnose-an-http-failure) · [TypeScript](sdk/typescript/README.md#diagnose-an-http-failure) · [Go](sdk/go/#diagnose-an-http-failure) |
+| **无需密钥，离线测试 SDK** | [Python](https://sandbaseai.github.io/cli/zh/sdk-offline/#python) · [JavaScript](https://sandbaseai.github.io/cli/zh/sdk-offline/?lang=js#js) · [Go](https://sandbaseai.github.io/cli/zh/sdk-offline/?lang=go#go) |
+| **密钥与额度** | [401 密钥错误](https://sandbaseai.github.io/cli/zh/api-key/#http-401) · [402 免费模型请求失败](https://sandbaseai.github.io/cli/zh/free-models/#http-402) · [查询 API 剩余次数和重置时间](https://sandbaseai.github.io/cli/zh/api-quota/#remaining) |
+| **免费聊天请求重试** | [429 请求限流](https://sandbaseai.github.io/cli/zh/free-models/#http-429) · [503 服务暂不可用](https://sandbaseai.github.io/cli/zh/free-models/#http-503) |
+| **排查 SDK 错误（英文）** | [Python](sdk/python/README.md#diagnose-an-http-failure) · [TypeScript](sdk/typescript/README.md#diagnose-an-http-failure) · [Go](sdk/go/#diagnose-an-http-failure) |
 
 这个仓库提供 SDK、示例和每日更新的 API 目录。安装与连接 AI 客户端请使用 CLI 仓库；工作流可参考 [Skills](https://www.sandbase.ai/skills)，网页实用工具见 [Tools](https://www.sandbase.ai/tools)。请先查看当前输入 Schema、价格和免费额度；执行示例可能使用账户余额。
 
