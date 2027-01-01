@@ -512,6 +512,12 @@ def search_text(value):
 def inspection_query(text, parser=None):
     """Extract only a catalog ID. Never execute a command or follow a pasted URL."""
     value = join_command_lines(text.strip())
+    link = re.fullmatch(r"\[(`?)([A-Za-z0-9._:/-]{1,160})\1\]\((?:\.\./|docs/)?models/([^()\s]+)\.md\)", value)
+    if link:
+        label, path = link.group(2, 3)
+        if valid_model_id(label) and path == label.replace(":", "~3A"):
+            return label
+        return value
     # IDs copied from Markdown, JSON snippets or localized prose.
     if len(value) > 2 and value[0] + value[-1] in ('``', '""', "''", "“”", "‘’", "「」"):
         inner = value[1:-1]
