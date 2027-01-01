@@ -204,7 +204,7 @@ class TextPrices(unittest.TestCase):
         expected = subprocess.check_output(command + [name, "--input", "1000", "--output", "0"], text=True, encoding="utf-8")
         for locale in ("", "zh/"):
             url = ("https://sandbaseai.github.io/cli/" + locale + "?model=" + quote(name, safe="")
-                   + "&input=1000&output=0&python=py&shell=cmd&client=codex#inspect")
+                   + "&input=1000&output=0&python=py&shell=cmd&client=codex&lang=go#inspect")
             self.assertEqual(subprocess.check_output(command + [url], text=True, encoding="utf-8"), expected)
             for bad in (url.replace("#inspect", "#preview"), url.replace("&output=0", ""),
                         url.replace("&input=1000", "&input=0"), url.replace("&shell=cmd", "&input=5"),
@@ -222,7 +222,7 @@ class TextPrices(unittest.TestCase):
             url = base + locale + "text-cost/?input=10&output=0"
             for suffix, options in [
                 ("&model=" + name + "#filter=" + name.split("/")[0].upper(), [name]),
-                ("&model=" + name + "&python=py&shell=cmd&client=cursor", [name]),
+                ("&model=" + name + "&python=py&shell=cmd&client=cursor&lang=js", [name]),
                 ("&python=py&client=claude-code#compare", ["--compare"]),
                 ("&model=" + name, [name]), ("#compare", ["--compare"]),
                 ("&model=" + name + "#compare&filter=" + name.replace("/", "%2F"), ["--compare", name])]:
@@ -232,7 +232,8 @@ class TextPrices(unittest.TestCase):
         old = subprocess.run(command + [url + "#compare&catalog=2020-01-01T00%3A00%3A00Z"], capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(old.returncode, 0)
         self.assertIn("Snapshot changed", old.stderr)
-        for bad in [url + "&shell=bash#compare", url + "&python=py&python=py#compare",
+        for bad in [url + "&lang=go&lang=js#compare", url + "&lang=invalid#compare",
+                    url + "&shell=bash#compare", url + "&python=py&python=py#compare",
                     url + "&client=bad%2Fid#compare", url + "&model=" + name + "#filter=unrelated-private", url + "&input=20#compare", url + "&model=private%E7%BD", url + "&model=private%2",
                     url.replace("&output=0", "") + "#compare", url.replace("10", "1e2") + "#compare", url + "&key=secret#compare", url + "#compare&filter=a&filter=b", url + "#compare&filter=", url + "#compare&fitler=free",
                     url.replace("github.io", "example.org") + "#compare", url + "#compare&filter=%0Asecret",

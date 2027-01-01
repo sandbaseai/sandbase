@@ -545,7 +545,7 @@ def inspection_query(text, parser=None):
         estimate = url.path in ("/cli/text-cost/", "/cli/zh/text-cost/")
         inspection = url.path in ("/cli/", "/cli/zh/") and url.fragment == "inspect"
         if estimate or inspection:
-            allowed.update(("input", "output"))
+            allowed.update(("input", "output", "lang"))
         elif url.path in ("/cli/sdk-offline/", "/cli/zh/sdk-offline/"):
             if url.fragment not in ("", "examples"):
                 return text
