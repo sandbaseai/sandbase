@@ -63,6 +63,7 @@ class SandBaseError(RuntimeError):
         self.retry_at_utc = retry_at_utc
         self.status = status
         self.body = body
+        self.session_id: str | None = None
         self.run_id: str | None = None
         self.run_status: str | None = None
 
@@ -273,6 +274,17 @@ class SandBase:
         return self.request("GET", f"/v1/agents/sessions/{session_id}/turns").get("data", [])  # newest first
 
     def _finish_turn(self, session_id: str, previous_turns: list[dict], timeout: float) -> dict:
+        try:
+            return self._poll_turn(session_id, previous_turns, timeout)
+        except SandBaseError as exc:
+            exc.session_id = session_id
+            raise
+        except (OSError, http.client.HTTPException, ValueError) as cause:
+            error = SandBaseError("Agent polling interrupted. Check the session before sending more input.")
+            error.session_id = session_id
+            raise error from cause
+
+    def _poll_turn(self, session_id: str, previous_turns: list[dict], timeout: float) -> dict:
         deadline = time.monotonic() + timeout
         interval = 2.0
         while True:
