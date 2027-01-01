@@ -1173,6 +1173,15 @@ def main():
             words[i] = platform
         quota_api = True
         break
+    # Video transcripts are distinct from audio models and non-video transcripts.
+    video_task = re.fullmatch(r"(?:(抖音|douyin|快手|kuaishou|小红书|xiaohongshu|哔哩哔哩|b站|bilibili|油管|youtube|tiktok|vimeo) *)?(视频转文字|视频转写|视频字幕|视频提取字幕|提取视频字幕|提取字幕|字幕|video to text|extract (?:video )?subtitles|video subtitles?|video captions?|video transcripts?)(?: *(?:apis?|接口))?", phrase)
+    if video_task and (not video_task[1] or not (platform_name or vendor_slug)):
+        if video_task[1]:
+            prefix = video_task[1]
+            platform_name = "xiaohongshu" if prefix == "小红书" else PLATFORMS.get(prefix, prefix)
+        words = []
+    else:
+        video_task = None
     # Platform links prefill the vendor. Accept the same task with or without a space.
     if not quota_api and not platform_name and not vendor_slug:
         compact = "".join(words)
@@ -1280,7 +1289,7 @@ def main():
         rows = [row for row in rows if not is_upcoming(row) and capabilities.issubset(row["tags"])]
     if free_llm:
         required_types.add("llm")
-    if quota_api or api_tasks:
+    if quota_api or api_tasks or video_task:
         required_types.add("api")
     task_types = required_types.copy()
     if a.type == "multimodal":
@@ -1301,6 +1310,10 @@ def main():
         rows = [row for row in rows if not is_upcoming(row)
                 and (row.get("price") or {}).get("free_quota") is True]
         print("Shared data API allowance in this snapshot. Check sandbase balance before use. Extra calls may be billed.", file=sys.stderr)
+    if video_task:
+        rows = [r for r in rows if not r["name"].endswith("-result")
+                and re.search(r"video (?:transcript|caption|subtitle)", (r["name"].split("/")[-1] + " " +
+                              r.get("display_name", "")).casefold().replace("-", " "))]
     if api_tasks:
         # Descriptions can mention comments or followers as metrics on unrelated endpoints.
         def matches_task(row):

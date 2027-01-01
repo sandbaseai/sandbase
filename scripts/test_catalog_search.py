@@ -1201,6 +1201,22 @@ class CatalogSearchTest(unittest.TestCase):
         wrong_type = self.invoke("--search", "demo/cht:free", "--type", "video")
         self.assertNotIn("Did you mean", wrong_type.stderr)
 
+    def test_video_transcripts(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        rows = [dict(data["models"][0], name=name, vendor=vendor, display_name=title, description="Video transcript")
+                for name, vendor, title in [("douyin/transcript", "Douyin", "Douyin Video Transcripts"),
+                                            ("youtube/video-captions", "YouTube", "Video Captions"),
+                                            ("youtube/video-captions-result", "YouTube", "Video Captions Job Result"),
+                                            ("other/events-transcript", "Other", "Earnings call")]]
+        data.update(models=rows, count=len(rows))
+        path.write_text(json.dumps(data), encoding="utf-8")
+        for term, expected in [("抖音视频转文字", [0]), ("YouTube字幕", [1]), ("视频提取字幕", [0, 1]),
+                               ("video to text", [0, 1]), ('platform:"YouTube" 字幕', [1])]:
+            result = self.invoke("--search", term, "--json")
+            self.assertEqual([r["name"] for r in json.loads(result.stdout)["models"]],
+                             [rows[i]["name"] for i in expected], term)
+
     def test_quota_tasks_keep_platform_and_ignore_metrics_in_descriptions(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text(encoding="utf-8"))
