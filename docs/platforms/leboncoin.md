@@ -2,10 +2,10 @@
 
 Call 2 Leboncoin endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`leboncoin/listing`](../models/leboncoin/listing.md) | Checking one listing found with search or pasted as a leboncoin.fr/ad/ URL: is it still online, and its price, description, photos and… | variable (reference: $0.004) |
-| [`leboncoin/search`](../models/leboncoin/search.md) | Finding second-hand goods, used cars, homes to buy or rent, commercial premises or businesses for sale in France, comparing asking prices,… | variable (reference: $0.004) |
+| [`leboncoin/listing`](../models/leboncoin/listing.md) | Checking one listing found with search or pasted as a leboncoin.fr/ad/ URL: is it still online, and its price, description, photos and… | [variable (reference: $0.004)](https://sandbaseai.github.io/cli/?model=leboncoin%2Flisting#inspect) |
+| [`leboncoin/search`](../models/leboncoin/search.md) | Finding second-hand goods, used cars, homes to buy or rent, commercial premises or businesses for sale in France, comparing asking prices,… | [variable (reference: $0.004)](https://sandbaseai.github.io/cli/?model=leboncoin%2Fsearch#inspect) |
 
 ## Quick start
 

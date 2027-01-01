@@ -2,13 +2,13 @@
 
 Call 5 Resemble AI models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`resemble-ai/chatterbox-hd/speech-to-speech`](../models/resemble-ai/chatterbox-hd/speech-to-speech.md) | Chatterbox HD Speech to Speech by Resemble AI converts a speech recording into one of nine preset voices or a voice from a sample, with… | variable (reference: $0.02) |
-| [`resemble-ai/chatterbox-hd/text-to-speech`](../models/resemble-ai/chatterbox-hd/text-to-speech.md) | Chatterbox HD by Resemble AI generates expressive speech from text with nine preset voices or zero-shot voice cloning, an emotion… | $0.00296 per run in this example (actual price may vary) |
-| [`resemble-ai/chatterbox/speech-to-speech`](../models/resemble-ai/chatterbox/speech-to-speech.md) | Chatterbox Speech to Speech by Resemble AI converts a speech recording into another voice while keeping the words and timing, using a… | variable (reference: $0.015) |
-| [`resemble-ai/chatterbox/text-to-speech`](../models/resemble-ai/chatterbox/text-to-speech.md) | Chatterbox by Resemble AI turns English text into expressive speech, with emotive tags such as <laugh> and <sigh>, an exaggeration… | $0.001525 per run in this example (actual price may vary) |
-| [`resemble-ai/chatterbox/text-to-speech/multilingual`](../models/resemble-ai/chatterbox/text-to-speech/multilingual.md) | Chatterbox Multilingual by Resemble AI speaks short text in 23 languages with a default voice per language or a cloned voice from a… | $0.002125 per run in this example (actual price may vary) |
+| [`resemble-ai/chatterbox-hd/speech-to-speech`](../models/resemble-ai/chatterbox-hd/speech-to-speech.md) | Chatterbox HD Speech to Speech by Resemble AI converts a speech recording into one of nine preset voices or a voice from a sample, with… | [variable (reference: $0.02)](https://sandbaseai.github.io/cli/?model=resemble-ai%2Fchatterbox-hd%2Fspeech-to-speech#inspect) |
+| [`resemble-ai/chatterbox-hd/text-to-speech`](../models/resemble-ai/chatterbox-hd/text-to-speech.md) | Chatterbox HD by Resemble AI generates expressive speech from text with nine preset voices or zero-shot voice cloning, an emotion… | [$0.00296 per run in this example (actual price may vary)](https://sandbaseai.github.io/cli/?model=resemble-ai%2Fchatterbox-hd%2Ftext-to-speech#inspect) |
+| [`resemble-ai/chatterbox/speech-to-speech`](../models/resemble-ai/chatterbox/speech-to-speech.md) | Chatterbox Speech to Speech by Resemble AI converts a speech recording into another voice while keeping the words and timing, using a… | [variable (reference: $0.015)](https://sandbaseai.github.io/cli/?model=resemble-ai%2Fchatterbox%2Fspeech-to-speech#inspect) |
+| [`resemble-ai/chatterbox/text-to-speech`](../models/resemble-ai/chatterbox/text-to-speech.md) | Chatterbox by Resemble AI turns English text into expressive speech, with emotive tags such as <laugh> and <sigh>, an exaggeration… | [$0.001525 per run in this example (actual price may vary)](https://sandbaseai.github.io/cli/?model=resemble-ai%2Fchatterbox%2Ftext-to-speech#inspect) |
+| [`resemble-ai/chatterbox/text-to-speech/multilingual`](../models/resemble-ai/chatterbox/text-to-speech/multilingual.md) | Chatterbox Multilingual by Resemble AI speaks short text in 23 languages with a default voice per language or a cloned voice from a… | [$0.002125 per run in this example (actual price may vary)](https://sandbaseai.github.io/cli/?model=resemble-ai%2Fchatterbox%2Ftext-to-speech%2Fmultilingual#inspect) |
 
 ## Quick start
 

@@ -2,15 +2,15 @@
 
 Call 7 Sam's Club endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`sams-club/product`](../models/sams-club/product.md) | Fetch a SamsClub.com product by URL and get title, member price, stock, brand, model, UPC, rating, description, and images in one… | variable (reference: $0.00319) |
-| [`sams-club/search`](../models/sams-club/search.md) | Search SamsClub.com by keyword with optional sort, price-range, and page filters and get title, member price, stock, and rating for each… | variable (reference: $0.00319) |
-| [`samsclub/browse`](../models/samsclub/browse.md) | Walk a category (id from a product's `category_path` URL, a breadcrumb or a `/browse/` link) page by page. | variable (reference: $0.01) |
-| [`samsclub/club`](../models/samsclub/club.md) | Details and hours of one club by its number (the `club_id` in `product.location` or a `/club/<id>` URL). | variable (reference: $0.01) |
-| [`samsclub/reviews`](../models/samsclub/reviews.md) | Read what members say about an item; page through with `page`. | variable (reference: $0.01) |
-| [`samsclub/search`](../models/samsclub/search.md) | Find Sam's Club products by keyword and pick a `us_item_id` for `product` or `reviews`. | variable (reference: $0.01) |
-| [`samsclub/suggest`](../models/samsclub/suggest.md) | Expand a short term into the site's own search phrases, or jump straight to a product URL for `product`. | variable (reference: $0.01) |
+| [`sams-club/product`](../models/sams-club/product.md) | Fetch a SamsClub.com product by URL and get title, member price, stock, brand, model, UPC, rating, description, and images in one… | [variable (reference: $0.00319)](https://sandbaseai.github.io/cli/?model=sams-club%2Fproduct#inspect) |
+| [`sams-club/search`](../models/sams-club/search.md) | Search SamsClub.com by keyword with optional sort, price-range, and page filters and get title, member price, stock, and rating for each… | [variable (reference: $0.00319)](https://sandbaseai.github.io/cli/?model=sams-club%2Fsearch#inspect) |
+| [`samsclub/browse`](../models/samsclub/browse.md) | Walk a category (id from a product's `category_path` URL, a breadcrumb or a `/browse/` link) page by page. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=samsclub%2Fbrowse#inspect) |
+| [`samsclub/club`](../models/samsclub/club.md) | Details and hours of one club by its number (the `club_id` in `product.location` or a `/club/<id>` URL). | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=samsclub%2Fclub#inspect) |
+| [`samsclub/reviews`](../models/samsclub/reviews.md) | Read what members say about an item; page through with `page`. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=samsclub%2Freviews#inspect) |
+| [`samsclub/search`](../models/samsclub/search.md) | Find Sam's Club products by keyword and pick a `us_item_id` for `product` or `reviews`. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=samsclub%2Fsearch#inspect) |
+| [`samsclub/suggest`](../models/samsclub/suggest.md) | Expand a short term into the site's own search phrases, or jump straight to a product URL for `product`. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=samsclub%2Fsuggest#inspect) |
 
 ## Quick start
 

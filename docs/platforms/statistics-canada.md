@@ -2,15 +2,15 @@
 
 Call 7 Statistics Canada endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`statcan/changed-tables`](../models/statcan/changed-tables.md) | To see what was published on a given day, or to check whether a table was refreshed before re-reading it. | variable (reference: $0.01) |
-| [`statcan/daily-release`](../models/statcan/daily-release.md) | To read or cite a StatCan release (CPI, Labour Force Survey, GDP) as published, and to find the tables behind it. | variable (reference: $0.01) |
-| [`statcan/daily-releases`](../models/statcan/daily-releases.md) | To see what Statistics Canada released most recently. | variable (reference: $0.01) |
-| [`statcan/search-tables`](../models/statcan/search-tables.md) | Start here to find the table for a topic (CPI, population estimates, labour force, farm cash receipts) or to resolve a table number; then… | variable (reference: $0.01) |
-| [`statcan/table-data`](../models/statcan/table-data.md) | To get numbers from a table: CPI for Edmonton, Alberta population, labour force by province, farm cash receipts. | variable (reference: $0.01) |
-| [`statcan/table-metadata`](../models/statcan/table-metadata.md) | After search_tables, to see a table's dimensions and member names before calling table_data; or to resolve a table number pasted from a… | variable (reference: $0.01) |
-| [`statcan/vector-data`](../models/statcan/vector-data.md) | Pull time series observations and metadata for up to 50 Statistics Canada vectors using vector IDs, date ranges, or recent period counts. | variable (reference: $0.01) |
+| [`statcan/changed-tables`](../models/statcan/changed-tables.md) | To see what was published on a given day, or to check whether a table was refreshed before re-reading it. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=statcan%2Fchanged-tables#inspect) |
+| [`statcan/daily-release`](../models/statcan/daily-release.md) | To read or cite a StatCan release (CPI, Labour Force Survey, GDP) as published, and to find the tables behind it. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=statcan%2Fdaily-release#inspect) |
+| [`statcan/daily-releases`](../models/statcan/daily-releases.md) | To see what Statistics Canada released most recently. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=statcan%2Fdaily-releases#inspect) |
+| [`statcan/search-tables`](../models/statcan/search-tables.md) | Start here to find the table for a topic (CPI, population estimates, labour force, farm cash receipts) or to resolve a table number; then… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=statcan%2Fsearch-tables#inspect) |
+| [`statcan/table-data`](../models/statcan/table-data.md) | To get numbers from a table: CPI for Edmonton, Alberta population, labour force by province, farm cash receipts. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=statcan%2Ftable-data#inspect) |
+| [`statcan/table-metadata`](../models/statcan/table-metadata.md) | After search_tables, to see a table's dimensions and member names before calling table_data; or to resolve a table number pasted from a… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=statcan%2Ftable-metadata#inspect) |
+| [`statcan/vector-data`](../models/statcan/vector-data.md) | Pull time series observations and metadata for up to 50 Statistics Canada vectors using vector IDs, date ranges, or recent period counts. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=statcan%2Fvector-data#inspect) |
 
 ## Quick start
 

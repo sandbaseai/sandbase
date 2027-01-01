@@ -2,11 +2,11 @@
 
 Call 3 カーセンサー endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`carsensor/get-listing`](../models/carsensor/get-listing.md) | After search_listings, with a listing_id or a pasted /usedcar/detail/{id}/ URL, for full details or the dealer's address and contact number. | variable (reference: $0.01) |
-| [`carsensor/list-models`](../models/carsensor/list-models.md) | To turn a maker or model name into the codes search_listings and get_listing's newest_of_model take. | variable (reference: $0.01) |
-| [`carsensor/search-listings`](../models/carsensor/search-listings.md) | Start here to find used cars for sale in Japan, compare prices for a model, or collect listing ids for get_listing. | variable (reference: $0.01) |
+| [`carsensor/get-listing`](../models/carsensor/get-listing.md) | After search_listings, with a listing_id or a pasted /usedcar/detail/{id}/ URL, for full details or the dealer's address and contact number. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=carsensor%2Fget-listing#inspect) |
+| [`carsensor/list-models`](../models/carsensor/list-models.md) | To turn a maker or model name into the codes search_listings and get_listing's newest_of_model take. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=carsensor%2Flist-models#inspect) |
+| [`carsensor/search-listings`](../models/carsensor/search-listings.md) | Start here to find used cars for sale in Japan, compare prices for a model, or collect listing ids for get_listing. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=carsensor%2Fsearch-listings#inspect) |
 
 ## Quick start
 

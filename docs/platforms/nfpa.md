@@ -2,11 +2,11 @@
 
 Call 3 NFPA endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`nfpa/get-page`](../models/nfpa/get-page.md) | Reading structured content from any NFPA codes & standards overview, development process, or technical committee page. | variable (reference: $0.001) |
-| [`nfpa/get-standard`](../models/nfpa/get-standard.md) | Checking the current edition, next revision cycle, status, and committee membership openings for a specific NFPA code or standard. | variable (reference: $0.001) |
-| [`nfpa/list-committee-resources`](../models/nfpa/list-committee-resources.md) | Finding NFPA technical committee application workflows, Standards Council award nominations, and committee governance resources. | variable (reference: $0.002) |
+| [`nfpa/get-page`](../models/nfpa/get-page.md) | Reading structured content from any NFPA codes & standards overview, development process, or technical committee page. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=nfpa%2Fget-page#inspect) |
+| [`nfpa/get-standard`](../models/nfpa/get-standard.md) | Checking the current edition, next revision cycle, status, and committee membership openings for a specific NFPA code or standard. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=nfpa%2Fget-standard#inspect) |
+| [`nfpa/list-committee-resources`](../models/nfpa/list-committee-resources.md) | Finding NFPA technical committee application workflows, Standards Council award nominations, and committee governance resources. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=nfpa%2Flist-committee-resources#inspect) |
 
 ## Quick start
 

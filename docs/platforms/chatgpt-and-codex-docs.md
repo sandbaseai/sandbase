@@ -2,12 +2,12 @@
 
 Call 4 ChatGPT and Codex docs endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`learn-chatgpt/get-page`](../models/learn-chatgpt/get-page.md) | Get documentation pages as formatted Markdown with metadata and heading outlines by page slug or URL, with optional section filtering. | variable (reference: $0.01) |
-| [`learn-chatgpt/list-changelog`](../models/learn-chatgpt/list-changelog.md) | To answer what changed in ChatGPT or Codex and when (model retirements, new features, app releases), with dates and source URLs. | variable (reference: $0.01) |
-| [`learn-chatgpt/list-pages`](../models/learn-chatgpt/list-pages.md) | List and search ChatGPT and Codex documentation pages by group or keyword. Retrieve page titles, descriptions, slugs, and direct URLs with… | variable (reference: $0.01) |
-| [`learn-chatgpt/search-docs`](../models/learn-chatgpt/search-docs.md) | To find which ChatGPT or Codex page and section covers one topic (hooks, AGENTS.md, subagents, sandboxing, plugins, skills, scheduled… | variable (reference: $0.01) |
+| [`learn-chatgpt/get-page`](../models/learn-chatgpt/get-page.md) | Get documentation pages as formatted Markdown with metadata and heading outlines by page slug or URL, with optional section filtering. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=learn-chatgpt%2Fget-page#inspect) |
+| [`learn-chatgpt/list-changelog`](../models/learn-chatgpt/list-changelog.md) | To answer what changed in ChatGPT or Codex and when (model retirements, new features, app releases), with dates and source URLs. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=learn-chatgpt%2Flist-changelog#inspect) |
+| [`learn-chatgpt/list-pages`](../models/learn-chatgpt/list-pages.md) | List and search ChatGPT and Codex documentation pages by group or keyword. Retrieve page titles, descriptions, slugs, and direct URLs with… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=learn-chatgpt%2Flist-pages#inspect) |
+| [`learn-chatgpt/search-docs`](../models/learn-chatgpt/search-docs.md) | To find which ChatGPT or Codex page and section covers one topic (hooks, AGENTS.md, subagents, sandboxing, plugins, skills, scheduled… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=learn-chatgpt%2Fsearch-docs#inspect) |
 
 ## Quick start
 

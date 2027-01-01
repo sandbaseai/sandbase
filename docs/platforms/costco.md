@@ -2,9 +2,9 @@
 
 Call 1 Costco endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`costco/search`](../models/costco/search.md) | Search for products on Costco by keyword or category to retrieve matching items, pricing, inventory availability, ratings, and filter… | $0.01 per call |
+| [`costco/search`](../models/costco/search.md) | Search for products on Costco by keyword or category to retrieve matching items, pricing, inventory availability, ratings, and filter… | [$0.01 per call](https://sandbaseai.github.io/cli/?model=costco%2Fsearch#inspect) |
 
 ## Quick start
 

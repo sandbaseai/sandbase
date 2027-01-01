@@ -2,12 +2,12 @@
 
 Call 4 Pennsylvania General Assembly endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`palegis-us/get-bill`](../models/palegis-us/get-bill.md) | Get Pennsylvania bill metadata, prime sponsor details, latest actions, and PDF links using a legislative session start year and bill… | variable (reference: $0.002) |
-| [`palegis-us/list-members`](../models/palegis-us/list-members.md) | Finding Pennsylvania State Senators or Representatives by name, party, or district. | variable (reference: $0.002) |
-| [`palegis-us/list-roll-call-votes`](../models/palegis-us/list-roll-call-votes.md) | Tracking recent Pennsylvania House or Senate floor roll call votes and tallies. | variable (reference: $0.002) |
-| [`palegis-us/list-session-calendar`](../models/palegis-us/list-session-calendar.md) | Checking active bills scheduled on the Pennsylvania Senate or House floor calendar. | variable (reference: $0.002) |
+| [`palegis-us/get-bill`](../models/palegis-us/get-bill.md) | Get Pennsylvania bill metadata, prime sponsor details, latest actions, and PDF links using a legislative session start year and bill… | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=palegis-us%2Fget-bill#inspect) |
+| [`palegis-us/list-members`](../models/palegis-us/list-members.md) | Finding Pennsylvania State Senators or Representatives by name, party, or district. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=palegis-us%2Flist-members#inspect) |
+| [`palegis-us/list-roll-call-votes`](../models/palegis-us/list-roll-call-votes.md) | Tracking recent Pennsylvania House or Senate floor roll call votes and tallies. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=palegis-us%2Flist-roll-call-votes#inspect) |
+| [`palegis-us/list-session-calendar`](../models/palegis-us/list-session-calendar.md) | Checking active bills scheduled on the Pennsylvania Senate or House floor calendar. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=palegis-us%2Flist-session-calendar#inspect) |
 
 ## Quick start
 

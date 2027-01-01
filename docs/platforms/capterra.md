@@ -2,12 +2,12 @@
 
 Call 4 Capterra endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`capterra/category-products`](../models/capterra/category-products.md) | Retrieve products listed within a specific software category. Returns product names, numeric IDs, URL slugs, and full URLs. | $0.01 per call |
-| [`capterra/product-details`](../models/capterra/product-details.md) | Retrieve detailed information about a specific software product, including description, overall rating, review count, and feature list.… | $0.01 per call |
-| [`capterra/product-reviews`](../models/capterra/product-reviews.md) | Pull Capterra software reviews for any product: overall and sub-ratings, pros and cons, reviewer job title, company size, and industry as… | variable (reference: $0.0077) |
-| [`capterra/search-software`](../models/capterra/search-software.md) | Search for software products by keyword. Returns matching products with name, numeric ID, URL slug, and full URL. | $0.01 per call |
+| [`capterra/category-products`](../models/capterra/category-products.md) | Retrieve products listed within a specific software category. Returns product names, numeric IDs, URL slugs, and full URLs. | [$0.01 per call](https://sandbaseai.github.io/cli/?model=capterra%2Fcategory-products#inspect) |
+| [`capterra/product-details`](../models/capterra/product-details.md) | Retrieve detailed information about a specific software product, including description, overall rating, review count, and feature list.… | [$0.01 per call](https://sandbaseai.github.io/cli/?model=capterra%2Fproduct-details#inspect) |
+| [`capterra/product-reviews`](../models/capterra/product-reviews.md) | Pull Capterra software reviews for any product: overall and sub-ratings, pros and cons, reviewer job title, company size, and industry as… | [variable (reference: $0.0077)](https://sandbaseai.github.io/cli/?model=capterra%2Fproduct-reviews#inspect) |
+| [`capterra/search-software`](../models/capterra/search-software.md) | Search for software products by keyword. Returns matching products with name, numeric ID, URL slug, and full URL. | [$0.01 per call](https://sandbaseai.github.io/cli/?model=capterra%2Fsearch-software#inspect) |
 
 ## Quick start
 

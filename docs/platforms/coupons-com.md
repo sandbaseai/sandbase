@@ -2,10 +2,10 @@
 
 Call 2 Coupons.com endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`coupons/list-top-offers`](../models/coupons/list-top-offers.md) | Use for today's featured or best coupons across stores when no store is named. | variable (reference: $0.01) |
-| [`coupons/search-stores`](../models/coupons/search-stores.md) | Resolve a store name to the slug get_store_coupons takes, or check whether coupons.com covers a store. | variable (reference: $0.01) |
+| [`coupons/list-top-offers`](../models/coupons/list-top-offers.md) | Use for today's featured or best coupons across stores when no store is named. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=coupons%2Flist-top-offers#inspect) |
+| [`coupons/search-stores`](../models/coupons/search-stores.md) | Resolve a store name to the slug get_store_coupons takes, or check whether coupons.com covers a store. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=coupons%2Fsearch-stores#inspect) |
 
 ## Quick start
 

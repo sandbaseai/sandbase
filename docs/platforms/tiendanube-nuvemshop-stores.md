@@ -2,9 +2,9 @@
 
 Call 1 Tiendanube / Nuvemshop stores endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`tiendanube/get-product`](../models/tiendanube/get-product.md) | Pull product details, pricing, variant inventory, SKUs, and images from Tiendanube or Nuvemshop stores using a product page URL or store… | variable (reference: $0.01) |
+| [`tiendanube/get-product`](../models/tiendanube/get-product.md) | Pull product details, pricing, variant inventory, SKUs, and images from Tiendanube or Nuvemshop stores using a product page URL or store… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=tiendanube%2Fget-product#inspect) |
 
 ## Quick start
 

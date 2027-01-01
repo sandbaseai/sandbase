@@ -2,9 +2,9 @@
 
 Call 1 Huya endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`huya/profile`](../models/huya/profile.md) | Look up profile information and live streaming status for a Huya streamer using their room ID or room link. | $0.001249 per run in this example (actual price may vary) |
+| [`huya/profile`](../models/huya/profile.md) | Look up profile information and live streaming status for a Huya streamer using their room ID or room link. | [$0.001249 per run in this example (actual price may vary)](https://sandbaseai.github.io/cli/?model=huya%2Fprofile#inspect) |
 
 ## Quick start
 

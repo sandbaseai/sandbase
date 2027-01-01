@@ -2,11 +2,11 @@
 
 Call 3 Google Blog endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`blog-google/get-post`](../models/blog-google/get-post.md) | To read a Google announcement or blog post someone linked from blog.google, such as a Gemini, Pixel, Search or Android launch post, a… | variable (reference: $0.01) |
-| [`blog-google/list-posts`](../models/blog-google/list-posts.md) | To see what Google announced recently, or since a date, overall, in one product area or section (Gemini, AI, Search, Android, Security),… | variable (reference: $0.01) |
-| [`blog-google/search-posts`](../models/blog-google/search-posts.md) | To find a Google announcement when you know words from its headline or topic and roughly when it came out (for example 'Gemini 4 Argon' in… | variable (reference: $0.01) |
+| [`blog-google/get-post`](../models/blog-google/get-post.md) | To read a Google announcement or blog post someone linked from blog.google, such as a Gemini, Pixel, Search or Android launch post, a… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=blog-google%2Fget-post#inspect) |
+| [`blog-google/list-posts`](../models/blog-google/list-posts.md) | To see what Google announced recently, or since a date, overall, in one product area or section (Gemini, AI, Search, Android, Security),… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=blog-google%2Flist-posts#inspect) |
+| [`blog-google/search-posts`](../models/blog-google/search-posts.md) | To find a Google announcement when you know words from its headline or topic and roughly when it came out (for example 'Gemini 4 Argon' in… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=blog-google%2Fsearch-posts#inspect) |
 
 ## Quick start
 

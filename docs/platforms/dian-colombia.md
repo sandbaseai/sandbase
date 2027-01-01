@@ -2,12 +2,12 @@
 
 Call 4 DIAN Colombia endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`dian-gov/list-draft-regulations`](../models/dian-gov/list-draft-regulations.md) | Monitoring upcoming Colombian tax and customs regulatory proposals published by DIAN for public consultation. | variable (reference: $0.002) |
-| [`dian-gov/list-indicators`](../models/dian-gov/list-indicators.md) | Checking the current official Colombian UVT (Unidad de Valor Tributario) and other DIAN economic/tax indicators. | variable (reference: $0.002) |
-| [`dian-gov/list-normativa`](../models/dian-gov/list-normativa.md) | Finding recent Colombian DIAN tax and customs resolutions, decrees, and official PDF links. | variable (reference: $0.002) |
-| [`dian-gov/list-press-releases`](../models/dian-gov/list-press-releases.md) | Tracking recent official announcements, tax deadlines, enforcement actions, and auctions published by DIAN Colombia. | variable (reference: $0.002) |
+| [`dian-gov/list-draft-regulations`](../models/dian-gov/list-draft-regulations.md) | Monitoring upcoming Colombian tax and customs regulatory proposals published by DIAN for public consultation. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=dian-gov%2Flist-draft-regulations#inspect) |
+| [`dian-gov/list-indicators`](../models/dian-gov/list-indicators.md) | Checking the current official Colombian UVT (Unidad de Valor Tributario) and other DIAN economic/tax indicators. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=dian-gov%2Flist-indicators#inspect) |
+| [`dian-gov/list-normativa`](../models/dian-gov/list-normativa.md) | Finding recent Colombian DIAN tax and customs resolutions, decrees, and official PDF links. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=dian-gov%2Flist-normativa#inspect) |
+| [`dian-gov/list-press-releases`](../models/dian-gov/list-press-releases.md) | Tracking recent official announcements, tax deadlines, enforcement actions, and auctions published by DIAN Colombia. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=dian-gov%2Flist-press-releases#inspect) |
 
 ## Quick start
 

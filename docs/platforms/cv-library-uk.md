@@ -2,10 +2,10 @@
 
 Call 2 CV-Library UK endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`cv-library-co-uk/browse-category`](../models/cv-library-co-uk/browse-category.md) | Listing UK jobs from a canonical CV-Library role or sector landing page. | variable (reference: $0.004) |
-| [`cv-library-co-uk/get-job`](../models/cv-library-co-uk/get-job.md) | Reading the full description, employer, location, and salary of a specific CV-Library job posting. | variable (reference: $0.001) |
+| [`cv-library-co-uk/browse-category`](../models/cv-library-co-uk/browse-category.md) | Listing UK jobs from a canonical CV-Library role or sector landing page. | [variable (reference: $0.004)](https://sandbaseai.github.io/cli/?model=cv-library-co-uk%2Fbrowse-category#inspect) |
+| [`cv-library-co-uk/get-job`](../models/cv-library-co-uk/get-job.md) | Reading the full description, employer, location, and salary of a specific CV-Library job posting. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=cv-library-co-uk%2Fget-job#inspect) |
 
 ## Quick start
 

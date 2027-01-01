@@ -2,14 +2,14 @@
 
 Call 6 U.S. National Science Foundation endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`nsf/awards-get`](../models/nsf/awards-get.md) | Pull NSF award details by award ID or URL, including project abstracts, obligated funding amounts, investigator profiles, and project… | variable (reference: $0.01) |
-| [`nsf/awards-list`](../models/nsf/awards-list.md) | Collect every award with an award date in a given month. | variable (reference: $0.01) |
-| [`nsf/awards-search`](../models/nsf/awards-search.md) | Search US NSF grant records by keyword, investigator, state, or CFDA number. Get funding amounts, abstracts, and institutional recipient… | variable (reference: $0.01) |
-| [`nsf/opportunities-get`](../models/nsf/opportunities-get.md) | Get metadata, deadlines, and solicitation eligibility requirements for a single NSF funding opportunity using its slug or URL. | variable (reference: $0.01) |
-| [`nsf/opportunities-list`](../models/nsf/opportunities-list.md) | Collect every current program and DCL with deadlines, limits and award information. | variable (reference: $0.01) |
-| [`nsf/source-status`](../models/nsf/source-status.md) | Before a full awards_list or opportunities_list crawl, to see whether the publication moved. | variable (reference: $0.01) |
+| [`nsf/awards-get`](../models/nsf/awards-get.md) | Pull NSF award details by award ID or URL, including project abstracts, obligated funding amounts, investigator profiles, and project… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=nsf%2Fawards-get#inspect) |
+| [`nsf/awards-list`](../models/nsf/awards-list.md) | Collect every award with an award date in a given month. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=nsf%2Fawards-list#inspect) |
+| [`nsf/awards-search`](../models/nsf/awards-search.md) | Search US NSF grant records by keyword, investigator, state, or CFDA number. Get funding amounts, abstracts, and institutional recipient… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=nsf%2Fawards-search#inspect) |
+| [`nsf/opportunities-get`](../models/nsf/opportunities-get.md) | Get metadata, deadlines, and solicitation eligibility requirements for a single NSF funding opportunity using its slug or URL. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=nsf%2Fopportunities-get#inspect) |
+| [`nsf/opportunities-list`](../models/nsf/opportunities-list.md) | Collect every current program and DCL with deadlines, limits and award information. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=nsf%2Fopportunities-list#inspect) |
+| [`nsf/source-status`](../models/nsf/source-status.md) | Before a full awards_list or opportunities_list crawl, to see whether the publication moved. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=nsf%2Fsource-status#inspect) |
 
 ## Quick start
 

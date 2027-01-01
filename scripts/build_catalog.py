@@ -930,10 +930,10 @@ TYPE_NOUN = {"llm": "LLM", "image": "image generation model", "video": "video ge
              "audio": "audio model", "embedding": "embedding model", "api": "data API"}
 
 
-def price_line(p: dict, kind: str = "") -> str:
+def price_line(p: dict, kind: str = "", *, show_quota: bool = True) -> str:
     m = p.get("model")
     if m == "per_call":
-        return f"${p['per_call']} per call" + (" (free daily quota)" if p.get("free_quota") else "")
+        return f"${p['per_call']} per call" + (" (free daily quota)" if show_quota and p.get("free_quota") else "")
     if m == "free":
         return "free"
     if m == "per_token":
@@ -952,6 +952,15 @@ def price_line(p: dict, kind: str = "") -> str:
     if p.get("reference_price") is not None:
         return f"variable (reference: ${p['reference_price']})"
     return ""
+
+
+def linked_price(name: str, label: str, pricing: dict) -> str:
+    """Use the same read-only CLI shortcuts in both catalog tables."""
+    model_query = "?model=" + quote(name, safe="")
+    ps = f"[{label or 'Check price'}](https://sandbaseai.github.io/cli/{model_query}#inspect)"
+    if pricing.get("free_quota"):
+        ps += f" · [Free quota](https://sandbaseai.github.io/cli/api-quota/{model_query})"
+    return ps
 
 
 def slug(text: str) -> str:
@@ -1120,9 +1129,13 @@ def write_platform_pages(records: dict[str, dict], generated_at: str) -> int:
                 if lines[-1]:
                     lines.append("")
                 lines += [f"## {label}", ""]
-            lines += ["| Endpoint | What it does | Price |", "|---|---|---|"]
+            lines += ["| Endpoint | What it does | Price · check with CLI |", "|---|---|---|"]
             for r in group:
-                price = "**Coming soon**" if planned_model(r) else md_escape(price_line(r["pricing"], r["type"]))
+                if planned_model(r):
+                    price = "**Coming soon**"
+                else:
+                    label = price_line(r["pricing"], r["type"], show_quota=False)
+                    price = linked_price(r["name"], md_escape(label), r["pricing"])
                 lines.append(f"| [`{r['name']}`](../models/{model_file_stem(r['name'])}.md) | {md_escape(short(r.get('description', ''), 140))} | "
                              f"{price} |")
         if available:
@@ -1670,10 +1683,7 @@ def browse_row(r: dict, model_paths: dict, estimate_url=None) -> str:
         ps = pr.get("model") or ""
     if pr.get("text_tiers"):
         ps += f" (base tier, changes at {pr['text_tiers'][1][0]:,} input tokens)"
-    model_query = "?model=" + quote(r["name"], safe="")
-    ps = f"[{ps or 'Check price'}](https://sandbaseai.github.io/cli/{model_query}#inspect)"
-    if pr.get("free_quota"):
-        ps += f" · [Free quota](https://sandbaseai.github.io/cli/api-quota/{model_query})"
+    ps = linked_price(r["name"], ps, pr)
     if estimate_url:
         ps += f" · [Estimate]({estimate_url})"
     detail = ", ".join(r["modes"])

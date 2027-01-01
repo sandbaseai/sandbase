@@ -2,9 +2,9 @@
 
 Call 1 China Social Media endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`cn-social/search`](../models/cn-social/search.md) | Search recent posts and articles across Chinese news sites, Weibo, WeChat, Zhihu, Douyin, Xiaohongshu, Bilibili and Kuaishou by keyword,… | $0.028571 per call |
+| [`cn-social/search`](../models/cn-social/search.md) | Search recent posts and articles across Chinese news sites, Weibo, WeChat, Zhihu, Douyin, Xiaohongshu, Bilibili and Kuaishou by keyword,… | [$0.028571 per call](https://sandbaseai.github.io/cli/?model=cn-social%2Fsearch#inspect) |
 
 ## Quick start
 

@@ -2,10 +2,10 @@
 
 Call 2 Gob.pe endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`gob-pe/get-document`](../models/gob-pe/get-document.md) | Fetching the full details and official PDF attachments of a specific gob.pe legal norm or announcement URL. | variable (reference: $0.002) |
-| [`gob-pe/search`](../models/gob-pe/search.md) | Searching Peruvian government legal norms (normas), institutional news (noticias), agencies (instituciones), or public services on gob.pe. | variable (reference: $0.002) |
+| [`gob-pe/get-document`](../models/gob-pe/get-document.md) | Fetching the full details and official PDF attachments of a specific gob.pe legal norm or announcement URL. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=gob-pe%2Fget-document#inspect) |
+| [`gob-pe/search`](../models/gob-pe/search.md) | Searching Peruvian government legal norms (normas), institutional news (noticias), agencies (instituciones), or public services on gob.pe. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=gob-pe%2Fsearch#inspect) |
 
 ## Quick start
 

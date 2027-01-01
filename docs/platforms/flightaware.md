@@ -2,9 +2,9 @@
 
 Call 1 FlightAware endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`flightaware/flights-status`](../models/flightaware/flights-status.md) | Get one flight's status by flight number and date: scheduled, estimated and actual times, delay, gates, cancelled or diverted, and for a… | variable (reference: $0.06) |
+| [`flightaware/flights-status`](../models/flightaware/flights-status.md) | Get one flight's status by flight number and date: scheduled, estimated and actual times, delay, gates, cancelled or diverted, and for a… | [variable (reference: $0.06)](https://sandbaseai.github.io/cli/?model=flightaware%2Fflights-status#inspect) |
 
 ## Quick start
 

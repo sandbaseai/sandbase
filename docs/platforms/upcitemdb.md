@@ -2,11 +2,11 @@
 
 Call 3 UPCitemdb endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`upcitemdb/get-upc-page`](../models/upcitemdb/get-upc-page.md) | Reading a product's registration details, attributes table, and retailer price listings directly from upcitemdb.com HTML. | variable (reference: $0.002) |
-| [`upcitemdb/lookup-upc`](../models/upcitemdb/lookup-upc.md) | Resolving a UPC/EAN/GTIN barcode to product title, brand, category, specifications, and retailer offers. | variable (reference: $0.002) |
-| [`upcitemdb/search-products`](../models/upcitemdb/search-products.md) | Finding UPC/EAN barcodes and price ranges for products matching a keyword or brand. | variable (reference: $0.002) |
+| [`upcitemdb/get-upc-page`](../models/upcitemdb/get-upc-page.md) | Reading a product's registration details, attributes table, and retailer price listings directly from upcitemdb.com HTML. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=upcitemdb%2Fget-upc-page#inspect) |
+| [`upcitemdb/lookup-upc`](../models/upcitemdb/lookup-upc.md) | Resolving a UPC/EAN/GTIN barcode to product title, brand, category, specifications, and retailer offers. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=upcitemdb%2Flookup-upc#inspect) |
+| [`upcitemdb/search-products`](../models/upcitemdb/search-products.md) | Finding UPC/EAN barcodes and price ranges for products matching a keyword or brand. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=upcitemdb%2Fsearch-products#inspect) |
 
 ## Quick start
 

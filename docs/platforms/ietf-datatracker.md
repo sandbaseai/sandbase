@@ -2,11 +2,11 @@
 
 Call 3 IETF Datatracker endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`ietf/get-document`](../models/ietf/get-document.md) | Look up abstract text, standardization level, stream, and page count for any IETF RFC or Internet-Draft using a single document name. | variable (reference: $0.001) |
-| [`ietf/search-documents`](../models/ietf/search-documents.md) | Finding RFCs or Internet-Drafts on a protocol or topic such as QUIC, HTTP/3, TLS, OAuth, or BGP. | variable (reference: $0.002) |
-| [`ietf/search-groups`](../models/ietf/search-groups.md) | Finding IETF working group charters, mailing lists, archives, and status for a protocol area. | variable (reference: $0.002) |
+| [`ietf/get-document`](../models/ietf/get-document.md) | Look up abstract text, standardization level, stream, and page count for any IETF RFC or Internet-Draft using a single document name. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=ietf%2Fget-document#inspect) |
+| [`ietf/search-documents`](../models/ietf/search-documents.md) | Finding RFCs or Internet-Drafts on a protocol or topic such as QUIC, HTTP/3, TLS, OAuth, or BGP. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=ietf%2Fsearch-documents#inspect) |
+| [`ietf/search-groups`](../models/ietf/search-groups.md) | Finding IETF working group charters, mailing lists, archives, and status for a protocol area. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=ietf%2Fsearch-groups#inspect) |
 
 ## Quick start
 

@@ -2,9 +2,9 @@
 
 Call 1 Keeta endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`keeta/restaurants`](../models/keeta/restaurants.md) | List restaurants and shops offering delivery on Keeta across supported regions by address coordinates or city center. | $0.045 per run in this example (actual price may vary) |
+| [`keeta/restaurants`](../models/keeta/restaurants.md) | List restaurants and shops offering delivery on Keeta across supported regions by address coordinates or city center. | [$0.045 per run in this example (actual price may vary)](https://sandbaseai.github.io/cli/?model=keeta%2Frestaurants#inspect) |
 
 ## Quick start
 

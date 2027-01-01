@@ -2,9 +2,9 @@
 
 Call 1 LMArena endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`lmarena/list-available-models`](../models/lmarena/list-available-models.md) | List all models available for direct interaction on LMArena, including their capabilities (input/output modalities), organization,… | $0.01 per call |
+| [`lmarena/list-available-models`](../models/lmarena/list-available-models.md) | List all models available for direct interaction on LMArena, including their capabilities (input/output modalities), organization,… | [$0.01 per call](https://sandbaseai.github.io/cli/?model=lmarena%2Flist-available-models#inspect) |
 
 ## Quick start
 

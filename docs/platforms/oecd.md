@@ -2,14 +2,14 @@
 
 Call 6 OECD endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`oecd/get-dataset`](../models/oecd/get-dataset.md) | After search_datasets, before get_observations: learn the dimension order (key_template) and the valid codes to build a key. | variable (reference: $0.01) |
-| [`oecd/get-observations`](../models/oecd/get-observations.md) | To read the numbers: crude steel capacity by country and year, China's exports of HS 721049 to given partners (BIMTS, values in USD… | variable (reference: $0.01) |
-| [`oecd/list-codes`](../models/oecd/list-codes.md) | To find the exact code for a key position: the HS product code of galvanised steel in a BIMTS dataflow, the country code of a partner, a… | variable (reference: $0.01) |
-| [`oecd/search-datasets`](../models/oecd/search-datasets.md) | First step for any OECD statistics question: find the dataset (crude steel capacity, bilateral trade by HS code, economic outlook, ...)… | variable (reference: $0.01) |
-| [`oecd/search-publications`](../models/oecd/search-publications.md) | For OECD analysis and publications rather than statistics: steel excess capacity reports, Steel Outlook editions, trade policy notes. | variable (reference: $0.01) |
-| [`oecd/suggest`](../models/oecd/suggest.md) | To expand a partial topic into the phrases oecd.org knows, or to jump straight to a prominent publication. | variable (reference: $0.01) |
+| [`oecd/get-dataset`](../models/oecd/get-dataset.md) | After search_datasets, before get_observations: learn the dimension order (key_template) and the valid codes to build a key. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=oecd%2Fget-dataset#inspect) |
+| [`oecd/get-observations`](../models/oecd/get-observations.md) | To read the numbers: crude steel capacity by country and year, China's exports of HS 721049 to given partners (BIMTS, values in USD… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=oecd%2Fget-observations#inspect) |
+| [`oecd/list-codes`](../models/oecd/list-codes.md) | To find the exact code for a key position: the HS product code of galvanised steel in a BIMTS dataflow, the country code of a partner, a… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=oecd%2Flist-codes#inspect) |
+| [`oecd/search-datasets`](../models/oecd/search-datasets.md) | First step for any OECD statistics question: find the dataset (crude steel capacity, bilateral trade by HS code, economic outlook, ...)… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=oecd%2Fsearch-datasets#inspect) |
+| [`oecd/search-publications`](../models/oecd/search-publications.md) | For OECD analysis and publications rather than statistics: steel excess capacity reports, Steel Outlook editions, trade policy notes. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=oecd%2Fsearch-publications#inspect) |
+| [`oecd/suggest`](../models/oecd/suggest.md) | To expand a partial topic into the phrases oecd.org knows, or to jump straight to a prominent publication. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=oecd%2Fsuggest#inspect) |
 
 ## Quick start
 

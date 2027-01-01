@@ -2,13 +2,13 @@
 
 Call 5 Dell endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`dell/manual-chapter`](../models/dell/manual-chapter.md) | After support_documents gave you a book_id and a guid, read a chapter; use the returned toc to find the guid of 'Keyboard', 'External… | variable (reference: $0.01) |
-| [`dell/search-products`](../models/dell/search-products.md) | Search Dell storefronts by keyword to retrieve product listings, offer IDs, stock availability, customer ratings, and hardware… | variable (reference: $0.01) |
-| [`dell/support-documents`](../models/dell/support-documents.md) | Given a support product code (from support_search) or a shop platform code (from search_products, lowercased), list the owner's manual,… | variable (reference: $0.01) |
-| [`dell/support-search`](../models/dell/support-search.md) | Turn a model number or product name (PB16250, XPS 13 9310, Latitude 5550) into a support product code such as dell-pro-pb16250-laptop. | variable (reference: $0.01) |
-| [`dell/tech-specs`](../models/dell/tech-specs.md) | Get technical specifications for Dell products by offer ID and locale. Retrieve categorized line items for processors, displays, ports,… | variable (reference: $0.01) |
+| [`dell/manual-chapter`](../models/dell/manual-chapter.md) | After support_documents gave you a book_id and a guid, read a chapter; use the returned toc to find the guid of 'Keyboard', 'External… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=dell%2Fmanual-chapter#inspect) |
+| [`dell/search-products`](../models/dell/search-products.md) | Search Dell storefronts by keyword to retrieve product listings, offer IDs, stock availability, customer ratings, and hardware… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=dell%2Fsearch-products#inspect) |
+| [`dell/support-documents`](../models/dell/support-documents.md) | Given a support product code (from support_search) or a shop platform code (from search_products, lowercased), list the owner's manual,… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=dell%2Fsupport-documents#inspect) |
+| [`dell/support-search`](../models/dell/support-search.md) | Turn a model number or product name (PB16250, XPS 13 9310, Latitude 5550) into a support product code such as dell-pro-pb16250-laptop. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=dell%2Fsupport-search#inspect) |
+| [`dell/tech-specs`](../models/dell/tech-specs.md) | Get technical specifications for Dell products by offer ID and locale. Retrieve categorized line items for processors, displays, ports,… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=dell%2Ftech-specs#inspect) |
 
 ## Quick start
 

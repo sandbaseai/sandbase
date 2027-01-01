@@ -2,11 +2,11 @@
 
 Call 3 Federal Register of Legislation endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`legislation-gov-au/get-title`](../models/legislation-gov-au/get-title.md) | Inspecting status, making date, series number, originating bill URI, and name/status history for a known Federal Register title. | variable (reference: $0.002) |
-| [`legislation-gov-au/list-versions`](../models/legislation-gov-au/list-versions.md) | Tracking point-in-time compilations, start/end dates, registration IDs, and amendment history for a specific Federal Register title. | variable (reference: $0.002) |
-| [`legislation-gov-au/search-titles`](../models/legislation-gov-au/search-titles.md) | Finding Australian Acts, legislative instruments, notifiable instruments, or gazettes by title or status. | variable (reference: $0.002) |
+| [`legislation-gov-au/get-title`](../models/legislation-gov-au/get-title.md) | Inspecting status, making date, series number, originating bill URI, and name/status history for a known Federal Register title. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=legislation-gov-au%2Fget-title#inspect) |
+| [`legislation-gov-au/list-versions`](../models/legislation-gov-au/list-versions.md) | Tracking point-in-time compilations, start/end dates, registration IDs, and amendment history for a specific Federal Register title. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=legislation-gov-au%2Flist-versions#inspect) |
+| [`legislation-gov-au/search-titles`](../models/legislation-gov-au/search-titles.md) | Finding Australian Acts, legislative instruments, notifiable instruments, or gazettes by title or status. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=legislation-gov-au%2Fsearch-titles#inspect) |
 
 ## Quick start
 

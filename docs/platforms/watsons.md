@@ -2,9 +2,9 @@
 
 Call 1 Watsons endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`watsons/scrape/category`](../models/watsons/scrape/category.md) | Extract product listings from a Watsons category page URL, including names, prices and promotions. | $0.021 per call |
+| [`watsons/scrape/category`](../models/watsons/scrape/category.md) | Extract product listings from a Watsons category page URL, including names, prices and promotions. | [$0.021 per call](https://sandbaseai.github.io/cli/?model=watsons%2Fscrape%2Fcategory#inspect) |
 
 ## Quick start
 

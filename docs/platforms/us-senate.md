@@ -2,11 +2,11 @@
 
 Call 3 US Senate endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`senate/get-roll-call-vote`](../models/senate/get-roll-call-vote.md) | Inspecting how individual US Senators voted on a specific roll-call vote, along with bill/document details and official vote tallies. | variable (reference: $0.002) |
-| [`senate/list-roll-call-votes`](../models/senate/list-roll-call-votes.md) | Browsing or searching Senate roll-call votes (bills, nominations, cloture motions) for a specific Congress and session. | variable (reference: $0.002) |
-| [`senate/list-senators`](../models/senate/list-senators.md) | Looking up current US Senators, their party, state, Senate class, bioguide ID, office address, phone, contact form, and website. | variable (reference: $0.002) |
+| [`senate/get-roll-call-vote`](../models/senate/get-roll-call-vote.md) | Inspecting how individual US Senators voted on a specific roll-call vote, along with bill/document details and official vote tallies. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=senate%2Fget-roll-call-vote#inspect) |
+| [`senate/list-roll-call-votes`](../models/senate/list-roll-call-votes.md) | Browsing or searching Senate roll-call votes (bills, nominations, cloture motions) for a specific Congress and session. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=senate%2Flist-roll-call-votes#inspect) |
+| [`senate/list-senators`](../models/senate/list-senators.md) | Looking up current US Senators, their party, state, Senate class, bioguide ID, office address, phone, contact form, and website. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=senate%2Flist-senators#inspect) |
 
 ## Quick start
 

@@ -2,9 +2,9 @@
 
 Call 1 OpenTable endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`opentable/reviews`](../models/opentable/reviews.md) | Get diner reviews for a restaurant on OpenTable by restaurant ID, with overall and sub-ratings, text, date and diner info. | $0.01 per call |
+| [`opentable/reviews`](../models/opentable/reviews.md) | Get diner reviews for a restaurant on OpenTable by restaurant ID, with overall and sub-ratings, text, date and diner info. | [$0.01 per call](https://sandbaseai.github.io/cli/?model=opentable%2Freviews#inspect) |
 
 ## Quick start
 

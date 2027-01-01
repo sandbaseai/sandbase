@@ -2,12 +2,12 @@
 
 Call 4 NoDesk endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`nodesk/get-company`](../models/nodesk/get-company.md) | Company details and its open roles after search_jobs or get_job returned a company slug, or for a pasted… | variable (reference: $0.01) |
-| [`nodesk/get-job`](../models/nodesk/get-job.md) | Get the full posting and the official apply link for a job found through search_jobs, latest_jobs, get_company or a pasted… | variable (reference: $0.01) |
-| [`nodesk/latest-jobs`](../models/nodesk/latest-jobs.md) | Monitor new postings or seed a crawl without a keyword; use search_jobs for filtering beyond the newest ten. | variable (reference: $0.01) |
-| [`nodesk/search-jobs`](../models/nodesk/search-jobs.md) | Discover current remote jobs by keyword, role, tag or applicant region; the returned slug feeds get_job and the company slug feeds… | variable (reference: $0.01) |
+| [`nodesk/get-company`](../models/nodesk/get-company.md) | Company details and its open roles after search_jobs or get_job returned a company slug, or for a pasted… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=nodesk%2Fget-company#inspect) |
+| [`nodesk/get-job`](../models/nodesk/get-job.md) | Get the full posting and the official apply link for a job found through search_jobs, latest_jobs, get_company or a pasted… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=nodesk%2Fget-job#inspect) |
+| [`nodesk/latest-jobs`](../models/nodesk/latest-jobs.md) | Monitor new postings or seed a crawl without a keyword; use search_jobs for filtering beyond the newest ten. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=nodesk%2Flatest-jobs#inspect) |
+| [`nodesk/search-jobs`](../models/nodesk/search-jobs.md) | Discover current remote jobs by keyword, role, tag or applicant region; the returned slug feeds get_job and the company slug feeds… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=nodesk%2Fsearch-jobs#inspect) |
 
 ## Quick start
 

@@ -2,12 +2,12 @@
 
 Call 4 Baidu Tieba endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`tieba/comments`](../models/tieba/comments.md) | Retrieve content and floor-level replies from a Baidu Tieba thread using a post ID or URL. | $0.024063 per run in this example (actual price may vary) |
-| [`tieba/forum-posts`](../models/tieba/forum-posts.md) | List posts from a specific Baidu Tieba forum sorted by latest reply, newest thread, or featured status. | $0.063063 per run in this example (actual price may vary) |
-| [`tieba/hot-list`](../models/tieba/hot-list.md) | List ranked topics from Baidu Tieba's public Hot Discussion List, including discussion popularity metrics and original thread links… | $0.042857 per call |
-| [`tieba/search`](../models/tieba/search.md) | Search posts across Baidu Tieba by keyword with optional forum and sorting filters. Returns post titles, text excerpts, author details,… | $0.042063 per run in this example (actual price may vary) |
+| [`tieba/comments`](../models/tieba/comments.md) | Retrieve content and floor-level replies from a Baidu Tieba thread using a post ID or URL. | [$0.024063 per run in this example (actual price may vary)](https://sandbaseai.github.io/cli/?model=tieba%2Fcomments#inspect) |
+| [`tieba/forum-posts`](../models/tieba/forum-posts.md) | List posts from a specific Baidu Tieba forum sorted by latest reply, newest thread, or featured status. | [$0.063063 per run in this example (actual price may vary)](https://sandbaseai.github.io/cli/?model=tieba%2Fforum-posts#inspect) |
+| [`tieba/hot-list`](../models/tieba/hot-list.md) | List ranked topics from Baidu Tieba's public Hot Discussion List, including discussion popularity metrics and original thread links… | [$0.042857 per call](https://sandbaseai.github.io/cli/?model=tieba%2Fhot-list#inspect) |
+| [`tieba/search`](../models/tieba/search.md) | Search posts across Baidu Tieba by keyword with optional forum and sorting filters. Returns post titles, text excerpts, author details,… | [$0.042063 per run in this example (actual price may vary)](https://sandbaseai.github.io/cli/?model=tieba%2Fsearch#inspect) |
 
 ## Quick start
 

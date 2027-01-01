@@ -2,9 +2,9 @@
 
 Call 1 Startpage endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`startpage/search`](../models/startpage/search.md) | Search Startpage and retrieve organic web results, snippets, source URLs, and pagination details for a text query. | $0.01 per call |
+| [`startpage/search`](../models/startpage/search.md) | Search Startpage and retrieve organic web results, snippets, source URLs, and pagination details for a text query. | [$0.01 per call](https://sandbaseai.github.io/cli/?model=startpage%2Fsearch#inspect) |
 
 ## Quick start
 

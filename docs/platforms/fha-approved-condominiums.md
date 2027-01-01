@@ -2,11 +2,11 @@
 
 Call 3 FHA Approved Condominiums endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`entp-hud/get-condo-comments`](../models/entp-hud/get-condo-comments.md) | A search_condos row has has_comments true (or you want to check), and you need the comment text for a condo_id / submission. | variable (reference: $0.01) |
-| [`entp-hud/get-condo-project`](../models/entp-hud/get-condo-project.md) | You have a condo_id (and optionally a submission) from search_condos or a pasted f17condo-maint.cfm URL and need the project's record. | variable (reference: $0.01) |
-| [`entp-hud/search-condos`](../models/entp-hud/search-condos.md) | You need to find FHA-approved (or expired/rejected/withdrawn) condominium projects by location, name or id, or to enumerate a state's or… | variable (reference: $0.01) |
+| [`entp-hud/get-condo-comments`](../models/entp-hud/get-condo-comments.md) | A search_condos row has has_comments true (or you want to check), and you need the comment text for a condo_id / submission. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=entp-hud%2Fget-condo-comments#inspect) |
+| [`entp-hud/get-condo-project`](../models/entp-hud/get-condo-project.md) | You have a condo_id (and optionally a submission) from search_condos or a pasted f17condo-maint.cfm URL and need the project's record. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=entp-hud%2Fget-condo-project#inspect) |
+| [`entp-hud/search-condos`](../models/entp-hud/search-condos.md) | You need to find FHA-approved (or expired/rejected/withdrawn) condominium projects by location, name or id, or to enumerate a state's or… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=entp-hud%2Fsearch-condos#inspect) |
 
 ## Quick start
 

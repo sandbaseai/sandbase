@@ -2,12 +2,12 @@
 
 Call 4 Cámara de Diputados LeyesBiblio endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`diputados-gob-mx/law-articles`](../models/diputados-gob-mx/law-articles.md) | Quote a specific article of a Mexican federal law (LIVA, LISR, CFF, ...) or regulation with its effective-version dates. | variable (reference: $0.01) |
-| [`diputados-gob-mx/law-reforms`](../models/diputados-gob-mx/law-reforms.md) | Track the reform history of Mexican federal laws by LeyesBiblio code. Retrieve modifying decrees, original enactment dates, and… | variable (reference: $0.01) |
-| [`diputados-gob-mx/list-laws`](../models/diputados-gob-mx/list-laws.md) | List Mexican federal laws and regulations using query and kind filters to retrieve statute codes, publication dates, and consolidated… | variable (reference: $0.01) |
-| [`diputados-gob-mx/recent-updates`](../models/diputados-gob-mx/recent-updates.md) | Find out when a law changed recently and what the change touched, before pulling the article text; or list every DOF publication the… | variable (reference: $0.01) |
+| [`diputados-gob-mx/law-articles`](../models/diputados-gob-mx/law-articles.md) | Quote a specific article of a Mexican federal law (LIVA, LISR, CFF, ...) or regulation with its effective-version dates. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=diputados-gob-mx%2Flaw-articles#inspect) |
+| [`diputados-gob-mx/law-reforms`](../models/diputados-gob-mx/law-reforms.md) | Track the reform history of Mexican federal laws by LeyesBiblio code. Retrieve modifying decrees, original enactment dates, and… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=diputados-gob-mx%2Flaw-reforms#inspect) |
+| [`diputados-gob-mx/list-laws`](../models/diputados-gob-mx/list-laws.md) | List Mexican federal laws and regulations using query and kind filters to retrieve statute codes, publication dates, and consolidated… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=diputados-gob-mx%2Flist-laws#inspect) |
+| [`diputados-gob-mx/recent-updates`](../models/diputados-gob-mx/recent-updates.md) | Find out when a law changed recently and what the change touched, before pulling the article text; or list every DOF publication the… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=diputados-gob-mx%2Frecent-updates#inspect) |
 
 ## Quick start
 

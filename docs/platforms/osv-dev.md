@@ -2,11 +2,11 @@
 
 Call 3 OSV.dev endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`osv/query`](../models/osv/query.md) | "Is lodash 4.17.15 vulnerable?", "what should I upgrade to": one package at a time. | variable (reference: $0.01) |
-| [`osv/query-batch`](../models/osv/query-batch.md) | Auditing a dependency list or lockfile: which of these packages at these versions have known vulnerabilities. | variable (reference: $0.01) |
-| [`osv/vuln`](../models/osv/vuln.md) | Details of one vulnerability id from query or query_batch, or a CVE/GHSA someone mentions. | variable (reference: $0.01) |
+| [`osv/query`](../models/osv/query.md) | "Is lodash 4.17.15 vulnerable?", "what should I upgrade to": one package at a time. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=osv%2Fquery#inspect) |
+| [`osv/query-batch`](../models/osv/query-batch.md) | Auditing a dependency list or lockfile: which of these packages at these versions have known vulnerabilities. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=osv%2Fquery-batch#inspect) |
+| [`osv/vuln`](../models/osv/vuln.md) | Details of one vulnerability id from query or query_batch, or a CVE/GHSA someone mentions. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=osv%2Fvuln#inspect) |
 
 ## Quick start
 

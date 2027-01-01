@@ -2,12 +2,12 @@
 
 Call 4 Géorisques endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`georisques-gouv-fr/get-commune-risks`](../models/georisques-gouv-fr/get-commune-risks.md) | Checking all identified natural and technological risks (flooding, seismic, industrial, hazmat) for a French municipality. | variable (reference: $0.002) |
-| [`georisques-gouv-fr/get-seismic-and-radon`](../models/georisques-gouv-fr/get-seismic-and-radon.md) | Checking seismic hazard level (1-5) and radon potential category (1-3) for a French municipality. | variable (reference: $0.002) |
-| [`georisques-gouv-fr/list-catnat`](../models/georisques-gouv-fr/list-catnat.md) | Auditing historical flood, drought, storm, or landslide disaster declarations for a French commune. | variable (reference: $0.002) |
-| [`georisques-gouv-fr/search-installations`](../models/georisques-gouv-fr/search-installations.md) | Finding Seveso or ICPE-regulated industrial facilities, SIRET numbers, and inspection regimes in a French commune. | variable (reference: $0.002) |
+| [`georisques-gouv-fr/get-commune-risks`](../models/georisques-gouv-fr/get-commune-risks.md) | Checking all identified natural and technological risks (flooding, seismic, industrial, hazmat) for a French municipality. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=georisques-gouv-fr%2Fget-commune-risks#inspect) |
+| [`georisques-gouv-fr/get-seismic-and-radon`](../models/georisques-gouv-fr/get-seismic-and-radon.md) | Checking seismic hazard level (1-5) and radon potential category (1-3) for a French municipality. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=georisques-gouv-fr%2Fget-seismic-and-radon#inspect) |
+| [`georisques-gouv-fr/list-catnat`](../models/georisques-gouv-fr/list-catnat.md) | Auditing historical flood, drought, storm, or landslide disaster declarations for a French commune. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=georisques-gouv-fr%2Flist-catnat#inspect) |
+| [`georisques-gouv-fr/search-installations`](../models/georisques-gouv-fr/search-installations.md) | Finding Seveso or ICPE-regulated industrial facilities, SIRET numbers, and inspection regimes in a French commune. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=georisques-gouv-fr%2Fsearch-installations#inspect) |
 
 ## Quick start
 

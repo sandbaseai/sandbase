@@ -2,9 +2,9 @@
 
 Call 1 Weather Underground endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`weather-underground/historical-airport-temperature-series`](../models/weather-underground/historical-airport-temperature-series.md) | Retrieve a complete year-scale airport observation temperature series for settlement calibration. Returns every observation within the… | $0.01 per call |
+| [`weather-underground/historical-airport-temperature-series`](../models/weather-underground/historical-airport-temperature-series.md) | Retrieve a complete year-scale airport observation temperature series for settlement calibration. Returns every observation within the… | [$0.01 per call](https://sandbaseai.github.io/cli/?model=weather-underground%2Fhistorical-airport-temperature-series#inspect) |
 
 ## Quick start
 

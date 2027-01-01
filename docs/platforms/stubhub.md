@@ -2,9 +2,9 @@
 
 Call 1 StubHub endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`stubhub/search`](../models/stubhub/search.md) | Search public StubHub events by keywords such as an artist, team, venue or city. | variable (reference: $0.01) |
+| [`stubhub/search`](../models/stubhub/search.md) | Search public StubHub events by keywords such as an artist, team, venue or city. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=stubhub%2Fsearch#inspect) |
 
 ## Quick start
 

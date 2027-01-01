@@ -2,11 +2,11 @@
 
 Call 3 Bloomberg OpenFIGI endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`openfigi/list-mapping-values`](../models/openfigi/list-mapping-values.md) | When you need valid values for OpenFIGI mapping or search filters. | variable (reference: $0.001) |
-| [`openfigi/map-identifier`](../models/openfigi/map-identifier.md) | When you have a ticker, ISIN, CUSIP, SEDOL, or FIGI and want canonical OpenFIGI identifiers, security type, market sector, and exchange… | variable (reference: $0.002) |
-| [`openfigi/search-instruments`](../models/openfigi/search-instruments.md) | When you have a company name or keyword and want matching FIGIs, tickers, and exchange listings. | variable (reference: $0.002) |
+| [`openfigi/list-mapping-values`](../models/openfigi/list-mapping-values.md) | When you need valid values for OpenFIGI mapping or search filters. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=openfigi%2Flist-mapping-values#inspect) |
+| [`openfigi/map-identifier`](../models/openfigi/map-identifier.md) | When you have a ticker, ISIN, CUSIP, SEDOL, or FIGI and want canonical OpenFIGI identifiers, security type, market sector, and exchange… | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=openfigi%2Fmap-identifier#inspect) |
+| [`openfigi/search-instruments`](../models/openfigi/search-instruments.md) | When you have a company name or keyword and want matching FIGIs, tickers, and exchange listings. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=openfigi%2Fsearch-instruments#inspect) |
 
 ## Quick start
 

@@ -2,11 +2,11 @@
 
 Call 3 impots.gouv.fr endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`impots-gouv-fr/get-article`](../models/impots-gouv-fr/get-article.md) | Reading the full text, breadcrumbs, publication date, and PDF links of a specific impots.gouv.fr article. | variable (reference: $0.002) |
-| [`impots-gouv-fr/list-news`](../models/impots-gouv-fr/list-news.md) | Monitoring recent French tax deadlines, regulatory changes, and DGFiP announcements. | variable (reference: $0.002) |
-| [`impots-gouv-fr/search-guidance`](../models/impots-gouv-fr/search-guidance.md) | Searching French personal, business, or international tax guidance (TVA, impot sur le revenu, CFE, etc.) on impots.gouv.fr. | variable (reference: $0.002) |
+| [`impots-gouv-fr/get-article`](../models/impots-gouv-fr/get-article.md) | Reading the full text, breadcrumbs, publication date, and PDF links of a specific impots.gouv.fr article. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=impots-gouv-fr%2Fget-article#inspect) |
+| [`impots-gouv-fr/list-news`](../models/impots-gouv-fr/list-news.md) | Monitoring recent French tax deadlines, regulatory changes, and DGFiP announcements. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=impots-gouv-fr%2Flist-news#inspect) |
+| [`impots-gouv-fr/search-guidance`](../models/impots-gouv-fr/search-guidance.md) | Searching French personal, business, or international tax guidance (TVA, impot sur le revenu, CFE, etc.) on impots.gouv.fr. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=impots-gouv-fr%2Fsearch-guidance#inspect) |
 
 ## Quick start
 

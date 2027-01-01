@@ -2,9 +2,9 @@
 
 Call 1 Vipshop endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`vipshop/product-detail`](../models/vipshop/product-detail.md) | Retrieve detailed product specifications, catalog attributes, and listing metadata from Vipshop using a unique product ID. | $0.042857 per call |
+| [`vipshop/product-detail`](../models/vipshop/product-detail.md) | Retrieve detailed product specifications, catalog attributes, and listing metadata from Vipshop using a unique product ID. | [$0.042857 per call](https://sandbaseai.github.io/cli/?model=vipshop%2Fproduct-detail#inspect) |
 
 ## Quick start
 

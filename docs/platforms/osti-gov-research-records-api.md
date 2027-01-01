@@ -2,10 +2,10 @@
 
 Call 2 OSTI.GOV Research Records API endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`osti/get-record`](../models/osti/get-record.md) | Fetching detailed bibliographic metadata, abstract, authors, DOI, subjects, and links for a known OSTI ID. | variable (reference: $0.002) |
-| [`osti/search-records`](../models/osti/search-records.md) | Finding US Department of Energy scientific papers, technical reports, patents, datasets, or conference proceedings. | variable (reference: $0.002) |
+| [`osti/get-record`](../models/osti/get-record.md) | Fetching detailed bibliographic metadata, abstract, authors, DOI, subjects, and links for a known OSTI ID. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=osti%2Fget-record#inspect) |
+| [`osti/search-records`](../models/osti/search-records.md) | Finding US Department of Energy scientific papers, technical reports, patents, datasets, or conference proceedings. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=osti%2Fsearch-records#inspect) |
 
 ## Quick start
 

@@ -2,11 +2,11 @@
 
 Call 3 Alberta King's Printer endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`kings-printer-alberta-ca/get-gazette-issue`](../models/kings-printer-alberta-ca/get-gazette-issue.md) | After list_gazette_issues. | variable (reference: $0.01) |
-| [`kings-printer-alberta-ca/get-legislation`](../models/kings-printer-alberta-ca/get-legislation.md) | After search_legislation. | variable (reference: $0.01) |
-| [`kings-printer-alberta-ca/list-gazette-issues`](../models/kings-printer-alberta-ca/list-gazette-issues.md) | To find which Gazette issues exist for a year and their ordinals before get_gazette_issue, or to get the Index of Regulations URL for the… | variable (reference: $0.01) |
+| [`kings-printer-alberta-ca/get-gazette-issue`](../models/kings-printer-alberta-ca/get-gazette-issue.md) | After list_gazette_issues. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=kings-printer-alberta-ca%2Fget-gazette-issue#inspect) |
+| [`kings-printer-alberta-ca/get-legislation`](../models/kings-printer-alberta-ca/get-legislation.md) | After search_legislation. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=kings-printer-alberta-ca%2Fget-legislation#inspect) |
+| [`kings-printer-alberta-ca/list-gazette-issues`](../models/kings-printer-alberta-ca/list-gazette-issues.md) | To find which Gazette issues exist for a year and their ordinals before get_gazette_issue, or to get the Index of Regulations URL for the… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=kings-printer-alberta-ca%2Flist-gazette-issues#inspect) |
 
 ## Quick start
 

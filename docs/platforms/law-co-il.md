@@ -2,12 +2,12 @@
 
 Call 4 law.co.il endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`law-co-il/coverage-latest-feed`](../models/law-co-il/coverage-latest-feed.md) | Poll for new rulings, news, articles or legislation. | variable (reference: $0.01) |
-| [`law-co-il/rulings-get-item`](../models/law-co-il/rulings-get-item.md) | Pass a card's url (or its path) from search, list_items or latest_feed. | variable (reference: $0.01) |
-| [`law-co-il/rulings-list-items`](../models/law-co-il/rulings-list-items.md) | List publication summaries and legal decisions from law.co.il by section. Fetch paginated entries ordered newest first with optional topic… | variable (reference: $0.01) |
-| [`law-co-il/rulings-search`](../models/law-co-il/rulings-search.md) | Start here to find rulings or coverage by keyword, party name or subject in Hebrew (the rulings archive is Hebrew-only; English terms… | variable (reference: $0.01) |
+| [`law-co-il/coverage-latest-feed`](../models/law-co-il/coverage-latest-feed.md) | Poll for new rulings, news, articles or legislation. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=law-co-il%2Fcoverage-latest-feed#inspect) |
+| [`law-co-il/rulings-get-item`](../models/law-co-il/rulings-get-item.md) | Pass a card's url (or its path) from search, list_items or latest_feed. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=law-co-il%2Frulings-get-item#inspect) |
+| [`law-co-il/rulings-list-items`](../models/law-co-il/rulings-list-items.md) | List publication summaries and legal decisions from law.co.il by section. Fetch paginated entries ordered newest first with optional topic… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=law-co-il%2Frulings-list-items#inspect) |
+| [`law-co-il/rulings-search`](../models/law-co-il/rulings-search.md) | Start here to find rulings or coverage by keyword, party name or subject in Hebrew (the rulings archive is Hebrew-only; English terms… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=law-co-il%2Frulings-search#inspect) |
 
 ## Quick start
 

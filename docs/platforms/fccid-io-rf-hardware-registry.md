@@ -2,12 +2,12 @@
 
 Call 4 FCCID.io RF Hardware Registry endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`fccid/get-fcc-id`](../models/fccid/get-fcc-id.md) | Inspecting hardware specifications, model numbers, and RF frequency bands for a known FCC ID. | variable (reference: $0.002) |
-| [`fccid/get-grantee`](../models/fccid/get-grantee.md) | Listing hardware products filed by a specific manufacturer's FCC grantee code. | variable (reference: $0.002) |
-| [`fccid/list-recent-filings`](../models/fccid/list-recent-filings.md) | Monitoring newly certified wireless hardware, Bluetooth/Wi-Fi devices, and recent FCC ID filings. | variable (reference: $0.002) |
-| [`fccid/search-by-frequency`](../models/fccid/search-by-frequency.md) | Search FCC ID certified wireless devices by radio frequency spectrum. Query registered hardware using lower and upper frequency bounds in… | variable (reference: $0.002) |
+| [`fccid/get-fcc-id`](../models/fccid/get-fcc-id.md) | Inspecting hardware specifications, model numbers, and RF frequency bands for a known FCC ID. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=fccid%2Fget-fcc-id#inspect) |
+| [`fccid/get-grantee`](../models/fccid/get-grantee.md) | Listing hardware products filed by a specific manufacturer's FCC grantee code. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=fccid%2Fget-grantee#inspect) |
+| [`fccid/list-recent-filings`](../models/fccid/list-recent-filings.md) | Monitoring newly certified wireless hardware, Bluetooth/Wi-Fi devices, and recent FCC ID filings. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=fccid%2Flist-recent-filings#inspect) |
+| [`fccid/search-by-frequency`](../models/fccid/search-by-frequency.md) | Search FCC ID certified wireless devices by radio frequency spectrum. Query registered hardware using lower and upper frequency bounds in… | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=fccid%2Fsearch-by-frequency#inspect) |
 
 ## Quick start
 

@@ -2,11 +2,11 @@
 
 Call 3 Frankfurter ECB Exchange Rates endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`frankfurter/currencies`](../models/frankfurter/currencies.md) | Use to discover valid 3-letter currency codes before querying latest_rates or historical_rates. | variable (reference: $0.001) |
-| [`frankfurter/historical-rates`](../models/frankfurter/historical-rates.md) | Use to look up historical ECB FX rates on a specific date. | variable (reference: $0.002) |
-| [`frankfurter/latest-rates`](../models/frankfurter/latest-rates.md) | Use to get current ECB FX rates or convert an amount from a base currency into one or more target currencies. | variable (reference: $0.002) |
+| [`frankfurter/currencies`](../models/frankfurter/currencies.md) | Use to discover valid 3-letter currency codes before querying latest_rates or historical_rates. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=frankfurter%2Fcurrencies#inspect) |
+| [`frankfurter/historical-rates`](../models/frankfurter/historical-rates.md) | Use to look up historical ECB FX rates on a specific date. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=frankfurter%2Fhistorical-rates#inspect) |
+| [`frankfurter/latest-rates`](../models/frankfurter/latest-rates.md) | Use to get current ECB FX rates or convert an amount from a base currency into one or more target currencies. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=frankfurter%2Flatest-rates#inspect) |
 
 ## Quick start
 

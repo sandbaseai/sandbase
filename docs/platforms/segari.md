@@ -2,9 +2,9 @@
 
 Call 1 Segari endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`segari/scrape/product`](../models/segari/scrape/product.md) | Extract structured data from a Segari product page URL: price, availability and product details. | $0.024 per call |
+| [`segari/scrape/product`](../models/segari/scrape/product.md) | Extract structured data from a Segari product page URL: price, availability and product details. | [$0.024 per call](https://sandbaseai.github.io/cli/?model=segari%2Fscrape%2Fproduct#inspect) |
 
 ## Quick start
 

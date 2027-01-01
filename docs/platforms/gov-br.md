@@ -2,11 +2,11 @@
 
 Call 3 gov.br endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`gov-br/list-agencies`](../models/gov-br/list-agencies.md) | Search Brazilian federal agency portals hosted on gov.br with an optional query to retrieve agency names, administrative groups, URLs, and… | variable (reference: $0.01) |
-| [`gov-br/list-news`](../models/gov-br/list-news.md) | To see what a Brazilian federal agency or ministry has published recently (Receita Federal tax and customs news, Anvisa health-regulation… | variable (reference: $0.01) |
-| [`gov-br/read-page`](../models/gov-br/read-page.md) | Pull full content, metadata, and linked file attachments from any gov.br webpage by submitting a target URL and optional character limit. | variable (reference: $0.01) |
+| [`gov-br/list-agencies`](../models/gov-br/list-agencies.md) | Search Brazilian federal agency portals hosted on gov.br with an optional query to retrieve agency names, administrative groups, URLs, and… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=gov-br%2Flist-agencies#inspect) |
+| [`gov-br/list-news`](../models/gov-br/list-news.md) | To see what a Brazilian federal agency or ministry has published recently (Receita Federal tax and customs news, Anvisa health-regulation… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=gov-br%2Flist-news#inspect) |
+| [`gov-br/read-page`](../models/gov-br/read-page.md) | Pull full content, metadata, and linked file attachments from any gov.br webpage by submitting a target URL and optional character limit. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=gov-br%2Fread-page#inspect) |
 
 ## Quick start
 

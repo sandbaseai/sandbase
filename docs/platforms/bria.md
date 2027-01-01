@@ -2,10 +2,10 @@
 
 Call 2 Bria models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`bria/video/background-removal/3.0`](../models/bria/video/background-removal/3.0.md) | Video Background Removal 3.0 by Bria - AI-powered video editing and transformation. Apply style transfer, motion control, lip-sync, and… | variable (reference: $0.25) |
-| [`bria/video/increase-resolution`](../models/bria/video/increase-resolution.md) | Video Increase Resolution by Bria enlarges a video under 30 seconds by 2× or 4×, optionally keeping its audio, and exports to MP4, MOV,… | variable (reference: $0.7) |
+| [`bria/video/background-removal/3.0`](../models/bria/video/background-removal/3.0.md) | Video Background Removal 3.0 by Bria - AI-powered video editing and transformation. Apply style transfer, motion control, lip-sync, and… | [variable (reference: $0.25)](https://sandbaseai.github.io/cli/?model=bria%2Fvideo%2Fbackground-removal%2F3.0#inspect) |
+| [`bria/video/increase-resolution`](../models/bria/video/increase-resolution.md) | Video Increase Resolution by Bria enlarges a video under 30 seconds by 2× or 4×, optionally keeping its audio, and exports to MP4, MOV,… | [variable (reference: $0.7)](https://sandbaseai.github.io/cli/?model=bria%2Fvideo%2Fincrease-resolution#inspect) |
 
 ## Quick start
 

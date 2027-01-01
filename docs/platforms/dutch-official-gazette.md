@@ -2,10 +2,10 @@
 
 Call 2 Dutch Official Gazette endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`officielebekendmakingen-nl/get-publication`](../models/officielebekendmakingen-nl/get-publication.md) | Reading the full official text and metadata of a Staatsblad, Staatscourant, Tractatenblad, Gemeenteblad, or Kamerstuk publication. | variable (reference: $0.002) |
-| [`officielebekendmakingen-nl/search-publications`](../models/officielebekendmakingen-nl/search-publications.md) | Searching Dutch laws, royal decrees, ministerial orders, parliamentary papers, or municipal notices on officielebekendmakingen.nl. | variable (reference: $0.002) |
+| [`officielebekendmakingen-nl/get-publication`](../models/officielebekendmakingen-nl/get-publication.md) | Reading the full official text and metadata of a Staatsblad, Staatscourant, Tractatenblad, Gemeenteblad, or Kamerstuk publication. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=officielebekendmakingen-nl%2Fget-publication#inspect) |
+| [`officielebekendmakingen-nl/search-publications`](../models/officielebekendmakingen-nl/search-publications.md) | Searching Dutch laws, royal decrees, ministerial orders, parliamentary papers, or municipal notices on officielebekendmakingen.nl. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=officielebekendmakingen-nl%2Fsearch-publications#inspect) |
 
 ## Quick start
 

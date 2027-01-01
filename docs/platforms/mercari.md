@@ -2,11 +2,11 @@
 
 Call 3 Mercari endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`mercari/product`](../models/mercari/product.md) | Get one Mercari US or Japan listing by item id or URL: title, description, price, original price, status, condition, brand, category,… | variable (reference: $0.0012) |
-| [`mercari/search`](../models/mercari/search.md) | Search active Mercari US or Japan listings for sale by keyword with optional price-range, condition, category, brand, and sort filters,… | variable (reference: $0.0012) |
-| [`mercari/sold-listings`](../models/mercari/sold-listings.md) | Search Mercari US or Japan sold listings by keyword with optional price-range, condition, category, brand, and sort filters, page by page,… | variable (reference: $0.0012) |
+| [`mercari/product`](../models/mercari/product.md) | Get one Mercari US or Japan listing by item id or URL: title, description, price, original price, status, condition, brand, category,… | [variable (reference: $0.0012)](https://sandbaseai.github.io/cli/?model=mercari%2Fproduct#inspect) |
+| [`mercari/search`](../models/mercari/search.md) | Search active Mercari US or Japan listings for sale by keyword with optional price-range, condition, category, brand, and sort filters,… | [variable (reference: $0.0012)](https://sandbaseai.github.io/cli/?model=mercari%2Fsearch#inspect) |
+| [`mercari/sold-listings`](../models/mercari/sold-listings.md) | Search Mercari US or Japan sold listings by keyword with optional price-range, condition, category, brand, and sort filters, page by page,… | [variable (reference: $0.0012)](https://sandbaseai.github.io/cli/?model=mercari%2Fsold-listings#inspect) |
 
 ## Quick start
 

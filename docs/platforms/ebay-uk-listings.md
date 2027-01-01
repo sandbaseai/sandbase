@@ -2,9 +2,9 @@
 
 Call 1 eBay UK listings endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`ebay-co-uk/listing`](../models/ebay-co-uk/listing.md) | You have an eBay item number or /itm/ URL and want the listing and who actually sells it. | variable (reference: $0.02) |
+| [`ebay-co-uk/listing`](../models/ebay-co-uk/listing.md) | You have an eBay item number or /itm/ URL and want the listing and who actually sells it. | [variable (reference: $0.02)](https://sandbaseai.github.io/cli/?model=ebay-co-uk%2Flisting#inspect) |
 
 ## Quick start
 

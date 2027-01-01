@@ -2,11 +2,11 @@
 
 Call 3 OpenCVE endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`opencve/get-cve`](../models/opencve/get-cve.md) | Look up vulnerability records by CVE ID. Get CVSS severity ratings, EPSS exploit prediction scores, CWE classifications, and security… | variable (reference: $0.002) |
-| [`opencve/search-cves`](../models/opencve/search-cves.md) | Searching recent or historical CVEs with CVSS, EPSS, KEV, and affected vendor/product tags. | variable (reference: $0.002) |
-| [`opencve/search-vendors`](../models/opencve/search-vendors.md) | Finding OpenCVE vendor slugs to filter vulnerabilities by vendor. | variable (reference: $0.002) |
+| [`opencve/get-cve`](../models/opencve/get-cve.md) | Look up vulnerability records by CVE ID. Get CVSS severity ratings, EPSS exploit prediction scores, CWE classifications, and security… | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=opencve%2Fget-cve#inspect) |
+| [`opencve/search-cves`](../models/opencve/search-cves.md) | Searching recent or historical CVEs with CVSS, EPSS, KEV, and affected vendor/product tags. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=opencve%2Fsearch-cves#inspect) |
+| [`opencve/search-vendors`](../models/opencve/search-vendors.md) | Finding OpenCVE vendor slugs to filter vulnerabilities by vendor. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=opencve%2Fsearch-vendors#inspect) |
 
 ## Quick start
 

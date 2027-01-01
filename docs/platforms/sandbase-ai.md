@@ -8,16 +8,16 @@ Choose a category, then open an ID for pricing, inputs and code examples.
 
 ## Image models
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`sandbase-ai/cat-vton`](../models/sandbase-ai/cat-vton.md) | CatVTON is a virtual try-on model. It dresses the person in a photo with a garment from a second image, with controls for the covered body… | $0.00125 per call |
+| [`sandbase-ai/cat-vton`](../models/sandbase-ai/cat-vton.md) | CatVTON is a virtual try-on model. It dresses the person in a photo with a garment from a second image, with controls for the covered body… | [$0.00125 per call](https://sandbaseai.github.io/cli/?model=sandbase-ai%2Fcat-vton#inspect) |
 
 ## Audio models
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`sandbase-ai/index-tts-2`](../models/sandbase-ai/index-tts-2.md) | Index TTS 2.0 from bilibili's IndexTeam speaks text in the voice of a reference recording (zero-shot cloning) and controls emotion… | variable (reference: $0.02) |
-| [`sandbase-ai/orpheus-tts`](../models/sandbase-ai/orpheus-tts.md) | Orpheus TTS is a Llama-based English speech model that reads text with human-like intonation in eight voices and renders inline emotive… | $0.0034 per run in this example (actual price may vary) |
+| [`sandbase-ai/index-tts-2`](../models/sandbase-ai/index-tts-2.md) | Index TTS 2.0 from bilibili's IndexTeam speaks text in the voice of a reference recording (zero-shot cloning) and controls emotion… | [variable (reference: $0.02)](https://sandbaseai.github.io/cli/?model=sandbase-ai%2Findex-tts-2#inspect) |
+| [`sandbase-ai/orpheus-tts`](../models/sandbase-ai/orpheus-tts.md) | Orpheus TTS is a Llama-based English speech model that reads text with human-like intonation in eight voices and renders inline emotive… | [$0.0034 per run in this example (actual price may vary)](https://sandbaseai.github.io/cli/?model=sandbase-ai%2Forpheus-tts#inspect) |
 
 ## Quick start
 

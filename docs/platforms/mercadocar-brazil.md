@@ -2,10 +2,10 @@
 
 Call 2 MercadoCar Brazil endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`mercadocar-com-br/get-product`](../models/mercadocar-com-br/get-product.md) | Retrieving manufacturer, part number (MPN), BRL price, installment options, stock availability, vehicle compatibility, and categories for… | variable (reference: $0.001) |
-| [`mercadocar-com-br/search-products`](../models/mercadocar-com-br/search-products.md) | Finding auto parts, filters, brakes, and accessories on mercadocar.com.br with BRL prices and product links. | variable (reference: $0.002) |
+| [`mercadocar-com-br/get-product`](../models/mercadocar-com-br/get-product.md) | Retrieving manufacturer, part number (MPN), BRL price, installment options, stock availability, vehicle compatibility, and categories for… | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=mercadocar-com-br%2Fget-product#inspect) |
+| [`mercadocar-com-br/search-products`](../models/mercadocar-com-br/search-products.md) | Finding auto parts, filters, brakes, and accessories on mercadocar.com.br with BRL prices and product links. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=mercadocar-com-br%2Fsearch-products#inspect) |
 
 ## Quick start
 

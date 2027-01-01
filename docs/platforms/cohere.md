@@ -2,9 +2,9 @@
 
 Call 1 Cohere models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`cohere/transcribe`](../models/cohere/transcribe.md) | Cohere Transcribe converts recorded speech in 14 languages into accurate text with optional punctuation and capitalization. It is built… | variable (reference: $0.004167) |
+| [`cohere/transcribe`](../models/cohere/transcribe.md) | Cohere Transcribe converts recorded speech in 14 languages into accurate text with optional punctuation and capitalization. It is built… | [variable (reference: $0.004167)](https://sandbaseai.github.io/cli/?model=cohere%2Ftranscribe#inspect) |
 
 ## Quick start
 

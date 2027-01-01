@@ -2,10 +2,10 @@
 
 Call 2 MediaMarkt Netherlands endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`mediamarkt-nl/product`](../models/mediamarkt-nl/product.md) | Details, specs and EAN for an article number from `search` or a pasted mediamarkt.nl product URL. | variable (reference: $0.01) |
-| [`mediamarkt-nl/search`](../models/mediamarkt-nl/search.md) | Finding Dutch MediaMarkt products, prices and availability by keyword, or looking one product up by EAN/GTIN (exact hit or empty page);… | variable (reference: $0.01) |
+| [`mediamarkt-nl/product`](../models/mediamarkt-nl/product.md) | Details, specs and EAN for an article number from `search` or a pasted mediamarkt.nl product URL. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=mediamarkt-nl%2Fproduct#inspect) |
+| [`mediamarkt-nl/search`](../models/mediamarkt-nl/search.md) | Finding Dutch MediaMarkt products, prices and availability by keyword, or looking one product up by EAN/GTIN (exact hit or empty page);… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=mediamarkt-nl%2Fsearch#inspect) |
 
 ## Quick start
 

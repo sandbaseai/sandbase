@@ -2,11 +2,11 @@
 
 Call 3 RedFlagDeals endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`redflagdeals/get-deal`](../models/redflagdeals/get-deal.md) | Reading a deal's details and what the community says about it (price-match notes, stock, YMMV reports). | variable (reference: $0.01) |
-| [`redflagdeals/hot-deals`](../models/redflagdeals/hot-deals.md) | Browsing current Canadian deals, coupon threads or freebies. | variable (reference: $0.01) |
-| [`redflagdeals/search-deals`](../models/redflagdeals/search-deals.md) | Finding past or current Canadian deals for a product, brand or store. | variable (reference: $0.01) |
+| [`redflagdeals/get-deal`](../models/redflagdeals/get-deal.md) | Reading a deal's details and what the community says about it (price-match notes, stock, YMMV reports). | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=redflagdeals%2Fget-deal#inspect) |
+| [`redflagdeals/hot-deals`](../models/redflagdeals/hot-deals.md) | Browsing current Canadian deals, coupon threads or freebies. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=redflagdeals%2Fhot-deals#inspect) |
+| [`redflagdeals/search-deals`](../models/redflagdeals/search-deals.md) | Finding past or current Canadian deals for a product, brand or store. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=redflagdeals%2Fsearch-deals#inspect) |
 
 ## Quick start
 

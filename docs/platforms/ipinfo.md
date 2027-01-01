@@ -2,11 +2,11 @@
 
 Call 3 IPinfo endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`ipinfo/get-asn`](../models/ipinfo/get-asn.md) | Look up metadata and announced IP prefix ranges for any Autonomous System Number by providing an ASN identifier and an optional prefix… | variable (reference: $0.002) |
-| [`ipinfo/list-countries`](../models/ipinfo/list-countries.md) | Browsing or searching country-level IP space pages on ipinfo.io. | variable (reference: $0.002) |
-| [`ipinfo/lookup-ip`](../models/ipinfo/lookup-ip.md) | Enriching an IPv4 or IPv6 address with geographic location and network ownership. | variable (reference: $0.001) |
+| [`ipinfo/get-asn`](../models/ipinfo/get-asn.md) | Look up metadata and announced IP prefix ranges for any Autonomous System Number by providing an ASN identifier and an optional prefix… | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=ipinfo%2Fget-asn#inspect) |
+| [`ipinfo/list-countries`](../models/ipinfo/list-countries.md) | Browsing or searching country-level IP space pages on ipinfo.io. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=ipinfo%2Flist-countries#inspect) |
+| [`ipinfo/lookup-ip`](../models/ipinfo/lookup-ip.md) | Enriching an IPv4 or IPv6 address with geographic location and network ownership. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=ipinfo%2Flookup-ip#inspect) |
 
 ## Quick start
 

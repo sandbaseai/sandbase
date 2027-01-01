@@ -2,13 +2,13 @@
 
 Call 5 Truth Social endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`truth-social/post`](../models/truth-social/post.md) | Get a single Truth Social post by its URL - text, author, engagement (likes, comments, shares), and timestamp as clean JSON. | variable (reference: $0.0011) |
-| [`truth-social/profile`](../models/truth-social/profile.md) | Get a Truth Social account's public profile by handle - display name, bio, follower/following counts, and post count as clean JSON. | variable (reference: $0.0011) |
-| [`truth-social/replies`](../models/truth-social/replies.md) | List replies posted by a specific Truth Social account. Provide a username to inspect their reply history along with engagement statistics… | $0.002084–$0.01042 per run in these examples (actual price may fall outside this range) |
-| [`truth-social/trending`](../models/truth-social/trending.md) | List currently trending posts on Truth Social along with author profiles, engagement metrics, and attached media using optional pagination… | $0.002084–$0.01042 per run in these examples (actual price may fall outside this range) |
-| [`truth-social/user-posts`](../models/truth-social/user-posts.md) | List a Truth Social account's recent posts by handle - text, engagement (likes, comments, shares), and timestamps as clean JSON. | variable (reference: $0.0012) |
+| [`truth-social/post`](../models/truth-social/post.md) | Get a single Truth Social post by its URL - text, author, engagement (likes, comments, shares), and timestamp as clean JSON. | [variable (reference: $0.0011)](https://sandbaseai.github.io/cli/?model=truth-social%2Fpost#inspect) |
+| [`truth-social/profile`](../models/truth-social/profile.md) | Get a Truth Social account's public profile by handle - display name, bio, follower/following counts, and post count as clean JSON. | [variable (reference: $0.0011)](https://sandbaseai.github.io/cli/?model=truth-social%2Fprofile#inspect) |
+| [`truth-social/replies`](../models/truth-social/replies.md) | List replies posted by a specific Truth Social account. Provide a username to inspect their reply history along with engagement statistics… | [$0.002084–$0.01042 per run in these examples (actual price may fall outside this range)](https://sandbaseai.github.io/cli/?model=truth-social%2Freplies#inspect) |
+| [`truth-social/trending`](../models/truth-social/trending.md) | List currently trending posts on Truth Social along with author profiles, engagement metrics, and attached media using optional pagination… | [$0.002084–$0.01042 per run in these examples (actual price may fall outside this range)](https://sandbaseai.github.io/cli/?model=truth-social%2Ftrending#inspect) |
+| [`truth-social/user-posts`](../models/truth-social/user-posts.md) | List a Truth Social account's recent posts by handle - text, engagement (likes, comments, shares), and timestamps as clean JSON. | [variable (reference: $0.0012)](https://sandbaseai.github.io/cli/?model=truth-social%2Fuser-posts#inspect) |
 
 ## Quick start
 

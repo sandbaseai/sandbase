@@ -2,9 +2,9 @@
 
 Call 1 Ground Travel endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`ground-travel/search`](../models/ground-travel/search.md) | Search train and bus connections between European cities for a designated departure date. Returns scheduled operators, station locations,… | variable (reference: $0.00085) |
+| [`ground-travel/search`](../models/ground-travel/search.md) | Search train and bus connections between European cities for a designated departure date. Returns scheduled operators, station locations,… | [variable (reference: $0.00085)](https://sandbaseai.github.io/cli/?model=ground-travel%2Fsearch#inspect) |
 
 ## Quick start
 

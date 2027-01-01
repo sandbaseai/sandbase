@@ -2,10 +2,10 @@
 
 Call 2 Megekko endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`megekko-nl/product`](../models/megekko-nl/product.md) | Reading one Megekko product after search, or from a pasted megekko.nl/product/ URL. | variable (reference: $0.01) |
-| [`megekko-nl/search`](../models/megekko-nl/search.md) | Search the Megekko catalog by keyword and page number. Get matching products with names, identifiers, category paths, and stock… | variable (reference: $0.01) |
+| [`megekko-nl/product`](../models/megekko-nl/product.md) | Reading one Megekko product after search, or from a pasted megekko.nl/product/ URL. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=megekko-nl%2Fproduct#inspect) |
+| [`megekko-nl/search`](../models/megekko-nl/search.md) | Search the Megekko catalog by keyword and page number. Get matching products with names, identifiers, category paths, and stock… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=megekko-nl%2Fsearch#inspect) |
 
 ## Quick start
 

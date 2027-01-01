@@ -2,11 +2,11 @@
 
 Call 3 Modal endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`modal/get-doc`](../models/modal/get-doc.md) | Reading a specific Modal guide, example, or API reference page by path or modal.com/docs URL. | variable (reference: $0.002) |
-| [`modal/get-pricing`](../models/modal/get-pricing.md) | Checking Modal's current GPU compute prices (B200, H200, H100, A100, L40S, A10, L4, T4) in USD per second and per hour. | variable (reference: $0.002) |
-| [`modal/search-docs`](../models/modal/search-docs.md) | Finding Modal documentation pages on GPUs, sandboxes, volumes, web endpoints, CLI commands, and SDK reference. | variable (reference: $0.002) |
+| [`modal/get-doc`](../models/modal/get-doc.md) | Reading a specific Modal guide, example, or API reference page by path or modal.com/docs URL. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=modal%2Fget-doc#inspect) |
+| [`modal/get-pricing`](../models/modal/get-pricing.md) | Checking Modal's current GPU compute prices (B200, H200, H100, A100, L40S, A10, L4, T4) in USD per second and per hour. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=modal%2Fget-pricing#inspect) |
+| [`modal/search-docs`](../models/modal/search-docs.md) | Finding Modal documentation pages on GPUs, sandboxes, volumes, web endpoints, CLI commands, and SDK reference. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=modal%2Fsearch-docs#inspect) |
 
 ## Quick start
 

@@ -2,9 +2,9 @@
 
 Call 1 Dewu endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`dewu/product-summary`](../models/dewu/product-summary.md) | Look up overall product price summaries for items on Dewu using an SPU identifier, product URL, or share link. | $0.008334 per run in this example (actual price may vary) |
+| [`dewu/product-summary`](../models/dewu/product-summary.md) | Look up overall product price summaries for items on Dewu using an SPU identifier, product URL, or share link. | [$0.008334 per run in this example (actual price may vary)](https://sandbaseai.github.io/cli/?model=dewu%2Fproduct-summary#inspect) |
 
 ## Quick start
 

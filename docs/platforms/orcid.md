@@ -2,11 +2,11 @@
 
 Call 3 ORCID endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`orcid/get-profile`](../models/orcid/get-profile.md) | Inspect a researcher's public bio, affiliations, and profile metadata by ORCID iD. | variable (reference: $0.01) |
-| [`orcid/get-works`](../models/orcid/get-works.md) | Retrieve the bibliography of publications and outputs linked to an ORCID iD. | variable (reference: $0.01) |
-| [`orcid/search-researchers`](../models/orcid/search-researchers.md) | Find researchers and their ORCID iDs by name, institution, or topic. | variable (reference: $0.01) |
+| [`orcid/get-profile`](../models/orcid/get-profile.md) | Inspect a researcher's public bio, affiliations, and profile metadata by ORCID iD. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=orcid%2Fget-profile#inspect) |
+| [`orcid/get-works`](../models/orcid/get-works.md) | Retrieve the bibliography of publications and outputs linked to an ORCID iD. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=orcid%2Fget-works#inspect) |
+| [`orcid/search-researchers`](../models/orcid/search-researchers.md) | Find researchers and their ORCID iDs by name, institution, or topic. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=orcid%2Fsearch-researchers#inspect) |
 
 ## Quick start
 

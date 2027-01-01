@@ -2,11 +2,11 @@
 
 Call 3 ChemicalBook endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`chemicalbook/get-cas`](../models/chemicalbook/get-cas.md) | Looking up full chemical identification, structure strings (SMILES/InChI), and physical/safety properties for a known CAS number like… | variable (reference: $0.002) |
-| [`chemicalbook/get-product`](../models/chemicalbook/get-product.md) | Reading ChemicalBook's product property sheet for a known CBNumber returned by search_chemicals. | variable (reference: $0.002) |
-| [`chemicalbook/search-chemicals`](../models/chemicalbook/search-chemicals.md) | Finding a compound's CBNumber, CAS registry number, molecular formula, and formula weight on ChemicalBook. | variable (reference: $0.002) |
+| [`chemicalbook/get-cas`](../models/chemicalbook/get-cas.md) | Looking up full chemical identification, structure strings (SMILES/InChI), and physical/safety properties for a known CAS number like… | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=chemicalbook%2Fget-cas#inspect) |
+| [`chemicalbook/get-product`](../models/chemicalbook/get-product.md) | Reading ChemicalBook's product property sheet for a known CBNumber returned by search_chemicals. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=chemicalbook%2Fget-product#inspect) |
+| [`chemicalbook/search-chemicals`](../models/chemicalbook/search-chemicals.md) | Finding a compound's CBNumber, CAS registry number, molecular formula, and formula weight on ChemicalBook. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=chemicalbook%2Fsearch-chemicals#inspect) |
 
 ## Quick start
 

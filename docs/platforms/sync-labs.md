@@ -2,10 +2,10 @@
 
 Call 2 Sync Labs models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`sync/lipsync/3.0/image-to-video`](../models/sync/lipsync/3.0/image-to-video.md) | Sync 3 animates the face in a still image so it speaks the provided audio; the output matches the audio length. | variable (reference: $0.675) |
-| [`sync/lipsync/3.0/video-to-video`](../models/sync/lipsync/3.0/video-to-video.md) | Sync 3 by sync. re-animates the speaker's lips in an existing video to match new audio, with studio-grade identity preservation. | variable (reference: $0.675) |
+| [`sync/lipsync/3.0/image-to-video`](../models/sync/lipsync/3.0/image-to-video.md) | Sync 3 animates the face in a still image so it speaks the provided audio; the output matches the audio length. | [variable (reference: $0.675)](https://sandbaseai.github.io/cli/?model=sync%2Flipsync%2F3.0%2Fimage-to-video#inspect) |
+| [`sync/lipsync/3.0/video-to-video`](../models/sync/lipsync/3.0/video-to-video.md) | Sync 3 by sync. re-animates the speaker's lips in an existing video to match new audio, with studio-grade identity preservation. | [variable (reference: $0.675)](https://sandbaseai.github.io/cli/?model=sync%2Flipsync%2F3.0%2Fvideo-to-video#inspect) |
 
 ## Quick start
 

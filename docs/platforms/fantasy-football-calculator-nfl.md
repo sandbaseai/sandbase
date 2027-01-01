@@ -2,10 +2,10 @@
 
 Call 2 Fantasy Football Calculator NFL endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`fantasyfootballcalculator/adp`](../models/fantasyfootballcalculator/adp.md) | Where players go in drafts for a scoring format and league size, this season or any season back to 2007. | variable (reference: $0.01) |
-| [`fantasyfootballcalculator/rankings`](../models/fantasyfootballcalculator/rankings.md) | This week's start/sit order and projected points for a position in standard, PPR, half-PPR or 2-QB scoring, or long-term dynasty and… | variable (reference: $0.01) |
+| [`fantasyfootballcalculator/adp`](../models/fantasyfootballcalculator/adp.md) | Where players go in drafts for a scoring format and league size, this season or any season back to 2007. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=fantasyfootballcalculator%2Fadp#inspect) |
+| [`fantasyfootballcalculator/rankings`](../models/fantasyfootballcalculator/rankings.md) | This week's start/sit order and projected points for a position in standard, PPR, half-PPR or 2-QB scoring, or long-term dynasty and… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=fantasyfootballcalculator%2Frankings#inspect) |
 
 ## Quick start
 

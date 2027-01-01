@@ -2,12 +2,12 @@
 
 Call 4 BODACC endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`bodacc-fr/get-announcement`](../models/bodacc-fr/get-announcement.md) | When an announcement id or bodacc.fr detail URL is known (from search_announcements or a citation) and the full record is needed. | variable (reference: $0.01) |
-| [`bodacc-fr/list-announcement-categories`](../models/bodacc-fr/list-announcement-categories.md) | To pick a `family` or `type` code for search_announcements, or to see how announcements are distributed across categories. | variable (reference: $0.01) |
-| [`bodacc-fr/list-departments`](../models/bodacc-fr/list-departments.md) | To translate a department name to the code the search filter needs, or a code in an announcement to its region. | variable (reference: $0.01) |
-| [`bodacc-fr/search-announcements`](../models/bodacc-fr/search-announcements.md) | Search French BODACC commercial legal notices by SIREN, company name, department, or date to retrieve filing metadata, court records, and… | variable (reference: $0.01) |
+| [`bodacc-fr/get-announcement`](../models/bodacc-fr/get-announcement.md) | When an announcement id or bodacc.fr detail URL is known (from search_announcements or a citation) and the full record is needed. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=bodacc-fr%2Fget-announcement#inspect) |
+| [`bodacc-fr/list-announcement-categories`](../models/bodacc-fr/list-announcement-categories.md) | To pick a `family` or `type` code for search_announcements, or to see how announcements are distributed across categories. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=bodacc-fr%2Flist-announcement-categories#inspect) |
+| [`bodacc-fr/list-departments`](../models/bodacc-fr/list-departments.md) | To translate a department name to the code the search filter needs, or a code in an announcement to its region. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=bodacc-fr%2Flist-departments#inspect) |
+| [`bodacc-fr/search-announcements`](../models/bodacc-fr/search-announcements.md) | Search French BODACC commercial legal notices by SIREN, company name, department, or date to retrieve filing metadata, court records, and… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=bodacc-fr%2Fsearch-announcements#inspect) |
 
 ## Quick start
 

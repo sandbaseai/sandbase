@@ -2,10 +2,10 @@
 
 Call 2 Oregon Open Data Portal endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`data-oregon/get-license`](../models/data-oregon/get-license.md) | Check that an Oregon contractor is currently licensed and read its endorsements, bonds, insurance and expiration dates. | variable (reference: $0.01) |
-| [`data-oregon/search-contractors`](../models/data-oregon/search-contractors.md) | Find an Oregon contractor by business or person name, licence number, city, ZIP, county or licence type, or poll CCB for licences and… | variable (reference: $0.01) |
+| [`data-oregon/get-license`](../models/data-oregon/get-license.md) | Check that an Oregon contractor is currently licensed and read its endorsements, bonds, insurance and expiration dates. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=data-oregon%2Fget-license#inspect) |
+| [`data-oregon/search-contractors`](../models/data-oregon/search-contractors.md) | Find an Oregon contractor by business or person name, licence number, city, ZIP, county or licence type, or poll CCB for licences and… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=data-oregon%2Fsearch-contractors#inspect) |
 
 ## Quick start
 

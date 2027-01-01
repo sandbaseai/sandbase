@@ -2,12 +2,12 @@
 
 Call 4 Poland Tax Portal endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`podatki-gov-pl/get-article`](../models/podatki-gov-pl/get-article.md) | Reading the full Polish Ministry of Finance announcement or tax guidance document. | variable (reference: $0.002) |
-| [`podatki-gov-pl/list-news`](../models/podatki-gov-pl/list-news.md) | List official Polish tax portal announcements and legal changes. Search notices by keyword query with limit, page, and continuation cursor… | variable (reference: $0.002) |
-| [`podatki-gov-pl/lookup-vat-taxpayer`](../models/podatki-gov-pl/lookup-vat-taxpayer.md) | Verifying a Polish company's active VAT status, KRS/REGON numbers, registered address, and whitelisted bank accounts. | variable (reference: $0.002) |
-| [`podatki-gov-pl/verify-vat-bank-account`](../models/podatki-gov-pl/verify-vat-bank-account.md) | Compliance verification before paying a Polish VAT invoice (split-payment / White List check). | variable (reference: $0.002) |
+| [`podatki-gov-pl/get-article`](../models/podatki-gov-pl/get-article.md) | Reading the full Polish Ministry of Finance announcement or tax guidance document. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=podatki-gov-pl%2Fget-article#inspect) |
+| [`podatki-gov-pl/list-news`](../models/podatki-gov-pl/list-news.md) | List official Polish tax portal announcements and legal changes. Search notices by keyword query with limit, page, and continuation cursor… | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=podatki-gov-pl%2Flist-news#inspect) |
+| [`podatki-gov-pl/lookup-vat-taxpayer`](../models/podatki-gov-pl/lookup-vat-taxpayer.md) | Verifying a Polish company's active VAT status, KRS/REGON numbers, registered address, and whitelisted bank accounts. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=podatki-gov-pl%2Flookup-vat-taxpayer#inspect) |
+| [`podatki-gov-pl/verify-vat-bank-account`](../models/podatki-gov-pl/verify-vat-bank-account.md) | Compliance verification before paying a Polish VAT invoice (split-payment / White List check). | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=podatki-gov-pl%2Fverify-vat-bank-account#inspect) |
 
 ## Quick start
 

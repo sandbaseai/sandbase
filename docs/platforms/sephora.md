@@ -2,11 +2,11 @@
 
 Call 3 Sephora endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`sephora/category-products`](../models/sephora/category-products.md) | Browse a Sephora category by id from `search_products` categories or a previous listing. | variable (reference: $0.01) |
-| [`sephora/get-product`](../models/sephora/get-product.md) | Price, variants, stock and rating summary for one Sephora product (`P…` id or a sephora.com/product/ URL). | variable (reference: $0.01) |
-| [`sephora/search-products`](../models/sephora/search-products.md) | Find Sephora products for a keyword, brand or product type; take `product_id` to `get_product` for variants and stock. | variable (reference: $0.01) |
+| [`sephora/category-products`](../models/sephora/category-products.md) | Browse a Sephora category by id from `search_products` categories or a previous listing. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=sephora%2Fcategory-products#inspect) |
+| [`sephora/get-product`](../models/sephora/get-product.md) | Price, variants, stock and rating summary for one Sephora product (`P…` id or a sephora.com/product/ URL). | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=sephora%2Fget-product#inspect) |
+| [`sephora/search-products`](../models/sephora/search-products.md) | Find Sephora products for a keyword, brand or product type; take `product_id` to `get_product` for variants and stock. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=sephora%2Fsearch-products#inspect) |
 
 ## Quick start
 

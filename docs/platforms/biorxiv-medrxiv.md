@@ -2,10 +2,10 @@
 
 Call 2 bioRxiv & medRxiv endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`biorxiv/get-preprint`](../models/biorxiv/get-preprint.md) | Use when you have a bioRxiv or medRxiv DOI and need its title, authors, abstract, category, license, JATS XML link and version history. | variable (reference: $0.001) |
-| [`biorxiv/get-published-version`](../models/biorxiv/get-published-version.md) | Use when you have a preprint DOI and want to check whether it was published in a journal and get the published DOI and journal name. | variable (reference: $0.001) |
+| [`biorxiv/get-preprint`](../models/biorxiv/get-preprint.md) | Use when you have a bioRxiv or medRxiv DOI and need its title, authors, abstract, category, license, JATS XML link and version history. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=biorxiv%2Fget-preprint#inspect) |
+| [`biorxiv/get-published-version`](../models/biorxiv/get-published-version.md) | Use when you have a preprint DOI and want to check whether it was published in a journal and get the published DOI and journal name. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=biorxiv%2Fget-published-version#inspect) |
 
 ## Quick start
 

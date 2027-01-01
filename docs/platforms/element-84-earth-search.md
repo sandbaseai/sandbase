@@ -2,9 +2,9 @@
 
 Call 1 Element 84 Earth Search endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`earth-search-aws-element84/scene-detail`](../models/earth-search-aws-element84/scene-detail.md) | When you need asset URLs or raster metadata for a scene id returned by search_scenes. | variable (reference: $0.01) |
+| [`earth-search-aws-element84/scene-detail`](../models/earth-search-aws-element84/scene-detail.md) | When you need asset URLs or raster metadata for a scene id returned by search_scenes. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=earth-search-aws-element84%2Fscene-detail#inspect) |
 
 ## Quick start
 

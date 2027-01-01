@@ -2,9 +2,9 @@
 
 Call 1 ResearchGate endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`researchgate/publications`](../models/researchgate/publications.md) | Search for research papers, books, and articles on ResearchGate using text queries and boolean operators. Returns titles, author details,… | $0.01 per call |
+| [`researchgate/publications`](../models/researchgate/publications.md) | Search for research papers, books, and articles on ResearchGate using text queries and boolean operators. Returns titles, author details,… | [$0.01 per call](https://sandbaseai.github.io/cli/?model=researchgate%2Fpublications#inspect) |
 
 ## Quick start
 

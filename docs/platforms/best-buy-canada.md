@@ -2,13 +2,13 @@
 
 Call 5 Best Buy Canada endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`bestbuy-ca/check-stock`](../models/bestbuy-ca/check-stock.md) | Is this product in stock online, or for pickup near a Canadian postal code or at a given store, and when would it arrive. | variable (reference: $0.004) |
-| [`bestbuy-ca/find-stores`](../models/bestbuy-ca/find-stores.md) | Finding a Canadian Best Buy, its hours, or the store number for check_stock. | variable (reference: $0.002) |
-| [`bestbuy-ca/get-product`](../models/bestbuy-ca/get-product.md) | Checking one Best Buy Canada product: its current price, sale end, seller, condition or specifications. | variable (reference: $0.004) |
-| [`bestbuy-ca/list-categories`](../models/bestbuy-ca/list-categories.md) | Getting the category_id for search_products. | variable (reference: $0.001) |
-| [`bestbuy-ca/search-products`](../models/bestbuy-ca/search-products.md) | Finding or comparing products, prices and online stock at Best Buy in Canada. | variable (reference: $0.004) |
+| [`bestbuy-ca/check-stock`](../models/bestbuy-ca/check-stock.md) | Is this product in stock online, or for pickup near a Canadian postal code or at a given store, and when would it arrive. | [variable (reference: $0.004)](https://sandbaseai.github.io/cli/?model=bestbuy-ca%2Fcheck-stock#inspect) |
+| [`bestbuy-ca/find-stores`](../models/bestbuy-ca/find-stores.md) | Finding a Canadian Best Buy, its hours, or the store number for check_stock. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=bestbuy-ca%2Ffind-stores#inspect) |
+| [`bestbuy-ca/get-product`](../models/bestbuy-ca/get-product.md) | Checking one Best Buy Canada product: its current price, sale end, seller, condition or specifications. | [variable (reference: $0.004)](https://sandbaseai.github.io/cli/?model=bestbuy-ca%2Fget-product#inspect) |
+| [`bestbuy-ca/list-categories`](../models/bestbuy-ca/list-categories.md) | Getting the category_id for search_products. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=bestbuy-ca%2Flist-categories#inspect) |
+| [`bestbuy-ca/search-products`](../models/bestbuy-ca/search-products.md) | Finding or comparing products, prices and online stock at Best Buy in Canada. | [variable (reference: $0.004)](https://sandbaseai.github.io/cli/?model=bestbuy-ca%2Fsearch-products#inspect) |
 
 ## Quick start
 

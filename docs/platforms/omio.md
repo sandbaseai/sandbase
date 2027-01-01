@@ -2,9 +2,9 @@
 
 Call 1 Omio endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`omio/search`](../models/omio/search.md) | Search multi-modal transit options across trains, buses, and flights using departure and arrival place identifiers and travel dates. | $0.01 per call |
+| [`omio/search`](../models/omio/search.md) | Search multi-modal transit options across trains, buses, and flights using departure and arrival place identifiers and travel dates. | [$0.01 per call](https://sandbaseai.github.io/cli/?model=omio%2Fsearch#inspect) |
 
 ## Quick start
 

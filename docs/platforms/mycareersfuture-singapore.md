@@ -2,11 +2,11 @@
 
 Call 3 MyCareersFuture Singapore endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`mycareersfuture-gov-sg/get-company`](../models/mycareersfuture-gov-sg/get-company.md) | Retrieving an employer's official name, SSIC 2020 industry classification, company description, and logo by Singapore UEN. | variable (reference: $0.001) |
-| [`mycareersfuture-gov-sg/get-job`](../models/mycareersfuture-gov-sg/get-job.md) | Fetching the full job description, required skills, minimum years of experience, vacancies, salary, and employer details for a specific… | variable (reference: $0.002) |
-| [`mycareersfuture-gov-sg/search-jobs`](../models/mycareersfuture-gov-sg/search-jobs.md) | Finding open jobs in Singapore with salary ranges, company UEN, employment types, position levels, districts, and application counts. | variable (reference: $0.002) |
+| [`mycareersfuture-gov-sg/get-company`](../models/mycareersfuture-gov-sg/get-company.md) | Retrieving an employer's official name, SSIC 2020 industry classification, company description, and logo by Singapore UEN. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=mycareersfuture-gov-sg%2Fget-company#inspect) |
+| [`mycareersfuture-gov-sg/get-job`](../models/mycareersfuture-gov-sg/get-job.md) | Fetching the full job description, required skills, minimum years of experience, vacancies, salary, and employer details for a specific… | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=mycareersfuture-gov-sg%2Fget-job#inspect) |
+| [`mycareersfuture-gov-sg/search-jobs`](../models/mycareersfuture-gov-sg/search-jobs.md) | Finding open jobs in Singapore with salary ranges, company UEN, employment types, position levels, districts, and application counts. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=mycareersfuture-gov-sg%2Fsearch-jobs#inspect) |
 
 ## Quick start
 

@@ -2,10 +2,10 @@
 
 Call 2 NASA Image and Video Library endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`images-nasa/get-asset`](../models/images-nasa/get-asset.md) | Get direct mp3/m4a/wav (or jpg/mp4) URLs, duration and credits for a clip found with search_media, or for a pasted images.nasa.gov/details… | variable (reference: $0.01) |
-| [`images-nasa/search-media`](../models/images-nasa/search-media.md) | Find license-clean NASA sound effects or media: "rocket launch audio", "mission control countdown", "Apollo 11 images", or an album's audio. | variable (reference: $0.01) |
+| [`images-nasa/get-asset`](../models/images-nasa/get-asset.md) | Get direct mp3/m4a/wav (or jpg/mp4) URLs, duration and credits for a clip found with search_media, or for a pasted images.nasa.gov/details… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=images-nasa%2Fget-asset#inspect) |
+| [`images-nasa/search-media`](../models/images-nasa/search-media.md) | Find license-clean NASA sound effects or media: "rocket launch audio", "mission control countdown", "Apollo 11 images", or an album's audio. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=images-nasa%2Fsearch-media#inspect) |
 
 ## Quick start
 

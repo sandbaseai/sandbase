@@ -2,11 +2,11 @@
 
 Call 3 PoE2DB endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`poe2db-tw/get-entity`](../models/poe2db-tw/get-entity.md) | Use when you have a PoE2DB slug (from search_database) or a poe2db.tw/us/... | variable (reference: $0.001) |
-| [`poe2db-tw/list-patch-notes`](../models/poe2db-tw/list-patch-notes.md) | Use to discover PoE2DB patch note version pages and obtain their slugs for get_entity. | variable (reference: $0.001) |
-| [`poe2db-tw/search-database`](../models/poe2db-tw/search-database.md) | Start here to find a Path of Exile 2 gem, unique item, passive, or wiki page slug for get_entity. | variable (reference: $0.002) |
+| [`poe2db-tw/get-entity`](../models/poe2db-tw/get-entity.md) | Use when you have a PoE2DB slug (from search_database) or a poe2db.tw/us/... | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=poe2db-tw%2Fget-entity#inspect) |
+| [`poe2db-tw/list-patch-notes`](../models/poe2db-tw/list-patch-notes.md) | Use to discover PoE2DB patch note version pages and obtain their slugs for get_entity. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=poe2db-tw%2Flist-patch-notes#inspect) |
+| [`poe2db-tw/search-database`](../models/poe2db-tw/search-database.md) | Start here to find a Path of Exile 2 gem, unique item, passive, or wiki page slug for get_entity. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=poe2db-tw%2Fsearch-database#inspect) |
 
 ## Quick start
 

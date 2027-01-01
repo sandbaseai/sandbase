@@ -2,9 +2,9 @@
 
 Call 1 Perplexity endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`perplexity/search`](../models/perplexity/search.md) | Ask Perplexity a web-grounded question and receive an answer with source citations. | variable (reference: $0.002) |
+| [`perplexity/search`](../models/perplexity/search.md) | Ask Perplexity a web-grounded question and receive an answer with source citations. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=perplexity%2Fsearch#inspect) |
 
 ## Quick start
 

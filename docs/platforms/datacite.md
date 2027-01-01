@@ -2,11 +2,11 @@
 
 Call 3 DataCite endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`datacite/get-client`](../models/datacite/get-client.md) | Inspect a DataCite repository client's name, symbol, type, active status, and domains. | variable (reference: $0.01) |
-| [`datacite/get-doi`](../models/datacite/get-doi.md) | Inspect a known DataCite DOI such as a Zenodo or Figshare dataset. | variable (reference: $0.01) |
-| [`datacite/search-dois`](../models/datacite/search-dois.md) | Find research datasets, software releases, or repositories registered with DataCite DOIs. | variable (reference: $0.01) |
+| [`datacite/get-client`](../models/datacite/get-client.md) | Inspect a DataCite repository client's name, symbol, type, active status, and domains. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=datacite%2Fget-client#inspect) |
+| [`datacite/get-doi`](../models/datacite/get-doi.md) | Inspect a known DataCite DOI such as a Zenodo or Figshare dataset. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=datacite%2Fget-doi#inspect) |
+| [`datacite/search-dois`](../models/datacite/search-dois.md) | Find research datasets, software releases, or repositories registered with DataCite DOIs. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=datacite%2Fsearch-dois#inspect) |
 
 ## Quick start
 

@@ -2,15 +2,15 @@
 
 Call 7 Priority Pass endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`prioritypass/get-airport-guide`](../models/prioritypass/get-airport-guide.md) | Terminal-level guidance for an airport that has a Priority Pass guide. | variable (reference: $0.01) |
-| [`prioritypass/get-article`](../models/prioritypass/get-article.md) | Read a press release or blog post found through list_articles. | variable (reference: $0.01) |
-| [`prioritypass/get-lounge`](../models/prioritypass/get-lounge.md) | Full detail for a lounge or restaurant from list_airport_lounges. | variable (reference: $0.01) |
-| [`prioritypass/list-airport-lounges`](../models/prioritypass/list-airport-lounges.md) | List the lounges and restaurants at an airport; feed lounge_slug into get_lounge. | variable (reference: $0.01) |
-| [`prioritypass/list-articles`](../models/prioritypass/list-articles.md) | Discover Priority Pass announcements and launches; feed slug into get_article. | variable (reference: $0.01) |
-| [`prioritypass/list-country-airports`](../models/prioritypass/list-country-airports.md) | Enumerate the airports of a country before listing lounges per airport. | variable (reference: $0.01) |
-| [`prioritypass/search-airports`](../models/prioritypass/search-airports.md) | Turn an airport or city name into country_slug and airport_slug before listing lounges. | variable (reference: $0.01) |
+| [`prioritypass/get-airport-guide`](../models/prioritypass/get-airport-guide.md) | Terminal-level guidance for an airport that has a Priority Pass guide. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=prioritypass%2Fget-airport-guide#inspect) |
+| [`prioritypass/get-article`](../models/prioritypass/get-article.md) | Read a press release or blog post found through list_articles. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=prioritypass%2Fget-article#inspect) |
+| [`prioritypass/get-lounge`](../models/prioritypass/get-lounge.md) | Full detail for a lounge or restaurant from list_airport_lounges. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=prioritypass%2Fget-lounge#inspect) |
+| [`prioritypass/list-airport-lounges`](../models/prioritypass/list-airport-lounges.md) | List the lounges and restaurants at an airport; feed lounge_slug into get_lounge. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=prioritypass%2Flist-airport-lounges#inspect) |
+| [`prioritypass/list-articles`](../models/prioritypass/list-articles.md) | Discover Priority Pass announcements and launches; feed slug into get_article. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=prioritypass%2Flist-articles#inspect) |
+| [`prioritypass/list-country-airports`](../models/prioritypass/list-country-airports.md) | Enumerate the airports of a country before listing lounges per airport. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=prioritypass%2Flist-country-airports#inspect) |
+| [`prioritypass/search-airports`](../models/prioritypass/search-airports.md) | Turn an airport or city name into country_slug and airport_slug before listing lounges. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=prioritypass%2Fsearch-airports#inspect) |
 
 ## Quick start
 

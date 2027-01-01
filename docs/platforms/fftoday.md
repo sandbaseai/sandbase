@@ -2,11 +2,11 @@
 
 Call 3 FFToday endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`fftoday/season-projections`](../models/fftoday/season-projections.md) | Season-long projected totals for drafts or rest-of-season planning. | variable (reference: $0.01) |
-| [`fftoday/weekly-projections`](../models/fftoday/weekly-projections.md) | Projected points and stat lines for a position in one NFL week, in a specific league's scoring. | variable (reference: $0.01) |
-| [`fftoday/weekly-rankings`](../models/fftoday/weekly-rankings.md) | Weekly start/sit order for a position. | variable (reference: $0.01) |
+| [`fftoday/season-projections`](../models/fftoday/season-projections.md) | Season-long projected totals for drafts or rest-of-season planning. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=fftoday%2Fseason-projections#inspect) |
+| [`fftoday/weekly-projections`](../models/fftoday/weekly-projections.md) | Projected points and stat lines for a position in one NFL week, in a specific league's scoring. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=fftoday%2Fweekly-projections#inspect) |
+| [`fftoday/weekly-rankings`](../models/fftoday/weekly-rankings.md) | Weekly start/sit order for a position. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=fftoday%2Fweekly-rankings#inspect) |
 
 ## Quick start
 

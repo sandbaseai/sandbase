@@ -2,12 +2,12 @@
 
 Call 4 NuGet endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`nuget/autocomplete-packages`](../models/nuget/autocomplete-packages.md) | Resolve a partial NuGet package name prefix into matching package IDs. | variable (reference: $0.01) |
-| [`nuget/get-package`](../models/nuget/get-package.md) | Inspect a specific .NET package by package_id or nuget.org URL for its latest release, license, authors, target frameworks, and… | variable (reference: $0.01) |
-| [`nuget/list-package-versions`](../models/nuget/list-package-versions.md) | Get the complete, lightweight version history of a .NET package without fetching full dependency metadata. | variable (reference: $0.01) |
-| [`nuget/search-packages`](../models/nuget/search-packages.md) | Find .NET packages on NuGet by keyword, owner, tag, or package type, with download counts and verified status. | variable (reference: $0.01) |
+| [`nuget/autocomplete-packages`](../models/nuget/autocomplete-packages.md) | Resolve a partial NuGet package name prefix into matching package IDs. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=nuget%2Fautocomplete-packages#inspect) |
+| [`nuget/get-package`](../models/nuget/get-package.md) | Inspect a specific .NET package by package_id or nuget.org URL for its latest release, license, authors, target frameworks, and… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=nuget%2Fget-package#inspect) |
+| [`nuget/list-package-versions`](../models/nuget/list-package-versions.md) | Get the complete, lightweight version history of a .NET package without fetching full dependency metadata. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=nuget%2Flist-package-versions#inspect) |
+| [`nuget/search-packages`](../models/nuget/search-packages.md) | Find .NET packages on NuGet by keyword, owner, tag, or package type, with download counts and verified status. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=nuget%2Fsearch-packages#inspect) |
 
 ## Quick start
 

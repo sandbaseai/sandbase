@@ -2,10 +2,10 @@
 
 Call 2 Amazon Jobs endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`amazon-jobs/get-job`](../models/amazon-jobs/get-job.md) | Reading the full description and qualifications of a specific Amazon Jobs posting ID. | variable (reference: $0.002) |
-| [`amazon-jobs/search-jobs`](../models/amazon-jobs/search-jobs.md) | Finding open roles at Amazon or AWS by keyword, country, city, or job category. | variable (reference: $0.002) |
+| [`amazon-jobs/get-job`](../models/amazon-jobs/get-job.md) | Reading the full description and qualifications of a specific Amazon Jobs posting ID. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=amazon-jobs%2Fget-job#inspect) |
+| [`amazon-jobs/search-jobs`](../models/amazon-jobs/search-jobs.md) | Finding open roles at Amazon or AWS by keyword, country, city, or job category. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=amazon-jobs%2Fsearch-jobs#inspect) |
 
 ## Quick start
 

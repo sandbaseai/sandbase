@@ -2,10 +2,10 @@
 
 Call 2 Cardmarket Trading Card Prices endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`cardmarket/get-product`](../models/cardmarket/get-product.md) | Look up the EU market price of a specific Cardmarket idProduct, for example one found with search_products. | variable (reference: $0.002) |
-| [`cardmarket/search-products`](../models/cardmarket/search-products.md) | Find the Cardmarket idProduct and EU market price of a card or sealed product (Magic, Pokémon, Yu-Gi-Oh!, One Piece, Lorcana and other… | variable (reference: $0.002) |
+| [`cardmarket/get-product`](../models/cardmarket/get-product.md) | Look up the EU market price of a specific Cardmarket idProduct, for example one found with search_products. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=cardmarket%2Fget-product#inspect) |
+| [`cardmarket/search-products`](../models/cardmarket/search-products.md) | Find the Cardmarket idProduct and EU market price of a card or sealed product (Magic, Pokémon, Yu-Gi-Oh!, One Piece, Lorcana and other… | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=cardmarket%2Fsearch-products#inspect) |
 
 ## Quick start
 

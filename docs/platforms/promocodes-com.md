@@ -2,10 +2,10 @@
 
 Call 2 Promocodes.com endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`promocodes/list-top-coupons`](../models/promocodes/list-top-coupons.md) | For trending or popular promo codes without a specific store. | variable (reference: $0.01) |
-| [`promocodes/search-stores`](../models/promocodes/search-stores.md) | To find the store slug for get_store_coupons when the user names a store. | variable (reference: $0.01) |
+| [`promocodes/list-top-coupons`](../models/promocodes/list-top-coupons.md) | For trending or popular promo codes without a specific store. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=promocodes%2Flist-top-coupons#inspect) |
+| [`promocodes/search-stores`](../models/promocodes/search-stores.md) | To find the store slug for get_store_coupons when the user names a store. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=promocodes%2Fsearch-stores#inspect) |
 
 ## Quick start
 

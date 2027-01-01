@@ -2,12 +2,12 @@
 
 Call 4 Three.js Docs & Examples endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`threejs/get-doc-page`](../models/threejs/get-doc-page.md) | Reading the exact constructor signature, properties, and methods of a Three.js class. | variable (reference: $0.002) |
-| [`threejs/list-examples`](../models/threejs/list-examples.md) | Finding live Three.js example scenes and demo HTML URLs for a specific feature or technique. | variable (reference: $0.001) |
-| [`threejs/list-manual`](../models/threejs/list-manual.md) | Discovering official Three.js conceptual guides and tutorials. | variable (reference: $0.001) |
-| [`threejs/search-docs`](../models/threejs/search-docs.md) | Finding Three.js classes, properties, or methods before fetching a full API reference page. | variable (reference: $0.001) |
+| [`threejs/get-doc-page`](../models/threejs/get-doc-page.md) | Reading the exact constructor signature, properties, and methods of a Three.js class. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=threejs%2Fget-doc-page#inspect) |
+| [`threejs/list-examples`](../models/threejs/list-examples.md) | Finding live Three.js example scenes and demo HTML URLs for a specific feature or technique. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=threejs%2Flist-examples#inspect) |
+| [`threejs/list-manual`](../models/threejs/list-manual.md) | Discovering official Three.js conceptual guides and tutorials. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=threejs%2Flist-manual#inspect) |
+| [`threejs/search-docs`](../models/threejs/search-docs.md) | Finding Three.js classes, properties, or methods before fetching a full API reference page. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=threejs%2Fsearch-docs#inspect) |
 
 ## Quick start
 

@@ -2,13 +2,13 @@
 
 Call 5 Kworb endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`kworb/charts-overview`](../models/kworb/charts-overview.md) | Discovery: which countries and services have a chart, what code to pass to service_country_chart or spotify_country_chart, and today's… | variable (reference: $0.01) |
-| [`kworb/service-country-chart`](../models/kworb/service-country-chart.md) | Non-Spotify chart ranks for a market. | variable (reference: $0.01) |
-| [`kworb/spotify-artist-songs`](../models/kworb/spotify-artist-songs.md) | Artist-level stream totals and the list of an artist's tracks with ids. | variable (reference: $0.01) |
-| [`kworb/spotify-country-chart`](../models/kworb/spotify-country-chart.md) | Start here for chart ranks and artists in a market. | variable (reference: $0.01) |
-| [`kworb/spotify-track-history`](../models/kworb/spotify-track-history.md) | Answer 'how did this track chart in country X between two dates'. | variable (reference: $0.01) |
+| [`kworb/charts-overview`](../models/kworb/charts-overview.md) | Discovery: which countries and services have a chart, what code to pass to service_country_chart or spotify_country_chart, and today's… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=kworb%2Fcharts-overview#inspect) |
+| [`kworb/service-country-chart`](../models/kworb/service-country-chart.md) | Non-Spotify chart ranks for a market. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=kworb%2Fservice-country-chart#inspect) |
+| [`kworb/spotify-artist-songs`](../models/kworb/spotify-artist-songs.md) | Artist-level stream totals and the list of an artist's tracks with ids. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=kworb%2Fspotify-artist-songs#inspect) |
+| [`kworb/spotify-country-chart`](../models/kworb/spotify-country-chart.md) | Start here for chart ranks and artists in a market. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=kworb%2Fspotify-country-chart#inspect) |
+| [`kworb/spotify-track-history`](../models/kworb/spotify-track-history.md) | Answer 'how did this track chart in country X between two dates'. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=kworb%2Fspotify-track-history#inspect) |
 
 ## Quick start
 

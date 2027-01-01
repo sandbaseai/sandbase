@@ -2,10 +2,10 @@
 
 Call 2 Finnhub endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`finnhub-gateway/companies-profile`](../models/finnhub-gateway/companies-profile.md) | Read one listed company's name, exchange, country, currency, IPO date, market capitalization, shares outstanding, website, logo, and… | variable (reference: $0.01) |
-| [`finnhub-gateway/symbols-search`](../models/finnhub-gateway/symbols-search.md) | Resolve a company name, ticker fragment, ISIN, or CUSIP to Finnhub symbols with their description and security type. | variable (reference: $0.01) |
+| [`finnhub-gateway/companies-profile`](../models/finnhub-gateway/companies-profile.md) | Read one listed company's name, exchange, country, currency, IPO date, market capitalization, shares outstanding, website, logo, and… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=finnhub-gateway%2Fcompanies-profile#inspect) |
+| [`finnhub-gateway/symbols-search`](../models/finnhub-gateway/symbols-search.md) | Resolve a company name, ticker fragment, ISIN, or CUSIP to Finnhub symbols with their description and security type. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=finnhub-gateway%2Fsymbols-search#inspect) |
 
 ## Quick start
 

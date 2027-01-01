@@ -2,10 +2,10 @@
 
 Call 2 Ulta Beauty endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`ulta/get-product`](../models/ulta/get-product.md) | Price, shades, ingredients or rating summary of a known Ulta product. | variable (reference: $0.01) |
-| [`ulta/search-products`](../models/ulta/search-products.md) | Find Ulta products for a keyword, brand or need and compare prices and ratings. | variable (reference: $0.01) |
+| [`ulta/get-product`](../models/ulta/get-product.md) | Price, shades, ingredients or rating summary of a known Ulta product. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ulta%2Fget-product#inspect) |
+| [`ulta/search-products`](../models/ulta/search-products.md) | Find Ulta products for a keyword, brand or need and compare prices and ratings. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ulta%2Fsearch-products#inspect) |
 
 ## Quick start
 

@@ -2,10 +2,10 @@
 
 Call 2 CassetteAI models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`cassetteai/music-generator`](../models/cassetteai/music-generator.md) | CassetteAI Music Generator creates instrumental music from a text prompt as 44.1 kHz stereo audio, from 10 seconds to 3 minutes long. A… | $0.003333–$0.06 per run in these examples (actual price may fall outside this range) |
-| [`cassetteai/sound-effects-generator`](../models/cassetteai/sound-effects-generator.md) | CassetteAI Sound Effects Generator creates realistic sound effects from a text prompt, up to 30 seconds long, in about a second. | $0.01 per call |
+| [`cassetteai/music-generator`](../models/cassetteai/music-generator.md) | CassetteAI Music Generator creates instrumental music from a text prompt as 44.1 kHz stereo audio, from 10 seconds to 3 minutes long. A… | [$0.003333–$0.06 per run in these examples (actual price may fall outside this range)](https://sandbaseai.github.io/cli/?model=cassetteai%2Fmusic-generator#inspect) |
+| [`cassetteai/sound-effects-generator`](../models/cassetteai/sound-effects-generator.md) | CassetteAI Sound Effects Generator creates realistic sound effects from a text prompt, up to 30 seconds long, in about a second. | [$0.01 per call](https://sandbaseai.github.io/cli/?model=cassetteai%2Fsound-effects-generator#inspect) |
 
 ## Quick start
 

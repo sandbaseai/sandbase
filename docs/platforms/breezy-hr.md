@@ -2,11 +2,11 @@
 
 Call 3 Breezy HR endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`breezy/get-board`](../models/breezy/get-board.md) | To verify a slug, read the employer's profile, or learn the department and location values to filter list_positions with. | variable (reference: $0.01) |
-| [`breezy/get-position`](../models/breezy/get-position.md) | When you have a position id or friendly_id from list_positions or get_board, or a pasted https://<slug>.breezy.hr/p/<friendly_id> URL. | variable (reference: $0.01) |
-| [`breezy/list-positions`](../models/breezy/list-positions.md) | Start here with the employer's Breezy slug (the <slug> in https://<slug>.breezy.hr) or a pasted board URL. | variable (reference: $0.01) |
+| [`breezy/get-board`](../models/breezy/get-board.md) | To verify a slug, read the employer's profile, or learn the department and location values to filter list_positions with. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=breezy%2Fget-board#inspect) |
+| [`breezy/get-position`](../models/breezy/get-position.md) | When you have a position id or friendly_id from list_positions or get_board, or a pasted https://<slug>.breezy.hr/p/<friendly_id> URL. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=breezy%2Fget-position#inspect) |
+| [`breezy/list-positions`](../models/breezy/list-positions.md) | Start here with the employer's Breezy slug (the <slug> in https://<slug>.breezy.hr) or a pasted board URL. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=breezy%2Flist-positions#inspect) |
 
 ## Quick start
 

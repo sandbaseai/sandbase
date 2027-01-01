@@ -2,14 +2,14 @@
 
 Call 6 Nike endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`nike/availability`](../models/nike/availability.md) | Stock bands per size for one style/color or a product family; no exact inventory counts. | variable (reference: $0.01) |
-| [`nike/product`](../models/nike/product.md) | One known style/color or a nike.com/t/ product URL. | variable (reference: $0.01) |
-| [`nike/review-summary`](../models/nike/review-summary.md) | Rating histogram and fit/comfort summary for a style; cheaper than paging reviews. | variable (reference: $0.01) |
-| [`nike/reviews`](../models/nike/reviews.md) | One page of recent public reviews; use review_summary for the histogram, review_photos for images. | variable (reference: $0.01) |
-| [`nike/search`](../models/nike/search.md) | Search Nike US products with query or browse path. | variable (reference: $0.01) |
-| [`nike/suggestions`](../models/nike/suggestions.md) | Autocomplete or popular searches; call before search when the query is uncertain. | variable (reference: $0.01) |
+| [`nike/availability`](../models/nike/availability.md) | Stock bands per size for one style/color or a product family; no exact inventory counts. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=nike%2Favailability#inspect) |
+| [`nike/product`](../models/nike/product.md) | One known style/color or a nike.com/t/ product URL. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=nike%2Fproduct#inspect) |
+| [`nike/review-summary`](../models/nike/review-summary.md) | Rating histogram and fit/comfort summary for a style; cheaper than paging reviews. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=nike%2Freview-summary#inspect) |
+| [`nike/reviews`](../models/nike/reviews.md) | One page of recent public reviews; use review_summary for the histogram, review_photos for images. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=nike%2Freviews#inspect) |
+| [`nike/search`](../models/nike/search.md) | Search Nike US products with query or browse path. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=nike%2Fsearch#inspect) |
+| [`nike/suggestions`](../models/nike/suggestions.md) | Autocomplete or popular searches; call before search when the query is uncertain. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=nike%2Fsuggestions#inspect) |
 
 ## Quick start
 

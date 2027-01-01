@@ -2,11 +2,11 @@
 
 Call 3 Target endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`target/product`](../models/target/product.md) | Fetch a Target.com product by URL and get title, price, brand, rating, description, and images in one normalized response. | variable (reference: $0.00085) |
-| [`target/reviews`](../models/target/reviews.md) | Pull a page of 10 customer reviews for any Target.com product by URL, newest first or by helpfulness or rating: rating, title, text, date,… | variable (reference: $0.00085) |
-| [`target/search`](../models/target/search.md) | Search Target products by keyword with TCIN, brand, price, sale price, rating, reviews and pickup, delivery and shipping availability. | $0.015 per call |
+| [`target/product`](../models/target/product.md) | Fetch a Target.com product by URL and get title, price, brand, rating, description, and images in one normalized response. | [variable (reference: $0.00085)](https://sandbaseai.github.io/cli/?model=target%2Fproduct#inspect) |
+| [`target/reviews`](../models/target/reviews.md) | Pull a page of 10 customer reviews for any Target.com product by URL, newest first or by helpfulness or rating: rating, title, text, date,… | [variable (reference: $0.00085)](https://sandbaseai.github.io/cli/?model=target%2Freviews#inspect) |
+| [`target/search`](../models/target/search.md) | Search Target products by keyword with TCIN, brand, price, sale price, rating, reviews and pickup, delivery and shipping availability. | [$0.015 per call](https://sandbaseai.github.io/cli/?model=target%2Fsearch#inspect) |
 
 ## Quick start
 

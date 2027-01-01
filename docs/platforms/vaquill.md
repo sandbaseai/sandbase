@@ -2,12 +2,12 @@
 
 Call 4 Vaquill endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`vaquill/count`](../models/vaquill/count.md) | Count the law sections in a jurisdiction, corpus, code, title, chapter, or part. | $0.01 per call |
-| [`vaquill/coverage`](../models/vaquill/coverage.md) | List which US law corpora are queryable in each jurisdiction, with live section counts. | $0 per run |
-| [`vaquill/divisions`](../models/vaquill/divisions.md) | Walk a US legal code level by level: titles, chapters, parts, then sections. | $0.01 per call |
-| [`vaquill/resolve`](../models/vaquill/resolve.md) | Resolve up to 50 Bluebook citation strings to the exact US law sections they name. | variable (reference: $0.02) |
+| [`vaquill/count`](../models/vaquill/count.md) | Count the law sections in a jurisdiction, corpus, code, title, chapter, or part. | [$0.01 per call](https://sandbaseai.github.io/cli/?model=vaquill%2Fcount#inspect) |
+| [`vaquill/coverage`](../models/vaquill/coverage.md) | List which US law corpora are queryable in each jurisdiction, with live section counts. | [$0 per run](https://sandbaseai.github.io/cli/?model=vaquill%2Fcoverage#inspect) |
+| [`vaquill/divisions`](../models/vaquill/divisions.md) | Walk a US legal code level by level: titles, chapters, parts, then sections. | [$0.01 per call](https://sandbaseai.github.io/cli/?model=vaquill%2Fdivisions#inspect) |
+| [`vaquill/resolve`](../models/vaquill/resolve.md) | Resolve up to 50 Bluebook citation strings to the exact US law sections they name. | [variable (reference: $0.02)](https://sandbaseai.github.io/cli/?model=vaquill%2Fresolve#inspect) |
 
 ## Quick start
 

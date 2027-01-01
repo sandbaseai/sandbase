@@ -2,9 +2,9 @@
 
 Call 1 Querit endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`querit/search`](../models/querit/search.md) | Search the web with Querit and get ranked results with title, URL, snippet and optional page content chunks for AI grounding. | variable (reference: $0.0048) |
+| [`querit/search`](../models/querit/search.md) | Search the web with Querit and get ranked results with title, URL, snippet and optional page content chunks for AI grounding. | [variable (reference: $0.0048)](https://sandbaseai.github.io/cli/?model=querit%2Fsearch#inspect) |
 
 ## Quick start
 

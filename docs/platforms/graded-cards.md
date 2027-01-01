@@ -2,11 +2,11 @@
 
 Call 3 Graded Cards endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`graded-cards/graded-cert`](../models/graded-cards/graded-cert.md) | Look up trading card details, grades, population counts, valuation estimates, and recent sales by certificate number and grading company. | variable (reference: $0.00338) |
-| [`graded-cards/population`](../models/graded-cards/population.md) | Get graded card population counts, gem rates, and grade distributions across grading companies using a card ID. | variable (reference: $0.00338) |
-| [`graded-cards/population-search`](../models/graded-cards/population-search.md) | Search graded trading cards across major grading services using descriptive text to find card identifiers, overall populations, and gem… | variable (reference: $0.00225) |
+| [`graded-cards/graded-cert`](../models/graded-cards/graded-cert.md) | Look up trading card details, grades, population counts, valuation estimates, and recent sales by certificate number and grading company. | [variable (reference: $0.00338)](https://sandbaseai.github.io/cli/?model=graded-cards%2Fgraded-cert#inspect) |
+| [`graded-cards/population`](../models/graded-cards/population.md) | Get graded card population counts, gem rates, and grade distributions across grading companies using a card ID. | [variable (reference: $0.00338)](https://sandbaseai.github.io/cli/?model=graded-cards%2Fpopulation#inspect) |
+| [`graded-cards/population-search`](../models/graded-cards/population-search.md) | Search graded trading cards across major grading services using descriptive text to find card identifiers, overall populations, and gem… | [variable (reference: $0.00225)](https://sandbaseai.github.io/cli/?model=graded-cards%2Fpopulation-search#inspect) |
 
 ## Quick start
 

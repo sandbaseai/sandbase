@@ -2,13 +2,13 @@
 
 Call 5 PostgreSQL endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`postgresql/get-doc-page`](../models/postgresql/get-doc-page.md) | To read a specific PostgreSQL documentation or SQL command reference page by URL or version + page filename. | variable (reference: $0.002) |
-| [`postgresql/list-news`](../models/postgresql/list-news.md) | To retrieve recent PostgreSQL release announcements, ecosystem updates, and community news. | variable (reference: $0.002) |
-| [`postgresql/list-security-advisories`](../models/postgresql/list-security-advisories.md) | To look up PostgreSQL CVEs, affected/fixed versions, CVSS scores, or security vulnerability history. | variable (reference: $0.002) |
-| [`postgresql/list-versions`](../models/postgresql/list-versions.md) | To check current and supported PostgreSQL release versions, latest minor versions, or end-of-life (EOL) dates. | variable (reference: $0.002) |
-| [`postgresql/search-docs`](../models/postgresql/search-docs.md) | To find relevant PostgreSQL SQL reference pages, configuration parameters, or administration docs by keyword. | variable (reference: $0.002) |
+| [`postgresql/get-doc-page`](../models/postgresql/get-doc-page.md) | To read a specific PostgreSQL documentation or SQL command reference page by URL or version + page filename. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=postgresql%2Fget-doc-page#inspect) |
+| [`postgresql/list-news`](../models/postgresql/list-news.md) | To retrieve recent PostgreSQL release announcements, ecosystem updates, and community news. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=postgresql%2Flist-news#inspect) |
+| [`postgresql/list-security-advisories`](../models/postgresql/list-security-advisories.md) | To look up PostgreSQL CVEs, affected/fixed versions, CVSS scores, or security vulnerability history. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=postgresql%2Flist-security-advisories#inspect) |
+| [`postgresql/list-versions`](../models/postgresql/list-versions.md) | To check current and supported PostgreSQL release versions, latest minor versions, or end-of-life (EOL) dates. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=postgresql%2Flist-versions#inspect) |
+| [`postgresql/search-docs`](../models/postgresql/search-docs.md) | To find relevant PostgreSQL SQL reference pages, configuration parameters, or administration docs by keyword. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=postgresql%2Fsearch-docs#inspect) |
 
 ## Quick start
 

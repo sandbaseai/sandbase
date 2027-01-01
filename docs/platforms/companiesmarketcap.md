@@ -2,12 +2,12 @@
 
 Call 4 CompaniesMarketCap endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`companiesmarketcap/get-company`](../models/companiesmarketcap/get-company.md) | Getting detailed market cap metrics, sector tags, and multi-year market cap history for a specific public company. | variable (reference: $0.002) |
-| [`companiesmarketcap/list-categories`](../models/companiesmarketcap/list-categories.md) | Comparing public market capitalization across industry sectors or finding a category path for list_top_companies. | variable (reference: $0.002) |
-| [`companiesmarketcap/list-countries`](../models/companiesmarketcap/list-countries.md) | Comparing total public equity market capitalization across countries or finding a country's ranking path for list_top_companies. | variable (reference: $0.002) |
-| [`companiesmarketcap/list-top-companies`](../models/companiesmarketcap/list-top-companies.md) | Ranking the largest public companies globally, by financial metric, or within a specific country or industry sector. | variable (reference: $0.002) |
+| [`companiesmarketcap/get-company`](../models/companiesmarketcap/get-company.md) | Getting detailed market cap metrics, sector tags, and multi-year market cap history for a specific public company. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=companiesmarketcap%2Fget-company#inspect) |
+| [`companiesmarketcap/list-categories`](../models/companiesmarketcap/list-categories.md) | Comparing public market capitalization across industry sectors or finding a category path for list_top_companies. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=companiesmarketcap%2Flist-categories#inspect) |
+| [`companiesmarketcap/list-countries`](../models/companiesmarketcap/list-countries.md) | Comparing total public equity market capitalization across countries or finding a country's ranking path for list_top_companies. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=companiesmarketcap%2Flist-countries#inspect) |
+| [`companiesmarketcap/list-top-companies`](../models/companiesmarketcap/list-top-companies.md) | Ranking the largest public companies globally, by financial metric, or within a specific country or industry sector. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=companiesmarketcap%2Flist-top-companies#inspect) |
 
 ## Quick start
 

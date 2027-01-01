@@ -2,11 +2,11 @@
 
 Call 3 Seeed Studio IoT & endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`seeedstudio/get-category-products`](../models/seeedstudio/get-category-products.md) | Listing all Grove sensors (2421), XIAO boards (2428), or other products in a known Seeed Studio category. | variable (reference: $0.002) |
-| [`seeedstudio/list-categories`](../models/seeedstudio/list-categories.md) | Discovering Seeed Studio category IDs and product counts for IoT modules, Grove sensors, SBCs, and edge-AI lines. | variable (reference: $0.001) |
-| [`seeedstudio/search-products`](../models/seeedstudio/search-products.md) | Finding XIAO boards, Grove sensors, reComputer Jetson edge-AI devices, LoRaWAN gateways, or IoT modules on seeedstudio.com. | variable (reference: $0.002) |
+| [`seeedstudio/get-category-products`](../models/seeedstudio/get-category-products.md) | Listing all Grove sensors (2421), XIAO boards (2428), or other products in a known Seeed Studio category. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=seeedstudio%2Fget-category-products#inspect) |
+| [`seeedstudio/list-categories`](../models/seeedstudio/list-categories.md) | Discovering Seeed Studio category IDs and product counts for IoT modules, Grove sensors, SBCs, and edge-AI lines. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=seeedstudio%2Flist-categories#inspect) |
+| [`seeedstudio/search-products`](../models/seeedstudio/search-products.md) | Finding XIAO boards, Grove sensors, reComputer Jetson edge-AI devices, LoRaWAN gateways, or IoT modules on seeedstudio.com. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=seeedstudio%2Fsearch-products#inspect) |
 
 ## Quick start
 

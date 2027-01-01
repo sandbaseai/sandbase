@@ -2,9 +2,9 @@
 
 Call 1 GSA CALC+ endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`gsa/search-ceiling-rates`](../models/gsa/search-ceiling-rates.md) | Search GSA MAS awarded labor category hourly ceiling rates, vendor details, and contracts by keyword, education level, experience, and… | variable (reference: $0.002) |
+| [`gsa/search-ceiling-rates`](../models/gsa/search-ceiling-rates.md) | Search GSA MAS awarded labor category hourly ceiling rates, vendor details, and contracts by keyword, education level, experience, and… | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=gsa%2Fsearch-ceiling-rates#inspect) |
 
 ## Quick start
 

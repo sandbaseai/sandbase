@@ -2,11 +2,11 @@
 
 Call 3 NASA FIRMS endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`firms-modaps-eosdis-nasa/fires-area`](../models/firms-modaps-eosdis-nasa/fires-area.md) | Current hotspots around one place (an air base, a city, a park) rather than a whole file. | variable (reference: $0.01) |
-| [`firms-modaps-eosdis-nasa/records-list`](../models/firms-modaps-eosdis-nasa/records-list.md) | Collect every current detection of a sensor for a window and region; walk regions instead of Global to keep 7d files small. | variable (reference: $0.01) |
-| [`firms-modaps-eosdis-nasa/source-status`](../models/firms-modaps-eosdis-nasa/source-status.md) | Before paging a file with records_list, or on a schedule, to see whether a file was republished (sha256 changed) without downloading it. | variable (reference: $0.01) |
+| [`firms-modaps-eosdis-nasa/fires-area`](../models/firms-modaps-eosdis-nasa/fires-area.md) | Current hotspots around one place (an air base, a city, a park) rather than a whole file. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=firms-modaps-eosdis-nasa%2Ffires-area#inspect) |
+| [`firms-modaps-eosdis-nasa/records-list`](../models/firms-modaps-eosdis-nasa/records-list.md) | Collect every current detection of a sensor for a window and region; walk regions instead of Global to keep 7d files small. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=firms-modaps-eosdis-nasa%2Frecords-list#inspect) |
+| [`firms-modaps-eosdis-nasa/source-status`](../models/firms-modaps-eosdis-nasa/source-status.md) | Before paging a file with records_list, or on a schedule, to see whether a file was republished (sha256 changed) without downloading it. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=firms-modaps-eosdis-nasa%2Fsource-status#inspect) |
 
 ## Quick start
 

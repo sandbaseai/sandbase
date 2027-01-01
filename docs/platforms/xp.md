@@ -2,11 +2,11 @@
 
 Call 3 XP endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`xp/events-search`](../models/xp/events-search.md) | Find upcoming events in XP's catalog (concerts, sports, theater, comedy) by words in the title, performer or venue id, city, state,… | variable (reference: $0.002) |
-| [`xp/performers-search`](../models/xp/performers-search.md) | Find an artist, team or comedian on XP by name (fuzzy, popular ones first) or league. | variable (reference: $0.002) |
-| [`xp/venues-search`](../models/xp/venues-search.md) | Find a venue on XP by name (fuzzy, popular ones first), city, state or country. | variable (reference: $0.002) |
+| [`xp/events-search`](../models/xp/events-search.md) | Find upcoming events in XP's catalog (concerts, sports, theater, comedy) by words in the title, performer or venue id, city, state,… | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=xp%2Fevents-search#inspect) |
+| [`xp/performers-search`](../models/xp/performers-search.md) | Find an artist, team or comedian on XP by name (fuzzy, popular ones first) or league. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=xp%2Fperformers-search#inspect) |
+| [`xp/venues-search`](../models/xp/venues-search.md) | Find a venue on XP by name (fuzzy, popular ones first), city, state or country. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=xp%2Fvenues-search#inspect) |
 
 ## Quick start
 

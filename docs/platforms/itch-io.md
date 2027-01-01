@@ -2,14 +2,14 @@
 
 Call 6 itch.io endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`itch/autocomplete`](../models/itch/autocomplete.md) | Resolve a partial name to project ids and canonical URLs cheaply before calling get_project. | variable (reference: $0.01) |
-| [`itch/browse-projects`](../models/itch/browse-projects.md) | Start here to find projects by category filters (for example free game assets tagged furniture). | variable (reference: $0.01) |
-| [`itch/get-project`](../models/itch/get-project.md) | After browse_projects, search_projects or autocomplete returned a project URL, or when the caller pastes one. | variable (reference: $0.01) |
-| [`itch/list-creator-projects`](../models/itch/list-creator-projects.md) | List all games, assets, and projects published by a specific itch.io creator with pricing, active sales, and metadata using their profile… | variable (reference: $0.01) |
-| [`itch/list-tags`](../models/itch/list-tags.md) | Find the exact tag slug to pass to browse_projects. | variable (reference: $0.01) |
-| [`itch/search-projects`](../models/itch/search-projects.md) | Find projects by name or keyword. | variable (reference: $0.01) |
+| [`itch/autocomplete`](../models/itch/autocomplete.md) | Resolve a partial name to project ids and canonical URLs cheaply before calling get_project. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=itch%2Fautocomplete#inspect) |
+| [`itch/browse-projects`](../models/itch/browse-projects.md) | Start here to find projects by category filters (for example free game assets tagged furniture). | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=itch%2Fbrowse-projects#inspect) |
+| [`itch/get-project`](../models/itch/get-project.md) | After browse_projects, search_projects or autocomplete returned a project URL, or when the caller pastes one. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=itch%2Fget-project#inspect) |
+| [`itch/list-creator-projects`](../models/itch/list-creator-projects.md) | List all games, assets, and projects published by a specific itch.io creator with pricing, active sales, and metadata using their profile… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=itch%2Flist-creator-projects#inspect) |
+| [`itch/list-tags`](../models/itch/list-tags.md) | Find the exact tag slug to pass to browse_projects. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=itch%2Flist-tags#inspect) |
+| [`itch/search-projects`](../models/itch/search-projects.md) | Find projects by name or keyword. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=itch%2Fsearch-projects#inspect) |
 
 ## Quick start
 

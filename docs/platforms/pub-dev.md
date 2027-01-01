@@ -2,11 +2,11 @@
 
 Call 3 pub.dev endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`pub/get-package`](../models/pub/get-package.md) | Inspecting a specific pub.dev package by name or package URL. | variable (reference: $0.001) |
-| [`pub/get-package-versions`](../models/pub/get-package-versions.md) | Checking recent releases, archive hashes, or SDK compatibility across versions of a pub.dev package. | variable (reference: $0.001) |
-| [`pub/search-packages`](../models/pub/search-packages.md) | Finding Dart or Flutter packages by keyword, topic, or sort order before fetching details with get_package. | variable (reference: $0.002) |
+| [`pub/get-package`](../models/pub/get-package.md) | Inspecting a specific pub.dev package by name or package URL. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=pub%2Fget-package#inspect) |
+| [`pub/get-package-versions`](../models/pub/get-package-versions.md) | Checking recent releases, archive hashes, or SDK compatibility across versions of a pub.dev package. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=pub%2Fget-package-versions#inspect) |
+| [`pub/search-packages`](../models/pub/search-packages.md) | Finding Dart or Flutter packages by keyword, topic, or sort order before fetching details with get_package. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=pub%2Fsearch-packages#inspect) |
 
 ## Quick start
 

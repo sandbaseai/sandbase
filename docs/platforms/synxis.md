@@ -2,12 +2,12 @@
 
 Call 4 SynXis endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`be-synxis/get-availability`](../models/be-synxis/get-availability.md) | The core question: what can I book at this hotel for these dates and how much does it cost. | variable (reference: $0.01) |
-| [`be-synxis/get-hotel`](../models/be-synxis/get-hotel.md) | Property facts for a hotel id found in a booking URL or in list_chain_hotels. | variable (reference: $0.01) |
-| [`be-synxis/get-lead-rates`](../models/be-synxis/get-lead-rates.md) | Compare a chain's hotels for one stay before fetching full availability for one of them. | variable (reference: $0.01) |
-| [`be-synxis/list-chain-hotels`](../models/be-synxis/list-chain-hotels.md) | Discover hotel ids for a chain before calling get_availability, get_lead_rates or get_hotel. | variable (reference: $0.01) |
+| [`be-synxis/get-availability`](../models/be-synxis/get-availability.md) | The core question: what can I book at this hotel for these dates and how much does it cost. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=be-synxis%2Fget-availability#inspect) |
+| [`be-synxis/get-hotel`](../models/be-synxis/get-hotel.md) | Property facts for a hotel id found in a booking URL or in list_chain_hotels. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=be-synxis%2Fget-hotel#inspect) |
+| [`be-synxis/get-lead-rates`](../models/be-synxis/get-lead-rates.md) | Compare a chain's hotels for one stay before fetching full availability for one of them. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=be-synxis%2Fget-lead-rates#inspect) |
+| [`be-synxis/list-chain-hotels`](../models/be-synxis/list-chain-hotels.md) | Discover hotel ids for a chain before calling get_availability, get_lead_rates or get_hotel. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=be-synxis%2Flist-chain-hotels#inspect) |
 
 ## Quick start
 

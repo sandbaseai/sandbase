@@ -2,12 +2,12 @@
 
 Call 4 Publicpurchase.com endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`publicpurchase/get-agency`](../models/publicpurchase/get-agency.md) | Resolve an agency id (or a pasted agency page URL) to the agency's identity and links. | variable (reference: $0.01) |
-| [`publicpurchase/list-agencies`](../models/publicpurchase/list-agencies.md) | Find an agency's `agency_id` for `list_agency_open_bids` or `get_agency`, or enumerate the agencies of a state or province. | variable (reference: $0.01) |
-| [`publicpurchase/list-agency-open-bids`](../models/publicpurchase/list-agency-open-bids.md) | Get the currently open solicitations of one agency found through `list_agencies`. | variable (reference: $0.01) |
-| [`publicpurchase/list-regions`](../models/publicpurchase/list-regions.md) | Start here when you need the exact region codes; otherwise pass a known state or province code straight to `list_agencies`. | variable (reference: $0.01) |
+| [`publicpurchase/get-agency`](../models/publicpurchase/get-agency.md) | Resolve an agency id (or a pasted agency page URL) to the agency's identity and links. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=publicpurchase%2Fget-agency#inspect) |
+| [`publicpurchase/list-agencies`](../models/publicpurchase/list-agencies.md) | Find an agency's `agency_id` for `list_agency_open_bids` or `get_agency`, or enumerate the agencies of a state or province. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=publicpurchase%2Flist-agencies#inspect) |
+| [`publicpurchase/list-agency-open-bids`](../models/publicpurchase/list-agency-open-bids.md) | Get the currently open solicitations of one agency found through `list_agencies`. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=publicpurchase%2Flist-agency-open-bids#inspect) |
+| [`publicpurchase/list-regions`](../models/publicpurchase/list-regions.md) | Start here when you need the exact region codes; otherwise pass a known state or province code straight to `list_agencies`. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=publicpurchase%2Flist-regions#inspect) |
 
 ## Quick start
 

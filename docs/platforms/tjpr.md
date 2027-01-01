@@ -2,10 +2,10 @@
 
 Call 2 TJPR endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`tjpr-jus-br/get-process-decisions`](../models/tjpr-jus-br/get-process-decisions.md) | Looking up published TJPR acordaos and decisions for a known Parana court case number. | variable (reference: $0.002) |
-| [`tjpr-jus-br/search-jurisprudencia`](../models/tjpr-jus-br/search-jurisprudencia.md) | Searching Parana state court (TJPR) case law, ementas, rapporteurs, chambers, and judgment dates by keyword. | variable (reference: $0.002) |
+| [`tjpr-jus-br/get-process-decisions`](../models/tjpr-jus-br/get-process-decisions.md) | Looking up published TJPR acordaos and decisions for a known Parana court case number. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=tjpr-jus-br%2Fget-process-decisions#inspect) |
+| [`tjpr-jus-br/search-jurisprudencia`](../models/tjpr-jus-br/search-jurisprudencia.md) | Searching Parana state court (TJPR) case law, ementas, rapporteurs, chambers, and judgment dates by keyword. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=tjpr-jus-br%2Fsearch-jurisprudencia#inspect) |
 
 ## Quick start
 

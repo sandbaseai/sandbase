@@ -2,9 +2,9 @@
 
 Call 1 WooCommerce stores endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`woocommerce/get-product`](../models/woocommerce/get-product.md) | Pull product descriptions, pricing, stock, images, and variations from WooCommerce stores using a product URL or store domain with an ID,… | variable (reference: $0.01) |
+| [`woocommerce/get-product`](../models/woocommerce/get-product.md) | Pull product descriptions, pricing, stock, images, and variations from WooCommerce stores using a product URL or store domain with an ID,… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=woocommerce%2Fget-product#inspect) |
 
 ## Quick start
 

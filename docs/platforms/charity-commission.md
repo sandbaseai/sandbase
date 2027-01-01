@@ -2,10 +2,10 @@
 
 Call 2 Charity Commission endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`charitycommission-gov-uk/get-charity`](../models/charitycommission-gov-uk/get-charity.md) | Retrieving a UK charity's legal name, activities summary, financial year ending, total income, total expenditure, and reporting status. | variable (reference: $0.002) |
-| [`charitycommission-gov-uk/search-charities`](../models/charitycommission-gov-uk/search-charities.md) | Searching UK registered charities in England and Wales by name or keyword. | variable (reference: $0.002) |
+| [`charitycommission-gov-uk/get-charity`](../models/charitycommission-gov-uk/get-charity.md) | Retrieving a UK charity's legal name, activities summary, financial year ending, total income, total expenditure, and reporting status. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=charitycommission-gov-uk%2Fget-charity#inspect) |
+| [`charitycommission-gov-uk/search-charities`](../models/charitycommission-gov-uk/search-charities.md) | Searching UK registered charities in England and Wales by name or keyword. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=charitycommission-gov-uk%2Fsearch-charities#inspect) |
 
 ## Quick start
 

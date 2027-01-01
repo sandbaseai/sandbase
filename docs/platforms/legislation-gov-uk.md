@@ -2,11 +2,11 @@
 
 Call 3 legislation.gov.uk endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`legislation-gov-uk/get-contents`](../models/legislation-gov-uk/get-contents.md) | Get the table of contents and metadata for a UK statute by type, year, and number. Retrieve an ordered hierarchy of parts, sections, and… | variable (reference: $0.01) |
-| [`legislation-gov-uk/lookup-identifier`](../models/legislation-gov-uk/lookup-identifier.md) | When you have an exact or near-exact title and need the `type`/`year`/`number` key; use `search_legislation` for word searches and paging. | variable (reference: $0.01) |
-| [`legislation-gov-uk/search-legislation`](../models/legislation-gov-uk/search-legislation.md) | Start here to find the `type`/`year`/`number` of an Act or instrument by title or subject words before calling `get_contents`,… | variable (reference: $0.01) |
+| [`legislation-gov-uk/get-contents`](../models/legislation-gov-uk/get-contents.md) | Get the table of contents and metadata for a UK statute by type, year, and number. Retrieve an ordered hierarchy of parts, sections, and… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=legislation-gov-uk%2Fget-contents#inspect) |
+| [`legislation-gov-uk/lookup-identifier`](../models/legislation-gov-uk/lookup-identifier.md) | When you have an exact or near-exact title and need the `type`/`year`/`number` key; use `search_legislation` for word searches and paging. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=legislation-gov-uk%2Flookup-identifier#inspect) |
+| [`legislation-gov-uk/search-legislation`](../models/legislation-gov-uk/search-legislation.md) | Start here to find the `type`/`year`/`number` of an Act or instrument by title or subject words before calling `get_contents`,… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=legislation-gov-uk%2Fsearch-legislation#inspect) |
 
 ## Quick start
 

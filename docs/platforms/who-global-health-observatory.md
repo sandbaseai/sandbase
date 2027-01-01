@@ -2,11 +2,11 @@
 
 Call 3 WHO Global Health Observatory endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`who-int/data`](../models/who-int/data.md) | Fetch one page of observations for a GHO indicator, filtered by spatial type (COUNTRY, REGION, WORLDBANKINCOMEGROUP, GLOBAL), ISO3/region… | variable (reference: $0.01) |
-| [`who-int/dimensions`](../models/who-int/dimensions.md) | List the values of one GHO dimension (COUNTRY, REGION, WORLDBANKINCOMEGROUP, SEX, AGEGROUP, ...): code, title and parent (countries carry… | variable (reference: $0.01) |
-| [`who-int/indicators`](../models/who-int/indicators.md) | Search the GHO indicator catalogue by words in the indicator name or code (case-insensitive substring; empty query lists everything). | variable (reference: $0.01) |
+| [`who-int/data`](../models/who-int/data.md) | Fetch one page of observations for a GHO indicator, filtered by spatial type (COUNTRY, REGION, WORLDBANKINCOMEGROUP, GLOBAL), ISO3/region… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=who-int%2Fdata#inspect) |
+| [`who-int/dimensions`](../models/who-int/dimensions.md) | List the values of one GHO dimension (COUNTRY, REGION, WORLDBANKINCOMEGROUP, SEX, AGEGROUP, ...): code, title and parent (countries carry… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=who-int%2Fdimensions#inspect) |
+| [`who-int/indicators`](../models/who-int/indicators.md) | Search the GHO indicator catalogue by words in the indicator name or code (case-insensitive substring; empty query lists everything). | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=who-int%2Findicators#inspect) |
 
 ## Quick start
 

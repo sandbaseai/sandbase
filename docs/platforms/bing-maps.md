@@ -4,9 +4,9 @@ Call 1 Bing Maps endpoints through SandBase with one API key: no separate accoun
 
 [View 1 endpoint with a shared daily allowance](../browse/free-quota.md#quota-bing-maps) · [Check remaining calls](https://sandbaseai.github.io/cli/api-quota/)
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`bing-maps/maps`](../models/bing-maps/maps.md) | Search Bing Maps listings around a map center, or look up one entity by id. | $0.00015 per call (free daily quota) |
+| [`bing-maps/maps`](../models/bing-maps/maps.md) | Search Bing Maps listings around a map center, or look up one entity by id. | [$0.00015 per call](https://sandbaseai.github.io/cli/?model=bing-maps%2Fmaps#inspect) · [Free quota](https://sandbaseai.github.io/cli/api-quota/?model=bing-maps%2Fmaps) |
 
 ## Quick start
 

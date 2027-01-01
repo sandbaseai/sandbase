@@ -2,10 +2,10 @@
 
 Call 2 ERIC endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`ed-gov/get-record`](../models/ed-gov/get-record.md) | Fetching full metadata, abstract, authors, subjects, and publication details for a known ERIC document ID. | variable (reference: $0.001) |
-| [`ed-gov/search-records`](../models/ed-gov/search-records.md) | Finding peer-reviewed education research papers, policy reports, and literature reviews in ERIC. | variable (reference: $0.002) |
+| [`ed-gov/get-record`](../models/ed-gov/get-record.md) | Fetching full metadata, abstract, authors, subjects, and publication details for a known ERIC document ID. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=ed-gov%2Fget-record#inspect) |
+| [`ed-gov/search-records`](../models/ed-gov/search-records.md) | Finding peer-reviewed education research papers, policy reports, and literature reviews in ERIC. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=ed-gov%2Fsearch-records#inspect) |
 
 ## Quick start
 

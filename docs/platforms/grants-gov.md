@@ -2,11 +2,11 @@
 
 Call 3 Grants.gov endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`grants/detail`](../models/grants/detail.md) | Full Grants.gov opportunity record by stable numeric ID: eligibility, funding amounts, deadlines, amendments, attachments. | variable (reference: $0.01) |
-| [`grants/facets`](../models/grants/facets.md) | Filter vocabularies with live hit counts: statuses, agency codes (with sub-agencies), eligibility codes, funding categories and instruments. | variable (reference: $0.01) |
-| [`grants/search`](../models/grants/search.md) | Search Grants.gov funding opportunities by keyword, agency, status, eligibility, funding category, assistance listing and posted-date… | variable (reference: $0.01) |
+| [`grants/detail`](../models/grants/detail.md) | Full Grants.gov opportunity record by stable numeric ID: eligibility, funding amounts, deadlines, amendments, attachments. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=grants%2Fdetail#inspect) |
+| [`grants/facets`](../models/grants/facets.md) | Filter vocabularies with live hit counts: statuses, agency codes (with sub-agencies), eligibility codes, funding categories and instruments. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=grants%2Ffacets#inspect) |
+| [`grants/search`](../models/grants/search.md) | Search Grants.gov funding opportunities by keyword, agency, status, eligibility, funding category, assistance listing and posted-date… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=grants%2Fsearch#inspect) |
 
 ## Quick start
 

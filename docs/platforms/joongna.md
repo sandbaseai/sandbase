@@ -2,11 +2,11 @@
 
 Call 3 Joongna endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`web-joongna/categories`](../models/web-joongna/categories.md) | Finding the category_id for search. | variable (reference: $0.001) |
-| [`web-joongna/listing`](../models/web-joongna/listing.md) | Checking whether one listing is still for sale, and its condition, configuration, shipping and photos. | variable (reference: $0.004) |
-| [`web-joongna/search`](../models/web-joongna/search.md) | Finding used goods for sale in Korea, or asking prices of a model including listings marked sold. | variable (reference: $0.004) |
+| [`web-joongna/categories`](../models/web-joongna/categories.md) | Finding the category_id for search. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=web-joongna%2Fcategories#inspect) |
+| [`web-joongna/listing`](../models/web-joongna/listing.md) | Checking whether one listing is still for sale, and its condition, configuration, shipping and photos. | [variable (reference: $0.004)](https://sandbaseai.github.io/cli/?model=web-joongna%2Flisting#inspect) |
+| [`web-joongna/search`](../models/web-joongna/search.md) | Finding used goods for sale in Korea, or asking prices of a model including listings marked sold. | [variable (reference: $0.004)](https://sandbaseai.github.io/cli/?model=web-joongna%2Fsearch#inspect) |
 
 ## Quick start
 

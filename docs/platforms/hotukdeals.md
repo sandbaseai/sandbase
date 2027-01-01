@@ -2,12 +2,12 @@
 
 Call 4 hotukdeals endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`hotukdeals/get-deal`](../models/hotukdeals/get-deal.md) | After list_deals or search_deals, or when the user pastes a hotukdeals deal URL, to read the description, check the code or whether it… | variable (reference: $0.01) |
-| [`hotukdeals/list-deals`](../models/hotukdeals/list-deals.md) | Start here for current UK deals or deals in a category. | variable (reference: $0.01) |
-| [`hotukdeals/merchant-vouchers`](../models/hotukdeals/merchant-vouchers.md) | For UK discount codes, promo codes or voucher codes at one store (amazon-uk, boots.com, currys.co.uk, deliveroo.co.uk). | variable (reference: $0.01) |
-| [`hotukdeals/search-deals`](../models/hotukdeals/search-deals.md) | Search hotukdeals threads using keywords or merchant IDs. Retrieve deal posts with community ratings, merchant metadata, and match counts… | variable (reference: $0.01) |
+| [`hotukdeals/get-deal`](../models/hotukdeals/get-deal.md) | After list_deals or search_deals, or when the user pastes a hotukdeals deal URL, to read the description, check the code or whether it… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=hotukdeals%2Fget-deal#inspect) |
+| [`hotukdeals/list-deals`](../models/hotukdeals/list-deals.md) | Start here for current UK deals or deals in a category. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=hotukdeals%2Flist-deals#inspect) |
+| [`hotukdeals/merchant-vouchers`](../models/hotukdeals/merchant-vouchers.md) | For UK discount codes, promo codes or voucher codes at one store (amazon-uk, boots.com, currys.co.uk, deliveroo.co.uk). | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=hotukdeals%2Fmerchant-vouchers#inspect) |
+| [`hotukdeals/search-deals`](../models/hotukdeals/search-deals.md) | Search hotukdeals threads using keywords or merchant IDs. Retrieve deal posts with community ratings, merchant metadata, and match counts… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=hotukdeals%2Fsearch-deals#inspect) |
 
 ## Quick start
 

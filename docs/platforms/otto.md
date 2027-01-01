@@ -2,10 +2,10 @@
 
 Call 2 OTTO endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`otto-de/get-product`](../models/otto-de/get-product.md) | Price, availability, seller or rating of an OTTO product from a pasted otto.de product url or from a search_products item. | variable (reference: $0.01) |
-| [`otto-de/search-products`](../models/otto-de/search-products.md) | Find OTTO products for a query, category, brand or seller, or page through a pasted otto.de search or category url. | variable (reference: $0.01) |
+| [`otto-de/get-product`](../models/otto-de/get-product.md) | Price, availability, seller or rating of an OTTO product from a pasted otto.de product url or from a search_products item. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=otto-de%2Fget-product#inspect) |
+| [`otto-de/search-products`](../models/otto-de/search-products.md) | Find OTTO products for a query, category, brand or seller, or page through a pasted otto.de search or category url. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=otto-de%2Fsearch-products#inspect) |
 
 ## Quick start
 

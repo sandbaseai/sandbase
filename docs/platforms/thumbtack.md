@@ -2,11 +2,11 @@
 
 Call 3 Thumbtack endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`thumbtack/profile`](../models/thumbtack/profile.md) | Retrieve comprehensive professional profiles from Thumbtack using a service ID, category ID, and ZIP code. Returns business overviews,… | $0.01 per call |
-| [`thumbtack/reviews`](../models/thumbtack/reviews.md) | List customer reviews for a specific professional service on Thumbtack using its service ID. Filter and sort feedback by ratings,… | $0.01 per call |
-| [`thumbtack/search`](../models/thumbtack/search.md) | Search for local service professionals and businesses on Thumbtack by service keyword and ZIP Code. Returns matching vendor listings with… | $0.01 per call |
+| [`thumbtack/profile`](../models/thumbtack/profile.md) | Retrieve comprehensive professional profiles from Thumbtack using a service ID, category ID, and ZIP code. Returns business overviews,… | [$0.01 per call](https://sandbaseai.github.io/cli/?model=thumbtack%2Fprofile#inspect) |
+| [`thumbtack/reviews`](../models/thumbtack/reviews.md) | List customer reviews for a specific professional service on Thumbtack using its service ID. Filter and sort feedback by ratings,… | [$0.01 per call](https://sandbaseai.github.io/cli/?model=thumbtack%2Freviews#inspect) |
+| [`thumbtack/search`](../models/thumbtack/search.md) | Search for local service professionals and businesses on Thumbtack by service keyword and ZIP Code. Returns matching vendor listings with… | [$0.01 per call](https://sandbaseai.github.io/cli/?model=thumbtack%2Fsearch#inspect) |
 
 ## Quick start
 

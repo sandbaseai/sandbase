@@ -2,11 +2,11 @@
 
 Call 3 IFC endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`ifc/get-latest-disclosures`](../models/ifc/get-latest-disclosures.md) | Monitoring newly disclosed World Bank IFC investment and advisory projects. | variable (reference: $0.002) |
-| [`ifc/get-project-disclosure`](../models/ifc/get-project-disclosure.md) | Inspecting complete details, sponsor, budget, ESG categorization, and description for a known IFC project number. | variable (reference: $0.002) |
-| [`ifc/search-disclosures`](../models/ifc/search-disclosures.md) | Finding IFC private-sector investments, climate/energy financings, advisory projects, or ESG disclosure documents by keyword or geography. | variable (reference: $0.002) |
+| [`ifc/get-latest-disclosures`](../models/ifc/get-latest-disclosures.md) | Monitoring newly disclosed World Bank IFC investment and advisory projects. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=ifc%2Fget-latest-disclosures#inspect) |
+| [`ifc/get-project-disclosure`](../models/ifc/get-project-disclosure.md) | Inspecting complete details, sponsor, budget, ESG categorization, and description for a known IFC project number. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=ifc%2Fget-project-disclosure#inspect) |
+| [`ifc/search-disclosures`](../models/ifc/search-disclosures.md) | Finding IFC private-sector investments, climate/energy financings, advisory projects, or ESG disclosure documents by keyword or geography. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=ifc%2Fsearch-disclosures#inspect) |
 
 ## Quick start
 

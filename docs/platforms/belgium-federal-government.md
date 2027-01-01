@@ -2,11 +2,11 @@
 
 Call 3 Belgium Federal Government endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`fgov-be/get-enterprise`](../models/fgov-be/get-enterprise.md) | Verifying a Belgian company's official legal name, active status, legal situation, start date, registered address, and contact details via… | variable (reference: $0.002) |
-| [`fgov-be/get-statistic-data`](../models/fgov-be/get-statistic-data.md) | Retrieving structured statistical table rows for a Belgian federal statistic discovered via search_statistics. | variable (reference: $0.002) |
-| [`fgov-be/search-statistics`](../models/fgov-be/search-statistics.md) | Discovering Belgian federal statistical datasets (demographics, economy, VAT closures, bankruptcies, real estate) and their BeSTAT view IDs. | variable (reference: $0.002) |
+| [`fgov-be/get-enterprise`](../models/fgov-be/get-enterprise.md) | Verifying a Belgian company's official legal name, active status, legal situation, start date, registered address, and contact details via… | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=fgov-be%2Fget-enterprise#inspect) |
+| [`fgov-be/get-statistic-data`](../models/fgov-be/get-statistic-data.md) | Retrieving structured statistical table rows for a Belgian federal statistic discovered via search_statistics. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=fgov-be%2Fget-statistic-data#inspect) |
+| [`fgov-be/search-statistics`](../models/fgov-be/search-statistics.md) | Discovering Belgian federal statistical datasets (demographics, economy, VAT closures, bankruptcies, real estate) and their BeSTAT view IDs. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=fgov-be%2Fsearch-statistics#inspect) |
 
 ## Quick start
 

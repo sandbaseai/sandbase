@@ -703,10 +703,19 @@ class BrowseIndexTest(unittest.TestCase):
         from build_catalog import planned_model
         index = json.loads((ROOT / "catalog/index.json").read_text(encoding="utf-8"))
         upcoming = {row["name"] for row in index["models"] if planned_model(row)}
+        eligible = {row["name"] for row in index["models"] if row["price"].get("free_quota")}
         names = []
         for page in pages:
             content = (root / page).read_text(encoding="utf-8")
             rows = re.findall(r"\[`([^`]+)`\]\(\.\./models/([^)]+)\)", content)
+            for line in content.splitlines():
+                if line.startswith("| [`"):
+                    name = line.split("`")[1]
+                    query = "?model=" + quote(name, safe="")
+                    self.assertEqual(f"](https://sandbaseai.github.io/cli/{query}#inspect)" in line,
+                                     name not in upcoming, name)
+                    self.assertEqual(f"[Free quota](https://sandbaseai.github.io/cli/api-quota/{query})" in line,
+                                     name in eligible, name)
             available = [name for name, _ in rows if name not in upcoming]
             if available:
                 args = shlex.split(content.split("```bash\n", 1)[1].split("\n```", 1)[0])

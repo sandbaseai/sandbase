@@ -2,12 +2,12 @@
 
 Call 4 National Energy System Operator endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`neso-energy/get-dataset`](../models/neso-energy/get-dataset.md) | Inspecting a specific NESO dataset's description, tags, license, and resource IDs (needed for query_datastore). | variable (reference: $0.002) |
-| [`neso-energy/list-organizations`](../models/neso-energy/list-organizations.md) | Discovering valid organization slugs and topic categories for search_datasets. | variable (reference: $0.002) |
-| [`neso-energy/query-datastore`](../models/neso-energy/query-datastore.md) | Fetching actual time-series rows (such as half-hourly demand forecasts or balancing metrics) from a resource whose datastore_active is true. | variable (reference: $0.002) |
-| [`neso-energy/search-datasets`](../models/neso-energy/search-datasets.md) | Finding NESO Great Britain electricity demand forecasts, carbon intensity, balancing costs, ancillary services, or transmission datasets. | variable (reference: $0.002) |
+| [`neso-energy/get-dataset`](../models/neso-energy/get-dataset.md) | Inspecting a specific NESO dataset's description, tags, license, and resource IDs (needed for query_datastore). | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=neso-energy%2Fget-dataset#inspect) |
+| [`neso-energy/list-organizations`](../models/neso-energy/list-organizations.md) | Discovering valid organization slugs and topic categories for search_datasets. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=neso-energy%2Flist-organizations#inspect) |
+| [`neso-energy/query-datastore`](../models/neso-energy/query-datastore.md) | Fetching actual time-series rows (such as half-hourly demand forecasts or balancing metrics) from a resource whose datastore_active is true. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=neso-energy%2Fquery-datastore#inspect) |
+| [`neso-energy/search-datasets`](../models/neso-energy/search-datasets.md) | Finding NESO Great Britain electricity demand forecasts, carbon intensity, balancing costs, ancillary services, or transmission datasets. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=neso-energy%2Fsearch-datasets#inspect) |
 
 ## Quick start
 

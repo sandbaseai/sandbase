@@ -2,9 +2,9 @@
 
 Call 1 ReclameAQUI endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`reclameaqui/search`](../models/reclameaqui/search.md) | Search ReclameAQUI for Brazilian company profiles and customer complaints using keywords, company names, or identifiers. Retrieve customer… | $0.01 per call |
+| [`reclameaqui/search`](../models/reclameaqui/search.md) | Search ReclameAQUI for Brazilian company profiles and customer complaints using keywords, company names, or identifiers. Retrieve customer… | [$0.01 per call](https://sandbaseai.github.io/cli/?model=reclameaqui%2Fsearch#inspect) |
 
 ## Quick start
 

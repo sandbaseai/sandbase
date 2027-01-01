@@ -2,13 +2,13 @@
 
 Call 5 Floor & Decor endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`flooranddecor/find-stores`](../models/flooranddecor/find-stores.md) | Find a store id for get_store, or to price and filter products by store in search_products and get_product. | variable (reference: $0.01) |
-| [`flooranddecor/get-product`](../models/flooranddecor/get-product.md) | After search_products or suggest returned a product id, or when the id is known from a product URL (the trailing -{id}.html). | variable (reference: $0.01) |
-| [`flooranddecor/get-store`](../models/flooranddecor/get-store.md) | After find_stores, or when a store id is known from a /store/... | variable (reference: $0.01) |
-| [`flooranddecor/product-questions`](../models/flooranddecor/product-questions.md) | Read customer Q&A for a product id from search_products or get_product. | variable (reference: $0.01) |
-| [`flooranddecor/search-products`](../models/flooranddecor/search-products.md) | Start here to find product ids (and category slugs) for get_product and product_questions. | variable (reference: $0.01) |
+| [`flooranddecor/find-stores`](../models/flooranddecor/find-stores.md) | Find a store id for get_store, or to price and filter products by store in search_products and get_product. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=flooranddecor%2Ffind-stores#inspect) |
+| [`flooranddecor/get-product`](../models/flooranddecor/get-product.md) | After search_products or suggest returned a product id, or when the id is known from a product URL (the trailing -{id}.html). | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=flooranddecor%2Fget-product#inspect) |
+| [`flooranddecor/get-store`](../models/flooranddecor/get-store.md) | After find_stores, or when a store id is known from a /store/... | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=flooranddecor%2Fget-store#inspect) |
+| [`flooranddecor/product-questions`](../models/flooranddecor/product-questions.md) | Read customer Q&A for a product id from search_products or get_product. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=flooranddecor%2Fproduct-questions#inspect) |
+| [`flooranddecor/search-products`](../models/flooranddecor/search-products.md) | Start here to find product ids (and category slugs) for get_product and product_questions. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=flooranddecor%2Fsearch-products#inspect) |
 
 ## Quick start
 

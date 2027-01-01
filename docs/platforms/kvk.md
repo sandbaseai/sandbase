@@ -2,10 +2,10 @@
 
 Call 2 KVK endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`kvk-nl/get-company`](../models/kvk-nl/get-company.md) | Use when you already have an 8-digit Dutch KVK registration number and want its structured official registration record, legal form,… | variable (reference: $0.002) |
-| [`kvk-nl/search-companies`](../models/kvk-nl/search-companies.md) | Use when finding Dutch businesses, verifying KVK registration numbers, legal forms (BV/NV/EMZ), addresses, trade names, or… | variable (reference: $0.002) |
+| [`kvk-nl/get-company`](../models/kvk-nl/get-company.md) | Use when you already have an 8-digit Dutch KVK registration number and want its structured official registration record, legal form,… | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=kvk-nl%2Fget-company#inspect) |
+| [`kvk-nl/search-companies`](../models/kvk-nl/search-companies.md) | Use when finding Dutch businesses, verifying KVK registration numbers, legal forms (BV/NV/EMZ), addresses, trade names, or… | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=kvk-nl%2Fsearch-companies#inspect) |
 
 ## Quick start
 

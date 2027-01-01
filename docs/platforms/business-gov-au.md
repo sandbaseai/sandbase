@@ -2,12 +2,12 @@
 
 Call 4 business.gov.au endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`business-gov-au/get-grant`](../models/business-gov-au/get-grant.md) | Reading eligibility rules, funding amounts, and application details for a grant returned by list_grants. | variable (reference: $0.002) |
-| [`business-gov-au/get-page`](../models/business-gov-au/get-page.md) | Reading full content of an Australian business guide, registration rule page, or news article. | variable (reference: $0.002) |
-| [`business-gov-au/list-grants`](../models/business-gov-au/list-grants.md) | Discovering Australian federal, state, and territory business grants, rebates, and funding programs by keyword. | variable (reference: $0.002) |
-| [`business-gov-au/list-news`](../models/business-gov-au/list-news.md) | Monitoring Australian small business compliance updates, cybersecurity guidance, and government announcements. | variable (reference: $0.002) |
+| [`business-gov-au/get-grant`](../models/business-gov-au/get-grant.md) | Reading eligibility rules, funding amounts, and application details for a grant returned by list_grants. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=business-gov-au%2Fget-grant#inspect) |
+| [`business-gov-au/get-page`](../models/business-gov-au/get-page.md) | Reading full content of an Australian business guide, registration rule page, or news article. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=business-gov-au%2Fget-page#inspect) |
+| [`business-gov-au/list-grants`](../models/business-gov-au/list-grants.md) | Discovering Australian federal, state, and territory business grants, rebates, and funding programs by keyword. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=business-gov-au%2Flist-grants#inspect) |
+| [`business-gov-au/list-news`](../models/business-gov-au/list-news.md) | Monitoring Australian small business compliance updates, cybersecurity guidance, and government announcements. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=business-gov-au%2Flist-news#inspect) |
 
 ## Quick start
 

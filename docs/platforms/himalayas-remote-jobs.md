@@ -2,10 +2,10 @@
 
 Call 2 Himalayas Remote Jobs endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`himalayas/list-jobs`](../models/himalayas/list-jobs.md) | Listing recent remote jobs on Himalayas with cursor pagination. | variable (reference: $0.002) |
-| [`himalayas/search-jobs`](../models/himalayas/search-jobs.md) | Searching remote tech roles on Himalayas by skill, title, or company keyword. | variable (reference: $0.002) |
+| [`himalayas/list-jobs`](../models/himalayas/list-jobs.md) | Listing recent remote jobs on Himalayas with cursor pagination. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=himalayas%2Flist-jobs#inspect) |
+| [`himalayas/search-jobs`](../models/himalayas/search-jobs.md) | Searching remote tech roles on Himalayas by skill, title, or company keyword. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=himalayas%2Fsearch-jobs#inspect) |
 
 ## Quick start
 

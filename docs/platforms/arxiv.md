@@ -2,9 +2,9 @@
 
 Call 1 Arxiv endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`arxiv/category-papers`](../models/arxiv/category-papers.md) | List newly submitted research papers from a specified arXiv subject category. Returns article titles, abstracts, authors, category… | $0.027604 per run in this example (actual price may vary) |
+| [`arxiv/category-papers`](../models/arxiv/category-papers.md) | List newly submitted research papers from a specified arXiv subject category. Returns article titles, abstracts, authors, category… | [$0.027604 per run in this example (actual price may vary)](https://sandbaseai.github.io/cli/?model=arxiv%2Fcategory-papers#inspect) |
 
 ## Quick start
 

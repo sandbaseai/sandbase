@@ -2,12 +2,12 @@
 
 Call 4 Apple Developer Documentation endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`developer-apple/get-documentation`](../models/developer-apple/get-documentation.md) | Read the API contract of a framework or symbol, the requirements of an entitlement key, or the text of a documentation article, given its… | variable (reference: $0.01) |
-| [`developer-apple/list-symbols`](../models/developer-apple/list-symbols.md) | Enumerate the API surface of a framework (all types, methods and properties with their paths), or list every entitlement key under… | variable (reference: $0.01) |
-| [`developer-apple/list-technologies`](../models/developer-apple/list-technologies.md) | List Apple frameworks, developer tools, and module paths with abstracts and supported languages using group, query, limit, and cursor… | variable (reference: $0.01) |
-| [`developer-apple/search`](../models/developer-apple/search.md) | Find the documentation path of a framework, symbol, entitlement or article by name or topic before calling `get_documentation`, or find… | variable (reference: $0.01) |
+| [`developer-apple/get-documentation`](../models/developer-apple/get-documentation.md) | Read the API contract of a framework or symbol, the requirements of an entitlement key, or the text of a documentation article, given its… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=developer-apple%2Fget-documentation#inspect) |
+| [`developer-apple/list-symbols`](../models/developer-apple/list-symbols.md) | Enumerate the API surface of a framework (all types, methods and properties with their paths), or list every entitlement key under… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=developer-apple%2Flist-symbols#inspect) |
+| [`developer-apple/list-technologies`](../models/developer-apple/list-technologies.md) | List Apple frameworks, developer tools, and module paths with abstracts and supported languages using group, query, limit, and cursor… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=developer-apple%2Flist-technologies#inspect) |
+| [`developer-apple/search`](../models/developer-apple/search.md) | Find the documentation path of a framework, symbol, entitlement or article by name or topic before calling `get_documentation`, or find… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=developer-apple%2Fsearch#inspect) |
 
 ## Quick start
 

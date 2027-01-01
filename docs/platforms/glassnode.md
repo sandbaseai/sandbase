@@ -2,12 +2,12 @@
 
 Call 4 Glassnode endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`glassnode/get-asset`](../models/glassnode/get-asset.md) | Confirm an asset id and see which data categories Glassnode covers for it before listing its metrics. | variable (reference: $0.01) |
-| [`glassnode/list-assets`](../models/glassnode/list-assets.md) | Find Glassnode's asset id for a coin or token by name, or list which assets have a data category. | variable (reference: $0.01) |
-| [`glassnode/list-metrics`](../models/glassnode/list-metrics.md) | Find all available metrics and workbench presets for a target asset. Filter catalog results by group, access tier, entry type, or keyword… | variable (reference: $0.01) |
-| [`glassnode/list-outages`](../models/glassnode/list-outages.md) | Check whether Glassnode flags a caveat for a metric or asset before relying on its values (deprecated protocols, exchange balance… | variable (reference: $0.01) |
+| [`glassnode/get-asset`](../models/glassnode/get-asset.md) | Confirm an asset id and see which data categories Glassnode covers for it before listing its metrics. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=glassnode%2Fget-asset#inspect) |
+| [`glassnode/list-assets`](../models/glassnode/list-assets.md) | Find Glassnode's asset id for a coin or token by name, or list which assets have a data category. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=glassnode%2Flist-assets#inspect) |
+| [`glassnode/list-metrics`](../models/glassnode/list-metrics.md) | Find all available metrics and workbench presets for a target asset. Filter catalog results by group, access tier, entry type, or keyword… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=glassnode%2Flist-metrics#inspect) |
+| [`glassnode/list-outages`](../models/glassnode/list-outages.md) | Check whether Glassnode flags a caveat for a metric or asset before relying on its values (deprecated protocols, exchange balance… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=glassnode%2Flist-outages#inspect) |
 
 ## Quick start
 

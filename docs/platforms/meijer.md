@@ -2,9 +2,9 @@
 
 Call 1 Meijer endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`meijer/scrape/product`](../models/meijer/scrape/product.md) | Extract structured data from a Meijer product page URL: price, availability and product details, optionally localized by ZIP code. | $0.01 per call |
+| [`meijer/scrape/product`](../models/meijer/scrape/product.md) | Extract structured data from a Meijer product page URL: price, availability and product details, optionally localized by ZIP code. | [$0.01 per call](https://sandbaseai.github.io/cli/?model=meijer%2Fscrape%2Fproduct#inspect) |
 
 ## Quick start
 

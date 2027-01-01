@@ -2,11 +2,11 @@
 
 Call 3 Qasa Swedish rentals endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`qasa/areas`](../models/qasa/areas.md) | Resolve a Swedish city into the source search area. | variable (reference: $0.01) |
-| [`qasa/rental-listing`](../models/qasa/rental-listing.md) | Read a Swedish rental listing by ID, including rent and service fee, source UTC dates, description, amenities and photos. | variable (reference: $0.01) |
-| [`qasa/rental-search`](../models/qasa/rental-search.md) | Search Swedish rental listings by city, SEK monthly cost, rooms, furnishing, pets and contract type; paginated results. | variable (reference: $0.01) |
+| [`qasa/areas`](../models/qasa/areas.md) | Resolve a Swedish city into the source search area. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=qasa%2Fareas#inspect) |
+| [`qasa/rental-listing`](../models/qasa/rental-listing.md) | Read a Swedish rental listing by ID, including rent and service fee, source UTC dates, description, amenities and photos. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=qasa%2Frental-listing#inspect) |
+| [`qasa/rental-search`](../models/qasa/rental-search.md) | Search Swedish rental listings by city, SEK monthly cost, rooms, furnishing, pets and contract type; paginated results. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=qasa%2Frental-search#inspect) |
 
 ## Quick start
 

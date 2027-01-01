@@ -2,12 +2,12 @@
 
 Call 4 National Weather Service API endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`api-weather/alert`](../models/api-weather/alert.md) | Read the full text of an alert returned by alerts_active or alerts_history. | variable (reference: $0.01) |
-| [`api-weather/observations`](../models/api-weather/observations.md) | Readings from the last hours or days at a station (temperature, wind, rain, pressure every few minutes to hourly). | variable (reference: $0.01) |
-| [`api-weather/observations-latest`](../models/api-weather/observations-latest.md) | What is the weather right now (observed temperature, wind, humidity, conditions) at this field, parcel or point, or at a known station… | variable (reference: $0.01) |
-| [`api-weather/stations`](../models/api-weather/stations.md) | Which observation stations are near this field or in this state, and their ids for observations and observations_latest; or resolve known… | variable (reference: $0.01) |
+| [`api-weather/alert`](../models/api-weather/alert.md) | Read the full text of an alert returned by alerts_active or alerts_history. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=api-weather%2Falert#inspect) |
+| [`api-weather/observations`](../models/api-weather/observations.md) | Readings from the last hours or days at a station (temperature, wind, rain, pressure every few minutes to hourly). | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=api-weather%2Fobservations#inspect) |
+| [`api-weather/observations-latest`](../models/api-weather/observations-latest.md) | What is the weather right now (observed temperature, wind, humidity, conditions) at this field, parcel or point, or at a known station… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=api-weather%2Fobservations-latest#inspect) |
+| [`api-weather/stations`](../models/api-weather/stations.md) | Which observation stations are near this field or in this state, and their ids for observations and observations_latest; or resolve known… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=api-weather%2Fstations#inspect) |
 
 ## Quick start
 

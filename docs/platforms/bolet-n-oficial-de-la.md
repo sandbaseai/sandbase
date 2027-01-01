@@ -2,10 +2,10 @@
 
 Call 2 Boletín Oficial de la endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`boletinoficial-gob-ar/get-notice`](../models/boletinoficial-gob-ar/get-notice.md) | Reading the full official text, issuing organism, resolution title, and code of a specific Boletín Oficial notice URL. | variable (reference: $0.002) |
-| [`boletinoficial-gob-ar/list-section`](../models/boletinoficial-gob-ar/list-section.md) | Browsing or filtering today's published decrees, laws, resolutions, or procurement notices in the Boletín Oficial de la República Argentina. | variable (reference: $0.002) |
+| [`boletinoficial-gob-ar/get-notice`](../models/boletinoficial-gob-ar/get-notice.md) | Reading the full official text, issuing organism, resolution title, and code of a specific Boletín Oficial notice URL. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=boletinoficial-gob-ar%2Fget-notice#inspect) |
+| [`boletinoficial-gob-ar/list-section`](../models/boletinoficial-gob-ar/list-section.md) | Browsing or filtering today's published decrees, laws, resolutions, or procurement notices in the Boletín Oficial de la República Argentina. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=boletinoficial-gob-ar%2Flist-section#inspect) |
 
 ## Quick start
 

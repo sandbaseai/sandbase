@@ -2,11 +2,11 @@
 
 Call 3 GetYourGuide endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`getyourguide/activity`](../models/getyourguide/activity.md) | Checking a rating or review count, whether transport, tickets or food is included, or the category names and languages that availability… | variable (reference: $0.004) |
-| [`getyourguide/availability`](../models/getyourguide/availability.md) | A price, start time or meeting point for a specific date and group. | variable (reference: $0.006) |
-| [`getyourguide/search`](../models/getyourguide/search.md) | Finding tours, tickets, day trips and transfers, or listing one supplier's or destination's activities. | variable (reference: $0.004) |
+| [`getyourguide/activity`](../models/getyourguide/activity.md) | Checking a rating or review count, whether transport, tickets or food is included, or the category names and languages that availability… | [variable (reference: $0.004)](https://sandbaseai.github.io/cli/?model=getyourguide%2Factivity#inspect) |
+| [`getyourguide/availability`](../models/getyourguide/availability.md) | A price, start time or meeting point for a specific date and group. | [variable (reference: $0.006)](https://sandbaseai.github.io/cli/?model=getyourguide%2Favailability#inspect) |
+| [`getyourguide/search`](../models/getyourguide/search.md) | Finding tours, tickets, day trips and transfers, or listing one supplier's or destination's activities. | [variable (reference: $0.004)](https://sandbaseai.github.io/cli/?model=getyourguide%2Fsearch#inspect) |
 
 ## Quick start
 

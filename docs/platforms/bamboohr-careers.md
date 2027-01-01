@@ -2,10 +2,10 @@
 
 Call 2 BambooHR Careers endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`bamboohr/get-job`](../models/bamboohr/get-job.md) | Reading the full description, location, experience, and status of a specific job ID from list_jobs. | variable (reference: $0.002) |
-| [`bamboohr/list-jobs`](../models/bamboohr/list-jobs.md) | Listing or searching open jobs on a company's <company>.bamboohr.com/careers board. | variable (reference: $0.002) |
+| [`bamboohr/get-job`](../models/bamboohr/get-job.md) | Reading the full description, location, experience, and status of a specific job ID from list_jobs. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=bamboohr%2Fget-job#inspect) |
+| [`bamboohr/list-jobs`](../models/bamboohr/list-jobs.md) | Listing or searching open jobs on a company's <company>.bamboohr.com/careers board. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=bamboohr%2Flist-jobs#inspect) |
 
 ## Quick start
 

@@ -2,9 +2,9 @@
 
 Call 1 Discount Tire endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`discounttire/search`](../models/discounttire/search.md) | Find tires and prices at Discount Tire for a size or a brand or model; pass a result id to product for specs and all sizes. | variable (reference: $0.01) |
+| [`discounttire/search`](../models/discounttire/search.md) | Find tires and prices at Discount Tire for a size or a brand or model; pass a result id to product for specs and all sizes. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=discounttire%2Fsearch#inspect) |
 
 ## Quick start
 

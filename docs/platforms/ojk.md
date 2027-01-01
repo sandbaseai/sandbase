@@ -2,11 +2,11 @@
 
 Call 3 OJK endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`ojk-go-id/get-release`](../models/ojk-go-id/get-release.md) | Retrieving the complete text and downloadable PDF attachments of a specific OJK press release or publication. | variable (reference: $0.002) |
-| [`ojk-go-id/list-press-releases`](../models/ojk-go-id/list-press-releases.md) | Monitoring Indonesian financial regulation, POJK announcements, banking stability updates, and enforcement actions. | variable (reference: $0.002) |
-| [`ojk-go-id/list-publications`](../models/ojk-go-id/list-publications.md) | Finding OJK banking snapshots, Islamic finance reports, and regulatory roadmaps. | variable (reference: $0.002) |
+| [`ojk-go-id/get-release`](../models/ojk-go-id/get-release.md) | Retrieving the complete text and downloadable PDF attachments of a specific OJK press release or publication. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=ojk-go-id%2Fget-release#inspect) |
+| [`ojk-go-id/list-press-releases`](../models/ojk-go-id/list-press-releases.md) | Monitoring Indonesian financial regulation, POJK announcements, banking stability updates, and enforcement actions. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=ojk-go-id%2Flist-press-releases#inspect) |
+| [`ojk-go-id/list-publications`](../models/ojk-go-id/list-publications.md) | Finding OJK banking snapshots, Islamic finance reports, and regulatory roadmaps. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=ojk-go-id%2Flist-publications#inspect) |
 
 ## Quick start
 

@@ -2,11 +2,11 @@
 
 Call 3 Remotion Developer Docs endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`remotion/get-doc`](../models/remotion/get-doc.md) | Reading a specific Remotion guide, hook, CLI command, or API reference page. | variable (reference: $0.002) |
-| [`remotion/get-llms-index`](../models/remotion/get-llms-index.md) | Getting a high-signal curated table of contents of core Remotion guides and API entry points. | variable (reference: $0.002) |
-| [`remotion/list-docs`](../models/remotion/list-docs.md) | Discovering Remotion documentation URLs, API pages, or blog posts by section or keyword. | variable (reference: $0.002) |
+| [`remotion/get-doc`](../models/remotion/get-doc.md) | Reading a specific Remotion guide, hook, CLI command, or API reference page. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=remotion%2Fget-doc#inspect) |
+| [`remotion/get-llms-index`](../models/remotion/get-llms-index.md) | Getting a high-signal curated table of contents of core Remotion guides and API entry points. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=remotion%2Fget-llms-index#inspect) |
+| [`remotion/list-docs`](../models/remotion/list-docs.md) | Discovering Remotion documentation URLs, API pages, or blog posts by section or keyword. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=remotion%2Flist-docs#inspect) |
 
 ## Quick start
 

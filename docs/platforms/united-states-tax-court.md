@@ -2,9 +2,9 @@
 
 Call 1 United States Tax Court endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`ustaxcourt/list-judges`](../models/ustaxcourt/list-judges.md) | Finding current US Tax Court judges, their titles, and official biography profile URLs. | variable (reference: $0.001) |
+| [`ustaxcourt/list-judges`](../models/ustaxcourt/list-judges.md) | Finding current US Tax Court judges, their titles, and official biography profile URLs. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=ustaxcourt%2Flist-judges#inspect) |
 
 ## Quick start
 

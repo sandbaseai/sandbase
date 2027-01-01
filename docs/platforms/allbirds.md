@@ -2,12 +2,12 @@
 
 Call 4 Allbirds endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`allbirds/collections`](../models/allbirds/collections.md) | List curated collection links from the Allbirds US homepage. | variable (reference: $0.01) |
-| [`allbirds/details`](../models/allbirds/details.md) | Read substantive product design, materials, sustainability and care sections. | variable (reference: $0.01) |
-| [`allbirds/product`](../models/allbirds/product.md) | Read the canonical product profile and source-labelled offer currency; stock is a source snapshot. | variable (reference: $0.01) |
-| [`allbirds/variants`](../models/allbirds/variants.md) | Compare published sizes, SKUs, color labels and size-level prices and stock for one product. | variable (reference: $0.01) |
+| [`allbirds/collections`](../models/allbirds/collections.md) | List curated collection links from the Allbirds US homepage. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=allbirds%2Fcollections#inspect) |
+| [`allbirds/details`](../models/allbirds/details.md) | Read substantive product design, materials, sustainability and care sections. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=allbirds%2Fdetails#inspect) |
+| [`allbirds/product`](../models/allbirds/product.md) | Read the canonical product profile and source-labelled offer currency; stock is a source snapshot. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=allbirds%2Fproduct#inspect) |
+| [`allbirds/variants`](../models/allbirds/variants.md) | Compare published sizes, SKUs, color labels and size-level prices and stock for one product. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=allbirds%2Fvariants#inspect) |
 
 ## Quick start
 

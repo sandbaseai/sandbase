@@ -2,9 +2,9 @@
 
 Call 1 Homes.com endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`homes-com/search`](../models/homes-com/search.md) | Get Homes.com listings from a search results URL with address, price, beds, baths, size and listing link. | $0.00015 per call |
+| [`homes-com/search`](../models/homes-com/search.md) | Get Homes.com listings from a search results URL with address, price, beds, baths, size and listing link. | [$0.00015 per call](https://sandbaseai.github.io/cli/?model=homes-com%2Fsearch#inspect) |
 
 ## Quick start
 

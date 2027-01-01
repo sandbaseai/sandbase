@@ -2,12 +2,12 @@
 
 Call 4 ambientCG CC0 materials, HDRIs endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`ambientcg/get-asset`](../models/ambientcg/get-asset.md) | A user names or pastes an asset (ambientcg.com/view?id=Metal049A, ambientcg.com/a/Bark016) or picked one from search_assets and wants… | variable (reference: $0.01) |
-| [`ambientcg/list-categories`](../models/ambientcg/list-categories.md) | Browsing what ambientCG has, or finding the category id to filter search_assets by. | variable (reference: $0.01) |
-| [`ambientcg/list-collections`](../models/ambientcg/list-collections.md) | Finding themed sets of matching assets for one scene. | variable (reference: $0.01) |
-| [`ambientcg/search-assets`](../models/ambientcg/search-assets.md) | Finding a texture, HDRI or model: 'worn metal 4K', 'sunset HDRI', 'paving stones'. | variable (reference: $0.01) |
+| [`ambientcg/get-asset`](../models/ambientcg/get-asset.md) | A user names or pastes an asset (ambientcg.com/view?id=Metal049A, ambientcg.com/a/Bark016) or picked one from search_assets and wants… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ambientcg%2Fget-asset#inspect) |
+| [`ambientcg/list-categories`](../models/ambientcg/list-categories.md) | Browsing what ambientCG has, or finding the category id to filter search_assets by. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ambientcg%2Flist-categories#inspect) |
+| [`ambientcg/list-collections`](../models/ambientcg/list-collections.md) | Finding themed sets of matching assets for one scene. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ambientcg%2Flist-collections#inspect) |
+| [`ambientcg/search-assets`](../models/ambientcg/search-assets.md) | Finding a texture, HDRI or model: 'worn metal 4K', 'sunset HDRI', 'paving stones'. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ambientcg%2Fsearch-assets#inspect) |
 
 ## Quick start
 

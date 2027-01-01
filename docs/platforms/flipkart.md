@@ -2,10 +2,10 @@
 
 Call 2 Flipkart endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`flipkart/product`](../models/flipkart/product.md) | Get detailed product specifications, pricing, stock status, seller ratings, and bank offers from Flipkart using a product ID. An optional… | $0.01 per call |
-| [`flipkart/search`](../models/flipkart/search.md) | Search Flipkart product listings and retrieve prices, ratings, discounts, and item details. Accepts search keywords or category IDs along… | $0.01 per call |
+| [`flipkart/product`](../models/flipkart/product.md) | Get detailed product specifications, pricing, stock status, seller ratings, and bank offers from Flipkart using a product ID. An optional… | [$0.01 per call](https://sandbaseai.github.io/cli/?model=flipkart%2Fproduct#inspect) |
+| [`flipkart/search`](../models/flipkart/search.md) | Search Flipkart product listings and retrieve prices, ratings, discounts, and item details. Accepts search keywords or category IDs along… | [$0.01 per call](https://sandbaseai.github.io/cli/?model=flipkart%2Fsearch#inspect) |
 
 ## Quick start
 

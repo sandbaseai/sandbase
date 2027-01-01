@@ -2,9 +2,9 @@
 
 Call 1 Async models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`async/tts-pro/1.0`](../models/async/tts-pro/1.0.md) | Async TTS Pro 1.0 generates professional voiceovers from text with 100 preset voices and text-based control over pauses, emphasis, and… | $0.00055 per run in this example (actual price may vary) |
+| [`async/tts-pro/1.0`](../models/async/tts-pro/1.0.md) | Async TTS Pro 1.0 generates professional voiceovers from text with 100 preset voices and text-based control over pauses, emphasis, and… | [$0.00055 per run in this example (actual price may vary)](https://sandbaseai.github.io/cli/?model=async%2Ftts-pro%2F1.0#inspect) |
 
 ## Quick start
 

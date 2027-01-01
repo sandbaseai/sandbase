@@ -2,9 +2,9 @@
 
 Call 1 Mercado Libre endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`mercado-libre/search`](../models/mercado-libre/search.md) | Search Mercado Libre marketplace listings to retrieve organic product results, pricing details, seller names, ratings, and filter criteria. | $0.01 per call |
+| [`mercado-libre/search`](../models/mercado-libre/search.md) | Search Mercado Libre marketplace listings to retrieve organic product results, pricing details, seller names, ratings, and filter criteria. | [$0.01 per call](https://sandbaseai.github.io/cli/?model=mercado-libre%2Fsearch#inspect) |
 
 ## Quick start
 

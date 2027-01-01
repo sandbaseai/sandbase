@@ -2,11 +2,11 @@
 
 Call 3 MeiGen-AI models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`meigen/infinitetalk/image-to-video`](../models/meigen/infinitetalk/image-to-video.md) | InfiniteTalk turns a portrait image and speech audio into a long-form talking video with natural lip sync, head and body motion. | variable (reference: $2.32) |
-| [`meigen/infinitetalk/text-to-video`](../models/meigen/infinitetalk/text-to-video.md) | InfiniteTalk speaks the given text with a chosen voice and animates the portrait into a talking video. | variable (reference: $2.32) |
-| [`meigen/infinitetalk/video-to-video`](../models/meigen/infinitetalk/video-to-video.md) | InfiniteTalk dubs an existing video: it re-animates lips, face and body to match new speech audio. | variable (reference: $3.48) |
+| [`meigen/infinitetalk/image-to-video`](../models/meigen/infinitetalk/image-to-video.md) | InfiniteTalk turns a portrait image and speech audio into a long-form talking video with natural lip sync, head and body motion. | [variable (reference: $2.32)](https://sandbaseai.github.io/cli/?model=meigen%2Finfinitetalk%2Fimage-to-video#inspect) |
+| [`meigen/infinitetalk/text-to-video`](../models/meigen/infinitetalk/text-to-video.md) | InfiniteTalk speaks the given text with a chosen voice and animates the portrait into a talking video. | [variable (reference: $2.32)](https://sandbaseai.github.io/cli/?model=meigen%2Finfinitetalk%2Ftext-to-video#inspect) |
+| [`meigen/infinitetalk/video-to-video`](../models/meigen/infinitetalk/video-to-video.md) | InfiniteTalk dubs an existing video: it re-animates lips, face and body to match new speech audio. | [variable (reference: $3.48)](https://sandbaseai.github.io/cli/?model=meigen%2Finfinitetalk%2Fvideo-to-video#inspect) |
 
 ## Quick start
 

@@ -2,12 +2,12 @@
 
 Call 4 ACL Anthology endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`aclanthology/get-paper`](../models/aclanthology/get-paper.md) | Get publication metadata, direct PDF download links, and BibTeX citations for a specific paper using its ACL Anthology identifier or URL. | variable (reference: $0.002) |
-| [`aclanthology/list-venue-volumes`](../models/aclanthology/list-venue-volumes.md) | Finding volume IDs (such as 2024.acl-long, 2024.acl-short) for a given conference or journal. | variable (reference: $0.002) |
-| [`aclanthology/list-venues`](../models/aclanthology/list-venues.md) | Discovering ACL Anthology venue slugs (such as acl, emnlp, naacl, cl, tacl) for list_venue_volumes. | variable (reference: $0.001) |
-| [`aclanthology/list-volume-papers`](../models/aclanthology/list-volume-papers.md) | Browsing or filtering papers inside a specific conference proceedings volume without downloading the full archive. | variable (reference: $0.002) |
+| [`aclanthology/get-paper`](../models/aclanthology/get-paper.md) | Get publication metadata, direct PDF download links, and BibTeX citations for a specific paper using its ACL Anthology identifier or URL. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=aclanthology%2Fget-paper#inspect) |
+| [`aclanthology/list-venue-volumes`](../models/aclanthology/list-venue-volumes.md) | Finding volume IDs (such as 2024.acl-long, 2024.acl-short) for a given conference or journal. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=aclanthology%2Flist-venue-volumes#inspect) |
+| [`aclanthology/list-venues`](../models/aclanthology/list-venues.md) | Discovering ACL Anthology venue slugs (such as acl, emnlp, naacl, cl, tacl) for list_venue_volumes. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=aclanthology%2Flist-venues#inspect) |
+| [`aclanthology/list-volume-papers`](../models/aclanthology/list-volume-papers.md) | Browsing or filtering papers inside a specific conference proceedings volume without downloading the full archive. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=aclanthology%2Flist-volume-papers#inspect) |
 
 ## Quick start
 

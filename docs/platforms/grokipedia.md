@@ -2,9 +2,9 @@
 
 Call 1 Grokipedia endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`grokipedia/article`](../models/grokipedia/article.md) | Retrieve full text, table of contents, internal links, and external references for a Grokipedia page using its URL. | $0.001791 per run in this example (actual price may vary) |
+| [`grokipedia/article`](../models/grokipedia/article.md) | Retrieve full text, table of contents, internal links, and external references for a Grokipedia page using its URL. | [$0.001791 per run in this example (actual price may vary)](https://sandbaseai.github.io/cli/?model=grokipedia%2Farticle#inspect) |
 
 ## Quick start
 

@@ -2,12 +2,12 @@
 
 Call 4 Verisign RDAP endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`rdap-verisign/check-registration-status`](../models/rdap-verisign/check-registration-status.md) | Screening several candidate .com/.net names for availability. | variable (reference: $0.01) |
-| [`rdap-verisign/domain-lookup`](../models/rdap-verisign/domain-lookup.md) | Start here for any question about one specific .com/.net/.cc/.name domain. | variable (reference: $0.01) |
-| [`rdap-verisign/nameserver-lookup`](../models/rdap-verisign/nameserver-lookup.md) | Resolve the nameservers[] returned by domain_lookup to their registry glue addresses. | variable (reference: $0.01) |
-| [`rdap-verisign/registrar-lookup`](../models/rdap-verisign/registrar-lookup.md) | Follow registrar.iana_id from domain_lookup to the registrar's published contact details. | variable (reference: $0.01) |
+| [`rdap-verisign/check-registration-status`](../models/rdap-verisign/check-registration-status.md) | Screening several candidate .com/.net names for availability. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=rdap-verisign%2Fcheck-registration-status#inspect) |
+| [`rdap-verisign/domain-lookup`](../models/rdap-verisign/domain-lookup.md) | Start here for any question about one specific .com/.net/.cc/.name domain. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=rdap-verisign%2Fdomain-lookup#inspect) |
+| [`rdap-verisign/nameserver-lookup`](../models/rdap-verisign/nameserver-lookup.md) | Resolve the nameservers[] returned by domain_lookup to their registry glue addresses. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=rdap-verisign%2Fnameserver-lookup#inspect) |
+| [`rdap-verisign/registrar-lookup`](../models/rdap-verisign/registrar-lookup.md) | Follow registrar.iana_id from domain_lookup to the registrar's published contact details. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=rdap-verisign%2Fregistrar-lookup#inspect) |
 
 ## Quick start
 

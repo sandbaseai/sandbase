@@ -2,9 +2,9 @@
 
 Call 1 Pexels endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`pexels/search-photos`](../models/pexels/search-photos.md) | Search Pexels for free stock photos by keyword. Returns image URLs in several sizes, dimensions, alt text, the photographer's name and… | variable (reference: $0.0066) |
+| [`pexels/search-photos`](../models/pexels/search-photos.md) | Search Pexels for free stock photos by keyword. Returns image URLs in several sizes, dimensions, alt text, the photographer's name and… | [variable (reference: $0.0066)](https://sandbaseai.github.io/cli/?model=pexels%2Fsearch-photos#inspect) |
 
 ## Quick start
 

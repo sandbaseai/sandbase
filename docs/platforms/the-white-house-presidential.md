@@ -2,11 +2,11 @@
 
 Call 3 The White House Presidential endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`whitehouse/get-document`](../models/whitehouse/get-document.md) | Reading the full text of a specific whitehouse.gov executive order, presidential action, briefing, or fact sheet. | variable (reference: $0.002) |
-| [`whitehouse/list-actions`](../models/whitehouse/list-actions.md) | Tracking the latest US Executive Orders, Presidential Actions, White House fact sheets, and briefings. | variable (reference: $0.002) |
-| [`whitehouse/search`](../models/whitehouse/search.md) | Searching across all White House presidential actions, executive orders, and official statements by topic or keyword. | variable (reference: $0.002) |
+| [`whitehouse/get-document`](../models/whitehouse/get-document.md) | Reading the full text of a specific whitehouse.gov executive order, presidential action, briefing, or fact sheet. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=whitehouse%2Fget-document#inspect) |
+| [`whitehouse/list-actions`](../models/whitehouse/list-actions.md) | Tracking the latest US Executive Orders, Presidential Actions, White House fact sheets, and briefings. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=whitehouse%2Flist-actions#inspect) |
+| [`whitehouse/search`](../models/whitehouse/search.md) | Searching across all White House presidential actions, executive orders, and official statements by topic or keyword. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=whitehouse%2Fsearch#inspect) |
 
 ## Quick start
 

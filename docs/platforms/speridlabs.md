@@ -2,9 +2,9 @@
 
 Call 1 speridlabs models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`speridlabs/idol`](../models/speridlabs/idol.md) | Idol by Sperid Labs turns a single image of an object into a 3D Gaussian splat (PLY) with a GLB point-cloud preview. | $0.1 per call |
+| [`speridlabs/idol`](../models/speridlabs/idol.md) | Idol by Sperid Labs turns a single image of an object into a 3D Gaussian splat (PLY) with a GLB point-cloud preview. | [$0.1 per call](https://sandbaseai.github.io/cli/?model=speridlabs%2Fidol#inspect) |
 
 ## Quick start
 

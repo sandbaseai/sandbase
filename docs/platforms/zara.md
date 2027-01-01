@@ -2,11 +2,11 @@
 
 Call 3 Zara endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`zara/categories`](../models/zara/categories.md) | Before listing, to find a category_id. | variable (reference: $0.001) |
-| [`zara/listing`](../models/zara/listing.md) | Browsing a category or sale on a country site, or collecting prices. | variable (reference: $0.004) |
-| [`zara/product`](../models/zara/product.md) | Price, colours, sizes, fabric or online availability of a product whose reference or address is known. | variable (reference: $0.002) |
+| [`zara/categories`](../models/zara/categories.md) | Before listing, to find a category_id. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=zara%2Fcategories#inspect) |
+| [`zara/listing`](../models/zara/listing.md) | Browsing a category or sale on a country site, or collecting prices. | [variable (reference: $0.004)](https://sandbaseai.github.io/cli/?model=zara%2Flisting#inspect) |
+| [`zara/product`](../models/zara/product.md) | Price, colours, sizes, fabric or online availability of a product whose reference or address is known. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=zara%2Fproduct#inspect) |
 
 ## Quick start
 

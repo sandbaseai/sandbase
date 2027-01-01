@@ -2,11 +2,11 @@
 
 Call 3 Action endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`action/product`](../models/action/product.md) | Details, specs and EANs of a known Action article, or its price in another market (the article number is shared across markets). | variable (reference: $0.01) |
-| [`action/search`](../models/action/search.md) | Finding Action products and prices by keyword in a given country; pass `product_id` and the same `country` to `product` for specifications… | variable (reference: $0.01) |
-| [`action/weekly-deals`](../models/action/weekly-deals.md) | Listing what is on offer at Action this week in a country. | variable (reference: $0.01) |
+| [`action/product`](../models/action/product.md) | Details, specs and EANs of a known Action article, or its price in another market (the article number is shared across markets). | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=action%2Fproduct#inspect) |
+| [`action/search`](../models/action/search.md) | Finding Action products and prices by keyword in a given country; pass `product_id` and the same `country` to `product` for specifications… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=action%2Fsearch#inspect) |
+| [`action/weekly-deals`](../models/action/weekly-deals.md) | Listing what is on offer at Action this week in a country. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=action%2Fweekly-deals#inspect) |
 
 ## Quick start
 

@@ -2,10 +2,10 @@
 
 Call 2 Cars.com endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`cars/get-listing`](../models/cars/get-listing.md) | After search_listings, to read one vehicle in full. | variable (reference: $0.01) |
-| [`cars/search-listings`](../models/cars/search-listings.md) | To find vehicles for sale on Cars.com near a ZIP code, compare asking prices across dealers, or get listing ids for get_listing. | variable (reference: $0.01) |
+| [`cars/get-listing`](../models/cars/get-listing.md) | After search_listings, to read one vehicle in full. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=cars%2Fget-listing#inspect) |
+| [`cars/search-listings`](../models/cars/search-listings.md) | To find vehicles for sale on Cars.com near a ZIP code, compare asking prices across dealers, or get listing ids for get_listing. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=cars%2Fsearch-listings#inspect) |
 
 ## Quick start
 

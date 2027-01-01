@@ -2,11 +2,11 @@
 
 Call 3 Poly Haven endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`polyhaven/get-asset`](../models/polyhaven/get-asset.md) | Get metadata, licensing terms, and direct download URLs for a 3D asset, texture, or HDRI using an asset ID or URL, filtered by resolution… | variable (reference: $0.01) |
-| [`polyhaven/list-categories`](../models/polyhaven/list-categories.md) | Pick a valid category for search_assets, or see how the library is organised. | variable (reference: $0.01) |
-| [`polyhaven/search-assets`](../models/polyhaven/search-assets.md) | Find free CC0 assets for a render or game: "4k brick PBR textures", "sunset HDRIs", "wooden chair models", or everything in a category or… | variable (reference: $0.01) |
+| [`polyhaven/get-asset`](../models/polyhaven/get-asset.md) | Get metadata, licensing terms, and direct download URLs for a 3D asset, texture, or HDRI using an asset ID or URL, filtered by resolution… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=polyhaven%2Fget-asset#inspect) |
+| [`polyhaven/list-categories`](../models/polyhaven/list-categories.md) | Pick a valid category for search_assets, or see how the library is organised. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=polyhaven%2Flist-categories#inspect) |
+| [`polyhaven/search-assets`](../models/polyhaven/search-assets.md) | Find free CC0 assets for a render or game: "4k brick PBR textures", "sunset HDRIs", "wooden chair models", or everything in a category or… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=polyhaven%2Fsearch-assets#inspect) |
 
 ## Quick start
 

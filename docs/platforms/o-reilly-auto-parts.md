@@ -2,10 +2,10 @@
 
 Call 2 O'Reilly Auto Parts endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`oreilly-auto-parts/product`](../models/oreilly-auto-parts/product.md) | Get specifications, retail pricing, localized stock availability, and promotional offers for an O'Reilly Auto Parts item using its product… | $0.01 per call |
-| [`oreilly-auto-parts/search`](../models/oreilly-auto-parts/search.md) | Search O'Reilly Auto Parts catalog by keywords, vehicle identifiers, or part numbers to retrieve matching items, store availability, and… | $0.01 per call |
+| [`oreilly-auto-parts/product`](../models/oreilly-auto-parts/product.md) | Get specifications, retail pricing, localized stock availability, and promotional offers for an O'Reilly Auto Parts item using its product… | [$0.01 per call](https://sandbaseai.github.io/cli/?model=oreilly-auto-parts%2Fproduct#inspect) |
+| [`oreilly-auto-parts/search`](../models/oreilly-auto-parts/search.md) | Search O'Reilly Auto Parts catalog by keywords, vehicle identifiers, or part numbers to retrieve matching items, store availability, and… | [$0.01 per call](https://sandbaseai.github.io/cli/?model=oreilly-auto-parts%2Fsearch#inspect) |
 
 ## Quick start
 

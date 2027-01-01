@@ -2,9 +2,9 @@
 
 Call 1 pixal3d models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`pixal3d/pixal3d`](../models/pixal3d/pixal3d.md) | Pixal3D generates a high-fidelity textured 3D model (GLB) from a single image. | $0.3–$0.42 per run in these examples (actual price may fall outside this range) |
+| [`pixal3d/pixal3d`](../models/pixal3d/pixal3d.md) | Pixal3D generates a high-fidelity textured 3D model (GLB) from a single image. | [$0.3–$0.42 per run in these examples (actual price may fall outside this range)](https://sandbaseai.github.io/cli/?model=pixal3d%2Fpixal3d#inspect) |
 
 ## Quick start
 

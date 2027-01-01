@@ -2,9 +2,9 @@
 
 Call 1 NAPA Auto Parts endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`napa/product`](../models/napa/product.md) | Look up full product specifications, regional pricing, store availability, warranty links, and customer reviews from NAPA Auto Parts using… | $0.01 per call |
+| [`napa/product`](../models/napa/product.md) | Look up full product specifications, regional pricing, store availability, warranty links, and customer reviews from NAPA Auto Parts using… | [$0.01 per call](https://sandbaseai.github.io/cli/?model=napa%2Fproduct#inspect) |
 
 ## Quick start
 

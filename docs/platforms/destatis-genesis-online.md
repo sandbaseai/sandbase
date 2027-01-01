@@ -2,13 +2,13 @@
 
 Call 5 Destatis GENESIS-Online endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`destatis-de/latest-releases`](../models/destatis-de/latest-releases.md) | Track recent Destatis data publications, changed statistics, and new tables. Filter records by statistic code or release type with an… | variable (reference: $0.01) |
-| [`destatis-de/list-statistics`](../models/destatis-de/list-statistics.md) | Discover what Destatis posts without a search term: category 61 = prices, 611 = consumer prices, 12 = population, 4 = economic sectors. | variable (reference: $0.01) |
-| [`destatis-de/search-statistics`](../models/destatis-de/search-statistics.md) | Start here with a topic (Verbraucherpreisindex, consumer price, Miete, Bevölkerung) to find statistic codes and table codes; then call… | variable (reference: $0.01) |
-| [`destatis-de/statistic`](../models/destatis-de/statistic.md) | Get metadata, bilingual names, table counts, and associated data tables by EVAS statistic code, with optional methodological descriptions. | variable (reference: $0.01) |
-| [`destatis-de/table-data`](../models/destatis-de/table-data.md) | Pull statistical data cells, variable definitions, and quality status symbols by table code with optional dimension filters and pagination… | variable (reference: $0.01) |
+| [`destatis-de/latest-releases`](../models/destatis-de/latest-releases.md) | Track recent Destatis data publications, changed statistics, and new tables. Filter records by statistic code or release type with an… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=destatis-de%2Flatest-releases#inspect) |
+| [`destatis-de/list-statistics`](../models/destatis-de/list-statistics.md) | Discover what Destatis posts without a search term: category 61 = prices, 611 = consumer prices, 12 = population, 4 = economic sectors. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=destatis-de%2Flist-statistics#inspect) |
+| [`destatis-de/search-statistics`](../models/destatis-de/search-statistics.md) | Start here with a topic (Verbraucherpreisindex, consumer price, Miete, Bevölkerung) to find statistic codes and table codes; then call… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=destatis-de%2Fsearch-statistics#inspect) |
+| [`destatis-de/statistic`](../models/destatis-de/statistic.md) | Get metadata, bilingual names, table counts, and associated data tables by EVAS statistic code, with optional methodological descriptions. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=destatis-de%2Fstatistic#inspect) |
+| [`destatis-de/table-data`](../models/destatis-de/table-data.md) | Pull statistical data cells, variable definitions, and quality status symbols by table code with optional dimension filters and pagination… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=destatis-de%2Ftable-data#inspect) |
 
 ## Quick start
 

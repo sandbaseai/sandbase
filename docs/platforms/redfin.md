@@ -2,10 +2,10 @@
 
 Call 2 Redfin endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`redfin/property`](../models/redfin/property.md) | Fetch full details for a single Redfin home by its listing URL (price, beds, baths, square feet, address, listing agent, description and… | variable (reference: $0.0008) |
-| [`redfin/search`](../models/redfin/search.md) | Search Redfin home listings by region, map bounds or search URL with price, beds, baths, size, status and property type filters, returning… | $0.00015 per call |
+| [`redfin/property`](../models/redfin/property.md) | Fetch full details for a single Redfin home by its listing URL (price, beds, baths, square feet, address, listing agent, description and… | [variable (reference: $0.0008)](https://sandbaseai.github.io/cli/?model=redfin%2Fproperty#inspect) |
+| [`redfin/search`](../models/redfin/search.md) | Search Redfin home listings by region, map bounds or search URL with price, beds, baths, size, status and property type filters, returning… | [$0.00015 per call](https://sandbaseai.github.io/cli/?model=redfin%2Fsearch#inspect) |
 
 ## Quick start
 

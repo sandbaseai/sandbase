@@ -2,11 +2,11 @@
 
 Call 3 Turo endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`turo/filters`](../models/turo/filters.md) | Read Turo's public US vehicle-type, sort and fuel labels. | variable (reference: $0.01) |
-| [`turo/search`](../models/turo/search.md) | Search US Turo rentals around coordinates with optional make, vehicle type and sort. | variable (reference: $0.01) |
-| [`turo/vehicle`](../models/turo/vehicle.md) | Read one public US Turo vehicle URL: identity, listing status, location, specifications, rating and indicative daily price. | variable (reference: $0.01) |
+| [`turo/filters`](../models/turo/filters.md) | Read Turo's public US vehicle-type, sort and fuel labels. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=turo%2Ffilters#inspect) |
+| [`turo/search`](../models/turo/search.md) | Search US Turo rentals around coordinates with optional make, vehicle type and sort. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=turo%2Fsearch#inspect) |
+| [`turo/vehicle`](../models/turo/vehicle.md) | Read one public US Turo vehicle URL: identity, listing status, location, specifications, rating and indicative daily price. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=turo%2Fvehicle#inspect) |
 
 ## Quick start
 

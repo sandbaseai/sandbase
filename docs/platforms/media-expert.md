@@ -2,10 +2,10 @@
 
 Call 2 Media Expert endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`mediaexpert-pl/category`](../models/mediaexpert-pl/category.md) | Browse or monitor prices across a mediaexpert.pl category (for example smartphones or TVs) page by page, then pass an item `url` to… | variable (reference: $0.01) |
-| [`mediaexpert-pl/product`](../models/mediaexpert-pl/product.md) | Price, availability and specs for a mediaexpert.pl product URL, pasted or taken from `category` items. | variable (reference: $0.01) |
+| [`mediaexpert-pl/category`](../models/mediaexpert-pl/category.md) | Browse or monitor prices across a mediaexpert.pl category (for example smartphones or TVs) page by page, then pass an item `url` to… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=mediaexpert-pl%2Fcategory#inspect) |
+| [`mediaexpert-pl/product`](../models/mediaexpert-pl/product.md) | Price, availability and specs for a mediaexpert.pl product URL, pasted or taken from `category` items. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=mediaexpert-pl%2Fproduct#inspect) |
 
 ## Quick start
 

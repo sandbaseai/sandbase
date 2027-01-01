@@ -2,11 +2,11 @@
 
 Call 3 Guinness World Records endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`guinnessworldrecords/get-record`](../models/guinnessworldrecords/get-record.md) | Reading the official holder, measurement, location, date, and description of a specific Guinness World Record. | variable (reference: $0.002) |
-| [`guinnessworldrecords/list-categories`](../models/guinnessworldrecords/list-categories.md) | Discovering official Guinness World Records categories and how many records exist per category. | variable (reference: $0.002) |
-| [`guinnessworldrecords/search-records`](../models/guinnessworldrecords/search-records.md) | Finding official world record titles, slugs, URLs, and statuses matching a topic or keyword. | variable (reference: $0.002) |
+| [`guinnessworldrecords/get-record`](../models/guinnessworldrecords/get-record.md) | Reading the official holder, measurement, location, date, and description of a specific Guinness World Record. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=guinnessworldrecords%2Fget-record#inspect) |
+| [`guinnessworldrecords/list-categories`](../models/guinnessworldrecords/list-categories.md) | Discovering official Guinness World Records categories and how many records exist per category. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=guinnessworldrecords%2Flist-categories#inspect) |
+| [`guinnessworldrecords/search-records`](../models/guinnessworldrecords/search-records.md) | Finding official world record titles, slugs, URLs, and statuses matching a topic or keyword. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=guinnessworldrecords%2Fsearch-records#inspect) |
 
 ## Quick start
 

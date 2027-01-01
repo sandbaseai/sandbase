@@ -2,9 +2,9 @@
 
 Call 1 Yahoo! Shopping Japan endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`shopping-yahoo-co-jp/search`](../models/shopping-yahoo-co-jp/search.md) | To find products, compare prices or check availability on Yahoo! | variable (reference: $0.01) |
+| [`shopping-yahoo-co-jp/search`](../models/shopping-yahoo-co-jp/search.md) | To find products, compare prices or check availability on Yahoo! | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=shopping-yahoo-co-jp%2Fsearch#inspect) |
 
 ## Quick start
 

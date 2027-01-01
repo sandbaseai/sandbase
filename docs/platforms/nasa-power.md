@@ -2,9 +2,9 @@
 
 Call 1 NASA POWER endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`power-larc-nasa/list-parameters`](../models/power-larc-nasa/list-parameters.md) | Find the code for a quantity (soil wetness, dew point, growing degree days) before asking for its history. | variable (reference: $0.01) |
+| [`power-larc-nasa/list-parameters`](../models/power-larc-nasa/list-parameters.md) | Find the code for a quantity (soil wetness, dew point, growing degree days) before asking for its history. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=power-larc-nasa%2Flist-parameters#inspect) |
 
 ## Quick start
 

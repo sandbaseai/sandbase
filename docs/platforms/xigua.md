@@ -4,14 +4,14 @@ Call 6 Xigua endpoints through SandBase with one API key: no separate account, o
 
 [View 1 endpoint with a shared daily allowance](../browse/free-quota.md#quota-xigua) · [Check remaining calls](https://sandbaseai.github.io/cli/api-quota/)
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`xigua/app-v2/one-video`](../models/xigua/app-v2/one-video.md) | Returns lightweight single video data and associated related video information from Xigua for a specific post by its unique item ID. | $0.001 per call |
-| [`xigua/app-v2/one-video-play-url`](../models/xigua/app-v2/one-video-play-url.md) | Returns the direct playback URL for a specific Xigua video using its unique item identifier. Developers supply the target video ID to… | $0.001 per call |
-| [`xigua/app-v2/search-video`](../models/xigua/app-v2/search-video.md) | Search Xigua Video (ByteDance long-form video) by keyword: titles, creators, duration, publish time and comment counts, with sort and… | $0.001 per call (free daily quota) |
-| [`xigua/app-v2/user-info`](../models/xigua/app-v2/user-info.md) | Returns profile and personal information for a specified Xigua account. Queries details using the target user identifier. | $0.001 per call |
-| [`xigua/app-v2/user-post-list`](../models/xigua/app-v2/user-post-list.md) | Returns a list of posts from a specific Xigua user account. Supports paginated results using timestamp cursor tokens. | $0.001 per call |
-| [`xigua/app-v2/video-comment-list`](../models/xigua/app-v2/video-comment-list.md) | Returns comments for a specified Xigua video. Supports paginating through discussion threads using offset and result count parameters. | $0.001 per call |
+| [`xigua/app-v2/one-video`](../models/xigua/app-v2/one-video.md) | Returns lightweight single video data and associated related video information from Xigua for a specific post by its unique item ID. | [$0.001 per call](https://sandbaseai.github.io/cli/?model=xigua%2Fapp-v2%2Fone-video#inspect) |
+| [`xigua/app-v2/one-video-play-url`](../models/xigua/app-v2/one-video-play-url.md) | Returns the direct playback URL for a specific Xigua video using its unique item identifier. Developers supply the target video ID to… | [$0.001 per call](https://sandbaseai.github.io/cli/?model=xigua%2Fapp-v2%2Fone-video-play-url#inspect) |
+| [`xigua/app-v2/search-video`](../models/xigua/app-v2/search-video.md) | Search Xigua Video (ByteDance long-form video) by keyword: titles, creators, duration, publish time and comment counts, with sort and… | [$0.001 per call](https://sandbaseai.github.io/cli/?model=xigua%2Fapp-v2%2Fsearch-video#inspect) · [Free quota](https://sandbaseai.github.io/cli/api-quota/?model=xigua%2Fapp-v2%2Fsearch-video) |
+| [`xigua/app-v2/user-info`](../models/xigua/app-v2/user-info.md) | Returns profile and personal information for a specified Xigua account. Queries details using the target user identifier. | [$0.001 per call](https://sandbaseai.github.io/cli/?model=xigua%2Fapp-v2%2Fuser-info#inspect) |
+| [`xigua/app-v2/user-post-list`](../models/xigua/app-v2/user-post-list.md) | Returns a list of posts from a specific Xigua user account. Supports paginated results using timestamp cursor tokens. | [$0.001 per call](https://sandbaseai.github.io/cli/?model=xigua%2Fapp-v2%2Fuser-post-list#inspect) |
+| [`xigua/app-v2/video-comment-list`](../models/xigua/app-v2/video-comment-list.md) | Returns comments for a specified Xigua video. Supports paginating through discussion threads using offset and result count parameters. | [$0.001 per call](https://sandbaseai.github.io/cli/?model=xigua%2Fapp-v2%2Fvideo-comment-list#inspect) |
 
 ## Quick start
 
