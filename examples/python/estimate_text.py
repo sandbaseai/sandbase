@@ -68,13 +68,14 @@ def compare(models, prompt, completion, query=""):
     return sorted(rows), excluded
 
 
-def parse_link(link):
+def parse_link(link, supplied_counts=(None, None)):
     """Read a public calculator or inspection link locally. Never request or echo the URL."""
     url = urlsplit(link.strip())
     if url.scheme != "https" or url.netloc != "sandbaseai.github.io":
         raise ValueError
     inspection = url.path in ("/cli/", "/cli/zh/") and url.fragment == "inspect"
-    if not inspection and url.path not in ("/cli/text-cost/", "/cli/zh/text-cost/"):
+    catalog = url.path in ("/cli/catalog/", "/cli/zh/catalog/")
+    if not catalog and not inspection and url.path not in ("/cli/text-cost/", "/cli/zh/text-cost/"):
         raise ValueError
 
     def fields(value, allowed):
@@ -91,7 +92,23 @@ def parse_link(link):
             or query.get("lang", "python") not in ("python", "js", "go")
             or not re.fullmatch(r"[a-z0-9-]{1,48}", query.get("client", "default"))):
         raise ValueError
-    fragment = {} if inspection else fields(url.fragment, {"compare", "filter", "catalog"})
+    if catalog:
+        # A directory search can have several results. Only accept a single exact ID.
+        match = re.fullmatch(r"filters=q=([A-Za-z0-9._:/%-]+)", url.fragment)
+        if not match or "model" in query:
+            raise ValueError
+        name = unquote(match[1], errors="strict")
+        if len(name) > 160 or not re.fullmatch(r"[A-Za-z0-9._-]+/[A-Za-z0-9._:/-]+", name):
+            raise ValueError
+        query["model"] = name
+        if not ({"input", "output"} & query.keys()):
+            if None in supplied_counts:
+                raise ValueError
+            validate_counts(*supplied_counts)
+            return name, None, *supplied_counts, None
+    if supplied_counts != (None, None):
+        raise ValueError
+    fragment = {} if inspection or catalog else fields(url.fragment, {"compare", "filter", "catalog"})
     if not all(re.fullmatch(r"[0-9]{1,9}", query.get(key, "")) for key in ("input", "output")):
         raise ValueError
     prompt, completion = int(query["input"]), int(query["output"])
@@ -134,7 +151,7 @@ def main():
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False, exit_on_error=False)
-    parser.add_argument("model", nargs="?", help="exact model ID, quoted inspect or offline lookup command, or store or Sandbase GitHub record URL with token counts, or a quoted calculator or CLI inspection link with counts")
+    parser.add_argument("model", nargs="?", help="exact model ID, quoted inspect or offline lookup command, or store or Sandbase GitHub record URL with token counts, or a quoted catalog, calculator or CLI inspection link with counts")
     parser.add_argument("--input", action=SingleValue, type=token_count, help='uncached text input tokens, e.g. 32000 or "32,000"')
     parser.add_argument("--output", action=SingleValue, type=token_count, help='text output tokens, e.g. 1000 or "1,000"')
     parser.add_argument("--list", action=SingleValue, nargs="?", const="", metavar="FILTER",
@@ -174,12 +191,12 @@ def main():
         path = unquote(doc[1] or doc[2])
         args.model = re.sub(r"~([0-9A-F]{2})", lambda match: chr(int(match[1], 16)), path)
     elif args.model and "://" in args.model:
-        if any(value is not None for value in (args.input, args.output, args.compare, args.list)):
+        if args.compare is not None or args.list is not None:
             parser.error("Use a calculator link by itself without other options.")
         try:
-            args.model, args.compare, args.input, args.output, stamp = parse_link(args.model)
+            args.model, args.compare, args.input, args.output, stamp = parse_link(args.model, (args.input, args.output))
         except ValueError:
-            parser.error("Quote the full calculator or CLI inspection link. Include input and output once each, use whole token counts and remove empty or duplicate filters.")
+            parser.error("Quote the full link. For a catalog link, use one exact model ID. Supply input and output once each, in the link or as --input and --output for a catalog ID.")
     counts = (args.model, args.input, args.output)
     if args.list is not None:
         if args.compare is not None or any(value is not None for value in counts):

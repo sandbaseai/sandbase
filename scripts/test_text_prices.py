@@ -215,6 +215,23 @@ class TextPrices(unittest.TestCase):
         self.assertNotEqual(run("https://github.com/other/sandbase/blob/main/docs/models/" + name + ".md").returncode, 0)
         self.assertNotEqual(run("https://www.sandbase.ai/models/deepseek/deepseek-v4.1-flash-12").returncode, 0)
 
+    def test_catalog_links_keep_exact_variant_and_counts(self):
+        command = [sys.executable, str(build.ROOT / "examples/python/estimate_text.py")]
+        flags = ["--input", "32000", "--output", "0"]
+        for lang in ("", "zh/"):
+            base = "https://sandbaseai.github.io/cli/" + lang + "catalog/"
+            for suffix in ("", ":free"):
+                name = "deepseek/deepseek-v4.1-flash" + suffix
+                fragment = "#filters=q=" + quote(name, safe="")
+                expected = subprocess.check_output(command + [name] + flags)
+                self.assertEqual(subprocess.check_output(command + [base + fragment] + flags), expected)
+                link = base + "?input=32000&output=0&client=codex" + fragment
+                self.assertEqual(subprocess.check_output(command + [link]), expected)
+            for bad in (link + "&free=1", link + "&q=other", link.replace("output=0", "input=0"),
+                        link.replace("input=32000", "model=demo"), base + "#filters=q=deepseek"):
+                self.assertEqual(subprocess.run(command + [bad], capture_output=True).returncode, 2)
+            self.assertEqual(subprocess.run(command + [link] + flags, capture_output=True).returncode, 2)
+
     def test_inspection_round_trip(self):
         command = [sys.executable, str(build.ROOT / "examples/python/estimate_text.py")]
         name = next(iter(json.loads((build.ROOT / "catalog/text-prices.json").read_text(encoding="utf-8"))["models"]))
