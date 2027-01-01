@@ -95,10 +95,13 @@ class ClientTests(unittest.TestCase):
                 self.assertEqual(caught.exception.body, expected)
 
     def test_http_diagnostics(self):
-        client = SandBase(api_key="aaaaaaaaaaaaaaaa", base_url="https://example.test")
+        client = SandBase(api_key="aaaaaaaaaaaaaaaaB", base_url="https://example.test")
         for rid, delay, valid in [("102f487c-e4a3-49d1-8087-eeb508c1cc59", "0", True),
                                   ("unexpected response", "-1", False),
-                                  ("aaaaaaaaaaaaaaaa", "tomorrow", False)]:
+                                  ("AAAAAAAAAAAAAAAAB", "-1", False),
+                                  ("1234-AAAAAAAAAAAAAAAAB", "-1", False),
+                                  ("aaaaaaaaaaaaaaaB", "-1", False),
+                                  ("aaaaaaaaaaaaaaaaB", "tomorrow", False)]:
             headers = {"X-Request-ID": rid, "Retry-After": delay}
             error = HTTPError(client.base_url, 503, "ignored", headers, io.BytesIO(b"private-response"))
             with patch("urllib.request.urlopen", side_effect=error) as http, self.assertRaises(SandBaseError) as caught:

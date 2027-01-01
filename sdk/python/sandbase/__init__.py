@@ -100,7 +100,10 @@ class SandBase:
                 parsed = raw.decode(errors="replace")
             headers = exc.headers or {}
             request_id = headers.get("X-Request-ID", "")
-            if not re.fullmatch(r"[a-fA-F0-9-]{16,64}", request_id) or request_id == self.api_key:
+            # Reject trace IDs that contain the key or occur within it, ignoring case.
+            key = self.api_key.lower()
+            if (not re.fullmatch(r"[a-fA-F0-9-]{16,64}", request_id)
+                    or request_id.lower() in key or key in request_id.lower()):
                 request_id = None
             delay = headers.get("Retry-After", "")
             seconds = int(delay) if re.fullmatch(r"[0-9]{1,9}", delay) else None

@@ -114,7 +114,11 @@ export class SandBase {
       }
       if (!res.ok) {
         const id = res.headers.get("X-Request-ID") ?? "";
-        const requestId = /^[a-fA-F0-9-]{16,64}$/.test(id) && id !== this.apiKey ? id : undefined;
+        // Reject trace IDs that contain the key or occur within it, ignoring case.
+        const key = this.apiKey.toLowerCase();
+        const folded = id.toLowerCase();
+        const requestId = /^[a-fA-F0-9-]{16,64}$/.test(id) &&
+          !key.includes(folded) && !folded.includes(key) ? id : undefined;
         const delay = res.headers.get("Retry-After") ?? "";
         const seconds = /^[0-9]{1,9}$/.test(delay) ? Number(delay) : undefined;
         const hint = httpHints[res.status];

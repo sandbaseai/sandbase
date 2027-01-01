@@ -117,10 +117,13 @@ test("HTTP diagnostics keep raw response text out of logs and never retry", asyn
   for (const [id, delay, valid] of [
     ["102f487c-e4a3-49d1-8087-eeb508c1cc59", "0", true],
     ["unexpected response", "-1", false],
-    ["aaaaaaaaaaaaaaaa", "tomorrow", false],
+    ["AAAAAAAAAAAAAAAAB", "-1", false],
+    ["1234-AAAAAAAAAAAAAAAAB", "-1", false],
+    ["aaaaaaaaaaaaaaaB", "-1", false],
+    ["aaaaaaaaaaaaaaaaB", "tomorrow", false],
   ]) {
     let calls = 0;
-    const client = new SandBase({ apiKey: "aaaaaaaaaaaaaaaa", fetch: async () => {
+    const client = new SandBase({ apiKey: "aaaaaaaaaaaaaaaaB", fetch: async () => {
       calls++;
       return new Response("private-response", {status: 503, headers: {"X-Request-ID": id, "Retry-After": delay}});
     }});
