@@ -1,4 +1,4 @@
-# Best Buy Reviews API: pricing, parameters and code examples
+# Best Buy Reviews API (best-buy/reviews): pricing, parameters and code examples
 
 `best-buy/reviews` · data API · Best Buy · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

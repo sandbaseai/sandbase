@@ -1,4 +1,4 @@
-# WeChat MP Article Comments API: pricing, parameters and code examples
+# WeChat MP Article Comments API (wechat-mp/v2/article-comments): pricing, parameters and code examples
 
 `wechat-mp/v2/article-comments` · data API · WeChat MP · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

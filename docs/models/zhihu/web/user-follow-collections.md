@@ -1,4 +1,4 @@
-# Zhihu User Follow Collections API: pricing, parameters and code examples
+# Zhihu User Follow Collections API (zhihu/web/user-follow-collections): pricing, parameters and code examples
 
 `zhihu/web/user-follow-collections` · data API · Zhihu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

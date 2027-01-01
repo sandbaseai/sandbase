@@ -37,6 +37,9 @@ class CatalogSearchTest(unittest.TestCase):
         result = self.invoke("--search", heading).stdout
         self.assertIn("exa/search", result)
         self.assertIn("demo/alternative", result)
+        specific = self.invoke("--search", heading.replace("API:", "API (demo/alternative):")).stdout
+        self.assertIn("demo/alternative", specific)
+        self.assertNotIn("exa/search", specific)
         self.assertNotIn("demo/planned", result)
         self.assertNotIn("demo/tool", result)
         self.assertNotIn("exa/search", self.invoke("--search", heading, "--type", "image").stdout)

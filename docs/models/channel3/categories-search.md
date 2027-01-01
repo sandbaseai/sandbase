@@ -1,4 +1,4 @@
-# Channel3 Categories Search API: pricing, parameters and code examples
+# Channel3 Categories Search API (channel3/categories-search): pricing, parameters and code examples
 
 `channel3/categories-search` · data API · Channel3 · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

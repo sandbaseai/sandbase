@@ -1,4 +1,4 @@
-# TikTok Comment Replies API: pricing, parameters and code examples
+# TikTok Comment Replies API (tiktok/comment-replies): pricing, parameters and code examples
 
 `tiktok/comment-replies` · data API · TikTok · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

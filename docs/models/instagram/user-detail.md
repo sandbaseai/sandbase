@@ -1,4 +1,4 @@
-# Instagram User Profile API: pricing, parameters and code examples
+# Instagram User Profile API (instagram/user-detail): pricing, parameters and code examples
 
 `instagram/user-detail` · data API · Instagram · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

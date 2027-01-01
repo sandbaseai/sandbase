@@ -1,4 +1,4 @@
-# YouTube Channel Videos API: pricing, parameters and code examples
+# YouTube Channel Videos API (youtube/web-v2/channel-videos): pricing, parameters and code examples
 
 `youtube/web-v2/channel-videos` · data API · YouTube · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

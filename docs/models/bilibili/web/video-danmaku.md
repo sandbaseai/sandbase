@@ -1,4 +1,4 @@
-# Bilibili Video Danmaku API: pricing, parameters and code examples
+# Bilibili Video Danmaku API (bilibili/web/video-danmaku): pricing, parameters and code examples
 
 `bilibili/web/video-danmaku` · data API · Bilibili · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

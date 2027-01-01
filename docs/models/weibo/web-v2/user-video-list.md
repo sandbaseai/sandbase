@@ -1,4 +1,4 @@
-# Weibo User Video List API: pricing, parameters and code examples
+# Weibo User Video List API (weibo/web-v2/user-video-list): pricing, parameters and code examples
 
 `weibo/web-v2/user-video-list` · data API · Weibo · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

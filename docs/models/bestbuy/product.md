@@ -1,4 +1,4 @@
-# Best Buy Product API: pricing, parameters and code examples
+# Best Buy Product API (bestbuy/product): pricing, parameters and code examples
 
 `bestbuy/product` · data API · Best Buy · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

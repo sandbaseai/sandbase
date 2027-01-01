@@ -139,6 +139,14 @@ class ReadmePlatformTests(unittest.TestCase):
 
 
 class ModelPathTests(unittest.TestCase):
+    def test_unique_model_headings(self):
+        seen = set()
+        for page in (ROOT / "docs/models").rglob("*.md"):
+            with page.open(encoding="utf-8") as source:
+                title = " ".join(source.readline().casefold().split())
+            self.assertNotIn(title, seen, page)
+            seen.add(title)
+
     def test_encodes_windows_forbidden_characters_and_escape_marker(self):
         self.assertEqual(model_file_stem("deepseek/model:free"), "deepseek/model~3Afree")
         self.assertEqual(model_file_stem("deepseek/model~3Afree"), "deepseek/model~7E3Afree")

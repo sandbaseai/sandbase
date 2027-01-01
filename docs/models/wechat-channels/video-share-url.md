@@ -1,4 +1,4 @@
-# WeChat Channels Video Share URL API: pricing, parameters and code examples
+# WeChat Channels Video Share URL API (wechat-channels/video-share-url): pricing, parameters and code examples
 
 `wechat-channels/video-share-url` · data API · WeChat Channels · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

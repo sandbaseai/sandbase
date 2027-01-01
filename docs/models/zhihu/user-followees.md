@@ -1,4 +1,4 @@
-# Zhihu User Followees API: pricing, parameters and code examples
+# Zhihu User Followees API (zhihu/user-followees): pricing, parameters and code examples
 
 `zhihu/user-followees` · data API · Zhihu · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

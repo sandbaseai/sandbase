@@ -1,4 +1,4 @@
-# YouTube Video Comments API: pricing, parameters and code examples
+# YouTube Video Comments API (youtube/video-comments): pricing, parameters and code examples
 
 `youtube/video-comments` · data API · YouTube · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

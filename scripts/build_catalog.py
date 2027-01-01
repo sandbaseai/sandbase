@@ -1269,11 +1269,20 @@ def format_table_patterns(markdown: str, schema: dict) -> str:
     return "".join(lines)
 
 
-def render_md(rec: dict, platform: str) -> str:
+def model_title(rec):
+    label = rec["display_name"]
+    return label if label.lower().endswith(" api") else label + " API"
+
+
+def title_key(rec):
+    return (" ".join(model_title(rec).casefold().split()), rec.get("status") == "coming_soon")
+
+
+def render_md(rec: dict, platform: str, *, distinguish=False) -> str:
     n = rec["name"]
     p = rec["pricing"]
     kind = TYPE_NOUN.get(rec["type"], "API")
-    title = rec["display_name"] if rec["display_name"].lower().endswith(" api") else f"{rec['display_name']} API"
+    title = model_title(rec) + (f" ({n})" if distinguish else "")
     if rec.get("status") == "coming_soon":
         record_path = catalog_record_path(n)
         lines = [f"# {title}: availability", "",
@@ -2217,6 +2226,7 @@ def main() -> int:
     shutil.rmtree(OUT, ignore_errors=True)
     OUT.mkdir(parents=True)
 
+    title_counts = Counter(map(title_key, records.values()))
     generated_at = meta["fetched_at"]
     for name, rec in records.items():
         stem = model_paths[name]
@@ -2228,7 +2238,7 @@ def main() -> int:
         depth = name.count("/")
         # render_md writes repo-root links as ../../<path>; rebase them for the page's depth
         platform = platforms[rec.get("vendor") or "Other"]
-        markdown = render_md(rec, platform).replace("](../../", "](" + "../" * (depth + 2))
+        markdown = render_md(rec, platform, distinguish=title_counts[title_key(rec)] > 1).replace("](../../", "](" + "../" * (depth + 2))
         doc.write_text(localize_catalog_links(markdown, name, model_paths), encoding="utf-8")
 
     index = {

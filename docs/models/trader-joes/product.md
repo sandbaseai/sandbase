@@ -1,4 +1,4 @@
-# Trader Joe's Product API: pricing, parameters and code examples
+# Trader Joe's Product API (trader-joes/product): pricing, parameters and code examples
 
 `trader-joes/product` · data API · Trader Joe's · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

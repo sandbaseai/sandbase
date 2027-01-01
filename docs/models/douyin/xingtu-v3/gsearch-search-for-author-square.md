@@ -1,4 +1,4 @@
-# Douyin Xingtu Creator Search API: pricing, parameters and code examples
+# Douyin Xingtu Creator Search API (douyin/xingtu-v3/gsearch-search-for-author-square): pricing, parameters and code examples
 
 `douyin/xingtu-v3/gsearch-search-for-author-square` · data API · Douyin · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

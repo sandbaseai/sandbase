@@ -1,4 +1,4 @@
-# LinkedIn Company Posts API: pricing, parameters and code examples
+# LinkedIn Company Posts API (linkedin/web-v2/company-posts): pricing, parameters and code examples
 
 `linkedin/web-v2/company-posts` · data API · LinkedIn · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

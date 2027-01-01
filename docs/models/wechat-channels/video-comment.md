@@ -1,4 +1,4 @@
-# WeChat Channels Video Comments API: pricing, parameters and code examples
+# WeChat Channels Video Comments API (wechat-channels/video-comment): pricing, parameters and code examples
 
 `wechat-channels/video-comment` · data API · WeChat Channels · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

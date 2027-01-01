@@ -1,4 +1,4 @@
-# YouTube Channel Shorts API: pricing, parameters and code examples
+# YouTube Channel Shorts API (youtube/channel-shorts): pricing, parameters and code examples
 
 `youtube/channel-shorts` · data API · YouTube · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

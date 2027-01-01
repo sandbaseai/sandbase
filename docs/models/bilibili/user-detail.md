@@ -1,4 +1,4 @@
-# Bilibili User Profile API: pricing, parameters and code examples
+# Bilibili User Profile API (bilibili/user-detail): pricing, parameters and code examples
 
 `bilibili/user-detail` · data API · Bilibili · callable with one SandBase API key from curl, Python, TypeScript and Go.
 

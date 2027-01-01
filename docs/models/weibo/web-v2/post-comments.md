@@ -1,4 +1,4 @@
-# Weibo Post Comments API: pricing, parameters and code examples
+# Weibo Post Comments API (weibo/web-v2/post-comments): pricing, parameters and code examples
 
 `weibo/web-v2/post-comments` · data API · Weibo · callable with one SandBase API key from curl, Python, TypeScript and Go.
 
