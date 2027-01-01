@@ -222,11 +222,12 @@ class TextPrices(unittest.TestCase):
             base = "https://sandbaseai.github.io/cli/" + lang + "catalog/"
             for suffix in ("", ":free"):
                 name = "deepseek/deepseek-v4.1-flash" + suffix
-                fragment = "#filters=q=" + quote(name, safe="")
                 expected = subprocess.check_output(command + [name] + flags)
-                self.assertEqual(subprocess.check_output(command + [base + fragment] + flags), expected)
-                link = base + "?input=32000&output=0&client=codex" + fragment
-                self.assertEqual(subprocess.check_output(command + [link]), expected)
+                for key in (name, build.tool_name(name)):
+                    fragment = "#filters=q=" + quote(key, safe="")
+                    self.assertEqual(subprocess.check_output(command + [base + fragment] + flags), expected)
+                    link = base + "?input=32000&output=0&client=codex" + fragment
+                    self.assertEqual(subprocess.check_output(command + [link]), expected)
             for bad in (link + "&free=1", link + "&q=other", link.replace("output=0", "input=0"),
                         link.replace("input=32000", "model=demo"), base + "#filters=q=deepseek"):
                 self.assertEqual(subprocess.run(command + [bad], capture_output=True).returncode, 2)
