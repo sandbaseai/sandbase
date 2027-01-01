@@ -266,12 +266,21 @@ export class SandBase {
   }
 
   private async latestOutput(sessionId: string): Promise<string> {
-    const items = (await this.request<{ data: SessionItem[] }>("GET", `/v1/agents/sessions/${sessionId}/items?order=desc&limit=50`)).data ?? [];
+    const path = `/v1/agents/sessions/${sessionId}/items?order=desc&limit=50`;
+    const seen = new Set<string>();
     const messages: string[][] = [];
-    for (const item of items) {
-      if (item.type === "message" && item.role === "user") break;
-      if (item.type === "message" && item.role === "assistant")
-        messages.push((item.content ?? []).filter(part => part.type === "output_text").map(part => part.text ?? ""));
+    let suffix = "";
+    pages: for (;;) {
+      const page = await this.request<{ data: SessionItem[]; has_more?: boolean; last_id?: string }>("GET", path + suffix);
+      for (const item of page.data ?? []) {
+        if (item.type === "message" && item.role === "user") break pages;
+        if (item.type === "message" && item.role === "assistant")
+          messages.push((item.content ?? []).filter(part => part.type === "output_text").map(part => part.text ?? ""));
+      }
+      if (!page.has_more) break;
+      if (!page.last_id || seen.has(page.last_id)) throw new SandBaseError("Session items pagination did not advance");
+      seen.add(page.last_id);
+      suffix = "&after=" + encodeURIComponent(page.last_id);
     }
     return messages.reverse().flat().join("\n");
   }

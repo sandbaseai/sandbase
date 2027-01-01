@@ -293,3 +293,26 @@ func TestSendRollingTurnPage(t *testing.T) {
 		t.Fatalf("turn %v, posts %d", result.Turn, posts.Load())
 	}
 }
+
+func TestPagedOutputStopsAtUser(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Query().Get("after") {
+		case "":
+			w.Write([]byte(`{"data":[{"type":"message","role":"assistant","content":[{"type":"output_text","text":"end"}]},{"type":"tool_call"}],"has_more":true,"last_id":"x+y"}`))
+		case "x+y":
+			w.Write([]byte(`{"data":[{"type":"message","role":"assistant","content":[{"type":"output_text","text":"one"},{"type":"output_text","text":"two"}]},{"type":"message","role":"user"},{"type":"message","role":"assistant","content":[{"type":"output_text","text":"old"}]}],"has_more":true}`))
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer server.Close()
+	c, err := NewClient("demo")
+	if err != nil {
+		t.Fatal(err)
+	}
+	c.BaseURL = server.URL
+	got, err := c.latestOutput(context.Background(), "ses_test")
+	if err != nil || got != "one\ntwo\nend" {
+		t.Fatalf("output %q, err %v", got, err)
+	}
+}

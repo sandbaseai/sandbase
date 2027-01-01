@@ -20,6 +20,20 @@ class Response(io.BytesIO):
 
 
 class ClientTests(unittest.TestCase):
+    def test_paged_output_stops_at_user(self):
+        def message(text):
+            return {"type": "message", "role": "assistant", "content": [{"type": "output_text", "text": text}]}
+
+        first = {"data": [message("end")] + [{"type": "tool_call"}] * 49, "has_more": True, "last_id": "x+y"}
+        second = {"data": [message("start"), {"type": "message", "role": "user"}, message("old")], "has_more": True}
+        client = SandBase("demo")
+        with patch.object(client, "request", side_effect=[first, second]) as request:
+            self.assertEqual(client._latest_output("ses_test"), "start\nend")
+            self.assertTrue(request.call_args.args[1].endswith("&after=x%2By"))
+        with patch.object(client, "request", side_effect=[first, first]):
+            with self.assertRaisesRegex(SandBaseError, "pagination"):
+                client._latest_output("ses_test")
+
     def test_send_with_full_turn_page(self):
         client = SandBase("demo")
         def page(latest):

@@ -16,6 +16,7 @@ import os
 import re
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from typing import Any
 
@@ -228,12 +229,26 @@ class SandBase:
         return agent
 
     def _latest_output(self, session_id: str) -> str:
-        newest_first = self.request("GET", f"/v1/agents/sessions/{session_id}/items?order=desc&limit=50").get("data", [])
+        path = f"/v1/agents/sessions/{session_id}/items?order=desc&limit=50"
+        suffix = ""
+        seen = set()
         tail = []
-        for item in newest_first:
-            if item.get("type") == "message" and item.get("role") == "user":
+        while True:
+            page = self.request("GET", path + suffix)
+            for item in page.get("data", []):
+                if item.get("type") != "message":
+                    continue
+                if item.get("role") == "user":
+                    return _last_assistant_text(list(reversed(tail)))
+                if item.get("role") == "assistant":
+                    tail.append(item)
+            if not page.get("has_more"):
                 break
-            tail.append(item)
+            cursor = page.get("last_id")
+            if not cursor or cursor in seen:
+                raise SandBaseError("Session items pagination did not advance")
+            seen.add(cursor)
+            suffix = "&after=" + urllib.parse.quote(cursor, safe="")
         return _last_assistant_text(list(reversed(tail)))
 
     def _turns(self, session_id: str) -> list[dict]:
