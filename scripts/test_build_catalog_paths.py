@@ -750,6 +750,12 @@ class BrowseIndexTest(unittest.TestCase):
             estimates = []
             docs = Path(directory) / "docs"
             summary = (docs / "INDEX.md").read_text(encoding="utf-8")
+            navigation = summary.split("\n## ", 1)[0]
+            for kind in {row["type"] for row in index["models"]}:
+                count = sum(row["type"] == kind for row in index["models"])
+                self.assertIn(f"| [{kind}](#{kind}) | {count:,} |", navigation)
+                for prefix in ("", "zh/"):
+                    self.assertIn(f"](https://sandbaseai.github.io/cli/{prefix}catalog/#filters=type={kind})", navigation)
             found = []
             for target in re.findall(r"\]\((browse/[^)]+\.md)\)", summary):
                 if target == "browse/free-quota.md":

@@ -10,6 +10,15 @@ Search by task or browse a range of IDs for parameters, prices and code examples
 
 [Browse by platform](platforms/README.md) · [Search offline](guides/offline-catalog.md) · [Data APIs with a shared allowance](browse/free-quota.md)
 
+| Browse by ID | Count | Search online | 中文搜索 |
+| --- | ---: | --- | --- |
+| [api](#api) | 7,678 | [Search data APIs](https://sandbaseai.github.io/cli/catalog/#filters=type=api) | [数据 API](https://sandbaseai.github.io/cli/zh/catalog/#filters=type=api) |
+| [audio](#audio) | 171 | [Search audio models](https://sandbaseai.github.io/cli/catalog/#filters=type=audio) | [音频模型](https://sandbaseai.github.io/cli/zh/catalog/#filters=type=audio) |
+| [embedding](#embedding) | 2 | [Search embedding models](https://sandbaseai.github.io/cli/catalog/#filters=type=embedding) | [嵌入模型](https://sandbaseai.github.io/cli/zh/catalog/#filters=type=embedding) |
+| [image](#image) | 256 | [Search image models](https://sandbaseai.github.io/cli/catalog/#filters=type=image) | [图像模型](https://sandbaseai.github.io/cli/zh/catalog/#filters=type=image) |
+| [llm](#llm) | 134 | [Search language models](https://sandbaseai.github.io/cli/catalog/#filters=type=llm) | [语言模型](https://sandbaseai.github.io/cli/zh/catalog/#filters=type=llm) |
+| [video](#video) | 327 | [Search video models](https://sandbaseai.github.io/cli/catalog/#filters=type=video) | [视频模型](https://sandbaseai.github.io/cli/zh/catalog/#filters=type=video) |
+
 [Compare text costs](https://sandbaseai.github.io/cli/text-cost/?input=1000&output=200#compare&catalog=2027-01-01T03%3A16%3A02Z) · [比较文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?input=1000&output=200#compare&catalog=2027-01-01T03%3A16%3A02Z) · 1,000 input + 200 output tokens per request. Edit both counts in the calculator.
 
 Filter language models by capability. Counts exclude upcoming listings.
@@ -18,12 +27,6 @@ Filter language models by capability. Counts exclude upcoming listings.
 
 [推理 (117)](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=%E6%8E%A8%E7%90%86) · [视觉 (110)](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=%E8%A7%86%E8%A7%89) · [函数调用 (117)](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=%E5%87%BD%E6%95%B0%E8%B0%83%E7%94%A8) · [结构化输出 (116)](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=%E7%BB%93%E6%9E%84%E5%8C%96%E8%BE%93%E5%87%BA) · [音频输入 (19)](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=%E9%9F%B3%E9%A2%91%E8%BE%93%E5%85%A5)
 
-- [api](#api) (7678)
-- [audio](#audio) (171)
-- [embedding](#embedding) (2)
-- [image](#image) (256)
-- [llm](#llm) (134)
-- [video](#video) (327)
 
 ## api
 
