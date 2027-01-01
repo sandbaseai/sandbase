@@ -1103,7 +1103,8 @@ def write_platform_pages(records: dict[str, dict], generated_at: str) -> int:
                      "Each page has the input schema, the price and curl / Python / TypeScript / Go examples.", ""]
         # The display name can span multiple ID prefixes or share one with another platform.
         query = f'platform:"{vendor}"'
-        search = "https://sandbaseai.github.io/cli/catalog/#filters=q=" + quote(query, safe="")
+        search_route = "catalog/#filters=q=" + quote(query, safe="")
+        search = "https://sandbaseai.github.io/cli/" + search_route
         searchable = '"' not in vendor and len(query.encode("utf-16-le")) <= 512
         if searchable and len(recs) > 15:
             lines += [f"[Search {md_escape(vendor)} in the CLI catalog]({search}) · "
@@ -1136,7 +1137,10 @@ def write_platform_pages(records: dict[str, dict], generated_at: str) -> int:
         else:
             lines += ["", "Back to [all platforms](README.md).", ""]
         (base / f"{stems[vendor]}.md").write_text("\n".join(lines), encoding="utf-8")
-        count = f"[Search {len(recs)}]({search})" if searchable else str(len(recs))
+        count = str(len(recs))
+        if searchable:
+            count = (f"[Search {len(recs)}]({search}) · "
+                     f"[中文搜索](https://sandbaseai.github.io/cli/zh/{search_route})")
         if eligible:
             count += f" · [{eligible} quota-eligible](../browse/free-quota.md#quota-{stems[vendor]})"
         category = category_by_vendor.get(vendor, "models")
@@ -1145,13 +1149,14 @@ def write_platform_pages(records: dict[str, dict], generated_at: str) -> int:
     order = [cat for cat in [*cfg["order"], "models"] if sections[cat]]
     index = ["# Platforms", "", f"{len(groups):,} platforms and model makers in the SandBase catalog. Counts include upcoming listings.", "",
              "Each platform appears once. Search counts include all its models and APIs.", "",
+             "点击平台名称查看文档，或选择中文搜索。数量包含该平台的模型和 API，包括即将上线的条目。", "",
              "[Browse data APIs with a shared daily allowance](../browse/free-quota.md)", "",
              "| Category | Platforms |", "|---|---:|"]
     for cat in order:
         index.append(f"| [{' · '.join(labels[cat])}](#category-{cat}) | {len(sections[cat]):,} |")
     for cat in order:
         index += ["", f'<a name="category-{cat}"></a>', "", f"## {' · '.join(labels[cat])}", "",
-                  "[Back to categories](#platforms)", "",
+                  "[Back to categories · 返回分类](#platforms)", "",
                   "| Platform | Search catalog | Types |", "|---|---|---|", *sections[cat]]
     (base / "README.md").write_text("\n".join(index) + "\n", encoding="utf-8")
     return len(groups)
