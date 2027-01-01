@@ -3,6 +3,7 @@ package sandbase
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -328,5 +329,85 @@ func TestPagedOutputStopsAtUser(t *testing.T) {
 	got, err := c.latestOutput(context.Background(), "ses_test")
 	if err != nil || got != "one\ntwo\nend" {
 		t.Fatalf("output %q, err %v", got, err)
+	}
+}
+
+func TestSessionRecoveryAfterSubmission(t *testing.T) {
+	for _, mode := range []string{"cancel", "http", "send", "rejected"} {
+		t.Run(mode, func(t *testing.T) {
+			ctx, cancel := context.WithCancel(context.Background())
+			defer cancel()
+			var posts atomic.Int32
+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				switch r.Method + " " + r.URL.Path {
+				case "POST /v1/agents/sessions", "POST /v1/agents/sessions/ses_test/events":
+					posts.Add(1)
+					if mode == "rejected" {
+						http.Error(w, "private", 400)
+						return
+					}
+					w.Write([]byte(`{"id":"ses_test"}`))
+				case "GET /v1/agents/sessions/ses_test/turns":
+					if posts.Load() == 0 {
+						w.Write([]byte(`{"data":[]}`))
+						return
+					}
+					if mode == "cancel" {
+						cancel()
+						return
+					}
+					http.Error(w, "private", 503)
+				default:
+					http.NotFound(w, r)
+				}
+			}))
+			defer server.Close()
+			c, err := NewClient("demo")
+			if err != nil {
+				t.Fatal(err)
+			}
+			c.BaseURL = server.URL
+			if mode == "send" {
+				_, err = c.Send(ctx, "ses_test", "test")
+			} else {
+				_, err = c.RunAgent(ctx, "agt_test", "test")
+			}
+			if posts.Load() != 1 || err == nil || strings.Contains(err.Error(), "private") {
+				t.Fatalf("posts=%d err=%v", posts.Load(), err)
+			}
+			var session *SessionError
+			var failure *Error
+			if mode == "rejected" {
+				if errors.As(err, &session) || !errors.As(err, &failure) || failure.StatusCode != 400 {
+					t.Fatal(err)
+				}
+				return
+			}
+			if !errors.As(err, &session) || session.SessionID != "ses_test" || !strings.Contains(err.Error(), "ses_test") {
+				t.Fatal(err)
+			}
+			if mode == "cancel" {
+				if !errors.Is(err, context.Canceled) {
+					t.Fatal(err)
+				}
+			} else if !errors.As(err, &failure) || failure.StatusCode != 503 {
+				t.Fatal(err)
+			}
+		})
+	}
+}
+
+func TestSessionDeadlineAfterCreation(t *testing.T) {
+	c, err := NewClient("demo")
+	if err != nil {
+		t.Fatal(err)
+	}
+	c.BaseURL = "http://127.0.0.1:1"
+	ctx, cancel := context.WithDeadline(context.Background(), time.Now().Add(-time.Second))
+	defer cancel()
+	_, err = c.finishTurn(ctx, "ses_existing", nil)
+	var session *SessionError
+	if !errors.Is(err, context.DeadlineExceeded) || !errors.As(err, &session) || session.SessionID != "ses_existing" {
+		t.Fatal(err)
 	}
 }
