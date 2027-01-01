@@ -13,6 +13,12 @@ class CheckExampleTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Model ID mismatch"):
             checker["read_example"](row, "python")
 
+    def test_upcoming_index_blocks_older_call_examples(self):
+        row = checker["lookup"]("exa/search")
+        for marker in ({"status": "coming_soon"}, {"tags": ["coming-soon"]}):
+            with self.assertRaisesRegex(ValueError, "Coming soon.*--search exa/ --type api"):
+                checker["read_example"]({**row, **marker}, "python")
+
     def test_compile_only(self):
         checker["check"]("raise AssertionError('must not run')", "python")
         with self.assertRaises(SyntaxError):

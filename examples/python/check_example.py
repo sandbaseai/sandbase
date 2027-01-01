@@ -56,8 +56,16 @@ def read_example(row, language):
     # Generated pages identify the model in the first paragraph after the title.
     if not text.partition("\n\n")[2].startswith(f"`{row['name']}` · "):
         raise ValueError("Model ID mismatch. Use docs/models and catalog/index.json from the same snapshot.")
-    if "**Coming soon.**" in text.split("\n## ", 1)[0]:
-        raise ValueError("Coming soon. This model has no call example in this snapshot.")
+    if (row.get("status") == "coming_soon" or "coming-soon" in (row.get("tags") or [])
+            or "**Coming soon.**" in text.split("\n## ", 1)[0]):
+        message = "Coming soon. This model has no call example in this snapshot."
+        prefix = row["name"].partition("/")[0]
+        if re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._-]*", prefix):
+            launcher = "py -3" if os.name == "nt" else "python3"
+            message += f" Browse related IDs with {launcher} -I examples/python/import_catalog.py --search {prefix}/"
+            if row.get("type") in ("api", "llm", "image", "video", "embedding", "audio"):
+                message += " --type " + row["type"]
+        raise ValueError(message)
     section = text.partition("\n## Call it\n")[2].split("\n## ", 1)[0]
     fence = "```"
     code, end, _ = section.partition("\n" + fence + language + "\n")[2].partition("\n" + fence)
