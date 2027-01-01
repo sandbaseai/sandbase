@@ -305,21 +305,28 @@ Open [`examples/http/sandbase.http`](examples/http/sandbase.http) and click *Sen
 ## What's inside
 
 <!-- inside:en -->
-Catalog snapshot · 2027-01-01 UTC · Includes 2 marked “Coming soon”
+891 AI models · 7,678 data APIs · 2027-01-01 UTC · Includes 2 marked “Coming soon”
 
-| Category | Count | Includes |
-|---|---|---|
-| **AI models** | 891 | [135 LLMs](https://sandbaseai.github.io/cli/catalog/#filters=type=llm), [327 video](https://sandbaseai.github.io/cli/catalog/#filters=type=video), [256 image](https://sandbaseai.github.io/cli/catalog/#filters=type=image), [171 audio](https://sandbaseai.github.io/cli/catalog/#filters=type=audio), [2 embedding models](https://sandbaseai.github.io/cli/catalog/#filters=type=embedding) · Alibaba, Google, Kling, ByteDance, PixVerse, Meshy, OpenAI, MiniMax, … |
-| Social & content | 1,646 | [Douyin](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Douyin%22&type=api), [TikTok](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22TikTok%22&type=api), [Instagram](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Instagram%22&type=api), Bilibili, Weibo, Xiaohongshu, YouTube, Pinterest, Zhihu, Kuaishou, … |
-| Search, SEO & web data | 412 | [DataForSEO](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22DataForSEO%22&type=api), [Google](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Google%22&type=api), [Ahrefs](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Ahrefs%22&type=api), Naver, Firecrawl, Semrush, Baidu, Brave, Wikipedia, Artificial Analysis, … |
-| E-commerce, apps & reviews | 439 | [1688](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%221688%22&type=api), [Amazon](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Amazon%22&type=api), [Channel3](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Channel3%22&type=api), Alibaba.com, Google Play, JD.com, Best Buy, eBay, Epic Games Store, Etsy, … |
-| Finance, crypto & markets | 279 | [Polymarket](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Polymarket%22&type=api), [FRED](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22FRED%22&type=api), [Kalshi](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Kalshi%22&type=api), Financial Datasets, Eastmoney, CoinGecko, Nasdaq, MarketBeat, XE, Yahoo Finance, … |
-| Companies, people & jobs | 112 | [SEC EDGAR](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22SEC%20EDGAR%22&type=api), [Tendata](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Tendata%22&type=api), [Glassdoor](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Glassdoor%22&type=api), Web3.career, Akta, Apollo, Levels.fyi, Y Combinator, Wellfound, Crunchbase, … |
-| Travel, local & weather | 105 | [Eventbrite](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Eventbrite%22&type=api), [Google Maps](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Google%20Maps%22&type=api), [AAA](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22AAA%22&type=api), Open-Meteo, Yellow Pages, Airbnb, Google Hotels, Google Flights, IQAir, AccuWeather, … |
-| More | 4,685 | [Particle](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Particle%22&type=api), [Cito](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Cito%22&type=api), [Crypto Market](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Crypto%20Market%22&type=api), Influencers.club, ScrapeCreators, NetEase Cloud Music, Fiscal.ai, FDA, Hongguo Short Drama, ESPN, … |
+| Category | Count | Model types or sample platforms |
+|---|---:|---|
+| **AI models** | 891 | [135 LLMs](https://sandbaseai.github.io/cli/catalog/#filters=type=llm), [327 video](https://sandbaseai.github.io/cli/catalog/#filters=type=video), [256 image](https://sandbaseai.github.io/cli/catalog/#filters=type=image), [171 audio](https://sandbaseai.github.io/cli/catalog/#filters=type=audio), [2 embedding models](https://sandbaseai.github.io/cli/catalog/#filters=type=embedding) |
+| Social & content | 1,646 | [Douyin](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Douyin%22&type=api), [TikTok](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22TikTok%22&type=api), [Instagram](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Instagram%22&type=api) |
+| Search, SEO & web data | 412 | [DataForSEO](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22DataForSEO%22&type=api), [Google](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Google%22&type=api), [Ahrefs](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Ahrefs%22&type=api) |
+| E-commerce, apps & reviews | 439 | [1688](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%221688%22&type=api), [Amazon](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Amazon%22&type=api), [Channel3](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Channel3%22&type=api) |
+| Finance, crypto & markets | 279 | [Polymarket](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Polymarket%22&type=api), [FRED](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22FRED%22&type=api), [Kalshi](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Kalshi%22&type=api) |
+| Companies, people & jobs | 112 | [SEC EDGAR](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22SEC%20EDGAR%22&type=api), [Tendata](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Tendata%22&type=api), [Glassdoor](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Glassdoor%22&type=api) |
+| Travel, local & weather | 105 | [Eventbrite](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Eventbrite%22&type=api), [Google Maps](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Google%20Maps%22&type=api), [AAA](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22AAA%22&type=api) |
+| Other data APIs | 4,685 | [Particle](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Particle%22&type=api), [Cito](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Cito%22&type=api), [Crypto Market](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22Crypto%20Market%22&type=api) |
 <!-- /inside:en -->
 
-Every entry has a page with its schema, price and code in four languages. See [all models &amp; APIs](docs/INDEX.md) or [browse by platform](docs/platforms/README.md): [TikTok](docs/platforms/tiktok.md) · [Instagram](docs/platforms/instagram.md) · [YouTube](docs/platforms/youtube.md) · [LinkedIn](docs/platforms/linkedin.md) · [Reddit](docs/platforms/reddit.md) · [Douyin](docs/platforms/douyin.md) · [Xiaohongshu](docs/platforms/xiaohongshu.md) · [DataForSEO](docs/platforms/dataforseo.md) · [Polymarket](docs/platforms/polymarket.md) · [OpenAI](docs/platforms/openai.md) · [Google](docs/platforms/google.md) · [Kling](docs/platforms/kwaivgi.md)
+[Browse all models and APIs](docs/INDEX.md) · [Browse by platform](docs/platforms/README.md)
+
+<details>
+<summary>Popular platform guides</summary>
+
+[TikTok](docs/platforms/tiktok.md) · [Instagram](docs/platforms/instagram.md) · [YouTube](docs/platforms/youtube.md) · [LinkedIn](docs/platforms/linkedin.md) · [Reddit](docs/platforms/reddit.md) · [Douyin](docs/platforms/douyin.md) · [Xiaohongshu](docs/platforms/xiaohongshu.md) · [DataForSEO](docs/platforms/dataforseo.md) · [Polymarket](docs/platforms/polymarket.md) · [OpenAI](docs/platforms/openai.md) · [Google](docs/platforms/google.md) · [Kling](docs/platforms/kwaivgi.md)
+
+</details>
 
 ## Pricing
 
