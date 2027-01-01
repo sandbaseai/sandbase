@@ -1201,6 +1201,18 @@ class CatalogSearchTest(unittest.TestCase):
         wrong_type = self.invoke("--search", "demo/cht:free", "--type", "video")
         self.assertNotIn("Did you mean", wrong_type.stderr)
 
+    def test_pasted_search_ids(self):
+        expected = self.invoke("--search", "exa/search", "--json")
+        self.assertIn("exa/search", expected.stdout)
+        for term in ("模型 ID：**`exa/search`**。", "「ｅｘａ／ｓｅａｒｃｈ」", "“exa/\u200bsearch”",
+                     "API ID: exa/search,", "**exa/search**", "exa/search。"):
+            self.assertEqual(self.invoke("--search", term, "--json").stdout, expected.stdout, term)
+        import runpy
+        normalize = runpy.run_path(str(self.script))["search_text"]
+        self.assertEqual(normalize("**demo/chat:free**。"), "demo/chat:free")
+        for term in ("**exa/search", "“exa/search’", "exa/search。其他内容", "exa/search.", "search words!"):
+            self.assertEqual(normalize(term), term)
+
     def test_search_keyboard_variants(self):
         for term, canonical in [("提取 B 站字幕", "提取b站字幕"), ("Ｂ站字幕", "b站字幕"),
                                 ("免费ＡＰＩ", "免费API"), ("ｅｘａ／ｓｅａｒｃｈ", "exa/search"),
