@@ -76,7 +76,7 @@ func (c *Client) RunAgent(ctx context.Context, agentID, input string) (*AgentTur
 	if err := c.DoWithHeaders(ctx, http.MethodPost, "/v1/agents/sessions", idem(), Params{"agent_id": agentID, "input": input}, &s); err != nil {
 		return nil, err
 	}
-	return c.finishTurn(ctx, s.ID, 0)
+	return c.finishTurn(ctx, s.ID, nil)
 }
 
 // Send posts a follow-up message to a Session and waits for its turn.
@@ -88,7 +88,7 @@ func (c *Client) Send(ctx context.Context, sessionID, input string) (*AgentTurnR
 	if err := c.DoWithHeaders(ctx, http.MethodPost, "/v1/agents/sessions/"+sessionID+"/events", idem(), Params{"input": input}, nil); err != nil {
 		return nil, err
 	}
-	return c.finishTurn(ctx, sessionID, len(turns))
+	return c.finishTurn(ctx, sessionID, turns)
 }
 
 // InvokeService starts a Service Run (empty input uses the saved input), waits for it and
@@ -147,14 +147,19 @@ func (c *Client) turns(ctx context.Context, sessionID string) ([]turn, error) {
 	return out.Data, err
 }
 
-func (c *Client) finishTurn(ctx context.Context, sessionID string, previous int) (*AgentTurnResult, error) {
+func (c *Client) finishTurn(ctx context.Context, sessionID string, previous []turn) (*AgentTurnResult, error) {
 	interval := 2 * time.Second
 	for {
 		turns, err := c.turns(ctx, sessionID)
 		if err != nil {
 			return nil, err
 		}
-		if len(turns) > previous {
+		// A full page rolls forward without growing.
+		isNew := len(turns) > len(previous)
+		if len(turns) > 0 && len(previous) > 0 && turns[0].ID != "" && previous[0].ID != "" {
+			isNew = turns[0].ID != previous[0].ID
+		}
+		if isNew {
 			switch t := turns[0]; t.Status {
 			case "completed":
 				out, err := c.latestOutput(ctx, sessionID)

@@ -204,12 +204,12 @@ export class SandBase {
   /** Start a Session with `input` and wait for the turn. */
   async runAgent(agentId: string, input: string, opts: WaitOptions = {}): Promise<AgentTurnResult> {
     const session = await this.request<{ id: string }>("POST", "/v1/agents/sessions", { agent_id: agentId, input }, { "Idempotency-Key": key() });
-    return this.finishTurn(session.id, 0, opts);
+    return this.finishTurn(session.id, [], opts);
   }
 
   /** Send a follow-up message to a Session and wait for its turn. */
   async send(sessionId: string, input: string, opts: WaitOptions = {}): Promise<AgentTurnResult> {
-    const previous = (await this.turns(sessionId)).length;
+    const previous = await this.turns(sessionId);
     await this.request("POST", `/v1/agents/sessions/${sessionId}/events`, { input }, { "Idempotency-Key": key() });
     return this.finishTurn(sessionId, previous, opts);
   }
@@ -244,12 +244,16 @@ export class SandBase {
     return (await this.request<{ data: Array<{ id: string; status: string }> }>("GET", `/v1/agents/sessions/${sessionId}/turns`)).data ?? [];
   }
 
-  private async finishTurn(sessionId: string, previousTurns: number, opts: WaitOptions): Promise<AgentTurnResult> {
+  private async finishTurn(sessionId: string, previousTurns: Array<{ id: string }>, opts: WaitOptions): Promise<AgentTurnResult> {
     const deadline = Date.now() + (opts.timeoutMs ?? 900_000);
     let interval = opts.intervalMs ?? 2000;
     for (;;) {
       const turns = await this.turns(sessionId); // newest first
-      if (turns.length > previousTurns && TURN_TERMINAL.has(turns[0].status)) {
+      // A full page rolls forward without growing.
+      const isNew = turns[0]?.id && previousTurns[0]?.id
+        ? turns[0].id !== previousTurns[0].id
+        : turns.length > previousTurns.length;
+      if (isNew && TURN_TERMINAL.has(turns[0].status)) {
         const turn = turns[0];
         if (turn.status !== "completed") throw new SandBaseError(`turn ${turn.id} ${turn.status}`, undefined, turn);
         return { sessionId, status: turn.status, output: await this.latestOutput(sessionId), turn };

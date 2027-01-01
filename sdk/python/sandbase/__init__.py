@@ -188,11 +188,11 @@ class SandBase:
         """Start a Session with `input` and wait for the turn. Returns {session_id, status, output, turn}."""
         session = self.request("POST", "/v1/agents/sessions", {"agent_id": agent_id, "input": input, **fields},
                                {"Idempotency-Key": _key()})
-        return self._finish_turn(session["id"], previous_turns=0, timeout=timeout)
+        return self._finish_turn(session["id"], previous_turns=[], timeout=timeout)
 
     def send(self, session_id: str, input: str, timeout: float = 900) -> dict:
         """Send a follow-up message to a Session and wait for its turn."""
-        previous = len(self._turns(session_id))
+        previous = self._turns(session_id)
         self.request("POST", f"/v1/agents/sessions/{session_id}/events", {"input": input}, {"Idempotency-Key": _key()})
         return self._finish_turn(session_id, previous_turns=previous, timeout=timeout)
 
@@ -239,12 +239,16 @@ class SandBase:
     def _turns(self, session_id: str) -> list[dict]:
         return self.request("GET", f"/v1/agents/sessions/{session_id}/turns").get("data", [])  # newest first
 
-    def _finish_turn(self, session_id: str, previous_turns: int, timeout: float) -> dict:
+    def _finish_turn(self, session_id: str, previous_turns: list[dict], timeout: float) -> dict:
         deadline = time.monotonic() + timeout
         interval = 2.0
         while True:
             turns = self._turns(session_id)
-            if len(turns) > previous_turns and turns[0].get("status") in TURN_TERMINAL:
+            # A full page rolls forward without growing.
+            previous_id = previous_turns[0].get("id") if previous_turns else None
+            latest_id = turns[0].get("id") if turns else None
+            is_new = latest_id != previous_id if latest_id and previous_id else len(turns) > len(previous_turns)
+            if is_new and turns[0].get("status") in TURN_TERMINAL:
                 turn = turns[0]
                 break
             session = self.request("GET", f"/v1/agents/sessions/{session_id}")
