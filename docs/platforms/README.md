@@ -2,9 +2,9 @@
 
 1,128 platforms and model makers in the SandBase catalog. Counts include upcoming listings.
 
-Each platform appears once. Search counts include all its models and APIs.
+Select a platform for pricing and examples, or [search by task](https://sandbaseai.github.io/cli/catalog/) across all platforms.
 
-点击平台名称查看文档，或选择中文搜索。数量包含该平台的模型和 API，包括即将上线的条目。
+点击平台名称查看价格和示例，或[按任务搜索所有平台](https://sandbaseai.github.io/cli/zh/catalog/)。数量包含即将上线的条目。
 
 [Browse data APIs with a shared daily allowance](../browse/free-quota.md)
 

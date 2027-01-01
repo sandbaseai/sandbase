@@ -10,6 +10,8 @@ Search by task or browse a range of IDs for parameters, prices and code examples
 
 [Browse by platform](platforms/README.md) · [Search offline](guides/offline-catalog.md) · [Data APIs with a shared allowance](browse/free-quota.md)
 
+[Bing reverse image search](models/bing/reverse-image.md) · [Check the example offline without a key](https://sandbaseai.github.io/cli/sdk-offline/?model=bing%2Freverse-image#examples) · [离线检查必应以图搜图示例，无需密钥](https://sandbaseai.github.io/cli/zh/sdk-offline/?model=bing%2Freverse-image#examples)
+
 | Browse by ID | Count | Search online | 中文搜索 |
 | --- | ---: | --- | --- |
 | [api](#api) | 7,678 | [Search data APIs](https://sandbaseai.github.io/cli/catalog/#filters=type=api) | [数据 API](https://sandbaseai.github.io/cli/zh/catalog/#filters=type=api) |
