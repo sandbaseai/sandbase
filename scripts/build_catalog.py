@@ -1055,9 +1055,10 @@ def write_platform_pages(records: dict[str, dict], generated_at: str) -> int:
     base = OUT / "docs" / "platforms"
     shutil.rmtree(base, ignore_errors=True)
     base.mkdir(parents=True)
-    index = ["# Platforms", "", f"{len(groups)} platforms and model makers in the SandBase catalog. Counts include upcoming listings.", "",
-             "[Browse data APIs with a shared daily allowance](../browse/free-quota.md)", "",
-             "| Platform | Search catalog | Types |", "|---|---|---|"]
+    cfg = json.loads((ROOT / "config/categories.json").read_text(encoding="utf-8"))
+    categories = readme_categories([r for r in records.values() if r["type"] == "api"], cfg)
+    category_by_vendor = {vendor: cat for cat, counts in categories.items() for vendor in counts}
+    sections = defaultdict(list)
     for vendor, recs in sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0].lower())):
         recs.sort(key=lambda r: r["name"])
         types = sorted({TYPE_NOUN.get(r["type"], r["type"]) for r in recs})
@@ -1138,7 +1139,20 @@ def write_platform_pages(records: dict[str, dict], generated_at: str) -> int:
         count = f"[Search {len(recs)}]({search})" if searchable else str(len(recs))
         if eligible:
             count += f" · [{eligible} quota-eligible](../browse/free-quota.md#quota-{stems[vendor]})"
-        index.append(f"| [{md_escape(vendor)}]({stems[vendor]}.md) | {count} | {', '.join(types)} |")
+        category = category_by_vendor.get(vendor, "models")
+        sections[category].append(f"| [{md_escape(vendor)}]({stems[vendor]}.md) | {count} | {', '.join(types)} |")
+    labels = {**cfg["labels"], "models": ["Model-only providers", "仅提供模型的平台"]}
+    order = [cat for cat in [*cfg["order"], "models"] if sections[cat]]
+    index = ["# Platforms", "", f"{len(groups):,} platforms and model makers in the SandBase catalog. Counts include upcoming listings.", "",
+             "Each platform appears once. Search counts include all its models and APIs.", "",
+             "[Browse data APIs with a shared daily allowance](../browse/free-quota.md)", "",
+             "| Category | Platforms |", "|---|---:|"]
+    for cat in order:
+        index.append(f"| [{' · '.join(labels[cat])}](#category-{cat}) | {len(sections[cat]):,} |")
+    for cat in order:
+        index += ["", f'<a name="category-{cat}"></a>', "", f"## {' · '.join(labels[cat])}", "",
+                  "[Back to categories](#platforms)", "",
+                  "| Platform | Search catalog | Types |", "|---|---|---|", *sections[cat]]
     (base / "README.md").write_text("\n".join(index) + "\n", encoding="utf-8")
     return len(groups)
 
@@ -1571,8 +1585,9 @@ def update_readme_counts(index: dict):
         examples_en = readme_platform_examples(cnt, alias, "")
         examples_zh = readme_platform_examples(cnt, alias, "zh/")
         en_label, zh_label = cfg["labels"][c]
-        rows_en.append(f"| {en_label} | {exact(sum(cnt.values()))} | {examples_en} |")
-        rows_zh.append(f"| {zh_label} | {exact(sum(cnt.values()))} | {examples_zh} |")
+        directory = f"docs/platforms/README.md#category-{c}"
+        rows_en.append(f"| [{en_label}]({directory}) | {exact(sum(cnt.values()))} | {examples_en} |")
+        rows_zh.append(f"| [{zh_label}]({directory}) | {exact(sum(cnt.values()))} | {examples_zh} |")
     table_en = "\n".join(["| Category | Count | Model types or sample platforms |", "|---|---:|---|", *rows_en])
     table_zh = "\n".join(["| 类别 | 数量 | 模型类型或代表平台 |", "|---|---:|---|", *rows_zh])
 
