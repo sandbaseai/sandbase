@@ -111,6 +111,15 @@ def parse_link(link):
     return query["model"], None, prompt, completion, stamp
 
 
+def token_count(raw):
+    """Accept pasted calculator counts without guessing at decimal separators."""
+    text = raw.strip().translate(str.maketrans("０１２３４５６７８９", "0123456789"))
+    grouped = re.fullmatch(r"[1-9][0-9]{0,2}([,， \u00a0\u202f])[0-9]{3}(?:\1[0-9]{3})*", text)
+    if grouped:
+        text = text.replace(grouped[1], "")
+    return int(text)
+
+
 class SingleValue(argparse.Action):
     """Reject repeated values instead of silently changing an estimate."""
 
@@ -126,8 +135,8 @@ def main():
             stream.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False, exit_on_error=False)
     parser.add_argument("model", nargs="?", help="exact model ID, quoted inspect or offline lookup command, or store or Sandbase GitHub record URL with token counts, or a quoted calculator or CLI inspection link with counts")
-    parser.add_argument("--input", action=SingleValue, type=int, help="uncached text input tokens")
-    parser.add_argument("--output", action=SingleValue, type=int, help="text output tokens")
+    parser.add_argument("--input", action=SingleValue, type=token_count, help='uncached text input tokens, e.g. 32000 or "32,000"')
+    parser.add_argument("--output", action=SingleValue, type=token_count, help='text output tokens, e.g. 1000 or "1,000"')
     parser.add_argument("--list", action=SingleValue, nargs="?", const="", metavar="FILTER",
                         help="list supported IDs, optionally matching part of a name (case insensitive)")
     parser.add_argument("--compare", action=SingleValue, nargs="?", const="", metavar="FILTER",
