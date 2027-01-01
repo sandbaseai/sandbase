@@ -85,7 +85,12 @@ def check(path: Path, catalog: set[str]) -> list[str]:
 
     for err in sorted(Draft202012Validator(SCHEMA).iter_errors(doc), key=lambda e: list(e.path)):
         where = "/".join(str(p) for p in err.path) or "(root)"
-        errors.append(f"{where}: {err.message}")
+        if err.validator == "not" and err.instance == "model" and where.startswith("input_schema/"):
+            errors.append(f"{where}: top-level 'model' is reserved for SandBase routing. "
+                          "Bind a fixed upstream model at the provider endpoint. "
+                          "See integrations/README.md#gateway-routing.")
+        else:
+            errors.append(f"{where}: {err.message}")
     if errors:
         return errors
 

@@ -1,4 +1,5 @@
-"""Offline regression tests for proposal pricing, run by the integrations workflow."""
+"""Offline regression tests for integration proposals, run by the integrations workflow."""
+from copy import deepcopy
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -9,6 +10,34 @@ import yaml
 import validate_integrations as validator
 
 from validate_integrations import check_unit
+
+
+class RoutingTests(unittest.TestCase):
+    def test_reserved_model_is_only_a_top_level_input_constraint(self):
+        template = validator.ROOT / "integrations/_template/integration.yaml"
+        doc = yaml.safe_load(template.read_text(encoding="utf-8"))
+        inputs = doc["input_schema"]
+        inputs["properties"]["metadata"] = {"type": "object", "properties": {"model": {"type": "string"}}}
+        doc["output_example"]["model"] = "qwen-image"
+        schema = validator.Draft202012Validator(validator.SCHEMA)
+        with TemporaryDirectory() as folder, patch.object(validator, "ROOT", Path(folder)):
+            path = validator.ROOT / "integrations" / doc["id"] / "integration.yaml"
+            path.parent.mkdir(parents=True)
+            for key in (None, "properties", "required"):
+                with self.subTest(key=key):
+                    proposal = deepcopy(doc)
+                    if key == "properties":
+                        proposal["input_schema"][key]["model"] = {"const": "qwen-image"}
+                    elif key == "required":
+                        proposal["input_schema"][key].append("model")
+                    path.write_text(yaml.safe_dump(proposal), encoding="utf-8")
+                    self.assertEqual(schema.is_valid(proposal), key is None)
+                    errors = validator.check(path, set())
+                    if key is None:
+                        self.assertEqual(errors, [])
+                    else:
+                        self.assertEqual(len(errors), 1)
+                        self.assertIn("reserved for SandBase routing", errors[0])
 
 
 class PricingTests(unittest.TestCase):

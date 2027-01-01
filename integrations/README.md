@@ -31,6 +31,14 @@ Supported today:
 - Auth: `bearer`, `header`, `query`, `none`.
 - Execution: sync, or async with a poll endpoint.
 
+## Gateway routing
+
+In `POST /v1/run`, the top-level `model` selects the SandBase capability. For example, a caller sends `{"model":"example-gateway/image","prompt":"A blue kite"}`. List `prompt` in `input_schema`. Leave `model` out of both `properties` and `required`.
+
+If the upstream API expects `"model": "qwen-image"`, point `request.path` to a provider endpoint that sets that value server-side. The proposal format has no field for injecting a fixed request body value. A JSON Schema `default` or `const` cannot add a second routing field.
+
+If you need SandBase to supply that mapping, describe both request bodies in an [integration request](https://github.com/sandbaseai/sandbase/issues/new?template=integration-request.yml). Use redacted examples and link to the provider documentation. Local validation checks the proposal structure only. It cannot verify distribution rights or a live generation.
+
 ## Validate locally
 
 ```bash
