@@ -42,6 +42,10 @@ API_TASKS = {
     "评论热词": ["comment keywords", "comment tokens", "comment word list", "comment word cloud"],
     "用户资料": ["user profile", "user info"],
     "用户信息": ["user profile", "user info"],
+    "笔记搜索": ["search note", "note search"],
+    "搜索笔记": ["search note", "note search"],
+    "笔记评论": ["note comment"],
+    "笔记详情": ["note detail", "note id detail"],
     "视频详情": ["one video", "video detail", "video info", "single video"],
     "热搜": ["hot search", "trending"],
     "粉丝": ["follower", "fans"],
@@ -52,7 +56,7 @@ PLATFORMS = {
     "今日头条": "toutiao", "头条": "toutiao", "皮皮虾": "pipixia", "西瓜视频": "xigua",
     "苹果商店": "app store", "苹果应用商店": "app store", "谷歌应用商店": "google play",
     "谷歌商店": "google play", "必应地图": "bing maps",
-    "抖音": "douyin", "微博": "weibo", "知乎": "zhihu", "快手": "kuaishou",
+    "小红书": "xiaohongshu", "抖音": "douyin", "微博": "weibo", "知乎": "zhihu", "快手": "kuaishou",
     "哔哩哔哩": "bilibili", "b站": "bilibili", "油管": "youtube", "推特": "twitter",
 }
 
@@ -1174,11 +1178,20 @@ def main():
         quota_api = True
         break
     # Video transcripts are distinct from audio models and non-video transcripts.
-    video_task = re.fullmatch(r"(?:(抖音|douyin|快手|kuaishou|小红书|xiaohongshu|哔哩哔哩|b站|bilibili|油管|youtube|tiktok|vimeo) *)?(视频转文字|视频转写|视频字幕|视频提取字幕|提取视频字幕|提取字幕|字幕|video to text|extract (?:video )?subtitles|video subtitles?|video captions?|video transcripts?)(?: *(?:apis?|接口))?", phrase)
-    if video_task and (not video_task[1] or not (platform_name or vendor_slug)):
-        if video_task[1]:
-            prefix = video_task[1]
-            platform_name = "xiaohongshu" if prefix == "小红书" else PLATFORMS.get(prefix, prefix)
+    video_phrase = re.sub(r"^(?:提取 *|extract )", "", phrase)
+    video_phrase = re.sub(r" *(?:apis?|接口)$", "", video_phrase)
+    video_platform = re.match(r"(抖音|douyin|快手|kuaishou|小红书|xiaohongshu|哔哩哔哩|b站|bilibili|油管|youtube|tiktok|vimeo) *", video_phrase)
+    video_action = video_phrase[video_platform.end():] if video_platform else video_phrase
+    video_task = re.fullmatch(
+        r"视频转文字|视频转写|(?:视频)?(?:提取字幕|字幕提取|字幕)|视频文案提取|video to text|"
+        r"(?:extract )?(?:video )?(?:subtitles?|captions?)|video transcripts?", video_action)
+    # Leave bare English tags such as "subtitles" available to video editing models.
+    if re.fullmatch(r"subtitles?|captions?", phrase) and not (platform_name or vendor_slug):
+        video_task = None
+    if video_task and (not video_platform or not (platform_name or vendor_slug)):
+        if video_platform:
+            prefix = video_platform[1]
+            platform_name = PLATFORMS.get(prefix, prefix)
         words = []
     else:
         video_task = None

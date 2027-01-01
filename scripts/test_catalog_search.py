@@ -1208,10 +1208,15 @@ class CatalogSearchTest(unittest.TestCase):
                 for name, vendor, title in [("douyin/transcript", "Douyin", "Douyin Video Transcripts"),
                                             ("youtube/video-captions", "YouTube", "Video Captions"),
                                             ("youtube/video-captions-result", "YouTube", "Video Captions Job Result"),
-                                            ("other/events-transcript", "Other", "Earnings call")]]
+                                            ("other/events-transcript", "Other", "Earnings call"),
+                                            ("xiaohongshu/note-comment", "Xiaohongshu", "Note Comments"),
+                                            ("xiaohongshu/search-note", "Xiaohongshu", "Note Search"),
+                                            ("xiaohongshu/note-detail", "Xiaohongshu", "Note Details")]]
         data.update(models=rows, count=len(rows))
         path.write_text(json.dumps(data), encoding="utf-8")
         for term, expected in [("抖音视频转文字", [0]), ("YouTube字幕", [1]), ("视频提取字幕", [0, 1]),
+                               ("提取抖音视频字幕", [0]), ("extract YouTube subtitles", [1]),
+                               ("小红书笔记评论", [4]), ("小红书搜索笔记", [5]), ("小红书 笔记详情", [6]),
                                ("video to text", [0, 1]), ('platform:"YouTube" 字幕', [1])]:
             result = self.invoke("--search", term, "--json")
             self.assertEqual([r["name"] for r in json.loads(result.stdout)["models"]],
