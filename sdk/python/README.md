@@ -2,23 +2,23 @@
 
 Python 3.9+ with the standard library. If pip cannot download build dependencies, [run the SDK without pip](#run-without-pip).
 
-From a new directory, download just the SDK and install it in an isolated environment on macOS or Linux. If you already have a full checkout, start at the virtual environment step from the repository root.
+From a new directory, download just the SDK and install it in an isolated environment on macOS or Linux. From an existing sparse checkout, run `git sparse-checkout add sdk/python` at the repository root to keep your other SDKs. With a full checkout, start at the virtual environment step.
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/sandbaseai/sandbase.git
 cd sandbase
-git sparse-checkout set sdk/python
+git sparse-checkout add sdk/python
 python3 -m venv .venv
 source .venv/bin/activate
 python3 -m pip install ./sdk/python
 ```
 
-On Windows, run these commands in PowerShell from a new directory with Git and the Python launcher installed. If you already cloned the repository, start at `py -3 -m venv .venv` from the repository root.
+On Windows, run these commands in PowerShell from a new directory with Git and the Python launcher installed. If you already have `sdk/python` in your checkout, start at `py -3 -m venv .venv` from the repository root.
 
 ```powershell
 git clone --depth 1 --filter=blob:none --sparse https://github.com/sandbaseai/sandbase.git
 cd sandbase
-git sparse-checkout set sdk/python
+git sparse-checkout add sdk/python
 py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install ./sdk/python
 ```

@@ -53,7 +53,7 @@ test("failed runs and HTTP errors reject", async () => {
 
 test("agent output preserves content order within each message and excludes previous turns", async () => {
   const message = (...texts) => ({ type: "message", role: "assistant", content: texts.map(text => ({ type: "output_text", text })) });
-  const sb = new SandBase({ apiKey: "test-key", fetch: fakeFetch({
+  const sb = new SandBase({ apiKey: "test-key", baseUrl: "https://x.test", fetch: fakeFetch({
     "POST /v1/agents/sessions": () => ({ body: { id: "s1" } }),
     "GET /v1/agents/sessions/s1/turns": () => ({ body: { data: [{ id: "t1", status: "completed" }] } }),
     "GET /v1/agents/sessions/s1/items": () => ({ body: { data: [
@@ -101,7 +101,7 @@ test("rejects invalid request timeouts", () => {
 
 test("a server timeout rejects with the terminal run after one poll", async () => {
   let polls = 0;
-  const sb = new SandBase({ apiKey: "test", fetch: fakeFetch({
+  const sb = new SandBase({ apiKey: "test", baseUrl: "https://x.test", fetch: fakeFetch({
     "POST /v1/run": () => ({ body: { id: "r1", status: "pending" } }),
     "GET /v1/run/r1": () => {
       assert.equal(++polls, 1);
@@ -232,7 +232,7 @@ test("resume after a polling failure preserves HTTP details or the network cause
 test("send ignores stale history and detects a new turn on a full page", async () => {
   const path = "/v1/agents/sessions/ses_test";
   let reads = 0, posts = 0;
-  const sb = new SandBase({ apiKey: "demo", fetch: fakeFetch({
+  const sb = new SandBase({ apiKey: "demo", baseUrl: "https://x.test", fetch: fakeFetch({
     [`GET ${path}/turns`]: () => {
       const latest = ++reads < 3 ? 20 : 21;
       return { body: { data: Array.from({ length: 20 }, (_, i) => ({ id: String(latest - i), status: "completed" })) } };

@@ -24,6 +24,8 @@ jobs:
       - name: Go
         run: go -C sdk/go vet ./... && go -C sdk/go test ./...
       - name: Build and test JavaScript without npm
+        env:
+          SANDBASE_BASE_URL: https://proxy.example.invalid/custom-prefix
         run: node sdk/typescript/build-offline.mjs && node --test sdk/typescript/test/client.test.mjs
       - name: TypeScript
         working-directory: sdk/typescript

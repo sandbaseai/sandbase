@@ -4,12 +4,12 @@ No runtime dependencies. Node.js 18+ (use a currently supported LTS release), De
 
 ## Install from source
 
-`@sandbaseai/sdk` is not published to npm yet. If npm is unavailable, [build JavaScript offline](#build-javascript-offline). Otherwise clone and build the client with TypeScript.
+`@sandbaseai/sdk` is not published to npm yet. If npm is unavailable, [build JavaScript offline](#build-javascript-offline). For a new checkout, run the full block below. From an existing repository root, start at `git sparse-checkout add sdk/typescript` for a sparse checkout or `cd sdk/typescript` for a full checkout.
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/sandbaseai/sandbase.git
 cd sandbase
-git sparse-checkout set sdk/typescript
+git sparse-checkout add sdk/typescript
 cd sdk/typescript
 npm ci
 npm run build
@@ -17,7 +17,7 @@ npm run build
 
 ## Build JavaScript offline
 
-If `npm ci` times out or you have no registry access, use a recent Node.js 22 or newer with `node:module.stripTypeScriptTypes`. Download and extract the [SandBase ZIP](https://github.com/sandbaseai/sandbase/archive/refs/heads/main.zip) or use an existing checkout. Start in `sandbase-main` or the repository root.
+If `npm ci` times out or you have no registry access, use a recent Node.js 22 or newer with `node:module.stripTypeScriptTypes`. Download and extract the [SandBase ZIP](https://github.com/sandbaseai/sandbase/archive/refs/heads/main.zip) or use an existing checkout. Start in `sandbase-main` or the repository root. If `npm ci` failed and you are still in `sdk/typescript`, skip the first line.
 
 ```sh
 cd sdk/typescript
