@@ -110,7 +110,7 @@ class FetchCatalogTests(unittest.TestCase):
             warnings = []
             fetch_catalog.fetch_platform(warnings)
             self.assertEqual(warnings, [])
-            self.assertEqual(json.loads((Path(td) / "platform.json").read_text())["skills"], skills)
+            self.assertEqual(json.loads((Path(td) / "platform.json").read_text(encoding="utf-8"))["skills"], skills)
 
     def test_fetch_platform_writes_complete_skill_catalog(self):
         with tempfile.TemporaryDirectory() as td:
