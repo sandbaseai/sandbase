@@ -637,8 +637,9 @@ def search_text(value):
 def inspection_query(text, parser=None):
     """Extract only a catalog ID. Never execute a command or follow a pasted URL."""
     value = join_command_lines(text.strip())
-    if re.fullmatch(r"(?:docs/models/[^\s?#\\]+\.md|catalog/models/[^\s?#\\]+\.json)", value):
-        value = "https://github.com/sandbaseai/sandbase/blob/main/" + value
+    record_path = value.replace("\\", "/").removeprefix("./")
+    if re.fullmatch(r"(?:docs/models/[^\s?#\\]+\.md|catalog/models/[^\s?#\\]+\.json)", record_path):
+        value = "https://github.com/sandbaseai/sandbase/blob/main/" + record_path
     link = re.fullmatch(r"\[(`?)([A-Za-z0-9._:/-]{1,160})\1\]\((?:\.\./|docs/)?models/([^()\s]+)\.md\)", value)
     if link:
         label, path = link.group(2, 3)
