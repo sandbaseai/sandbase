@@ -1899,7 +1899,9 @@ def write_browse_index(index: dict, model_paths: dict, priced_models) -> None:
 
 
 # Use the standalone reader's exact formula grammar for generated index tiers.
-text_rates = runpy.run_path(str(ROOT / "examples/python/import_catalog.py"))["text_rates"]
+_reader = runpy.run_path(str(ROOT / "examples/python/import_catalog.py"))
+text_rates = _reader["text_rates"]
+tool_name = _reader["tool_name"]
 
 
 def model_text_rates(record):
@@ -1916,6 +1918,12 @@ def catalog_price(record):
     return summary
 
 
+def text_tools(records, models):
+    # A non-text API can collide with an LLM after punctuation is normalized.
+    counts = Counter(map(tool_name, records))
+    return {tool_name(name): name for name in models if counts[tool_name(name)] == 1}
+
+
 def write_text_prices(records, generated_at):
     models = {}
     for name, row in sorted(records.items()):
@@ -1923,7 +1931,7 @@ def write_text_prices(records, generated_at):
         if tiers:
             models[name] = {"tiers": tiers, "context": row.get("context_length"),
                             "doc": f"docs/models/{model_file_stem(name)}.md"}
-    data = {"generated_at": generated_at, "models": models}
+    data = {"generated_at": generated_at, "models": models, "tools": text_tools(records, models)}
     (OUT / "catalog/text-prices.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return models.keys()
 
