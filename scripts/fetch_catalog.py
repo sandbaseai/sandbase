@@ -92,14 +92,21 @@ def fetch_platform(warnings: list[str]) -> None:
         skills, seen, after, has_more = [], set(), "", False
         for _ in range(SKILLS_MAX_PAGES):
             page = get_json(f"{PUBLIC_SKILLS}?limit=100" + (f"&after={after}" if after else ""))
-            for skill in page.get("data", []):
+            if (not isinstance(page, dict) or not isinstance(page.get("data"), list)
+                    or not page["data"] or not isinstance(page.get("has_more"), bool)):
+                raise ValueError("empty or invalid skill page")
+            for skill in page["data"]:
+                if not isinstance(skill, dict) or not all(
+                        isinstance(skill.get(k), str) and skill[k].strip() for k in ("id", "name")):
+                    raise ValueError("invalid skill entry")
                 if skill.get("id") not in seen:
                     seen.add(skill.get("id"))
                     skills.append(skill)
-            after = page.get("last_id") or ""
-            has_more = bool(page.get("has_more"))
-            if not has_more or not after:
+            has_more = page["has_more"]
+            cursor = page.get("last_id")
+            if not has_more or not isinstance(cursor, str) or not cursor.strip() or cursor == after:
                 break
+            after = cursor
         if has_more:
             warnings.append(f"skill catalog: truncated after {len(skills)} skills")
             return
