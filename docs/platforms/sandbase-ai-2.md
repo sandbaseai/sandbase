@@ -47,4 +47,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "sandbase-ai/audio-understanding", "audio": "https://static.sandbase.ai/examples/e7689774-e5a2-470c-b0ef-6616c9d25d86/input/c135d046-fb4d-4a12-b396-8f852d6bd1bf.mp3", "prompt": "What is being discussed in this audio?"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

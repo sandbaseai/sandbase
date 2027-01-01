@@ -23,4 +23,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "prisjagt-dk/get-product", "product_id": 14127380}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

@@ -42,4 +42,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "sandbase/audio-to-midi", "include_notes": true, "input_url": "https://static.sandbase.ai/examples/1f88ee09-38d2-470a-a90c-2e3c16132e95/input/e8723fdf-d507-4398-a66c-5b5fc7091f5c.wav", "transcription_mode": "solo_piano"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

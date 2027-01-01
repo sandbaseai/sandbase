@@ -21,4 +21,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "be-synxis/get-availability", "url": "https://be.synxis.com/?chain=5154&hotel=45755&level=hotel&locale=en-US&arrive=2027-03-10&depart=2027-03-11&adult=2&child=0&rooms=1&currency=USD"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

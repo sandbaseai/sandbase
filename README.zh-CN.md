@@ -16,10 +16,10 @@
 </p>
 
 <p align="center">
-  <a href="https://www.sandbase.ai/console"><b>获取 API Key</b></a> ·
+  <a href="https://www.sandbase.ai/console/keys"><b>获取 API Key</b></a> ·
   <a href="docs/INDEX.md">全部模型和 API</a> ·
   <a href="docs/platforms/README.md">按平台浏览</a> ·
-  <a href="https://www.sandbase.ai/docs/">文档</a> ·
+  <a href="https://www.sandbase.ai/docs/zh-CN/">文档</a> ·
   <a href="README.md">English</a>
 </p>
 
@@ -31,9 +31,9 @@
 
 | 使用方式 | 入口 |
 |---|---|
-| **在平台上使用** | [Quick Start：网页操作](https://www.sandbase.ai/docs/getting-started/quickstart#use-on-website)，浏览模型或 API，填写输入并查看结果 |
-| **通过 API 使用** | [Quick Start：API 调用](https://www.sandbase.ai/docs/getting-started/quickstart#call-api)，创建 Key，再选择 [Python SDK](sdk/python/README.md)、[TypeScript SDK](sdk/typescript/README.md) 或 [Go SDK](sdk/go/) |
-| **通过 Agent 使用** | [Quick Start：AI 工具接入](https://www.sandbase.ai/docs/getting-started/quickstart#use-in-ai-tool)和 [CLI / MCP](https://github.com/sandbaseai/cli) |
+| **在平台上使用** | [快速入门 · 网页操作](https://www.sandbase.ai/docs/zh-CN/getting-started/quickstart#use-on-website)，浏览模型或 API，填写输入并查看结果 |
+| **通过 API 使用** | [快速入门 · API 调用](https://www.sandbase.ai/docs/zh-CN/getting-started/quickstart#call-api)，创建 Key，再选择 [Python SDK](sdk/python/README.md)、[TypeScript SDK](sdk/typescript/README.md) 或 [Go SDK](sdk/go/) |
+| **通过 Agent 使用** | [快速入门 · AI 工具接入](https://www.sandbase.ai/docs/zh-CN/getting-started/quickstart#use-in-ai-tool)和 [CLI / MCP](https://github.com/sandbaseai/cli) |
 | **客户端安装与排错** | [全部客户端接入方式](https://sandbaseai.github.io/cli/zh/guides/) · [Codex](https://sandbaseai.github.io/cli/zh/guides/codex/) · [Claude Code](https://sandbaseai.github.io/cli/zh/guides/claude-code/) · [Cursor](https://sandbaseai.github.io/cli/zh/guides/cursor/) · [Gemini CLI](https://sandbaseai.github.io/cli/zh/guides/gemini-cli/) · [MiniMax Code](https://sandbaseai.github.io/cli/zh/guides/minimax-code/) · [OpenClaw](https://sandbaseai.github.io/cli/zh/guides/openclaw/) · [Hermes](https://sandbaseai.github.io/cli/zh/guides/hermes/) · [排查密钥错误与 HTTP 401](https://sandbaseai.github.io/cli/zh/api-key/) |
 | **CLI 安装失败** | [GitHub 下载超时、npm E404 或权限不足时的安装方法（macOS 和 Linux）](https://sandbaseai.github.io/cli/zh/#resume) · [Windows PowerShell 安装与权限排障](https://sandbaseai.github.io/cli/zh/windows/) |
 | **无需密钥，离线测试 SDK** | [Python · JavaScript · Go](https://sandbaseai.github.io/cli/zh/sdk-offline/) |

@@ -20,4 +20,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "tiktok-ads-library/ad-details", "ad_id": "1880398616261842"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

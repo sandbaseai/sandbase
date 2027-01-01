@@ -18,4 +18,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "inworld/tts-1.5-max", "text": "Hello! This is a demo of Inworld'"'"'s TTS."}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

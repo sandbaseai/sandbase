@@ -57,4 +57,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "mureka/8/instrumental", "prompt": "Calm lo-fi beat with warm piano and soft vinyl crackle"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

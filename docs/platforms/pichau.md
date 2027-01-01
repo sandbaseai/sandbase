@@ -22,4 +22,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "pichau-com-br/category", "path": "hardware/placa-de-video"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

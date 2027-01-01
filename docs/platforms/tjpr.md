@@ -19,4 +19,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "tjpr-jus-br/get-process-decisions", "process_number": "0000154-12.2025.8.16.0037"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

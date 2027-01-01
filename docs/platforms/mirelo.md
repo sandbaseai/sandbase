@@ -19,4 +19,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "mirelo/sfx2.0/text-to-audio", "duration": 10, "negative_prompt": "music, voices", "prompt": "Heavy rain on a metal roof with distant thunder"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

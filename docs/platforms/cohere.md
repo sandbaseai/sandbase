@@ -18,4 +18,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "cohere/transcribe", "audio": "https://static.sandbase.ai/examples/8f2fae53-004d-40a6-bda5-b3b63cef537d/input/78a3ce1d-29f7-4c60-a516-e8bd9dba5d02.mp3"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

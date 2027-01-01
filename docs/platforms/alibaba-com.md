@@ -38,4 +38,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "alibaba-com/buying-request-detail", "url": "https://sourcing.alibaba.com/rfq/rfq_detail.htm?p=ID1C58axw--dW5fGfTM4AnPnQlJKruyA7W9eWW0lDlPCxBo5fvCRJRR8GiNbwzLZRRn"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

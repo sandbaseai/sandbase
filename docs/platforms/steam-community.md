@@ -21,4 +21,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "steamcommunity/get-discussion", "url": "https://steamcommunity.com/app/10/discussions/0/415058161127970260/"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

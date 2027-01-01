@@ -31,4 +31,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "google-maps/autocomplete", "q": "coffee", "ll": "@30.2672,-97.7431,14z"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

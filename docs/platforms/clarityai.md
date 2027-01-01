@@ -30,4 +30,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "clarity-ai/clarity-upscaler", "creativity": 0.2, "image": "https://static.sandbase.ai/examples/df9f57c7-f355-4956-8234-66814b391d82/input/32c81b8d-c107-4f98-a1b8-8d8af8bee862.jpg", "prompt": "detailed lunar surface, crisp crater rims, clean shadows, astrophotography", "resemblance": 0.85, "upscale_factor": 2}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

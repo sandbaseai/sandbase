@@ -19,4 +19,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "jobleads/get-job", "url": "https://www.jobleads.com/us/job/onsite-staffing-coordinator-workforce-attendance-lead--hanover--eb87518da5e1634ee6ce1d0b1bedcaa66"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

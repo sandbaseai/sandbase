@@ -22,4 +22,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "mobilitydatabase/feeds-search"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

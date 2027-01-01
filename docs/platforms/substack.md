@@ -24,4 +24,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "substack/comments", "url": "https://astralcodexten.substack.com/p/highlights-from-the-comments-on-the-491"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

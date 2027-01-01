@@ -29,4 +29,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "open-meteo/air-quality", "latitude": "52.52", "longitude": "13.41", "hourly": "pm10,pm2_5", "forecast_days": 1}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

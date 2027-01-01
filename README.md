@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.sandbase.ai/console"><b>Get an API key</b></a> ·
+  <a href="https://www.sandbase.ai/console/keys"><b>Get an API key</b></a> ·
   <a href="docs/INDEX.md">All models &amp; APIs</a> ·
   <a href="docs/platforms/README.md">By platform</a> ·
   <a href="https://www.sandbase.ai/docs/">Docs</a> ·

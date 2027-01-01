@@ -60,4 +60,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "reddit/app/check-subreddit-muted", "subreddit_id": "t5_2qh0u"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

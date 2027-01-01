@@ -94,4 +94,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "kwaivgi/kling-image/o3", "aspect_ratio": "3:4", "prompt": "A street during the Holi spring festival: people throwing clouds of pink, yellow and green colour powder, a rickshaw passing, sunlit pastel facades, laughter and motion blur, documentary photo", "resolution": "2K"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

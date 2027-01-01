@@ -48,4 +48,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "heygen/avatar5/digital-twin", "prompt": "Hello and welcome to this demonstration of HeyGen Avatar V."}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

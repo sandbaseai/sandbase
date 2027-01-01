@@ -18,4 +18,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "pixal3d/pixal3d", "image": "https://static.sandbase.ai/examples/0aae330f-ad5f-4988-8393-79047a49cd88/input/d0c53122-f929-4cd4-9073-2a48d77f2859.png"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

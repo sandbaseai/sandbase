@@ -18,4 +18,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "nvidia/nemotron-3-nano-omni/audio", "audio": "https://static.sandbase.ai/examples/1cf99969-e18a-4724-8430-7882f44c81b1/input/1f7e307e-a69a-4b1c-969a-3f692538e203.mp3", "prompt": "Summarize what the people in this conversation are talking about."}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

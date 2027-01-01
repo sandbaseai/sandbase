@@ -45,4 +45,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "stability-ai/stable-audio/2.5/audio-to-audio", "audio": "https://static.sandbase.ai/examples/8941ef1e-5a34-4335-ac57-282ce1d36048/input/772c1c3b-ee37-48ce-b0fa-ffba0f0f108f.wav", "duration": 45, "prompt": "Post rock, guitars, bass, strings, euphoric, up-lifting, moody, flowing, raw, epic"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

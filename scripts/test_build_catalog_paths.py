@@ -184,6 +184,8 @@ class ModelPathTests(unittest.TestCase):
 
         for page in (ROOT / "docs" / "platforms").glob("*.md"):
             content = page.read_text(encoding="utf-8")
+            if "## Quick start" in content:
+                self.assertIn("[Get an API key](https://www.sandbase.ai/console/keys)", content, page)
             for target in re.findall(r"\]\((\.\./models/[^)]+\.md)\)", content):
                 resolved = page.parent.joinpath(*PurePosixPath(target).parts)
                 self.assertTrue(resolved.is_file(), f"{page.relative_to(ROOT)} -> {target}")

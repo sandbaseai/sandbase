@@ -23,4 +23,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "hkexnews-hk/get-document", "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0922/2026092200005.pdf"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

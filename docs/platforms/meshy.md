@@ -64,4 +64,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "meshy/6.0-lite/image-to-3d", "image": "https://static.sandbase.ai/examples/d324d6bd-de63-48bc-aa2c-3878d72ef6c2/input/5cde95a4-2e7d-4dfb-a1ff-5ea4277fd765.png"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

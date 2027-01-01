@@ -21,4 +21,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "mofcom-gov-cn/get-regulation", "url": "https://www.mofcom.gov.cn/zfxxgk/zc/gz/art/2021/art_4609031b73ad45e6a855df6fb3ea742d.html"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

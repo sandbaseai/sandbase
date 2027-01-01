@@ -172,4 +172,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "dataforseo/v3/ai_optimization/ai_keyword_data/keywords_search_volume/live", "keywords": ["chatgpt", "seo tools"], "location_code": 2840, "language_code": "en"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

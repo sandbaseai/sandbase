@@ -23,4 +23,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "cloudbilling-googleapis/records-get", "sku_id": "CF4E-A0C7-E3BF"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

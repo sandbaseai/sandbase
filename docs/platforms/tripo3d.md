@@ -48,4 +48,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "tripo3d/tripo-h3.0/image-to-3d", "image": "https://static.sandbase.ai/examples/c48b1191-14d7-4e5d-9a80-699347d2fba5/input/0141278b-13fd-4d49-aa4e-99ab47231c49.jpg", "smart_low_poly": true}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).
