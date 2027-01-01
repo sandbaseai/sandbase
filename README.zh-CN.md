@@ -27,14 +27,21 @@
 
 ## 从这里开始
 
-[单客户端接入](https://github.com/sandbaseai/cli/blob/main/handbook/first-client.zh-CN.md) · [查价与排障](https://github.com/sandbaseai/cli/blob/main/handbook/price-check.zh-CN.md) · [媒体模型选型](docs/guides/media-selection.zh-CN.md) · [语义检索](docs/guides/semantic-search.zh-CN.md)
+**预览 Codex 接入步骤**（Node.js 20+）。无需 API Key 或全局安装。首次运行可能下载 CLI，只显示连接和检查命令，不会修改客户端配置。
+
+```sh
+npx -y @sandbaseai/cli@latest catalog --client codex
+```
+
+去掉 `--client codex` 可列出支持的客户端。[单客户端接入](https://github.com/sandbaseai/cli/blob/main/handbook/first-client.zh-CN.md) · [查价与排障](https://github.com/sandbaseai/cli/blob/main/handbook/price-check.zh-CN.md)
 
 | 使用方式 | 入口 |
 |---|---|
+| **按任务选择** | [媒体模型选型](docs/guides/media-selection.zh-CN.md) · [语义检索](docs/guides/semantic-search.zh-CN.md) |
 | **在平台上使用** | [快速入门 · 网页操作](https://www.sandbase.ai/docs/zh-CN/getting-started/quickstart#use-on-website)，浏览模型或 API，填写输入并查看结果 |
 | **通过 API 使用** | [快速入门 · API 调用](https://www.sandbase.ai/docs/zh-CN/getting-started/quickstart#call-api)，创建 Key，再选择 [Python SDK](sdk/python/README.md)、[TypeScript SDK](sdk/typescript/README.md) 或 [Go SDK](sdk/go/) |
 | **通过 Agent 使用** | [快速入门 · AI 工具接入](https://www.sandbase.ai/docs/zh-CN/getting-started/quickstart#use-in-ai-tool)和 [CLI / MCP](https://github.com/sandbaseai/cli) |
-| **连接客户端** | [全部客户端接入方式](https://sandbaseai.github.io/cli/zh/guides/) · [Codex](https://sandbaseai.github.io/cli/zh/guides/codex/) · [Claude Code](https://sandbaseai.github.io/cli/zh/guides/claude-code/) · [Cursor](https://sandbaseai.github.io/cli/zh/guides/cursor/) · [Gemini CLI](https://sandbaseai.github.io/cli/zh/guides/gemini-cli/) · [MiniMax Code](https://sandbaseai.github.io/cli/zh/guides/minimax-code/) · [OpenClaw](https://sandbaseai.github.io/cli/zh/guides/openclaw/) · [Hermes](https://sandbaseai.github.io/cli/zh/guides/hermes/) |
+| **连接客户端** | [全部客户端接入方式](https://sandbaseai.github.io/cli/zh/guides/) · [Codex](https://sandbaseai.github.io/cli/zh/guides/codex/) · [Claude Code](https://sandbaseai.github.io/cli/zh/guides/claude-code/) · [Cursor](https://sandbaseai.github.io/cli/zh/guides/cursor/) · [Gemini CLI](https://sandbaseai.github.io/cli/zh/guides/gemini-cli/) · [MiniMax Code](https://sandbaseai.github.io/cli/zh/guides/minimax-code/) · [OpenClaw](https://sandbaseai.github.io/cli/zh/guides/openclaw/) · [Hermes](https://sandbaseai.github.io/cli/zh/guides/hermes/) · [Rovo CLI](https://sandbaseai.github.io/cli/zh/guides/rovo/) |
 | **CLI 安装失败** | [GitHub 下载超时、npm E404 或权限不足时的安装方法（macOS 和 Linux）](https://sandbaseai.github.io/cli/zh/#resume) · [Windows PowerShell 安装与权限排障](https://sandbaseai.github.io/cli/zh/windows/) |
 | **无需密钥，离线测试 SDK** | [Python](https://sandbaseai.github.io/cli/zh/sdk-offline/#python) · [JavaScript](https://sandbaseai.github.io/cli/zh/sdk-offline/?lang=js#js) · [Go](https://sandbaseai.github.io/cli/zh/sdk-offline/?lang=go#go) |
 | **密钥与额度** | [401 密钥错误](https://sandbaseai.github.io/cli/zh/api-key/#http-401) · [402 免费模型请求失败](https://sandbaseai.github.io/cli/zh/free-models/#http-402) · [查询 API 剩余次数和重置时间](https://sandbaseai.github.io/cli/zh/api-quota/#remaining) |
