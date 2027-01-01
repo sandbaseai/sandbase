@@ -95,6 +95,25 @@ class ParameterPatternTests(unittest.TestCase):
 
 
 class ReadmePlatformTests(unittest.TestCase):
+    def test_platform_categories_respect_overrides_and_ambiguous_tags(self):
+        from build_catalog import readme_categories
+        cfg = json.loads((ROOT / "config/categories.json").read_text(encoding="utf-8"))
+        for key in ("tags", "vendors"):
+            values = [value for group in cfg[key].values() for value in group]
+            self.assertEqual(len(values), len(set(values)), key)
+        rows = [
+            {"vendor": "Particle", "tags": ["sports"]},
+            {"vendor": "Exchange", "tags": ["crypto", "stocks"]},
+            {"vendor": "Mixed", "tags": ["developer"]},
+            {"vendor": "Mixed", "tags": ["ecommerce"]},
+            {"vendor": "Unknown"},
+        ]
+        groups = readme_categories(rows, cfg)
+        self.assertEqual(groups["social"], {"Particle": 1})
+        self.assertEqual(groups["finance"], {"Exchange": 1})
+        self.assertEqual(groups["more"], {"Mixed": 2, "Unknown": 1})
+        self.assertEqual(sum(sum(group.values()) for group in groups.values()), len(rows))
+
     def test_overview_counts_cover_the_snapshot(self):
         index = json.loads((ROOT / "catalog/index.json").read_text(encoding="utf-8"))
         api_count = sum(row["type"] == "api" for row in index["models"])
