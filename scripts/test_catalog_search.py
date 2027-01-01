@@ -1064,6 +1064,32 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertEqual(hint("input_url", field, "sandbase/audio-to-midi"), "Audio input: Direct link.")
         self.assertEqual(hint("input_url", field, "example/search"), "")
 
+    def test_snapshot_price_changes(self):
+        import runpy
+        check = runpy.run_path(str(self.script))["check_record"]
+        model = {"name": "demo/api", "type": "api", "price": {"model": "per_call", "usd_per_call": 0}}
+        record = {"name": "demo/api", "pricing": {"currency": "USD", "model": "per_call", "per_call": 0}}
+        check({"catalog_version": "1"}, model, record)
+        for change in ({"per_call": 1}, {"free_quota": {"daily_calls_per_org": 100}}, {"currency": "EUR"}):
+            with self.assertRaises(ValueError):
+                check({"catalog_version": "1"}, model, dict(record, pricing=dict(record["pricing"], **change)))
+
+    def test_mixed_snapshot_fails_before_printing_details(self):
+        root = self.script.parents[2]
+        path = root / "catalog/index.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        data["catalog_version"] = "1"
+        path.write_text(json.dumps(data), encoding="utf-8")
+        for record in ({"name": "exa/search:free"}, {"name": "exa/search", "type": "video"},
+                       {"name": "exa/search", "input_schema": {"required": ["query"]}},
+                       {"name": "exa/search", "input_schema": ["invalid"]}):
+            (root / "missing.json").write_text(json.dumps(record), encoding="utf-8")
+            for flags in ([], ["--json"], ["--field", "query"]):
+                result = self.invoke("--show", "exa/search", *flags)
+                self.assertEqual(result.returncode, 2)
+                self.assertEqual(result.stdout, "")
+                self.assertIn("same snapshot", result.stderr)
+
     def test_required_inputs_and_missing_schema(self):
         record = self.script.parents[2] / "missing.json"
         record.write_text(json.dumps({"name": "exa/search", "input_schema": {

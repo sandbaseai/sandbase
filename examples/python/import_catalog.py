@@ -402,6 +402,52 @@ def validate_index(data):
         ids.add(row["name"])
 
 
+def check_base_price(summary, pricing):
+    # Compare published amounts only. Never interpret provider formulas.
+    if not isinstance(pricing, dict) or pricing.get("currency") != "USD":
+        raise ValueError("Invalid USD pricing")
+    if summary.get("model") != pricing.get("model") or bool(summary.get("free_quota")) != bool(pricing.get("free_quota")):
+        raise ValueError("Billing model or free quota mismatch")
+    tokens = pricing.get("per_million_tokens", {})
+    examples = pricing.get("price_examples", [])
+    if not isinstance(tokens, dict) or not isinstance(examples, list):
+        raise ValueError("Invalid price details")
+    amounts = [e["usd"] for e in examples if isinstance(e, dict) and e.get("usd") is not None]
+    if not all(type(amount) in (float, int) for amount in amounts):
+        raise ValueError("Invalid price examples")
+    expected = {}
+    if "per_call" in pricing:
+        expected["usd_per_call"] = pricing["per_call"]
+    if "per_million_tokens" in pricing:
+        expected["usd_per_million_tokens"] = {k: tokens[k] for k in ("input", "output") if k in tokens}
+    if amounts:
+        expected.update(usd_from=min(amounts), usd_to=max(amounts))
+    elif "reference_price" in pricing:
+        expected["usd_reference"] = pricing["reference_price"]
+    if expected != {k: v for k, v in summary.items() if k.startswith("usd_")}:
+        raise ValueError("Price mismatch")
+
+
+def check_record(index, model, rec):
+    if not isinstance(rec, dict) or rec.get("name") != model["name"]:
+        raise ValueError("Model ID mismatch")
+    if "type" in rec and model["type"] != rec["type"]:
+        raise ValueError("Model type mismatch")
+    schema = rec.get("input_schema")
+    if schema is None:
+        schema = {}
+    if not isinstance(schema, dict) or not isinstance(schema.get("properties", {}), dict):
+        raise ValueError("Invalid input schema")
+    required = schema.get("required", [])
+    if not isinstance(required, list) or not all(isinstance(key, str) for key in required):
+        raise ValueError("Invalid required inputs")
+    # Versioned indexes omit required_inputs only when the list is empty.
+    if ("catalog_version" in index or "required_inputs" in model) and required != model.get("required_inputs", []):
+        raise ValueError("Required inputs mismatch")
+    if "catalog_version" in index and "model" in model["price"]:
+        check_base_price(model["price"], rec.get("pricing"))
+
+
 def read_catalog(path, remote, parser):
     try:
         data = load(path, remote)
@@ -1059,6 +1105,7 @@ def main():
         ap.error("--free-only requires an exact --show ID ending in :free")
     if a.show:
         subset = remote_free_index() if a.remote and not a.tool_name and a.show.endswith(":free") else None
+        index = subset
         model = None
         if subset:
             model = next((row for row in subset["models"] if row["name"] == a.show
@@ -1098,6 +1145,10 @@ def main():
         if not isinstance(model.get("record"), str) or not model["record"].strip():
             ap.error("Missing record path in catalog/index.json. Use a complete checkout or retry with --remote.")
         rec = read_catalog(model["record"], a.remote, ap)
+        try:
+            check_record(index, model, rec)
+        except ValueError as exc:
+            ap.error(f"{exc}. Use catalog/index.json and catalog/models from the same snapshot or retry with --remote.")
         if a.field is not None:
             schema = rec.get("input_schema") or {}
             props = schema.get("properties") or {}
