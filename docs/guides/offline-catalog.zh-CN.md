@@ -93,7 +93,10 @@ python3 examples/python/import_catalog.py --show sandbase_exa_search --json
 
 ```sh
 python3 -I examples/python/check_example.py sandbase_exa_search
+python3 -I examples/python/check_example.py "https://github.com/sandbaseai/sandbase/blob/main/docs/models/exa/search.md#call-it" --language js
 ```
+
+第二条命令从 GitHub 链接提取 ID，用 Node.js 检查本地 JavaScript 示例。也可以粘贴带引号的完整命令，如 "sandbase inspect exa/search"。脚本不会访问链接或执行粘贴的命令。
 
 也可以把完整的 MCP 工具名或 `sandbase inspect` 命令交给 `--search` 或 `--show`。例如，[在目录查询 sandbase_bing_reverse_image](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=sandbase_bing_reverse_image) 会找到 `bing/reverse-image`。不要直接把下划线替换成斜杠。如果工具名对应多个 ID，先用 `--search` 列出候选项，再把完整 ID 传给 `--show`。
 

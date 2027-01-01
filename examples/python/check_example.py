@@ -3,6 +3,7 @@ import argparse
 import json
 import os
 import re
+import runpy
 from pathlib import Path
 import subprocess
 import tempfile
@@ -14,7 +15,7 @@ def resolve(name, rows):
     for row in rows:
         if row["name"] == name:
             return row
-    # Keep this standalone under python -I, matching import_catalog.tool_name.
+    # Match import_catalog.tool_name, including collisions.
     if re.fullmatch(r"sandbase_[a-z0-9]+(?:_[a-z0-9]+)*", name):
         matches = [row for row in rows
                    if "sandbase_" + re.sub(r"[^a-z0-9]+", "_", row["name"].lower()).rstrip("_") == name]
@@ -28,6 +29,11 @@ def resolve(name, rows):
 
 def lookup(name):
     index = json.loads((ROOT / "catalog/index.json").read_text(encoding="utf-8"))
+    name = name.strip()
+    if not re.fullmatch(r"[A-Za-z0-9._:/-]+", name) or name.startswith("https://"):
+        # Under -I, load only our sibling parser. Never fetch or execute pasted input.
+        parse = runpy.run_path(str(Path(__file__).resolve().with_name("import_catalog.py")))["inspection_query"]
+        name = parse(name)
     return resolve(name, index["models"])
 
 
@@ -69,7 +75,7 @@ def check(code, language):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("model", nargs="?", default="exa/search", help="exact catalog ID or MCP tool name (default: exa/search)")
+    parser.add_argument("model", nargs="?", default="exa/search", help="catalog ID, MCP tool name, quoted model link or inspect command (default: exa/search)")
     parser.add_argument("--language", choices=("python", "js", "go"), default="python",
                         help="Python syntax (default), JavaScript syntax with Node.js, or Go vet")
     args = parser.parse_args()
