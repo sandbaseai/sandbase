@@ -234,6 +234,22 @@ class CatalogSearchTest(unittest.TestCase):
         self.assertEqual(json.loads(quota.stdout)["models"][0]["price"], data["models"][1]["price"])
         self.assertIn("Extra calls may be billed", quota.stderr)
 
+    def test_quota_and_price_filters_ignore_upcoming_apis(self):
+        path = self.script.parents[2] / "catalog/index.json"
+        data = json.loads(path.read_text(encoding="utf-8"))
+        for row in data["models"]:
+            row["price"] = {"model": "per_call", "free_quota": True, "usd_per_call": 0.01}
+        for marker in ({"status": "coming_soon"}, {"tags": ["coming-soon"]}):
+            data["models"][0].pop("status", None)
+            data["models"][0].update(marker)
+            path.write_text(json.dumps(data), encoding="utf-8")
+            for args in (["--search", "free API"], ["--search", "免费接口"], ["--price-sort", "call"]):
+                result = self.invoke(*args, "--json")
+                self.assertEqual([row["name"] for row in json.loads(result.stdout)["models"]], ["exa/search"])
+            result = self.invoke("--search", "demo/tool", "--price-sort", "call", "--json")
+            self.assertIn("not available yet", json.loads(result.stdout)["hint"])
+            self.assertIn("Remove --price-sort", result.stderr)
+
     def test_type_only_search_paste(self):
         path = self.script.parents[2] / "catalog/index.json"
         data = json.loads(path.read_text(encoding="utf-8"))
