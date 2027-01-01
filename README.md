@@ -34,14 +34,21 @@
 
 ## Start here
 
-[Connect one client](https://github.com/sandbaseai/cli/blob/main/handbook/first-client.md) · [Check pricing and troubleshoot](https://github.com/sandbaseai/cli/blob/main/handbook/price-check.md) · [Choose a media model](docs/guides/media-selection.md) · [Build semantic search](docs/guides/semantic-search.md)
+**Preview Codex setup** with Node.js 20+. No API key or global install is required. The first run may download the CLI. It prints the connection and diagnostic commands without changing your client configuration.
+
+```sh
+npx -y @sandbaseai/cli@latest catalog --client codex
+```
+
+Omit `--client codex` to list supported clients. [Connect one client](https://github.com/sandbaseai/cli/blob/main/handbook/first-client.md) · [Check pricing and troubleshoot](https://github.com/sandbaseai/cli/blob/main/handbook/price-check.md)
 
 | How you want to use SandBase | Start with |
 |---|---|
+| **Choose by task** | [Choose a media model](docs/guides/media-selection.md) · [Build semantic search](docs/guides/semantic-search.md) |
 | **On the platform** | [Quick Start: website](https://www.sandbase.ai/docs/getting-started/quickstart#use-on-website): browse a model or API, enter inputs and view the result |
 | **Through an API** | [Quick Start: API](https://www.sandbase.ai/docs/getting-started/quickstart#call-api): create a key and choose [Python SDK](sdk/python/README.md), [TypeScript SDK](sdk/typescript/README.md) or [Go SDK](sdk/go/) |
 | **Through an agent** | [Quick Start: AI tools](https://www.sandbase.ai/docs/getting-started/quickstart#use-in-ai-tool) and the [CLI / MCP repository](https://github.com/sandbaseai/cli) |
-| **Connect a client** | [All client setup options](https://sandbaseai.github.io/cli/guides/) · [Codex](https://sandbaseai.github.io/cli/guides/codex/) · [Claude Code](https://sandbaseai.github.io/cli/guides/claude-code/) · [Cursor](https://sandbaseai.github.io/cli/guides/cursor/) · [Gemini CLI](https://sandbaseai.github.io/cli/guides/gemini-cli/) · [MiniMax Code](https://sandbaseai.github.io/cli/guides/minimax-code/) · [OpenClaw](https://sandbaseai.github.io/cli/guides/openclaw/) · [Hermes](https://sandbaseai.github.io/cli/guides/hermes/) |
+| **Connect a client** | [All client setup options](https://sandbaseai.github.io/cli/guides/) · [Codex](https://sandbaseai.github.io/cli/guides/codex/) · [Claude Code](https://sandbaseai.github.io/cli/guides/claude-code/) · [Cursor](https://sandbaseai.github.io/cli/guides/cursor/) · [Gemini CLI](https://sandbaseai.github.io/cli/guides/gemini-cli/) · [MiniMax Code](https://sandbaseai.github.io/cli/guides/minimax-code/) · [OpenClaw](https://sandbaseai.github.io/cli/guides/openclaw/) · [Hermes](https://sandbaseai.github.io/cli/guides/hermes/) · [Rovo CLI](https://sandbaseai.github.io/cli/guides/rovo/) |
 | **CLI installation failed** | [Recover from a GitHub download timeout, npm E404 or permission error on macOS or Linux](https://sandbaseai.github.io/cli/#resume) · [Windows PowerShell installation and permission errors](https://sandbaseai.github.io/cli/windows/) |
 | **Test the SDKs offline without an API key** | [Python](https://sandbaseai.github.io/cli/sdk-offline/#python) · [JavaScript](https://sandbaseai.github.io/cli/sdk-offline/?lang=js#js) · [Go](https://sandbaseai.github.io/cli/sdk-offline/?lang=go#go) |
 | **Keys and quota** | [401 Invalid key](https://sandbaseai.github.io/cli/api-key/#http-401) · [402 on a free model](https://sandbaseai.github.io/cli/free-models/#http-402) · [Remaining API calls and reset time](https://sandbaseai.github.io/cli/api-quota/#remaining) |
