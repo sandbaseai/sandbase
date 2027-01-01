@@ -33,7 +33,9 @@
 npx -y @sandbaseai/cli@latest catalog --client codex
 ```
 
-去掉 `--client codex` 可列出支持的客户端。[单客户端接入](https://github.com/sandbaseai/cli/blob/main/handbook/first-client.zh-CN.md) · [查价与排障](https://github.com/sandbaseai/cli/blob/main/handbook/price-check.zh-CN.md)
+[选择其他客户端](https://sandbaseai.github.io/cli/zh/#connect)，勾选「用 npx 临时运行」，展开「预览接入步骤」即可复制对应命令。在终端中，去掉 `--client codex` 可列出全部客户端。
+
+[单客户端接入](https://github.com/sandbaseai/cli/blob/main/handbook/first-client.zh-CN.md) · [查价与排障](https://github.com/sandbaseai/cli/blob/main/handbook/price-check.zh-CN.md)
 
 **免费试用** · 使用 [DeepSeek 免费模型](https://sandbaseai.github.io/cli/zh/free-models/) 时，请保留模型 ID 末尾的 `:free`。使用数据 API 前，可[查看哪些接口共享组织的免费额度](https://sandbaseai.github.io/cli/zh/api-quota/)。
 
