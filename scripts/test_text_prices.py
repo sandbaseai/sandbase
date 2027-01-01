@@ -281,6 +281,21 @@ class TextPrices(unittest.TestCase):
                 self.assertNotIn("/text-cost/?model=", page)
         self.assertEqual(table["models"], expected)
 
+    def test_reader_rejects_mixed_thresholds_and_rates(self):
+        check = runpy.run_path(str(build.ROOT / "examples/python/import_catalog.py"))["check_record"]
+        index = json.loads((build.ROOT / "catalog/index.json").read_text(encoding="utf-8"))
+        row = next(r for r in index["models"] if "text_tiers" in r["price"])
+        record = json.loads((build.ROOT / row["record"]).read_text(encoding="utf-8"))
+        check(index, row, record)
+        for column in range(3):
+            tiers = [tier[:] for tier in row["price"]["text_tiers"]]
+            tiers[1][column] += 1
+            with self.assertRaisesRegex(ValueError, "tier mismatch"):
+                check(index, dict(row, price=dict(row["price"], text_tiers=tiers)), record)
+        row["price"].pop("text_tiers")
+        with self.assertRaisesRegex(ValueError, "tier mismatch"):
+            check(index, row, record)
+
     def test_tier_boundaries_and_cost(self):
         price = {"currency": "USD", "model": "per_token", "per_million_tokens": {"input": 1, "output": 2}}
         model = {"context": 1000}

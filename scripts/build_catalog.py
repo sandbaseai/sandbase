@@ -19,6 +19,7 @@ import math
 import os
 import posixpath
 import re
+import runpy
 import shlex
 import shutil
 import subprocess
@@ -1897,42 +1898,8 @@ def write_browse_index(index: dict, model_paths: dict, priced_models) -> None:
     (OUT / "docs" / "INDEX.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-# Match only the published uncached text formula shapes. Never evaluate a
-# catalog expression. Cache reads/writes and image output are zero here.
-_RATE = r"[0-9]+(?:\.[0-9]{1,6})?"
-_TEXT = rf"usage\.prompt_tokens \* ({_RATE}) / 1000000 \+ usage\.completion_tokens \* ({_RATE}) / 1000000"
-_CACHE = (rf"(?: - usage\.cached_tokens \* {_RATE} / 1000000)?"
-          rf"(?: \+ usage\.cache_creation_tokens \* {_RATE} / 1000000)?"
-          rf"(?: \+ \(usage\.cache_creation_1h_tokens \?\? 0\) \* {_RATE} / 1000000)?")
-_TIER = re.compile(rf"usage\.prompt_tokens (>=?) ([0-9]+) \? \({_TEXT}{_CACHE}\) : ")
-_IMAGE_TEXT = re.compile(
-    rf"usage\.prompt_tokens \* ({_RATE}) / 1000000 \+ "
-    rf"\(usage\.completion_tokens - \(usage\.output_image_tokens \?\? 0\)\) \* ({_RATE}) / 1000000"
-    rf" \+ \(usage\.output_image_tokens \?\? 0\) \* {_RATE} / 1000000")
-
-
-def text_rates(price):
-    """Return ascending [inclusive prompt threshold, input USD/M, output USD/M]."""
-    if price.get("currency") != "USD" or price.get("model") != "per_token":
-        return []
-    tokens = price.get("per_million_tokens", {})
-    base = [tokens.get("input"), tokens.get("output")]
-    if not all(type(x) in (int, float) and 0 <= x <= 1000000 and round(x, 6) == x for x in base):
-        return []
-    formula = price.get("formula")
-    tiers = []
-    if formula:
-        while match := _TIER.match(formula):
-            op, threshold, incoming, outgoing = match.groups()
-            lower = int(threshold) + (op == ">")
-            if lower <= 0 or (tiers and lower >= tiers[-1][0]):
-                return []
-            tiers.append([lower, num(incoming), num(outgoing)])
-            formula = formula[match.end():]
-        last = re.fullmatch(rf"\({_TEXT}\)", formula) if tiers else _IMAGE_TEXT.fullmatch(formula)
-        if not last or [num(x) for x in last.groups()] != base:
-            return []
-    return [[0, *base], *reversed(tiers)]
+# Use the standalone reader's exact formula grammar for generated index tiers.
+text_rates = runpy.run_path(str(ROOT / "examples/python/import_catalog.py"))["text_rates"]
 
 
 def model_text_rates(record):
