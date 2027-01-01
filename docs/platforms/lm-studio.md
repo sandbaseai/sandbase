@@ -2,11 +2,11 @@
 
 Call 3 LM Studio endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`lmstudio/get-doc`](../models/lmstudio/get-doc.md) | Reading the full Markdown content of an LM Studio doc or `lms` CLI guide by path or lmstudio.ai/docs URL. | variable (reference: $0.002) |
-| [`lmstudio/list-cli-guides`](../models/lmstudio/list-cli-guides.md) | Discovering all `lms` CLI commands for serving models, downloading/loading GGUF/MLX models, streaming logs, and headless operation. | variable (reference: $0.002) |
-| [`lmstudio/search-docs`](../models/lmstudio/search-docs.md) | Finding LM Studio docs pages for local model serving, OpenAI-compatible APIs, SDKs, integrations, and CLI usage. | variable (reference: $0.002) |
+| [`lmstudio/get-doc`](../models/lmstudio/get-doc.md) | Reading the full Markdown content of an LM Studio doc or `lms` CLI guide by path or lmstudio.ai/docs URL. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=lmstudio%2Fget-doc#inspect) |
+| [`lmstudio/list-cli-guides`](../models/lmstudio/list-cli-guides.md) | Discovering all `lms` CLI commands for serving models, downloading/loading GGUF/MLX models, streaming logs, and headless operation. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=lmstudio%2Flist-cli-guides#inspect) |
+| [`lmstudio/search-docs`](../models/lmstudio/search-docs.md) | Finding LM Studio docs pages for local model serving, OpenAI-compatible APIs, SDKs, integrations, and CLI usage. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=lmstudio%2Fsearch-docs#inspect) |
 
 ## Quick start
 

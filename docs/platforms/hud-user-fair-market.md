@@ -2,11 +2,11 @@
 
 Call 3 HUD USER Fair Market endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`huduser/records-get`](../models/huduser/records-get.md) | Look up one county, town or ZIP; also accepts a full source_record_id such as fmr:2027:0100199999. | variable (reference: $0.01) |
-| [`huduser/records-list`](../models/huduser/records-list.md) | Bulk collection of FMRs, Small Area FMRs, FMR history or income limits. | variable (reference: $0.01) |
-| [`huduser/source-status`](../models/huduser/source-status.md) | Before or between records_list runs, to see whether the publication moved; to get the file URL and size as a hand-off. | variable (reference: $0.01) |
+| [`huduser/records-get`](../models/huduser/records-get.md) | Look up one county, town or ZIP; also accepts a full source_record_id such as fmr:2027:0100199999. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=huduser%2Frecords-get#inspect) |
+| [`huduser/records-list`](../models/huduser/records-list.md) | Bulk collection of FMRs, Small Area FMRs, FMR history or income limits. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=huduser%2Frecords-list#inspect) |
+| [`huduser/source-status`](../models/huduser/source-status.md) | Before or between records_list runs, to see whether the publication moved; to get the file URL and size as a hand-off. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=huduser%2Fsource-status#inspect) |
 
 ## Quick start
 

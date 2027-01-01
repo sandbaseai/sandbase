@@ -2,9 +2,9 @@
 
 Call 1 Linktree endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`linktree/profile`](../models/linktree/profile.md) | Get a public Linktree page by URL: title, bio, picture, contact email, linked social accounts, and every link card with its destination. | variable (reference: $0.0011) |
+| [`linktree/profile`](../models/linktree/profile.md) | Get a public Linktree page by URL: title, bio, picture, contact email, linked social accounts, and every link card with its destination. | [variable (reference: $0.0011)](https://sandbaseai.github.io/cli/?model=linktree%2Fprofile#inspect) |
 
 ## Quick start
 

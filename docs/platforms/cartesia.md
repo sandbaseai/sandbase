@@ -2,12 +2,12 @@
 
 Call 4 Cartesia endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`cartesia/get-doc`](../models/cartesia/get-doc.md) | Reading a specific Cartesia guide, model doc, or API overview page by slug or URL. | variable (reference: $0.002) |
-| [`cartesia/get-pricing`](../models/cartesia/get-pricing.md) | Checking current Cartesia usage pricing for TTS, STT, Infill, and Managed Voice Agents. | variable (reference: $0.002) |
-| [`cartesia/list-models`](../models/cartesia/list-models.md) | Checking current Cartesia TTS (Sonic) and STT (Ink) model IDs, dated snapshots, supported languages, and release status. | variable (reference: $0.002) |
-| [`cartesia/search-docs`](../models/cartesia/search-docs.md) | Finding Cartesia TTS, STT, Managed Agents, SDK, or integration documentation pages. | variable (reference: $0.002) |
+| [`cartesia/get-doc`](../models/cartesia/get-doc.md) | Reading a specific Cartesia guide, model doc, or API overview page by slug or URL. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=cartesia%2Fget-doc#inspect) |
+| [`cartesia/get-pricing`](../models/cartesia/get-pricing.md) | Checking current Cartesia usage pricing for TTS, STT, Infill, and Managed Voice Agents. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=cartesia%2Fget-pricing#inspect) |
+| [`cartesia/list-models`](../models/cartesia/list-models.md) | Checking current Cartesia TTS (Sonic) and STT (Ink) model IDs, dated snapshots, supported languages, and release status. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=cartesia%2Flist-models#inspect) |
+| [`cartesia/search-docs`](../models/cartesia/search-docs.md) | Finding Cartesia TTS, STT, Managed Agents, SDK, or integration documentation pages. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=cartesia%2Fsearch-docs#inspect) |
 
 ## Quick start
 

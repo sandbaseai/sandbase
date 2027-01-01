@@ -2,11 +2,11 @@
 
 Call 3 Ashby endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`ashby/board`](../models/ashby/board.md) | To confirm a board slug exists on Ashby and read the employer's name, teams and posting count before listing openings with jobs. | variable (reference: $0.01) |
-| [`ashby/job`](../models/ashby/job.md) | When you have a posting id from jobs (items[].id) or a pasted jobs.ashbyhq.com posting or /application URL and need the description,… | variable (reference: $0.01) |
-| [`ashby/jobs`](../models/ashby/jobs.md) | Start here with a board slug to enumerate openings. | variable (reference: $0.01) |
+| [`ashby/board`](../models/ashby/board.md) | To confirm a board slug exists on Ashby and read the employer's name, teams and posting count before listing openings with jobs. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ashby%2Fboard#inspect) |
+| [`ashby/job`](../models/ashby/job.md) | When you have a posting id from jobs (items[].id) or a pasted jobs.ashbyhq.com posting or /application URL and need the description,… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ashby%2Fjob#inspect) |
+| [`ashby/jobs`](../models/ashby/jobs.md) | Start here with a board slug to enumerate openings. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ashby%2Fjobs#inspect) |
 
 ## Quick start
 

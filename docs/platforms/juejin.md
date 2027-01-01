@@ -2,12 +2,12 @@
 
 Call 4 Juejin endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`juejin/article-detail`](../models/juejin/article-detail.md) | Get full article content, metadata, and author information from Juejin using an article URL or ID. | $0.025001 per run in this example (actual price may vary) |
-| [`juejin/articles`](../models/juejin/articles.md) | List recommended articles from Juejin's main feed with rank, engagement metrics, and author details using cursor-based pagination. | $0.021584 per run in this example (actual price may vary) |
-| [`juejin/comments`](../models/juejin/comments.md) | List comments from a Juejin article by providing the article URL or article ID. | $0.025001 per run in this example (actual price may vary) |
-| [`juejin/search`](../models/juejin/search.md) | Search Juejin articles by keyword with rankings, engagement metrics, and tag metadata. Supports sorting by relevance, latest, or popular. | $0.024 per run in this example (actual price may vary) |
+| [`juejin/article-detail`](../models/juejin/article-detail.md) | Get full article content, metadata, and author information from Juejin using an article URL or ID. | [$0.025001 per run in this example (actual price may vary)](https://sandbaseai.github.io/cli/?model=juejin%2Farticle-detail#inspect) |
+| [`juejin/articles`](../models/juejin/articles.md) | List recommended articles from Juejin's main feed with rank, engagement metrics, and author details using cursor-based pagination. | [$0.021584 per run in this example (actual price may vary)](https://sandbaseai.github.io/cli/?model=juejin%2Farticles#inspect) |
+| [`juejin/comments`](../models/juejin/comments.md) | List comments from a Juejin article by providing the article URL or article ID. | [$0.025001 per run in this example (actual price may vary)](https://sandbaseai.github.io/cli/?model=juejin%2Fcomments#inspect) |
+| [`juejin/search`](../models/juejin/search.md) | Search Juejin articles by keyword with rankings, engagement metrics, and tag metadata. Supports sorting by relevance, latest, or popular. | [$0.024 per run in this example (actual price may vary)](https://sandbaseai.github.io/cli/?model=juejin%2Fsearch#inspect) |
 
 ## Quick start
 

@@ -2,11 +2,11 @@
 
 Call 3 Kenney endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`kenney-nl/get-asset`](../models/kenney-nl/get-asset.md) | Get details for a Kenney game asset pack using its slug or page URL. Retrieve metadata, preview images, license info, and direct zip… | variable (reference: $0.01) |
-| [`kenney-nl/latest-assets`](../models/kenney-nl/latest-assets.md) | One cheap request to see what is new; feed items carry the slug for get_asset. | variable (reference: $0.01) |
-| [`kenney-nl/search-assets`](../models/kenney-nl/search-assets.md) | Start here to find pack slugs for get_asset. | variable (reference: $0.01) |
+| [`kenney-nl/get-asset`](../models/kenney-nl/get-asset.md) | Get details for a Kenney game asset pack using its slug or page URL. Retrieve metadata, preview images, license info, and direct zip… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=kenney-nl%2Fget-asset#inspect) |
+| [`kenney-nl/latest-assets`](../models/kenney-nl/latest-assets.md) | One cheap request to see what is new; feed items carry the slug for get_asset. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=kenney-nl%2Flatest-assets#inspect) |
+| [`kenney-nl/search-assets`](../models/kenney-nl/search-assets.md) | Start here to find pack slugs for get_asset. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=kenney-nl%2Fsearch-assets#inspect) |
 
 ## Quick start
 

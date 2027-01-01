@@ -2,10 +2,10 @@
 
 Call 2 DLA Piper Data Protection endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`dlapiperdataprotection/get-country-law`](../models/dlapiperdataprotection/get-country-law.md) | Reading a jurisdiction's data protection statutes, regulators, transfer rules, breach notification, or enforcement framework. | variable (reference: $0.002) |
-| [`dlapiperdataprotection/list-countries`](../models/dlapiperdataprotection/list-countries.md) | Discovering country slugs and URLs before reading country data protection laws with get_country_law. | variable (reference: $0.002) |
+| [`dlapiperdataprotection/get-country-law`](../models/dlapiperdataprotection/get-country-law.md) | Reading a jurisdiction's data protection statutes, regulators, transfer rules, breach notification, or enforcement framework. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=dlapiperdataprotection%2Fget-country-law#inspect) |
+| [`dlapiperdataprotection/list-countries`](../models/dlapiperdataprotection/list-countries.md) | Discovering country slugs and URLs before reading country data protection laws with get_country_law. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=dlapiperdataprotection%2Flist-countries#inspect) |
 
 ## Quick start
 

@@ -2,12 +2,12 @@
 
 Call 4 Kraken endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`kraken/get-asset-pairs`](../models/kraken/get-asset-pairs.md) | Discovering tradable crypto pairs, minimum order sizes, tick sizes, leverage options, or fee schedules on Kraken. | variable (reference: $0.002) |
-| [`kraken/get-assets`](../models/kraken/get-assets.md) | Checking asset codes, display precision, collateral valuation, or margin rates on Kraken. | variable (reference: $0.002) |
-| [`kraken/get-ohlc`](../models/kraken/get-ohlc.md) | Retrieving historical price candles, VWAP, and volume bars for charting or backtesting. | variable (reference: $0.001) |
-| [`kraken/get-ticker`](../models/kraken/get-ticker.md) | Checking live spot prices, spreads, or 24-hour trading volume on Kraken. | variable (reference: $0.001) |
+| [`kraken/get-asset-pairs`](../models/kraken/get-asset-pairs.md) | Discovering tradable crypto pairs, minimum order sizes, tick sizes, leverage options, or fee schedules on Kraken. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=kraken%2Fget-asset-pairs#inspect) |
+| [`kraken/get-assets`](../models/kraken/get-assets.md) | Checking asset codes, display precision, collateral valuation, or margin rates on Kraken. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=kraken%2Fget-assets#inspect) |
+| [`kraken/get-ohlc`](../models/kraken/get-ohlc.md) | Retrieving historical price candles, VWAP, and volume bars for charting or backtesting. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=kraken%2Fget-ohlc#inspect) |
+| [`kraken/get-ticker`](../models/kraken/get-ticker.md) | Checking live spot prices, spreads, or 24-hour trading volume on Kraken. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=kraken%2Fget-ticker#inspect) |
 
 ## Quick start
 

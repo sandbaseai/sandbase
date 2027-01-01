@@ -2,10 +2,10 @@
 
 Call 2 Savings.com endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`savings/list-category-coupons`](../models/savings/list-category-coupons.md) | When the user asks for coupons in a product category rather than a store. | variable (reference: $0.01) |
-| [`savings/list-hot-coupons`](../models/savings/list-hot-coupons.md) | For trending or today's best coupon codes without a specific store. | variable (reference: $0.01) |
+| [`savings/list-category-coupons`](../models/savings/list-category-coupons.md) | When the user asks for coupons in a product category rather than a store. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=savings%2Flist-category-coupons#inspect) |
+| [`savings/list-hot-coupons`](../models/savings/list-hot-coupons.md) | For trending or today's best coupon codes without a specific store. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=savings%2Flist-hot-coupons#inspect) |
 
 ## Quick start
 

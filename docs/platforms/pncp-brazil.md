@@ -2,9 +2,9 @@
 
 Call 1 PNCP Brazil endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`pncp-gov-br/procurement-search`](../models/pncp-gov-br/procurement-search.md) | Search Brazilian tender, contract, and minute summaries from the PNCP portal using keyword queries, document type, state code, modality,… | variable (reference: $0.01) |
+| [`pncp-gov-br/procurement-search`](../models/pncp-gov-br/procurement-search.md) | Search Brazilian tender, contract, and minute summaries from the PNCP portal using keyword queries, document type, state code, modality,… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=pncp-gov-br%2Fprocurement-search#inspect) |
 
 ## Quick start
 

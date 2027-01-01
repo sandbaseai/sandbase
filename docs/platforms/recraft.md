@@ -2,11 +2,11 @@
 
 Call 3 Recraft models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`recraft/recraft/v4.1`](../models/recraft/recraft/v4.1.md) | Recraft V4.1 by Recraft - generate stunning images from text prompts with state-of-the-art AI. Supports multiple aspect ratios, styles,… | $0.035 per call |
-| [`recraft/recraft/v4.1/utility`](../models/recraft/recraft/v4.1/utility.md) | Recraft V4.1 Utility by Recraft - generate stunning images from text prompts with state-of-the-art AI. Supports multiple aspect ratios,… | $0.04 per run |
-| [`recraft/remove-background`](../models/recraft/remove-background.md) | Recraft Remove Background cuts the subject out of a raster or vector image and returns it on a transparent background. It accepts PNG,… | $0.01 per run |
+| [`recraft/recraft/v4.1`](../models/recraft/recraft/v4.1.md) | Recraft V4.1 by Recraft - generate stunning images from text prompts with state-of-the-art AI. Supports multiple aspect ratios, styles,… | [$0.035 per call](https://sandbaseai.github.io/cli/?model=recraft%2Frecraft%2Fv4.1#inspect) |
+| [`recraft/recraft/v4.1/utility`](../models/recraft/recraft/v4.1/utility.md) | Recraft V4.1 Utility by Recraft - generate stunning images from text prompts with state-of-the-art AI. Supports multiple aspect ratios,… | [$0.04 per run](https://sandbaseai.github.io/cli/?model=recraft%2Frecraft%2Fv4.1%2Futility#inspect) |
+| [`recraft/remove-background`](../models/recraft/remove-background.md) | Recraft Remove Background cuts the subject out of a raster or vector image and returns it on a transparent background. It accepts PNG,… | [$0.01 per run](https://sandbaseai.github.io/cli/?model=recraft%2Fremove-background#inspect) |
 
 ## Quick start
 

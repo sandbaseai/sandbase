@@ -2,11 +2,11 @@
 
 Call 3 21st.dev UI Component Registry endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`www-21st/get-component`](../models/www-21st/get-component.md) | Get metadata for a specific 21st.dev UI component by URL or slug. Retrieve author details, description, framework compatibility, and… | variable (reference: $0.001) |
-| [`www-21st/list-categories`](../models/www-21st/list-categories.md) | Use to discover valid category slugs for search_components. | variable (reference: $0.001) |
-| [`www-21st/search-components`](../models/www-21st/search-components.md) | Start here to discover 21st.dev UI components and obtain username/slug identifiers for get_component. | variable (reference: $0.002) |
+| [`www-21st/get-component`](../models/www-21st/get-component.md) | Get metadata for a specific 21st.dev UI component by URL or slug. Retrieve author details, description, framework compatibility, and… | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=www-21st%2Fget-component#inspect) |
+| [`www-21st/list-categories`](../models/www-21st/list-categories.md) | Use to discover valid category slugs for search_components. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=www-21st%2Flist-categories#inspect) |
+| [`www-21st/search-components`](../models/www-21st/search-components.md) | Start here to discover 21st.dev UI components and obtain username/slug identifiers for get_component. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=www-21st%2Fsearch-components#inspect) |
 
 ## Quick start
 

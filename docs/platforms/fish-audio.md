@@ -2,12 +2,12 @@
 
 Call 4 Fish Audio endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`fish-audio/get-pricing`](../models/fish-audio/get-pricing.md) | Retrieving Fish Audio Free, Plus, and Pro plan prices, billing options, descriptions, and user ratings. | variable (reference: $0.002) |
-| [`fish-audio/get-voice`](../models/fish-audio/get-voice.md) | Inspecting details and sample clips of a specific Fish Audio TTS voice model. | variable (reference: $0.001) |
-| [`fish-audio/search-docs`](../models/fish-audio/search-docs.md) | Finding Fish Audio API reference guides, SDK quickstarts, or streaming documentation URLs. | variable (reference: $0.002) |
-| [`fish-audio/search-voices`](../models/fish-audio/search-voices.md) | Finding AI text-to-speech voice models on Fish Audio by keyword, language code, tag, or popularity. | variable (reference: $0.002) |
+| [`fish-audio/get-pricing`](../models/fish-audio/get-pricing.md) | Retrieving Fish Audio Free, Plus, and Pro plan prices, billing options, descriptions, and user ratings. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=fish-audio%2Fget-pricing#inspect) |
+| [`fish-audio/get-voice`](../models/fish-audio/get-voice.md) | Inspecting details and sample clips of a specific Fish Audio TTS voice model. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=fish-audio%2Fget-voice#inspect) |
+| [`fish-audio/search-docs`](../models/fish-audio/search-docs.md) | Finding Fish Audio API reference guides, SDK quickstarts, or streaming documentation URLs. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=fish-audio%2Fsearch-docs#inspect) |
+| [`fish-audio/search-voices`](../models/fish-audio/search-voices.md) | Finding AI text-to-speech voice models on Fish Audio by keyword, language code, tag, or popularity. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=fish-audio%2Fsearch-voices#inspect) |
 
 ## Quick start
 

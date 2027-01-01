@@ -2,11 +2,11 @@
 
 Call 3 Kelley Blue Book endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`kbb/lease-deals`](../models/kbb/lease-deals.md) | Get Kelley Blue Book's current list of best lease deals near your ZIP code, with vehicle, monthly payment, down payment, term and expiry. | $0.01 per call |
-| [`kbb/obd-codes`](../models/kbb/obd-codes.md) | Retrieve OBD-II diagnostic trouble code descriptions from KBB. Currently supports powertrain (P) codes only. | $0.01 per call |
-| [`kbb/years`](../models/kbb/years.md) | Retrieve all available vehicle model years from Kelley Blue Book in one round trip. Returns an array of integer years in descending order,… | $0.01 per call |
+| [`kbb/lease-deals`](../models/kbb/lease-deals.md) | Get Kelley Blue Book's current list of best lease deals near your ZIP code, with vehicle, monthly payment, down payment, term and expiry. | [$0.01 per call](https://sandbaseai.github.io/cli/?model=kbb%2Flease-deals#inspect) |
+| [`kbb/obd-codes`](../models/kbb/obd-codes.md) | Retrieve OBD-II diagnostic trouble code descriptions from KBB. Currently supports powertrain (P) codes only. | [$0.01 per call](https://sandbaseai.github.io/cli/?model=kbb%2Fobd-codes#inspect) |
+| [`kbb/years`](../models/kbb/years.md) | Retrieve all available vehicle model years from Kelley Blue Book in one round trip. Returns an array of integer years in descending order,… | [$0.01 per call](https://sandbaseai.github.io/cli/?model=kbb%2Fyears#inspect) |
 
 ## Quick start
 

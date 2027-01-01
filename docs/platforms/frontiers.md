@@ -2,10 +2,10 @@
 
 Call 2 Frontiers endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`frontiersin/get-article`](../models/frontiersin/get-article.md) | To read a Frontiers paper's actual text (methods, cohort design, results, evaluation), quote it, or cite it formally, given any… | variable (reference: $0.01) |
-| [`frontiersin/get-research-topic`](../models/frontiersin/get-research-topic.md) | To see what a Frontiers Research Topic covers and which articles it contains, given a /research-topics/{id}/... | variable (reference: $0.01) |
+| [`frontiersin/get-article`](../models/frontiersin/get-article.md) | To read a Frontiers paper's actual text (methods, cohort design, results, evaluation), quote it, or cite it formally, given any… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=frontiersin%2Fget-article#inspect) |
+| [`frontiersin/get-research-topic`](../models/frontiersin/get-research-topic.md) | To see what a Frontiers Research Topic covers and which articles it contains, given a /research-topics/{id}/... | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=frontiersin%2Fget-research-topic#inspect) |
 
 ## Quick start
 

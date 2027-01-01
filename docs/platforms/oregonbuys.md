@@ -2,11 +2,11 @@
 
 Call 3 OregonBuys endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`oregonbuys/get-bid`](../models/oregonbuys/get-bid.md) | After search_bids or list_open_bids, to read a solicitation in full or to get its attachment download URLs. | variable (reference: $0.01) |
-| [`oregonbuys/list-open-bids`](../models/oregonbuys/list-open-bids.md) | Enumerate everything currently open for responses without choosing a filter; follow `next_cursor` for later pages and pass a row's… | variable (reference: $0.01) |
-| [`oregonbuys/search-bids`](../models/oregonbuys/search-bids.md) | Find solicitations by keyword (description, item description, bid number, alternate id), organization, buyer, type code, status, category… | variable (reference: $0.01) |
+| [`oregonbuys/get-bid`](../models/oregonbuys/get-bid.md) | After search_bids or list_open_bids, to read a solicitation in full or to get its attachment download URLs. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=oregonbuys%2Fget-bid#inspect) |
+| [`oregonbuys/list-open-bids`](../models/oregonbuys/list-open-bids.md) | Enumerate everything currently open for responses without choosing a filter; follow `next_cursor` for later pages and pass a row's… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=oregonbuys%2Flist-open-bids#inspect) |
+| [`oregonbuys/search-bids`](../models/oregonbuys/search-bids.md) | Find solicitations by keyword (description, item description, bid number, alternate id), organization, buyer, type code, status, category… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=oregonbuys%2Fsearch-bids#inspect) |
 
 ## Quick start
 

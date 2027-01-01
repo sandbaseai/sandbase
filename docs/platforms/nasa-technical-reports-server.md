@@ -2,11 +2,11 @@
 
 Call 3 NASA Technical Reports Server endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`ntrs-nasa/get-report`](../models/ntrs-nasa/get-report.md) | Citing a NASA report, getting its PDF link, or checking whether its full text is public before get_report_text. | variable (reference: $0.01) |
-| [`ntrs-nasa/get-report-text`](../models/ntrs-nasa/get-report-text.md) | Reading or quoting the content of a NASA technical report found with search_reports, such as specifications, equations or design figures,… | variable (reference: $0.01) |
-| [`ntrs-nasa/search-reports`](../models/ntrs-nasa/search-reports.md) | Finding NASA engineering and science reports, technical memoranda, contractor reports or conference papers on a topic, by an author or… | variable (reference: $0.01) |
+| [`ntrs-nasa/get-report`](../models/ntrs-nasa/get-report.md) | Citing a NASA report, getting its PDF link, or checking whether its full text is public before get_report_text. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ntrs-nasa%2Fget-report#inspect) |
+| [`ntrs-nasa/get-report-text`](../models/ntrs-nasa/get-report-text.md) | Reading or quoting the content of a NASA technical report found with search_reports, such as specifications, equations or design figures,… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ntrs-nasa%2Fget-report-text#inspect) |
+| [`ntrs-nasa/search-reports`](../models/ntrs-nasa/search-reports.md) | Finding NASA engineering and science reports, technical memoranda, contractor reports or conference papers on a topic, by an author or… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ntrs-nasa%2Fsearch-reports#inspect) |
 
 ## Quick start
 

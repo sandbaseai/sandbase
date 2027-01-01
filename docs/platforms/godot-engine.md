@@ -2,13 +2,13 @@
 
 Call 5 Godot Engine endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`godotengine/get-asset`](../models/godotengine/get-asset.md) | To inspect a specific Godot Asset Library addon or tool by ID. | variable (reference: $0.001) |
-| [`godotengine/get-class-doc`](../models/godotengine/get-class-doc.md) | To read API reference documentation for a Godot class such as Node, Node2D, CharacterBody2D, or RigidBody3D. | variable (reference: $0.001) |
-| [`godotengine/list-news`](../models/godotengine/list-news.md) | To read the latest Godot Engine official news and announcements. | variable (reference: $0.002) |
-| [`godotengine/list-releases`](../models/godotengine/list-releases.md) | To check latest stable, RC, beta, or historical Godot Engine release versions. | variable (reference: $0.002) |
-| [`godotengine/search-assets`](../models/godotengine/search-assets.md) | To find community and official Godot plugins, shaders, scripts, and tools. | variable (reference: $0.002) |
+| [`godotengine/get-asset`](../models/godotengine/get-asset.md) | To inspect a specific Godot Asset Library addon or tool by ID. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=godotengine%2Fget-asset#inspect) |
+| [`godotengine/get-class-doc`](../models/godotengine/get-class-doc.md) | To read API reference documentation for a Godot class such as Node, Node2D, CharacterBody2D, or RigidBody3D. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=godotengine%2Fget-class-doc#inspect) |
+| [`godotengine/list-news`](../models/godotengine/list-news.md) | To read the latest Godot Engine official news and announcements. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=godotengine%2Flist-news#inspect) |
+| [`godotengine/list-releases`](../models/godotengine/list-releases.md) | To check latest stable, RC, beta, or historical Godot Engine release versions. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=godotengine%2Flist-releases#inspect) |
+| [`godotengine/search-assets`](../models/godotengine/search-assets.md) | To find community and official Godot plugins, shaders, scripts, and tools. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=godotengine%2Fsearch-assets#inspect) |
 
 ## Quick start
 

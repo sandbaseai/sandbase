@@ -2,12 +2,12 @@
 
 Call 4 Texas Instruments endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`ti-com/datasheet`](../models/ti-com/datasheet.md) | Absolute maximum ratings, electrical characteristics, pin functions, recommended operating conditions or any other datasheet section of a… | variable (reference: $0.01) |
-| [`ti-com/part-details`](../models/ti-com/part-details.md) | Price, stock availability, packaging or compliance data for one specific orderable part number. | variable (reference: $0.01) |
-| [`ti-com/product`](../models/ti-com/product.md) | Specs, lifecycle status, datasheet link, document list or pricing of a TI device when you know its part number or have a ti.com/product URL. | variable (reference: $0.01) |
-| [`ti-com/search`](../models/ti-com/search.md) | Find TI parts for a function or spec ("buck converter 5V 3A", "I2C level shifter"), resolve a partial part number, or find app notes and… | variable (reference: $0.01) |
+| [`ti-com/datasheet`](../models/ti-com/datasheet.md) | Absolute maximum ratings, electrical characteristics, pin functions, recommended operating conditions or any other datasheet section of a… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ti-com%2Fdatasheet#inspect) |
+| [`ti-com/part-details`](../models/ti-com/part-details.md) | Price, stock availability, packaging or compliance data for one specific orderable part number. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ti-com%2Fpart-details#inspect) |
+| [`ti-com/product`](../models/ti-com/product.md) | Specs, lifecycle status, datasheet link, document list or pricing of a TI device when you know its part number or have a ti.com/product URL. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ti-com%2Fproduct#inspect) |
+| [`ti-com/search`](../models/ti-com/search.md) | Find TI parts for a function or spec ("buck converter 5V 3A", "I2C level shifter"), resolve a partial part number, or find app notes and… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ti-com%2Fsearch#inspect) |
 
 ## Quick start
 

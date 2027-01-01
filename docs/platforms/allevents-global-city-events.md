@@ -2,10 +2,10 @@
 
 Call 2 AllEvents Global City Events endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`allevents-in/get-event`](../models/allevents-in/get-event.md) | Fetching complete metadata, venue location, description, and ticket details for an AllEvents event URL returned by list_city_events. | variable (reference: $0.002) |
-| [`allevents-in/list-city-events`](../models/allevents-in/list-city-events.md) | Discovering upcoming concerts, conferences, workshops, festivals, and local events in any city listed on AllEvents. | variable (reference: $0.002) |
+| [`allevents-in/get-event`](../models/allevents-in/get-event.md) | Fetching complete metadata, venue location, description, and ticket details for an AllEvents event URL returned by list_city_events. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=allevents-in%2Fget-event#inspect) |
+| [`allevents-in/list-city-events`](../models/allevents-in/list-city-events.md) | Discovering upcoming concerts, conferences, workshops, festivals, and local events in any city listed on AllEvents. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=allevents-in%2Flist-city-events#inspect) |
 
 ## Quick start
 

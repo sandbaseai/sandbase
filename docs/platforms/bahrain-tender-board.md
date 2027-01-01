@@ -2,14 +2,14 @@
 
 Call 6 Bahrain Tender Board endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`tenderboard-gov-bh/get-opened-bids`](../models/tenderboard-gov-bh/get-opened-bids.md) | After search_opened_bids. | variable (reference: $0.01) |
-| [`tenderboard-gov-bh/get-tender`](../models/tenderboard-gov-bh/get-tender.md) | When you have a Tender Board number from search_tenders or search_opened_bids (or a pasted /TenderDetails/?id= URL). | variable (reference: $0.01) |
-| [`tenderboard-gov-bh/list-award-reports`](../models/tenderboard-gov-bh/list-award-reports.md) | To locate the award report covering a tender's award month (for T78717(20) that is the April 2025 report). | variable (reference: $0.01) |
-| [`tenderboard-gov-bh/list-purchasing-authorities`](../models/tenderboard-gov-bh/list-purchasing-authorities.md) | To get the exact 'ministry' string for search_tenders and search_opened_bids. | variable (reference: $0.01) |
-| [`tenderboard-gov-bh/search-opened-bids`](../models/tenderboard-gov-bh/search-opened-bids.md) | To find who bid on a tender and at what price: search here, then call get_opened_bids with the row's tender_id (New-era rows). | variable (reference: $0.01) |
-| [`tenderboard-gov-bh/search-tenders`](../models/tenderboard-gov-bh/search-tenders.md) | Start here to find a tender by keyword or purchasing authority; archived covers tenders whose closing date has passed. | variable (reference: $0.01) |
+| [`tenderboard-gov-bh/get-opened-bids`](../models/tenderboard-gov-bh/get-opened-bids.md) | After search_opened_bids. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=tenderboard-gov-bh%2Fget-opened-bids#inspect) |
+| [`tenderboard-gov-bh/get-tender`](../models/tenderboard-gov-bh/get-tender.md) | When you have a Tender Board number from search_tenders or search_opened_bids (or a pasted /TenderDetails/?id= URL). | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=tenderboard-gov-bh%2Fget-tender#inspect) |
+| [`tenderboard-gov-bh/list-award-reports`](../models/tenderboard-gov-bh/list-award-reports.md) | To locate the award report covering a tender's award month (for T78717(20) that is the April 2025 report). | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=tenderboard-gov-bh%2Flist-award-reports#inspect) |
+| [`tenderboard-gov-bh/list-purchasing-authorities`](../models/tenderboard-gov-bh/list-purchasing-authorities.md) | To get the exact 'ministry' string for search_tenders and search_opened_bids. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=tenderboard-gov-bh%2Flist-purchasing-authorities#inspect) |
+| [`tenderboard-gov-bh/search-opened-bids`](../models/tenderboard-gov-bh/search-opened-bids.md) | To find who bid on a tender and at what price: search here, then call get_opened_bids with the row's tender_id (New-era rows). | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=tenderboard-gov-bh%2Fsearch-opened-bids#inspect) |
+| [`tenderboard-gov-bh/search-tenders`](../models/tenderboard-gov-bh/search-tenders.md) | Start here to find a tender by keyword or purchasing authority; archived covers tenders whose closing date has passed. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=tenderboard-gov-bh%2Fsearch-tenders#inspect) |
 
 ## Quick start
 

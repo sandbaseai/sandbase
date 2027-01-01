@@ -2,11 +2,11 @@
 
 Call 3 DergiPark endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`dergipark-org-tr/get-record`](../models/dergipark-org-tr/get-record.md) | Fetching title, multilingual abstracts, authors, DOI, and journal source for a specific DergiPark article. | variable (reference: $0.002) |
-| [`dergipark-org-tr/list-records`](../models/dergipark-org-tr/list-records.md) | Listing Turkish academic journal articles by date range or journal set with OAI-PMH resumptionToken pagination. | variable (reference: $0.002) |
-| [`dergipark-org-tr/list-sets`](../models/dergipark-org-tr/list-sets.md) | Discovering DergiPark journal setSpec codes (such as mulkiye, adyumbd) to filter list_records. | variable (reference: $0.001) |
+| [`dergipark-org-tr/get-record`](../models/dergipark-org-tr/get-record.md) | Fetching title, multilingual abstracts, authors, DOI, and journal source for a specific DergiPark article. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=dergipark-org-tr%2Fget-record#inspect) |
+| [`dergipark-org-tr/list-records`](../models/dergipark-org-tr/list-records.md) | Listing Turkish academic journal articles by date range or journal set with OAI-PMH resumptionToken pagination. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=dergipark-org-tr%2Flist-records#inspect) |
+| [`dergipark-org-tr/list-sets`](../models/dergipark-org-tr/list-sets.md) | Discovering DergiPark journal setSpec codes (such as mulkiye, adyumbd) to filter list_records. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=dergipark-org-tr%2Flist-sets#inspect) |
 
 ## Quick start
 

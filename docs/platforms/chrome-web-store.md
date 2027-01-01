@@ -2,9 +2,9 @@
 
 Call 1 Chrome Web Store endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`chrome-web-store/search`](../models/chrome-web-store/search.md) | Search extensions and themes on the Chrome Web Store using keywords and filter parameters. Returns item metadata including ratings, user… | $0.01 per call |
+| [`chrome-web-store/search`](../models/chrome-web-store/search.md) | Search extensions and themes on the Chrome Web Store using keywords and filter parameters. Returns item metadata including ratings, user… | [$0.01 per call](https://sandbaseai.github.io/cli/?model=chrome-web-store%2Fsearch#inspect) |
 
 ## Quick start
 

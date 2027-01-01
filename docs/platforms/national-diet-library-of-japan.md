@@ -2,9 +2,9 @@
 
 Call 1 National Diet Library of Japan endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`ndl-go-jp/lookup-isbn`](../models/ndl-go-jp/lookup-isbn.md) | Retrieving authoritative Japanese bibliographic metadata (title, katakana reading, authors, publisher, NDL Bib ID, JPNO, subjects, and… | variable (reference: $0.001) |
+| [`ndl-go-jp/lookup-isbn`](../models/ndl-go-jp/lookup-isbn.md) | Retrieving authoritative Japanese bibliographic metadata (title, katakana reading, authors, publisher, NDL Bib ID, JPNO, subjects, and… | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=ndl-go-jp%2Flookup-isbn#inspect) |
 
 ## Quick start
 

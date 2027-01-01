@@ -2,9 +2,9 @@
 
 Call 1 Azerty.nl storefront endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`azerty-nl/search`](../models/azerty-nl/search.md) | Find IT hardware and electronics on Azerty using a search query and page number. Get product listings with matching titles, brands, and… | variable (reference: $0.01) |
+| [`azerty-nl/search`](../models/azerty-nl/search.md) | Find IT hardware and electronics on Azerty using a search query and page number. Get product listings with matching titles, brands, and… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=azerty-nl%2Fsearch#inspect) |
 
 ## Quick start
 

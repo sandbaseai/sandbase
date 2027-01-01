@@ -2,11 +2,11 @@
 
 Call 3 Booking endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`booking/prices`](../models/booking/prices.md) | Get room rates, availability, and stay conditions for a specific Booking property across a window of calendar dates. | $0.002084 per run in this example (actual price may vary) |
-| [`booking/profile`](../models/booking/profile.md) | Look up profile information, facilities, guest ratings, and location data for a single accommodation using its property URL. | $0.002084 per run in this example (actual price may vary) |
-| [`booking/reviews`](../models/booking/reviews.md) | List guest reviews, scores, and stay details for a specific Booking.com property using its hotel page URL. | $0.002084–$0.01042 per run in these examples (actual price may fall outside this range) |
+| [`booking/prices`](../models/booking/prices.md) | Get room rates, availability, and stay conditions for a specific Booking property across a window of calendar dates. | [$0.002084 per run in this example (actual price may vary)](https://sandbaseai.github.io/cli/?model=booking%2Fprices#inspect) |
+| [`booking/profile`](../models/booking/profile.md) | Look up profile information, facilities, guest ratings, and location data for a single accommodation using its property URL. | [$0.002084 per run in this example (actual price may vary)](https://sandbaseai.github.io/cli/?model=booking%2Fprofile#inspect) |
+| [`booking/reviews`](../models/booking/reviews.md) | List guest reviews, scores, and stay details for a specific Booking.com property using its hotel page URL. | [$0.002084–$0.01042 per run in these examples (actual price may fall outside this range)](https://sandbaseai.github.io/cli/?model=booking%2Freviews#inspect) |
 
 ## Quick start
 

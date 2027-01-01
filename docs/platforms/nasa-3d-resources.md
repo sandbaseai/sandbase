@@ -2,10 +2,10 @@
 
 Call 2 NASA 3D Resources endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`science-nasa/get-model`](../models/science-nasa/get-model.md) | Getting the download URLs and credit line of a NASA model, printable or texture found with search_models or pasted as a… | variable (reference: $0.01) |
-| [`science-nasa/search-models`](../models/science-nasa/search-models.md) | Search NASA's 3D catalog by keyword, format, and category. Return model metadata, summaries, available file formats, thumbnail URLs, and… | variable (reference: $0.01) |
+| [`science-nasa/get-model`](../models/science-nasa/get-model.md) | Getting the download URLs and credit line of a NASA model, printable or texture found with search_models or pasted as a… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=science-nasa%2Fget-model#inspect) |
+| [`science-nasa/search-models`](../models/science-nasa/search-models.md) | Search NASA's 3D catalog by keyword, format, and category. Return model metadata, summaries, available file formats, thumbnail URLs, and… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=science-nasa%2Fsearch-models#inspect) |
 
 ## Quick start
 

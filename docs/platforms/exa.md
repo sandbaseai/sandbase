@@ -2,11 +2,11 @@
 
 Call 3 Exa endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`exa/answer`](../models/exa/answer.md) | Returns direct answers and cited web sources for a given query. Supports custom retrieval modes, optional full page text, and structured… | $0.0075 per call |
-| [`exa/contents`](../models/exa/contents.md) | Extract clean page contents for a list of URLs: full text, highlights, AI summaries and metadata, from cache or with a live crawl. | $0.0045 per call |
-| [`exa/search`](../models/exa/search.md) | Neural web search for AI apps and agents. Ask in natural language and get the most relevant pages, with optional highlights, summaries or… | $0.0105 per call |
+| [`exa/answer`](../models/exa/answer.md) | Returns direct answers and cited web sources for a given query. Supports custom retrieval modes, optional full page text, and structured… | [$0.0075 per call](https://sandbaseai.github.io/cli/?model=exa%2Fanswer#inspect) |
+| [`exa/contents`](../models/exa/contents.md) | Extract clean page contents for a list of URLs: full text, highlights, AI summaries and metadata, from cache or with a live crawl. | [$0.0045 per call](https://sandbaseai.github.io/cli/?model=exa%2Fcontents#inspect) |
+| [`exa/search`](../models/exa/search.md) | Neural web search for AI apps and agents. Ask in natural language and get the most relevant pages, with optional highlights, summaries or… | [$0.0105 per call](https://sandbaseai.github.io/cli/?model=exa%2Fsearch#inspect) |
 
 ## Quick start
 

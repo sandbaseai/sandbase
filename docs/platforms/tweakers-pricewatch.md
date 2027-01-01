@@ -2,10 +2,10 @@
 
 Call 2 Tweakers Pricewatch endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`tweakers/product`](../models/tweakers/product.md) | Comparing Dutch shop prices, shipping costs and delivery times for one product found with search or pasted as a tweakers.net/pricewatch URL. | variable (reference: $0.01) |
-| [`tweakers/search`](../models/tweakers/search.md) | Finding products sold in the Netherlands and their lowest prices by keyword, then narrowing: call once, pick a category from `categories`… | variable (reference: $0.01) |
+| [`tweakers/product`](../models/tweakers/product.md) | Comparing Dutch shop prices, shipping costs and delivery times for one product found with search or pasted as a tweakers.net/pricewatch URL. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=tweakers%2Fproduct#inspect) |
+| [`tweakers/search`](../models/tweakers/search.md) | Finding products sold in the Netherlands and their lowest prices by keyword, then narrowing: call once, pick a category from `categories`… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=tweakers%2Fsearch#inspect) |
 
 ## Quick start
 

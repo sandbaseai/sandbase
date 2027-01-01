@@ -2,12 +2,12 @@
 
 Call 4 OSHA endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`osha/accidents`](../models/osha/accidents.md) | Fatality and injury history behind an inspection, typically an Accident or Fatality/catastrophe type. | variable (reference: $0.01) |
-| [`osha/citations`](../models/osha/citations.md) | Penalty and violation history for an activity number from establishment_search or inspection. | variable (reference: $0.01) |
-| [`osha/establishment-search`](../models/osha/establishment-search.md) | Safety record of a plant, company or supplier: list its OSHA inspections in each state it operates in, then read citations and penalties… | variable (reference: $0.01) |
-| [`osha/inspection`](../models/osha/inspection.md) | A known activity number or IMIS link; then citations for item-level detail and accidents for linked investigations. | variable (reference: $0.01) |
+| [`osha/accidents`](../models/osha/accidents.md) | Fatality and injury history behind an inspection, typically an Accident or Fatality/catastrophe type. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=osha%2Faccidents#inspect) |
+| [`osha/citations`](../models/osha/citations.md) | Penalty and violation history for an activity number from establishment_search or inspection. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=osha%2Fcitations#inspect) |
+| [`osha/establishment-search`](../models/osha/establishment-search.md) | Safety record of a plant, company or supplier: list its OSHA inspections in each state it operates in, then read citations and penalties… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=osha%2Festablishment-search#inspect) |
+| [`osha/inspection`](../models/osha/inspection.md) | A known activity number or IMIS link; then citations for item-level detail and accidents for linked investigations. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=osha%2Finspection#inspect) |
 
 ## Quick start
 

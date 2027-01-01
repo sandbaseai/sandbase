@@ -2,11 +2,11 @@
 
 Call 3 Upwork endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`upwork/freelancers`](../models/upwork/freelancers.md) | Search Upwork freelancer profiles by keyword, continent, and rating status. Returns profile summaries, hourly rates, skills, earnings, and… | $0.002084–$0.04168 per run in these examples (actual price may fall outside this range) |
-| [`upwork/job-detail`](../models/upwork/job-detail.md) | Get detailed information about a single public Upwork job posting using its URL or job ID. | $0.001188 per run in this example (actual price may vary) |
-| [`upwork/jobs`](../models/upwork/jobs.md) | Search Upwork job postings by keyword, with up to 25 fresh listings per request. | variable (reference: $0.007) |
+| [`upwork/freelancers`](../models/upwork/freelancers.md) | Search Upwork freelancer profiles by keyword, continent, and rating status. Returns profile summaries, hourly rates, skills, earnings, and… | [$0.002084–$0.04168 per run in these examples (actual price may fall outside this range)](https://sandbaseai.github.io/cli/?model=upwork%2Ffreelancers#inspect) |
+| [`upwork/job-detail`](../models/upwork/job-detail.md) | Get detailed information about a single public Upwork job posting using its URL or job ID. | [$0.001188 per run in this example (actual price may vary)](https://sandbaseai.github.io/cli/?model=upwork%2Fjob-detail#inspect) |
+| [`upwork/jobs`](../models/upwork/jobs.md) | Search Upwork job postings by keyword, with up to 25 fresh listings per request. | [variable (reference: $0.007)](https://sandbaseai.github.io/cli/?model=upwork%2Fjobs#inspect) |
 
 ## Quick start
 

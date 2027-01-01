@@ -2,11 +2,11 @@
 
 Call 3 Comeet endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`comeet/company`](../models/comeet/company.md) | To confirm a Comeet board exists and inspect company metadata, open role count, and department/location facets before listing jobs. | variable (reference: $0.01) |
-| [`comeet/job`](../models/comeet/job.md) | To read the complete description, requirements, and structured metadata of one Comeet job posting by company + company_uid + position_uid… | variable (reference: $0.01) |
-| [`comeet/jobs`](../models/comeet/jobs.md) | To browse or search open jobs on a Comeet career board by keyword, department, location, country, remote status, or employment type. | variable (reference: $0.01) |
+| [`comeet/company`](../models/comeet/company.md) | To confirm a Comeet board exists and inspect company metadata, open role count, and department/location facets before listing jobs. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=comeet%2Fcompany#inspect) |
+| [`comeet/job`](../models/comeet/job.md) | To read the complete description, requirements, and structured metadata of one Comeet job posting by company + company_uid + position_uid… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=comeet%2Fjob#inspect) |
+| [`comeet/jobs`](../models/comeet/jobs.md) | To browse or search open jobs on a Comeet career board by keyword, department, location, country, remote status, or employment type. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=comeet%2Fjobs#inspect) |
 
 ## Quick start
 

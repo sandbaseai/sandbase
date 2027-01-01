@@ -2,10 +2,10 @@
 
 Call 2 EU Clinical Trials endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`euclinicaltrials-eu/search`](../models/euclinicaltrials-eu/search.md) | Find EU trials on a condition or medicine, from a sponsor, in an EU/EEA country, with a status or decided in a period, before calling… | variable (reference: $0.01) |
-| [`euclinicaltrials-eu/study`](../models/euclinicaltrials-eu/study.md) | You have an EU CT number (from search or a pasted euclinicaltrials.eu link) or a trial's NCT, EudraCT, ISRCTN or WHO UTN number and need… | variable (reference: $0.01) |
+| [`euclinicaltrials-eu/search`](../models/euclinicaltrials-eu/search.md) | Find EU trials on a condition or medicine, from a sponsor, in an EU/EEA country, with a status or decided in a period, before calling… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=euclinicaltrials-eu%2Fsearch#inspect) |
+| [`euclinicaltrials-eu/study`](../models/euclinicaltrials-eu/study.md) | You have an EU CT number (from search or a pasted euclinicaltrials.eu link) or a trial's NCT, EudraCT, ISRCTN or WHO UTN number and need… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=euclinicaltrials-eu%2Fstudy#inspect) |
 
 ## Quick start
 

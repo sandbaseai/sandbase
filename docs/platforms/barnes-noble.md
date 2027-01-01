@@ -2,9 +2,9 @@
 
 Call 1 Barnes & Noble endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`barnes-and-noble/search`](../models/barnes-and-noble/search.md) | Search Barnes & Noble for books, eBooks, media, and toys using keywords, titles, authors, or ISBNs. Returns item details including… | $0.01 per call |
+| [`barnes-and-noble/search`](../models/barnes-and-noble/search.md) | Search Barnes & Noble for books, eBooks, media, and toys using keywords, titles, authors, or ISBNs. Returns item details including… | [$0.01 per call](https://sandbaseai.github.io/cli/?model=barnes-and-noble%2Fsearch#inspect) |
 
 ## Quick start
 

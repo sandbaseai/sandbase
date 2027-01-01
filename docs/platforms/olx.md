@@ -2,9 +2,9 @@
 
 Call 1 OLX endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`olx/product-detail`](../models/olx/product-detail.md) | Retrieve product attributes and availability status for a specific OLX Brazil classified listing using its page URL. | $0.001791 per run in this example (actual price may vary) |
+| [`olx/product-detail`](../models/olx/product-detail.md) | Retrieve product attributes and availability status for a specific OLX Brazil classified listing using its page URL. | [$0.001791 per run in this example (actual price may vary)](https://sandbaseai.github.io/cli/?model=olx%2Fproduct-detail#inspect) |
 
 ## Quick start
 

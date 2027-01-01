@@ -2,12 +2,12 @@
 
 Call 4 Europe PMC endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`europepmc/annotations`](../models/europepmc/annotations.md) | Get text-mined biomedical annotations and relationships from Europe PMC research articles by article ID or URL, filtered by section and… | variable (reference: $0.01) |
-| [`europepmc/full-text`](../models/europepmc/full-text.md) | Read an article's methods, results or data-availability statement when `search` or `get` shows `full_text: available`. | variable (reference: $0.01) |
-| [`europepmc/get`](../models/europepmc/get.md) | Read one paper's abstract and metadata, check whether it was retracted or has a published version, or find which grants funded it. | variable (reference: $0.01) |
-| [`europepmc/search`](../models/europepmc/search.md) | Start here to find papers or preprints on a topic, method, gene, dataset or grant, then call `get` for the abstract and full record,… | variable (reference: $0.01) |
+| [`europepmc/annotations`](../models/europepmc/annotations.md) | Get text-mined biomedical annotations and relationships from Europe PMC research articles by article ID or URL, filtered by section and… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=europepmc%2Fannotations#inspect) |
+| [`europepmc/full-text`](../models/europepmc/full-text.md) | Read an article's methods, results or data-availability statement when `search` or `get` shows `full_text: available`. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=europepmc%2Ffull-text#inspect) |
+| [`europepmc/get`](../models/europepmc/get.md) | Read one paper's abstract and metadata, check whether it was retracted or has a published version, or find which grants funded it. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=europepmc%2Fget#inspect) |
+| [`europepmc/search`](../models/europepmc/search.md) | Start here to find papers or preprints on a topic, method, gene, dataset or grant, then call `get` for the abstract and full record,… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=europepmc%2Fsearch#inspect) |
 
 ## Quick start
 

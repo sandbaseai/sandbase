@@ -2,12 +2,12 @@
 
 Call 4 DealSea endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`dealsea/get-deal`](../models/dealsea/get-deal.md) | After a listing, or when the user pastes a dealsea.com/view-deal/ URL. | variable (reference: $0.01) |
-| [`dealsea/list-category-deals`](../models/dealsea/list-category-deals.md) | For deals in a product area (electronics, laptops, TVs, shoes, kitchen ...). | variable (reference: $0.01) |
-| [`dealsea/list-deals`](../models/dealsea/list-deals.md) | Start here for today's deals. | variable (reference: $0.01) |
-| [`dealsea/search-deals`](../models/dealsea/search-deals.md) | When the user names a product, brand or kind of item. | variable (reference: $0.01) |
+| [`dealsea/get-deal`](../models/dealsea/get-deal.md) | After a listing, or when the user pastes a dealsea.com/view-deal/ URL. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=dealsea%2Fget-deal#inspect) |
+| [`dealsea/list-category-deals`](../models/dealsea/list-category-deals.md) | For deals in a product area (electronics, laptops, TVs, shoes, kitchen ...). | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=dealsea%2Flist-category-deals#inspect) |
+| [`dealsea/list-deals`](../models/dealsea/list-deals.md) | Start here for today's deals. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=dealsea%2Flist-deals#inspect) |
+| [`dealsea/search-deals`](../models/dealsea/search-deals.md) | When the user names a product, brand or kind of item. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=dealsea%2Fsearch-deals#inspect) |
 
 ## Quick start
 

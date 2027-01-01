@@ -2,12 +2,12 @@
 
 Call 4 TJBA endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`tjba-jus-br/get-decision`](../models/tjba-jus-br/get-decision.md) | Reading the complete text of a specific Bahia State Court of Justice ruling once you have its CNJ case number. | variable (reference: $0.002) |
-| [`tjba-jus-br/list-filters`](../models/tjba-jus-br/list-filters.md) | Looking up chamber_ids, class_ids, or rapporteur_ids before filtering TJBA jurisprudence searches. | variable (reference: $0.001) |
-| [`tjba-jus-br/list-news`](../models/tjba-jus-br/list-news.md) | Monitoring recent Bahia State Court of Justice news, rulings highlights, and institutional press releases. | variable (reference: $0.002) |
-| [`tjba-jus-br/search-decisions`](../models/tjba-jus-br/search-decisions.md) | Finding Bahia State Court of Justice precedents, rulings, and case numbers before reading full decision text with get_decision. | variable (reference: $0.002) |
+| [`tjba-jus-br/get-decision`](../models/tjba-jus-br/get-decision.md) | Reading the complete text of a specific Bahia State Court of Justice ruling once you have its CNJ case number. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=tjba-jus-br%2Fget-decision#inspect) |
+| [`tjba-jus-br/list-filters`](../models/tjba-jus-br/list-filters.md) | Looking up chamber_ids, class_ids, or rapporteur_ids before filtering TJBA jurisprudence searches. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=tjba-jus-br%2Flist-filters#inspect) |
+| [`tjba-jus-br/list-news`](../models/tjba-jus-br/list-news.md) | Monitoring recent Bahia State Court of Justice news, rulings highlights, and institutional press releases. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=tjba-jus-br%2Flist-news#inspect) |
+| [`tjba-jus-br/search-decisions`](../models/tjba-jus-br/search-decisions.md) | Finding Bahia State Court of Justice precedents, rulings, and case numbers before reading full decision text with get_decision. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=tjba-jus-br%2Fsearch-decisions#inspect) |
 
 ## Quick start
 

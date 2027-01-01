@@ -2,10 +2,10 @@
 
 Call 2 ClinVar endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`clinvar-ncbi-nlm-nih/get`](../models/clinvar-ncbi-nlm-nih/get.md) | When you have one variant (accession, ClinVar URL, rsID or HGVS) and need its clinical classification with the evidence behind it: who… | variable (reference: $0.01) |
-| [`clinvar-ncbi-nlm-nih/search`](../models/clinvar-ncbi-nlm-nih/search.md) | To find ClinVar variants and how they are classified: the pathogenic variants in a gene, those reviewed by an expert panel, ClinVar's… | variable (reference: $0.01) |
+| [`clinvar-ncbi-nlm-nih/get`](../models/clinvar-ncbi-nlm-nih/get.md) | When you have one variant (accession, ClinVar URL, rsID or HGVS) and need its clinical classification with the evidence behind it: who… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=clinvar-ncbi-nlm-nih%2Fget#inspect) |
+| [`clinvar-ncbi-nlm-nih/search`](../models/clinvar-ncbi-nlm-nih/search.md) | To find ClinVar variants and how they are classified: the pathogenic variants in a gene, those reviewed by an expert panel, ClinVar's… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=clinvar-ncbi-nlm-nih%2Fsearch#inspect) |
 
 ## Quick start
 

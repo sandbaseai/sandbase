@@ -2,9 +2,9 @@
 
 Call 1 LoopNet endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`loopnet/broker-profile`](../models/loopnet/broker-profile.md) | Get broker profile and contact information including phone numbers, company name, and professional designations. The profile_url can be a… | $0.03 per call |
+| [`loopnet/broker-profile`](../models/loopnet/broker-profile.md) | Get broker profile and contact information including phone numbers, company name, and professional designations. The profile_url can be a… | [$0.03 per call](https://sandbaseai.github.io/cli/?model=loopnet%2Fbroker-profile#inspect) |
 
 ## Quick start
 

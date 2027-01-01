@@ -2,11 +2,11 @@
 
 Call 3 CBS Sports endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`cbssports/projections`](../models/cbssports/projections.md) | This week's or next week's projected points and stat lines for a football position, rest-of-season projections, or NBA fantasy basketball… | variable (reference: $0.01) |
-| [`cbssports/rankings`](../models/cbssports/rankings.md) | Start/sit rankings for a football position this week, football draft rankings, or NBA fantasy basketball roto rankings by position. | variable (reference: $0.01) |
-| [`cbssports/stats`](../models/cbssports/stats.md) | Actual fantasy production: last week's football scores, this season to date, a past season's totals, or recent NBA fantasy basketball form. | variable (reference: $0.01) |
+| [`cbssports/projections`](../models/cbssports/projections.md) | This week's or next week's projected points and stat lines for a football position, rest-of-season projections, or NBA fantasy basketball… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=cbssports%2Fprojections#inspect) |
+| [`cbssports/rankings`](../models/cbssports/rankings.md) | Start/sit rankings for a football position this week, football draft rankings, or NBA fantasy basketball roto rankings by position. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=cbssports%2Frankings#inspect) |
+| [`cbssports/stats`](../models/cbssports/stats.md) | Actual fantasy production: last week's football scores, this season to date, a past season's totals, or recent NBA fantasy basketball form. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=cbssports%2Fstats#inspect) |
 
 ## Quick start
 

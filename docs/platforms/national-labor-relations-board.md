@@ -2,11 +2,11 @@
 
 Call 3 National Labor Relations Board endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`nlrb/get-case`](../models/nlrb/get-case.md) | Inspecting an NLRB case docket, filing date, status, assigned region, docket filings, and participants. | variable (reference: $0.002) |
-| [`nlrb/list-board-decisions`](../models/nlrb/list-board-decisions.md) | Browsing recent National Labor Relations Board published decisions or filtering them by keyword. | variable (reference: $0.002) |
-| [`nlrb/search-cases`](../models/nlrb/search-cases.md) | Finding NLRB cases involving a specific company, union, or case number. | variable (reference: $0.002) |
+| [`nlrb/get-case`](../models/nlrb/get-case.md) | Inspecting an NLRB case docket, filing date, status, assigned region, docket filings, and participants. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=nlrb%2Fget-case#inspect) |
+| [`nlrb/list-board-decisions`](../models/nlrb/list-board-decisions.md) | Browsing recent National Labor Relations Board published decisions or filtering them by keyword. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=nlrb%2Flist-board-decisions#inspect) |
+| [`nlrb/search-cases`](../models/nlrb/search-cases.md) | Finding NLRB cases involving a specific company, union, or case number. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=nlrb%2Fsearch-cases#inspect) |
 
 ## Quick start
 

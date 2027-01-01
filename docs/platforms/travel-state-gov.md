@@ -2,11 +2,11 @@
 
 Call 3 Travel.State.Gov endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`travel-state/advisories`](../models/travel-state/advisories.md) | Which destinations are Level 4 Do Not Travel, or what the U.S. | variable (reference: $0.01) |
-| [`travel-state/advisory`](../models/travel-state/advisory.md) | Look up the level and advice for one destination when you know its State Department code (GM, UK, MX) or have its travel.state.gov… | variable (reference: $0.01) |
-| [`travel-state/country-information`](../models/travel-state/country-information.md) | Passport, visa and vaccination requirements, emergency numbers, local-law warnings or U.S. | variable (reference: $0.01) |
+| [`travel-state/advisories`](../models/travel-state/advisories.md) | Which destinations are Level 4 Do Not Travel, or what the U.S. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=travel-state%2Fadvisories#inspect) |
+| [`travel-state/advisory`](../models/travel-state/advisory.md) | Look up the level and advice for one destination when you know its State Department code (GM, UK, MX) or have its travel.state.gov… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=travel-state%2Fadvisory#inspect) |
+| [`travel-state/country-information`](../models/travel-state/country-information.md) | Passport, visa and vaccination requirements, emergency numbers, local-law warnings or U.S. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=travel-state%2Fcountry-information#inspect) |
 
 ## Quick start
 

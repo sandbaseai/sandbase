@@ -2,11 +2,11 @@
 
 Call 3 REALTOR.ca endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`realtor-ca/get-listing`](../models/realtor-ca/get-listing.md) | After search_listings (or from a pasted REALTOR.ca listing URL) to read the full description, the Property Summary / Building / Land… | variable (reference: $0.01) |
-| [`realtor-ca/resolve-location`](../models/realtor-ca/resolve-location.md) | Before search_listings when you need the GeoId or the viewport of a city, neighbourhood or region, or to disambiguate a place name. | variable (reference: $0.01) |
-| [`realtor-ca/search-listings`](../models/realtor-ca/search-listings.md) | Discovery of Canadian for-sale or rental listings by city, neighbourhood, map area or MLS number. | variable (reference: $0.01) |
+| [`realtor-ca/get-listing`](../models/realtor-ca/get-listing.md) | After search_listings (or from a pasted REALTOR.ca listing URL) to read the full description, the Property Summary / Building / Land… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=realtor-ca%2Fget-listing#inspect) |
+| [`realtor-ca/resolve-location`](../models/realtor-ca/resolve-location.md) | Before search_listings when you need the GeoId or the viewport of a city, neighbourhood or region, or to disambiguate a place name. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=realtor-ca%2Fresolve-location#inspect) |
+| [`realtor-ca/search-listings`](../models/realtor-ca/search-listings.md) | Discovery of Canadian for-sale or rental listings by city, neighbourhood, map area or MLS number. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=realtor-ca%2Fsearch-listings#inspect) |
 
 ## Quick start
 

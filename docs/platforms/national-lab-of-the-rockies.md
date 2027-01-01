@@ -2,12 +2,12 @@
 
 Call 4 National Lab of the Rockies endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`nlr/list-news`](../models/nlr/list-news.md) | Tracking recent National Laboratory of the Rockies (NLR / NREL) research announcements and news stories. | variable (reference: $0.002) |
-| [`nlr/list-publications`](../models/nlr/list-publications.md) | Listing recent NLR / NREL technical reports and downloadable PDFs. | variable (reference: $0.002) |
-| [`nlr/search-alt-fuel-stations`](../models/nlr/search-alt-fuel-stations.md) | Searching US EV charging, CNG, hydrogen, E85, or biodiesel stations from NLR's AFDC open data API. | variable (reference: $0.002) |
-| [`nlr/search-site`](../models/nlr/search-site.md) | Searching National Laboratory of the Rockies (NLR / NREL) research, solar/wind/geothermal reports, and energy data pages. | variable (reference: $0.002) |
+| [`nlr/list-news`](../models/nlr/list-news.md) | Tracking recent National Laboratory of the Rockies (NLR / NREL) research announcements and news stories. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=nlr%2Flist-news#inspect) |
+| [`nlr/list-publications`](../models/nlr/list-publications.md) | Listing recent NLR / NREL technical reports and downloadable PDFs. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=nlr%2Flist-publications#inspect) |
+| [`nlr/search-alt-fuel-stations`](../models/nlr/search-alt-fuel-stations.md) | Searching US EV charging, CNG, hydrogen, E85, or biodiesel stations from NLR's AFDC open data API. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=nlr%2Fsearch-alt-fuel-stations#inspect) |
+| [`nlr/search-site`](../models/nlr/search-site.md) | Searching National Laboratory of the Rockies (NLR / NREL) research, solar/wind/geothermal reports, and energy data pages. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=nlr%2Fsearch-site#inspect) |
 
 ## Quick start
 

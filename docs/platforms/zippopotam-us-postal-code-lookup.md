@@ -2,10 +2,10 @@
 
 Call 2 Zippopotam.us Postal Code Lookup endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`zippopotam-us/lookup-place`](../models/zippopotam-us/lookup-place.md) | Use when you have a country, state abbreviation, and city name and want all associated postal codes. | variable (reference: $0.001) |
-| [`zippopotam-us/lookup-postal-code`](../models/zippopotam-us/lookup-postal-code.md) | Use when you have a 2-letter ISO country code and a postal/ZIP code and need the matching city, state, and coordinates. | variable (reference: $0.001) |
+| [`zippopotam-us/lookup-place`](../models/zippopotam-us/lookup-place.md) | Use when you have a country, state abbreviation, and city name and want all associated postal codes. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=zippopotam-us%2Flookup-place#inspect) |
+| [`zippopotam-us/lookup-postal-code`](../models/zippopotam-us/lookup-postal-code.md) | Use when you have a 2-letter ISO country code and a postal/ZIP code and need the matching city, state, and coordinates. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=zippopotam-us%2Flookup-postal-code#inspect) |
 
 ## Quick start
 

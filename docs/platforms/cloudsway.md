@@ -2,9 +2,9 @@
 
 Call 1 Cloudsway endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`cloudsway/search`](../models/cloudsway/search.md) | Web search API for AI agents with topic focus (news, academic, company, finance and more), country, date range and domain filters, plus… | $0.005 per call |
+| [`cloudsway/search`](../models/cloudsway/search.md) | Web search API for AI agents with topic focus (news, academic, company, finance and more), country, date range and domain filters, plus… | [$0.005 per call](https://sandbaseai.github.io/cli/?model=cloudsway%2Fsearch#inspect) |
 
 ## Quick start
 

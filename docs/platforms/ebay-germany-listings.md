@@ -2,11 +2,11 @@
 
 Call 3 eBay Germany listings endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`ebay-de/listing`](../models/ebay-de/listing.md) | You have an eBay item number or /itm/ URL and want the listing and who actually sells it. | variable (reference: $0.02) |
-| [`ebay-de/search`](../models/ebay-de/search.md) | You want listings on eBay.de matching keywords, optionally new or used, Buy It Now or auction, sorted by price or recency. | variable (reference: $0.01) |
-| [`ebay-de/seller-profile`](../models/ebay-de/seller-profile.md) | You have a seller user id (from listing) and want their seller-wide reputation and sales volume. | variable (reference: $0.02) |
+| [`ebay-de/listing`](../models/ebay-de/listing.md) | You have an eBay item number or /itm/ URL and want the listing and who actually sells it. | [variable (reference: $0.02)](https://sandbaseai.github.io/cli/?model=ebay-de%2Flisting#inspect) |
+| [`ebay-de/search`](../models/ebay-de/search.md) | You want listings on eBay.de matching keywords, optionally new or used, Buy It Now or auction, sorted by price or recency. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ebay-de%2Fsearch#inspect) |
+| [`ebay-de/seller-profile`](../models/ebay-de/seller-profile.md) | You have a seller user id (from listing) and want their seller-wide reputation and sales volume. | [variable (reference: $0.02)](https://sandbaseai.github.io/cli/?model=ebay-de%2Fseller-profile#inspect) |
 
 ## Quick start
 

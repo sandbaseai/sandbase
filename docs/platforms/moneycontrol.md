@@ -2,12 +2,12 @@
 
 Call 4 Moneycontrol endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`moneycontrol/get-mutual-fund`](../models/moneycontrol/get-mutual-fund.md) | NAV, returns, costs and portfolio of one mutual fund scheme. | variable (reference: $0.01) |
-| [`moneycontrol/get-stock-financials`](../models/moneycontrol/get-stock-financials.md) | Revenue, profit, assets, cash flow or financial ratios over several years. | variable (reference: $0.01) |
-| [`moneycontrol/get-stock-quote`](../models/moneycontrol/get-stock-quote.md) | Current price and valuation snapshot of one Indian stock. | variable (reference: $0.01) |
-| [`moneycontrol/search`](../models/moneycontrol/search.md) | First step: resolve a company or fund name to its Moneycontrol id. | variable (reference: $0.01) |
+| [`moneycontrol/get-mutual-fund`](../models/moneycontrol/get-mutual-fund.md) | NAV, returns, costs and portfolio of one mutual fund scheme. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=moneycontrol%2Fget-mutual-fund#inspect) |
+| [`moneycontrol/get-stock-financials`](../models/moneycontrol/get-stock-financials.md) | Revenue, profit, assets, cash flow or financial ratios over several years. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=moneycontrol%2Fget-stock-financials#inspect) |
+| [`moneycontrol/get-stock-quote`](../models/moneycontrol/get-stock-quote.md) | Current price and valuation snapshot of one Indian stock. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=moneycontrol%2Fget-stock-quote#inspect) |
+| [`moneycontrol/search`](../models/moneycontrol/search.md) | First step: resolve a company or fund name to its Moneycontrol id. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=moneycontrol%2Fsearch#inspect) |
 
 ## Quick start
 

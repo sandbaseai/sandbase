@@ -2,13 +2,13 @@
 
 Call 5 World Table Tennis endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`worldtabletennis/event-results`](../models/worldtabletennis/event-results.md) | Official match results for one WTT/ITTF event, identified by its numeric event id (from `events`). | variable (reference: $0.01) |
-| [`worldtabletennis/events`](../models/worldtabletennis/events.md) | Search the WTT/ITTF tournament calendar (2022 to date, including scheduled events). | variable (reference: $0.01) |
-| [`worldtabletennis/match`](../models/worldtabletennis/match.md) | One match card by event id and WTT document code (as listed by `event_results`): competitors with ITTF ids and associations, best-of,… | variable (reference: $0.01) |
-| [`worldtabletennis/ranking-weeks`](../models/worldtabletennis/ranking-weeks.md) | Published ITTF senior ranking weeks (year, week number, publication date), newest first. | variable (reference: $0.01) |
-| [`worldtabletennis/rankings`](../models/worldtabletennis/rankings.md) | Current ITTF world ranking list. | variable (reference: $0.01) |
+| [`worldtabletennis/event-results`](../models/worldtabletennis/event-results.md) | Official match results for one WTT/ITTF event, identified by its numeric event id (from `events`). | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=worldtabletennis%2Fevent-results#inspect) |
+| [`worldtabletennis/events`](../models/worldtabletennis/events.md) | Search the WTT/ITTF tournament calendar (2022 to date, including scheduled events). | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=worldtabletennis%2Fevents#inspect) |
+| [`worldtabletennis/match`](../models/worldtabletennis/match.md) | One match card by event id and WTT document code (as listed by `event_results`): competitors with ITTF ids and associations, best-of,… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=worldtabletennis%2Fmatch#inspect) |
+| [`worldtabletennis/ranking-weeks`](../models/worldtabletennis/ranking-weeks.md) | Published ITTF senior ranking weeks (year, week number, publication date), newest first. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=worldtabletennis%2Franking-weeks#inspect) |
+| [`worldtabletennis/rankings`](../models/worldtabletennis/rankings.md) | Current ITTF world ranking list. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=worldtabletennis%2Frankings#inspect) |
 
 ## Quick start
 

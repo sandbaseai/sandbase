@@ -2,9 +2,9 @@
 
 Call 1 JPL Horizons ephemerides endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`ssd-jpl-nasa/lookup-object`](../models/ssd-jpl-nasa/lookup-object.md) | First step when you have a name (Mars, Voyager, Apophis, Halley, JWST) and need the exact Horizons target ID for object_data or an… | variable (reference: $0.01) |
+| [`ssd-jpl-nasa/lookup-object`](../models/ssd-jpl-nasa/lookup-object.md) | First step when you have a name (Mars, Voyager, Apophis, Halley, JWST) and need the exact Horizons target ID for object_data or an… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ssd-jpl-nasa%2Flookup-object#inspect) |
 
 ## Quick start
 

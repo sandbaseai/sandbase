@@ -2,10 +2,10 @@
 
 Call 2 Pinpoint endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`pinpointhq/application-questions`](../models/pinpointhq/application-questions.md) | When you have a posting_uuid or job_id (from postings) or a pasted posting URL and need the application fields a candidate must answer. | variable (reference: $0.01) |
-| [`pinpointhq/postings`](../models/pinpointhq/postings.md) | Get active job postings, departments, and locations from an employer's Pinpoint careers site using a site URL or slug, with optional… | variable (reference: $0.01) |
+| [`pinpointhq/application-questions`](../models/pinpointhq/application-questions.md) | When you have a posting_uuid or job_id (from postings) or a pasted posting URL and need the application fields a candidate must answer. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=pinpointhq%2Fapplication-questions#inspect) |
+| [`pinpointhq/postings`](../models/pinpointhq/postings.md) | Get active job postings, departments, and locations from an employer's Pinpoint careers site using a site URL or slug, with optional… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=pinpointhq%2Fpostings#inspect) |
 
 ## Quick start
 

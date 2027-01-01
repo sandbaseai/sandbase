@@ -2,10 +2,10 @@
 
 Call 2 MDPI endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`mdpi/get-article`](../models/mdpi/get-article.md) | When a user pastes an MDPI article link or DOI, or needs an MDPI paper's full text, figure image URLs and captions, reuse license, or… | variable (reference: $0.01) |
-| [`mdpi/search-articles`](../models/mdpi/search-articles.md) | To find MDPI papers on a topic or list recent articles in one MDPI journal before reading one with get_article. | variable (reference: $0.01) |
+| [`mdpi/get-article`](../models/mdpi/get-article.md) | When a user pastes an MDPI article link or DOI, or needs an MDPI paper's full text, figure image URLs and captions, reuse license, or… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=mdpi%2Fget-article#inspect) |
+| [`mdpi/search-articles`](../models/mdpi/search-articles.md) | To find MDPI papers on a topic or list recent articles in one MDPI journal before reading one with get_article. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=mdpi%2Fsearch-articles#inspect) |
 
 ## Quick start
 

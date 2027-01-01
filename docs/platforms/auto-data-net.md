@@ -2,13 +2,13 @@
 
 Call 5 Auto-Data.net endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`auto-data/get-brand-models`](../models/auto-data/get-brand-models.md) | Get all vehicle models for an automotive manufacturer using a brand slug or URL. Filter results by text query and limit the returned model… | variable (reference: $0.001) |
-| [`auto-data/get-car-specs`](../models/auto-data/get-car-specs.md) | Reading detailed technical data for a specific vehicle modification URL or car_slug. | variable (reference: $0.001) |
-| [`auto-data/get-model-generations`](../models/auto-data/get-model-generations.md) | Get vehicle model generations, production year spans, body styles, and engine modification lists using a model slug or full URL. | variable (reference: $0.001) |
-| [`auto-data/list-brands`](../models/auto-data/list-brands.md) | Discovering brand slugs and numeric brand_id values for get_brand_models or search_cars. | variable (reference: $0.002) |
-| [`auto-data/search-cars`](../models/auto-data/search-cars.md) | Finding vehicle modifications across brands or within a brand matching technical specs such as minimum horsepower, electric/hybrid… | variable (reference: $0.002) |
+| [`auto-data/get-brand-models`](../models/auto-data/get-brand-models.md) | Get all vehicle models for an automotive manufacturer using a brand slug or URL. Filter results by text query and limit the returned model… | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=auto-data%2Fget-brand-models#inspect) |
+| [`auto-data/get-car-specs`](../models/auto-data/get-car-specs.md) | Reading detailed technical data for a specific vehicle modification URL or car_slug. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=auto-data%2Fget-car-specs#inspect) |
+| [`auto-data/get-model-generations`](../models/auto-data/get-model-generations.md) | Get vehicle model generations, production year spans, body styles, and engine modification lists using a model slug or full URL. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=auto-data%2Fget-model-generations#inspect) |
+| [`auto-data/list-brands`](../models/auto-data/list-brands.md) | Discovering brand slugs and numeric brand_id values for get_brand_models or search_cars. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=auto-data%2Flist-brands#inspect) |
+| [`auto-data/search-cars`](../models/auto-data/search-cars.md) | Finding vehicle modifications across brands or within a brand matching technical specs such as minimum horsepower, electric/hybrid… | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=auto-data%2Fsearch-cars#inspect) |
 
 ## Quick start
 

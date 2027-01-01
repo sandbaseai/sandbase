@@ -2,12 +2,12 @@
 
 Call 4 OpenArt AI Art & Prompt Catalog endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`openart/get-article`](../models/openart/get-article.md) | Reading a specific OpenArt blog article, workflow tutorial, or prompt guide. | variable (reference: $0.001) |
-| [`openart/get-model`](../models/openart/get-model.md) | Reading full details, usage steps, and FAQs for a specific AI model on OpenArt. | variable (reference: $0.001) |
-| [`openart/list-models`](../models/openart/list-models.md) | Search AI models across OpenArt's catalog with query and limit filters. Get model display names, canonical URLs, unique slugs, and… | variable (reference: $0.002) |
-| [`openart/search-catalog`](../models/openart/search-catalog.md) | Finding OpenArt blog posts, prompt guides, workflows, or feature pages by keyword and category. | variable (reference: $0.002) |
+| [`openart/get-article`](../models/openart/get-article.md) | Reading a specific OpenArt blog article, workflow tutorial, or prompt guide. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=openart%2Fget-article#inspect) |
+| [`openart/get-model`](../models/openart/get-model.md) | Reading full details, usage steps, and FAQs for a specific AI model on OpenArt. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=openart%2Fget-model#inspect) |
+| [`openart/list-models`](../models/openart/list-models.md) | Search AI models across OpenArt's catalog with query and limit filters. Get model display names, canonical URLs, unique slugs, and… | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=openart%2Flist-models#inspect) |
+| [`openart/search-catalog`](../models/openart/search-catalog.md) | Finding OpenArt blog posts, prompt guides, workflows, or feature pages by keyword and category. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=openart%2Fsearch-catalog#inspect) |
 
 ## Quick start
 

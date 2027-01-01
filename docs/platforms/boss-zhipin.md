@@ -2,9 +2,9 @@
 
 Call 1 BOSS Zhipin endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`boss-zhipin/recommend-jobs`](../models/boss-zhipin/recommend-jobs.md) | Retrieve recommended and trending job listings from the BOSS直聘 homepage. | $0.03 per call |
+| [`boss-zhipin/recommend-jobs`](../models/boss-zhipin/recommend-jobs.md) | Retrieve recommended and trending job listings from the BOSS直聘 homepage. | [$0.03 per call](https://sandbaseai.github.io/cli/?model=boss-zhipin%2Frecommend-jobs#inspect) |
 
 ## Quick start
 

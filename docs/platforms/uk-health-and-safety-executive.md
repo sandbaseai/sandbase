@@ -2,12 +2,12 @@
 
 Call 4 UK Health and Safety Executive endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`hse-gov-uk/get-press-release`](../models/hse-gov-uk/get-press-release.md) | Retrieving the complete text and publication metadata of a specific HSE press release or prosecution notice. | variable (reference: $0.002) |
-| [`hse-gov-uk/get-safety-bulletin`](../models/hse-gov-uk/get-safety-bulletin.md) | Retrieving the full hazard description, required actions, and legal guidance of a specific HSE safety notice. | variable (reference: $0.002) |
-| [`hse-gov-uk/list-press-releases`](../models/hse-gov-uk/list-press-releases.md) | Monitoring UK workplace safety prosecutions, enforcement announcements, and HSE media releases. | variable (reference: $0.002) |
-| [`hse-gov-uk/list-safety-bulletins`](../models/hse-gov-uk/list-safety-bulletins.md) | Checking recent or archived UK workplace safety bulletins, equipment hazard alerts, and affected industries. | variable (reference: $0.002) |
+| [`hse-gov-uk/get-press-release`](../models/hse-gov-uk/get-press-release.md) | Retrieving the complete text and publication metadata of a specific HSE press release or prosecution notice. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=hse-gov-uk%2Fget-press-release#inspect) |
+| [`hse-gov-uk/get-safety-bulletin`](../models/hse-gov-uk/get-safety-bulletin.md) | Retrieving the full hazard description, required actions, and legal guidance of a specific HSE safety notice. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=hse-gov-uk%2Fget-safety-bulletin#inspect) |
+| [`hse-gov-uk/list-press-releases`](../models/hse-gov-uk/list-press-releases.md) | Monitoring UK workplace safety prosecutions, enforcement announcements, and HSE media releases. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=hse-gov-uk%2Flist-press-releases#inspect) |
+| [`hse-gov-uk/list-safety-bulletins`](../models/hse-gov-uk/list-safety-bulletins.md) | Checking recent or archived UK workplace safety bulletins, equipment hazard alerts, and affected industries. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=hse-gov-uk%2Flist-safety-bulletins#inspect) |
 
 ## Quick start
 

@@ -8,15 +8,15 @@ Choose a category, then open an ID for pricing, inputs and code examples.
 
 ## Image models
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`clarity-ai/clarity-upscaler`](../models/clarity-ai/clarity-upscaler.md) | Clarity Upscaler by ClarityAI - AI-powered image editing, style transfer, and transformation. Edit photos with natural language… | $0.03 per call |
+| [`clarity-ai/clarity-upscaler`](../models/clarity-ai/clarity-upscaler.md) | Clarity Upscaler by ClarityAI - AI-powered image editing, style transfer, and transformation. Edit photos with natural language… | [$0.03 per call](https://sandbaseai.github.io/cli/?model=clarity-ai%2Fclarity-upscaler#inspect) |
 
 ## Video models
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`clarityai/crystal-video-upscaler`](../models/clarityai/crystal-video-upscaler.md) | Crystal Video Upscaler by ClarityAI enlarges an input video by a chosen scale factor (default 2×), as long as the upscaled result stays… | variable (reference: $1.037) |
+| [`clarityai/crystal-video-upscaler`](../models/clarityai/crystal-video-upscaler.md) | Crystal Video Upscaler by ClarityAI enlarges an input video by a chosen scale factor (default 2×), as long as the upscaled result stays… | [variable (reference: $1.037)](https://sandbaseai.github.io/cli/?model=clarityai%2Fcrystal-video-upscaler#inspect) |
 
 ## Quick start
 

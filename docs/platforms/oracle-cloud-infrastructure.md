@@ -2,12 +2,12 @@
 
 Call 4 Oracle Cloud Infrastructure endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`apexapps-oracle/records-get`](../models/apexapps-oracle/records-get.md) | To price one OCI SKU by its part number (from `records_list`, `search` or Oracle's price list page). | variable (reference: $0.01) |
-| [`apexapps-oracle/records-list`](../models/apexapps-oracle/records-list.md) | To collect the whole OCI price panel for one currency page by page. | variable (reference: $0.01) |
-| [`apexapps-oracle/search`](../models/apexapps-oracle/search.md) | Search Oracle Cloud Infrastructure price lists by keyword and currency to retrieve matching part details, metric units, tiers, and unit… | variable (reference: $0.01) |
-| [`apexapps-oracle/source-status`](../models/apexapps-oracle/source-status.md) | Before a collection to learn the current publication and hash, or to check whether the price list moved since the last snapshot. | variable (reference: $0.01) |
+| [`apexapps-oracle/records-get`](../models/apexapps-oracle/records-get.md) | To price one OCI SKU by its part number (from `records_list`, `search` or Oracle's price list page). | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=apexapps-oracle%2Frecords-get#inspect) |
+| [`apexapps-oracle/records-list`](../models/apexapps-oracle/records-list.md) | To collect the whole OCI price panel for one currency page by page. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=apexapps-oracle%2Frecords-list#inspect) |
+| [`apexapps-oracle/search`](../models/apexapps-oracle/search.md) | Search Oracle Cloud Infrastructure price lists by keyword and currency to retrieve matching part details, metric units, tiers, and unit… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=apexapps-oracle%2Fsearch#inspect) |
+| [`apexapps-oracle/source-status`](../models/apexapps-oracle/source-status.md) | Before a collection to learn the current publication and hash, or to check whether the price list moved since the last snapshot. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=apexapps-oracle%2Fsource-status#inspect) |
 
 ## Quick start
 

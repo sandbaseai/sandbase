@@ -2,11 +2,11 @@
 
 Call 3 Woot endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`woot/list-category-offers`](../models/woot/list-category-offers.md) | Browse what Woot currently sells in a department, or its biggest discounts. | variable (reference: $0.01) |
-| [`woot/list-daily-deals`](../models/woot/list-daily-deals.md) | The user asks what Woot's deal of the day is, or what is featured on Woot today. | variable (reference: $0.01) |
-| [`woot/search-offers`](../models/woot/search-offers.md) | Search Woot offers by keyword. Retrieve matching items with pricing, discount rates, condition, and reviews using category and inventory… | variable (reference: $0.01) |
+| [`woot/list-category-offers`](../models/woot/list-category-offers.md) | Browse what Woot currently sells in a department, or its biggest discounts. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=woot%2Flist-category-offers#inspect) |
+| [`woot/list-daily-deals`](../models/woot/list-daily-deals.md) | The user asks what Woot's deal of the day is, or what is featured on Woot today. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=woot%2Flist-daily-deals#inspect) |
+| [`woot/search-offers`](../models/woot/search-offers.md) | Search Woot offers by keyword. Retrieve matching items with pricing, discount rates, condition, and reviews using category and inventory… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=woot%2Fsearch-offers#inspect) |
 
 ## Quick start
 

@@ -2,9 +2,9 @@
 
 Call 1 FantasyData NFL rankings endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`fantasydata/rankings`](../models/fantasydata/rankings.md) | This week's start/sit order or projected points for a position from FantasyData, for example half-PPR running backs or the kicker ranking. | variable (reference: $0.01) |
+| [`fantasydata/rankings`](../models/fantasydata/rankings.md) | This week's start/sit order or projected points for a position from FantasyData, for example half-PPR running backs or the kicker ranking. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=fantasydata%2Frankings#inspect) |
 
 ## Quick start
 

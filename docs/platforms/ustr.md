@@ -2,11 +2,11 @@
 
 Call 3 USTR endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`ustr/get-document`](../models/ustr/get-document.md) | Reading the full text of a specific ustr.gov press release, trade agreement overview, or tariff action page. | variable (reference: $0.002) |
-| [`ustr/list-free-trade-agreements`](../models/ustr/list-free-trade-agreements.md) | Listing bilateral and regional US Free Trade Agreements such as USMCA, KORUS, and CAFTA-DR. | variable (reference: $0.002) |
-| [`ustr/list-press-releases`](../models/ustr/list-press-releases.md) | Tracking latest Office of the US Trade Representative press releases, tariff announcements, and trade policy statements. | variable (reference: $0.002) |
+| [`ustr/get-document`](../models/ustr/get-document.md) | Reading the full text of a specific ustr.gov press release, trade agreement overview, or tariff action page. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=ustr%2Fget-document#inspect) |
+| [`ustr/list-free-trade-agreements`](../models/ustr/list-free-trade-agreements.md) | Listing bilateral and regional US Free Trade Agreements such as USMCA, KORUS, and CAFTA-DR. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=ustr%2Flist-free-trade-agreements#inspect) |
+| [`ustr/list-press-releases`](../models/ustr/list-press-releases.md) | Tracking latest Office of the US Trade Representative press releases, tariff announcements, and trade policy statements. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=ustr%2Flist-press-releases#inspect) |
 
 ## Quick start
 

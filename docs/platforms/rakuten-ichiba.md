@@ -2,9 +2,9 @@
 
 Call 1 Rakuten Ichiba endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`rakuten-jp/search`](../models/rakuten-jp/search.md) | Search Rakuten Ichiba, Japan's largest online mall, by keyword or JAN code: products with tax-included yen price and price range across… | variable (reference: $0.004) |
+| [`rakuten-jp/search`](../models/rakuten-jp/search.md) | Search Rakuten Ichiba, Japan's largest online mall, by keyword or JAN code: products with tax-included yen price and price range across… | [variable (reference: $0.004)](https://sandbaseai.github.io/cli/?model=rakuten-jp%2Fsearch#inspect) |
 
 ## Quick start
 

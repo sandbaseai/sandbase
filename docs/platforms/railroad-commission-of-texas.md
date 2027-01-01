@@ -2,10 +2,10 @@
 
 Call 2 Railroad Commission of Texas endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`rrcsearch3-neubus/filings-file`](../models/rrcsearch3-neubus/filings-file.md) | Downloading a Texas RRC filing's PDF after filings_search: call with offset 0, then with next_offset until complete is true, and join the… | variable (reference: $0.001) |
-| [`rrcsearch3-neubus/filings-search`](../models/rrcsearch3-neubus/filings-search.md) | Finding a Texas Railroad Commission filing by company, such as a gas utility's annual report (profile 13) or an operator's P-5… | variable (reference: $0.001) |
+| [`rrcsearch3-neubus/filings-file`](../models/rrcsearch3-neubus/filings-file.md) | Downloading a Texas RRC filing's PDF after filings_search: call with offset 0, then with next_offset until complete is true, and join the… | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=rrcsearch3-neubus%2Ffilings-file#inspect) |
+| [`rrcsearch3-neubus/filings-search`](../models/rrcsearch3-neubus/filings-search.md) | Finding a Texas Railroad Commission filing by company, such as a gas utility's annual report (profile 13) or an operator's P-5… | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=rrcsearch3-neubus%2Ffilings-search#inspect) |
 
 ## Quick start
 

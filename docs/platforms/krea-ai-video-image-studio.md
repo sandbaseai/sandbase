@@ -2,12 +2,12 @@
 
 Call 4 Krea AI Video & Image Studio endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`krea/get-doc`](../models/krea/get-doc.md) | Reading a specific Krea model API reference or user guide page by URL or docs path. | variable (reference: $0.001) |
-| [`krea/get-pricing`](../models/krea/get-pricing.md) | Checking current Krea subscription tiers, monthly/annual prices, compute units, and billing FAQ answers. | variable (reference: $0.002) |
-| [`krea/list-models`](../models/krea/list-models.md) | Discovering supported generative AI models, categories, and API reference doc links on Krea. | variable (reference: $0.002) |
-| [`krea/search-docs`](../models/krea/search-docs.md) | Finding Krea AI feature guides, model endpoints, or developer API docs matching a keyword or topic. | variable (reference: $0.002) |
+| [`krea/get-doc`](../models/krea/get-doc.md) | Reading a specific Krea model API reference or user guide page by URL or docs path. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=krea%2Fget-doc#inspect) |
+| [`krea/get-pricing`](../models/krea/get-pricing.md) | Checking current Krea subscription tiers, monthly/annual prices, compute units, and billing FAQ answers. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=krea%2Fget-pricing#inspect) |
+| [`krea/list-models`](../models/krea/list-models.md) | Discovering supported generative AI models, categories, and API reference doc links on Krea. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=krea%2Flist-models#inspect) |
+| [`krea/search-docs`](../models/krea/search-docs.md) | Finding Krea AI feature guides, model endpoints, or developer API docs matching a keyword or topic. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=krea%2Fsearch-docs#inspect) |
 
 ## Quick start
 

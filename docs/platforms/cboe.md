@@ -2,11 +2,11 @@
 
 Call 3 Cboe endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`cboe/get-daily-market-stats`](../models/cboe/get-daily-market-stats.md) | Inspecting Cboe daily put/call ratios (total, index, equity, ETP, VIX, SPX) and options contract volume/open interest for a given trading… | variable (reference: $0.001) |
-| [`cboe/get-index-history`](../models/cboe/get-index-history.md) | Retrieving latest or historical daily OHLC/close readings for Cboe VIX and related volatility indices. | variable (reference: $0.001) |
-| [`cboe/search-options-symbols`](../models/cboe/search-options-symbols.md) | Looking up whether an equity, ETF, or index has Cboe-listed options, along with its Designated Primary Market-Maker (DPM), trading… | variable (reference: $0.002) |
+| [`cboe/get-daily-market-stats`](../models/cboe/get-daily-market-stats.md) | Inspecting Cboe daily put/call ratios (total, index, equity, ETP, VIX, SPX) and options contract volume/open interest for a given trading… | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=cboe%2Fget-daily-market-stats#inspect) |
+| [`cboe/get-index-history`](../models/cboe/get-index-history.md) | Retrieving latest or historical daily OHLC/close readings for Cboe VIX and related volatility indices. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=cboe%2Fget-index-history#inspect) |
+| [`cboe/search-options-symbols`](../models/cboe/search-options-symbols.md) | Looking up whether an equity, ETF, or index has Cboe-listed options, along with its Designated Primary Market-Maker (DPM), trading… | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=cboe%2Fsearch-options-symbols#inspect) |
 
 ## Quick start
 

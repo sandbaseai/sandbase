@@ -2,10 +2,10 @@
 
 Call 2 Meta Business Help Center endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`facebook/get-help-article`](../models/facebook/get-help-article.md) | Pull Meta Business Help Center articles in Markdown format with breadcrumbs, links, and sidebar topics using an article ID or page URL. | variable (reference: $0.01) |
-| [`facebook/search-help`](../models/facebook/search-help.md) | To find the Meta Business Help Center article that answers an ads, Pixel, Business Manager, Page, commerce or billing question, before… | variable (reference: $0.01) |
+| [`facebook/get-help-article`](../models/facebook/get-help-article.md) | Pull Meta Business Help Center articles in Markdown format with breadcrumbs, links, and sidebar topics using an article ID or page URL. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=facebook%2Fget-help-article#inspect) |
+| [`facebook/search-help`](../models/facebook/search-help.md) | To find the Meta Business Help Center article that answers an ads, Pixel, Business Manager, Page, commerce or billing question, before… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=facebook%2Fsearch-help#inspect) |
 
 ## Quick start
 

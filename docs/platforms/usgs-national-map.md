@@ -2,11 +2,11 @@
 
 Call 3 USGS National Map endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`nationalmap/get-elevation`](../models/nationalmap/get-elevation.md) | Looking up the exact ground elevation in meters or feet for any U.S. | variable (reference: $0.002) |
-| [`nationalmap/list-datasets`](../models/nationalmap/list-datasets.md) | Discovering dataset tags (such as US Topo or 3DEP Elevation) and metadata before searching for downloadable National Map products. | variable (reference: $0.002) |
-| [`nationalmap/search-products`](../models/nationalmap/search-products.md) | Finding downloadable GeoTIFF, GeoPDF, or LAZ geospatial tiles for a specific dataset, bounding box, or search query. | variable (reference: $0.002) |
+| [`nationalmap/get-elevation`](../models/nationalmap/get-elevation.md) | Looking up the exact ground elevation in meters or feet for any U.S. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=nationalmap%2Fget-elevation#inspect) |
+| [`nationalmap/list-datasets`](../models/nationalmap/list-datasets.md) | Discovering dataset tags (such as US Topo or 3DEP Elevation) and metadata before searching for downloadable National Map products. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=nationalmap%2Flist-datasets#inspect) |
+| [`nationalmap/search-products`](../models/nationalmap/search-products.md) | Finding downloadable GeoTIFF, GeoPDF, or LAZ geospatial tiles for a specific dataset, bounding box, or search query. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=nationalmap%2Fsearch-products#inspect) |
 
 ## Quick start
 

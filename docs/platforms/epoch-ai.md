@@ -2,11 +2,11 @@
 
 Call 3 Epoch AI endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`epoch/get-model`](../models/epoch/get-model.md) | Inspecting full training compute, hardware, parameters, cost, and references for a named AI model. | variable (reference: $0.002) |
-| [`epoch/search-gpu-clusters`](../models/epoch/search-gpu-clusters.md) | Finding AI data center clusters, GPU counts, H100-equivalent compute, power capacity, and hardware costs. | variable (reference: $0.002) |
-| [`epoch/search-models`](../models/epoch/search-models.md) | Finding AI models with training compute, parameter counts, hardware, and release dates from Epoch AI. | variable (reference: $0.002) |
+| [`epoch/get-model`](../models/epoch/get-model.md) | Inspecting full training compute, hardware, parameters, cost, and references for a named AI model. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=epoch%2Fget-model#inspect) |
+| [`epoch/search-gpu-clusters`](../models/epoch/search-gpu-clusters.md) | Finding AI data center clusters, GPU counts, H100-equivalent compute, power capacity, and hardware costs. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=epoch%2Fsearch-gpu-clusters#inspect) |
+| [`epoch/search-models`](../models/epoch/search-models.md) | Finding AI models with training compute, parameter counts, hardware, and release dates from Epoch AI. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=epoch%2Fsearch-models#inspect) |
 
 ## Quick start
 

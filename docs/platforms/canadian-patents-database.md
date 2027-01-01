@@ -2,10 +2,10 @@
 
 Call 2 Canadian Patents Database endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`brevets-patents-ic-gc-ca/get-patent`](../models/brevets-patents-ic-gc-ca/get-patent.md) | You have a CA patent or application number (from search_patents or a CPD URL) and need its bibliographic data, status, abstract, history… | variable (reference: $0.01) |
-| [`brevets-patents-ic-gc-ca/search-patents`](../models/brevets-patents-ic-gc-ca/search-patents.md) | Start here to find patent numbers by keyword, title, inventor, applicant or owner name, IPC class, PCT or international publication… | variable (reference: $0.01) |
+| [`brevets-patents-ic-gc-ca/get-patent`](../models/brevets-patents-ic-gc-ca/get-patent.md) | You have a CA patent or application number (from search_patents or a CPD URL) and need its bibliographic data, status, abstract, history… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=brevets-patents-ic-gc-ca%2Fget-patent#inspect) |
+| [`brevets-patents-ic-gc-ca/search-patents`](../models/brevets-patents-ic-gc-ca/search-patents.md) | Start here to find patent numbers by keyword, title, inventor, applicant or owner name, IPC class, PCT or international publication… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=brevets-patents-ic-gc-ca%2Fsearch-patents#inspect) |
 
 ## Quick start
 

@@ -2,11 +2,11 @@
 
 Call 3 Sefaria endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`sefaria/get-commentary`](../models/sefaria/get-commentary.md) | Use for 'what does Rashi say on Genesis 1:1', a Jewish commentary on a Bible verse, or to cite a commentator with author and date. | variable (reference: $0.01) |
-| [`sefaria/get-links`](../models/sefaria/get-links.md) | Use to find which commentators discuss a verse, where the Talmud or Midrash cites a Bible verse, or parallel passages. | variable (reference: $0.01) |
-| [`sefaria/get-text`](../models/sefaria/get-text.md) | Use for a Bible verse or chapter in Hebrew or English, a Torah portion, a Talmud daf or any Jewish source by its citation, and to check a… | variable (reference: $0.01) |
+| [`sefaria/get-commentary`](../models/sefaria/get-commentary.md) | Use for 'what does Rashi say on Genesis 1:1', a Jewish commentary on a Bible verse, or to cite a commentator with author and date. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=sefaria%2Fget-commentary#inspect) |
+| [`sefaria/get-links`](../models/sefaria/get-links.md) | Use to find which commentators discuss a verse, where the Talmud or Midrash cites a Bible verse, or parallel passages. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=sefaria%2Fget-links#inspect) |
+| [`sefaria/get-text`](../models/sefaria/get-text.md) | Use for a Bible verse or chapter in Hebrew or English, a Torah portion, a Talmud daf or any Jewish source by its citation, and to check a… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=sefaria%2Fget-text#inspect) |
 
 ## Quick start
 

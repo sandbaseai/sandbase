@@ -2,11 +2,11 @@
 
 Call 3 Avature endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`avature/job`](../models/avature/job.md) | Use this after jobs (or with a pasted Avature job URL) to read the complete job description, qualifications, structured metadata fields… | variable (reference: $0.01) |
-| [`avature/jobs`](../models/avature/jobs.md) | Use this to enumerate or keyword-search open roles on an Avature portal. | variable (reference: $0.01) |
-| [`avature/portal`](../models/avature/portal.md) | Start here to confirm a tenant subdomain and portal path exist on Avature, inspect total open roles and available search facets, and… | variable (reference: $0.01) |
+| [`avature/job`](../models/avature/job.md) | Use this after jobs (or with a pasted Avature job URL) to read the complete job description, qualifications, structured metadata fields… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=avature%2Fjob#inspect) |
+| [`avature/jobs`](../models/avature/jobs.md) | Use this to enumerate or keyword-search open roles on an Avature portal. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=avature%2Fjobs#inspect) |
+| [`avature/portal`](../models/avature/portal.md) | Start here to confirm a tenant subdomain and portal path exist on Avature, inspect total open roles and available search facets, and… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=avature%2Fportal#inspect) |
 
 ## Quick start
 

@@ -2,12 +2,12 @@
 
 Call 4 Coursera endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`coursera/get-course`](../models/coursera/get-course.md) | Retrieving structured details for a known Coursera course URL or slug. | variable (reference: $0.001) |
-| [`coursera/get-partner`](../models/coursera/get-partner.md) | Looking up a Coursera partner institution's official description, website, and location. | variable (reference: $0.001) |
-| [`coursera/get-specialization`](../models/coursera/get-specialization.md) | Inspecting a Coursera Specialization or Professional Certificate credential and its constituent course IDs. | variable (reference: $0.001) |
-| [`coursera/list-courses`](../models/coursera/list-courses.md) | Listing or paginating Coursera courses with institution metadata and subject classifications. | variable (reference: $0.002) |
+| [`coursera/get-course`](../models/coursera/get-course.md) | Retrieving structured details for a known Coursera course URL or slug. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=coursera%2Fget-course#inspect) |
+| [`coursera/get-partner`](../models/coursera/get-partner.md) | Looking up a Coursera partner institution's official description, website, and location. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=coursera%2Fget-partner#inspect) |
+| [`coursera/get-specialization`](../models/coursera/get-specialization.md) | Inspecting a Coursera Specialization or Professional Certificate credential and its constituent course IDs. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=coursera%2Fget-specialization#inspect) |
+| [`coursera/list-courses`](../models/coursera/list-courses.md) | Listing or paginating Coursera courses with institution metadata and subject classifications. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=coursera%2Flist-courses#inspect) |
 
 ## Quick start
 

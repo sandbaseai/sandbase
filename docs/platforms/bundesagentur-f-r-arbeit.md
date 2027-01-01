@@ -2,11 +2,11 @@
 
 Call 3 Bundesagentur für Arbeit endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`arbeitsagentur-de/get-salary-stats`](../models/arbeitsagentur-de/get-salary-stats.md) | Get gross monthly salary percentiles, median earnings, and skill levels from German Entgeltatlas data using a 5-digit KldB occupation code. | variable (reference: $0.002) |
-| [`arbeitsagentur-de/search-jobs`](../models/arbeitsagentur-de/search-jobs.md) | Finding active job postings in Germany and DACH listed on Bundesagentur für Arbeit Jobsuche. | variable (reference: $0.002) |
-| [`arbeitsagentur-de/search-occupations`](../models/arbeitsagentur-de/search-occupations.md) | Looking up official German occupation names and BERUFENET IDs. | variable (reference: $0.002) |
+| [`arbeitsagentur-de/get-salary-stats`](../models/arbeitsagentur-de/get-salary-stats.md) | Get gross monthly salary percentiles, median earnings, and skill levels from German Entgeltatlas data using a 5-digit KldB occupation code. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=arbeitsagentur-de%2Fget-salary-stats#inspect) |
+| [`arbeitsagentur-de/search-jobs`](../models/arbeitsagentur-de/search-jobs.md) | Finding active job postings in Germany and DACH listed on Bundesagentur für Arbeit Jobsuche. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=arbeitsagentur-de%2Fsearch-jobs#inspect) |
+| [`arbeitsagentur-de/search-occupations`](../models/arbeitsagentur-de/search-occupations.md) | Looking up official German occupation names and BERUFENET IDs. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=arbeitsagentur-de%2Fsearch-occupations#inspect) |
 
 ## Quick start
 

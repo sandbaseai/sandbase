@@ -2,11 +2,11 @@
 
 Call 3 NIST NVD endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`nvd/cve`](../models/nvd/cve.md) | You have a CVE id (CVE-2021-44228) or an nvd.nist.gov/vuln/detail URL and need its severity, weakness, affected products, exploitation… | variable (reference: $0.01) |
-| [`nvd/recent`](../models/nvd/recent.md) | Track recent NVD CVE records filtered by rolling day window, CVSS v3 severity, and CISA KEV status. Get CVSS metrics, CWE tags, and CPE… | variable (reference: $0.01) |
-| [`nvd/search`](../models/nvd/search.md) | Find CVEs affecting a product or version (cpe_match cpe:2.3:a:apache:log4j:2.14.1), with a weakness (CWE-79), that are actively exploited… | variable (reference: $0.01) |
+| [`nvd/cve`](../models/nvd/cve.md) | You have a CVE id (CVE-2021-44228) or an nvd.nist.gov/vuln/detail URL and need its severity, weakness, affected products, exploitation… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=nvd%2Fcve#inspect) |
+| [`nvd/recent`](../models/nvd/recent.md) | Track recent NVD CVE records filtered by rolling day window, CVSS v3 severity, and CISA KEV status. Get CVSS metrics, CWE tags, and CPE… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=nvd%2Frecent#inspect) |
+| [`nvd/search`](../models/nvd/search.md) | Find CVEs affecting a product or version (cpe_match cpe:2.3:a:apache:log4j:2.14.1), with a weakness (CWE-79), that are actively exploited… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=nvd%2Fsearch#inspect) |
 
 ## Quick start
 

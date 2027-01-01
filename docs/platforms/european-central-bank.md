@@ -2,11 +2,11 @@
 
 Call 3 European Central Bank endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`ecb/fx-rates`](../models/ecb/fx-rates.md) | Get official European Central Bank reference exchange rates and derived cross rates by currency codes, single dates, or historical date… | variable (reference: $0.01) |
-| [`ecb/search-dataflows`](../models/ecb/search-dataflows.md) | Finding which ECB dataflow holds a statistic, or which dimension codes make up a series key, before calling series. | variable (reference: $0.01) |
-| [`ecb/series`](../models/ecb/series.md) | Euro area statistics from the ECB: €STR (EST B.EU000A2X2A25.WT), key ECB interest rates (FM B.U2.EUR.4F.KR.MRR_FR.LEV, DFR, MLFR), HICP… | variable (reference: $0.01) |
+| [`ecb/fx-rates`](../models/ecb/fx-rates.md) | Get official European Central Bank reference exchange rates and derived cross rates by currency codes, single dates, or historical date… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ecb%2Ffx-rates#inspect) |
+| [`ecb/search-dataflows`](../models/ecb/search-dataflows.md) | Finding which ECB dataflow holds a statistic, or which dimension codes make up a series key, before calling series. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ecb%2Fsearch-dataflows#inspect) |
+| [`ecb/series`](../models/ecb/series.md) | Euro area statistics from the ECB: €STR (EST B.EU000A2X2A25.WT), key ECB interest rates (FM B.U2.EUR.4F.KR.MRR_FR.LEV, DFR, MLFR), HICP… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ecb%2Fseries#inspect) |
 
 ## Quick start
 

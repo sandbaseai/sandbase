@@ -2,12 +2,12 @@
 
 Call 4 METR endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`metr/get-article`](../models/metr/get-article.md) | Reading full structured text and citations from a specific metr.org evaluation report, blog post, or note URL. | variable (reference: $0.001) |
-| [`metr/list-evaluations`](../models/metr/list-evaluations.md) | Discovering all published METR frontier model evaluation reports (such as GPT-5, Claude, o3, DeepSeek) or browsing site sections. | variable (reference: $0.002) |
-| [`metr/list-feed`](../models/metr/list-feed.md) | Monitoring latest METR AI capability evaluations, time-horizon benchmarks, and threat research updates. | variable (reference: $0.002) |
-| [`metr/list-notes`](../models/metr/list-notes.md) | Browsing METR's shorter technical notes, methodology writeups, and empirical observations. | variable (reference: $0.002) |
+| [`metr/get-article`](../models/metr/get-article.md) | Reading full structured text and citations from a specific metr.org evaluation report, blog post, or note URL. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=metr%2Fget-article#inspect) |
+| [`metr/list-evaluations`](../models/metr/list-evaluations.md) | Discovering all published METR frontier model evaluation reports (such as GPT-5, Claude, o3, DeepSeek) or browsing site sections. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=metr%2Flist-evaluations#inspect) |
+| [`metr/list-feed`](../models/metr/list-feed.md) | Monitoring latest METR AI capability evaluations, time-horizon benchmarks, and threat research updates. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=metr%2Flist-feed#inspect) |
+| [`metr/list-notes`](../models/metr/list-notes.md) | Browsing METR's shorter technical notes, methodology writeups, and empirical observations. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=metr%2Flist-notes#inspect) |
 
 ## Quick start
 

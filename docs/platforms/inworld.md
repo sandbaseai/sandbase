@@ -2,9 +2,9 @@
 
 Call 1 Inworld models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`inworld/tts-1.5-max`](../models/inworld/tts-1.5-max.md) | Inworld TTS 1.5 Max converts text into natural, expressive speech with 113 preset voices across 15 languages, including English, Chinese,… | $0.00039 per run in this example (actual price may vary) |
+| [`inworld/tts-1.5-max`](../models/inworld/tts-1.5-max.md) | Inworld TTS 1.5 Max converts text into natural, expressive speech with 113 preset voices across 15 languages, including English, Chinese,… | [$0.00039 per run in this example (actual price may vary)](https://sandbaseai.github.io/cli/?model=inworld%2Ftts-1.5-max#inspect) |
 
 ## Quick start
 

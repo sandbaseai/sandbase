@@ -2,10 +2,10 @@
 
 Call 2 DigiKey US endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`digikey/product`](../models/digikey/product.md) | You have a manufacturer part number, a DigiKey part number or a DigiKey product URL. | variable (reference: $0.01) |
-| [`digikey/search`](../models/digikey/search.md) | You have a product name or part of a part number, such as raspberry pi pico. | variable (reference: $0.01) |
+| [`digikey/product`](../models/digikey/product.md) | You have a manufacturer part number, a DigiKey part number or a DigiKey product URL. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=digikey%2Fproduct#inspect) |
+| [`digikey/search`](../models/digikey/search.md) | You have a product name or part of a part number, such as raspberry pi pico. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=digikey%2Fsearch#inspect) |
 
 ## Quick start
 

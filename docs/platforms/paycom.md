@@ -2,12 +2,12 @@
 
 Call 4 Paycom endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`paycomonline/board`](../models/paycomonline/board.md) | Start here with the employer's clientkey or a pasted paycomonline.net recruitment URL, to get the filter ids search accepts and to check… | variable (reference: $0.01) |
-| [`paycomonline/job`](../models/paycomonline/job.md) | When you have a job_id from search or job_map, or a pasted https://www.paycomonline.net/v4/ats/web.php/portal/{clientkey}/jobs/{job_id} URL. | variable (reference: $0.01) |
-| [`paycomonline/job-map`](../models/paycomonline/job-map.md) | To see where an employer is hiring or to list all open postings in one call without paging; use job for details. | variable (reference: $0.01) |
-| [`paycomonline/search`](../models/paycomonline/search.md) | To list or search one employer's openings; get filter ids from board first. | variable (reference: $0.01) |
+| [`paycomonline/board`](../models/paycomonline/board.md) | Start here with the employer's clientkey or a pasted paycomonline.net recruitment URL, to get the filter ids search accepts and to check… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=paycomonline%2Fboard#inspect) |
+| [`paycomonline/job`](../models/paycomonline/job.md) | When you have a job_id from search or job_map, or a pasted https://www.paycomonline.net/v4/ats/web.php/portal/{clientkey}/jobs/{job_id} URL. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=paycomonline%2Fjob#inspect) |
+| [`paycomonline/job-map`](../models/paycomonline/job-map.md) | To see where an employer is hiring or to list all open postings in one call without paging; use job for details. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=paycomonline%2Fjob-map#inspect) |
+| [`paycomonline/search`](../models/paycomonline/search.md) | To list or search one employer's openings; get filter ids from board first. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=paycomonline%2Fsearch#inspect) |
 
 ## Quick start
 

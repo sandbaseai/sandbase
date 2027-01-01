@@ -2,12 +2,12 @@
 
 Call 4 Trading Economics endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`tradingeconomics/get-indicator`](../models/tradingeconomics/get-indicator.md) | Read the latest print, the next release date and the recent consensus/actual pairs for one indicator; use the returned symbol with… | variable (reference: $0.01) |
-| [`tradingeconomics/get-indicator-history`](../models/tradingeconomics/get-indicator-history.md) | Get the time series of an indicator, its TE forecast path, or the history of consensus-vs-actual for one release series (US CPI: 'cpi… | variable (reference: $0.01) |
-| [`tradingeconomics/get-market-history`](../models/tradingeconomics/get-market-history.md) | Pull historical market price series, closing values, and percentage changes by instrument symbol or page URL, interval, and span. | variable (reference: $0.01) |
-| [`tradingeconomics/search`](../models/tradingeconomics/search.md) | Resolve a phrase like 'us cpi' or 'nonfarm payrolls' to a page URL and symbol; then call get_indicator with the URL or… | variable (reference: $0.01) |
+| [`tradingeconomics/get-indicator`](../models/tradingeconomics/get-indicator.md) | Read the latest print, the next release date and the recent consensus/actual pairs for one indicator; use the returned symbol with… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=tradingeconomics%2Fget-indicator#inspect) |
+| [`tradingeconomics/get-indicator-history`](../models/tradingeconomics/get-indicator-history.md) | Get the time series of an indicator, its TE forecast path, or the history of consensus-vs-actual for one release series (US CPI: 'cpi… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=tradingeconomics%2Fget-indicator-history#inspect) |
+| [`tradingeconomics/get-market-history`](../models/tradingeconomics/get-market-history.md) | Pull historical market price series, closing values, and percentage changes by instrument symbol or page URL, interval, and span. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=tradingeconomics%2Fget-market-history#inspect) |
+| [`tradingeconomics/search`](../models/tradingeconomics/search.md) | Resolve a phrase like 'us cpi' or 'nonfarm payrolls' to a page URL and symbol; then call get_indicator with the URL or… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=tradingeconomics%2Fsearch#inspect) |
 
 ## Quick start
 

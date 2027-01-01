@@ -2,12 +2,12 @@
 
 Call 4 trellis models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`trellis/trellis`](../models/trellis/trellis.md) | TRELLIS by Microsoft generates a textured 3D mesh (GLB) from a single image using structured 3D latents. | $0.02 per call |
-| [`trellis/trellis-2`](../models/trellis/trellis-2.md) | TRELLIS.2 by Microsoft generates a textured 3D model (GLB with PBR materials) from a single image. | $0.1–$0.45 per run in these examples (actual price may fall outside this range) |
-| [`trellis/trellis-2/retexture`](../models/trellis/trellis-2/retexture.md) | TRELLIS.2 Retexture by Microsoft paints new textures onto an existing 3D mesh (GLB, OBJ, PLY or STL) from a reference image. | $0.2–$0.24 per run in these examples (actual price may fall outside this range) |
-| [`trellis/trellis/multi`](../models/trellis/trellis/multi.md) | TRELLIS by Microsoft generates a textured 3D mesh (GLB) from several views of the same object. | $0.02 per call |
+| [`trellis/trellis`](../models/trellis/trellis.md) | TRELLIS by Microsoft generates a textured 3D mesh (GLB) from a single image using structured 3D latents. | [$0.02 per call](https://sandbaseai.github.io/cli/?model=trellis%2Ftrellis#inspect) |
+| [`trellis/trellis-2`](../models/trellis/trellis-2.md) | TRELLIS.2 by Microsoft generates a textured 3D model (GLB with PBR materials) from a single image. | [$0.1–$0.45 per run in these examples (actual price may fall outside this range)](https://sandbaseai.github.io/cli/?model=trellis%2Ftrellis-2#inspect) |
+| [`trellis/trellis-2/retexture`](../models/trellis/trellis-2/retexture.md) | TRELLIS.2 Retexture by Microsoft paints new textures onto an existing 3D mesh (GLB, OBJ, PLY or STL) from a reference image. | [$0.2–$0.24 per run in these examples (actual price may fall outside this range)](https://sandbaseai.github.io/cli/?model=trellis%2Ftrellis-2%2Fretexture#inspect) |
+| [`trellis/trellis/multi`](../models/trellis/trellis/multi.md) | TRELLIS by Microsoft generates a textured 3D mesh (GLB) from several views of the same object. | [$0.02 per call](https://sandbaseai.github.io/cli/?model=trellis%2Ftrellis%2Fmulti#inspect) |
 
 ## Quick start
 

@@ -2,11 +2,11 @@
 
 Call 3 Apple Maps endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`apple-maps/place`](../models/apple-maps/place.md) | Get an Apple Maps place by MUID with name, category, rating, address, phone, website, hours and coordinates. | $0.01 per call |
-| [`apple-maps/search`](../models/apple-maps/search.md) | Search places on Apple Maps by keyword and location, with name, category, rating, address, phone, hours and coordinates. | $0.01 per call |
-| [`apple-maps/search-suggest`](../models/apple-maps/search-suggest.md) | Look up query completions and place recommendations for search terms on Apple Maps. | $0.0015 per run in this example (actual price may vary) |
+| [`apple-maps/place`](../models/apple-maps/place.md) | Get an Apple Maps place by MUID with name, category, rating, address, phone, website, hours and coordinates. | [$0.01 per call](https://sandbaseai.github.io/cli/?model=apple-maps%2Fplace#inspect) |
+| [`apple-maps/search`](../models/apple-maps/search.md) | Search places on Apple Maps by keyword and location, with name, category, rating, address, phone, hours and coordinates. | [$0.01 per call](https://sandbaseai.github.io/cli/?model=apple-maps%2Fsearch#inspect) |
+| [`apple-maps/search-suggest`](../models/apple-maps/search-suggest.md) | Look up query completions and place recommendations for search terms on Apple Maps. | [$0.0015 per run in this example (actual price may vary)](https://sandbaseai.github.io/cli/?model=apple-maps%2Fsearch-suggest#inspect) |
 
 ## Quick start
 

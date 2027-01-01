@@ -2,9 +2,9 @@
 
 Call 1 Hybrid endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`hybrid/video-data`](../models/hybrid/video-data.md) | Parse a shared video link from Douyin, TikTok and other supported platforms and get the video details, author and no-watermark media URLs. | $0.001 per call |
+| [`hybrid/video-data`](../models/hybrid/video-data.md) | Parse a shared video link from Douyin, TikTok and other supported platforms and get the video details, author and no-watermark media URLs. | [$0.001 per call](https://sandbaseai.github.io/cli/?model=hybrid%2Fvideo-data#inspect) |
 
 ## Quick start
 

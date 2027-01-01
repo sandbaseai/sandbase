@@ -2,10 +2,10 @@
 
 Call 2 Apartments.com endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`apartments-com/property`](../models/apartments-com/property.md) | Get an Apartments.com rental property by URL with floor plans, rent, availability, amenities, fees, pet policy and contact info. | $0.00015 per call |
-| [`apartments-com/search`](../models/apartments-com/search.md) | Get rental listings from an Apartments.com search URL with property name, address, rent range, beds and listing link. | $0.00015 per call |
+| [`apartments-com/property`](../models/apartments-com/property.md) | Get an Apartments.com rental property by URL with floor plans, rent, availability, amenities, fees, pet policy and contact info. | [$0.00015 per call](https://sandbaseai.github.io/cli/?model=apartments-com%2Fproperty#inspect) |
+| [`apartments-com/search`](../models/apartments-com/search.md) | Get rental listings from an Apartments.com search URL with property name, address, rent range, beds and listing link. | [$0.00015 per call](https://sandbaseai.github.io/cli/?model=apartments-com%2Fsearch#inspect) |
 
 ## Quick start
 

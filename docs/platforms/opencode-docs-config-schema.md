@@ -2,11 +2,11 @@
 
 Call 3 OpenCode Docs & Config Schema endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`opencode/get-config-schema`](../models/opencode/get-config-schema.md) | Checking valid keys, types, and descriptions for opencode.jsonc configuration files. | variable (reference: $0.002) |
-| [`opencode/get-doc`](../models/opencode/get-doc.md) | Reading a specific OpenCode guide such as config, agents, models, skills, mcp-servers, or permissions. | variable (reference: $0.002) |
-| [`opencode/list-docs`](../models/opencode/list-docs.md) | Discovering OpenCode V2 documentation guides, configuration references, SDK pages, and CLI docs. | variable (reference: $0.002) |
+| [`opencode/get-config-schema`](../models/opencode/get-config-schema.md) | Checking valid keys, types, and descriptions for opencode.jsonc configuration files. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=opencode%2Fget-config-schema#inspect) |
+| [`opencode/get-doc`](../models/opencode/get-doc.md) | Reading a specific OpenCode guide such as config, agents, models, skills, mcp-servers, or permissions. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=opencode%2Fget-doc#inspect) |
+| [`opencode/list-docs`](../models/opencode/list-docs.md) | Discovering OpenCode V2 documentation guides, configuration references, SDK pages, and CLI docs. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=opencode%2Flist-docs#inspect) |
 
 ## Quick start
 

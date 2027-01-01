@@ -2,10 +2,10 @@
 
 Call 2 BigSoundBank endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`bigsoundbank/get-sound`](../models/bigsoundbank/get-sound.md) | After search_sounds, or with a pasted bigsoundbank.com sound URL, when you need the download links, the creator and recording details, or… | variable (reference: $0.01) |
-| [`bigsoundbank/search-sounds`](../models/bigsoundbank/search-sounds.md) | Find free, no-attribution sound effects for a video, game or podcast: "car door slam", "city street ambience", the newest uploads, or… | variable (reference: $0.01) |
+| [`bigsoundbank/get-sound`](../models/bigsoundbank/get-sound.md) | After search_sounds, or with a pasted bigsoundbank.com sound URL, when you need the download links, the creator and recording details, or… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=bigsoundbank%2Fget-sound#inspect) |
+| [`bigsoundbank/search-sounds`](../models/bigsoundbank/search-sounds.md) | Find free, no-attribution sound effects for a video, game or podcast: "car door slam", "city street ambience", the newest uploads, or… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=bigsoundbank%2Fsearch-sounds#inspect) |
 
 ## Quick start
 

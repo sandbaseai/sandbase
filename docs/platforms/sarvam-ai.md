@@ -2,12 +2,12 @@
 
 Call 4 Sarvam AI endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`sarvam/get-doc`](../models/sarvam/get-doc.md) | Reading a specific Sarvam AI guide, model spec, or API reference page by slug or URL. | variable (reference: $0.002) |
-| [`sarvam/get-pricing`](../models/sarvam/get-pricing.md) | Checking current Sarvam AI plans (salary as you go, Pro, Growth, Business, Enterprise) and per-model INR token pricing. | variable (reference: $0.002) |
-| [`sarvam/list-models`](../models/sarvam/list-models.md) | Discovering models hosted on Sarvam AI Token Factory, comparing context windows, modalities, and INR token pricing. | variable (reference: $0.002) |
-| [`sarvam/search-docs`](../models/sarvam/search-docs.md) | Finding Sarvam AI speech-to-text, text-to-speech, translation, Document AI, Voice Agents, or Token Factory doc pages. | variable (reference: $0.002) |
+| [`sarvam/get-doc`](../models/sarvam/get-doc.md) | Reading a specific Sarvam AI guide, model spec, or API reference page by slug or URL. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=sarvam%2Fget-doc#inspect) |
+| [`sarvam/get-pricing`](../models/sarvam/get-pricing.md) | Checking current Sarvam AI plans (salary as you go, Pro, Growth, Business, Enterprise) and per-model INR token pricing. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=sarvam%2Fget-pricing#inspect) |
+| [`sarvam/list-models`](../models/sarvam/list-models.md) | Discovering models hosted on Sarvam AI Token Factory, comparing context windows, modalities, and INR token pricing. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=sarvam%2Flist-models#inspect) |
+| [`sarvam/search-docs`](../models/sarvam/search-docs.md) | Finding Sarvam AI speech-to-text, text-to-speech, translation, Document AI, Voice Agents, or Token Factory doc pages. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=sarvam%2Fsearch-docs#inspect) |
 
 ## Quick start
 

@@ -8,16 +8,16 @@ Choose a category, then open an ID for pricing, inputs and code examples.
 
 ## Video models
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`topaz/bit-depth/video`](../models/topaz/bit-depth/video.md) | Topaz Bit Depth converts 8-bit SDR video to 10-bit with Topaz Labs Hyperion 3, removing banding in gradients while keeping the source… | variable (reference: $1.2) |
-| [`topaz/upscale/video`](../models/topaz/upscale/video.md) | Topaz Video Upscale enlarges a video 1× to 4× and cleans it up with adjustable noise, halo and compression-artifact reduction, detail… | variable (reference: $0.1) |
+| [`topaz/bit-depth/video`](../models/topaz/bit-depth/video.md) | Topaz Bit Depth converts 8-bit SDR video to 10-bit with Topaz Labs Hyperion 3, removing banding in gradients while keeping the source… | [variable (reference: $1.2)](https://sandbaseai.github.io/cli/?model=topaz%2Fbit-depth%2Fvideo#inspect) |
+| [`topaz/upscale/video`](../models/topaz/upscale/video.md) | Topaz Video Upscale enlarges a video 1× to 4× and cleans it up with adjustable noise, halo and compression-artifact reduction, detail… | [variable (reference: $0.1)](https://sandbaseai.github.io/cli/?model=topaz%2Fupscale%2Fvideo#inspect) |
 
 ## Image models
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`topaz/upscale/image`](../models/topaz/upscale/image.md) | Upscale Image is Topaz Labs's intelligent image editing model. Transform, retouch, and reimagine existing images using text prompts - from… | variable (reference: $0.08) |
+| [`topaz/upscale/image`](../models/topaz/upscale/image.md) | Upscale Image is Topaz Labs's intelligent image editing model. Transform, retouch, and reimagine existing images using text prompts - from… | [variable (reference: $0.08)](https://sandbaseai.github.io/cli/?model=topaz%2Fupscale%2Fimage#inspect) |
 
 ## Quick start
 

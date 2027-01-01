@@ -2,10 +2,10 @@
 
 Call 2 RS Components products endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`rs-online/get-product`](../models/rs-online/get-product.md) | Get specifications, datasheets, pricing tiers, and inventory schedules for an RS Components item using a stock number or product URL. | variable (reference: $0.01) |
-| [`rs-online/search-products`](../models/rs-online/search-products.md) | Start here to find RS products or map a manufacturer part number to an RS stock number. | variable (reference: $0.01) |
+| [`rs-online/get-product`](../models/rs-online/get-product.md) | Get specifications, datasheets, pricing tiers, and inventory schedules for an RS Components item using a stock number or product URL. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=rs-online%2Fget-product#inspect) |
+| [`rs-online/search-products`](../models/rs-online/search-products.md) | Start here to find RS products or map a manufacturer part number to an RS stock number. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=rs-online%2Fsearch-products#inspect) |
 
 ## Quick start
 

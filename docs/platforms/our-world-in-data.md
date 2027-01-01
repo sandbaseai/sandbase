@@ -2,12 +2,12 @@
 
 Call 4 Our World in Data endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`ourworldindata/get-chart-data`](../models/ourworldindata/get-chart-data.md) | Retrieving actual numeric indicator values over time for one or more countries from an OWID Grapher chart. | variable (reference: $0.002) |
-| [`ourworldindata/get-chart-metadata`](../models/ourworldindata/get-chart-metadata.md) | Checking exact measurement units, timespans, citations, and column definitions for an OWID Grapher chart. | variable (reference: $0.002) |
-| [`ourworldindata/search-articles`](../models/ourworldindata/search-articles.md) | Finding OWID research reports, methodology explainers, and topic pages. | variable (reference: $0.002) |
-| [`ourworldindata/search-charts`](../models/ourworldindata/search-charts.md) | Finding the exact Grapher chart slug before retrieving chart metadata or CSV time-series data. | variable (reference: $0.002) |
+| [`ourworldindata/get-chart-data`](../models/ourworldindata/get-chart-data.md) | Retrieving actual numeric indicator values over time for one or more countries from an OWID Grapher chart. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=ourworldindata%2Fget-chart-data#inspect) |
+| [`ourworldindata/get-chart-metadata`](../models/ourworldindata/get-chart-metadata.md) | Checking exact measurement units, timespans, citations, and column definitions for an OWID Grapher chart. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=ourworldindata%2Fget-chart-metadata#inspect) |
+| [`ourworldindata/search-articles`](../models/ourworldindata/search-articles.md) | Finding OWID research reports, methodology explainers, and topic pages. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=ourworldindata%2Fsearch-articles#inspect) |
+| [`ourworldindata/search-charts`](../models/ourworldindata/search-charts.md) | Finding the exact Grapher chart slug before retrieving chart metadata or CSV time-series data. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=ourworldindata%2Fsearch-charts#inspect) |
 
 ## Quick start
 

@@ -2,14 +2,14 @@
 
 Call 6 Ballotpedia endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`ballotpedia/ballot-measure-details`](../models/ballotpedia/ballot-measure-details.md) | After ballot_for_date or districts_for_coordinate, with a ballot measure id. | variable (reference: $0.01) |
-| [`ballotpedia/districts-for-coordinate`](../models/ballotpedia/districts-for-coordinate.md) | Coordinate to district identifiers and date-specific boundaries. | variable (reference: $0.01) |
-| [`ballotpedia/geocode-address`](../models/ballotpedia/geocode-address.md) | Start here when you have an address; every other function takes a coordinate or an id. | variable (reference: $0.01) |
-| [`ballotpedia/latest`](../models/ballotpedia/latest.md) | Polling Ballotpedia for new election coverage around the 2026 midterms: results reports, battleground and race analysis, ballot measure… | variable (reference: $0.002) |
-| [`ballotpedia/officeholders-for-coordinate`](../models/ballotpedia/officeholders-for-coordinate.md) | Who represents this location right now. | variable (reference: $0.01) |
-| [`ballotpedia/statewide-races`](../models/ballotpedia/statewide-races.md) | Questions like 'who is running for governor of New Hampshire', 'who is the Democratic nominee for NH governor', 'which candidates are on… | variable (reference: $0.01) |
+| [`ballotpedia/ballot-measure-details`](../models/ballotpedia/ballot-measure-details.md) | After ballot_for_date or districts_for_coordinate, with a ballot measure id. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ballotpedia%2Fballot-measure-details#inspect) |
+| [`ballotpedia/districts-for-coordinate`](../models/ballotpedia/districts-for-coordinate.md) | Coordinate to district identifiers and date-specific boundaries. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ballotpedia%2Fdistricts-for-coordinate#inspect) |
+| [`ballotpedia/geocode-address`](../models/ballotpedia/geocode-address.md) | Start here when you have an address; every other function takes a coordinate or an id. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ballotpedia%2Fgeocode-address#inspect) |
+| [`ballotpedia/latest`](../models/ballotpedia/latest.md) | Polling Ballotpedia for new election coverage around the 2026 midterms: results reports, battleground and race analysis, ballot measure… | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=ballotpedia%2Flatest#inspect) |
+| [`ballotpedia/officeholders-for-coordinate`](../models/ballotpedia/officeholders-for-coordinate.md) | Who represents this location right now. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ballotpedia%2Fofficeholders-for-coordinate#inspect) |
+| [`ballotpedia/statewide-races`](../models/ballotpedia/statewide-races.md) | Questions like 'who is running for governor of New Hampshire', 'who is the Democratic nominee for NH governor', 'which candidates are on… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ballotpedia%2Fstatewide-races#inspect) |
 
 ## Quick start
 

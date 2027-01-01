@@ -2,10 +2,10 @@
 
 Call 2 US Department of Justice API endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`justice/list-blog-entries`](../models/justice/list-blog-entries.md) | Retrieving official DOJ blog posts (Justice Blog, FOIA Post, etc.) or filtering them by title. | variable (reference: $0.002) |
-| [`justice/list-press-releases`](../models/justice/list-press-releases.md) | Retrieving DOJ press releases, enforcement announcements, indictments, settlements, or filtering them by title. | variable (reference: $0.002) |
+| [`justice/list-blog-entries`](../models/justice/list-blog-entries.md) | Retrieving official DOJ blog posts (Justice Blog, FOIA Post, etc.) or filtering them by title. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=justice%2Flist-blog-entries#inspect) |
+| [`justice/list-press-releases`](../models/justice/list-press-releases.md) | Retrieving DOJ press releases, enforcement announcements, indictments, settlements, or filtering them by title. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=justice%2Flist-press-releases#inspect) |
 
 ## Quick start
 

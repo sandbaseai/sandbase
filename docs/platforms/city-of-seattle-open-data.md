@@ -2,11 +2,11 @@
 
 Call 3 City of Seattle Open Data endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`data-seattle/contractor-activity`](../models/data-seattle/contractor-activity.md) | Who is most active in Seattle for a permit type, area or period; market share of contractors. | variable (reference: $0.01) |
-| [`data-seattle/get-permit`](../models/data-seattle/get-permit.md) | A permit number from search_permits, an SDCI link or a document, when every published detail is needed. | variable (reference: $0.01) |
-| [`data-seattle/search-permits`](../models/data-seattle/search-permits.md) | Permit history at an address, a contractor's jobs, new permits or land use decisions since a date, large projects above a value. | variable (reference: $0.01) |
+| [`data-seattle/contractor-activity`](../models/data-seattle/contractor-activity.md) | Who is most active in Seattle for a permit type, area or period; market share of contractors. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=data-seattle%2Fcontractor-activity#inspect) |
+| [`data-seattle/get-permit`](../models/data-seattle/get-permit.md) | A permit number from search_permits, an SDCI link or a document, when every published detail is needed. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=data-seattle%2Fget-permit#inspect) |
+| [`data-seattle/search-permits`](../models/data-seattle/search-permits.md) | Permit history at an address, a contractor's jobs, new permits or land use decisions since a date, large projects above a value. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=data-seattle%2Fsearch-permits#inspect) |
 
 ## Quick start
 

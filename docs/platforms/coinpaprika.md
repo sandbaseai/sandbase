@@ -2,12 +2,12 @@
 
 Call 4 CoinPaprika endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`coinpaprika/coin-detail`](../models/coinpaprika/coin-detail.md) | Fetching descriptive and technical metadata for a cryptocurrency by CoinPaprika coin_id. | variable (reference: $0.002) |
-| [`coinpaprika/coin-ticker`](../models/coinpaprika/coin-ticker.md) | Fetching real-time USD pricing and market metrics for a specific cryptocurrency. | variable (reference: $0.002) |
-| [`coinpaprika/global-stats`](../models/coinpaprika/global-stats.md) | Checking overall crypto market capitalization, 24h volume, and BTC dominance. | variable (reference: $0.002) |
-| [`coinpaprika/search-coins`](../models/coinpaprika/search-coins.md) | Finding CoinPaprika coin_id slugs (like 'btc-bitcoin') for a token name or ticker symbol. | variable (reference: $0.002) |
+| [`coinpaprika/coin-detail`](../models/coinpaprika/coin-detail.md) | Fetching descriptive and technical metadata for a cryptocurrency by CoinPaprika coin_id. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=coinpaprika%2Fcoin-detail#inspect) |
+| [`coinpaprika/coin-ticker`](../models/coinpaprika/coin-ticker.md) | Fetching real-time USD pricing and market metrics for a specific cryptocurrency. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=coinpaprika%2Fcoin-ticker#inspect) |
+| [`coinpaprika/global-stats`](../models/coinpaprika/global-stats.md) | Checking overall crypto market capitalization, 24h volume, and BTC dominance. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=coinpaprika%2Fglobal-stats#inspect) |
+| [`coinpaprika/search-coins`](../models/coinpaprika/search-coins.md) | Finding CoinPaprika coin_id slugs (like 'btc-bitcoin') for a token name or ticker symbol. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=coinpaprika%2Fsearch-coins#inspect) |
 
 ## Quick start
 

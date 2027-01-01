@@ -2,10 +2,10 @@
 
 Call 2 bol.com endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`bol/product`](../models/bol/product.md) | Get public bol.com product details by product id or URL: title, brand, EAN, buy-box EUR price and reference price, seller, delivery… | variable (reference: $0.01) |
-| [`bol/search`](../models/bol/search.md) | Search bol.com (Dutch storefront) by keyword and return one result page (about 24 products): product id, title, brand, EUR price and… | variable (reference: $0.01) |
+| [`bol/product`](../models/bol/product.md) | Get public bol.com product details by product id or URL: title, brand, EAN, buy-box EUR price and reference price, seller, delivery… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=bol%2Fproduct#inspect) |
+| [`bol/search`](../models/bol/search.md) | Search bol.com (Dutch storefront) by keyword and return one result page (about 24 products): product id, title, brand, EUR price and… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=bol%2Fsearch#inspect) |
 
 ## Quick start
 

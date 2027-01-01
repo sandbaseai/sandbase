@@ -2,12 +2,12 @@
 
 Call 4 RunPod endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`runpod/get-doc`](../models/runpod/get-doc.md) | Extracting full technical guidance from a specific docs.runpod.io URL or path. | variable (reference: $0.002) |
-| [`runpod/list-cpu-flavors`](../models/runpod/list-cpu-flavors.md) | Checking RunPod CPU pod families (Compute-Optimized, General Purpose, Memory-Optimized). | variable (reference: $0.001) |
-| [`runpod/list-gpu-pricing`](../models/runpod/list-gpu-pricing.md) | Comparing RunPod GPU cloud pricing (H100, A100, MI300X, RTX 4090, etc.) by VRAM or cloud tier. | variable (reference: $0.001) |
-| [`runpod/search-docs`](../models/runpod/search-docs.md) | Finding RunPod documentation URLs for Pods, Serverless, CLI, API reference, or billing. | variable (reference: $0.002) |
+| [`runpod/get-doc`](../models/runpod/get-doc.md) | Extracting full technical guidance from a specific docs.runpod.io URL or path. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=runpod%2Fget-doc#inspect) |
+| [`runpod/list-cpu-flavors`](../models/runpod/list-cpu-flavors.md) | Checking RunPod CPU pod families (Compute-Optimized, General Purpose, Memory-Optimized). | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=runpod%2Flist-cpu-flavors#inspect) |
+| [`runpod/list-gpu-pricing`](../models/runpod/list-gpu-pricing.md) | Comparing RunPod GPU cloud pricing (H100, A100, MI300X, RTX 4090, etc.) by VRAM or cloud tier. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=runpod%2Flist-gpu-pricing#inspect) |
+| [`runpod/search-docs`](../models/runpod/search-docs.md) | Finding RunPod documentation URLs for Pods, Serverless, CLI, API reference, or billing. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=runpod%2Fsearch-docs#inspect) |
 
 ## Quick start
 

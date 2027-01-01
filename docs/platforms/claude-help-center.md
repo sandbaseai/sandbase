@@ -2,13 +2,13 @@
 
 Call 5 Claude Help Center endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`claude-help/get-article`](../models/claude-help/get-article.md) | To read a Claude Help Center article: plan and billing rules, usage and length limits, account and data controls, Team and Enterprise… | variable (reference: $0.01) |
-| [`claude-help/list-articles`](../models/claude-help/list-articles.md) | To browse one area of the Claude Help Center, for example all Team and Enterprise plan articles or all Claude Code articles, before… | variable (reference: $0.01) |
-| [`claude-help/list-collections`](../models/claude-help/list-collections.md) | To see how the Claude Help Center is organized (Claude, Pro and Max plans, Team and Enterprise, Claude Code, API and Console, privacy and… | variable (reference: $0.01) |
-| [`claude-help/release-notes`](../models/claude-help/release-notes.md) | To answer what changed in Claude and when: new features, model launches and plan changes since a date, or the latest release notes. | variable (reference: $0.01) |
-| [`claude-help/search-articles`](../models/claude-help/search-articles.md) | To find the Claude Help Center article that answers a question about Claude plans and what they include, billing, seats, promotional or… | variable (reference: $0.01) |
+| [`claude-help/get-article`](../models/claude-help/get-article.md) | To read a Claude Help Center article: plan and billing rules, usage and length limits, account and data controls, Team and Enterprise… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=claude-help%2Fget-article#inspect) |
+| [`claude-help/list-articles`](../models/claude-help/list-articles.md) | To browse one area of the Claude Help Center, for example all Team and Enterprise plan articles or all Claude Code articles, before… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=claude-help%2Flist-articles#inspect) |
+| [`claude-help/list-collections`](../models/claude-help/list-collections.md) | To see how the Claude Help Center is organized (Claude, Pro and Max plans, Team and Enterprise, Claude Code, API and Console, privacy and… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=claude-help%2Flist-collections#inspect) |
+| [`claude-help/release-notes`](../models/claude-help/release-notes.md) | To answer what changed in Claude and when: new features, model launches and plan changes since a date, or the latest release notes. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=claude-help%2Frelease-notes#inspect) |
+| [`claude-help/search-articles`](../models/claude-help/search-articles.md) | To find the Claude Help Center article that answers a question about Claude plans and what they include, billing, seats, promotional or… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=claude-help%2Fsearch-articles#inspect) |
 
 ## Quick start
 

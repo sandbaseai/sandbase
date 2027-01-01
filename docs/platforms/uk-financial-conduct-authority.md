@@ -2,10 +2,10 @@
 
 Call 2 UK Financial Conduct Authority endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`fca-org-uk/get-page`](../models/fca-org-uk/get-page.md) | Extracting the full text, dates, categories, and PDF attachment links from an fca.org.uk news, publication, or warning page. | variable (reference: $0.002) |
-| [`fca-org-uk/list-feed`](../models/fca-org-uk/list-feed.md) | Listing or filtering recent FCA press releases, speeches, statements, policy statements, consultation papers, or unauthorised-firm warnings. | variable (reference: $0.002) |
+| [`fca-org-uk/get-page`](../models/fca-org-uk/get-page.md) | Extracting the full text, dates, categories, and PDF attachment links from an fca.org.uk news, publication, or warning page. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=fca-org-uk%2Fget-page#inspect) |
+| [`fca-org-uk/list-feed`](../models/fca-org-uk/list-feed.md) | Listing or filtering recent FCA press releases, speeches, statements, policy statements, consultation papers, or unauthorised-firm warnings. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=fca-org-uk%2Flist-feed#inspect) |
 
 ## Quick start
 

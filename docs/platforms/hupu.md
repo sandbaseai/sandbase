@@ -2,11 +2,11 @@
 
 Call 3 Hupu endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`hupu/board-threads`](../models/hupu/board-threads.md) | List discussion threads from a designated Hupu board using its board slug or link. | $0.045 per run in this example (actual price may vary) |
-| [`hupu/thread-detail`](../models/hupu/thread-detail.md) | Get content, author information, and engagement statistics for a single Hupu forum thread using its URL or thread ID. | $0.025001 per run in this example (actual price may vary) |
-| [`hupu/thread-replies`](../models/hupu/thread-replies.md) | List paginated replies from a specific Hupu forum thread using its URL or thread ID. | $0.045 per run in this example (actual price may vary) |
+| [`hupu/board-threads`](../models/hupu/board-threads.md) | List discussion threads from a designated Hupu board using its board slug or link. | [$0.045 per run in this example (actual price may vary)](https://sandbaseai.github.io/cli/?model=hupu%2Fboard-threads#inspect) |
+| [`hupu/thread-detail`](../models/hupu/thread-detail.md) | Get content, author information, and engagement statistics for a single Hupu forum thread using its URL or thread ID. | [$0.025001 per run in this example (actual price may vary)](https://sandbaseai.github.io/cli/?model=hupu%2Fthread-detail#inspect) |
+| [`hupu/thread-replies`](../models/hupu/thread-replies.md) | List paginated replies from a specific Hupu forum thread using its URL or thread ID. | [$0.045 per run in this example (actual price may vary)](https://sandbaseai.github.io/cli/?model=hupu%2Fthread-replies#inspect) |
 
 ## Quick start
 

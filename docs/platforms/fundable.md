@@ -2,11 +2,11 @@
 
 Call 3 Fundable endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`fundable/deals`](../models/fundable/deals.md) | Search and filter funding rounds by company, investor, and round details | variable (reference: $0.06) |
-| [`fundable/industry-search`](../models/fundable/industry-search.md) | Search industries and super categories by name | $0 per run |
-| [`fundable/location-search`](../models/fundable/location-search.md) | Search locations by name and optionally filter by type | $0 per run |
+| [`fundable/deals`](../models/fundable/deals.md) | Search and filter funding rounds by company, investor, and round details | [variable (reference: $0.06)](https://sandbaseai.github.io/cli/?model=fundable%2Fdeals#inspect) |
+| [`fundable/industry-search`](../models/fundable/industry-search.md) | Search industries and super categories by name | [$0 per run](https://sandbaseai.github.io/cli/?model=fundable%2Findustry-search#inspect) |
+| [`fundable/location-search`](../models/fundable/location-search.md) | Search locations by name and optionally filter by type | [$0 per run](https://sandbaseai.github.io/cli/?model=fundable%2Flocation-search#inspect) |
 
 ## Quick start
 

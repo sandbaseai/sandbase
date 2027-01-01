@@ -2,10 +2,10 @@
 
 Call 2 Draft Sharks NFL rankings endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`draftsharks/ros-rankings`](../models/draftsharks/ros-rankings.md) | Rest-of-season trade and waiver value for a position. | variable (reference: $0.01) |
-| [`draftsharks/weekly-rankings`](../models/draftsharks/weekly-rankings.md) | Weekly start/sit rankings and point projections for a position, for example week 4 half-PPR quarterbacks. | variable (reference: $0.01) |
+| [`draftsharks/ros-rankings`](../models/draftsharks/ros-rankings.md) | Rest-of-season trade and waiver value for a position. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=draftsharks%2Fros-rankings#inspect) |
+| [`draftsharks/weekly-rankings`](../models/draftsharks/weekly-rankings.md) | Weekly start/sit rankings and point projections for a position, for example week 4 half-PPR quarterbacks. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=draftsharks%2Fweekly-rankings#inspect) |
 
 ## Quick start
 

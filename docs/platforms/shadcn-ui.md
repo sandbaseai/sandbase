@@ -2,12 +2,12 @@
 
 Call 4 shadcn/ui endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`shadcn/get-color-palette`](../models/shadcn/get-color-palette.md) | Use to retrieve official shadcn/ui light and dark theme CSS tokens for a base color. | variable (reference: $0.001) |
-| [`shadcn/get-component`](../models/shadcn/get-component.md) | Use when you need the actual source code, dependencies, and file paths for a specific shadcn/ui component. | variable (reference: $0.001) |
-| [`shadcn/search-components`](../models/shadcn/search-components.md) | Use to discover available shadcn/ui components and get their exact slug for get_component. | variable (reference: $0.002) |
-| [`shadcn/search-registries`](../models/shadcn/search-registries.md) | Use to discover third-party shadcn-compatible component libraries and registries. | variable (reference: $0.002) |
+| [`shadcn/get-color-palette`](../models/shadcn/get-color-palette.md) | Use to retrieve official shadcn/ui light and dark theme CSS tokens for a base color. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=shadcn%2Fget-color-palette#inspect) |
+| [`shadcn/get-component`](../models/shadcn/get-component.md) | Use when you need the actual source code, dependencies, and file paths for a specific shadcn/ui component. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=shadcn%2Fget-component#inspect) |
+| [`shadcn/search-components`](../models/shadcn/search-components.md) | Use to discover available shadcn/ui components and get their exact slug for get_component. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=shadcn%2Fsearch-components#inspect) |
+| [`shadcn/search-registries`](../models/shadcn/search-registries.md) | Use to discover third-party shadcn-compatible component libraries and registries. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=shadcn%2Fsearch-registries#inspect) |
 
 ## Quick start
 

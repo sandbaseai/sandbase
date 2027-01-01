@@ -2,11 +2,11 @@
 
 Call 3 Flipp endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`flipp/get-flyer`](../models/flipp/get-flyer.md) | Reading a retailer's weekly ad item by item. | variable (reference: $0.01) |
-| [`flipp/list-flyers`](../models/flipp/list-flyers.md) | Finding which retailers post a weekly ad near a location, or a flyer id for get_flyer. | variable (reference: $0.01) |
-| [`flipp/search-deals`](../models/flipp/search-deals.md) | Comparing who has an item on sale this week near a location, or finding coupons for a brand. | variable (reference: $0.01) |
+| [`flipp/get-flyer`](../models/flipp/get-flyer.md) | Reading a retailer's weekly ad item by item. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=flipp%2Fget-flyer#inspect) |
+| [`flipp/list-flyers`](../models/flipp/list-flyers.md) | Finding which retailers post a weekly ad near a location, or a flyer id for get_flyer. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=flipp%2Flist-flyers#inspect) |
+| [`flipp/search-deals`](../models/flipp/search-deals.md) | Comparing who has an item on sale this week near a location, or finding coupons for a brand. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=flipp%2Fsearch-deals#inspect) |
 
 ## Quick start
 

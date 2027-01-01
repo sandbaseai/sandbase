@@ -2,9 +2,9 @@
 
 Call 1 Fiverr endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`fiverr/search`](../models/fiverr/search.md) | Retrieve Fiverr gig listings from search or category URLs. Returns gig details including titles, pricing, delivery durations, and seller… | variable (reference: $0.036) |
+| [`fiverr/search`](../models/fiverr/search.md) | Retrieve Fiverr gig listings from search or category URLs. Returns gig details including titles, pricing, delivery durations, and seller… | [variable (reference: $0.036)](https://sandbaseai.github.io/cli/?model=fiverr%2Fsearch#inspect) |
 
 ## Quick start
 

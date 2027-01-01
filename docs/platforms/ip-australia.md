@@ -2,11 +2,11 @@
 
 Call 3 IP Australia endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`search-ipaustralia-gov-au/get-trademark`](../models/search-ipaustralia-gov-au/get-trademark.md) | After a search returned a trade mark number, or with a pasted /trademarks/search/view/{number} URL. | variable (reference: $0.01) |
-| [`search-ipaustralia-gov-au/search-trademarks`](../models/search-ipaustralia-gov-au/search-trademarks.md) | Start here with a word, brand, owner name or trade mark number. | variable (reference: $0.01) |
-| [`search-ipaustralia-gov-au/search-trademarks-advanced`](../models/search-ipaustralia-gov-au/search-trademarks-advanced.md) | When the search needs filters beyond a free-text term. | variable (reference: $0.01) |
+| [`search-ipaustralia-gov-au/get-trademark`](../models/search-ipaustralia-gov-au/get-trademark.md) | After a search returned a trade mark number, or with a pasted /trademarks/search/view/{number} URL. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=search-ipaustralia-gov-au%2Fget-trademark#inspect) |
+| [`search-ipaustralia-gov-au/search-trademarks`](../models/search-ipaustralia-gov-au/search-trademarks.md) | Start here with a word, brand, owner name or trade mark number. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=search-ipaustralia-gov-au%2Fsearch-trademarks#inspect) |
+| [`search-ipaustralia-gov-au/search-trademarks-advanced`](../models/search-ipaustralia-gov-au/search-trademarks-advanced.md) | When the search needs filters beyond a free-text term. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=search-ipaustralia-gov-au%2Fsearch-trademarks-advanced#inspect) |
 
 ## Quick start
 

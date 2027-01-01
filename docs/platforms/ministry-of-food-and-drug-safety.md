@@ -2,11 +2,11 @@
 
 Call 3 Ministry of Food and Drug Safety endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`mfds-go-kr/get-post`](../models/mfds-go-kr/get-post.md) | Reading the full content and downloadable documents of a specific MFDS post. | variable (reference: $0.002) |
-| [`mfds-go-kr/list-board`](../models/mfds-go-kr/list-board.md) | Browsing or searching South Korean food and drug safety standards, recalls, notices, or press releases. | variable (reference: $0.002) |
-| [`mfds-go-kr/list-sitemap`](../models/mfds-go-kr/list-sitemap.md) | Discovering indexed URLs, last-modified dates, and priorities published in MFDS's XML sitemap. | variable (reference: $0.002) |
+| [`mfds-go-kr/get-post`](../models/mfds-go-kr/get-post.md) | Reading the full content and downloadable documents of a specific MFDS post. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=mfds-go-kr%2Fget-post#inspect) |
+| [`mfds-go-kr/list-board`](../models/mfds-go-kr/list-board.md) | Browsing or searching South Korean food and drug safety standards, recalls, notices, or press releases. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=mfds-go-kr%2Flist-board#inspect) |
+| [`mfds-go-kr/list-sitemap`](../models/mfds-go-kr/list-sitemap.md) | Discovering indexed URLs, last-modified dates, and priorities published in MFDS's XML sitemap. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=mfds-go-kr%2Flist-sitemap#inspect) |
 
 ## Quick start
 

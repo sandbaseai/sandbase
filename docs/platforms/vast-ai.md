@@ -2,12 +2,12 @@
 
 Call 4 Vast.ai endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`vast/get-doc`](../models/vast/get-doc.md) | Reading a specific Vast.ai guide, CLI reference, or REST API specification page. | variable (reference: $0.002) |
-| [`vast/gpu-pricing-summary`](../models/vast/gpu-pricing-summary.md) | Comparing live market pricing across GPU tiers on Vast.ai without scanning individual host listings. | variable (reference: $0.002) |
-| [`vast/search-docs`](../models/vast/search-docs.md) | Finding Vast.ai CLI, REST API, serverless, template, SSH, and pricing documentation. | variable (reference: $0.002) |
-| [`vast/search-gpu-offers`](../models/vast/search-gpu-offers.md) | Finding real-time GPU cloud instances, hourly prices, VRAM, DLPerf, bandwidth, and locations on Vast.ai. | variable (reference: $0.002) |
+| [`vast/get-doc`](../models/vast/get-doc.md) | Reading a specific Vast.ai guide, CLI reference, or REST API specification page. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=vast%2Fget-doc#inspect) |
+| [`vast/gpu-pricing-summary`](../models/vast/gpu-pricing-summary.md) | Comparing live market pricing across GPU tiers on Vast.ai without scanning individual host listings. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=vast%2Fgpu-pricing-summary#inspect) |
+| [`vast/search-docs`](../models/vast/search-docs.md) | Finding Vast.ai CLI, REST API, serverless, template, SSH, and pricing documentation. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=vast%2Fsearch-docs#inspect) |
+| [`vast/search-gpu-offers`](../models/vast/search-gpu-offers.md) | Finding real-time GPU cloud instances, hourly prices, VRAM, DLPerf, bandwidth, and locations on Vast.ai. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=vast%2Fsearch-gpu-offers#inspect) |
 
 ## Quick start
 

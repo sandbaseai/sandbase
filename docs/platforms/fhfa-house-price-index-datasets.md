@@ -2,11 +2,11 @@
 
 Call 3 FHFA House Price Index datasets endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`fhfa/records-get`](../models/fhfa/records-get.md) | Pull a single FHFA House Price Index record by dataset name and source record ID. Access index values, geography details, and period… | variable (reference: $0.01) |
-| [`fhfa/records-list`](../models/fhfa/records-list.md) | To collect every index row of one dataset; iterate `next_cursor` until null. | variable (reference: $0.01) |
-| [`fhfa/source-status`](../models/fhfa/source-status.md) | Before a collection run, to learn whether a dataset moved since the last snapshot, and to get the URL and size of files the downstream… | variable (reference: $0.01) |
+| [`fhfa/records-get`](../models/fhfa/records-get.md) | Pull a single FHFA House Price Index record by dataset name and source record ID. Access index values, geography details, and period… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=fhfa%2Frecords-get#inspect) |
+| [`fhfa/records-list`](../models/fhfa/records-list.md) | To collect every index row of one dataset; iterate `next_cursor` until null. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=fhfa%2Frecords-list#inspect) |
+| [`fhfa/source-status`](../models/fhfa/source-status.md) | Before a collection run, to learn whether a dataset moved since the last snapshot, and to get the URL and size of files the downstream… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=fhfa%2Fsource-status#inspect) |
 
 ## Quick start
 

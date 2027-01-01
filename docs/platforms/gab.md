@@ -2,12 +2,12 @@
 
 Call 4 Gab endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`gab/post`](../models/gab/post.md) | Get content, author information, media links, and engagement counts for an individual Gab post using its URL. | $0.002084 per run in this example (actual price may vary) |
-| [`gab/profile`](../models/gab/profile.md) | Get public profile information and account statistics for a Gab user using their handle or profile URL. | $0.002084 per run in this example (actual price may vary) |
-| [`gab/replies`](../models/gab/replies.md) | List replies to a specific Gab post using its URL. | $0.002084–$0.01042 per run in these examples (actual price may fall outside this range) |
-| [`gab/user-posts`](../models/gab/user-posts.md) | List timeline posts from a specific Gab user profile by username. Returns post text, timestamps, engagement metrics, media links, and… | $0.002084–$0.01042 per run in these examples (actual price may fall outside this range) |
+| [`gab/post`](../models/gab/post.md) | Get content, author information, media links, and engagement counts for an individual Gab post using its URL. | [$0.002084 per run in this example (actual price may vary)](https://sandbaseai.github.io/cli/?model=gab%2Fpost#inspect) |
+| [`gab/profile`](../models/gab/profile.md) | Get public profile information and account statistics for a Gab user using their handle or profile URL. | [$0.002084 per run in this example (actual price may vary)](https://sandbaseai.github.io/cli/?model=gab%2Fprofile#inspect) |
+| [`gab/replies`](../models/gab/replies.md) | List replies to a specific Gab post using its URL. | [$0.002084–$0.01042 per run in these examples (actual price may fall outside this range)](https://sandbaseai.github.io/cli/?model=gab%2Freplies#inspect) |
+| [`gab/user-posts`](../models/gab/user-posts.md) | List timeline posts from a specific Gab user profile by username. Returns post text, timestamps, engagement metrics, media links, and… | [$0.002084–$0.01042 per run in these examples (actual price may fall outside this range)](https://sandbaseai.github.io/cli/?model=gab%2Fuser-posts#inspect) |
 
 ## Quick start
 

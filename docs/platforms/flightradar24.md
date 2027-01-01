@@ -2,9 +2,9 @@
 
 Call 1 Flightradar24 endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`flightradar24/flights`](../models/flightradar24/flights.md) | Get live flights from Flightradar24 by airport, flight number, airline, aircraft type or map bounds, with position, altitude, speed, route… | $0.01 per call |
+| [`flightradar24/flights`](../models/flightradar24/flights.md) | Get live flights from Flightradar24 by airport, flight number, airline, aircraft type or map bounds, with position, altitude, speed, route… | [$0.01 per call](https://sandbaseai.github.io/cli/?model=flightradar24%2Fflights#inspect) |
 
 ## Quick start
 

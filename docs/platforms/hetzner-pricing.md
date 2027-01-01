@@ -2,13 +2,13 @@
 
 Call 5 Hetzner pricing endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`hetzner/cloud-servers`](../models/hetzner/cloud-servers.md) | Compare Hetzner Cloud VM prices across locations or find the cheapest type with a given vCPU count. | variable (reference: $0.01) |
-| [`hetzner/dedicated-servers`](../models/hetzner/dedicated-servers.md) | Compare dedicated bare-metal servers or find the product key for a model before calling dedicated_server or product_price. | variable (reference: $0.01) |
-| [`hetzner/product-price`](../models/hetzner/product-price.md) | Price a product key returned by dedicated_servers, or any ROBOT_/CLOUD_ id seen on hetzner.com. | variable (reference: $0.01) |
-| [`hetzner/server-auction`](../models/hetzner/server-auction.md) | Find available servers in the Hetzner Server Auction by CPU, RAM, and datacenter to return hardware specs, pricing, and scheduled price… | variable (reference: $0.01) |
-| [`hetzner/tax-rates`](../models/hetzner/tax-rates.md) | Turn a net Hetzner price into the gross price for a customer country. | variable (reference: $0.01) |
+| [`hetzner/cloud-servers`](../models/hetzner/cloud-servers.md) | Compare Hetzner Cloud VM prices across locations or find the cheapest type with a given vCPU count. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=hetzner%2Fcloud-servers#inspect) |
+| [`hetzner/dedicated-servers`](../models/hetzner/dedicated-servers.md) | Compare dedicated bare-metal servers or find the product key for a model before calling dedicated_server or product_price. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=hetzner%2Fdedicated-servers#inspect) |
+| [`hetzner/product-price`](../models/hetzner/product-price.md) | Price a product key returned by dedicated_servers, or any ROBOT_/CLOUD_ id seen on hetzner.com. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=hetzner%2Fproduct-price#inspect) |
+| [`hetzner/server-auction`](../models/hetzner/server-auction.md) | Find available servers in the Hetzner Server Auction by CPU, RAM, and datacenter to return hardware specs, pricing, and scheduled price… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=hetzner%2Fserver-auction#inspect) |
+| [`hetzner/tax-rates`](../models/hetzner/tax-rates.md) | Turn a net Hetzner price into the gross price for a customer country. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=hetzner%2Ftax-rates#inspect) |
 
 ## Quick start
 

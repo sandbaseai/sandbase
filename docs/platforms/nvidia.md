@@ -2,9 +2,9 @@
 
 Call 1 NVIDIA models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`nvidia/nemotron-3-nano-omni/audio`](../models/nvidia/nemotron-3-nano-omni/audio.md) | Nemotron 3 Nano Omni Audio by NVIDIA listens to up to 50 minutes of audio and answers an English prompt about it in text, for… | variable (reference: $0.01) |
+| [`nvidia/nemotron-3-nano-omni/audio`](../models/nvidia/nemotron-3-nano-omni/audio.md) | Nemotron 3 Nano Omni Audio by NVIDIA listens to up to 50 minutes of audio and answers an English prompt about it in text, for… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=nvidia%2Fnemotron-3-nano-omni%2Faudio#inspect) |
 
 ## Quick start
 

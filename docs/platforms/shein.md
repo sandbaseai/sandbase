@@ -2,10 +2,10 @@
 
 Call 2 SHEIN endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`shein/product`](../models/shein/product.md) | Look up comprehensive product details for a SHEIN US catalog item using its product ID. Get pricing, stock counts, size variants,… | variable (reference: $0.0048) |
-| [`shein/search`](../models/shein/search.md) | Search the SHEIN US catalog by keyword to retrieve product listings with prices, stock status, ratings, and image links. | variable (reference: $0.0048) |
+| [`shein/product`](../models/shein/product.md) | Look up comprehensive product details for a SHEIN US catalog item using its product ID. Get pricing, stock counts, size variants,… | [variable (reference: $0.0048)](https://sandbaseai.github.io/cli/?model=shein%2Fproduct#inspect) |
+| [`shein/search`](../models/shein/search.md) | Search the SHEIN US catalog by keyword to retrieve product listings with prices, stock status, ratings, and image links. | [variable (reference: $0.0048)](https://sandbaseai.github.io/cli/?model=shein%2Fsearch#inspect) |
 
 ## Quick start
 

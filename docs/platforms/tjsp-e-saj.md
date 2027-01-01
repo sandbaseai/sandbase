@@ -2,10 +2,10 @@
 
 Call 2 TJSP e-SAJ endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`esaj-tjsp-jus-br/get-case`](../models/esaj-tjsp-jus-br/get-case.md) | After search_cases, or when you already have a CNJ number or a show.do URL. | variable (reference: $0.01) |
-| [`esaj-tjsp-jus-br/get-case-movements`](../models/esaj-tjsp-jus-br/get-case-movements.md) | For the procedural history of a case found with search_cases or get_case. | variable (reference: $0.01) |
+| [`esaj-tjsp-jus-br/get-case`](../models/esaj-tjsp-jus-br/get-case.md) | After search_cases, or when you already have a CNJ number or a show.do URL. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=esaj-tjsp-jus-br%2Fget-case#inspect) |
+| [`esaj-tjsp-jus-br/get-case-movements`](../models/esaj-tjsp-jus-br/get-case-movements.md) | For the procedural history of a case found with search_cases or get_case. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=esaj-tjsp-jus-br%2Fget-case-movements#inspect) |
 
 ## Quick start
 

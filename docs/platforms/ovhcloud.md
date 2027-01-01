@@ -2,12 +2,12 @@
 
 Call 4 OVHcloud endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`ovhcloud/list-api-endpoints`](../models/ovhcloud/list-api-endpoints.md) | Discovering OVHcloud API paths, HTTP methods, response types, and lifecycle status. | variable (reference: $0.002) |
-| [`ovhcloud/list-api-models`](../models/ovhcloud/list-api-models.md) | Inspecting OVHcloud API object schemas, field counts, and enum types. | variable (reference: $0.002) |
-| [`ovhcloud/list-cloud-catalog`](../models/ovhcloud/list-cloud-catalog.md) | Querying OVHcloud Public Cloud instance, GPU, AI, and storage pricing SKUs by subsidiary and keyword. | variable (reference: $0.002) |
-| [`ovhcloud/list-vps-plans`](../models/ovhcloud/list-vps-plans.md) | Comparing OVHcloud VPS tiers, plan codes, and monthly pricing. | variable (reference: $0.002) |
+| [`ovhcloud/list-api-endpoints`](../models/ovhcloud/list-api-endpoints.md) | Discovering OVHcloud API paths, HTTP methods, response types, and lifecycle status. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=ovhcloud%2Flist-api-endpoints#inspect) |
+| [`ovhcloud/list-api-models`](../models/ovhcloud/list-api-models.md) | Inspecting OVHcloud API object schemas, field counts, and enum types. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=ovhcloud%2Flist-api-models#inspect) |
+| [`ovhcloud/list-cloud-catalog`](../models/ovhcloud/list-cloud-catalog.md) | Querying OVHcloud Public Cloud instance, GPU, AI, and storage pricing SKUs by subsidiary and keyword. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=ovhcloud%2Flist-cloud-catalog#inspect) |
+| [`ovhcloud/list-vps-plans`](../models/ovhcloud/list-vps-plans.md) | Comparing OVHcloud VPS tiers, plan codes, and monthly pricing. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=ovhcloud%2Flist-vps-plans#inspect) |
 
 ## Quick start
 

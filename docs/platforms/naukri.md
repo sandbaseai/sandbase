@@ -2,10 +2,10 @@
 
 Call 2 Naukri endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`naukri/company-jobs`](../models/naukri/company-jobs.md) | List active job listings from a specific employer profile on Naukri or Naukrigulf using the company URL. | $0.002084–$0.01042 per run in these examples (actual price may fall outside this range) |
-| [`naukri/search`](../models/naukri/search.md) | Search job listings on Naukri using keywords. Returns matching job postings with company names, locations, experience requirements,… | $0.002084–$0.008336 per run in these examples (actual price may fall outside this range) |
+| [`naukri/company-jobs`](../models/naukri/company-jobs.md) | List active job listings from a specific employer profile on Naukri or Naukrigulf using the company URL. | [$0.002084–$0.01042 per run in these examples (actual price may fall outside this range)](https://sandbaseai.github.io/cli/?model=naukri%2Fcompany-jobs#inspect) |
+| [`naukri/search`](../models/naukri/search.md) | Search job listings on Naukri using keywords. Returns matching job postings with company names, locations, experience requirements,… | [$0.002084–$0.008336 per run in these examples (actual price may fall outside this range)](https://sandbaseai.github.io/cli/?model=naukri%2Fsearch#inspect) |
 
 ## Quick start
 

@@ -2,11 +2,11 @@
 
 Call 3 EIA endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`eia/data`](../models/eia/data.md) | One page of observations from an EIA route (`<route>/data`) at a frequency, filtered by facet codes and a period range, sorted, with… | variable (reference: $0.01) |
-| [`eia/facet-values`](../models/eia/facet-values.md) | List every value of one facet on a route (for example `sectorid` on `electricity/retail-sales`, or `series` on `petroleum/pri/spt`) with… | variable (reference: $0.01) |
-| [`eia/routes`](../models/eia/routes.md) | Navigate the EIA API v2 route hierarchy. | variable (reference: $0.01) |
+| [`eia/data`](../models/eia/data.md) | One page of observations from an EIA route (`<route>/data`) at a frequency, filtered by facet codes and a period range, sorted, with… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=eia%2Fdata#inspect) |
+| [`eia/facet-values`](../models/eia/facet-values.md) | List every value of one facet on a route (for example `sectorid` on `electricity/retail-sales`, or `series` on `petroleum/pri/spt`) with… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=eia%2Ffacet-values#inspect) |
+| [`eia/routes`](../models/eia/routes.md) | Navigate the EIA API v2 route hierarchy. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=eia%2Froutes#inspect) |
 
 ## Quick start
 

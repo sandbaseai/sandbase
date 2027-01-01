@@ -2,10 +2,10 @@
 
 Call 2 Whole Foods Market endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`whole-foods/product`](../models/whole-foods/product.md) | Get a Whole Foods Market product by URL with name, brand, price, size, ingredients, nutrition and dietary labels. | $0.00015 per call |
-| [`whole-foods/search`](../models/whole-foods/search.md) | Search Whole Foods Market grocery products by keyword with name, brand, price, size and product URL, optionally for a store. | $0.00015 per call |
+| [`whole-foods/product`](../models/whole-foods/product.md) | Get a Whole Foods Market product by URL with name, brand, price, size, ingredients, nutrition and dietary labels. | [$0.00015 per call](https://sandbaseai.github.io/cli/?model=whole-foods%2Fproduct#inspect) |
+| [`whole-foods/search`](../models/whole-foods/search.md) | Search Whole Foods Market grocery products by keyword with name, brand, price, size and product URL, optionally for a store. | [$0.00015 per call](https://sandbaseai.github.io/cli/?model=whole-foods%2Fsearch#inspect) |
 
 ## Quick start
 

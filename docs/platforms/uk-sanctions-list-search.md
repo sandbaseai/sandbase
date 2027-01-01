@@ -2,11 +2,11 @@
 
 Call 3 UK Sanctions List Search endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`search-uk-sanctions-list-service-gov-uk/get-designation`](../models/search-uk-sanctions-list-service-gov-uk/get-designation.md) | After search_designations, with hits[].document_key; or with a Unique ID or a pasted designation URL… | variable (reference: $0.01) |
-| [`search-uk-sanctions-list-service-gov-uk/list-filters`](../models/search-uk-sanctions-list-service-gov-uk/list-filters.md) | Before a filtered search_designations call, to pick valid regime or measure values. | variable (reference: $0.01) |
-| [`search-uk-sanctions-list-service-gov-uk/search-designations`](../models/search-uk-sanctions-list-service-gov-uk/search-designations.md) | To find designations by name, alias or identifier, or to enumerate designations under a regime or filter. | variable (reference: $0.01) |
+| [`search-uk-sanctions-list-service-gov-uk/get-designation`](../models/search-uk-sanctions-list-service-gov-uk/get-designation.md) | After search_designations, with hits[].document_key; or with a Unique ID or a pasted designation URL… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=search-uk-sanctions-list-service-gov-uk%2Fget-designation#inspect) |
+| [`search-uk-sanctions-list-service-gov-uk/list-filters`](../models/search-uk-sanctions-list-service-gov-uk/list-filters.md) | Before a filtered search_designations call, to pick valid regime or measure values. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=search-uk-sanctions-list-service-gov-uk%2Flist-filters#inspect) |
+| [`search-uk-sanctions-list-service-gov-uk/search-designations`](../models/search-uk-sanctions-list-service-gov-uk/search-designations.md) | To find designations by name, alias or identifier, or to enumerate designations under a regime or filter. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=search-uk-sanctions-list-service-gov-uk%2Fsearch-designations#inspect) |
 
 ## Quick start
 

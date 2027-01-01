@@ -2,9 +2,9 @@
 
 Call 1 FlightStats endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`flightstats/flight-status`](../models/flightstats/flight-status.md) | Status, delay, gate or diversion of a specific flight. | variable (reference: $0.01) |
+| [`flightstats/flight-status`](../models/flightstats/flight-status.md) | Status, delay, gate or diversion of a specific flight. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=flightstats%2Fflight-status#inspect) |
 
 ## Quick start
 

@@ -2,9 +2,9 @@
 
 Call 1 Dice endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`dice/search`](../models/dice/search.md) | Search tech job postings on Dice by keyword, geographic location, and posting recency. Returns matching job listings with titles,… | $0.002084–$0.01042 per run in these examples (actual price may fall outside this range) |
+| [`dice/search`](../models/dice/search.md) | Search tech job postings on Dice by keyword, geographic location, and posting recency. Returns matching job listings with titles,… | [$0.002084–$0.01042 per run in these examples (actual price may fall outside this range)](https://sandbaseai.github.io/cli/?model=dice%2Fsearch#inspect) |
 
 ## Quick start
 

@@ -2,10 +2,10 @@
 
 Call 2 Bank of England endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`bankofengland-co-uk/get-bank-rate`](../models/bankofengland-co-uk/get-bank-rate.md) | Looking up the UK central bank base interest rate over a historical or recent date window. | variable (reference: $0.002) |
-| [`bankofengland-co-uk/get-series`](../models/bankofengland-co-uk/get-series.md) | Retrieving UK central bank policy rates, exchange rates, money market rates, or gilt yields by BoE series code. | variable (reference: $0.002) |
+| [`bankofengland-co-uk/get-bank-rate`](../models/bankofengland-co-uk/get-bank-rate.md) | Looking up the UK central bank base interest rate over a historical or recent date window. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=bankofengland-co-uk%2Fget-bank-rate#inspect) |
+| [`bankofengland-co-uk/get-series`](../models/bankofengland-co-uk/get-series.md) | Retrieving UK central bank policy rates, exchange rates, money market rates, or gilt yields by BoE series code. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=bankofengland-co-uk%2Fget-series#inspect) |
 
 ## Quick start
 

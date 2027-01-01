@@ -2,14 +2,14 @@
 
 Call 6 Kickstarter endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`kickstarter/get-project`](../models/kickstarter/get-project.md) | Full detail, reward tiers and add-ons for a project found with search_projects or suggest_projects, or from a pasted… | variable (reference: $0.01) |
-| [`kickstarter/get-project-stats`](../models/kickstarter/get-project-stats.md) | Refresh backers and pledged totals for a known project without re-reading the full page. | variable (reference: $0.01) |
-| [`kickstarter/list-categories`](../models/kickstarter/list-categories.md) | Find category ids and tag slugs for search_projects. | variable (reference: $0.01) |
-| [`kickstarter/search-locations`](../models/kickstarter/search-locations.md) | Turn a city or region name into a `woe_id` before filtering search_projects by location. | variable (reference: $0.01) |
-| [`kickstarter/search-projects`](../models/kickstarter/search-projects.md) | Discover projects before fetching one with get_project. | variable (reference: $0.01) |
-| [`kickstarter/suggest-projects`](../models/kickstarter/suggest-projects.md) | Resolve a project name to its id, creator and slug quickly; prefer search_projects for filtered, paginated discovery. | variable (reference: $0.01) |
+| [`kickstarter/get-project`](../models/kickstarter/get-project.md) | Full detail, reward tiers and add-ons for a project found with search_projects or suggest_projects, or from a pasted… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=kickstarter%2Fget-project#inspect) |
+| [`kickstarter/get-project-stats`](../models/kickstarter/get-project-stats.md) | Refresh backers and pledged totals for a known project without re-reading the full page. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=kickstarter%2Fget-project-stats#inspect) |
+| [`kickstarter/list-categories`](../models/kickstarter/list-categories.md) | Find category ids and tag slugs for search_projects. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=kickstarter%2Flist-categories#inspect) |
+| [`kickstarter/search-locations`](../models/kickstarter/search-locations.md) | Turn a city or region name into a `woe_id` before filtering search_projects by location. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=kickstarter%2Fsearch-locations#inspect) |
+| [`kickstarter/search-projects`](../models/kickstarter/search-projects.md) | Discover projects before fetching one with get_project. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=kickstarter%2Fsearch-projects#inspect) |
+| [`kickstarter/suggest-projects`](../models/kickstarter/suggest-projects.md) | Resolve a project name to its id, creator and slug quickly; prefer search_projects for filtered, paginated discovery. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=kickstarter%2Fsuggest-projects#inspect) |
 
 ## Quick start
 

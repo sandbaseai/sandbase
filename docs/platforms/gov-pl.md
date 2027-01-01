@@ -2,11 +2,11 @@
 
 Call 3 Gov.pl endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`gov-pl/get-page`](../models/gov-pl/get-page.md) | Reading the full text, publication date, summary, and links of a specific gov.pl page. | variable (reference: $0.002) |
-| [`gov-pl/list-ministries`](../models/gov-pl/list-ministries.md) | Discovering official Polish ministries, their portal slugs, and ministry URLs. | variable (reference: $0.002) |
-| [`gov-pl/search`](../models/gov-pl/search.md) | Finding Polish government services, legal guides, or ministry announcements by keyword. | variable (reference: $0.002) |
+| [`gov-pl/get-page`](../models/gov-pl/get-page.md) | Reading the full text, publication date, summary, and links of a specific gov.pl page. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=gov-pl%2Fget-page#inspect) |
+| [`gov-pl/list-ministries`](../models/gov-pl/list-ministries.md) | Discovering official Polish ministries, their portal slugs, and ministry URLs. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=gov-pl%2Flist-ministries#inspect) |
+| [`gov-pl/search`](../models/gov-pl/search.md) | Finding Polish government services, legal guides, or ministry announcements by keyword. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=gov-pl%2Fsearch#inspect) |
 
 ## Quick start
 

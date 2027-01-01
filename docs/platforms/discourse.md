@@ -2,11 +2,11 @@
 
 Call 3 Discourse endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`discourse/latest-topics`](../models/discourse/latest-topics.md) | List the latest active public topics from developer and AI Discourse forums with engagement metrics and category tags. Accepts an optional… | $0.014395 per run in this example (actual price may vary) |
-| [`discourse/search-posts`](../models/discourse/search-posts.md) | Search public forum posts and replies across supported Discourse communities using full-text keywords. | $0.013209 per run in this example (actual price may vary) |
-| [`discourse/topic-detail`](../models/discourse/topic-detail.md) | Get posts and thread metrics from a forum topic using a topic URL or numeric topic identifier. | $0.005041 per run in this example (actual price may vary) |
+| [`discourse/latest-topics`](../models/discourse/latest-topics.md) | List the latest active public topics from developer and AI Discourse forums with engagement metrics and category tags. Accepts an optional… | [$0.014395 per run in this example (actual price may vary)](https://sandbaseai.github.io/cli/?model=discourse%2Flatest-topics#inspect) |
+| [`discourse/search-posts`](../models/discourse/search-posts.md) | Search public forum posts and replies across supported Discourse communities using full-text keywords. | [$0.013209 per run in this example (actual price may vary)](https://sandbaseai.github.io/cli/?model=discourse%2Fsearch-posts#inspect) |
+| [`discourse/topic-detail`](../models/discourse/topic-detail.md) | Get posts and thread metrics from a forum topic using a topic URL or numeric topic identifier. | [$0.005041 per run in this example (actual price may vary)](https://sandbaseai.github.io/cli/?model=discourse%2Ftopic-detail#inspect) |
 
 ## Quick start
 

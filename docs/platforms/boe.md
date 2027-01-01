@@ -2,11 +2,11 @@
 
 Call 3 BOE endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`boe-es/daily-summary`](../models/boe-es/daily-summary.md) | Listing official publications, laws, appointments, or mercantile notices published on a specific date in BOE or BORME. | variable (reference: $0.002) |
-| [`boe-es/get-legislation`](../models/boe-es/get-legislation.md) | Looking up the title, rank, department, effective date, consolidation status, and ELI/HTML URLs of a specific Spanish law. | variable (reference: $0.002) |
-| [`boe-es/list-legislation`](../models/boe-es/list-legislation.md) | Browsing or paginating consolidated Spanish laws updated within a date window. | variable (reference: $0.002) |
+| [`boe-es/daily-summary`](../models/boe-es/daily-summary.md) | Listing official publications, laws, appointments, or mercantile notices published on a specific date in BOE or BORME. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=boe-es%2Fdaily-summary#inspect) |
+| [`boe-es/get-legislation`](../models/boe-es/get-legislation.md) | Looking up the title, rank, department, effective date, consolidation status, and ELI/HTML URLs of a specific Spanish law. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=boe-es%2Fget-legislation#inspect) |
+| [`boe-es/list-legislation`](../models/boe-es/list-legislation.md) | Browsing or paginating consolidated Spanish laws updated within a date window. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=boe-es%2Flist-legislation#inspect) |
 
 ## Quick start
 

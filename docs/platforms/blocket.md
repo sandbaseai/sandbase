@@ -2,12 +2,12 @@
 
 Call 4 Blocket endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`blocket-se/filter-values`](../models/blocket-se/filter-values.md) | Before a search that needs a code you do not have. | variable (reference: $0.001) |
-| [`blocket-se/listing`](../models/blocket-se/listing.md) | Checking one listing found with a search or pasted as a blocket.se link: is it still available, and its price, description, photos,… | variable (reference: $0.004) |
-| [`blocket-se/search-cars`](../models/blocket-se/search-cars.md) | Finding or pricing used, new or leased cars and vans in Sweden. | variable (reference: $0.004) |
-| [`blocket-se/search-goods`](../models/blocket-se/search-goods.md) | Finding or pricing used goods in Sweden: computers, electronics, furniture, wheels and car parts, sports gear, clothes, collectibles. | variable (reference: $0.004) |
+| [`blocket-se/filter-values`](../models/blocket-se/filter-values.md) | Before a search that needs a code you do not have. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=blocket-se%2Ffilter-values#inspect) |
+| [`blocket-se/listing`](../models/blocket-se/listing.md) | Checking one listing found with a search or pasted as a blocket.se link: is it still available, and its price, description, photos,… | [variable (reference: $0.004)](https://sandbaseai.github.io/cli/?model=blocket-se%2Flisting#inspect) |
+| [`blocket-se/search-cars`](../models/blocket-se/search-cars.md) | Finding or pricing used, new or leased cars and vans in Sweden. | [variable (reference: $0.004)](https://sandbaseai.github.io/cli/?model=blocket-se%2Fsearch-cars#inspect) |
+| [`blocket-se/search-goods`](../models/blocket-se/search-goods.md) | Finding or pricing used goods in Sweden: computers, electronics, furniture, wheels and car parts, sports gear, clothes, collectibles. | [variable (reference: $0.004)](https://sandbaseai.github.io/cli/?model=blocket-se%2Fsearch-goods#inspect) |
 
 ## Quick start
 

@@ -2,13 +2,13 @@
 
 Call 5 Virginia SCC endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`cis-scc-virginia/get-entity`](../models/cis-scc-virginia/get-entity.md) | After search_entities, to read the full record and current status of one entity. | variable (reference: $0.01) |
-| [`cis-scc-virginia/get-entity-agent-history`](../models/cis-scc-virginia/get-entity-agent-history.md) | To see past and current registered agents of an entity. | variable (reference: $0.01) |
-| [`cis-scc-virginia/get-entity-filings`](../models/cis-scc-virginia/get-entity-filings.md) | To list an entity's filings and their document ids after search_entities or get_entity. | variable (reference: $0.01) |
-| [`cis-scc-virginia/get-entity-name-history`](../models/cis-scc-virginia/get-entity-name-history.md) | To see former and fictitious names of an entity. | variable (reference: $0.01) |
-| [`cis-scc-virginia/search-entities`](../models/cis-scc-virginia/search-entities.md) | Start here to find an entity's business_id and SCC entity id; use get_entity for the full record. | variable (reference: $0.01) |
+| [`cis-scc-virginia/get-entity`](../models/cis-scc-virginia/get-entity.md) | After search_entities, to read the full record and current status of one entity. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=cis-scc-virginia%2Fget-entity#inspect) |
+| [`cis-scc-virginia/get-entity-agent-history`](../models/cis-scc-virginia/get-entity-agent-history.md) | To see past and current registered agents of an entity. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=cis-scc-virginia%2Fget-entity-agent-history#inspect) |
+| [`cis-scc-virginia/get-entity-filings`](../models/cis-scc-virginia/get-entity-filings.md) | To list an entity's filings and their document ids after search_entities or get_entity. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=cis-scc-virginia%2Fget-entity-filings#inspect) |
+| [`cis-scc-virginia/get-entity-name-history`](../models/cis-scc-virginia/get-entity-name-history.md) | To see former and fictitious names of an entity. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=cis-scc-virginia%2Fget-entity-name-history#inspect) |
+| [`cis-scc-virginia/search-entities`](../models/cis-scc-virginia/search-entities.md) | Start here to find an entity's business_id and SCC entity id; use get_entity for the full record. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=cis-scc-virginia%2Fsearch-entities#inspect) |
 
 ## Quick start
 

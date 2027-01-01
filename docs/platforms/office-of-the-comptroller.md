@@ -2,11 +2,11 @@
 
 Call 3 Office of the Comptroller endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`occ/list-bulletins`](../models/occ/list-bulletins.md) | Checking recent Office of the Comptroller of the Currency banking bulletins and regulatory guidance. | variable (reference: $0.002) |
-| [`occ/list-news`](../models/occ/list-news.md) | Tracking OCC news releases, Comptroller speeches, congressional testimony, or OCC publications. | variable (reference: $0.002) |
-| [`occ/search-enforcement-actions`](../models/occ/search-enforcement-actions.md) | Looking up OCC banking enforcement actions, civil money penalties, cease and desist orders, or prohibition orders. | variable (reference: $0.002) |
+| [`occ/list-bulletins`](../models/occ/list-bulletins.md) | Checking recent Office of the Comptroller of the Currency banking bulletins and regulatory guidance. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=occ%2Flist-bulletins#inspect) |
+| [`occ/list-news`](../models/occ/list-news.md) | Tracking OCC news releases, Comptroller speeches, congressional testimony, or OCC publications. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=occ%2Flist-news#inspect) |
+| [`occ/search-enforcement-actions`](../models/occ/search-enforcement-actions.md) | Looking up OCC banking enforcement actions, civil money penalties, cease and desist orders, or prohibition orders. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=occ%2Fsearch-enforcement-actions#inspect) |
 
 ## Quick start
 

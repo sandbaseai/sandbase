@@ -2,9 +2,9 @@
 
 Call 1 Pixelcut models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`pixelcut/video-background-removal`](../models/pixelcut/video-background-removal.md) | Video Background Removal by Pixelcut - AI-powered video editing and transformation. Apply style transfer, motion control, lip-sync, and… | variable (reference: $0.11) |
+| [`pixelcut/video-background-removal`](../models/pixelcut/video-background-removal.md) | Video Background Removal by Pixelcut - AI-powered video editing and transformation. Apply style transfer, motion control, lip-sync, and… | [variable (reference: $0.11)](https://sandbaseai.github.io/cli/?model=pixelcut%2Fvideo-background-removal#inspect) |
 
 ## Quick start
 

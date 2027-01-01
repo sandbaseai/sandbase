@@ -2,12 +2,12 @@
 
 Call 4 bid.cars endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`bid-cars/get-lot`](../models/bid-cars/get-lot.md) | Read one lot in full after `search_lots`, or from a VIN or a bid.cars lot URL. | variable (reference: $0.01) |
-| [`bid-cars/makes-models`](../models/bid-cars/makes-models.md) | Discover valid `make` / `model` / `vehicle_type` values for `search_lots`, or count active lots per model. | variable (reference: $0.01) |
-| [`bid-cars/search-lots`](../models/bid-cars/search-lots.md) | Browse or filter lots currently at auction; find the lot id or VIN for `get_lot` and `similar_sold_lots`. | variable (reference: $0.01) |
-| [`bid-cars/similar-sold-lots`](../models/bid-cars/similar-sold-lots.md) | Price a lot against recent sales after `search_lots` or `get_lot`. | variable (reference: $0.01) |
+| [`bid-cars/get-lot`](../models/bid-cars/get-lot.md) | Read one lot in full after `search_lots`, or from a VIN or a bid.cars lot URL. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=bid-cars%2Fget-lot#inspect) |
+| [`bid-cars/makes-models`](../models/bid-cars/makes-models.md) | Discover valid `make` / `model` / `vehicle_type` values for `search_lots`, or count active lots per model. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=bid-cars%2Fmakes-models#inspect) |
+| [`bid-cars/search-lots`](../models/bid-cars/search-lots.md) | Browse or filter lots currently at auction; find the lot id or VIN for `get_lot` and `similar_sold_lots`. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=bid-cars%2Fsearch-lots#inspect) |
+| [`bid-cars/similar-sold-lots`](../models/bid-cars/similar-sold-lots.md) | Price a lot against recent sales after `search_lots` or `get_lot`. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=bid-cars%2Fsimilar-sold-lots#inspect) |
 
 ## Quick start
 

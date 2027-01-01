@@ -2,9 +2,9 @@
 
 Call 1 Owler endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`owler/company`](../models/owler/company.md) | Retrieve firmographic data, executive leadership, financial metrics, and competitor information using an Owler company profile URL. | $0.001791 per run in this example (actual price may vary) |
+| [`owler/company`](../models/owler/company.md) | Retrieve firmographic data, executive leadership, financial metrics, and competitor information using an Owler company profile URL. | [$0.001791 per run in this example (actual price may vary)](https://sandbaseai.github.io/cli/?model=owler%2Fcompany#inspect) |
 
 ## Quick start
 

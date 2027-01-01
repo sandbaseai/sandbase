@@ -2,9 +2,9 @@
 
 Call 1 filings.xbrl.org endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`filings-xbrl/filings`](../models/filings-xbrl/filings.md) | Use with an LEI (gleif-org resolves one from a name, a KvK number or a codice fiscale) to find a listed company's ESEF annual reports, or… | variable (reference: $0.01) |
+| [`filings-xbrl/filings`](../models/filings-xbrl/filings.md) | Use with an LEI (gleif-org resolves one from a name, a KvK number or a codice fiscale) to find a listed company's ESEF annual reports, or… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=filings-xbrl%2Ffilings#inspect) |
 
 ## Quick start
 

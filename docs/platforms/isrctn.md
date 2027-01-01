@@ -2,9 +2,9 @@
 
 Call 1 ISRCTN endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`isrctn/search`](../models/isrctn/search.md) | Find ISRCTN studies on a topic, from a sponsor or funder, in a country or with a recruitment status, before calling study for the full… | variable (reference: $0.01) |
+| [`isrctn/search`](../models/isrctn/search.md) | Find ISRCTN studies on a topic, from a sponsor or funder, in a country or with a recruitment status, before calling study for the full… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=isrctn%2Fsearch#inspect) |
 
 ## Quick start
 

@@ -2,11 +2,11 @@
 
 Call 3 Delaware Corporations endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`delaware-corps/entity`](../models/delaware-corps/entity.md) | You have a Delaware file number (from `search` or a filing) and need the registration record and registered agent. | variable (reference: $0.01) |
-| [`delaware-corps/registered-agents`](../models/delaware-corps/registered-agents.md) | You need the contact details of a Delaware registered agent named on an entity record, or the full list of agents the Division posts. | variable (reference: $0.01) |
-| [`delaware-corps/search`](../models/delaware-corps/search.md) | You know an entity name or a Delaware file number and need the matching registrations and their file numbers; follow up with `entity` for… | variable (reference: $0.01) |
+| [`delaware-corps/entity`](../models/delaware-corps/entity.md) | You have a Delaware file number (from `search` or a filing) and need the registration record and registered agent. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=delaware-corps%2Fentity#inspect) |
+| [`delaware-corps/registered-agents`](../models/delaware-corps/registered-agents.md) | You need the contact details of a Delaware registered agent named on an entity record, or the full list of agents the Division posts. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=delaware-corps%2Fregistered-agents#inspect) |
+| [`delaware-corps/search`](../models/delaware-corps/search.md) | You know an entity name or a Delaware file number and need the matching registrations and their file numbers; follow up with `entity` for… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=delaware-corps%2Fsearch#inspect) |
 
 ## Quick start
 

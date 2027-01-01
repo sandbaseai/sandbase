@@ -2,11 +2,11 @@
 
 Call 3 Korean Law Information Center endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`korea-law/law`](../models/korea-law/law.md) | Quoting or checking what a Korean law says, now or on a past date. | variable (reference: $0.004) |
-| [`korea-law/search`](../models/korea-law/search.md) | Finding a Korean law's exact title or id from a keyword, or browsing laws on a topic. | variable (reference: $0.002) |
-| [`korea-law/versions`](../models/korea-law/versions.md) | Tracing how a Korean law changed, or getting the id of an older or upcoming version. | variable (reference: $0.002) |
+| [`korea-law/law`](../models/korea-law/law.md) | Quoting or checking what a Korean law says, now or on a past date. | [variable (reference: $0.004)](https://sandbaseai.github.io/cli/?model=korea-law%2Flaw#inspect) |
+| [`korea-law/search`](../models/korea-law/search.md) | Finding a Korean law's exact title or id from a keyword, or browsing laws on a topic. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=korea-law%2Fsearch#inspect) |
+| [`korea-law/versions`](../models/korea-law/versions.md) | Tracing how a Korean law changed, or getting the id of an older or upcoming version. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=korea-law%2Fversions#inspect) |
 
 ## Quick start
 

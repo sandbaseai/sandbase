@@ -2,10 +2,10 @@
 
 Call 2 Washington L&I endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`data-wa/get-license`](../models/data-wa/get-license.md) | Verify a contractor before hiring or before trusting a permit's contractor: status, expiry, insurance and who owns or signs for the… | variable (reference: $0.01) |
-| [`data-wa/search-contractors`](../models/data-wa/search-contractors.md) | Find or verify a Washington contractor, list contractors by trade and place, or poll for new registrations (effective_after) and… | variable (reference: $0.01) |
+| [`data-wa/get-license`](../models/data-wa/get-license.md) | Verify a contractor before hiring or before trusting a permit's contractor: status, expiry, insurance and who owns or signs for the… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=data-wa%2Fget-license#inspect) |
+| [`data-wa/search-contractors`](../models/data-wa/search-contractors.md) | Find or verify a Washington contractor, list contractors by trade and place, or poll for new registrations (effective_after) and… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=data-wa%2Fsearch-contractors#inspect) |
 
 ## Quick start
 

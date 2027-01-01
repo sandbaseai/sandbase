@@ -2,10 +2,10 @@
 
 Call 2 US Census endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`censusdata-xyz/explore-variables`](../models/censusdata-xyz/explore-variables.md) | Discover which US Census variables exist for a topic keyword. | $0 per run |
-| [`censusdata-xyz/query`](../models/censusdata-xyz/query.md) | Ask any US Census question in plain English for a state, county, city, metro area, or ZIP code. | $0.01 per call |
+| [`censusdata-xyz/explore-variables`](../models/censusdata-xyz/explore-variables.md) | Discover which US Census variables exist for a topic keyword. | [$0 per run](https://sandbaseai.github.io/cli/?model=censusdata-xyz%2Fexplore-variables#inspect) |
+| [`censusdata-xyz/query`](../models/censusdata-xyz/query.md) | Ask any US Census question in plain English for a state, county, city, metro area, or ZIP code. | [$0.01 per call](https://sandbaseai.github.io/cli/?model=censusdata-xyz%2Fquery#inspect) |
 
 ## Quick start
 

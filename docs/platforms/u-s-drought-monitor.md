@@ -2,9 +2,9 @@
 
 Call 1 U.S. Drought Monitor endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`droughtmonitor-unl-edu/drought-map-dates`](../models/droughtmonitor-unl-edu/drought-map-dates.md) | Which map week is current, which weekly dates exist for history queries, national drought totals. | variable (reference: $0.01) |
+| [`droughtmonitor-unl-edu/drought-map-dates`](../models/droughtmonitor-unl-edu/drought-map-dates.md) | Which map week is current, which weekly dates exist for history queries, national drought totals. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=droughtmonitor-unl-edu%2Fdrought-map-dates#inspect) |
 
 ## Quick start
 

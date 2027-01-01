@@ -2,10 +2,10 @@
 
 Call 2 JobLeads endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`jobleads/get-job`](../models/jobleads/get-job.md) | Given a jobleads.com job URL such as https://www.jobleads.com/us/job/{title}--{city}--{id}, or a URL from search_jobs, to read the full… | variable (reference: $0.01) |
-| [`jobleads/search-jobs`](../models/jobleads/search-jobs.md) | Search JobLeads for job listings by keyword, location, and country code. Get up to 10 results with job IDs, titles, locations, and salary… | variable (reference: $0.01) |
+| [`jobleads/get-job`](../models/jobleads/get-job.md) | Given a jobleads.com job URL such as https://www.jobleads.com/us/job/{title}--{city}--{id}, or a URL from search_jobs, to read the full… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=jobleads%2Fget-job#inspect) |
+| [`jobleads/search-jobs`](../models/jobleads/search-jobs.md) | Search JobLeads for job listings by keyword, location, and country code. Get up to 10 results with job IDs, titles, locations, and salary… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=jobleads%2Fsearch-jobs#inspect) |
 
 ## Quick start
 

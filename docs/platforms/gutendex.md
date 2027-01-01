@@ -2,10 +2,10 @@
 
 Call 2 Gutendex endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`gutenberg-gutendex/get-book`](../models/gutenberg-gutendex/get-book.md) | Fetch full metadata and download links for a specific Project Gutenberg book id. | variable (reference: $0.004) |
-| [`gutenberg-gutendex/search-books`](../models/gutenberg-gutendex/search-books.md) | Discover Project Gutenberg book ids and download links by title, author, topic, or language. | variable (reference: $0.004) |
+| [`gutenberg-gutendex/get-book`](../models/gutenberg-gutendex/get-book.md) | Fetch full metadata and download links for a specific Project Gutenberg book id. | [variable (reference: $0.004)](https://sandbaseai.github.io/cli/?model=gutenberg-gutendex%2Fget-book#inspect) |
+| [`gutenberg-gutendex/search-books`](../models/gutenberg-gutendex/search-books.md) | Discover Project Gutenberg book ids and download links by title, author, topic, or language. | [variable (reference: $0.004)](https://sandbaseai.github.io/cli/?model=gutenberg-gutendex%2Fsearch-books#inspect) |
 
 ## Quick start
 

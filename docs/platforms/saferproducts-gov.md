@@ -2,10 +2,10 @@
 
 Call 2 SaferProducts.gov endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`saferproducts/recall`](../models/saferproducts/recall.md) | Read the full recall notice once you have its number (from search_recalls or the cpsc.gov notice). | variable (reference: $0.01) |
-| [`saferproducts/search-recalls`](../models/saferproducts/search-recalls.md) | Find recalls for a product, brand, retailer or period. | variable (reference: $0.01) |
+| [`saferproducts/recall`](../models/saferproducts/recall.md) | Read the full recall notice once you have its number (from search_recalls or the cpsc.gov notice). | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=saferproducts%2Frecall#inspect) |
+| [`saferproducts/search-recalls`](../models/saferproducts/search-recalls.md) | Find recalls for a product, brand, retailer or period. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=saferproducts%2Fsearch-recalls#inspect) |
 
 ## Quick start
 

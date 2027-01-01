@@ -2,12 +2,12 @@
 
 Call 4 Fresha endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`fresha/professionals-professional-detail`](../models/fresha/professionals-professional-detail.md) | Detail read after search_professionals or autocomplete, or for a pasted fresha.com/p/ link. | variable (reference: $0.01) |
-| [`fresha/professionals-search-professionals`](../models/fresha/professionals-search-professionals.md) | Find a stylist, therapist or barber near a place; then pass the slug to professional_detail. | variable (reference: $0.01) |
-| [`fresha/venues-autocomplete`](../models/fresha/venues-autocomplete.md) | Resolve a treatment name to a taxonomy id before search_venues, or find a venue/professional slug by name. | variable (reference: $0.01) |
-| [`fresha/venues-search-venues`](../models/fresha/venues-search-venues.md) | Discovery: find venues offering a treatment near a place, or check which venues have openings on a date; then pass a venue slug to… | variable (reference: $0.01) |
+| [`fresha/professionals-professional-detail`](../models/fresha/professionals-professional-detail.md) | Detail read after search_professionals or autocomplete, or for a pasted fresha.com/p/ link. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=fresha%2Fprofessionals-professional-detail#inspect) |
+| [`fresha/professionals-search-professionals`](../models/fresha/professionals-search-professionals.md) | Find a stylist, therapist or barber near a place; then pass the slug to professional_detail. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=fresha%2Fprofessionals-search-professionals#inspect) |
+| [`fresha/venues-autocomplete`](../models/fresha/venues-autocomplete.md) | Resolve a treatment name to a taxonomy id before search_venues, or find a venue/professional slug by name. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=fresha%2Fvenues-autocomplete#inspect) |
+| [`fresha/venues-search-venues`](../models/fresha/venues-search-venues.md) | Discovery: find venues offering a treatment near a place, or check which venues have openings on a date; then pass a venue slug to… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=fresha%2Fvenues-search-venues#inspect) |
 
 ## Quick start
 

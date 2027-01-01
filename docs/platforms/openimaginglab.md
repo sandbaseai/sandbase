@@ -2,9 +2,9 @@
 
 Call 1 openimaginglab models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`openimaginglab/flashvsr-plus`](../models/openimaginglab/flashvsr-plus.md) | FlashVSR+ by OpenImagingLab upscales a video 1× to 4× (capped at about 4K) with turbo, base or v1 weights, optional color correction, and… | variable (reference: $0.156) |
+| [`openimaginglab/flashvsr-plus`](../models/openimaginglab/flashvsr-plus.md) | FlashVSR+ by OpenImagingLab upscales a video 1× to 4× (capped at about 4K) with turbo, base or v1 weights, optional color correction, and… | [variable (reference: $0.156)](https://sandbaseai.github.io/cli/?model=openimaginglab%2Fflashvsr-plus#inspect) |
 
 ## Quick start
 

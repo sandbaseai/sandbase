@@ -2,11 +2,11 @@
 
 Call 3 Zenodo endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`zenodo/record`](../models/zenodo/record.md) | Read a Zenodo record a user linked or cited (zenodo.org/records/123, 10.5281/zenodo.123): who made it, how to cite it, its licence, and… | variable (reference: $0.01) |
-| [`zenodo/record-versions`](../models/zenodo/record-versions.md) | See the release history of a dataset or software deposit, find the latest version of a cited record, or pick the version matching a paper. | variable (reference: $0.01) |
-| [`zenodo/search-records`](../models/zenodo/search-records.md) | Find datasets, software releases, preprints or posters on Zenodo: "COVID-19 datasets published in 2024", "software in the inspire… | variable (reference: $0.01) |
+| [`zenodo/record`](../models/zenodo/record.md) | Read a Zenodo record a user linked or cited (zenodo.org/records/123, 10.5281/zenodo.123): who made it, how to cite it, its licence, and… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=zenodo%2Frecord#inspect) |
+| [`zenodo/record-versions`](../models/zenodo/record-versions.md) | See the release history of a dataset or software deposit, find the latest version of a cited record, or pick the version matching a paper. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=zenodo%2Frecord-versions#inspect) |
+| [`zenodo/search-records`](../models/zenodo/search-records.md) | Find datasets, software releases, preprints or posters on Zenodo: "COVID-19 datasets published in 2024", "software in the inspire… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=zenodo%2Fsearch-records#inspect) |
 
 ## Quick start
 

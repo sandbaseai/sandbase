@@ -2,13 +2,13 @@
 
 Call 5 IronPlanet endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`ironplanet/get-equipment-preview`](../models/ironplanet/get-equipment-preview.md) | Fetch what the site exposes anonymously for an item found with `list_equipment` or `list_auction_lots`. | variable (reference: $0.01) |
-| [`ironplanet/list-auction-lots`](../models/ironplanet/list-auction-lots.md) | List the lots of an auction found with `list_upcoming_auctions`. | variable (reference: $0.01) |
-| [`ironplanet/list-equipment`](../models/ironplanet/list-equipment.md) | Browse or filter equipment for sale by category or make; discover filter values via `include_facets`; paginate with `continuation`. | variable (reference: $0.01) |
-| [`ironplanet/list-upcoming-auctions`](../models/ironplanet/list-upcoming-auctions.md) | Find the sale group ids of upcoming online auctions before listing their lots. | variable (reference: $0.01) |
-| [`ironplanet/suggest`](../models/ironplanet/suggest.md) | Turn a free-text equipment keyword into the category slug / make filter that `list_equipment` needs. | variable (reference: $0.01) |
+| [`ironplanet/get-equipment-preview`](../models/ironplanet/get-equipment-preview.md) | Fetch what the site exposes anonymously for an item found with `list_equipment` or `list_auction_lots`. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ironplanet%2Fget-equipment-preview#inspect) |
+| [`ironplanet/list-auction-lots`](../models/ironplanet/list-auction-lots.md) | List the lots of an auction found with `list_upcoming_auctions`. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ironplanet%2Flist-auction-lots#inspect) |
+| [`ironplanet/list-equipment`](../models/ironplanet/list-equipment.md) | Browse or filter equipment for sale by category or make; discover filter values via `include_facets`; paginate with `continuation`. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ironplanet%2Flist-equipment#inspect) |
+| [`ironplanet/list-upcoming-auctions`](../models/ironplanet/list-upcoming-auctions.md) | Find the sale group ids of upcoming online auctions before listing their lots. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ironplanet%2Flist-upcoming-auctions#inspect) |
+| [`ironplanet/suggest`](../models/ironplanet/suggest.md) | Turn a free-text equipment keyword into the category slug / make filter that `list_equipment` needs. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ironplanet%2Fsuggest#inspect) |
 
 ## Quick start
 

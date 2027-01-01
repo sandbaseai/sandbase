@@ -2,10 +2,10 @@
 
 Call 2 Korean National Open Data Portal endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`data-go-kr/get-dataset`](../models/data-go-kr/get-dataset.md) | Fetching complete metadata for a Korean open dataset including description, provider, contact department/phone, license, encoding format,… | variable (reference: $0.002) |
-| [`data-go-kr/search-datasets`](../models/data-go-kr/search-datasets.md) | Discovering Korean government open datasets, CSV/JSON files, and Open APIs by Korean or English keyword. | variable (reference: $0.002) |
+| [`data-go-kr/get-dataset`](../models/data-go-kr/get-dataset.md) | Fetching complete metadata for a Korean open dataset including description, provider, contact department/phone, license, encoding format,… | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=data-go-kr%2Fget-dataset#inspect) |
+| [`data-go-kr/search-datasets`](../models/data-go-kr/search-datasets.md) | Discovering Korean government open datasets, CSV/JSON files, and Open APIs by Korean or English keyword. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=data-go-kr%2Fsearch-datasets#inspect) |
 
 ## Quick start
 

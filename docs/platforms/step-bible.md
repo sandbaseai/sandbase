@@ -2,11 +2,11 @@
 
 Call 3 STEP Bible endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`stepbible/expand-morphology`](../models/stepbible/expand-morphology.md) | Parse a word: turn the grammar code from get_tagged_verse or a lexicon part of speech into words. | variable (reference: $0.01) |
-| [`stepbible/lookup-lexicon`](../models/stepbible/lookup-lexicon.md) | Look up biblical Hebrew and Greek lexicon data by Strong's number. Get definitions, original lemmas, transliterations, and parts of speech. | variable (reference: $0.01) |
-| [`stepbible/search-lexicon`](../models/stepbible/search-lexicon.md) | Find the Strong's number of a Hebrew or Greek word, or which original words translate an English word, before lookup_lexicon or… | variable (reference: $0.01) |
+| [`stepbible/expand-morphology`](../models/stepbible/expand-morphology.md) | Parse a word: turn the grammar code from get_tagged_verse or a lexicon part of speech into words. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=stepbible%2Fexpand-morphology#inspect) |
+| [`stepbible/lookup-lexicon`](../models/stepbible/lookup-lexicon.md) | Look up biblical Hebrew and Greek lexicon data by Strong's number. Get definitions, original lemmas, transliterations, and parts of speech. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=stepbible%2Flookup-lexicon#inspect) |
+| [`stepbible/search-lexicon`](../models/stepbible/search-lexicon.md) | Find the Strong's number of a Hebrew or Greek word, or which original words translate an English word, before lookup_lexicon or… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=stepbible%2Fsearch-lexicon#inspect) |
 
 ## Quick start
 

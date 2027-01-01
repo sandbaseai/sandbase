@@ -2,11 +2,11 @@
 
 Call 3 StreetEasy endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`streeteasy/building`](../models/streeteasy/building.md) | Who manages a NYC building, its leasing office, and which rental units are available there now. | variable (reference: $0.01) |
-| [`streeteasy/rental-listing`](../models/streeteasy/rental-listing.md) | Details for a known rental: a streeteasy.com/building/<building>/<unit> or /rental/<id> URL, or a listing_id from rental_search. | variable (reference: $0.01) |
-| [`streeteasy/rental-search`](../models/streeteasy/rental-search.md) | Find or monitor rental units in a NYC area or building with filters; page through every result for a daily unit-level availability snapshot. | variable (reference: $0.01) |
+| [`streeteasy/building`](../models/streeteasy/building.md) | Who manages a NYC building, its leasing office, and which rental units are available there now. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=streeteasy%2Fbuilding#inspect) |
+| [`streeteasy/rental-listing`](../models/streeteasy/rental-listing.md) | Details for a known rental: a streeteasy.com/building/<building>/<unit> or /rental/<id> URL, or a listing_id from rental_search. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=streeteasy%2Frental-listing#inspect) |
+| [`streeteasy/rental-search`](../models/streeteasy/rental-search.md) | Find or monitor rental units in a NYC area or building with filters; page through every result for a daily unit-level availability snapshot. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=streeteasy%2Frental-search#inspect) |
 
 ## Quick start
 

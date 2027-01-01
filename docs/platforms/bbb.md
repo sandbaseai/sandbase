@@ -2,12 +2,12 @@
 
 Call 4 BBB endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`bbb/complaints`](../models/bbb/complaints.md) | One page (10) of the public complaint history for a BBB business identified by profile URL or bbb_id + business_id: complaint type,… | variable (reference: $0.002) |
-| [`bbb/profile`](../models/bbb/profile.md) | One BBB business profile identified by its bbb.org profile URL or by bbb_id + business_id (from search): BBB letter grade with reasons,… | variable (reference: $0.002) |
-| [`bbb/reviews`](../models/bbb/reviews.md) | One page (10) of BBB customer reviews for a business identified by profile URL or bbb_id + business_id: star rating, reviewer display… | variable (reference: $0.002) |
-| [`bbb/search`](../models/bbb/search.md) | Find BBB business profiles by business name or category near a place (US or Canada). | variable (reference: $0.002) |
+| [`bbb/complaints`](../models/bbb/complaints.md) | One page (10) of the public complaint history for a BBB business identified by profile URL or bbb_id + business_id: complaint type,… | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=bbb%2Fcomplaints#inspect) |
+| [`bbb/profile`](../models/bbb/profile.md) | One BBB business profile identified by its bbb.org profile URL or by bbb_id + business_id (from search): BBB letter grade with reasons,… | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=bbb%2Fprofile#inspect) |
+| [`bbb/reviews`](../models/bbb/reviews.md) | One page (10) of BBB customer reviews for a business identified by profile URL or bbb_id + business_id: star rating, reviewer display… | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=bbb%2Freviews#inspect) |
+| [`bbb/search`](../models/bbb/search.md) | Find BBB business profiles by business name or category near a place (US or Canada). | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=bbb%2Fsearch#inspect) |
 
 ## Quick start
 

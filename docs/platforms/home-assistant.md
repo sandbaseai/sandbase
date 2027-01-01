@@ -2,11 +2,11 @@
 
 Call 3 Home Assistant endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`home-assistant/get-integration`](../models/home-assistant/get-integration.md) | Look up a Home Assistant integration by domain slug to retrieve metadata, IoT class, quality scale rating, and official documentation links. | variable (reference: $0.001) |
-| [`home-assistant/get-registry-summary`](../models/home-assistant/get-registry-summary.md) | When you want aggregate statistics across all Home Assistant integrations. | variable (reference: $0.001) |
-| [`home-assistant/search-integrations`](../models/home-assistant/search-integrations.md) | Search the Home Assistant registry for integration records and count totals filtered by keyword query, integration type, IoT class, and… | variable (reference: $0.002) |
+| [`home-assistant/get-integration`](../models/home-assistant/get-integration.md) | Look up a Home Assistant integration by domain slug to retrieve metadata, IoT class, quality scale rating, and official documentation links. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=home-assistant%2Fget-integration#inspect) |
+| [`home-assistant/get-registry-summary`](../models/home-assistant/get-registry-summary.md) | When you want aggregate statistics across all Home Assistant integrations. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=home-assistant%2Fget-registry-summary#inspect) |
+| [`home-assistant/search-integrations`](../models/home-assistant/search-integrations.md) | Search the Home Assistant registry for integration records and count totals filtered by keyword query, integration type, IoT class, and… | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=home-assistant%2Fsearch-integrations#inspect) |
 
 ## Quick start
 

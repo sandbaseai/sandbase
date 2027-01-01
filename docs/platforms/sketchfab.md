@@ -2,11 +2,11 @@
 
 Call 3 Sketchfab endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`sketchfab/get-model`](../models/sketchfab/get-model.md) | Details and the credit line for a model found with search_models or pasted from sketchfab.com. | variable (reference: $0.01) |
-| [`sketchfab/get-user`](../models/sketchfab/get-user.md) | Pull Sketchfab creator profiles, bios, account tiers, and model, collection, and follower counts using a username or profile URL. | variable (reference: $0.01) |
-| [`sketchfab/search-models`](../models/sketchfab/search-models.md) | Search 3D models by query, tags, license, and face count. Get polygon counts, creator details, thumbnails, and attribution text. | variable (reference: $0.01) |
+| [`sketchfab/get-model`](../models/sketchfab/get-model.md) | Details and the credit line for a model found with search_models or pasted from sketchfab.com. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=sketchfab%2Fget-model#inspect) |
+| [`sketchfab/get-user`](../models/sketchfab/get-user.md) | Pull Sketchfab creator profiles, bios, account tiers, and model, collection, and follower counts using a username or profile URL. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=sketchfab%2Fget-user#inspect) |
+| [`sketchfab/search-models`](../models/sketchfab/search-models.md) | Search 3D models by query, tags, license, and face count. Get polygon counts, creator details, thumbnails, and attribution text. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=sketchfab%2Fsearch-models#inspect) |
 
 ## Quick start
 

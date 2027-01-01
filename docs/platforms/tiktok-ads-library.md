@@ -2,11 +2,11 @@
 
 Call 3 TikTok Ads Library endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`tiktok-ads-library/ad-details`](../models/tiktok-ads-library/ad-details.md) | Get detailed information about a specific ad including advertiser info, targeting (location, age, gender), and creative assets. | $0.03 per call |
-| [`tiktok-ads-library/search-ads`](../models/tiktok-ads-library/search-ads.md) | Search the TikTok Ad Library for ads matching a query (advertiser name or keyword). | $0.06 per call |
-| [`tiktok-ads-library/supported-regions`](../models/tiktok-ads-library/supported-regions.md) | Get the list of supported regions/countries available for filtering in the TikTok Ad Library. Returns European region codes and names that… | $0.03 per call |
+| [`tiktok-ads-library/ad-details`](../models/tiktok-ads-library/ad-details.md) | Get detailed information about a specific ad including advertiser info, targeting (location, age, gender), and creative assets. | [$0.03 per call](https://sandbaseai.github.io/cli/?model=tiktok-ads-library%2Fad-details#inspect) |
+| [`tiktok-ads-library/search-ads`](../models/tiktok-ads-library/search-ads.md) | Search the TikTok Ad Library for ads matching a query (advertiser name or keyword). | [$0.06 per call](https://sandbaseai.github.io/cli/?model=tiktok-ads-library%2Fsearch-ads#inspect) |
+| [`tiktok-ads-library/supported-regions`](../models/tiktok-ads-library/supported-regions.md) | Get the list of supported regions/countries available for filtering in the TikTok Ad Library. Returns European region codes and names that… | [$0.03 per call](https://sandbaseai.github.io/cli/?model=tiktok-ads-library%2Fsupported-regions#inspect) |
 
 ## Quick start
 

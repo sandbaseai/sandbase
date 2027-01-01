@@ -2,10 +2,10 @@
 
 Call 2 Jmty endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`jmty-jp/listing`](../models/jmty-jp/listing.md) | After search, or for a pasted jmty.jp listing URL (…/article-{id}); not_found when the listing was removed. | variable (reference: $0.01) |
-| [`jmty-jp/search`](../models/jmty-jp/search.md) | Start here to find used items people sell or give away locally in Japan (bicycles, furniture, appliances); then call listing for photos,… | variable (reference: $0.01) |
+| [`jmty-jp/listing`](../models/jmty-jp/listing.md) | After search, or for a pasted jmty.jp listing URL (…/article-{id}); not_found when the listing was removed. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=jmty-jp%2Flisting#inspect) |
+| [`jmty-jp/search`](../models/jmty-jp/search.md) | Start here to find used items people sell or give away locally in Japan (bicycles, furniture, appliances); then call listing for photos,… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=jmty-jp%2Fsearch#inspect) |
 
 ## Quick start
 

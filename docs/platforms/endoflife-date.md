@@ -2,11 +2,11 @@
 
 Call 3 endoflife.date endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`endoflife-date/product`](../models/endoflife-date/product.md) | Answer lifecycle questions across a product's versions: which versions are still supported, when a version reaches end of life, the… | variable (reference: $0.01) |
-| [`endoflife-date/products`](../models/endoflife-date/products.md) | Find the endoflife.date product name for a technology (`postgres` → `postgresql`), or list every tracked product in a category such as… | variable (reference: $0.01) |
-| [`endoflife-date/release`](../models/endoflife-date/release.md) | Answer a single-version question such as "is Python 3.9 still supported?" or "when does Ubuntu 22.04 reach end of life?". | variable (reference: $0.01) |
+| [`endoflife-date/product`](../models/endoflife-date/product.md) | Answer lifecycle questions across a product's versions: which versions are still supported, when a version reaches end of life, the… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=endoflife-date%2Fproduct#inspect) |
+| [`endoflife-date/products`](../models/endoflife-date/products.md) | Find the endoflife.date product name for a technology (`postgres` → `postgresql`), or list every tracked product in a category such as… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=endoflife-date%2Fproducts#inspect) |
+| [`endoflife-date/release`](../models/endoflife-date/release.md) | Answer a single-version question such as "is Python 3.9 still supported?" or "when does Ubuntu 22.04 reach end of life?". | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=endoflife-date%2Frelease#inspect) |
 
 ## Quick start
 

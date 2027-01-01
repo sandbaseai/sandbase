@@ -4,11 +4,11 @@ Call 3 Yelp endpoints through SandBase with one API key: no separate account, on
 
 [View 1 endpoint with a shared daily allowance](../browse/free-quota.md#quota-yelp) · [Check remaining calls](https://sandbaseai.github.io/cli/api-quota/)
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`yelp/place`](../models/yelp/place.md) | Get a Yelp business by place ID or alias with rating, review count, categories, hours, address, phone, website, amenities and menu. | $0.01 per call |
-| [`yelp/reviews`](../models/yelp/reviews.md) | Public reviews of a Yelp business by place ID: rating, text, date and reviewer, with paging and sorting. | $0.00015 per call |
-| [`yelp/search`](../models/yelp/search.md) | Search Yelp businesses by keyword and location: name, rating, review count, price level, categories and address. | $0.00015 per call (free daily quota) |
+| [`yelp/place`](../models/yelp/place.md) | Get a Yelp business by place ID or alias with rating, review count, categories, hours, address, phone, website, amenities and menu. | [$0.01 per call](https://sandbaseai.github.io/cli/?model=yelp%2Fplace#inspect) |
+| [`yelp/reviews`](../models/yelp/reviews.md) | Public reviews of a Yelp business by place ID: rating, text, date and reviewer, with paging and sorting. | [$0.00015 per call](https://sandbaseai.github.io/cli/?model=yelp%2Freviews#inspect) |
+| [`yelp/search`](../models/yelp/search.md) | Search Yelp businesses by keyword and location: name, rating, review count, price level, categories and address. | [$0.00015 per call](https://sandbaseai.github.io/cli/?model=yelp%2Fsearch#inspect) · [Free quota](https://sandbaseai.github.io/cli/api-quota/?model=yelp%2Fsearch) |
 
 ## Quick start
 

@@ -2,10 +2,10 @@
 
 Call 2 Sprouts Farmers Market endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`sprouts/product`](../models/sprouts/product.md) | Get a Sprouts Farmers Market product by URL with name, price, size, description and store availability. | $0.00015 per call |
-| [`sprouts/search`](../models/sprouts/search.md) | Search Sprouts Farmers Market grocery products by keyword with name, price, size and product URL, optionally for a store. | $0.00015 per call |
+| [`sprouts/product`](../models/sprouts/product.md) | Get a Sprouts Farmers Market product by URL with name, price, size, description and store availability. | [$0.00015 per call](https://sandbaseai.github.io/cli/?model=sprouts%2Fproduct#inspect) |
+| [`sprouts/search`](../models/sprouts/search.md) | Search Sprouts Farmers Market grocery products by keyword with name, price, size and product URL, optionally for a store. | [$0.00015 per call](https://sandbaseai.github.io/cli/?model=sprouts%2Fsearch#inspect) |
 
 ## Quick start
 

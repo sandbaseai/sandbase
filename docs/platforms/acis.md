@@ -2,9 +2,9 @@
 
 Call 1 ACIS endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`rcc-acis/station-daily-history`](../models/rcc-acis/station-daily-history.md) | Actual gauge readings near a field rather than the gridded estimate; a rain total from the nearest CoCoRaHS or airport station. | variable (reference: $0.01) |
+| [`rcc-acis/station-daily-history`](../models/rcc-acis/station-daily-history.md) | Actual gauge readings near a field rather than the gridded estimate; a rain total from the nearest CoCoRaHS or airport station. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=rcc-acis%2Fstation-daily-history#inspect) |
 
 ## Quick start
 

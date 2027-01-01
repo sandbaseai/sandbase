@@ -2,11 +2,11 @@
 
 Call 3 Google Shopping endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`google-shopping/immersive-product`](../models/google-shopping/immersive-product.md) | Get the full Google Shopping product view by page token: specifications, ratings, reviews and offers from each store with price and… | $0.01 per call |
-| [`google-shopping/product`](../models/google-shopping/product.md) | One Google Shopping product's merchant offers, prices, specifications, reviews and related products. | $0.00015 per call |
-| [`google-shopping/search`](../models/google-shopping/search.md) | Search Google Shopping by keyword: product title, price, old price, store, rating, reviews, delivery and product ID, with price, sort and… | $0.015 per call |
+| [`google-shopping/immersive-product`](../models/google-shopping/immersive-product.md) | Get the full Google Shopping product view by page token: specifications, ratings, reviews and offers from each store with price and… | [$0.01 per call](https://sandbaseai.github.io/cli/?model=google-shopping%2Fimmersive-product#inspect) |
+| [`google-shopping/product`](../models/google-shopping/product.md) | One Google Shopping product's merchant offers, prices, specifications, reviews and related products. | [$0.00015 per call](https://sandbaseai.github.io/cli/?model=google-shopping%2Fproduct#inspect) |
+| [`google-shopping/search`](../models/google-shopping/search.md) | Search Google Shopping by keyword: product title, price, old price, store, rating, reviews, delivery and product ID, with price, sort and… | [$0.015 per call](https://sandbaseai.github.io/cli/?model=google-shopping%2Fsearch#inspect) |
 
 ## Quick start
 

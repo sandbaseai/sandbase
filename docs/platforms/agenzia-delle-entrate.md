@@ -2,12 +2,12 @@
 
 Call 4 Agenzia delle Entrate endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`agenziaentrate-gov-it/get-page`](../models/agenziaentrate-gov-it/get-page.md) | When you have a specific agenziaentrate.gov.it portal article, press release, or guidance URL. | variable (reference: $0.002) |
-| [`agenziaentrate-gov-it/list-news-rss`](../models/agenziaentrate-gov-it/list-news-rss.md) | To get the latest official press releases and portal announcements from Agenzia delle Entrate. | variable (reference: $0.002) |
-| [`agenziaentrate-gov-it/list-normativa-rss`](../models/agenziaentrate-gov-it/list-normativa-rss.md) | To get the latest official Italian tax guidance, rulings, and regulatory publications. | variable (reference: $0.002) |
-| [`agenziaentrate-gov-it/list-regulatory-docs`](../models/agenziaentrate-gov-it/list-regulatory-docs.md) | To find Italian tax circulars, provvedimenti, resolutions, interpello answers (risposte) or press releases, current or archived by year… | variable (reference: $0.002) |
+| [`agenziaentrate-gov-it/get-page`](../models/agenziaentrate-gov-it/get-page.md) | When you have a specific agenziaentrate.gov.it portal article, press release, or guidance URL. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=agenziaentrate-gov-it%2Fget-page#inspect) |
+| [`agenziaentrate-gov-it/list-news-rss`](../models/agenziaentrate-gov-it/list-news-rss.md) | To get the latest official press releases and portal announcements from Agenzia delle Entrate. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=agenziaentrate-gov-it%2Flist-news-rss#inspect) |
+| [`agenziaentrate-gov-it/list-normativa-rss`](../models/agenziaentrate-gov-it/list-normativa-rss.md) | To get the latest official Italian tax guidance, rulings, and regulatory publications. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=agenziaentrate-gov-it%2Flist-normativa-rss#inspect) |
+| [`agenziaentrate-gov-it/list-regulatory-docs`](../models/agenziaentrate-gov-it/list-regulatory-docs.md) | To find Italian tax circulars, provvedimenti, resolutions, interpello answers (risposte) or press releases, current or archived by year… | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=agenziaentrate-gov-it%2Flist-regulatory-docs#inspect) |
 
 ## Quick start
 

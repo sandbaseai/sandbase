@@ -2,11 +2,11 @@
 
 Call 3 CFPB endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`consumerfinance/get-complaint`](../models/consumerfinance/get-complaint.md) | Fetching full details for a specific CFPB consumer complaint ID. | variable (reference: $0.002) |
-| [`consumerfinance/list-newsroom`](../models/consumerfinance/list-newsroom.md) | Tracking latest CFPB rulemaking announcements, enforcement press releases, and policy updates. | variable (reference: $0.002) |
-| [`consumerfinance/search-complaints`](../models/consumerfinance/search-complaints.md) | Searching US consumer financial complaints filed with the CFPB against banks, lenders, mortgage servicers, or credit bureaus. | variable (reference: $0.002) |
+| [`consumerfinance/get-complaint`](../models/consumerfinance/get-complaint.md) | Fetching full details for a specific CFPB consumer complaint ID. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=consumerfinance%2Fget-complaint#inspect) |
+| [`consumerfinance/list-newsroom`](../models/consumerfinance/list-newsroom.md) | Tracking latest CFPB rulemaking announcements, enforcement press releases, and policy updates. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=consumerfinance%2Flist-newsroom#inspect) |
+| [`consumerfinance/search-complaints`](../models/consumerfinance/search-complaints.md) | Searching US consumer financial complaints filed with the CFPB against banks, lenders, mortgage servicers, or credit bureaus. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=consumerfinance%2Fsearch-complaints#inspect) |
 
 ## Quick start
 

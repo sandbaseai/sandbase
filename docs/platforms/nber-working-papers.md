@@ -2,11 +2,11 @@
 
 Call 3 NBER Working Papers endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`nber/get-paper`](../models/nber/get-paper.md) | Get bibliographic metadata for an NBER working paper using a paper ID or URL. Retrieve titles, abstracts, author lists, DOIs, and source… | variable (reference: $0.002) |
-| [`nber/search-papers`](../models/nber/search-papers.md) | Finding National Bureau of Economic Research working papers on economics, finance, or policy topics. | variable (reference: $0.002) |
-| [`nber/search-publications`](../models/nber/search-publications.md) | Searching NBER conference volumes, books, book chapters, or research videos. | variable (reference: $0.002) |
+| [`nber/get-paper`](../models/nber/get-paper.md) | Get bibliographic metadata for an NBER working paper using a paper ID or URL. Retrieve titles, abstracts, author lists, DOIs, and source… | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=nber%2Fget-paper#inspect) |
+| [`nber/search-papers`](../models/nber/search-papers.md) | Finding National Bureau of Economic Research working papers on economics, finance, or policy topics. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=nber%2Fsearch-papers#inspect) |
+| [`nber/search-publications`](../models/nber/search-publications.md) | Searching NBER conference volumes, books, book chapters, or research videos. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=nber%2Fsearch-publications#inspect) |
 
 ## Quick start
 

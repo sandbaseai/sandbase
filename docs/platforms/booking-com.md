@@ -2,9 +2,9 @@
 
 Call 1 Booking.com endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`booking/search`](../models/booking/search.md) | Search Booking.com properties by destination and dates, with property name, price, rating, review score, address and photos. | $0.01 per call |
+| [`booking/search`](../models/booking/search.md) | Search Booking.com properties by destination and dates, with property name, price, rating, review score, address and photos. | [$0.01 per call](https://sandbaseai.github.io/cli/?model=booking%2Fsearch#inspect) |
 
 ## Quick start
 

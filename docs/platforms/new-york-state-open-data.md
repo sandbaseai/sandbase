@@ -2,11 +2,11 @@
 
 Call 3 New York State Open Data endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`ny-gov/get-dataset`](../models/ny-gov/get-dataset.md) | Inspecting column field names, data types, attribution, and change timestamps before querying rows. | variable (reference: $0.001) |
-| [`ny-gov/query-dataset`](../models/ny-gov/query-dataset.md) | Fetching structured tabular rows or aggregations from a known data.ny.gov dataset ID. | variable (reference: $0.002) |
-| [`ny-gov/search-datasets`](../models/ny-gov/search-datasets.md) | Finding New York State public datasets and their 4x4 Socrata identifiers. | variable (reference: $0.002) |
+| [`ny-gov/get-dataset`](../models/ny-gov/get-dataset.md) | Inspecting column field names, data types, attribution, and change timestamps before querying rows. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=ny-gov%2Fget-dataset#inspect) |
+| [`ny-gov/query-dataset`](../models/ny-gov/query-dataset.md) | Fetching structured tabular rows or aggregations from a known data.ny.gov dataset ID. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=ny-gov%2Fquery-dataset#inspect) |
+| [`ny-gov/search-datasets`](../models/ny-gov/search-datasets.md) | Finding New York State public datasets and their 4x4 Socrata identifiers. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=ny-gov%2Fsearch-datasets#inspect) |
 
 ## Quick start
 

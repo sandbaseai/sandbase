@@ -2,12 +2,12 @@
 
 Call 4 Comite Gestor do IBS endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`cgibs-gov-br/get-page`](../models/cgibs-gov-br/get-page.md) | Reading the full text of a CGIBS news release or institutional page returned by list_news. | variable (reference: $0.002) |
-| [`cgibs-gov-br/list-news`](../models/cgibs-gov-br/list-news.md) | Monitoring Brazil IBS/CBS tax reform rollout timelines, deadlines, and official CGIBS updates. | variable (reference: $0.002) |
-| [`cgibs-gov-br/list-ordinances`](../models/cgibs-gov-br/list-ordinances.md) | Tracking CGIBS administrative ordinances, appointments, and governance decisions. | variable (reference: $0.002) |
-| [`cgibs-gov-br/list-regulations`](../models/cgibs-gov-br/list-regulations.md) | Retrieving official CGIBS resolutions regulating Brazil's Imposto sobre Bens e Servicos (IBS). | variable (reference: $0.002) |
+| [`cgibs-gov-br/get-page`](../models/cgibs-gov-br/get-page.md) | Reading the full text of a CGIBS news release or institutional page returned by list_news. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=cgibs-gov-br%2Fget-page#inspect) |
+| [`cgibs-gov-br/list-news`](../models/cgibs-gov-br/list-news.md) | Monitoring Brazil IBS/CBS tax reform rollout timelines, deadlines, and official CGIBS updates. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=cgibs-gov-br%2Flist-news#inspect) |
+| [`cgibs-gov-br/list-ordinances`](../models/cgibs-gov-br/list-ordinances.md) | Tracking CGIBS administrative ordinances, appointments, and governance decisions. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=cgibs-gov-br%2Flist-ordinances#inspect) |
+| [`cgibs-gov-br/list-regulations`](../models/cgibs-gov-br/list-regulations.md) | Retrieving official CGIBS resolutions regulating Brazil's Imposto sobre Bens e Servicos (IBS). | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=cgibs-gov-br%2Flist-regulations#inspect) |
 
 ## Quick start
 

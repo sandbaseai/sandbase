@@ -2,15 +2,15 @@
 
 Call 7 eCFR endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`ecfr/agencies`](../models/ecfr/agencies.md) | To find an agency's slug for search's agency_slugs filter, or to see which CFR chapters an agency owns. | variable (reference: $0.01) |
-| [`ecfr/corrections`](../models/ecfr/corrections.md) | To audit the published text of a title: what was wrong, where, and when it was fixed. | variable (reference: $0.01) |
-| [`ecfr/search`](../models/ecfr/search.md) | To find which CFR sections mention a term, optionally as the CFR stood on a past date (date) or restricted to one agency (agency_slugs… | variable (reference: $0.01) |
-| [`ecfr/section`](../models/ecfr/section.md) | To read a regulation. | variable (reference: $0.01) |
-| [`ecfr/structure`](../models/ecfr/structure.md) | To enumerate the sections of a part or the parts of a title before calling section or versions. | variable (reference: $0.01) |
-| [`ecfr/titles`](../models/ecfr/titles.md) | Start here for provenance: which date the eCFR is current through and when each title last changed. | variable (reference: $0.01) |
-| [`ecfr/versions`](../models/ecfr/versions.md) | To see when a section changed and which dates to pass to section for each historical version, or to list everything amended in a part… | variable (reference: $0.01) |
+| [`ecfr/agencies`](../models/ecfr/agencies.md) | To find an agency's slug for search's agency_slugs filter, or to see which CFR chapters an agency owns. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ecfr%2Fagencies#inspect) |
+| [`ecfr/corrections`](../models/ecfr/corrections.md) | To audit the published text of a title: what was wrong, where, and when it was fixed. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ecfr%2Fcorrections#inspect) |
+| [`ecfr/search`](../models/ecfr/search.md) | To find which CFR sections mention a term, optionally as the CFR stood on a past date (date) or restricted to one agency (agency_slugs… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ecfr%2Fsearch#inspect) |
+| [`ecfr/section`](../models/ecfr/section.md) | To read a regulation. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ecfr%2Fsection#inspect) |
+| [`ecfr/structure`](../models/ecfr/structure.md) | To enumerate the sections of a part or the parts of a title before calling section or versions. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ecfr%2Fstructure#inspect) |
+| [`ecfr/titles`](../models/ecfr/titles.md) | Start here for provenance: which date the eCFR is current through and when each title last changed. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ecfr%2Ftitles#inspect) |
+| [`ecfr/versions`](../models/ecfr/versions.md) | To see when a section changed and which dates to pass to section for each historical version, or to list everything amended in a part… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ecfr%2Fversions#inspect) |
 
 ## Quick start
 

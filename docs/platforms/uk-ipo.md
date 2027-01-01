@@ -2,12 +2,12 @@
 
 Call 4 UK IPO endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`trademarks-ipo-gov-uk/get-trade-mark`](../models/trademarks-ipo-gov-uk/get-trade-mark.md) | When you have a trade mark number (UK000..., UK009... | variable (reference: $0.01) |
-| [`trademarks-ipo-gov-uk/get-trade-mark-history`](../models/trademarks-ipo-gov-uk/get-trade-mark-history.md) | For assignment, ownership-change and status timelines of a known trade mark number. | variable (reference: $0.01) |
-| [`trademarks-ipo-gov-uk/list-owner-marks`](../models/trademarks-ipo-gov-uk/list-owner-marks.md) | After search_owners returned a client_id, or from the owner link on a case detail. | variable (reference: $0.01) |
-| [`trademarks-ipo-gov-uk/search-owners`](../models/trademarks-ipo-gov-uk/search-owners.md) | Start here when you know a company or person name but not a trade mark number. | variable (reference: $0.01) |
+| [`trademarks-ipo-gov-uk/get-trade-mark`](../models/trademarks-ipo-gov-uk/get-trade-mark.md) | When you have a trade mark number (UK000..., UK009... | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=trademarks-ipo-gov-uk%2Fget-trade-mark#inspect) |
+| [`trademarks-ipo-gov-uk/get-trade-mark-history`](../models/trademarks-ipo-gov-uk/get-trade-mark-history.md) | For assignment, ownership-change and status timelines of a known trade mark number. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=trademarks-ipo-gov-uk%2Fget-trade-mark-history#inspect) |
+| [`trademarks-ipo-gov-uk/list-owner-marks`](../models/trademarks-ipo-gov-uk/list-owner-marks.md) | After search_owners returned a client_id, or from the owner link on a case detail. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=trademarks-ipo-gov-uk%2Flist-owner-marks#inspect) |
+| [`trademarks-ipo-gov-uk/search-owners`](../models/trademarks-ipo-gov-uk/search-owners.md) | Start here when you know a company or person name but not a trade mark number. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=trademarks-ipo-gov-uk%2Fsearch-owners#inspect) |
 
 ## Quick start
 

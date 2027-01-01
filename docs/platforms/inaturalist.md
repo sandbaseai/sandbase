@@ -2,11 +2,11 @@
 
 Call 3 iNaturalist endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`inaturalist/get-taxon`](../models/inaturalist/get-taxon.md) | Fetch full taxonomy and conservation metadata once you have an iNaturalist taxon id. | variable (reference: $0.004) |
-| [`inaturalist/search-observations`](../models/inaturalist/search-observations.md) | Retrieve real-world sightings and geo-located records for a species or search term. | variable (reference: $0.004) |
-| [`inaturalist/search-taxa`](../models/inaturalist/search-taxa.md) | Find an iNaturalist taxon id by species or common name before calling get_taxon or search_observations. | variable (reference: $0.004) |
+| [`inaturalist/get-taxon`](../models/inaturalist/get-taxon.md) | Fetch full taxonomy and conservation metadata once you have an iNaturalist taxon id. | [variable (reference: $0.004)](https://sandbaseai.github.io/cli/?model=inaturalist%2Fget-taxon#inspect) |
+| [`inaturalist/search-observations`](../models/inaturalist/search-observations.md) | Retrieve real-world sightings and geo-located records for a species or search term. | [variable (reference: $0.004)](https://sandbaseai.github.io/cli/?model=inaturalist%2Fsearch-observations#inspect) |
+| [`inaturalist/search-taxa`](../models/inaturalist/search-taxa.md) | Find an iNaturalist taxon id by species or common name before calling get_taxon or search_observations. | [variable (reference: $0.004)](https://sandbaseai.github.io/cli/?model=inaturalist%2Fsearch-taxa#inspect) |
 
 ## Quick start
 

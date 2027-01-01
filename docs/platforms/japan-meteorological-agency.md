@@ -2,12 +2,12 @@
 
 Call 4 Japan Meteorological Agency endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`jma-go-jp/get-forecast`](../models/jma-go-jp/get-forecast.md) | Get weather forecasts, precipitation probabilities, wind and wave conditions, and regional overviews for Japan by providing a six-digit… | variable (reference: $0.002) |
-| [`jma-go-jp/get-warnings`](../models/jma-go-jp/get-warnings.md) | Checking active meteorological warnings, special warnings, and advisories for a Japanese prefecture. | variable (reference: $0.002) |
-| [`jma-go-jp/list-areas`](../models/jma-go-jp/list-areas.md) | Finding the 6-digit JMA area code for a Japanese prefecture or city before calling get_forecast or get_warnings. | variable (reference: $0.001) |
-| [`jma-go-jp/list-earthquakes`](../models/jma-go-jp/list-earthquakes.md) | Checking recent seismic activity in Japan with epicenter names, magnitudes, maximum JMA seismic intensities, and timestamps. | variable (reference: $0.002) |
+| [`jma-go-jp/get-forecast`](../models/jma-go-jp/get-forecast.md) | Get weather forecasts, precipitation probabilities, wind and wave conditions, and regional overviews for Japan by providing a six-digit… | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=jma-go-jp%2Fget-forecast#inspect) |
+| [`jma-go-jp/get-warnings`](../models/jma-go-jp/get-warnings.md) | Checking active meteorological warnings, special warnings, and advisories for a Japanese prefecture. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=jma-go-jp%2Fget-warnings#inspect) |
+| [`jma-go-jp/list-areas`](../models/jma-go-jp/list-areas.md) | Finding the 6-digit JMA area code for a Japanese prefecture or city before calling get_forecast or get_warnings. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=jma-go-jp%2Flist-areas#inspect) |
+| [`jma-go-jp/list-earthquakes`](../models/jma-go-jp/list-earthquakes.md) | Checking recent seismic activity in Japan with epicenter names, magnitudes, maximum JMA seismic intensities, and timestamps. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=jma-go-jp%2Flist-earthquakes#inspect) |
 
 ## Quick start
 

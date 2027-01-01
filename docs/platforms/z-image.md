@@ -2,9 +2,9 @@
 
 Call 1 Z-Image models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`z-image/turbo`](../models/z-image/turbo.md) | Turbo is Z-Image's advanced text-to-image AI model. Create photorealistic images, illustrations, and concept art from natural language… | $0.015 per call |
+| [`z-image/turbo`](../models/z-image/turbo.md) | Turbo is Z-Image's advanced text-to-image AI model. Create photorealistic images, illustrations, and concept art from natural language… | [$0.015 per call](https://sandbaseai.github.io/cli/?model=z-image%2Fturbo#inspect) |
 
 ## Quick start
 

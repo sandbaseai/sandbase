@@ -2,11 +2,11 @@
 
 Call 3 Forever Codex endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`forever-codex/dungeon`](../models/forever-codex/dungeon.md) | Read one instance found through `dungeons` (pass its `slug`, like `deadmines` or `the-hall-of-thanes`). | variable (reference: $0.01) |
-| [`forever-codex/dungeons`](../models/forever-codex/dungeons.md) | Answer which dungeons a WoW Forever character should run at its level and what they drop for its class. | variable (reference: $0.01) |
-| [`forever-codex/talents`](../models/forever-codex/talents.md) | Answer which talents a WoW Forever character can take or should consider at its level (one point per level from 10; row N needs 5*(N-1)… | variable (reference: $0.01) |
+| [`forever-codex/dungeon`](../models/forever-codex/dungeon.md) | Read one instance found through `dungeons` (pass its `slug`, like `deadmines` or `the-hall-of-thanes`). | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=forever-codex%2Fdungeon#inspect) |
+| [`forever-codex/dungeons`](../models/forever-codex/dungeons.md) | Answer which dungeons a WoW Forever character should run at its level and what they drop for its class. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=forever-codex%2Fdungeons#inspect) |
+| [`forever-codex/talents`](../models/forever-codex/talents.md) | Answer which talents a WoW Forever character can take or should consider at its level (one point per level from 10; row N needs 5*(N-1)… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=forever-codex%2Ftalents#inspect) |
 
 ## Quick start
 

@@ -2,14 +2,14 @@
 
 Call 6 Cars & Bids endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`carsandbids/auction`](../models/carsandbids/auction.md) | Full detail for an auction id from `search_auctions`, a sitemap or a pasted https://carsandbids.com/auctions/{id}/{slug} URL. | variable (reference: $0.01) |
-| [`carsandbids/auction-comments`](../models/carsandbids/auction-comments.md) | Bid history (`filter: bids`) or the discussion for an auction id from `search_auctions` or `auction`. | variable (reference: $0.01) |
-| [`carsandbids/search-auctions`](../models/carsandbids/search-auctions.md) | Find auctions or past results; take `auctions[].id` into `auction` and `auction_comments`, `seller_username` into `user_profile`. | variable (reference: $0.01) |
-| [`carsandbids/similar-auctions`](../models/carsandbids/similar-auctions.md) | Comparable listings and recent results for an auction id. | variable (reference: $0.01) |
-| [`carsandbids/suggest`](../models/carsandbids/suggest.md) | Resolve a loose car name to the search phrases the site itself proposes before calling `search_auctions`. | variable (reference: $0.01) |
-| [`carsandbids/user-profile`](../models/carsandbids/user-profile.md) | Seller or bidder background for a `seller_username` from `search_auctions` / `auction` or a `username` from `auction_comments`. | variable (reference: $0.01) |
+| [`carsandbids/auction`](../models/carsandbids/auction.md) | Full detail for an auction id from `search_auctions`, a sitemap or a pasted https://carsandbids.com/auctions/{id}/{slug} URL. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=carsandbids%2Fauction#inspect) |
+| [`carsandbids/auction-comments`](../models/carsandbids/auction-comments.md) | Bid history (`filter: bids`) or the discussion for an auction id from `search_auctions` or `auction`. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=carsandbids%2Fauction-comments#inspect) |
+| [`carsandbids/search-auctions`](../models/carsandbids/search-auctions.md) | Find auctions or past results; take `auctions[].id` into `auction` and `auction_comments`, `seller_username` into `user_profile`. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=carsandbids%2Fsearch-auctions#inspect) |
+| [`carsandbids/similar-auctions`](../models/carsandbids/similar-auctions.md) | Comparable listings and recent results for an auction id. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=carsandbids%2Fsimilar-auctions#inspect) |
+| [`carsandbids/suggest`](../models/carsandbids/suggest.md) | Resolve a loose car name to the search phrases the site itself proposes before calling `search_auctions`. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=carsandbids%2Fsuggest#inspect) |
+| [`carsandbids/user-profile`](../models/carsandbids/user-profile.md) | Seller or bidder background for a `seller_username` from `search_auctions` / `auction` or a `username` from `auction_comments`. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=carsandbids%2Fuser-profile#inspect) |
 
 ## Quick start
 

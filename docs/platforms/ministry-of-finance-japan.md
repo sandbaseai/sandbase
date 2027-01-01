@@ -2,13 +2,13 @@
 
 Call 5 Ministry of Finance Japan endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`mof-go-jp/jgb-yields`](../models/mof-go-jp/jgb-yields.md) | For the JGB yield curve on a date or a daily yield series over a date range. | variable (reference: $0.01) |
-| [`mof-go-jp/records-get`](../models/mof-go-jp/records-get.md) | Re-read one row returned by `records_list` or `search`. | variable (reference: $0.01) |
-| [`mof-go-jp/records-list`](../models/mof-go-jp/records-list.md) | Collect the whole list (default 100 rows per page, about 2,900 rows in the asset-freeze file) or one 区分 of it. | variable (reference: $0.01) |
-| [`mof-go-jp/search`](../models/mof-go-jp/search.md) | Find whether a person or organization appears on the Japanese list by name. | variable (reference: $0.01) |
-| [`mof-go-jp/source-status`](../models/mof-go-jp/source-status.md) | Before a full `records_list` sweep, or to decide whether a stored snapshot is stale: compare `publication_id` and `content_hash`. | variable (reference: $0.01) |
+| [`mof-go-jp/jgb-yields`](../models/mof-go-jp/jgb-yields.md) | For the JGB yield curve on a date or a daily yield series over a date range. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=mof-go-jp%2Fjgb-yields#inspect) |
+| [`mof-go-jp/records-get`](../models/mof-go-jp/records-get.md) | Re-read one row returned by `records_list` or `search`. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=mof-go-jp%2Frecords-get#inspect) |
+| [`mof-go-jp/records-list`](../models/mof-go-jp/records-list.md) | Collect the whole list (default 100 rows per page, about 2,900 rows in the asset-freeze file) or one 区分 of it. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=mof-go-jp%2Frecords-list#inspect) |
+| [`mof-go-jp/search`](../models/mof-go-jp/search.md) | Find whether a person or organization appears on the Japanese list by name. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=mof-go-jp%2Fsearch#inspect) |
+| [`mof-go-jp/source-status`](../models/mof-go-jp/source-status.md) | Before a full `records_list` sweep, or to decide whether a stored snapshot is stale: compare `publication_id` and `content_hash`. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=mof-go-jp%2Fsource-status#inspect) |
 
 ## Quick start
 

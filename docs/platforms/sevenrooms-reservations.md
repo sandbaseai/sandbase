@@ -2,9 +2,9 @@
 
 Call 1 SevenRooms reservations endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`sevenrooms/venue`](../models/sevenrooms/venue.md) | Look up public venue identity, address, phone and IANA timezone by known venue URL key. | variable (reference: $0.01) |
+| [`sevenrooms/venue`](../models/sevenrooms/venue.md) | Look up public venue identity, address, phone and IANA timezone by known venue URL key. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=sevenrooms%2Fvenue#inspect) |
 
 ## Quick start
 

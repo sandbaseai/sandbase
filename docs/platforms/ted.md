@@ -2,10 +2,10 @@
 
 Call 2 TED endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`ted-europa-eu/get-notice`](../models/ted-europa-eu/get-notice.md) | After search_notices, or when a user gives a TED publication number or pastes a ted.europa.eu/…/notice/… link. | variable (reference: $0.01) |
-| [`ted-europa-eu/search-notices`](../models/ted-europa-eu/search-notices.md) | Find EU public tenders, awards or prior information notices by country, sector (CPV), keyword or date; take a `publication_number` into… | variable (reference: $0.01) |
+| [`ted-europa-eu/get-notice`](../models/ted-europa-eu/get-notice.md) | After search_notices, or when a user gives a TED publication number or pastes a ted.europa.eu/…/notice/… link. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ted-europa-eu%2Fget-notice#inspect) |
+| [`ted-europa-eu/search-notices`](../models/ted-europa-eu/search-notices.md) | Find EU public tenders, awards or prior information notices by country, sector (CPV), keyword or date; take a `publication_number` into… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=ted-europa-eu%2Fsearch-notices#inspect) |
 
 ## Quick start
 

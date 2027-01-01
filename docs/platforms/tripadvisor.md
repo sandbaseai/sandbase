@@ -2,11 +2,11 @@
 
 Call 3 Tripadvisor endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`tripadvisor/place`](../models/tripadvisor/place.md) | Get one Tripadvisor place with rating, ranking, contacts, amenities, and prices. | $0.00015 per call |
-| [`tripadvisor/reviews`](../models/tripadvisor/reviews.md) | Public reviews of a Tripadvisor hotel, restaurant or attraction by place ID: rating, title, text, date and reviewer. | $0.00015 per call |
-| [`tripadvisor/search`](../models/tripadvisor/search.md) | Search Tripadvisor hotels, restaurants, attractions and places by keyword. | $0.00015 per call |
+| [`tripadvisor/place`](../models/tripadvisor/place.md) | Get one Tripadvisor place with rating, ranking, contacts, amenities, and prices. | [$0.00015 per call](https://sandbaseai.github.io/cli/?model=tripadvisor%2Fplace#inspect) |
+| [`tripadvisor/reviews`](../models/tripadvisor/reviews.md) | Public reviews of a Tripadvisor hotel, restaurant or attraction by place ID: rating, title, text, date and reviewer. | [$0.00015 per call](https://sandbaseai.github.io/cli/?model=tripadvisor%2Freviews#inspect) |
+| [`tripadvisor/search`](../models/tripadvisor/search.md) | Search Tripadvisor hotels, restaurants, attractions and places by keyword. | [$0.00015 per call](https://sandbaseai.github.io/cli/?model=tripadvisor%2Fsearch#inspect) |
 
 ## Quick start
 

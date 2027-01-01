@@ -2,11 +2,11 @@
 
 Call 3 Overture Maps endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`overture-maps/place`](../models/overture-maps/place.md) | Refresh or resolve a known Overture place id; check whether a place still exists in the latest release. | variable (reference: $0.01) |
-| [`overture-maps/places-in-bbox`](../models/overture-maps/places-in-bbox.md) | Enumerate POIs in an area: every restaurant in a neighbourhood, all gas stations in a town, business listings across a county page by page. | variable (reference: $0.01) |
-| [`overture-maps/places-nearby`](../models/overture-maps/places-nearby.md) | Find businesses or POIs near a coordinate (coffee shops near a hotel, hospitals near an address, everything on a block). | variable (reference: $0.01) |
+| [`overture-maps/place`](../models/overture-maps/place.md) | Refresh or resolve a known Overture place id; check whether a place still exists in the latest release. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=overture-maps%2Fplace#inspect) |
+| [`overture-maps/places-in-bbox`](../models/overture-maps/places-in-bbox.md) | Enumerate POIs in an area: every restaurant in a neighbourhood, all gas stations in a town, business listings across a county page by page. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=overture-maps%2Fplaces-in-bbox#inspect) |
+| [`overture-maps/places-nearby`](../models/overture-maps/places-nearby.md) | Find businesses or POIs near a coordinate (coffee shops near a hotel, hospitals near an address, everything on a block). | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=overture-maps%2Fplaces-nearby#inspect) |
 
 ## Quick start
 

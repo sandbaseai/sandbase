@@ -2,13 +2,13 @@
 
 Call 5 RockAuto endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`rockauto/get-part-detail`](../models/rockauto/get-part-detail.md) | After list_parts or search_part_number returned a partkey. | variable (reference: $0.01) |
-| [`rockauto/list-catalog-children`](../models/rockauto/list-catalog-children.md) | Traverse make -> year -> model -> engine (carcode) -> category -> part type; then call list_parts with carcode and parttype. | variable (reference: $0.01) |
-| [`rockauto/list-parts`](../models/rockauto/list-parts.md) | After list_catalog_children gives a carcode and a parttype id (or suggest_vehicle plus a known part type id such as 1684 Brake Pad). | variable (reference: $0.01) |
-| [`rockauto/search-part-number`](../models/rockauto/search-part-number.md) | When you have a manufacturer part number (OEM or aftermarket) and want RockAuto's listings, prices and the partkey for get_part_detail. | variable (reference: $0.01) |
-| [`rockauto/suggest-vehicle`](../models/rockauto/suggest-vehicle.md) | Start here to turn a vehicle description into a carcode for list_catalog_children or list_parts. | variable (reference: $0.01) |
+| [`rockauto/get-part-detail`](../models/rockauto/get-part-detail.md) | After list_parts or search_part_number returned a partkey. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=rockauto%2Fget-part-detail#inspect) |
+| [`rockauto/list-catalog-children`](../models/rockauto/list-catalog-children.md) | Traverse make -> year -> model -> engine (carcode) -> category -> part type; then call list_parts with carcode and parttype. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=rockauto%2Flist-catalog-children#inspect) |
+| [`rockauto/list-parts`](../models/rockauto/list-parts.md) | After list_catalog_children gives a carcode and a parttype id (or suggest_vehicle plus a known part type id such as 1684 Brake Pad). | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=rockauto%2Flist-parts#inspect) |
+| [`rockauto/search-part-number`](../models/rockauto/search-part-number.md) | When you have a manufacturer part number (OEM or aftermarket) and want RockAuto's listings, prices and the partkey for get_part_detail. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=rockauto%2Fsearch-part-number#inspect) |
+| [`rockauto/suggest-vehicle`](../models/rockauto/suggest-vehicle.md) | Start here to turn a vehicle description into a carcode for list_catalog_children or list_parts. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=rockauto%2Fsuggest-vehicle#inspect) |
 
 ## Quick start
 

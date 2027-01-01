@@ -2,11 +2,11 @@
 
 Call 3 Federal Trade Commission endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`ftc/list-blog-posts`](../models/ftc/list-blog-posts.md) | Reading official FTC business guidance, competition analysis, and consumer fraud data spotlights. | variable (reference: $0.002) |
-| [`ftc/list-early-termination-notices`](../models/ftc/list-early-termination-notices.md) | Monitoring HSR antitrust merger clearance early termination notices published by the FTC. | variable (reference: $0.002) |
-| [`ftc/list-press-releases`](../models/ftc/list-press-releases.md) | Tracking Federal Trade Commission enforcement actions, antitrust cases, consumer protection settlements, and press releases. | variable (reference: $0.002) |
+| [`ftc/list-blog-posts`](../models/ftc/list-blog-posts.md) | Reading official FTC business guidance, competition analysis, and consumer fraud data spotlights. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=ftc%2Flist-blog-posts#inspect) |
+| [`ftc/list-early-termination-notices`](../models/ftc/list-early-termination-notices.md) | Monitoring HSR antitrust merger clearance early termination notices published by the FTC. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=ftc%2Flist-early-termination-notices#inspect) |
+| [`ftc/list-press-releases`](../models/ftc/list-press-releases.md) | Tracking Federal Trade Commission enforcement actions, antitrust cases, consumer protection settlements, and press releases. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=ftc%2Flist-press-releases#inspect) |
 
 ## Quick start
 

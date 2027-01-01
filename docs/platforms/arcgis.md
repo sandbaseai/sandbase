@@ -2,11 +2,11 @@
 
 Call 3 ArcGIS endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`arcgis/describe-layer`](../models/arcgis/describe-layer.md) | Before query_layer: find the right layer id in a service and the exact field names and codes for a where clause (zoning codes, flood zone… | variable (reference: $0.01) |
-| [`arcgis/query-layer`](../models/arcgis/query-layer.md) | Search public ArcGIS layers using layer URLs, SQL where clauses, or coordinates to return tabular attribute records and WGS84 GeoJSON… | variable (reference: $0.01) |
-| [`arcgis/search-datasets`](../models/arcgis/search-datasets.md) | Find which public ArcGIS layer holds the data (a county's parcels or zoning, FEMA flood zones, a park's trails, a city's permits) and get… | variable (reference: $0.01) |
+| [`arcgis/describe-layer`](../models/arcgis/describe-layer.md) | Before query_layer: find the right layer id in a service and the exact field names and codes for a where clause (zoning codes, flood zone… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=arcgis%2Fdescribe-layer#inspect) |
+| [`arcgis/query-layer`](../models/arcgis/query-layer.md) | Search public ArcGIS layers using layer URLs, SQL where clauses, or coordinates to return tabular attribute records and WGS84 GeoJSON… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=arcgis%2Fquery-layer#inspect) |
+| [`arcgis/search-datasets`](../models/arcgis/search-datasets.md) | Find which public ArcGIS layer holds the data (a county's parcels or zoning, FEMA flood zones, a park's trails, a city's permits) and get… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=arcgis%2Fsearch-datasets#inspect) |
 
 ## Quick start
 

@@ -2,9 +2,9 @@
 
 Call 1 Airport Flight Boards endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`airportinfo-live/flight-status`](../models/airportinfo-live/flight-status.md) | Status, delay, cancellation or diversion of a specific flight into or out of a given airport on a given day. | variable (reference: $0.01) |
+| [`airportinfo-live/flight-status`](../models/airportinfo-live/flight-status.md) | Status, delay, cancellation or diversion of a specific flight into or out of a given airport on a given day. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=airportinfo-live%2Fflight-status#inspect) |
 
 ## Quick start
 

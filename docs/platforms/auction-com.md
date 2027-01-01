@@ -2,13 +2,13 @@
 
 Call 5 Auction.com endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`auction/get-auction-status`](../models/auction/get-auction-status.md) | Refreshing bid state for listings already known, or checking many listings cheaply. | variable (reference: $0.01) |
-| [`auction/get-listing`](../models/auction/get-listing.md) | Full detail for a listing found through search_listings or a pasted auction.com/details URL. | variable (reference: $0.01) |
-| [`auction/get-valuation`](../models/auction/get-valuation.md) | Pricing context for a listing (AVM, comps, last sale prices, assessed and tax values). | variable (reference: $0.01) |
-| [`auction/search-listings`](../models/auction/search-listings.md) | Finding auction properties in an area; listing sold (closed) auctions with winning bids; locating a listing_id for get_listing,… | variable (reference: $0.01) |
-| [`auction/suggest-locations`](../models/auction/suggest-locations.md) | Resolving a user's place name to the state/city/county/ZIP values search_listings expects, or finding the listing behind a street address. | variable (reference: $0.01) |
+| [`auction/get-auction-status`](../models/auction/get-auction-status.md) | Refreshing bid state for listings already known, or checking many listings cheaply. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=auction%2Fget-auction-status#inspect) |
+| [`auction/get-listing`](../models/auction/get-listing.md) | Full detail for a listing found through search_listings or a pasted auction.com/details URL. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=auction%2Fget-listing#inspect) |
+| [`auction/get-valuation`](../models/auction/get-valuation.md) | Pricing context for a listing (AVM, comps, last sale prices, assessed and tax values). | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=auction%2Fget-valuation#inspect) |
+| [`auction/search-listings`](../models/auction/search-listings.md) | Finding auction properties in an area; listing sold (closed) auctions with winning bids; locating a listing_id for get_listing,… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=auction%2Fsearch-listings#inspect) |
+| [`auction/suggest-locations`](../models/auction/suggest-locations.md) | Resolving a user's place name to the state/city/county/ZIP values search_listings expects, or finding the listing behind a street address. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=auction%2Fsuggest-locations#inspect) |
 
 ## Quick start
 

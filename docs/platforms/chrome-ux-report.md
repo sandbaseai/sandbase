@@ -2,10 +2,10 @@
 
 Call 2 Chrome UX Report endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`crux/current`](../models/crux/current.md) | Real-user Core Web Vitals from Chrome users for a website origin or a single page URL: p75 LCP, INP, CLS, FCP, and TTFB, each rated good,… | variable (reference: $0.002) |
-| [`crux/history`](../models/crux/history.md) | Weekly trend of real-user Core Web Vitals for a website origin or page URL from the Chrome UX Report History API: p75 LCP, INP, CLS, FCP,… | variable (reference: $0.002) |
+| [`crux/current`](../models/crux/current.md) | Real-user Core Web Vitals from Chrome users for a website origin or a single page URL: p75 LCP, INP, CLS, FCP, and TTFB, each rated good,… | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=crux%2Fcurrent#inspect) |
+| [`crux/history`](../models/crux/history.md) | Weekly trend of real-user Core Web Vitals for a website origin or page URL from the Chrome UX Report History API: p75 LCP, INP, CLS, FCP,… | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=crux%2Fhistory#inspect) |
 
 ## Quick start
 

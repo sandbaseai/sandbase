@@ -2,11 +2,11 @@
 
 Call 3 Reserve Bank of Australia endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`rba-gov-au/get-page`](../models/rba-gov-au/get-page.md) | Reading the full text of a specific RBA media release, monetary policy decision, or speech. | variable (reference: $0.002) |
-| [`rba-gov-au/get-statistical-table`](../models/rba-gov-au/get-statistical-table.md) | Reading structured RBA macroeconomic time-series data such as the Australian cash rate target, money market yields, or AUD exchange rates. | variable (reference: $0.002) |
-| [`rba-gov-au/list-feed`](../models/rba-gov-au/list-feed.md) | Monitoring latest RBA media releases, monetary policy statements, speeches, or statistical updates. | variable (reference: $0.002) |
+| [`rba-gov-au/get-page`](../models/rba-gov-au/get-page.md) | Reading the full text of a specific RBA media release, monetary policy decision, or speech. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=rba-gov-au%2Fget-page#inspect) |
+| [`rba-gov-au/get-statistical-table`](../models/rba-gov-au/get-statistical-table.md) | Reading structured RBA macroeconomic time-series data such as the Australian cash rate target, money market yields, or AUD exchange rates. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=rba-gov-au%2Fget-statistical-table#inspect) |
+| [`rba-gov-au/list-feed`](../models/rba-gov-au/list-feed.md) | Monitoring latest RBA media releases, monetary policy statements, speeches, or statistical updates. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=rba-gov-au%2Flist-feed#inspect) |
 
 ## Quick start
 

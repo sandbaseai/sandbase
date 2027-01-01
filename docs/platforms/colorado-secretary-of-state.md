@@ -2,11 +2,11 @@
 
 Call 3 Colorado Secretary of State endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`sos-state-co-us/entity`](../models/sos-state-co-us/entity.md) | You have an entity_id from `search` (or a Colorado SOS ID number) and need the current record. | variable (reference: $0.006) |
-| [`sos-state-co-us/filings`](../models/sos-state-co-us/filings.md) | You need due dates, filed documents or the event timeline for an entity_id from `search` or `entity`. | variable (reference: $0.01) |
-| [`sos-state-co-us/search`](../models/sos-state-co-us/search.md) | Start here to find the 11-digit entity_id for `entity` and `filings`. | variable (reference: $0.01) |
+| [`sos-state-co-us/entity`](../models/sos-state-co-us/entity.md) | You have an entity_id from `search` (or a Colorado SOS ID number) and need the current record. | [variable (reference: $0.006)](https://sandbaseai.github.io/cli/?model=sos-state-co-us%2Fentity#inspect) |
+| [`sos-state-co-us/filings`](../models/sos-state-co-us/filings.md) | You need due dates, filed documents or the event timeline for an entity_id from `search` or `entity`. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=sos-state-co-us%2Ffilings#inspect) |
+| [`sos-state-co-us/search`](../models/sos-state-co-us/search.md) | Start here to find the 11-digit entity_id for `entity` and `filings`. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=sos-state-co-us%2Fsearch#inspect) |
 
 ## Quick start
 

@@ -2,13 +2,13 @@
 
 Call 5 BIS endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`data-bis/dataflows-list`](../models/data-bis/dataflows-list.md) | Start here to discover dataflow ids and bulk file URLs; every other function takes a dataflow id from this list. | variable (reference: $0.01) |
-| [`data-bis/records-get`](../models/data-bis/records-get.md) | Look up one series such as Q.US.R.628 in WS_SPP, or one observation by its record id bis:<dataflow>:<series key>:<TIME_PERIOD>. | variable (reference: $0.01) |
-| [`data-bis/records-list`](../models/data-bis/records-list.md) | Full collection of a dataflow (WS_SPP, WS_DPP, WS_CPP, ...). | variable (reference: $0.01) |
-| [`data-bis/search`](../models/data-bis/search.md) | Find series keys by words ('commercial property prices Switzerland') or browse a topic's series (query '*' with topic CPP). | variable (reference: $0.01) |
-| [`data-bis/source-status`](../models/data-bis/source-status.md) | Before a records_list crawl, or to answer 'has WS_CPP changed since my last pull?': compare content_sha256 with the one you stored. | variable (reference: $0.01) |
+| [`data-bis/dataflows-list`](../models/data-bis/dataflows-list.md) | Start here to discover dataflow ids and bulk file URLs; every other function takes a dataflow id from this list. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=data-bis%2Fdataflows-list#inspect) |
+| [`data-bis/records-get`](../models/data-bis/records-get.md) | Look up one series such as Q.US.R.628 in WS_SPP, or one observation by its record id bis:<dataflow>:<series key>:<TIME_PERIOD>. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=data-bis%2Frecords-get#inspect) |
+| [`data-bis/records-list`](../models/data-bis/records-list.md) | Full collection of a dataflow (WS_SPP, WS_DPP, WS_CPP, ...). | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=data-bis%2Frecords-list#inspect) |
+| [`data-bis/search`](../models/data-bis/search.md) | Find series keys by words ('commercial property prices Switzerland') or browse a topic's series (query '*' with topic CPP). | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=data-bis%2Fsearch#inspect) |
+| [`data-bis/source-status`](../models/data-bis/source-status.md) | Before a records_list crawl, or to answer 'has WS_CPP changed since my last pull?': compare content_sha256 with the one you stored. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=data-bis%2Fsource-status#inspect) |
 
 ## Quick start
 

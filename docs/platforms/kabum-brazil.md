@@ -2,11 +2,11 @@
 
 Call 3 KaBuM! Brazil endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`kabum-com-br/get-product`](../models/kabum-com-br/get-product.md) | Reading a specific KaBuM! | variable (reference: $0.002) |
-| [`kabum-com-br/list-category-products`](../models/kabum-com-br/list-category-products.md) | Listing products in a specific KaBuM! | variable (reference: $0.002) |
-| [`kabum-com-br/search-products`](../models/kabum-com-br/search-products.md) | Searching Brazilian hardware, PC components, peripherals, or electronics listings and pricing on KaBuM! | variable (reference: $0.002) |
+| [`kabum-com-br/get-product`](../models/kabum-com-br/get-product.md) | Reading a specific KaBuM! | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=kabum-com-br%2Fget-product#inspect) |
+| [`kabum-com-br/list-category-products`](../models/kabum-com-br/list-category-products.md) | Listing products in a specific KaBuM! | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=kabum-com-br%2Flist-category-products#inspect) |
+| [`kabum-com-br/search-products`](../models/kabum-com-br/search-products.md) | Searching Brazilian hardware, PC components, peripherals, or electronics listings and pricing on KaBuM! | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=kabum-com-br%2Fsearch-products#inspect) |
 
 ## Quick start
 

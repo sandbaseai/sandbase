@@ -2,9 +2,9 @@
 
 Call 1 Wayfair endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`wayfair/search`](../models/wayfair/search.md) | Search Wayfair products by keyword and get listings with price, rating, review count and product URL, page by page. | $0.00015 per call |
+| [`wayfair/search`](../models/wayfair/search.md) | Search Wayfair products by keyword and get listings with price, rating, review count and product URL, page by page. | [$0.00015 per call](https://sandbaseai.github.io/cli/?model=wayfair%2Fsearch#inspect) |
 
 ## Quick start
 

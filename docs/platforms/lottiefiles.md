@@ -2,12 +2,12 @@
 
 Call 4 LottieFiles endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`lottiefiles/get-animation`](../models/lottiefiles/get-animation.md) | Inspecting a specific LottieFiles animation's JSON/dotLottie URLs, frame rate, file size, likes, downloads, and creator profile. | variable (reference: $0.002) |
-| [`lottiefiles/list-animations`](../models/lottiefiles/list-animations.md) | Discovering curated featured animations, top popular assets, or newly published community animations. | variable (reference: $0.002) |
-| [`lottiefiles/list-trending-searches`](../models/lottiefiles/list-trending-searches.md) | Monitoring popular motion design search trends on LottieFiles. | variable (reference: $0.002) |
-| [`lottiefiles/search-animations`](../models/lottiefiles/search-animations.md) | Finding free Lottie JSON/dotLottie animations, preview GIFs, and creator metadata by topic or UI state. | variable (reference: $0.002) |
+| [`lottiefiles/get-animation`](../models/lottiefiles/get-animation.md) | Inspecting a specific LottieFiles animation's JSON/dotLottie URLs, frame rate, file size, likes, downloads, and creator profile. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=lottiefiles%2Fget-animation#inspect) |
+| [`lottiefiles/list-animations`](../models/lottiefiles/list-animations.md) | Discovering curated featured animations, top popular assets, or newly published community animations. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=lottiefiles%2Flist-animations#inspect) |
+| [`lottiefiles/list-trending-searches`](../models/lottiefiles/list-trending-searches.md) | Monitoring popular motion design search trends on LottieFiles. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=lottiefiles%2Flist-trending-searches#inspect) |
+| [`lottiefiles/search-animations`](../models/lottiefiles/search-animations.md) | Finding free Lottie JSON/dotLottie animations, preview GIFs, and creator metadata by topic or UI state. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=lottiefiles%2Fsearch-animations#inspect) |
 
 ## Quick start
 

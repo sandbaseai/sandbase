@@ -2,10 +2,10 @@
 
 Call 2 Mevzuat Turkey endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`mevzuat-gov-tr/get-legislation`](../models/mevzuat-gov-tr/get-legislation.md) | Get full text, titles, and document URLs for Turkish laws by legislation number, with options to filter by type, tertip, and character… | variable (reference: $0.002) |
-| [`mevzuat-gov-tr/search-legislation`](../models/mevzuat-gov-tr/search-legislation.md) | Searching Turkish official legislation by keyword, legislation number, or type (Kanun, KHK, CumhurbaskanligiKararnameleri, etc.). | variable (reference: $0.002) |
+| [`mevzuat-gov-tr/get-legislation`](../models/mevzuat-gov-tr/get-legislation.md) | Get full text, titles, and document URLs for Turkish laws by legislation number, with options to filter by type, tertip, and character… | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=mevzuat-gov-tr%2Fget-legislation#inspect) |
+| [`mevzuat-gov-tr/search-legislation`](../models/mevzuat-gov-tr/search-legislation.md) | Searching Turkish official legislation by keyword, legislation number, or type (Kanun, KHK, CumhurbaskanligiKararnameleri, etc.). | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=mevzuat-gov-tr%2Fsearch-legislation#inspect) |
 
 ## Quick start
 

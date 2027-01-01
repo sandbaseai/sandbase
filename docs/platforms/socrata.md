@@ -2,11 +2,11 @@
 
 Call 3 Socrata endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`socrata/describe-dataset`](../models/socrata/describe-dataset.md) | Before query_dataset, to learn the exact field names and types for select/where/order, and to size a dataset. | variable (reference: $0.01) |
-| [`socrata/query-dataset`](../models/socrata/query-dataset.md) | Any question that needs actual records or aggregates from an open-data dataset (permit lookups by address or number, inspection results,… | variable (reference: $0.01) |
-| [`socrata/search-datasets`](../models/socrata/search-datasets.md) | Start here for city, county or state open data (permits, inspections, 311, code violations, business licenses, crime, property) when the… | variable (reference: $0.01) |
+| [`socrata/describe-dataset`](../models/socrata/describe-dataset.md) | Before query_dataset, to learn the exact field names and types for select/where/order, and to size a dataset. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=socrata%2Fdescribe-dataset#inspect) |
+| [`socrata/query-dataset`](../models/socrata/query-dataset.md) | Any question that needs actual records or aggregates from an open-data dataset (permit lookups by address or number, inspection results,… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=socrata%2Fquery-dataset#inspect) |
+| [`socrata/search-datasets`](../models/socrata/search-datasets.md) | Start here for city, county or state open data (permits, inspections, 311, code violations, business licenses, crime, property) when the… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=socrata%2Fsearch-datasets#inspect) |
 
 ## Quick start
 

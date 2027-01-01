@@ -2,11 +2,11 @@
 
 Call 3 Tradera endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`tradera/categories`](../models/tradera/categories.md) | Before search, to get category_id. | variable (reference: $0.001) |
-| [`tradera/listing`](../models/tradera/listing.md) | Checking one listing found with search or pasted as a tradera.com link: auction status, what it costs in total, and what shipping to one… | variable (reference: $0.004) |
-| [`tradera/search`](../models/tradera/search.md) | Finding items on Tradera, or comparing what similar items sold for: set status to sold, which reaches back about four months. | variable (reference: $0.004) |
+| [`tradera/categories`](../models/tradera/categories.md) | Before search, to get category_id. | [variable (reference: $0.001)](https://sandbaseai.github.io/cli/?model=tradera%2Fcategories#inspect) |
+| [`tradera/listing`](../models/tradera/listing.md) | Checking one listing found with search or pasted as a tradera.com link: auction status, what it costs in total, and what shipping to one… | [variable (reference: $0.004)](https://sandbaseai.github.io/cli/?model=tradera%2Flisting#inspect) |
+| [`tradera/search`](../models/tradera/search.md) | Finding items on Tradera, or comparing what similar items sold for: set status to sold, which reaches back about four months. | [variable (reference: $0.004)](https://sandbaseai.github.io/cli/?model=tradera%2Fsearch#inspect) |
 
 ## Quick start
 

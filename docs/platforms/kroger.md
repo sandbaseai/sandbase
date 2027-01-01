@@ -2,10 +2,10 @@
 
 Call 2 Kroger endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`kroger/product`](../models/kroger/product.md) | Get one Kroger grocery product by URL with title, price, size, images and store availability; pass a store ID for local pricing. | $0.00015 per call |
-| [`kroger/search`](../models/kroger/search.md) | Search Kroger grocery products by keyword with price, size and product URL; pass a store ID for local pricing and stock. | $0.00015 per call |
+| [`kroger/product`](../models/kroger/product.md) | Get one Kroger grocery product by URL with title, price, size, images and store availability; pass a store ID for local pricing. | [$0.00015 per call](https://sandbaseai.github.io/cli/?model=kroger%2Fproduct#inspect) |
+| [`kroger/search`](../models/kroger/search.md) | Search Kroger grocery products by keyword with price, size and product URL; pass a store ID for local pricing and stock. | [$0.00015 per call](https://sandbaseai.github.io/cli/?model=kroger%2Fsearch#inspect) |
 
 ## Quick start
 

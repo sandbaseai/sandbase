@@ -2,13 +2,13 @@
 
 Call 5 Mistral AI endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`mistral/get-doc`](../models/mistral/get-doc.md) | Reading the full Markdown content of a Mistral AI documentation page discovered via search_docs. | variable (reference: $0.002) |
-| [`mistral/get-model`](../models/mistral/get-model.md) | Getting exact API model IDs, context window, pricing, and supported features for a known Mistral model slug. | variable (reference: $0.002) |
-| [`mistral/get-pricing`](../models/mistral/get-pricing.md) | Comparing API pricing across Mistral AI models or checking current token/page/minute rates. | variable (reference: $0.002) |
-| [`mistral/list-models`](../models/mistral/list-models.md) | Discovering available Mistral AI models or finding a model slug to pass to get_model. | variable (reference: $0.002) |
-| [`mistral/search-docs`](../models/mistral/search-docs.md) | Finding relevant Mistral AI documentation pages before fetching full content with get_doc. | variable (reference: $0.002) |
+| [`mistral/get-doc`](../models/mistral/get-doc.md) | Reading the full Markdown content of a Mistral AI documentation page discovered via search_docs. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=mistral%2Fget-doc#inspect) |
+| [`mistral/get-model`](../models/mistral/get-model.md) | Getting exact API model IDs, context window, pricing, and supported features for a known Mistral model slug. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=mistral%2Fget-model#inspect) |
+| [`mistral/get-pricing`](../models/mistral/get-pricing.md) | Comparing API pricing across Mistral AI models or checking current token/page/minute rates. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=mistral%2Fget-pricing#inspect) |
+| [`mistral/list-models`](../models/mistral/list-models.md) | Discovering available Mistral AI models or finding a model slug to pass to get_model. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=mistral%2Flist-models#inspect) |
+| [`mistral/search-docs`](../models/mistral/search-docs.md) | Finding relevant Mistral AI documentation pages before fetching full content with get_doc. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=mistral%2Fsearch-docs#inspect) |
 
 ## Quick start
 

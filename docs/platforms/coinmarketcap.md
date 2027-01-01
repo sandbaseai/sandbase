@@ -2,9 +2,9 @@
 
 Call 1 CoinMarketCap endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`coinmarketcap/listings`](../models/coinmarketcap/listings.md) | List the top cryptocurrencies ranked by CoinMarketCap with their current prices, market capitalization, and trading metrics. Accepts an… | variable (reference: $0.054) |
+| [`coinmarketcap/listings`](../models/coinmarketcap/listings.md) | List the top cryptocurrencies ranked by CoinMarketCap with their current prices, market capitalization, and trading metrics. Accepts an… | [variable (reference: $0.054)](https://sandbaseai.github.io/cli/?model=coinmarketcap%2Flistings#inspect) |
 
 ## Quick start
 

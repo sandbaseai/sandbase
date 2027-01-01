@@ -2,11 +2,11 @@
 
 Call 3 Insolvenzbekanntmachungen endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`neu-insolvenzbekanntmachungen-de/get-case-notices`](../models/neu-insolvenzbekanntmachungen-de/get-case-notices.md) | You have a file number from search_notices (or from a notice) and need the published decision texts of that case: opening orders,… | variable (reference: $0.01) |
-| [`neu-insolvenzbekanntmachungen-de/list-courts`](../models/neu-insolvenzbekanntmachungen-de/list-courts.md) | You need a court code (gericht) or register court code for search_notices / get_case_notices, or want to map a displayed court name to its… | variable (reference: $0.01) |
-| [`neu-insolvenzbekanntmachungen-de/search-notices`](../models/neu-insolvenzbekanntmachungen-de/search-notices.md) | You want the recent notices of an insolvency court or state, or need to find the file number (Aktenzeichen) and court of a debtor, company… | variable (reference: $0.01) |
+| [`neu-insolvenzbekanntmachungen-de/get-case-notices`](../models/neu-insolvenzbekanntmachungen-de/get-case-notices.md) | You have a file number from search_notices (or from a notice) and need the published decision texts of that case: opening orders,… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=neu-insolvenzbekanntmachungen-de%2Fget-case-notices#inspect) |
+| [`neu-insolvenzbekanntmachungen-de/list-courts`](../models/neu-insolvenzbekanntmachungen-de/list-courts.md) | You need a court code (gericht) or register court code for search_notices / get_case_notices, or want to map a displayed court name to its… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=neu-insolvenzbekanntmachungen-de%2Flist-courts#inspect) |
+| [`neu-insolvenzbekanntmachungen-de/search-notices`](../models/neu-insolvenzbekanntmachungen-de/search-notices.md) | You want the recent notices of an insolvency court or state, or need to find the file number (Aktenzeichen) and court of a debtor, company… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=neu-insolvenzbekanntmachungen-de%2Fsearch-notices#inspect) |
 
 ## Quick start
 

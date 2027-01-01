@@ -2,12 +2,12 @@
 
 Call 4 European Union Official Portal endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`europa-eu/get-dataset`](../models/europa-eu/get-dataset.md) | Getting distribution formats and access URLs for an EU open dataset discovered via search_datasets. | variable (reference: $0.002) |
-| [`europa-eu/list-institutions`](../models/europa-eu/list-institutions.md) | List official EU institutions and agencies by keyword. Retrieve titles, mandates, categories, and profile URLs with page and limit… | variable (reference: $0.002) |
-| [`europa-eu/list-news`](../models/europa-eu/list-news.md) | Monitoring official EU policy announcements, legislative proposals, and newsroom stories. | variable (reference: $0.002) |
-| [`europa-eu/search-datasets`](../models/europa-eu/search-datasets.md) | Finding European open government datasets across energy, climate, finance, transport, and public procurement. | variable (reference: $0.002) |
+| [`europa-eu/get-dataset`](../models/europa-eu/get-dataset.md) | Getting distribution formats and access URLs for an EU open dataset discovered via search_datasets. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=europa-eu%2Fget-dataset#inspect) |
+| [`europa-eu/list-institutions`](../models/europa-eu/list-institutions.md) | List official EU institutions and agencies by keyword. Retrieve titles, mandates, categories, and profile URLs with page and limit… | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=europa-eu%2Flist-institutions#inspect) |
+| [`europa-eu/list-news`](../models/europa-eu/list-news.md) | Monitoring official EU policy announcements, legislative proposals, and newsroom stories. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=europa-eu%2Flist-news#inspect) |
+| [`europa-eu/search-datasets`](../models/europa-eu/search-datasets.md) | Finding European open government datasets across energy, climate, finance, transport, and public procurement. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=europa-eu%2Fsearch-datasets#inspect) |
 
 ## Quick start
 

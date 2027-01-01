@@ -2,12 +2,12 @@
 
 Call 4 Qwen AI Models & Research endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`qwen/get-research-article`](../models/qwen/get-research-article.md) | Reading the full technical details, benchmarks, and usage notes of a Qwen research post returned by list_research. | variable (reference: $0.002) |
-| [`qwen/list-latest-releases`](../models/qwen/list-latest-releases.md) | Monitoring the most recent Qwen model launches and research announcements. | variable (reference: $0.002) |
-| [`qwen/list-models`](../models/qwen/list-models.md) | Checking the currently available Qwen flagship and multimodal models on Qwen Chat. | variable (reference: $0.002) |
-| [`qwen/list-research`](../models/qwen/list-research.md) | Searching Qwen's published research catalog by keyword or tag (Research, Open-Source, Release) and retrieving article IDs and… | variable (reference: $0.002) |
+| [`qwen/get-research-article`](../models/qwen/get-research-article.md) | Reading the full technical details, benchmarks, and usage notes of a Qwen research post returned by list_research. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=qwen%2Fget-research-article#inspect) |
+| [`qwen/list-latest-releases`](../models/qwen/list-latest-releases.md) | Monitoring the most recent Qwen model launches and research announcements. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=qwen%2Flist-latest-releases#inspect) |
+| [`qwen/list-models`](../models/qwen/list-models.md) | Checking the currently available Qwen flagship and multimodal models on Qwen Chat. | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=qwen%2Flist-models#inspect) |
+| [`qwen/list-research`](../models/qwen/list-research.md) | Searching Qwen's published research catalog by keyword or tag (Research, Open-Source, Release) and retrieving article IDs and… | [variable (reference: $0.002)](https://sandbaseai.github.io/cli/?model=qwen%2Flist-research#inspect) |
 
 ## Quick start
 

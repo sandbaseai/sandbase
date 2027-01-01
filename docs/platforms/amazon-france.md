@@ -2,11 +2,11 @@
 
 Call 3 Amazon France endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`amazon-fr/product`](../models/amazon-fr/product.md) | You have an ASIN or an amazon.fr product URL and want the current offer, stock and delivery promise, optionally for a specific French… | variable (reference: $0.01) |
-| [`amazon-fr/search`](../models/amazon-fr/search.md) | Find amazon.fr products by keyword before reading one with `product`. | variable (reference: $0.01) |
-| [`amazon-fr/suggestions`](../models/amazon-fr/suggestions.md) | Expand or correct a shopper's partial query before calling `search`. | variable (reference: $0.01) |
+| [`amazon-fr/product`](../models/amazon-fr/product.md) | You have an ASIN or an amazon.fr product URL and want the current offer, stock and delivery promise, optionally for a specific French… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=amazon-fr%2Fproduct#inspect) |
+| [`amazon-fr/search`](../models/amazon-fr/search.md) | Find amazon.fr products by keyword before reading one with `product`. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=amazon-fr%2Fsearch#inspect) |
+| [`amazon-fr/suggestions`](../models/amazon-fr/suggestions.md) | Expand or correct a shopper's partial query before calling `search`. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=amazon-fr%2Fsuggestions#inspect) |
 
 ## Quick start
 

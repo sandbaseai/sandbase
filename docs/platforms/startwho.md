@@ -2,13 +2,13 @@
 
 Call 5 StartWho endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`startwho/injury-report`](../models/startwho/injury-report.md) | Who is hurt before setting a lineup. | variable (reference: $0.01) |
-| [`startwho/projections`](../models/startwho/projections.md) | Start/sit decisions from betting lines: this week's projected points and the props behind them. | variable (reference: $0.01) |
-| [`startwho/ros-projections`](../models/startwho/ros-projections.md) | In-season rankings for trades and waivers. | variable (reference: $0.01) |
-| [`startwho/season-projections`](../models/startwho/season-projections.md) | Season-long rankings for drafts or trades. | variable (reference: $0.01) |
-| [`startwho/weekly-results`](../models/startwho/weekly-results.md) | Checking how projections held up, or a week's actual fantasy scores. | variable (reference: $0.01) |
+| [`startwho/injury-report`](../models/startwho/injury-report.md) | Who is hurt before setting a lineup. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=startwho%2Finjury-report#inspect) |
+| [`startwho/projections`](../models/startwho/projections.md) | Start/sit decisions from betting lines: this week's projected points and the props behind them. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=startwho%2Fprojections#inspect) |
+| [`startwho/ros-projections`](../models/startwho/ros-projections.md) | In-season rankings for trades and waivers. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=startwho%2Fros-projections#inspect) |
+| [`startwho/season-projections`](../models/startwho/season-projections.md) | Season-long rankings for drafts or trades. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=startwho%2Fseason-projections#inspect) |
+| [`startwho/weekly-results`](../models/startwho/weekly-results.md) | Checking how projections held up, or a week's actual fantasy scores. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=startwho%2Fweekly-results#inspect) |
 
 ## Quick start
 

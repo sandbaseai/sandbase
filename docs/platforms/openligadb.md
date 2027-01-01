@@ -2,15 +2,15 @@
 
 Call 7 OpenLigaDB endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`openligadb-de/current-matchday`](../models/openligadb-de/current-matchday.md) | Use before matches for questions about this weekend's or the latest 1. | variable (reference: $0.01) |
-| [`openligadb-de/leagues`](../models/openligadb-de/leagues.md) | Use first when you do not know a competition's shortcut or which seasons OpenLigaDB holds: query bundesliga with season 2026 lists bl1,… | variable (reference: $0.01) |
-| [`openligadb-de/match`](../models/openligadb-de/match.md) | Use to refresh or detail one Bundesliga, 3. | variable (reference: $0.01) |
-| [`openligadb-de/matches`](../models/openligadb-de/matches.md) | Use for a Spieltag's results with goal scorers (Torschützen) or for upcoming fixtures: pass matchday (current_matchday gives the current… | variable (reference: $0.01) |
-| [`openligadb-de/table`](../models/openligadb-de/table.md) | Use for current or past standings of German football (Fußball, soccer) leagues: bl1 (1. | variable (reference: $0.01) |
-| [`openligadb-de/teams`](../models/openligadb-de/teams.md) | Use to list who plays in a Bundesliga, 3. | variable (reference: $0.01) |
-| [`openligadb-de/top-scorers`](../models/openligadb-de/top-scorers.md) | Use for who leads a scoring chart (Torjägerliste) or how many goals a player has scored in a competition this season. | variable (reference: $0.01) |
+| [`openligadb-de/current-matchday`](../models/openligadb-de/current-matchday.md) | Use before matches for questions about this weekend's or the latest 1. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=openligadb-de%2Fcurrent-matchday#inspect) |
+| [`openligadb-de/leagues`](../models/openligadb-de/leagues.md) | Use first when you do not know a competition's shortcut or which seasons OpenLigaDB holds: query bundesliga with season 2026 lists bl1,… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=openligadb-de%2Fleagues#inspect) |
+| [`openligadb-de/match`](../models/openligadb-de/match.md) | Use to refresh or detail one Bundesliga, 3. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=openligadb-de%2Fmatch#inspect) |
+| [`openligadb-de/matches`](../models/openligadb-de/matches.md) | Use for a Spieltag's results with goal scorers (Torschützen) or for upcoming fixtures: pass matchday (current_matchday gives the current… | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=openligadb-de%2Fmatches#inspect) |
+| [`openligadb-de/table`](../models/openligadb-de/table.md) | Use for current or past standings of German football (Fußball, soccer) leagues: bl1 (1. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=openligadb-de%2Ftable#inspect) |
+| [`openligadb-de/teams`](../models/openligadb-de/teams.md) | Use to list who plays in a Bundesliga, 3. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=openligadb-de%2Fteams#inspect) |
+| [`openligadb-de/top-scorers`](../models/openligadb-de/top-scorers.md) | Use for who leads a scoring chart (Torjägerliste) or how many goals a player has scored in a competition this season. | [variable (reference: $0.01)](https://sandbaseai.github.io/cli/?model=openligadb-de%2Ftop-scorers#inspect) |
 
 ## Quick start
 

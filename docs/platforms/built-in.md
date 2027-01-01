@@ -2,9 +2,9 @@
 
 Call 1 Built In endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`builtin/suggest-job-titles`](../models/builtin/suggest-job-titles.md) | Returns up to 10 autocomplete suggestions for job title searches, matching the query prefix against Built In's job title index. Useful for… | $0.01 per call |
+| [`builtin/suggest-job-titles`](../models/builtin/suggest-job-titles.md) | Returns up to 10 autocomplete suggestions for job title searches, matching the query prefix against Built In's job title index. Useful for… | [$0.01 per call](https://sandbaseai.github.io/cli/?model=builtin%2Fsuggest-job-titles#inspect) |
 
 ## Quick start
 

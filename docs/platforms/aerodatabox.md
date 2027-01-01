@@ -2,9 +2,9 @@
 
 Call 1 AeroDataBox endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
-| Endpoint | What it does | Price |
+| Endpoint | What it does | Price · check with CLI |
 |---|---|---|
-| [`aerodatabox/flights-search`](../models/aerodatabox/flights-search.md) | Find flight numbers that start with some characters, to confirm a number exists before asking for its status. | variable (reference: $0.004) |
+| [`aerodatabox/flights-search`](../models/aerodatabox/flights-search.md) | Find flight numbers that start with some characters, to confirm a number exists before asking for its status. | [variable (reference: $0.004)](https://sandbaseai.github.io/cli/?model=aerodatabox%2Fflights-search#inspect) |
 
 ## Quick start
 
