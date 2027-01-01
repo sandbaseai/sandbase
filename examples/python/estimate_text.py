@@ -151,7 +151,7 @@ def main():
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False, exit_on_error=False)
-    parser.add_argument("model", nargs="?", help="exact model ID, quoted inspect or offline lookup command, or store or Sandbase GitHub record URL with token counts, or a quoted catalog, calculator or CLI inspection link with counts")
+    parser.add_argument("model", nargs="?", help="exact model ID or MCP tool name, quoted inspect or offline lookup command, or store or Sandbase GitHub record URL with token counts, or a quoted catalog, calculator or CLI inspection link with counts")
     parser.add_argument("--input", action=SingleValue, type=token_count, help='uncached text input tokens, e.g. 32000 or "32,000"')
     parser.add_argument("--output", action=SingleValue, type=token_count, help='text output tokens, e.g. 1000 or "1,000"')
     parser.add_argument("--list", action=SingleValue, nargs="?", const="", metavar="FILTER",
@@ -252,6 +252,10 @@ def main():
     name = args.model.strip()
     if len(name) > 2 and name[0] + name[-1] in ('``', '""', "''", "“”", "‘’", "「」"):
         name = name[1:-1]
+    if re.fullmatch(r"sandbase_[a-z0-9]+(?:_[a-z0-9]+)*", name):
+        name = table.get("tools", {}).get(name)
+        if not isinstance(name, str) or name not in table["models"]:
+            parser.error("No unique text price for this MCP tool. Use --list to find the exact model ID.")
     model = table["models"].get(name)
     if not model:
         hint = "No supported text price."

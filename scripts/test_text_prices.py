@@ -291,6 +291,20 @@ class TextPrices(unittest.TestCase):
             self.assertEqual(result.returncode, 2)
             self.assertFalse(result.stdout)
 
+    def test_tool_prices_exclude_collisions_outside_text_models(self):
+        self.assertEqual(build.text_tools(["a/b-c", "a/b_c", "a/b:free"], ["a/b-c", "a/b:free"]),
+                         {"sandbase_a_b_free": "a/b:free"})
+        command = [sys.executable, str(build.ROOT / "examples/python/estimate_text.py"),
+                   "--input", "1000", "--output", "200"]
+        for suffix in ("", ":free"):
+            name = "deepseek/deepseek-v4.1-flash" + suffix
+            expected = subprocess.check_output(command + [name])
+            for prefix in ("", "sandbase inspect "):
+                self.assertEqual(subprocess.check_output(command + [prefix + build.tool_name(name)]), expected)
+        result = subprocess.run(command + ["sandbase_exa_search"], capture_output=True)
+        self.assertEqual(result.returncode, 2)
+        self.assertFalse(result.stdout)
+
     def test_snapshot_matches_published_records(self):
         table = json.loads((build.ROOT / "catalog/text-prices.json").read_text(encoding="utf-8"))
         index = json.loads((build.ROOT / "catalog/index.json").read_text(encoding="utf-8"))
@@ -314,6 +328,7 @@ class TextPrices(unittest.TestCase):
             else:
                 self.assertNotIn("/text-cost/?model=", page)
         self.assertEqual(table["models"], expected)
+        self.assertEqual(table["tools"], build.text_tools([r["name"] for r in index["models"]], expected))
 
     def test_reader_rejects_mixed_thresholds_and_rates(self):
         check = runpy.run_path(str(build.ROOT / "examples/python/import_catalog.py"))["check_record"]
