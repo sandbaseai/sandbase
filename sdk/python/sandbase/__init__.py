@@ -10,6 +10,7 @@
 """
 from __future__ import annotations
 
+from email.utils import format_datetime, parsedate_to_datetime
 import http.client
 import json
 import os
@@ -36,16 +37,30 @@ _HTTP_HINTS = {
 }
 
 
+def _retry_date(value: str) -> str | None:
+    if len(value) != 29 or not value.endswith(" GMT"):
+        return None
+    try:
+        date = parsedate_to_datetime(value)
+        if format_datetime(date, usegmt=True) == value:
+            return date.isoformat().replace("+00:00", "Z")
+    except (ValueError, OverflowError):
+        pass
+    return None
+
+
 class SandBaseError(RuntimeError):
     """Raised for HTTP errors, failed runs and timeouts."""
 
     def __init__(self, message: str, status: int | None = None, body: Any = None,
                  *, request_utc: str | None = None,
-                 request_id: str | None = None, retry_after_seconds: int | None = None):
+                 request_id: str | None = None, retry_after_seconds: int | None = None,
+                 retry_at_utc: str | None = None):
         super().__init__(message)
         self.request_utc = request_utc
         self.request_id = request_id
         self.retry_after_seconds = retry_after_seconds
+        self.retry_at_utc = retry_at_utc
         self.status = status
         self.body = body
         self.run_id: str | None = None
@@ -112,7 +127,7 @@ class SandBase:
                 message += ": " + _HTTP_HINTS[exc.code]
             raise SandBaseError(message, exc.code, parsed, request_id=request_id,
                                 request_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(started)),
-                                retry_after_seconds=seconds) from None
+                                retry_after_seconds=seconds, retry_at_utc=_retry_date(delay)) from None
         return json.loads(raw) if raw else None
 
     # ------------------------------------------------------------------ runs

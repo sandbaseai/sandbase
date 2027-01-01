@@ -44,6 +44,7 @@ export class SandBaseError extends Error {
   requestUtc?: string;
   requestId?: string;
   retryAfterSeconds?: number;
+  retryAtUtc?: string;
   /** Resume interrupted polling with client.wait(error.runId). */
   runId?: string;
   runStatus?: string;
@@ -123,8 +124,13 @@ export class SandBase {
         const seconds = /^[0-9]{1,9}$/.test(delay) ? Number(delay) : undefined;
         const hint = httpHints[res.status];
         const message = `HTTP ${res.status}` + (hint ? ": " + hint : "");
-        throw new SandBaseError(message, res.status, parsed, requestId, seconds,
+        const failure = new SandBaseError(message, res.status, parsed, requestId, seconds,
           new Date(started).toISOString().slice(0, 19) + "Z");
+        if (delay.length === 29 && delay.endsWith(" GMT")) {
+          const date = new Date(delay);
+          if (date.toUTCString() === delay) failure.retryAtUtc = date.toISOString().slice(0, 19) + "Z";
+        }
+        throw failure;
       }
       return parsed as T;
     } catch (error) {

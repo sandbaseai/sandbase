@@ -98,6 +98,10 @@ class ClientTests(unittest.TestCase):
         client = SandBase(api_key="aaaaaaaaaaaaaaaaB", base_url="https://example.test")
         for rid, delay, valid in [("102f487c-e4a3-49d1-8087-eeb508c1cc59", "0", True),
                                   ("unexpected response", "-1", False),
+                                  ("unexpected response", "Wed, 21 Oct 2015 07:28:00 GMT", False),
+                                  ("unexpected response", "Fri, 31 Feb 2023 07:28:00 GMT", False),
+                                  ("unexpected response", "Thu, 21 Oct 2015 07:28:00 GMT", False),
+                                  ("unexpected response", "Wed, 21 Oct 2015 07:28:00 GMT private", False),
                                   ("AAAAAAAAAAAAAAAAB", "-1", False),
                                   ("1234-AAAAAAAAAAAAAAAAB", "-1", False),
                                   ("aaaaaaaaaaaaaaaB", "-1", False),
@@ -113,6 +117,8 @@ class ClientTests(unittest.TestCase):
             time.strptime(failure.request_utc, "%Y-%m-%dT%H:%M:%SZ")
             self.assertEqual(failure.request_id, rid if valid else None)
             self.assertEqual(failure.retry_after_seconds, 0 if valid else None)
+            expected = "2015-10-21T07:28:00Z" if delay == "Wed, 21 Oct 2015 07:28:00 GMT" else None
+            self.assertEqual(failure.retry_at_utc, expected)
             self.assertIn("Service unavailable", str(failure))
             self.assertNotIn("private-response", str(failure))
 

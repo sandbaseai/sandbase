@@ -36,7 +36,8 @@ class FreeChatTests(unittest.TestCase):
         self.assertEqual(self.probe(429, b"", retry="60")["retry_after_seconds"], 60)
         report = self.probe(503, b"", retry="Wed, 21 Oct 2015 07:28:00 GMT")
         self.assertEqual(report["retry_at_utc"], "2015-10-21T07:28:00+00:00")
-        for header in ["999999999999999", "30 private-test-value", "Wed, 31 Feb 2015 07:28:00 GMT"]:
+        for header in ["999999999999999", "30 private-test-value", "Wed, 31 Feb 2015 07:28:00 GMT",
+                       "Thu, 21 Oct 2015 07:28:00 GMT"]:
             self.assertEqual(chat.retry_hint(header), {})
         self.assertNotIn("retry_after_seconds", self.probe(402, b"", retry="60"))
 

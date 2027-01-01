@@ -155,7 +155,7 @@ In PowerShell use `py -3` in place of `python3`. To check a package installed in
 
 ## Diagnose an HTTP failure
 
-Check `status` on `SandBaseError`. For support, record the client-side request start time (`request_utc`) and `request_id` when present. The SDK accepts request IDs of 16–64 hexadecimal characters or hyphens. The optional `retry_after_seconds` field reports a numeric `Retry-After` header of up to nine digits in seconds. Zero is valid. A date or missing value leaves the field unset.
+Check `status` on `SandBaseError`. For support, record the client-side request start time (`request_utc`) and `request_id` when present. The SDK accepts request IDs of 16–64 hexadecimal characters or hyphens. The optional `retry_after_seconds` field reports a numeric `Retry-After` header of up to nine digits in seconds. Zero is valid. For a standard GMT HTTP date, read `retry_at_utc` instead (for example, `2015-10-21T07:28:00Z`). Missing or malformed values leave both fields unset. The SDK does not automatically retry the request.
 
 - **401** — [Check the key source and workspace](https://sandbaseai.github.io/cli/api-key/#http-401). CLI sign-in does not configure SDK credentials.
 - **402** — Check the exact model ID, current pricing and workspace eligibility.

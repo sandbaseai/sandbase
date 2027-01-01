@@ -1,7 +1,7 @@
 """Check a specific free chat ID once. No network access without --send."""
 import argparse
 from datetime import datetime, timezone
-from email.utils import parsedate_to_datetime
+from email.utils import format_datetime, parsedate_to_datetime
 import http.client
 import json
 import os
@@ -39,7 +39,9 @@ def retry_hint(value):
         return {"retry_after_seconds": int(value)}
     if re.fullmatch(r"[A-Za-z]{3}, [0-9]{2} [A-Za-z]{3} [0-9]{4} [0-9]{2}:[0-9]{2}:[0-9]{2} GMT", value):
         try:
-            return {"retry_at_utc": parsedate_to_datetime(value).isoformat()}
+            date = parsedate_to_datetime(value)
+            if format_datetime(date, usegmt=True) == value:
+                return {"retry_at_utc": date.isoformat()}
         except (ValueError, OverflowError):
             pass
     return {}

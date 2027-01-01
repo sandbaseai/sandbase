@@ -64,6 +64,7 @@ type Error struct {
 	RequestID         string
 	RequestUTC        string
 	RetryAfterSeconds *int
+	RetryAtUTC        string `json:",omitempty"`
 	Body              string `json:"-"`
 	Run               *RunResult
 }
@@ -157,6 +158,10 @@ func (c *Client) DoWithHeaders(ctx context.Context, method, path string, headers
 		if delay := resp.Header.Get("Retry-After"); retryDelayPattern.MatchString(delay) {
 			seconds, _ := strconv.Atoi(delay)
 			failure.RetryAfterSeconds = &seconds
+		} else if len(delay) == 29 {
+			if date, err := http.ParseTime(delay); err == nil && date.Format(http.TimeFormat) == delay {
+				failure.RetryAtUTC = date.Format(time.RFC3339)
+			}
 		}
 		return failure
 	}
