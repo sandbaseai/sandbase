@@ -28,26 +28,34 @@ def resolve(name, rows):
 
 
 def lookup(name):
-    index = json.loads((ROOT / "catalog/index.json").read_text(encoding="utf-8"))
+    index = json.loads((ROOT / "catalog/index.json").read_text(encoding="utf-8-sig"))
+    catalog = runpy.run_path(str(Path(__file__).resolve().with_name("import_catalog.py")))
+    catalog["validate_index"](index)
     name = name.strip()
     if not re.fullmatch(r"[A-Za-z0-9._:/-]+", name) or name.startswith("https://"):
         # Under -I, load only our sibling parser. Never fetch or execute pasted input.
-        parse = runpy.run_path(str(Path(__file__).resolve().with_name("import_catalog.py")))["inspection_query"]
+        parse = catalog["inspection_query"]
         name = parse(name)
     return resolve(name, index["models"])
 
 
 def snippet(name, language):
-    return read_example(lookup(name)["record"], language)
+    return read_example(lookup(name), language)
 
 
-def read_example(record, language):
+def read_example(row, language):
+    record = row.get("record")
+    if not isinstance(record, str) or not record:
+        raise ValueError("Missing model record path. Extract a complete SandBase snapshot.")
     relative = Path(record).relative_to("catalog/models").with_suffix(".md")
     base = (ROOT / "docs/models").resolve()
     path = (base / relative).resolve()
     if not path.is_relative_to(base):
         raise ValueError("Invalid catalog record path.")
     text = path.read_text(encoding="utf-8")
+    # Generated pages identify the model in the first paragraph after the title.
+    if not text.partition("\n\n")[2].startswith(f"`{row['name']}` · "):
+        raise ValueError("Model ID mismatch. Use docs/models and catalog/index.json from the same snapshot.")
     if "**Coming soon.**" in text.split("\n## ", 1)[0]:
         raise ValueError("Coming soon. This model has no call example in this snapshot.")
     section = text.partition("\n## Call it\n")[2].split("\n## ", 1)[0]
@@ -81,7 +89,7 @@ def main():
     args = parser.parse_args()
     try:
         row = lookup(args.model)
-        check(read_example(row["record"], args.language), args.language)
+        check(read_example(row, args.language), args.language)
     except FileNotFoundError as error:
         parser.error(f"Missing {error.filename}. Check the extracted repository and language tools.")
     except (ValueError, OSError, SyntaxError, subprocess.CalledProcessError) as error:

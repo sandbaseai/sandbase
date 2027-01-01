@@ -8,6 +8,11 @@ checker = runpy.run_path(str(Path(__file__).resolve().parents[1] / "examples/pyt
 
 
 class CheckExampleTests(unittest.TestCase):
+    def test_wrong_model_page_is_not_checked(self):
+        row = dict(checker["lookup"]("exa/search"), name="exa/search:free")
+        with self.assertRaisesRegex(ValueError, "Model ID mismatch"):
+            checker["read_example"](row, "python")
+
     def test_compile_only(self):
         checker["check"]("raise AssertionError('must not run')", "python")
         with self.assertRaises(SyntaxError):
