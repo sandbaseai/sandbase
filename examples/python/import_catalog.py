@@ -463,6 +463,8 @@ def search_detail(row):
 
 
 def unit_price(row, unit):
+    if is_upcoming(row):
+        return None
     price = comparable_price(row)
     tokens = price.get("usd_per_million_tokens") or {}
     value = price.get("usd_per_call") if unit == "call" else tokens.get(unit)
@@ -1291,7 +1293,8 @@ def main():
         rows = [row for row in rows if row["name"].endswith(":free")]
         print("Only :free IDs in this snapshot. Check live pricing and eligibility before use.", file=sys.stderr)
     if quota_api:
-        rows = [row for row in rows if (row.get("price") or {}).get("free_quota") is True]
+        rows = [row for row in rows if not is_upcoming(row)
+                and (row.get("price") or {}).get("free_quota") is True]
         print("Shared data API allowance in this snapshot. Check sandbase balance before use. Extra calls may be billed.", file=sys.stderr)
     if api_tasks:
         # Descriptions can mention comments or followers as metrics on unrelated endpoints.
@@ -1433,7 +1436,7 @@ def main():
         unit = "call" if a.price_sort == "call" else f"million {a.price_sort} tokens"
         if a.price_sort != "call" and any(row["price"].get("text_tiers") for row in rows):
             print("Sorted by base rates. Longer inputs can change the rate for the entire request.", file=sys.stderr)
-        print(f"Lowest USD per {unit} first. Excluded {len(priced) - len(rows)} without this unit price.",
+        print(f"Lowest USD per {unit} first. Excluded {len(priced) - len(rows)} unavailable or missing this unit price.",
               file=sys.stderr)
         if rows and len(rows) < len(priced):
             print(restore_prices, file=sys.stderr)
@@ -1449,6 +1452,8 @@ def main():
             tip = "These tasks require different types. Search for one task at a time."
         elif len(required_types) > 1:
             tip = f"This task requires --type {next(iter(task_types))}. Change or remove --type."
+        elif a.price_sort and priced and all(is_upcoming(row) for _, row in priced):
+            tip = "These matches are not available yet. " + restore_prices
         elif a.price_sort and priced and all(row["type"] == "embedding" and unit_price(row, "input") is not None
                                             for _, row in priced):
             tip = "These embeddings are billed by input tokens. Use --price-sort input."
