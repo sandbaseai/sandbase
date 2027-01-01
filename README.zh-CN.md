@@ -33,6 +33,17 @@
 npx -y @sandbaseai/cli@latest catalog --client codex
 ```
 
+<details>
+<summary>Windows PowerShell · 无需全局安装，预览 Codex 接入</summary>
+
+```powershell
+npx.cmd -y @sandbaseai/cli@latest catalog --client codex
+```
+
+如果 PowerShell 拦截了 `npx.ps1`，请使用 `npx.cmd`。[检查 Node.js 和安装权限](https://sandbaseai.github.io/cli/zh/windows/?client=codex#try)
+
+</details>
+
 [选择其他客户端](https://sandbaseai.github.io/cli/zh/#connect)，勾选「用 npx 临时运行」，展开「预览接入步骤」即可复制对应命令。在终端中，去掉 `--client codex` 可列出全部客户端。
 
 [单客户端接入](https://github.com/sandbaseai/cli/blob/main/handbook/first-client.zh-CN.md) · [查价与排障](https://github.com/sandbaseai/cli/blob/main/handbook/price-check.zh-CN.md)

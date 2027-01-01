@@ -40,6 +40,17 @@
 npx -y @sandbaseai/cli@latest catalog --client codex
 ```
 
+<details>
+<summary>Windows PowerShell · Preview Codex setup without a global install</summary>
+
+```powershell
+npx.cmd -y @sandbaseai/cli@latest catalog --client codex
+```
+
+If PowerShell blocks `npx.ps1`, use `npx.cmd`. [Check Node.js and installation permissions](https://sandbaseai.github.io/cli/windows/?client=codex#try)
+
+</details>
+
 [Choose another client](https://sandbaseai.github.io/cli/#connect), select **Use npx** and expand **Preview setup without signing in** to copy its command. In the terminal, omit `--client codex` to list all clients.
 
 [Connect one client](https://github.com/sandbaseai/cli/blob/main/handbook/first-client.md) · [Check pricing and troubleshoot](https://github.com/sandbaseai/cli/blob/main/handbook/price-check.md)
