@@ -237,3 +237,23 @@ test("send ignores stale history and detects a new turn on a full page", async (
   assert.equal(result.turn.id, "21");
   assert.equal(posts, 1);
 });
+
+test("send reads across tool calls without including the previous answer", async () => {
+  const message = text => ({ type: "message", role: "assistant", content: [{ type: "output_text", text }] });
+  let sent = false;
+  const pages = [
+    { data: [message("end"), ...Array(49).fill({ type: "tool_call" })], has_more: true, last_id: "x+y" },
+    { data: [message("start"), { type: "message", role: "user" }, message("old")], has_more: true },
+  ];
+  const sb = new SandBase({ apiKey: "demo", fetch: async url => {
+    const { pathname, searchParams } = new URL(url);
+    if (pathname.endsWith("/events")) {
+      sent = true;
+      return Response.json({});
+    }
+    if (pathname.endsWith("/turns")) return Response.json({ data: sent ? [{ id: "t1", status: "completed" }] : [] });
+    assert.equal(searchParams.get("after"), pages.length === 2 ? null : "x+y");
+    return Response.json(pages.shift());
+  } });
+  assert.equal((await sb.send("ses_test", "next")).output, "start\nend");
+});

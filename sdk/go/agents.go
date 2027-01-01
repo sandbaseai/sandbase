@@ -6,6 +6,8 @@ import (
 	"encoding/hex"
 	"fmt"
 	"net/http"
+	"net/url"
+	"slices"
 	"strings"
 	"time"
 )
@@ -191,25 +193,45 @@ func (c *Client) finishTurn(ctx context.Context, sessionID string, previous []tu
 }
 
 func (c *Client) latestOutput(ctx context.Context, sessionID string) (string, error) {
-	var out struct {
-		Data []sessionItem `json:"data"`
-	}
-	if err := c.Do(ctx, http.MethodGet, "/v1/agents/sessions/"+sessionID+"/items?order=desc&limit=50", nil, &out); err != nil {
-		return "", err
-	}
+	path := "/v1/agents/sessions/" + sessionID + "/items?order=desc&limit=50"
+	suffix := ""
+	seen := make(map[string]bool)
 	var texts []string
-	for _, it := range out.Data {
-		if it.Type == "message" && it.Role == "user" {
-			break
+pages:
+	for {
+		var out struct {
+			Data    []sessionItem `json:"data"`
+			HasMore bool          `json:"has_more"`
+			LastID  string        `json:"last_id"`
 		}
-		if it.Type == "message" && it.Role == "assistant" {
-			for i := len(it.Content) - 1; i >= 0; i-- {
-				if it.Content[i].Type == "output_text" {
-					texts = append([]string{it.Content[i].Text}, texts...)
+		if err := c.Do(ctx, http.MethodGet, path+suffix, nil, &out); err != nil {
+			return "", err
+		}
+		for _, it := range out.Data {
+			if it.Type != "message" {
+				continue
+			}
+			if it.Role == "user" {
+				break pages
+			}
+			if it.Role == "assistant" {
+				for i := len(it.Content) - 1; i >= 0; i-- {
+					if it.Content[i].Type == "output_text" {
+						texts = append(texts, it.Content[i].Text)
+					}
 				}
 			}
 		}
+		if !out.HasMore {
+			break
+		}
+		if out.LastID == "" || seen[out.LastID] {
+			return "", fmt.Errorf("sandbase: session items pagination did not advance")
+		}
+		seen[out.LastID] = true
+		suffix = "&after=" + url.QueryEscape(out.LastID)
 	}
+	slices.Reverse(texts)
 	return strings.Join(texts, "\n"), nil
 }
 
