@@ -29,4 +29,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "hm/new-arrivals", "page": 1, "category": "men/new-arrivals/view-all"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

@@ -19,4 +19,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "apartments-com/property", "url": "https://www.apartments.com/edison-austin-austin-tx/40n18nj/"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

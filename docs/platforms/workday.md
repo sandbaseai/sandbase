@@ -20,4 +20,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "workday-jobs/get-job", "url": "https://ghr.wd1.myworkdayjobs.com/Lateral-US/job/Mercer-Island/Financial-Solutions-Advisor-Stage-II---Registration-Candidate--Evergreen-_24043384"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

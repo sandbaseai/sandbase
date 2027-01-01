@@ -19,4 +19,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "gob-pe/get-document", "url": "https://www.gob.pe/institucion/indecopi/normas-legales/3462650-decreto_ley-25868"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

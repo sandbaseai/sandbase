@@ -20,4 +20,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "firms-modaps-eosdis-nasa/fires-area", "area": "46.0,29.0,50.0,32.0", "source": "VIIRS_SNPP_NRT"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

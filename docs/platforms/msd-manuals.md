@@ -23,4 +23,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "msdmanuals/get-topic", "url": "https://www.msdmanuals.com/professional/hematology/anemias-caused-by-deficient-erythropoiesis/myelophthisic-anemia"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

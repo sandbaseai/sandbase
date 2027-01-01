@@ -21,4 +21,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "neso-energy/get-dataset", "id": "8fbc8a09-06af-4c90-886f-d3025d38a349"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

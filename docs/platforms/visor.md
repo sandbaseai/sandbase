@@ -31,4 +31,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "visor/dealers-get", "dealer_id": "2eae5043-3186-487d-89b8-bcdbdcb7f2ea"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

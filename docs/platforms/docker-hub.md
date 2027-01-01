@@ -25,4 +25,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "hub-docker/get-image-vulnerability-summary", "digests": ["sha256:e688fed0b0c7513a63364959e7d389c37ac8ecac7a6c6a31455eca2f5a71ab8b"], "repository": "nginx"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

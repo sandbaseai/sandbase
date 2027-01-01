@@ -22,4 +22,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "dell/manual-chapter", "book_id": "dellpro16plus_pb-16250_om", "guid": "guid-f4d96b7c-8a4a-4f24-8b88-1f81d17905bb", "product_code": "dell-pro-pb16250-laptop"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

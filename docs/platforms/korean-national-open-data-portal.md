@@ -19,4 +19,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "data-go-kr/get-dataset", "dataset_id": "15043647"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

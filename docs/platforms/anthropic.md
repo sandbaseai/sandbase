@@ -56,4 +56,4 @@ curl https://api.sandbase.ai/v1/chat/completions \
   -d '{"model": "anthropic/claude-fable-5", "messages": [{"role": "user", "content": "Hello"}]}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

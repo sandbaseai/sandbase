@@ -18,4 +18,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "pixelcut/video-background-removal", "background": "transparent", "video": "https://static.sandbase.ai/examples/bb47a943-f192-440d-80df-9fa39cd46b80/input/cc84eec4-d3e3-442f-addc-92c8f5c39476.mp4"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

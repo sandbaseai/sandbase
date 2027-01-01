@@ -18,4 +18,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "cloudsway/search", "end_date": "2026-08-06", "include_highlights": true, "max_results": 5, "query": "Groq LPU inference funding valuation revenue 2025 2026", "search_depth": "basic", "start_date": "2024-01-01", "topic": "company"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

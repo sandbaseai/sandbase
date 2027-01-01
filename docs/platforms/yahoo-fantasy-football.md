@@ -22,4 +22,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "football-fantasysports-yahoo/list-players", "league_id": "2820", "position": "RB", "stat_period": "S_S_2026", "status": "ALL"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

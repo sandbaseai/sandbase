@@ -21,4 +21,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "glama/get-server", "server": "0xzapata/firecrawl-mcp-server"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

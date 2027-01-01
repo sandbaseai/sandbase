@@ -24,4 +24,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "apps-fcc/get-application-exhibits", "application_id": "q1dhN6Wq1ePi3QQOGoeGRQ==", "fcc_id": "IPH-10A154"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

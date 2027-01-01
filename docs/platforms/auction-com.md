@@ -22,4 +22,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "auction/get-auction-status", "listing_ids": ["2204557", "2202392"]}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

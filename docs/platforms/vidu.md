@@ -53,4 +53,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "vidu/2.0/image-to-video", "prompt": "A stylish woman walks down a Tokyo street filled with warm glowing neon and animated city signage. She wears a black leather jacket, a long red dress, and black boots, and carries a black purse.", "image": "https://static.sandbase.ai/examples/shengshu/vidu/2.0/image-to-video/input_image_0.webp"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

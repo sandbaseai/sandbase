@@ -25,4 +25,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "tenderned-nl/get-notice", "publication_id": "443070"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

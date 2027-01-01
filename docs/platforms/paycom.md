@@ -21,4 +21,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "paycomonline/board", "clientkey": "870330F1FA6B5B9A3317D134FFAF1355"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

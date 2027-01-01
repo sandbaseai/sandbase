@@ -56,4 +56,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "influencers-club/content-details", "platform": "instagram", "post_id": "4017953995096374853"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

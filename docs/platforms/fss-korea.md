@@ -20,4 +20,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "fss-or-kr/get-post", "url": "https://www.fss.or.kr/fss/bbs/B0000188/view.do?nttId=250680&menuNo=200218&pageIndex=1"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

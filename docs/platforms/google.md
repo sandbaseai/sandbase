@@ -170,4 +170,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "google/ads", "q": "running shoes", "location": "Austin, Texas, United States"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

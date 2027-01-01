@@ -26,4 +26,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "affiliate/identifiers-asin-to-barcode", "asins": ["B0C792QRW6", "B00AQUO5RI"]}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

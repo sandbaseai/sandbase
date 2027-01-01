@@ -27,4 +27,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "google-news/article-link", "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE8wZHBrOUdJQzVLMUVaY1JXUm1nLUhvZGhTdmNuM09kUUFsbDFOZlhmQXB0bHRJNUx2VUtzNkZSeWZoaWVoWGNFT2p2azhNWXpPUFdHUmdVNlpXb2c"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

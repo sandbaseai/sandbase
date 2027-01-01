@@ -1131,7 +1131,7 @@ def write_platform_pages(records: dict[str, dict], generated_at: str) -> int:
                       f"[Preview `{example}` and its catalog price]({preview}) without an API key or a model call.", "",
                       "The curl command below sends a live request and may incur charges.", "",
                       "```bash", *curl_lines(route, request, platform=True), "```", "",
-                      "Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).", ""]
+                      "[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).", ""]
         else:
             lines += ["", "Back to [all platforms](README.md).", ""]
         (base / f"{stems[vendor]}.md").write_text("\n".join(lines), encoding="utf-8")

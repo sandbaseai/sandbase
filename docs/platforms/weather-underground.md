@@ -18,4 +18,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "weather-underground/historical-airport-temperature-series", "country_code": "US", "end_date": "20261002", "start_date": "20261001", "station_id": "KJFK", "timezone_name": "America/New_York"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

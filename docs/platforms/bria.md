@@ -19,4 +19,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "bria/video/background-removal/3.0", "background_color": "White", "output_container_and_codec": "mp4_h264", "preserve_audio": true, "video": "https://static.sandbase.ai/examples/5d44d42b-1ded-49f7-8cdc-f47d47f69c70/input/bf9c8126-cb7e-442b-a110-cc917c9fa312.mp4"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

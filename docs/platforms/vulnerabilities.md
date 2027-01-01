@@ -28,4 +28,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "vulnerabilities/advisory-detail", "advisory_id": "GHSA-jf85-cpcp-j695"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

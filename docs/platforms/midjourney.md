@@ -44,4 +44,4 @@ curl https://api.sandbase.ai/v1/run \
   -d '{"model": "midjourney/midjourney-v7", "prompt": "Isometric miniature diorama of a tiny French bakery with croissants in the window, tilt-shift, soft pastel colours --ar 16:9", "speed": "turbo"}'
 ```
 
-Get a key at [sandbase.ai](https://www.sandbase.ai/console). Back to [all platforms](README.md).
+[Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).
