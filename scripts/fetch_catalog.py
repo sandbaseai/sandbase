@@ -57,6 +57,28 @@ def get_authed(url: str, key: str, header: str = "Authorization") -> dict | list
 
 
 PUBLIC_SKILLS = "https://www.sandbase.ai/api/skills"
+LIST_LIMIT = 10000
+SKILLS_MAX_PAGES = 50
+
+
+def fetch_listing(base: str, limit: int = LIST_LIMIT) -> list[dict]:
+    """Fetch the full model listing and fail loudly if the response looks truncated."""
+    payload = get_json(f"{base}/api/models?limit={limit}")
+    listing = unwrap(payload)
+    if not isinstance(listing, list) or not listing:
+        raise RuntimeError("empty model list")
+    if isinstance(payload, dict):
+        if payload.get("has_more") is True:
+            raise RuntimeError(f"model list truncated (has_more=true after {len(listing)} items)")
+        total = payload.get("total")
+        if isinstance(total, int) and not isinstance(total, bool) and total > len(listing):
+            raise RuntimeError(f"model list truncated ({len(listing)} of {total} items returned)")
+    if len(listing) >= limit:
+        raise RuntimeError(
+            f"model list reached limit={limit} ({len(listing)} items returned); "
+            "results may be truncated — paginate /api/models or raise LIST_LIMIT"
+        )
+    return listing
 
 
 def fetch_platform(warnings: list[str]) -> None:
@@ -67,16 +89,20 @@ def fetch_platform(warnings: list[str]) -> None:
     path.unlink(missing_ok=True)  # a stale file from an earlier run must not stand in for fresh data
     out = {}
     try:
-        skills, seen, after = [], set(), ""
-        for _ in range(50):
+        skills, seen, after, has_more = [], set(), "", False
+        for _ in range(SKILLS_MAX_PAGES):
             page = get_json(f"{PUBLIC_SKILLS}?limit=100" + (f"&after={after}" if after else ""))
             for skill in page.get("data", []):
                 if skill.get("id") not in seen:
                     seen.add(skill.get("id"))
                     skills.append(skill)
             after = page.get("last_id") or ""
-            if not page.get("has_more") or not after:
+            has_more = bool(page.get("has_more"))
+            if not has_more or not after:
                 break
+        if has_more:
+            warnings.append(f"skill catalog: truncated after {len(skills)} skills")
+            return
         out["skills"] = skills
     except Exception as exc:  # noqa: BLE001
         warnings.append(f"skill catalog: {exc}")
@@ -104,9 +130,10 @@ def main() -> int:
     RAW.mkdir(parents=True, exist_ok=True)
     (RAW / "models").mkdir(exist_ok=True)
 
-    listing = unwrap(get_json(f"{args.base}/api/models?limit=10000"))
-    if not isinstance(listing, list) or not listing:
-        print("empty model list", file=sys.stderr)
+    try:
+        listing = fetch_listing(args.base)
+    except RuntimeError as exc:
+        print(str(exc), file=sys.stderr)
         return 1
     if args.limit:
         listing = listing[: args.limit]
