@@ -154,6 +154,13 @@ class TextPrices(unittest.TestCase):
             command = prefix + " demo/chat-model:free --json"
             self.assertEqual(invoke(command, True), invoke("demo/chat-model:free", True))
             self.assertNotIn("private-value", invoke(command + "; echo private-value", False))
+        for command in ("sandbase inspect demo/chat-model:free --client codex",
+                        "sandbase.cmd inspect --client=cursor demo/chat-model:free",
+                        "npx.cmd -y @sandbaseai/cli@latest inspect demo/chat-model:free --json --client minimax-code"):
+            self.assertEqual(invoke(command, True), invoke("demo/chat-model:free", True))
+            for suffix in (" --client cursor", " && echo private-value"):
+                self.assertNotIn("private-value", invoke(command + suffix, False))
+        invoke("python3 examples/python/import_catalog.py --show demo/chat-model:free --client codex", False)
         self.assertNotIn("private-value", invoke("private-value", False))
         self.assertNotIn("demo/chat-model?", invoke("demo/chat-model:free:free", False))
         free = "demo/chat-model:free"

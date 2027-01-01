@@ -181,10 +181,14 @@ def main():
     if unknown:
         parser.error("Unknown argument. Use full option names and quote calculator links. See --help.")
     stamp = None
+    # A client selects local credentials, not a different text price.
+    value = (args.model or "").strip()
+    if re.match(r"(?:sandbase(?:\.cmd)?|npx(?:\.cmd)? -y @sandbaseai/cli@latest) inspect ", value):
+        value = re.sub(r" --client(?:=| )[a-z0-9][a-z0-9-]{0,47}(?= |$)", "", value, count=1)
     command = re.fullmatch(
         r"(?:(?:sandbase(?:\.cmd)?|npx(?:\.cmd)? -y @sandbaseai/cli@latest) inspect|(?:python3|py -3)"
         r" examples/python/import_catalog\.py --show) ([A-Za-z0-9][A-Za-z0-9._:/-]*)(?: --json)?",
-        (args.model or "").strip(),
+        value,
     )
     if command:
         args.model = command[1]
