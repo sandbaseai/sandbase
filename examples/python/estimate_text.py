@@ -201,8 +201,9 @@ def main():
         parser.error("Unknown argument. Use full option names and quote calculator links. See --help.")
     stamp = None
     value = (args.model or "").strip()
-    if re.fullmatch(r"(?:docs/models/[^\s?#\\]+\.md|catalog/models/[^\s?#\\]+\.json)", value):
-        value = "https://github.com/sandbaseai/sandbase/blob/main/" + value
+    record_path = value.replace("\\", "/").removeprefix("./")
+    if re.fullmatch(r"(?:docs/models/[^\s?#\\]+\.md|catalog/models/[^\s?#\\]+\.json)", record_path):
+        value = "https://github.com/sandbaseai/sandbase/blob/main/" + record_path
     reference = command_reference(value)
     if reference:
         args.model = value = reference
