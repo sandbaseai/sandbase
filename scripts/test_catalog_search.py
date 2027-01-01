@@ -1003,6 +1003,7 @@ class CatalogSearchTest(unittest.TestCase):
         props = {"min_price": {"type": "integer"}, "max_price": {"type": "integer"}, "query": {}}
         rec = {"name": "exa/search", "input_schema": {"required": ["query"], "properties": props}}
         (self.script.parents[2] / "missing.json").write_text(json.dumps(rec), encoding="utf-8")
+        self.assertIn("Add --field NAME", self.invoke("--show", "exa/search").stdout)
         for term in ("MIN price", "min-price", "min_price"):
             result = json.loads(self.invoke("--show", "exa/search", "--field", term, "--json").stdout)
             self.assertEqual(result["fields"], {"min_price": props["min_price"]})
@@ -1128,6 +1129,13 @@ class CatalogSearchTest(unittest.TestCase):
         record.write_text(json.dumps({"name": "exa/search"}), encoding="utf-8")
         output = self.invoke("--show", "exa/search").stdout
         self.assertIn("No parameter list", output)
+        self.assertNotIn("Add --field", output)
+        missing = self.invoke("--show", "exa/search", "--field", "private-value", "--json")
+        self.assertEqual(missing.returncode, 2)
+        self.assertEqual(missing.stdout, "")
+        self.assertIn("No parameter list", missing.stderr)
+        self.assertIn("Remove --field", missing.stderr)
+        self.assertNotIn("private-value", missing.stderr)
         self.assertNotIn("parameters: \n", output)
 
     def test_suggestions_restore_published_case_without_selecting_a_model(self):

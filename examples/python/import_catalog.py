@@ -1202,6 +1202,9 @@ def main():
         if a.field is not None:
             schema = rec.get("input_schema") or {}
             props = schema.get("properties") or {}
+            if not props:
+                ap.error("No parameter list in this snapshot. Remove --field to see endpoints and pricing. "
+                         "Check the endpoint documentation for input fields.")
             names = {key: re.sub(r"[\s_-]+", "", key.casefold()) for key in props}
             fields = {key: props[key] for key, name in names.items() if needle in name}
             if not fields:
@@ -1233,7 +1236,7 @@ def main():
             print("parameters:", ", ".join(f"{k}{'*' if k in required else ''}" for k in props))
         else:
             print("parameters: No parameter list in this snapshot. Check the endpoint documentation before calling it.")
-        if len(props) >= 12:
+        if props:
             print("Add --field NAME to show matching field definitions as JSON. Partial names work.")
         route = TRAVEL_ROUTES.get(model["name"])
         if route and {"departure_id", "arrival_id", "outbound_date"} <= props.keys():
