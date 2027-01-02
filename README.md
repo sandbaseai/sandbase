@@ -34,7 +34,9 @@
 
 ## Start here
 
-**Preview Codex setup** with Node.js 20+. No API key or global install is required. The first run may download the CLI. It prints the connection and diagnostic commands without changing your client configuration.
+**Preview setup commands in your browser** · [Codex](https://sandbaseai.github.io/cli/?client=codex&runner=npx#connect) · [Claude Code](https://sandbaseai.github.io/cli/?client=claude-code&runner=npx#connect) · [Other clients](https://sandbaseai.github.io/cli/?runner=npx#connect)
+
+To preview in a terminal, use Node.js 20+. No API key or global install is required. The first run may download the CLI. The preview shows connection and diagnostic commands without changing your client configuration.
 
 ```sh
 npx -y @sandbaseai/cli@latest catalog --client codex
@@ -51,9 +53,7 @@ If PowerShell blocks `npx.ps1`, use `npx.cmd`. [Check Node.js and installation p
 
 </details>
 
-For another client, replace `codex` with its full name, such as `"Claude Code"`. To connect, copy the command from the preview. It includes the required client ID.
-
-Omit `--client codex` to list all clients or [choose another client](https://sandbaseai.github.io/cli/#connect) on the web.
+Replace `codex` with a name like `"Claude Code"`, or omit `--client codex` to list all clients. When ready, copy the connection command from the preview.
 
 [Connect one client](https://github.com/sandbaseai/cli/blob/main/handbook/first-client.md) · [Check pricing and troubleshoot](https://github.com/sandbaseai/cli/blob/main/handbook/price-check.md)
 
