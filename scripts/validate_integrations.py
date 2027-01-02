@@ -123,13 +123,31 @@ def check(path: Path, catalog: set[str]) -> list[str]:
 
 
 def main(argv: list[str]) -> int:
-    paths = [Path(p).resolve() for p in argv] or sorted((ROOT / "integrations").glob("**/integration.yaml"))
-    paths = [p for p in paths if "_template" not in p.parts]
+    base = ROOT / "integrations"
+    template = base / "_template"
+    paths = [Path(p) for p in argv] if argv else sorted(
+        p for p in base.glob("**/integration.yaml") if template not in p.parents)
     catalog = existing_names()
     failed = 0
-    for p in paths:
-        errs = check(p, catalog)
-        rel = p.relative_to(ROOT)
+    for path in paths:
+        rel = path
+        try:
+            p = path.resolve()
+            if not p.is_relative_to(base):
+                errs = ["Choose a proposal inside integrations/<vendor>/<capability>/."]
+            elif p.is_relative_to(template):
+                errs = ["Copy the template to integrations/<vendor>/<capability>/integration.yaml first."]
+            else:
+                rel = p.relative_to(ROOT)
+                errs = check(p, catalog)
+        except FileNotFoundError:
+            errs = ["Proposal not found. Check the path to integration.yaml."]
+        except IsADirectoryError:
+            errs = ["Provide the file path including integration.yaml."]
+        except UnicodeDecodeError:
+            errs = ["Save the proposal as UTF-8."]
+        except OSError as exc:
+            errs = [f"Cannot read proposal ({exc.strerror}). Check the path and permissions."]
         if errs:
             failed += 1
             print(f"FAIL {rel}")
