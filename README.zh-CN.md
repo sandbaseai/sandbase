@@ -27,7 +27,9 @@
 
 ## 从这里开始
 
-**预览 Codex 接入步骤**（Node.js 20+）。无需 API Key 或全局安装。首次运行可能下载 CLI，只显示连接和检查命令，不会修改客户端配置。
+**在浏览器中预览接入命令** · [Codex](https://sandbaseai.github.io/cli/zh/?client=codex&runner=npx#connect) · [Claude Code](https://sandbaseai.github.io/cli/zh/?client=claude-code&runner=npx#connect) · [其他客户端](https://sandbaseai.github.io/cli/zh/?runner=npx#connect)
+
+也可以用 Node.js 20+ 在终端预览。无需 API Key 或全局安装，首次运行可能下载 CLI。预览只显示连接和检查命令，不会修改客户端配置。
 
 ```sh
 npx -y @sandbaseai/cli@latest catalog --client codex
@@ -44,9 +46,7 @@ npx.cmd -y @sandbaseai/cli@latest catalog --client codex
 
 </details>
 
-使用其他客户端时，把 `codex` 换成完整名称，例如 `"Claude Code"`。连接时请复制预览中的命令，其中已填好客户端 ID。
-
-去掉 `--client codex` 可列出全部客户端，也可以在网页上[选择其他客户端](https://sandbaseai.github.io/cli/zh/#connect)。
+把 `codex` 换成客户端名称（如 `"Claude Code"`），或去掉 `--client codex` 列出全部客户端。准备好后，复制预览中的连接命令。
 
 [单客户端接入](https://github.com/sandbaseai/cli/blob/main/handbook/first-client.zh-CN.md) · [查价与排障](https://github.com/sandbaseai/cli/blob/main/handbook/price-check.zh-CN.md)
 
