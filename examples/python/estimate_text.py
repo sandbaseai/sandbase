@@ -19,9 +19,18 @@ def command_reference(text):
                            r"([A-Za-z0-9][A-Za-z0-9._:/-]*)(?: --json)?", text)
     if offline:
         return offline[1]
-    inspect = re.fullmatch(
+    cli = re.fullmatch(
         r"(?:sandbase(?:\.cmd)?|npx(?:\.cmd)? (?:--registry=https://registry\.npmjs\.org )?"
-        r"-y @sandbaseai/cli@latest)[ \t]+inspect([ \t][^\r\n]+)", text)
+        r"-y @sandbaseai/cli@latest)[ \t]+([^\r\n]+)", text)
+    if not cli:
+        return None
+    command = cli[1]
+    agent = re.fullmatch(r"llm[ \t]+--model[ \t]+([A-Za-z0-9][A-Za-z0-9._:/-]*)", command)
+    preview = re.fullmatch(r"llm[ \t]+[a-z0-9-]+[ \t]+--model[ \t]+"
+                           r"([A-Za-z0-9][A-Za-z0-9._:/-]*)[ \t]+--dry-run", command)
+    if agent or preview:
+        return (agent or preview)[1]
+    inspect = re.fullmatch(r"inspect([ \t].+)", command)
     if not inspect:
         return None
     args = re.sub(r"[ \t]--client(?:=|[ \t]+)[a-z0-9][a-z0-9-]{0,47}(?=[ \t]|$)", "", inspect[1], count=1)
@@ -182,7 +191,7 @@ def main():
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False, exit_on_error=False)
-    parser.add_argument("model", nargs="?", help="exact model ID or MCP tool name, quoted inspect or offline lookup command, or store or Sandbase GitHub record URL with token counts, or a quoted catalog, calculator or CLI inspection link with counts")
+    parser.add_argument("model", nargs="?", help="exact model ID or MCP tool name, quoted inspect, llm setup or offline lookup command, or store or Sandbase GitHub record URL with token counts, or a quoted catalog, calculator or CLI inspection link with counts")
     parser.add_argument("--input", action=SingleValue, type=token_count, help='uncached text input tokens, e.g. 32000 or "32,000"')
     parser.add_argument("--output", action=SingleValue, type=token_count, help='text output tokens, e.g. 1000 or "1,000"')
     parser.add_argument("--list", action=SingleValue, nargs="?", const="", metavar="FILTER",

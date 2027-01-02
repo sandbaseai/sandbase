@@ -71,6 +71,16 @@ class TextPrices(unittest.TestCase):
         for args in ["--name 'a/b", "-na/b -n c/d", "a/b\nsandbase inspect c/d", "a/b; echo private"]:
             self.assertIsNone(parse("sandbase inspect " + args))
 
+    def test_agent_setup_references(self):
+        parse = runpy.run_path(str(build.ROOT / "examples/python/estimate_text.py"))["command_reference"]
+        for command in ["sandbase llm --model a/b:free",
+                        "npx -y @sandbaseai/cli@latest llm opencode --model a/b:free --dry-run",
+                        "npx.cmd -y @sandbaseai/cli@latest llm claude --model a/b:free \x60\r\n --dry-run"]:
+            self.assertEqual(parse(command), "a/b:free")
+        for suffix in ["", " --dry-run --test", " --model c/d --dry-run",
+                       " --dry-run; echo private", " --dry-run\nsandbase inspect c/d"]:
+            self.assertIsNone(parse("sandbase llm opencode --model a/b" + suffix))
+
     def test_empty_comparison_recovery(self):
         main = runpy.run_path(str(build.ROOT / "examples/python/estimate_text.py"))["main"]
         models = {"a/b": {"context": 100}, "a/c": {"context": 110}, "other/d": {"context": None}}
