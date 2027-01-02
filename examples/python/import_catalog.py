@@ -802,6 +802,20 @@ MEDIA_FIELDS = {
 }
 
 
+VIDEO_INPUTS = {
+    "youtube/video-transcript": {"id", "url"},
+    "youtube/video-transcript-full": {"url"},
+    "youtube/video-captions": {"videoId"},
+    "youtube/web-v2/video-captions": {"video_id", "video_url"},
+    "bilibili/transcript": {"url", "cid"},
+    "bilibili/video-caption": {"bvid", "aid", "cid"},
+    "bilibili/web/video-subtitle": {"a_id", "c_id"},
+    "douyin/transcript": {"url"},
+    "tiktok/video-transcript": {"url"},
+    "tiktok/video-transcript-full": {"url"},
+}
+
+
 def media_hint(key, field, name=""):
     if key in MEDIA_OPTIONS:
         parts = []
@@ -814,6 +828,8 @@ def media_hint(key, field, name=""):
         return " · ".join(parts)
     match = re.fullmatch(r"^(?:(?:first|end|reference|input|human|garment|texture|style|ref|front|back|left|right|top|bottom|left_front|right_front)_)?(audio|image|video)(?:s|_urls?|_references)?$", key)
     label = match.group(1).title() if match else MEDIA_FIELDS.get(key)
+    if key in VIDEO_INPUTS.get(name, ()):
+        label = "Video"
     if key == "url" and name in {"google/lens", "yandex/reverse-image"}:
         label = "Image"
     if key == "input_url" and name == "sandbase/audio-to-midi":
