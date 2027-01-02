@@ -26,7 +26,7 @@ jobs:
       - name: Build and test JavaScript without npm
         env:
           SANDBASE_BASE_URL: https://proxy.example.invalid/custom-prefix
-        run: node sdk/typescript/build-offline.mjs && node --test sdk/typescript/test/client.test.mjs
+        run: node --test --import ./sdk/typescript/build-offline.mjs sdk/typescript/test/client.test.mjs
       - name: TypeScript
         working-directory: sdk/typescript
         run: npm ci --ignore-scripts --no-audit --no-fund && npm test
