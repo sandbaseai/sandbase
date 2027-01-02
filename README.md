@@ -81,6 +81,7 @@ This repository contains SDKs, examples and the daily catalog snapshot. Use the 
 
 - [Compare Qwen costs](https://sandbaseai.github.io/cli/text-cost/?model=alibaba%2Fqwen3.7-flash&input=32000&output=1000#compare&filter=qwen). Change the input from 32,000 to 31,999 tokens to check the estimate across a pricing tier.
 - [Find models with vision and tool calling](https://sandbaseai.github.io/cli/catalog/#filters=q=vision+models+tool+calling&sort=input&limit=5). Review five matches by base input price and open **Code examples**.
+- Compare reverse image search inputs. [Bing Visual Search](docs/models/bing/reverse-image.md#call-it) takes `image_url`, while [Google Lens](docs/models/google/lens.md#call-it) takes `url`.
 - [Inspect Exa Search inputs](https://sandbaseai.github.io/cli/catalog/#filters=q=exa%2Fsearch). Expand **Input types and inspection commands**, then select **Load input types and limits** to see that `query` is a required string.
 
 After signing in, run `sandbase inspect exa/search` to check live pricing without running a search.
