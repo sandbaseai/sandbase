@@ -1367,10 +1367,13 @@ def main():
     # Video transcripts are distinct from audio models and non-video transcripts.
     video_phrase = re.sub(r"^(?:提取 *|extract )", "", phrase)
     video_phrase = re.sub(r" *(?:apis?|接口)$", "", video_phrase)
+    video_phrase = re.sub(r"^transcribe (?:a |an )?([^ ]+ )?videos?$", r"\g<1>video transcript", video_phrase)
     video_platform = re.match(r"(抖音|douyin|快手|kuaishou|小红书|xiaohongshu|哔哩哔哩|b站|bilibili|油管|youtube|tiktok|vimeo) *", video_phrase)
     video_action = video_phrase[video_platform.end():] if video_platform else video_phrase
+    if phrase.startswith("提取") and video_action in ("文案", "视频文案"):
+        video_action = "文案提取"
     video_task = re.fullmatch(
-        r"视频转文字|视频转写|(?:视频)?(?:提取字幕|字幕提取|字幕)|视频文案提取|video to text|"
+        r"视频转文字|视频转写|视频转录|(?:视频)?(?:提取字幕|字幕提取|字幕)|(?:视频)?(?:提取文案|文案提取)|video to text|"
         r"(?:extract )?(?:video )?(?:subtitles?|captions?)|video transcripts?", video_action)
     # Leave bare English tags such as "subtitles" available to video editing models.
     if re.fullmatch(r"subtitles?|captions?", phrase) and not (platform_name or vendor_slug):
