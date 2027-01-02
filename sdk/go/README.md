@@ -8,7 +8,7 @@ In a new project, run `go mod init example.com/my-sandbase-app` first.
 go get github.com/sandbaseai/sandbase/sdk/go@v0.3.0
 ```
 
-If `go get` times out at `proxy.golang.org`, [use the SDK from a release ZIP](#go-get-timeout).
+If `go get` times out at `proxy.golang.org`, [get the SDK with Git or a release ZIP](#go-get-timeout).
 
 **Upgrading to v0.3.0** — After an agent submission succeeds, errors while waiting for the result now wrap the cause in [`*sandbase.SessionError`](#agents). Replace direct type assertions with `errors.As` and direct context error comparisons with `errors.Is`. Submission errors are unchanged.
 
@@ -30,7 +30,16 @@ No output and exit code zero mean the checks passed. This does not run the examp
 
 ## Go get timeout
 
-If GitHub is reachable, download the [Go v0.3.0 source ZIP](https://github.com/sandbaseai/sandbase/archive/refs/tags/sdk/go/v0.3.0.zip) and extract it. The archive contains the full repository. With Go 1.21+ installed, you can now test the SDK offline without an API key or changes to your global proxy settings.
+If GitHub is reachable, choose one download method. Both use the same v0.3.0 release and work with Go 1.21+.
+
+**Small download with Git.** From a new directory, fetch the release tag and check out the Go SDK without downloading the full model catalog. A detached HEAD message is expected for a tag.
+
+```sh
+git clone --depth 1 --filter=blob:none --sparse --branch sdk/go/v0.3.0 https://github.com/sandbaseai/sandbase.git sandbase-sdk-go-v0.3.0
+git -C sandbase-sdk-go-v0.3.0 sparse-checkout add sdk/go
+```
+
+**Without Git**, download the [Go v0.3.0 source ZIP](https://github.com/sandbaseai/sandbase/archive/refs/tags/sdk/go/v0.3.0.zip) and extract it. This includes the full repository.
 
 Open a terminal in the folder **containing** `sandbase-sdk-go-v0.3.0`. Run these commands in Bash, Zsh or PowerShell to create a separate demo project.
 
