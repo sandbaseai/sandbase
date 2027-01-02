@@ -2,6 +2,8 @@
 
 Call 5 Minimax models through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+Also listed under · 更多同名条目 · [MiniMax (35)](minimax-2.md)
+
 | Endpoint | What it does | Price · check with CLI |
 |---|---|---|
 | [`minimax/minimax-m2.5`](../models/minimax/minimax-m2.5.md) | MiniMax-M2.5 is a MiniMax M2-series language model released in February 2026 for real-world productivity, trained with reinforcement… | [$0.3 input / $1.2 output per 1M tokens](https://sandbaseai.github.io/cli/?model=minimax%2Fminimax-m2.5#inspect) |

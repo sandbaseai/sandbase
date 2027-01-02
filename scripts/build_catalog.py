@@ -1068,6 +1068,9 @@ def write_platform_pages(records: dict[str, dict], generated_at: str) -> int:
     cfg = json.loads((ROOT / "config/categories.json").read_text(encoding="utf-8"))
     categories = readme_categories([r for r in records.values() if r["type"] == "api"], cfg)
     category_by_vendor = {vendor: cat for cat, counts in categories.items() for vendor in counts}
+    spellings = defaultdict(list)
+    for vendor in sorted(groups):
+        spellings[vendor.casefold()].append(vendor)
     sections = defaultdict(list)
     mixed_providers = []
     for vendor, recs in sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0].lower())):
@@ -1115,6 +1118,10 @@ def write_platform_pages(records: dict[str, dict], generated_at: str) -> int:
                      f"Call {len(recs)} {vendor} {'endpoints' if is_data else 'models'} through SandBase with one API key: "
                      "no separate account, one balance, the same request format for every endpoint. "
                      "Each page has the input schema, the price and curl / Python / TypeScript / Go examples.", ""]
+        variants = [f"[{md_escape(other)} ({len(groups[other])})]({stems[other]}.md)"
+                    for other in spellings[vendor.casefold()] if other != vendor]
+        if variants:
+            lines += ["Also listed under · 更多同名条目 · " + " · ".join(variants), ""]
         # The display name can span multiple ID prefixes or share one with another platform.
         query = f'platform:"{vendor}"'
         search_route = "catalog/#filters=q=" + quote(query, safe="")
