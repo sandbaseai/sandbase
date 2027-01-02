@@ -1452,6 +1452,7 @@ def main():
     if heading:
         rows = [row for row in rows if catalog_heading(row, bool(heading[2])) == heading[1]]
     platform_tip = ""
+    variants = set()
     if platform_name:
         names = {row["vendor"] for row in rows}
         name = platform_name
@@ -1467,7 +1468,9 @@ def main():
                 platform_tip = "Use an exact platform name: " + " or ".join(f'platform:"{label}"' for label in choices) + "."
             elif not free_only:
                 platform_tip = "Platform not found. Check the name or remove the platform filter."
-        rows = [row for row in rows if row["vendor"] == name]
+        if exact_platform and name in names:
+            variants = {v for v in names if v != name and v.casefold() == name.casefold() and '"' not in v}
+        rows = [row for row in rows if row["vendor"] == name or row["vendor"] in variants]
     if vendor_slug:
         rows = [row for row in rows if row["name"].casefold().startswith(vendor_slug[1] + "/")]
     terms = [TASK_ALIASES.get(word, word) for word in words]
@@ -1521,7 +1524,7 @@ def main():
         rows = [row for row in rows if matches_task(row)]
     if not free_only and "free" in keywords:
         print("Keyword matches may be paid. Search for free LLMs or free API to filter by eligibility.", file=sys.stderr)
-    candidates = rows
+    candidates = [r for r in rows if r["vendor"] not in variants] if variants else rows
     if words:
         query = " ".join(keywords)
         if quota_api and any(row["type"] == "api" and (row.get("vendor") or "").casefold() == query
@@ -1533,6 +1536,9 @@ def main():
             if provider:
                 owned = [row for row in rows if row["name"].casefold().startswith(provider + "/")]
                 if owned:
+                    if variants:
+                        owners = {row["vendor"] for row in owned}
+                        owned.extend(r for r in rows if r["vendor"] not in owners)
                     rows = owned
         phrase = " ".join(terms)
 
@@ -1632,6 +1638,20 @@ def main():
             if score is not None:
                 groups[score].append(row)
         rows = [row for group in groups for row in group]
+    # Count other spellings after filtering, without mixing them into the exact results.
+    alternatives = {}
+    if variants:
+        for row in rows:
+            vendor = row["vendor"]
+            if vendor in variants and (not a.price_sort or unit_price(row, a.price_sort) is not None):
+                alternatives[vendor] = alternatives.get(vendor, 0) + 1
+        rows = [r for r in rows if r["vendor"] not in variants]
+        if alternatives:
+            options = ", ".join(f'platform:"{vendor}" ({count})' for vendor, count in sorted(alternatives.items()))
+            if rows:
+                print(f"Also listed under {options}.", file=sys.stderr)
+            else:
+                platform_tip = f"Keep the filters and change the platform spelling to {options}."
     if a.price_sort:
         priced = [(unit_price(row, a.price_sort), row) for row in rows]
         comparable = [(price, row) for price, row in priced if price is not None]
@@ -1711,6 +1731,8 @@ def main():
             models.append(model)
         page = {"generated_at": index["generated_at"], "matched": len(rows),
                 "count": len(models), "models": models}
+        if alternatives:
+            page["platform_alternatives"] = alternatives
         if not rows:
             # Suggestions are not matches and never select a model for the caller.
             page.update(hint=tip, suggested_ids=suggested_ids)
