@@ -216,6 +216,11 @@ class TextPrices(unittest.TestCase):
                 actual = run(f"３２{separator}０００", f"1{separator}000")
                 self.assertEqual(actual.stdout, plain.stdout)
                 self.assertEqual(actual.returncode, 0, actual.stderr)
+            self.assertEqual(run("000032000", "000001000").stdout, plain.stdout)
+            for value in ("1_2", "+1000", "00000000001", "-0"):
+                for result in (run(value, "0"), run("1", value)):
+                    self.assertEqual(result.returncode, 2, value)
+                    self.assertFalse(result.stdout)
             for invalid in ("32K", "32,00", "32.000", "1,000 000", "0,100", "3.2万"):
                 bad = run(invalid, "0")
                 self.assertEqual(bad.returncode, 2)
