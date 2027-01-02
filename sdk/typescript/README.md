@@ -21,8 +21,7 @@ If `npm ci` times out or you have no registry access, check `node --version`. Th
 
 ```sh
 cd sdk/typescript
-node build-offline.mjs
-node --test test/client.test.mjs
+node --test --import ./build-offline.mjs test/client.test.mjs
 ```
 
 Expect `dist/index.js` and zero failed tests. No API key or network is needed after download. Some Node versions print an experimental warning. The script removes type annotations without type checking or generating declarations. Use the normal npm build for TypeScript projects.
