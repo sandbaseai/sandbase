@@ -1063,6 +1063,11 @@ class CatalogSearchTest(unittest.TestCase):
                            ("mask", "Mask"), ("upload_audio_id", "Audio")):
             self.assertEqual(hint(key, {"description": "File rules."}), label + " input: File rules.")
         field = {"description": "Direct link."}
+        for name, key in (("youtube/video-transcript", "id"), ("youtube/video-captions", "videoId"),
+                          ("bilibili/transcript", "url"), ("bilibili/transcript", "cid"),
+                          ("tiktok/video-transcript-full", "url"), ("douyin/transcript", "url")):
+            self.assertEqual(hint(key, field, name), "Video input: Direct link.")
+            self.assertEqual(hint(key, field, "demo/search"), "")
         self.assertEqual(hint("url", field, "google/lens"), "Image input: Direct link.")
         self.assertEqual(hint("url", field, "alibaba-com/image-search"), "")
         self.assertEqual(hint("input_url", field, "sandbase/audio-to-midi"), "Audio input: Direct link.")
