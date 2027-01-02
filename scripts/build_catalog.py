@@ -1069,6 +1069,7 @@ def write_platform_pages(records: dict[str, dict], generated_at: str) -> int:
     categories = readme_categories([r for r in records.values() if r["type"] == "api"], cfg)
     category_by_vendor = {vendor: cat for cat, counts in categories.items() for vendor in counts}
     sections = defaultdict(list)
+    mixed_providers = []
     for vendor, recs in sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0].lower())):
         recs.sort(key=lambda r: r["name"])
         types = sorted({TYPE_NOUN.get(r["type"], r["type"]) for r in recs})
@@ -1093,9 +1094,12 @@ def write_platform_pages(records: dict[str, dict], generated_at: str) -> int:
                           "Upcoming listings cannot be called yet. Category counts include these listings.", ""]
             lines += ["Choose a category, then open an ID for pricing, inputs and code examples.", ""]
             types = []
+            first_model = next(kind for kind in by_kind if kind != "api")
             for kind, group in by_kind.items():
                 label = platform_category(kind)
                 anchor = label.lower().replace(" ", "-")
+                if data_count and kind == first_model:
+                    mixed_providers.append(f"[{md_escape(vendor)}]({stems[vendor]}.md#{anchor})")
                 title = f"{label} ({len(group)})"
                 lines.append(f"- [{title}](#{anchor})")
                 types.append(f"[{title}]({stems[vendor]}.md#{anchor})")
@@ -1164,8 +1168,12 @@ def write_platform_pages(records: dict[str, dict], generated_at: str) -> int:
     index = ["# Platforms", "", f"{len(groups):,} platforms and model makers in the SandBase catalog. Counts include upcoming listings.", "",
              "Select a platform for pricing and examples, or [search by task](https://sandbaseai.github.io/cli/catalog/) across all platforms.", "",
              "点击平台名称查看价格和示例，或[按任务搜索所有平台](https://sandbaseai.github.io/cli/zh/catalog/)。数量包含即将上线的条目。", "",
-             "[Browse data APIs with a shared daily allowance](../browse/free-quota.md)", "",
-             "| Category | Platforms |", "|---|---:|"]
+             "[Browse data APIs with a shared daily allowance](../browse/free-quota.md)", ""]
+    if mixed_providers:
+        if sections["models"]:
+            mixed_providers.append(f"[{len(sections['models'])} more · 其他模型提供商](#category-models)")
+        index += ["**AI model providers · 模型提供商** · " + " · ".join(mixed_providers), ""]
+    index += ["| Category | Platforms |", "|---|---:|"]
     for cat in order:
         index.append(f"| [{' · '.join(labels[cat])}](#category-{cat}) | {len(sections[cat]):,} |")
     for cat in order:

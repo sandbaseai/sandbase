@@ -8,6 +8,8 @@ Select a platform for pricing and examples, or [search by task](https://sandbase
 
 [Browse data APIs with a shared daily allowance](../browse/free-quota.md)
 
+**AI model providers · 模型提供商** · [Google](google.md#language-models) · [Alibaba](alibaba.md#video-models) · [OpenAI](openai.md#language-models) · [xAI](xai.md#language-models) · [ElevenLabs](elevenlabs.md#audio-models) · [Anthropic](anthropic.md#language-models) · [SandBase](sandbase.md#audio-models) · [Luma](luma.md#video-models) · [54 more · 其他模型提供商](#category-models)
+
 | Category | Platforms |
 |---|---:|
 | [Social & content · 社媒与内容](#category-social) | 109 |

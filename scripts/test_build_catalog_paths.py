@@ -673,6 +673,23 @@ class BrowseIndexTest(unittest.TestCase):
             links = re.findall(r"docs/platforms/README.md#category-([a-z]+)", readme)
             self.assertCountEqual(links, set(expected.values()))
 
+    def test_model_provider_shortcuts_include_mixed_platforms(self):
+        from build_catalog import platform_stems
+        rows = json.loads((ROOT / "catalog/index.json").read_text(encoding="utf-8"))["models"]
+        models = {row["vendor"] for row in rows if row["type"] != "api"}
+        data = {row["vendor"] for row in rows if row["type"] == "api"}
+        stems = platform_stems(models | data)
+        root = ROOT / "docs/platforms"
+        intro = (root / "README.md").read_text(encoding="utf-8").split("| Category |")[0]
+        links = re.findall(r"\]\(([^/)]+)\.md#([a-z-]+)\)", intro)
+        self.assertCountEqual([stem for stem, _ in links], [stems[v] for v in models & data])
+        for stem, anchor in links:
+            page = (root / f"{stem}.md").read_text(encoding="utf-8")
+            self.assertNotIn(anchor, ("data-apis", "quick-start"))
+            self.assertIn(f"](#{anchor})", page)
+        if models & data and models - data:
+            self.assertIn(f"[{len(models - data)} more · 其他模型提供商](#category-models)", intro)
+
     def test_platform_search_links_match_vendor_counts(self):
         from collections import Counter
         rows = json.loads((ROOT / "catalog/index.json").read_text(encoding="utf-8"))["models"]
