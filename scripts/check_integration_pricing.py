@@ -1,5 +1,7 @@
 """Offline regression tests for integration proposals, run by the integrations workflow."""
+from contextlib import redirect_stdout
 from copy import deepcopy
+from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -10,6 +12,25 @@ import yaml
 import validate_integrations as validator
 
 from validate_integrations import check_unit
+
+
+class ProposalPathTests(unittest.TestCase):
+    def test_explicit_paths_report_errors_and_continue(self):
+        with TemporaryDirectory() as folder, patch.object(validator, "ROOT", Path(folder).resolve()):
+            base = validator.ROOT / "integrations"
+            template = base / "_template/integration.yaml"
+            template.parent.mkdir(parents=True)
+            template.touch()
+            with redirect_stdout(StringIO()):
+                self.assertEqual(validator.main([]), 0)
+            bad = base / "bad.yaml"
+            bad.write_bytes(bytes([255]))
+            output = StringIO()
+            with redirect_stdout(output):
+                self.assertEqual(validator.main([str(template), str(base / "missing.yaml"),
+                                                 str(base), str(bad), str(validator.ROOT)]), 1)
+            for message in ("Copy the template", "not found", "file path", "UTF-8", "inside integrations"):
+                self.assertIn(message, output.getvalue())
 
 
 class RoutingTests(unittest.TestCase):
