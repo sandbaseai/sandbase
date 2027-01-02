@@ -37,5 +37,6 @@ Base URL: https://api.sandbase.ai. Auth: `Authorization: Bearer $SANDBASE_API_KE
 - Douyin, TikTok, DataForSEO, Google, Instagram, Alibaba, Bilibili, Particle, Weibo, Cito, Xiaohongshu, YouTube, Polymarket, KwaiVGI, Pinterest, Zhihu, Bytedance, PixVerse, 1688, OpenAI, Kuaishou, Meshy, Twitter, LinkedIn, xAI, Reddit, Ahrefs, Crypto Market, Influencers.club, ScrapeCreators, FRED, GitHub, NetEase Cloud Music, MiniMax, Facebook, Tencent, Threads, Fiscal.ai, ElevenLabs, X (Twitter)
 
 ## Optional
+- [Configure a coding agent’s model provider](https://github.com/sandbaseai/cli#use-sandbase-as-your-agents-model-provider). Preview with `npx -y @sandbaseai/cli@latest llm opencode --dry-run` without a key. MCP tool login is separate.
 - [SandBase CLI / MCP for coding agents](https://github.com/sandbaseai/cli)
 - [Documentation](https://www.sandbase.ai/docs/)
