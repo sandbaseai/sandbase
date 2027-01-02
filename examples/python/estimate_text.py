@@ -174,6 +174,9 @@ def token_count(raw):
     grouped = re.fullmatch(r"[1-9][0-9]{0,2}([,， \u00a0\u202f])[0-9]{3}(?:\1[0-9]{3})*", text)
     if grouped:
         text = text.replace(grouped[1], "")
+    # Python int() also accepts signs and underscores such as 1_2.
+    if not re.fullmatch(r"[0-9]{1,9}", text):
+        raise ValueError
     return int(text)
 
 
