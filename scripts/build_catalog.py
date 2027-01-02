@@ -2018,6 +2018,7 @@ def write_llms_txt(index: dict) -> None:
         "- " + ", ".join(v for v, _ in vendors.most_common(40)),
         "",
         "## Optional",
+        "- [Configure a coding agent’s model provider](https://github.com/sandbaseai/cli#use-sandbase-as-your-agents-model-provider). Preview with `npx -y @sandbaseai/cli@latest llm opencode --dry-run` without a key. MCP tool login is separate.",
         "- [SandBase CLI / MCP for coding agents](https://github.com/sandbaseai/cli)",
         "- [Documentation](https://www.sandbase.ai/docs/)",
     ]
