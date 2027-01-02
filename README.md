@@ -51,7 +51,9 @@ If PowerShell blocks `npx.ps1`, use `npx.cmd`. [Check Node.js and installation p
 
 </details>
 
-[Choose another client](https://sandbaseai.github.io/cli/#connect), select **Use npx** and expand **Preview setup without signing in** to copy its command. In the terminal, omit `--client codex` to list all clients.
+For another client, replace `codex` with its full name, such as `"Claude Code"`. To connect, copy the command from the preview. It includes the required client ID.
+
+Omit `--client codex` to list all clients or [choose another client](https://sandbaseai.github.io/cli/#connect) on the web.
 
 [Connect one client](https://github.com/sandbaseai/cli/blob/main/handbook/first-client.md) · [Check pricing and troubleshoot](https://github.com/sandbaseai/cli/blob/main/handbook/price-check.md)
 

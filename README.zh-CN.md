@@ -44,7 +44,9 @@ npx.cmd -y @sandbaseai/cli@latest catalog --client codex
 
 </details>
 
-[选择其他客户端](https://sandbaseai.github.io/cli/zh/#connect)，勾选「用 npx 临时运行」，展开「预览接入步骤」即可复制对应命令。在终端中，去掉 `--client codex` 可列出全部客户端。
+使用其他客户端时，把 `codex` 换成完整名称，例如 `"Claude Code"`。连接时请复制预览中的命令，其中已填好客户端 ID。
+
+去掉 `--client codex` 可列出全部客户端，也可以在网页上[选择其他客户端](https://sandbaseai.github.io/cli/zh/#connect)。
 
 [单客户端接入](https://github.com/sandbaseai/cli/blob/main/handbook/first-client.zh-CN.md) · [查价与排障](https://github.com/sandbaseai/cli/blob/main/handbook/price-check.zh-CN.md)
 
