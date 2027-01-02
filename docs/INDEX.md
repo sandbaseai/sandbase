@@ -36,6 +36,24 @@ Filter language models by capability. Counts exclude upcoming listings.
 
 [Search all data APIs](https://sandbaseai.github.io/cli/catalog/#filters=type=api) · [Compare USD per call (1881 of 7678)](https://sandbaseai.github.io/cli/catalog/#filters=type=api&sort=call) · [Check free API quota](https://sandbaseai.github.io/cli/api-quota/) · [查询免费额度](https://sandbaseai.github.io/cli/zh/api-quota/)
 
+<details>
+<summary>Browse APIs by category · 按用途浏览 API</summary>
+
+| Category · 分类 | APIs | Platforms · 平台 |
+| --- | ---: | ---: |
+| [Social & content · 社媒与内容](platforms/README.md#category-social) | 2,270 | 109 |
+| [Search, SEO & web data · 搜索、SEO 与网页数据](platforms/README.md#category-search) | 666 | 92 |
+| [E-commerce, apps & reviews · 电商、应用与点评](platforms/README.md#category-commerce) | 1,045 | 196 |
+| [Finance, crypto & markets · 金融、加密与市场](platforms/README.md#category-finance) | 845 | 96 |
+| [Companies, people & jobs · 公司、人物与招聘](platforms/README.md#category-business) | 259 | 42 |
+| [Travel, weather & listings · 出行、天气与本地信息](platforms/README.md#category-local) | 548 | 126 |
+| [Public records, health & research · 公共记录、健康与研究](platforms/README.md#category-public) | 1,117 | 238 |
+| [Developer tools & AI resources · 开发工具与 AI 资源](platforms/README.md#category-developer) | 533 | 106 |
+| [Sports & esports · 体育与电竞](platforms/README.md#category-sports) | 183 | 19 |
+| [Other data APIs · 其他数据 API](platforms/README.md#category-more) | 212 | 50 |
+
+</details>
+
 - [`1688/category/info` to `ahrefs/keywords-explorer-search-suggestions`](browse/api-1.md) (150)
 - [`ahrefs/keywords-explorer-volume-by-country` to `amazon-com-mx/product`](browse/api-2.md) (150)
 - [`amazon-com-mx/search` to `archlinux/get-news-article`](browse/api-3.md) (150)
