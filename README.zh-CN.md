@@ -74,6 +74,7 @@ npx.cmd -y @sandbaseai/cli@latest catalog --client codex
 
 - [比较 Qwen 费用](https://sandbaseai.github.io/cli/zh/text-cost/?model=alibaba%2Fqwen3.7-flash&input=32000&output=1000#compare&filter=qwen)。把输入从 32,000 改为 31,999 个 token，查看跨档后的估算费用。
 - [筛选支持视觉和函数调用的模型](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=%E8%A7%86%E8%A7%89+%E5%87%BD%E6%95%B0%E8%B0%83%E7%94%A8&sort=input&limit=5)。按输入基础单价查看前 5 个结果，点击「调用示例」查看代码。
+- 以图搜图时，[必应视觉搜索](docs/models/bing/reverse-image.md#call-it) 用 `image_url` 传图片链接，[Google 识图](docs/models/google/lens.md#call-it) 用 `url`。
 - [查看 Exa Search 的必填参数](https://sandbaseai.github.io/cli/zh/catalog/#filters=q=exa%2Fsearch)。展开「参数类型与查价命令」，点击「加载参数类型和限制」，确认 `query` 是必填字符串。
 
 登录后可用 `sandbase inspect exa/search` 查实时价格，不会执行搜索。
