@@ -837,6 +837,15 @@ class BrowseIndexTest(unittest.TestCase):
             rows = {row["name"]: row for row in index["models"]}
             docs = Path(directory) / "docs"
             summary = (docs / "INDEX.md").read_text(encoding="utf-8")
+            directory = (ROOT / "docs/platforms/README.md").read_text(encoding="utf-8")
+            groups = re.findall(r"platforms/README.md#category-([a-z]+)\) \| ([0-9,]+) \| ([0-9,]+) \|", summary)
+            apis = [row for row in rows.values() if row["type"] == "api"]
+            self.assertEqual(sum(int(count.replace(",", "")) for _, count, _ in groups), len(apis))
+            self.assertEqual(sum(int(count.replace(",", "")) for _, _, count in groups),
+                             len({row["vendor"] for row in apis}))
+            for key, _, count in groups:
+                self.assertIn(f'<a name="category-{key}"></a>', directory)
+                self.assertIn(f"](#category-{key}) | {count} |", directory)
             navigation = summary.split("\n## ", 1)[0]
             free = sum(name.endswith(":free") for name in rows)
             quota = sum(row["type"] == "api" and row["price"].get("free_quota") is True for row in rows.values())

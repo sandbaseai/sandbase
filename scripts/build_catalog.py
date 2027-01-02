@@ -1872,6 +1872,17 @@ def write_browse_index(index: dict, model_paths: dict, priced_models) -> None:
         slug = safe_model_component(t)
         search = browser_links(t, rows)
         lines += ["", f"## {t}", "", search, "", *catalog_tutorial(t)]
+        if t == "api":
+            cfg = json.loads((ROOT / "config/categories.json").read_text(encoding="utf-8"))
+            categories = readme_categories(rows, cfg)
+            lines += ["<details>", "<summary>Browse APIs by category · 按用途浏览 API</summary>", "",
+                      "| Category · 分类 | APIs | Platforms · 平台 |", "| --- | ---: | ---: |"]
+            for key, vendors in categories.items():
+                if vendors:
+                    label = " · ".join(cfg["labels"][key])
+                    lines.append(f"| [{label}](platforms/README.md#category-{key}) | "
+                                 f"{sum(vendors.values()):,} | {len(vendors):,} |")
+            lines += ["", "</details>", ""]
         pages = [rows[i:i + size] for i in range(0, len(rows), size)]
         for number, page in enumerate(pages, 1):
             span = f"`{page[0]['name']}` to `{page[-1]['name']}`"
