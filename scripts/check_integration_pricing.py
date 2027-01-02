@@ -33,6 +33,25 @@ class ProposalPathTests(unittest.TestCase):
                 self.assertIn(message, output.getvalue())
 
 
+class DiagnosticTests(unittest.TestCase):
+    def test_invalid_values_stay_out_of_diagnostics(self):
+        sample = "synthetic-private-value-123456"
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "integration.yaml"
+            for raw, hint in [
+                (f"description: [{sample}", "line 1, column"),
+                (f"execution: {{status_map: {{{sample}: invalid, 200: invalid}}}}", "execution/status_map/*"),
+                (f"request: {sample}", "request: expected type object"),
+                (f"request: {{method: {sample}}}", "request/method: choose one of GET, POST"),
+                (f"token: {sample}\nrequest: [", "credential"),
+            ]:
+                with self.subTest(hint=hint):
+                    path.write_text(raw, encoding="utf-8")
+                    errors = "\n".join(validator.check(path, set()))
+                    self.assertIn(hint, errors)
+                    self.assertNotIn(sample, errors)
+
+
 class RoutingTests(unittest.TestCase):
     def test_reserved_model_is_only_a_top_level_input_constraint(self):
         template = validator.ROOT / "integrations/_template/integration.yaml"

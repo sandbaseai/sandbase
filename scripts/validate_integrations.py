@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 import yaml
-from jsonschema import Draft202012Validator
+from jsonschema import Draft202012Validator, SchemaError
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = json.loads((ROOT / "integrations" / "schema" / "integration.schema.json").read_text(encoding="utf-8"))
@@ -69,28 +69,45 @@ def check_unit(pricing: dict) -> list[str]:
     return []
 
 
+def schema_hint(err) -> str:
+    """Describe constraints from the bundled schema, never the submitted value."""
+    if err.validator == "required":
+        return err.message  # Only the missing property name from the bundled schema.
+    if err.validator == "additionalProperties":
+        return "unexpected field. Allowed fields: " + ", ".join(err.schema.get("properties", {}))
+    if err.validator == "enum":
+        return "choose one of " + ", ".join(map(str, err.validator_value))
+    if err.validator == "type":
+        return f"expected type {err.validator_value}"
+    return f"expected {err.validator} {err.validator_value}"
+
+
 def check(path: Path, catalog: set[str]) -> list[str]:
     errors: list[str] = []
     raw = path.read_text(encoding="utf-8")
     for pat in SECRET_PATTERNS:
         if pat.search(raw):
-            errors.append("looks like it contains a credential; remove it (maintainers arrange access)")
-            break
+            return ["looks like it contains a credential; remove it (maintainers arrange access)"]
     try:
         doc = yaml.safe_load(raw)
     except yaml.YAMLError as exc:
-        return [f"invalid YAML: {exc}"]
+        mark = getattr(exc, "problem_mark", None)
+        location = f" at line {mark.line + 1}, column {mark.column + 1}" if mark else ""
+        return [f"invalid YAML{location}. Check indentation, quotes and brackets."]
     if not isinstance(doc, dict):
         return ["top level must be a mapping"]
 
-    for err in sorted(Draft202012Validator(SCHEMA).iter_errors(doc), key=lambda e: list(e.path)):
-        where = "/".join(str(p) for p in err.path) or "(root)"
+    for err in sorted(Draft202012Validator(SCHEMA).iter_errors(doc), key=lambda e: tuple(map(str, e.path))):
+        parts = list(err.path)
+        if parts[:2] == ["execution", "status_map"] and len(parts) > 2:
+            parts[2:] = ["*"]  # Provider-defined keys can contain private data.
+        where = "/".join(map(str, parts)) or "(root)"
         if err.validator == "not" and err.instance == "model" and where.startswith("input_schema/"):
             errors.append(f"{where}: top-level 'model' is reserved for SandBase routing. "
                           "Bind a fixed upstream model at the provider endpoint. "
                           "See integrations/README.md#gateway-routing.")
         else:
-            errors.append(f"{where}: {err.message}")
+            errors.append(f"{where}: {schema_hint(err)}")
     if errors:
         return errors
 
@@ -115,8 +132,8 @@ def check(path: Path, catalog: set[str]) -> list[str]:
 
     try:
         Draft202012Validator.check_schema(doc["input_schema"])
-    except Exception as exc:  # noqa: BLE001
-        errors.append(f"input_schema is not valid JSON Schema: {str(exc).splitlines()[0]}")
+    except SchemaError as exc:
+        errors.append(f"input_schema is not valid JSON Schema. Check the {exc.validator} constraint.")
     if "output_example" in doc and len(json.dumps(doc["output_example"])) > MAX_EXAMPLE_BYTES:
         errors.append("output_example is larger than 32 KiB; trim it")
     return errors
