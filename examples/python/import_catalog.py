@@ -667,6 +667,16 @@ def inspection_query(text, parser=None):
         if parser:
             parser.error("Paste only the model ID or MCP tool name after --show, e.g. exa/search.")
         return text
+    setup = re.match(CLI_LAUNCHER + r"[ \t]+llm(?:[ \t]+|$)", value)
+    if setup:
+        args = value[setup.end():]
+        match = (re.fullmatch(r"--model[ \t]+(\S+)", args) or
+                 re.fullmatch(r"[a-z0-9-]+[ \t]+--model[ \t]+(\S+)[ \t]+--dry-run", args))
+        if match and valid_model_id(match[1]):
+            return match[1]
+        if parser:
+            parser.error("Paste the model ID or a complete catalog setup command with one --model.")
+        return text
     inspect = re.fullmatch(CLI_LAUNCHER + r"[ \t]+inspect([ \t][^\r\n]+)", value)
     # Ignore one client selector without looking up credentials or running the CLI.
     args = re.sub(r"[ \t]--client(?:=|[ \t]+)[a-z0-9][a-z0-9-]{0,47}(?=[ \t]|$)",
@@ -985,7 +995,7 @@ def main():
     ap.add_argument("--search", action=SingleValue, help="match keywords, IDs, vendors or tags, or paste a SandBase CLI command, GitHub model page or catalog link")
     ap.add_argument("--list-tasks", action="store_true", help="list grouped search keywords in Chinese and English")
     ap.add_argument("--free-only", action="store_true", help="only IDs ending in :free (check live terms before use)")
-    ap.add_argument("--show", action=SingleValue, help="inspect a catalog ID, MCP tool name, GitHub model page, single-ID catalog link, single-model estimate or CLI pricing link")
+    ap.add_argument("--show", action=SingleValue, help="inspect a catalog ID, quoted llm setup command, MCP tool name, GitHub model page, single-ID catalog link, single-model estimate or CLI pricing link")
     ap.add_argument("--field", action=SingleValue, help="with --show, print matching input fields as JSON (partial names allowed)")
     output = ap.add_mutually_exclusive_group()
     output.add_argument("--tool-name", action="store_true", help="print only the unambiguous MCP tool name for --show")
