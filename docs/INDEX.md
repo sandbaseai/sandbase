@@ -1,14 +1,16 @@
 # SandBase model and API catalog
 
-8569 capabilities · generated 2027-01-01T12:32:56Z
+8,569 models and APIs · 2027-01-01 UTC
 
 Search by task or browse a range of IDs for parameters, prices and code examples.
 
-[Search models and APIs](https://sandbaseai.github.io/cli/catalog/) · [Check live pricing with the CLI](https://sandbaseai.github.io/cli/#inspect)
+[Search models and APIs](https://sandbaseai.github.io/cli/catalog/) · [搜索模型与 API](https://sandbaseai.github.io/cli/zh/catalog/) · [Browse by platform](platforms/README.md) · [Search offline](guides/offline-catalog.md)
 
-[搜索模型与 API](https://sandbaseai.github.io/cli/zh/catalog/) · [查看实时价格与参数](https://sandbaseai.github.io/cli/zh/#inspect)
+[Check live pricing with the CLI](https://sandbaseai.github.io/cli/#inspect) · [查看实时价格与参数](https://sandbaseai.github.io/cli/zh/#inspect)
 
-[Browse by platform](platforms/README.md) · [Search offline](guides/offline-catalog.md) · [Data APIs with a shared allowance](browse/free-quota.md)
+**Model IDs** · [3 ending in `:free`](https://sandbaseai.github.io/cli/catalog/#filters=free=1) · [查看带 `:free` 后缀的型号](https://sandbaseai.github.io/cli/zh/catalog/#filters=free=1)
+
+**Data APIs** · [203 APIs share one daily quota per organization](browse/free-quota.md). Extra calls may be billed. [Check quota](https://sandbaseai.github.io/cli/api-quota/) · [查询组织每日共享额度](https://sandbaseai.github.io/cli/zh/api-quota/)，超额可能收费。
 
 [Bing reverse image search](models/bing/reverse-image.md) · [Check the example offline without a key](https://sandbaseai.github.io/cli/sdk-offline/?model=bing%2Freverse-image#examples) · [离线检查必应以图搜图示例，无需密钥](https://sandbaseai.github.io/cli/zh/sdk-offline/?model=bing%2Freverse-image#examples)
 

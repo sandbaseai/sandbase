@@ -838,6 +838,15 @@ class BrowseIndexTest(unittest.TestCase):
             docs = Path(directory) / "docs"
             summary = (docs / "INDEX.md").read_text(encoding="utf-8")
             navigation = summary.split("\n## ", 1)[0]
+            free = sum(name.endswith(":free") for name in rows)
+            quota = sum(row["type"] == "api" and row["price"].get("free_quota") is True for row in rows.values())
+            if free:
+                self.assertIn(f"[{free:,} ending in `:free`]", navigation)
+                for lang in ("", "zh/"):
+                    self.assertIn(f"cli/{lang}catalog/#filters=free=1)", navigation)
+            if quota:
+                self.assertIn(f"[{quota:,} APIs share one daily quota per organization]", navigation)
+                self.assertIn("超额可能收费", navigation)
             for kind in {row["type"] for row in index["models"]}:
                 count = sum(row["type"] == kind for row in index["models"])
                 self.assertIn(f"| [{kind}](#{kind}) | {count:,} |", navigation)
