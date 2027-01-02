@@ -3,7 +3,8 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import * as nodeModule from "node:module";
 
 if (typeof nodeModule.stripTypeScriptTypes !== "function") {
-  console.error("Use a recent Node.js 22 or newer, or run npm ci and npm run build.");
+  console.error(`Node.js ${process.version} lacks stripTypeScriptTypes. For offline builds, use Node.js 22.x (22.13 or later) or Node.js 23.2+.`);
+  console.error("With registry access, run npm ci and npm run build in sdk/typescript (Node.js 18+).");
   process.exit(1);
 }
 const source = readFileSync(new URL("./src/index.ts", import.meta.url), "utf8");

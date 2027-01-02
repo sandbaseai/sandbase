@@ -17,7 +17,7 @@ npm run build
 
 ## Build JavaScript offline
 
-If `npm ci` times out or you have no registry access, use a recent Node.js 22 or newer with `node:module.stripTypeScriptTypes`. Download and extract the [SandBase ZIP](https://github.com/sandbaseai/sandbase/archive/refs/heads/main.zip) or use an existing checkout. Start in `sandbase-main` or the repository root. If `npm ci` failed and you are still in `sdk/typescript`, skip the first line.
+If `npm ci` times out or you have no registry access, check `node --version`. The offline build uses [stripTypeScriptTypes](https://nodejs.org/api/module.html#modulestriptypescripttypescode-options), available in Node.js 22.13+ on the 22.x line and from 23.2 onward. The regular npm build supports Node.js 18+. Download and extract the [SandBase ZIP](https://github.com/sandbaseai/sandbase/archive/refs/heads/main.zip) or use an existing checkout. Start in `sandbase-main` or the repository root. If `npm ci` failed and you are still in `sdk/typescript`, skip the first line.
 
 ```sh
 cd sdk/typescript
