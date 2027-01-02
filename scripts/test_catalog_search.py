@@ -1329,12 +1329,12 @@ class CatalogSearchTest(unittest.TestCase):
                      dict(rows[0], name="douyin/paid-comments", price={})])
         data["count"] = len(rows)
         path.write_text(json.dumps(data), encoding="utf-8")
-        for q in ("抖音免费接口评论", "Douyin free API 视频评论", "抖音 免费 API 评论"):
+        for q in ("抖音免费接口评论", "Douyin free API 视频评论", "抖音 免费 API 评论", "Douyin free API comments", "Douyin free API comment"):
             result = self.invoke("--search", q)
             self.assertIn("douyin/video-comments", result.stdout)
             self.assertIn("1 of 4", result.stdout)
 
-        for term in ('platform:"Douyin" 评论', "抖音评论", "Douyin 评论", "评论 vendor:douyin"):
+        for term in ('platform:"Douyin" 评论', "抖音评论", "Douyin 评论", "评论 vendor:douyin", 'platform:"Douyin" comments'):
             page = json.loads(self.invoke("--search", term, "--json").stdout)
             self.assertEqual([row["name"] for row in page["models"]],
                              ["douyin/video-comments", "douyin/paid-comments"], term)

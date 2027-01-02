@@ -1383,6 +1383,9 @@ def main():
             if platform_name:
                 break
     scoped_task = quota_api or bool(platform_name or vendor_slug)
+    # Match the browser catalog without rewriting IDs or unscoped keywords.
+    if scoped_task and words and words[-1] in ("comment", "comments"):
+        words[-1] = "评论"
     api_tasks = [word for word in words if scoped_task and word in API_TASKS]
     words = [PLATFORMS.get(word, word) for word in words if not scoped_task or word not in API_TASKS]
     # Only split known family/task pairs, never arbitrary IDs.
