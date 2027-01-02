@@ -694,7 +694,7 @@ class BrowseIndexTest(unittest.TestCase):
         from collections import Counter, defaultdict
         from build_catalog import md_escape, platform_stems
         root = ROOT / "docs/platforms"
-        counts = Counter(r["vendor"] for r in json.loads((ROOT / "catalog/index.json").read_text())["models"])
+        counts = Counter(r["vendor"] for r in json.loads((ROOT / "catalog/index.json").read_text(encoding="utf-8"))["models"])
         stems = platform_stems(counts)
         groups = defaultdict(set)
         for vendor in counts:
