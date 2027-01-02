@@ -7,6 +7,8 @@ Choose a category, then open an ID for pricing, inputs and code examples.
 - [Audio models (16)](#audio-models)
 - [Quick start](#quick-start)
 
+Also listed under · 更多同名条目 · [Minimax (5)](minimax.md)
+
 [Search MiniMax in the CLI catalog](https://sandbaseai.github.io/cli/catalog/#filters=q=platform%3A%22MiniMax%22) · Add keywords or filter by type and price. No API key required.
 
 ## Image models

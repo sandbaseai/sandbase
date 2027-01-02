@@ -690,6 +690,22 @@ class BrowseIndexTest(unittest.TestCase):
         if models & data and models - data:
             self.assertIn(f"[{len(models - data)} more · 其他模型提供商](#category-models)", intro)
 
+    def test_platform_spelling_variants_link_to_separate_listings(self):
+        from collections import Counter, defaultdict
+        from build_catalog import md_escape, platform_stems
+        root = ROOT / "docs/platforms"
+        counts = Counter(r["vendor"] for r in json.loads((ROOT / "catalog/index.json").read_text(encoding="utf-8"))["models"])
+        stems = platform_stems(counts)
+        groups = defaultdict(set)
+        for vendor in counts:
+            groups[vendor.casefold()].add(vendor)
+        for vendor in counts:
+            others = groups[vendor.casefold()] - {vendor}
+            page = (root / f"{stems[vendor]}.md").read_text(encoding="utf-8")
+            self.assertEqual("Also listed under" in page, bool(others), vendor)
+            for name in others:
+                self.assertIn(f"[{md_escape(name)} ({counts[name]})]({stems[name]}.md)", page)
+
     def test_platform_search_links_match_vendor_counts(self):
         from collections import Counter
         rows = json.loads((ROOT / "catalog/index.json").read_text(encoding="utf-8"))["models"]

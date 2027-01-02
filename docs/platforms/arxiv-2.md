@@ -2,6 +2,8 @@
 
 Call 4 arXiv endpoints through SandBase with one API key: no separate account, one balance, the same request format for every endpoint. Each page has the input schema, the price and curl / Python / TypeScript / Go examples.
 
+Also listed under · 更多同名条目 · [Arxiv (1)](arxiv.md)
+
 | Endpoint | What it does | Price · check with CLI |
 |---|---|---|
 | [`arxiv/category-taxonomy`](../models/arxiv/category-taxonomy.md) | Browse the full arXiv category taxonomy organized by discipline groups. Each group contains categories with their ID, name, and… | [$0.03 per call](https://sandbaseai.github.io/cli/?model=arxiv%2Fcategory-taxonomy#inspect) |
