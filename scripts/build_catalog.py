@@ -1818,17 +1818,23 @@ def write_browse_index(index: dict, model_paths: dict, priced_models) -> None:
     by_type = defaultdict(list)
     for row in index["models"]:
         by_type[row["type"]].append(row)
+    free = sum(row["name"].endswith(":free") for row in index["models"])
+    quota = sum(row["price"].get("free_quota") is True for row in by_type.get("api", []))
+    site = "https://sandbaseai.github.io/cli/"
     lines = [
         "# SandBase model and API catalog", "",
-        f"{len(index['models'])} capabilities · generated {index['generated_at']}", "",
+        f"{len(index['models']):,} models and APIs · {index['generated_at'][:10]} UTC", "",
         "Search by task or browse a range of IDs for parameters, prices and code examples.", "",
-        "[Search models and APIs](https://sandbaseai.github.io/cli/catalog/) · "
-        "[Check live pricing with the CLI](https://sandbaseai.github.io/cli/#inspect)", "",
-        "[搜索模型与 API](https://sandbaseai.github.io/cli/zh/catalog/) · "
-        "[查看实时价格与参数](https://sandbaseai.github.io/cli/zh/#inspect)", "",
-        "[Browse by platform](platforms/README.md) · [Search offline](guides/offline-catalog.md) · "
-        "[Data APIs with a shared allowance](browse/free-quota.md)", "",
+        f"[Search models and APIs]({site}catalog/) · [搜索模型与 API]({site}zh/catalog/) · "
+        "[Browse by platform](platforms/README.md) · [Search offline](guides/offline-catalog.md)", "",
+        f"[Check live pricing with the CLI]({site}#inspect) · [查看实时价格与参数]({site}zh/#inspect)", "",
     ]
+    if free:
+        lines += [f"**Model IDs** · [{free:,} ending in `:free`]({site}catalog/#filters=free=1) · "
+                  f"[查看带 `:free` 后缀的型号]({site}zh/catalog/#filters=free=1)", ""]
+    if quota:
+        lines += [f"**Data APIs** · [{quota:,} APIs share one daily quota per organization](browse/free-quota.md). "
+                  f"Extra calls may be billed. [Check quota]({site}api-quota/) · [查询组织每日共享额度]({site}zh/api-quota/)，超额可能收费。", ""]
     if "bing/reverse-image" in model_paths:
         stem = model_paths["bing/reverse-image"]
         lines += [
@@ -1858,7 +1864,6 @@ def write_browse_index(index: dict, model_paths: dict, priced_models) -> None:
     for kind, rows in by_type.items():
         label = BROWSE_TYPES.get(kind, kind)
         route = "catalog/#filters=type=" + quote(kind, safe="")
-        site = "https://sandbaseai.github.io/cli/"
         lines.append(f"| [{kind}](#{kind}) | {len(rows):,} | "
                      f"[Search {label}]({site}{route}) | [{zh_types.get(kind, kind)}]({site}zh/{route}) |")
     lines += ["", *filters]
