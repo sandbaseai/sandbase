@@ -31,6 +31,7 @@
     "properties": {
       "enterprise_number": {
         "type": "string",
+        "example": "BE 0202239951",
         "description": "10-digit Belgian KBO/CBE enterprise number (e.g. 0202239951 or 0202.239.951; dots/BE prefix stripped)."
       }
     }

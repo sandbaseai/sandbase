@@ -29,6 +29,7 @@
     "properties": {
       "url": {
         "type": "string",
+        "example": "https://world.openfoodfacts.org/product/3017620422003/nutella",
         "description": "An openfoodfacts.org product URL containing the barcode."
       },
       "barcode": {

@@ -49,16 +49,17 @@
       },
       "agency_id": {
         "type": "string",
+        "example": "OECD.ITF",
         "description": "SDMX agency of the dataflow, as returned by search_datasets (for example OECD.SDD.TPS). Pattern: ^[A-Za-z0-9_.\\-]{1,128}$."
       },
       "dimension": {
         "type": "string",
-        "example": "PRODUCT_HS",
+        "example": "REF_AREA",
         "description": "Dimension id from get_dataset (for example PRODUCT_HS, REF_AREA, MEASURE). Pattern: ^[A-Za-z0-9_.\\-]{1,128}$."
       },
       "dataflow_id": {
         "type": "string",
-        "example": "DSD_BIMTS@DF_BIMTS_HS2017_4D",
+        "example": "DSD_TRENDS@DF_TRENDS",
         "description": "Dataflow id, as returned by search_datasets (for example DSD_BIMTS_6D@DF_BIMTS_HS2017_6D). Pattern: ^[A-Za-z0-9_.@\\-]{1,128}$."
       },
       "available_only": {

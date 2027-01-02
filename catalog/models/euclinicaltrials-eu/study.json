@@ -29,6 +29,7 @@
     "properties": {
       "url": {
         "type": "string",
+        "example": "https://euclinicaltrials.eu/ctis-public/view/2022-500744-38-00",
         "description": "A euclinicaltrials.eu trial link: the portal's ?EUCT= link, /ctis-public/view/{EU CT number}, or the API record URL."
       },
       "eu_ct_number": {

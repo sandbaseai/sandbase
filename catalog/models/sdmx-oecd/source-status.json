@@ -42,6 +42,7 @@
       },
       "dataflow": {
         "type": "string",
+        "example": "OECD.CTP.TPS:DSD_REV_COMP_OECD@DF_RSOECD",
         "description": "AGENCY:ID(VERSION) or AGENCY:ID (latest), e.g. OECD.CTP.TPS:DSD_REV_COMP_OECD@DF_RSOECD."
       },
       "end_period": {

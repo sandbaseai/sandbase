@@ -35,6 +35,7 @@
       },
       "community": {
         "type": "string",
+        "example": "technology",
         "description": "Community name such as technology@lemmy.world; without the server part it is looked up on instance."
       }
     }

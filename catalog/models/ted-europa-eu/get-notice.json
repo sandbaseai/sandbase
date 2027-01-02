@@ -29,6 +29,7 @@
     "properties": {
       "url": {
         "type": "string",
+        "example": "https://ted.europa.eu/en/notice/-/detail/674225-2026",
         "description": "A ted.europa.eu notice link: /{lang}/notice/-/detail/{number} or /{lang}/notice/{number}/pdf|xml|html."
       },
       "extra_fields": {

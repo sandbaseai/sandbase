@@ -29,6 +29,7 @@
     "properties": {
       "url": {
         "type": "string",
+        "example": "https://world.openfoodfacts.org/product/5449000000996/coca-cola",
         "description": "A product page URL on any Open Food Facts country site, e.g. https://world.openfoodfacts.org/product/5449000000996/coca-cola or https://fr.openfoodfacts.org/produit/5449000000996. The barcode is taken from the path."
       },
       "lang": {

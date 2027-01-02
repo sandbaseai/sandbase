@@ -39,6 +39,7 @@
       },
       "document_number": {
         "type": "string",
+        "example": "97-34224",
         "description": "Federal Register document number, e.g. `2026-20660`. Pattern: ^[0-9]{2,4}-[0-9A-Za-z]{1,12}$."
       }
     }

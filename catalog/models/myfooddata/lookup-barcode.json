@@ -31,6 +31,7 @@
     "properties": {
       "upc": {
         "type": "string",
+        "example": "20812218",
         "description": "8 to 14 digit numeric UPC/EAN/GTIN barcode (e.g. '0049000028904'). Pattern: ^[0-9]{8,14}$."
       }
     }

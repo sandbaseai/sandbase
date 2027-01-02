@@ -31,6 +31,7 @@
     "properties": {
       "paper_id": {
         "type": "string",
+        "example": "P19-1001",
         "description": "ACL Anthology paper ID (e.g. 2024.acl-long.1, P19-1001) or full aclanthology.org paper URL."
       },
       "include_bibtex": {

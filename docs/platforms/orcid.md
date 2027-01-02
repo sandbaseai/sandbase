@@ -17,7 +17,7 @@ The curl command below sends a live request and may incur charges.
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "orcid/get-profile", "orcid": "0000-0002-1825-0097"}'
+  -d '{"model": "orcid/get-profile", "orcid": "https://orcid.org/0000-0002-1825-0097"}'
 ```
 
 [Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

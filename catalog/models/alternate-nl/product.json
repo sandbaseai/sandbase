@@ -29,6 +29,7 @@
     "properties": {
       "url": {
         "type": "string",
+        "example": "https://www.alternate.nl/html/product/100070710",
         "description": "alternate.nl product URL (https://www.alternate.nl/{Brand}/{slug}/html/product/{article_number}). Supply this or article_number. Pattern: ^https?://(?:www\\.)?alternate\\.nl/(?:[^?#]*/)?html/product/[0-9]{1,12}(?:[/?#]|$)."
       },
       "article_number": {

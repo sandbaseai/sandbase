@@ -31,6 +31,7 @@
     "properties": {
       "package_name": {
         "type": "string",
+        "example": "com.unity.render-pipelines.universal",
         "description": "UPM package identifier (e.g. 'com.unity.cinemachine', 'com.unity.textmeshpro')."
       }
     }

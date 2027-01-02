@@ -46,6 +46,7 @@
       },
       "community": {
         "type": "string",
+        "example": "technology",
         "description": "Specifies the community name or the cross-instance identifier in name@instance format. In the community action, it lists community posts; in the comments action, it fetches posts from the community and expands their comments rather than querying a single post URL directly."
       },
       "top_range": {

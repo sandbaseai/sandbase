@@ -31,7 +31,7 @@
     "properties": {
       "vin": {
         "type": "string",
-        "example": "<vin>",
+        "example": "1HGCM82633A004352",
         "description": "17-character VIN, case-insensitive. I, O, and Q are not valid VIN characters."
       }
     }

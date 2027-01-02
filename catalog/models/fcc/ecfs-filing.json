@@ -29,6 +29,7 @@
     "properties": {
       "url": {
         "type": "string",
+        "example": "https://www.fcc.gov/ecfs/search/search-filings/filing/107113027530614",
         "description": "A pasted https://www.fcc.gov/ecfs/search/search-filings/filing/{id} or /ecfs/document/{id}/{n} URL; alternative to `id_submission`."
       },
       "id_submission": {

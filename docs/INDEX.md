@@ -1,6 +1,6 @@
 # SandBase model and API catalog
 
-8,569 models and APIs · 2027-01-01 UTC
+8,569 models and APIs · 2027-01-02 UTC
 
 Search by task or browse a range of IDs for parameters, prices and code examples.
 
@@ -23,7 +23,7 @@ Search by task or browse a range of IDs for parameters, prices and code examples
 | [llm](#llm) | 135 | [Search language models](https://sandbaseai.github.io/cli/catalog/#filters=type=llm) | [语言模型](https://sandbaseai.github.io/cli/zh/catalog/#filters=type=llm) |
 | [video](#video) | 327 | [Search video models](https://sandbaseai.github.io/cli/catalog/#filters=type=video) | [视频模型](https://sandbaseai.github.io/cli/zh/catalog/#filters=type=video) |
 
-[Compare text costs](https://sandbaseai.github.io/cli/text-cost/?input=1000&output=200#compare&catalog=2027-01-01T12%3A32%3A56Z) · [比较文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?input=1000&output=200#compare&catalog=2027-01-01T12%3A32%3A56Z) · 1,000 input + 200 output tokens per request. Edit both counts in the calculator.
+[Compare text costs](https://sandbaseai.github.io/cli/text-cost/?input=1000&output=200#compare&catalog=2027-01-02T00%3A41%3A55Z) · [比较文本费用](https://sandbaseai.github.io/cli/zh/text-cost/?input=1000&output=200#compare&catalog=2027-01-02T00%3A41%3A55Z) · 1,000 input + 200 output tokens per request. Edit both counts in the calculator.
 
 Filter language models by capability. Counts exclude upcoming listings.
 

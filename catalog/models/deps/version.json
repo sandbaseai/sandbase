@@ -33,7 +33,7 @@
     "properties": {
       "name": {
         "type": "string",
-        "example": "puppeteer",
+        "example": "next",
         "description": "Package name exactly as the registry spells it: npm scopes (`@crawlee/puppeteer`), Go module paths (`github.com/gorilla/mux`), Maven `group:artifact` coordinates (`com.google.guava:guava`)."
       },
       "system": {
@@ -43,6 +43,7 @@
       },
       "version": {
         "type": "string",
+        "example": "15.0.0-canary.1",
         "description": "Version string exactly as published (Go keeps its `v` prefix, Maven its qualifier such as `33.7.1-jre`)."
       }
     }

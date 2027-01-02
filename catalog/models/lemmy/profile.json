@@ -31,10 +31,12 @@
     "properties": {
       "instance": {
         "type": "string",
+        "example": "lemmy.today",
         "description": "A Lemmy server's domain: lemmy.zip (default), or another such as feddit.uk or sopuli.xyz. lemmy.world, lemmy.ml, sh.itjust.works, feddit.org, lemmy.ca, lemmy.dbzer0.com, programming.dev and aussie.zone are not read here; their content is also on lemmy.zip."
       },
       "username": {
         "type": "string",
+        "example": "tal",
         "description": "A user name such as tal@lemmy.today, or a profile link. Include the @server part when the user is registered on a server other than instance."
       }
     }

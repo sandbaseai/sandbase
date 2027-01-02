@@ -33,6 +33,7 @@
       },
       "activity_nr": {
         "type": "string",
+        "example": "1794117.015",
         "description": "OSHA activity number as DOL's bulk data stores it (347941171) or the inspection number an IMIS page shows (1794117.015 or 1794117). Pattern: ^[0-9]{1,12}(\\.[0-9]{3})?$."
       }
     }

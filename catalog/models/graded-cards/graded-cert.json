@@ -32,6 +32,7 @@
     "properties": {
       "certNumber": {
         "type": "string",
+        "example": "4272318",
         "description": "Certificate number printed on the slab label, digits only, e.g. 171634124. Keep any leading zeros: BGS numbers start with 00 (0011562845)."
       },
       "gradingCompany": {
@@ -42,7 +43,7 @@
           "CGC"
         ],
         "type": "string",
-        "example": "BGS",
+        "example": "PSA",
         "description": "The company that graded the slab. Required because the same number can exist at two graders (4272318 is both a PSA and an SGC cert)."
       }
     },

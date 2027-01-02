@@ -31,6 +31,7 @@
     "properties": {
       "publication_number": {
         "type": "string",
+        "example": "https://ted.europa.eu/en/notice/-/detail/890500-2026",
         "description": "TED notice number such as 890500-2026, shown on the notice and in its ted.europa.eu address, or a link to the notice. A notice that does not exist returns an empty result."
       }
     }

@@ -25,7 +25,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "orcid/get-works", "orcid": "0000-0002-1825-0097"}'
+  -d '{"model": "orcid/get-works", "orcid": "https://orcid.org/0000-0002-1825-0097"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('orcid/get-works', {'orcid': '0000-0002-1825-0097'})
+result = SandBase().run('orcid/get-works', {'orcid': 'https://orcid.org/0000-0002-1825-0097'})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -43,7 +43,7 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("orcid/get-works", {
-  "orcid": "0000-0002-1825-0097"
+  "orcid": "https://orcid.org/0000-0002-1825-0097"
 });
 console.log(result.output ?? result.outputs ?? result);
 ```
@@ -71,7 +71,7 @@ func main() {
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
 	result, err := c.Run(ctx, "orcid/get-works", sandbase.Params{
-		"orcid": "0000-0002-1825-0097",
+		"orcid": "https://orcid.org/0000-0002-1825-0097",
 	})
 	if err != nil {
 		log.Fatal(err)

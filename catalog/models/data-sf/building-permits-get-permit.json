@@ -31,6 +31,7 @@
     "properties": {
       "permit_number": {
         "type": "string",
+        "example": "M1000007",
         "description": "DBI permit number from search_permits (202405142075, M1000007). Pattern: ^\\s*[A-Za-z0-9-]+\\s*$."
       }
     }

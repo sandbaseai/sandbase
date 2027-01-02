@@ -35,6 +35,7 @@
       },
       "username": {
         "type": "string",
+        "example": "Mastodon",
         "description": "An account name such as Mastodon or Mastodon@mastodon.social, or a profile link. A name that includes its server is looked up there."
       },
       "page_token": {

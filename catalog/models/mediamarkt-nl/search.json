@@ -35,6 +35,7 @@
       },
       "query": {
         "type": "string",
+        "example": "staubsauger",
         "description": "Search text (Dutch or English product names, brands, model numbers) or an EAN/GTIN barcode (digits only, e.g. `4548736142428`; a 12-digit UPC-A or 14-digit GTIN-14 is looked up in the 13-digit form the site indexes), which the site resolves to exactly one product or none."
       }
     }

@@ -29,6 +29,7 @@
     "properties": {
       "url": {
         "type": "string",
+        "example": "https://www.usajobs.gov/job/826151900",
         "description": "A https://www.usajobs.gov/job/<control number> URL; agency career subdomains such as treasury.usajobs.gov/job/<id> and the older /GetJob/ViewDetails/<id> form also work. Pattern: ^https?://."
       },
       "include_text": {

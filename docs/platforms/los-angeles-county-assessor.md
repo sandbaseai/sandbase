@@ -20,7 +20,7 @@ The curl command below sends a live request and may incur charges.
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "portal-assessor-lacounty/get-parcel", "ain": "3061012028"}'
+  -d '{"model": "portal-assessor-lacounty/get-parcel", "ain": "https://portal.assessor.lacounty.gov/parceldetail/3061012028"}'
 ```
 
 [Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

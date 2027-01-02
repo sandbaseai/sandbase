@@ -25,7 +25,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "rdap-verisign/nameserver-lookup", "host": "a.gtld-servers.net"}'
+  -d '{"model": "rdap-verisign/nameserver-lookup", "host": "dns1.p01.nsone.net"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -33,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('rdap-verisign/nameserver-lookup', {'host': 'a.gtld-servers.net'})
+result = SandBase().run('rdap-verisign/nameserver-lookup', {'host': 'dns1.p01.nsone.net'})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -43,7 +43,7 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("rdap-verisign/nameserver-lookup", {
-  "host": "a.gtld-servers.net"
+  "host": "dns1.p01.nsone.net"
 });
 console.log(result.output ?? result.outputs ?? result);
 ```
@@ -71,7 +71,7 @@ func main() {
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
 	result, err := c.Run(ctx, "rdap-verisign/nameserver-lookup", sandbase.Params{
-		"host": "a.gtld-servers.net",
+		"host": "dns1.p01.nsone.net",
 	})
 	if err != nil {
 		log.Fatal(err)

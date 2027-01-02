@@ -31,6 +31,7 @@
     "properties": {
       "bbl": {
         "type": "string",
+        "example": "1-835-41",
         "description": "Borough-Block-Lot: the 10-digit form `1008350041` (borough 1-5, 5-digit block, 4-digit lot) or `1-835-41` / `1/835/41`."
       },
       "limit": {

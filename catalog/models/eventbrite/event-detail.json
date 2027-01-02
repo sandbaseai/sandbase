@@ -31,6 +31,7 @@
     "properties": {
       "event": {
         "type": "string",
+        "example": "https://www.eventbrite.com/e/2004320234777",
         "description": "The event's numeric ID, the id on event rows, or its eventbrite.com/e/ link."
       }
     }

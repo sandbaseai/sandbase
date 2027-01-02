@@ -29,6 +29,7 @@
     "properties": {
       "comu": {
         "type": "string",
+        "example": "0905",
         "description": "DCA municipality code narrowing permit_number (0905 is Hoboken). Pattern: ^[0-9]{4}$."
       },
       "record_key": {
@@ -37,6 +38,7 @@
       },
       "permit_number": {
         "type": "string",
+        "example": "20250128",
         "description": "Municipal permit number as reported (20250128); case-insensitive exact match."
       }
     }

@@ -29,6 +29,7 @@
     "properties": {
       "url": {
         "type": "string",
+        "example": "https://www.txsmartbuy.gov/esbd-grants/320-32027-00029",
         "description": "Pasted grant URL: https://www.txsmartbuy.gov/esbd-grants/<grant_number>."
       },
       "grant_number": {

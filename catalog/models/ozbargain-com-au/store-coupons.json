@@ -29,6 +29,7 @@
     "properties": {
       "url": {
         "type": "string",
+        "example": "https://www.ozbargain.com.au/deals/amazon.com.au",
         "description": "An ozbargain.com.au/deals/<store> URL."
       },
       "page": {

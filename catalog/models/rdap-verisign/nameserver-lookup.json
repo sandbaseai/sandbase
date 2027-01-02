@@ -31,6 +31,7 @@
     "properties": {
       "host": {
         "type": "string",
+        "example": "dns1.p01.nsone.net",
         "description": "Nameserver host name, e.g. nsg1.namebrightdns.com or a.gtld-servers.net. Case-insensitive."
       }
     }

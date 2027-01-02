@@ -32,6 +32,7 @@
     "properties": {
       "portal": {
         "type": "string",
+        "example": "https://data.cityofchicago.org",
         "description": "The portal: its hostname (data.cityofchicago.org, data.ny.gov, www.dallasopendata.com) or any URL on it. Must be a Socrata domain served by the Socrata Discovery API (US or EU region); anything else fails with invalid_input not_socrata_portal before the host is contacted."
       },
       "dataset_id": {

@@ -42,6 +42,7 @@
       },
       "username": {
         "type": "string",
+        "example": "Gargron",
         "description": "Specifies the Mastodon account handle or full user@instance format, with an optional leading @ symbol. Providing a short handle without specifying an instance defaults to mastodon.social, and identical usernames across different instances represent distinct accounts."
       },
       "page_token": {

@@ -33,11 +33,12 @@
       },
       "name": {
         "type": "string",
-        "example": "syn",
+        "example": "rand",
         "description": "Crate name exactly as published on crates.io (case-sensitive; `-` and `_` are distinct). Alternative to `url`. Pattern: ^[A-Za-z0-9_-]+$."
       },
       "version": {
         "type": "string",
+        "example": "0.10.0-rc.9",
         "description": "Exact version string as published (e.g. `1.0.229`). Pattern: ^[0-9A-Za-z.+-]+$."
       }
     }

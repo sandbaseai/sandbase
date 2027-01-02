@@ -31,6 +31,7 @@
     "properties": {
       "document_number": {
         "type": "string",
+        "example": "https://www.federalregister.gov/documents/2026/01/01/2026-05162",
         "description": "A Federal Register document number such as 2026-05162, from the rows of search, or its federalregister.gov link. An unknown number returns an empty result."
       }
     }

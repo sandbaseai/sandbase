@@ -34,6 +34,9 @@
         "items": {
           "type": "string"
         },
+        "example": [
+          "96385074"
+        ],
         "description": "Numeric UPC/EAN/GTIN barcodes, 1 to 10 per call."
       }
     }

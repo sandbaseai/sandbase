@@ -35,27 +35,27 @@
     "properties": {
       "make": {
         "type": "string",
-        "example": "<make>",
+        "example": "ford",
         "description": "Make slug, such as ford."
       },
       "trim": {
         "type": "string",
-        "example": "<trim>",
+        "example": "lariat",
         "description": "Trim slug, such as lariat."
       },
       "year": {
         "type": "string",
-        "example": "0",
+        "example": "2023",
         "description": "Four-digit model year."
       },
       "model_param": {
         "type": "string",
-        "example": "<model>",
+        "example": "f_150",
         "description": "Model slug, such as f_150."
       },
       "configuration": {
         "type": "string",
-        "example": "4x4_supercrew_35l_ecoboost",
+        "example": "supercrew_4x4_55_35_ecoboost",
         "description": "Configuration slug, such as 4x4_supercrew_35l_ecoboost."
       }
     }

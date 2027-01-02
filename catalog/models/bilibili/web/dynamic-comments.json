@@ -38,12 +38,12 @@
       "dynamic_id": {
         "type": "string",
         "title": "Dynamic Id",
+        "example": "1172584638000922630",
         "description": "Dynamic ID; provide either dynamic_id or oid"
       },
       "comment_type": {
         "type": "integer",
         "title": "Comment Type",
-        "example": 1,
         "description": "Only with oid; defaults to 11 (image posts)"
       },
       "pagination_str": {

@@ -29,6 +29,7 @@
     "properties": {
       "url": {
         "type": "string",
+        "example": "https://echo.epa.gov/enforcement-case-report?id=03-1999-0365",
         "description": "An https://echo.epa.gov/enforcement-case-report?id=... link. Mutually exclusive with case_number. Pattern: ^https?://."
       },
       "case_number": {

@@ -20,14 +20,12 @@ Formula: `output.data?.alexandria != nil ? 0.0 : (0.001)`
 
 Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `run()` waits for async results; `submit()` + `wait()` split the two steps.
 
-Replace `<make>`, `<trim>` with your own values before running any example. Keep the surrounding JSON structure.
-
 **curl**
 
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "visor/specs-configuration", "make": "<make>", "model_param": "<model>", "year": "0", "trim": "<trim>", "configuration": "4x4_supercrew_35l_ecoboost"}'
+  -d '{"model": "visor/specs-configuration", "make": "ford", "model_param": "f_150", "year": "2023", "trim": "lariat", "configuration": "supercrew_4x4_55_35_ecoboost"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -35,7 +33,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('visor/specs-configuration', {'make': '<make>', 'model_param': '<model>', 'year': '0', 'trim': '<trim>', 'configuration': '4x4_supercrew_35l_ecoboost'})
+result = SandBase().run('visor/specs-configuration', {'make': 'ford', 'model_param': 'f_150', 'year': '2023', 'trim': 'lariat', 'configuration': 'supercrew_4x4_55_35_ecoboost'})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -45,11 +43,11 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("visor/specs-configuration", {
-  "make": "<make>",
-  "model_param": "<model>",
-  "year": "0",
-  "trim": "<trim>",
-  "configuration": "4x4_supercrew_35l_ecoboost"
+  "make": "ford",
+  "model_param": "f_150",
+  "year": "2023",
+  "trim": "lariat",
+  "configuration": "supercrew_4x4_55_35_ecoboost"
 });
 console.log(result.output ?? result.outputs ?? result);
 ```
@@ -77,11 +75,11 @@ func main() {
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
 	result, err := c.Run(ctx, "visor/specs-configuration", sandbase.Params{
-		"make": "<make>",
-		"model_param": "<model>",
-		"year": "0",
-		"trim": "<trim>",
-		"configuration": "4x4_supercrew_35l_ecoboost",
+		"make": "ford",
+		"model_param": "f_150",
+		"year": "2023",
+		"trim": "lariat",
+		"configuration": "supercrew_4x4_55_35_ecoboost",
 	})
 	if err != nil {
 		log.Fatal(err)

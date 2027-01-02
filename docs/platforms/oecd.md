@@ -20,7 +20,7 @@ The curl command below sends a live request and may incur charges.
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "oecd/get-dataset", "agency_id": "OECD.SDD.TPS", "dataflow_id": "DSD_BIMTS@DF_BIMTS_HS2017_4D"}'
+  -d '{"model": "oecd/get-dataset", "agency_id": "OECD.ITF", "dataflow_id": "DSD_TRENDS@DF_TRENDS"}'
 ```
 
 [Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).

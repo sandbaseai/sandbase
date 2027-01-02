@@ -29,6 +29,7 @@
     "properties": {
       "url": {
         "type": "string",
+        "example": "https://blog.naver.com/just_do_it2023/224420683845",
         "description": "Post URL in any Naver form: https://blog.naver.com/{blog_id}/{log_no}, https://m.blog.naver.com/{blog_id}/{log_no}, .../PostView.naver?blogId=..&logNo=.., or https://blog.naver.com/{blog_id}?Redirect=Log&logNo=... Mutually exclusive with blog_id/log_no."
       },
       "log_no": {
@@ -37,7 +38,6 @@
       },
       "blog_id": {
         "type": "string",
-        "example": "just_do_it2023",
         "description": "Blog handle as it appears in the URL path, e.g. just_do_it2023. Pattern: ^[A-Za-z0-9_.-]{1,64}$."
       }
     }

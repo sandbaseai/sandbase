@@ -33,6 +33,7 @@
       },
       "url": {
         "type": "string",
+        "example": "https://kaspi.kz/shop/p/apple-iphone-18-pro-256gb-nanosim-esim-bordovyi-177316418/",
         "description": "A kaspi.kz/shop/p/<slug>-<sku>/ product URL; alternative to sku."
       },
       "city_id": {

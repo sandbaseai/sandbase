@@ -29,7 +29,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "vulnerabilities/packages-batch", "targets": ["npm:lodash@4.17.15", "PyPI:django@3.2"]}'
+  -d '{"model": "vulnerabilities/packages-batch", "targets": ["PyPI:django"]}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -37,7 +37,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('vulnerabilities/packages-batch', {'targets': ['npm:lodash@4.17.15', 'PyPI:django@3.2']})
+result = SandBase().run('vulnerabilities/packages-batch', {'targets': ['PyPI:django']})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -48,8 +48,7 @@ import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("vulnerabilities/packages-batch", {
   "targets": [
-    "npm:lodash@4.17.15",
-    "PyPI:django@3.2"
+    "PyPI:django"
   ]
 });
 console.log(result.output ?? result.outputs ?? result);
@@ -78,7 +77,7 @@ func main() {
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
 	result, err := c.Run(ctx, "vulnerabilities/packages-batch", sandbase.Params{
-		"targets": []any{"npm:lodash@4.17.15", "PyPI:django@3.2"},
+		"targets": []any{"PyPI:django"},
 	})
 	if err != nil {
 		log.Fatal(err)

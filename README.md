@@ -329,7 +329,7 @@ Open [`examples/http/sandbase.http`](examples/http/sandbase.http) and click *Sen
 ## What's inside
 
 <!-- inside:en -->
-891 AI models · 7,678 data APIs · 2027-01-01 UTC · Includes 2 marked “Coming soon”
+891 AI models · 7,678 data APIs · 2027-01-02 UTC · Includes 2 marked “Coming soon”
 
 | Category | Count | Model types or sample platforms |
 |---|---:|---|

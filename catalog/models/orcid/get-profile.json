@@ -31,6 +31,7 @@
     "properties": {
       "orcid": {
         "type": "string",
+        "example": "https://orcid.org/0000-0002-1825-0097",
         "description": "ORCID iD (e.g. 0000-0002-1825-0097) or https://orcid.org/... URL."
       }
     }

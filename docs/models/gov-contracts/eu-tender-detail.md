@@ -29,7 +29,7 @@ Modes: sync (default `sync`). Only pass `mode` values listed here. The SDKs' `ru
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "gov-contracts/eu-tender-detail", "publication_number": "890500-2026"}'
+  -d '{"model": "gov-contracts/eu-tender-detail", "publication_number": "https://ted.europa.eu/en/notice/-/detail/890500-2026"}'
 ```
 
 **Python** ([sdk/python](../../../sdk/python))
@@ -37,7 +37,7 @@ curl https://api.sandbase.ai/v1/run \
 ```python
 from sandbase import SandBase
 
-result = SandBase().run('gov-contracts/eu-tender-detail', {'publication_number': '890500-2026'})
+result = SandBase().run('gov-contracts/eu-tender-detail', {'publication_number': 'https://ted.europa.eu/en/notice/-/detail/890500-2026'})
 print(result["output"] if result.get("output") is not None else result.get("outputs", result))
 ```
 
@@ -47,7 +47,7 @@ print(result["output"] if result.get("output") is not None else result.get("outp
 import { SandBase } from "./dist/index.js";
 
 const result = await new SandBase().run("gov-contracts/eu-tender-detail", {
-  "publication_number": "890500-2026"
+  "publication_number": "https://ted.europa.eu/en/notice/-/detail/890500-2026"
 });
 console.log(result.output ?? result.outputs ?? result);
 ```
@@ -75,7 +75,7 @@ func main() {
 	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Minute)
 	defer cancel()
 	result, err := c.Run(ctx, "gov-contracts/eu-tender-detail", sandbase.Params{
-		"publication_number": "890500-2026",
+		"publication_number": "https://ted.europa.eu/en/notice/-/detail/890500-2026",
 	})
 	if err != nil {
 		log.Fatal(err)

@@ -1,6 +1,6 @@
 # Data APIs with a shared free quota by platform
 
-203 endpoints across 27 platforms · snapshot 2027-01-01T12:32:56Z
+203 endpoints across 27 platforms · snapshot 2027-01-02T00:41:55Z
 
 Choose a platform, then open an endpoint for its schema and code examples. Required inputs are top-level fields. A dash means no required fields are listed.
 

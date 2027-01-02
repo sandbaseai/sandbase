@@ -31,6 +31,7 @@
     "properties": {
       "fr_doc_num": {
         "type": "string",
+        "example": "E6-08814",
         "description": "Federal Register document number, e.g. `2024-31227`. Pattern: ^[A-Za-z0-9]{1,4}-[0-9]{1,7}$."
       },
       "expected_docket_id": {

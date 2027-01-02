@@ -17,7 +17,7 @@ The curl command below sends a live request and may incur charges.
 ```bash
 curl https://api.sandbase.ai/v1/run \
   -H "Authorization: Bearer $SANDBASE_API_KEY" -H 'Content-Type: application/json' \
-  -d '{"model": "fgov-be/get-enterprise", "enterprise_number": "0202.239.951"}'
+  -d '{"model": "fgov-be/get-enterprise", "enterprise_number": "BE 0202239951"}'
 ```
 
 [Get an API key](https://www.sandbase.ai/console/keys). Back to [all platforms](README.md).
