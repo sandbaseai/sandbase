@@ -439,6 +439,27 @@ class CatalogSearchTest(unittest.TestCase):
             self.assertNotIn("exa/search", self.invoke("--search", "sandbase inspect exa/search " + suffix).stdout)
         self.assertEqual(self.invoke("--search", "https://other.example/cli/?model=exa/search").returncode, 2)
 
+    def test_agent_setup_references(self):
+        root = self.script.parents[2]
+        index = root / "catalog/index.json"
+        data = json.loads(index.read_text(encoding="utf-8"))
+        data["models"][0].update(name="demo/chat:free", type="llm")
+        index.write_text(json.dumps(data), encoding="utf-8")
+        (root / "missing.json").write_text(json.dumps({"name": "demo/chat:free"}), encoding="utf-8")
+        for option in ("--show", "--search"):
+            expected = self.invoke(option, "demo/chat:free")
+            self.assertTrue(expected.stdout)
+            for value in ("sandbase llm --model demo/chat:free",
+                          "npx -y @sandbaseai/cli@latest llm opencode --model demo/chat:free --dry-run",
+                          "npx.cmd -y @sandbaseai/cli@latest llm claude --model demo/chat:free \x60\r\n --dry-run"):
+                self.assertEqual(self.invoke(option, value).stdout, expected.stdout)
+            for suffix in ("", " --dry-run --test", " --model demo/tool --dry-run",
+                           " --dry-run\nprivate-input", " --dry-run; echo private-input"):
+                result = self.invoke(option, "sandbase llm opencode --model demo/chat:free" + suffix)
+                self.assertEqual(result.returncode, 2)
+                self.assertFalse(result.stdout)
+                self.assertNotIn("private-input", result.stderr)
+
     def test_skip_ambiguous_estimates(self):
         base = "https://sandbaseai.github.io/cli/text-cost/?model=exa%2Fsearch&input=1000&output=0"
         for suffix in ("&lang=invalid", "&lang=go&lang=js", "#compare", "#filter=exa&compare", "&model=demo/chat", "&input=2"):
